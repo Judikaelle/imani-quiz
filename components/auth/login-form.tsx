@@ -106,7 +106,7 @@ export function LoginForm({ next }: { next: string }) {
       {isDemo && (
         <div className="ui-arrivee flex flex-col gap-1">
           <label htmlFor="prenom-de-demo" className={labelClass}>
-            Ton prénom
+            Ton pseudo
           </label>
           {/* La consigne reste écrite : en placeholder, elle s'effaçait à la
               première lettre. */}
@@ -119,7 +119,7 @@ export function LoginForm({ next }: { next: string }) {
             aria-describedby="consigne-du-prenom"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
-            placeholder="Ton prénom"
+            placeholder="Ton pseudo"
             maxLength={24}
             className={inputClass}
           />

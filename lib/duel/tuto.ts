@@ -88,7 +88,7 @@ export function termesDuBareme(): TermeDuBareme[] {
       quoi: "Le plus rapide",
       valeur: `+${DUEL_SPEED_BONUS}`,
       ton: "or",
-      pourquoi: "Seulement quand vous avez juste tous les deux.",
+      pourquoi: "Seulement quand vos deux réponses sont justes.",
     },
   ];
 }

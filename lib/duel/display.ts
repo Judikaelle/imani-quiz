@@ -19,6 +19,6 @@ export function playerName(username: string | null | undefined): string {
   // sept fois « Bip » sans qu'on puisse suivre aucun d'eux.
   const bot = caractereDe(username);
   if (bot) return bot.numero > 1 ? `${EMOJI_BOT} ${bot.nom} ${bot.numero}` : `${EMOJI_BOT} ${bot.nom}`;
-  if (isDemoUsername(username)) return demoDisplayName(username) ?? "Invité";
+  if (isDemoUsername(username)) return demoDisplayName(username) ?? "Anonyme";
   return username.charAt(0).toUpperCase() + username.slice(1);
 }

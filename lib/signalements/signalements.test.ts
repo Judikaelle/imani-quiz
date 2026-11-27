@@ -7,7 +7,7 @@ import { DEMO_QUESTIONS } from "@/lib/duel/demo-questions";
 import { creerPartie, rejoindrePartie } from "@/lib/multi/salle";
 import { creerSeance } from "@/lib/solo/queries";
 import { useTestDb } from "@/lib/test-support/db";
-import { avecMotif, lienDeTicket, normaliserRaison, RAISON_MAX, SIGNALEMENTS_PAR_JOUR } from "./regles";
+import { avecMotif, lienDeTicket, MOTIFS, normaliserRaison, RAISON_MAX, SIGNALEMENTS_PAR_JOUR } from "./regles";
 
 /**
  * Signaler une question : un geste pendant la partie, une raison à la fin, et
@@ -55,6 +55,15 @@ describe("la raison", () => {
     assert.equal(avecMotif("", "Il y a une faute"), "Il y a une faute. ");
     assert.equal(avecMotif("« Marseile »", "Il y a une faute"), "Il y a une faute. « Marseile »");
     assert.equal(avecMotif("Il y a une faute. « Marseile »", "Il y a une faute"), "Il y a une faute. « Marseile »");
+  });
+});
+
+describe("les motifs en un clic", () => {
+  it("laissent signaler un contenu blessant, pas seulement une erreur", () => {
+    // Ajouté le 27 novembre 2026 : on ne pouvait signaler qu'une erreur de
+    // fond ou de forme, et une question qui blesse ou caricature n'avait pas
+    // de mot pour le dire.
+    assert.ok(MOTIFS.some((m) => /blessant/i.test(m) && /stéréotypé/i.test(m)), MOTIFS.join(" · "));
   });
 });
 

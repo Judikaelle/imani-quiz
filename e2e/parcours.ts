@@ -108,7 +108,7 @@ export async function seConnecter(page: Page, prenom = "Testeuse", identifiant =
   // Ce champ n'apparaît que pour le compte de démonstration.
   // Ce champ n'existe que pour le compte de démonstration : ailleurs, le
   // prénom vient du compte.
-  if (identifiant.startsWith("demo")) await page.getByPlaceholder(/Ton prénom/).fill(prenom);
+  if (identifiant.startsWith("demo")) await page.getByPlaceholder(/Ton pseudo/).fill(prenom);
   await page.getByRole("button", { name: "Se connecter" }).click();
   // On attend le menu, pas le titre : « Tricky Quiz » s'affiche aussi sur
   // l'écran de connexion, si bien qu'une attente sur lui passait avant même

@@ -49,6 +49,20 @@ const TOURNURES = [
   // porte d'accent.
   /éliminée?s?/i,
   /\bsortis\b/i,
+  // Retirées le 27 novembre 2026, d'une relecture « queer friendly » du jeu.
+  // « Prénom » poussait à donner son nom d'état civil, quand un pseudo suffit ;
+  // « Invité » genrait qui n'avait rien écrit. Les autres supposaient un
+  // masculin à qui joue : « seul, à ton rythme », « le dernier debout »,
+  // « tous à la trappe », « Seul contre tous », « tous les deux ».
+  // « Prendre seul la tête » reste : c'est le classement qui est seul en
+  // tête, pas une personne qu'on accorde — et Pierre l'a voulu ainsi.
+  /prénom/i,
+  /Invité/,
+  /\bseule?,? à ton rythme/i,
+  /\ble dernier debout/i,
+  /\btous à la trappe/i,
+  /Seul contre tous/,
+  /\btous les deux\b/i,
 ];
 
 function fichiers(dir: string): string[] {

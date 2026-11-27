@@ -144,6 +144,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.9",
+    date: "2026-11-27",
+    heure: "19:28",
+    pousseur: "Pierre",
+    title: "Un jeu qui ne suppose rien de qui joue",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**On peut signaler une question blessante**&nbsp;: «&nbsp;Le contenu est blessant ou stéréotypé&nbsp;» rejoint les motifs en un clic, à côté de «&nbsp;La réponse est fausse&nbsp;». Une question peut être juste et blesser quand même.",
+      },
+      {
+        kind: "ajout",
+        text: "**«&nbsp;À propos&nbsp;» a une quatrième carte, «&nbsp;Pour tout le monde&nbsp;»**&nbsp;: le jeu ne suppose rien de qui joue, ni son genre ni son nom.",
+      },
+      {
+        kind: "changement",
+        text: "**On choisit un pseudo, plus un prénom**&nbsp;: le compte de démonstration demandait «&nbsp;Ton prénom&nbsp;», ce qui poussait à donner son vrai nom. Et qui n’écrit rien s’affiche «&nbsp;Anonyme&nbsp;», plus «&nbsp;Invité&nbsp;».",
+      },
+      {
+        kind: "changement",
+        text: "**Six phrases ne supposent plus un masculin à qui joue**&nbsp;: l’Entraînement se joue «&nbsp;en solo, à ton rythme&nbsp;», au Battle Royale «&nbsp;qui reste debout gagne&nbsp;», la trappe lance «&nbsp;Hop, tout le monde à la trappe&nbsp;!&nbsp;», et le succès «&nbsp;Seul contre tous&nbsp;» s’appelle désormais «&nbsp;Contre vents et marées&nbsp;» — ta progression le suit. Le test d’écriture épicène les refuse désormais.",
+      },
+    ],
+  },
+  {
     version: "0.89.8",
     date: "2026-11-27",
     heure: "19:19",

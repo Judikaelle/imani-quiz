@@ -47,9 +47,8 @@ compte à créer à la main. Les décisions de Pierre :
 - **Pas d'Apple** au départ : un compte développeur payant chaque année, et une
   clé à renouveler tous les six mois. À ajouter s'il y a de la demande sur
   iPhone. **[proposé]**
-- **Pas de changement de pseudo** une fois choisi — décidé par Pierre le
-  20 novembre 2026, après avoir vu ce que l'autre choix coûtait (voir
-  « L'identité de jeu »).
+- ~~Pas de changement de pseudo~~ — décidé le 20 novembre 2026, **revenu
+  le 27** : le pseudo se change (voir « Changer de pseudo »).
 - **Pas de Steam** : la version Steam aura son identité propre, plus tard.
 
 ### Ce qui ferait de la V1 un échec, même si tout marche
@@ -137,11 +136,10 @@ Ce choix évite toute migration des tables de jeu, et garde `playerName()`
 pure : une nouvelle branche lit « Léa » dans `j:Léa|7f3a9c`, comme elle le
 fait déjà pour `demo:`. Le suffixe aléatoire rend deux « Léa » distinctes.
 
-**Ce que ça coûte :** le pseudo fait partie de la clé, donc **on ne peut pas
-le changer** sans réécrire toutes les lignes du joueur. Dans la V1, il est
-choisi une fois. Si le besoin vient, un script de renommage pourra réécrire
-les 18 colonnes, à la main et avec une sauvegarde — c'est l'opération que
-AGENTS.md soumet à l'accord de Pierre.
+**Ce que ça coûte :** le pseudo fait partie de la clé, donc le changer, c'est
+réécrire toutes les lignes du joueur — les 18 colonnes. C'est l'opération que
+AGENTS.md soumet à l'accord de Pierre ; il l'a donné pour ce mécanisme le
+27 novembre 2026 (voir « Changer de pseudo »).
 
 **L'alternative écartée :** une identité opaque (`j_7f3a9c`) et le pseudo dans
 une table à part. Le pseudo deviendrait modifiable, mais `playerName()` aurait
@@ -152,7 +150,7 @@ révélation, l'historique — devrait être repris.
 
 1. **On arrive sur le jeu** : on peut jouer tout de suite. Un **pseudo** est
    demandé au premier geste qui en a besoin — rejoindre un salon, lancer une
-   partie —, comme la démonstration demande un prénom aujourd'hui. Un compte
+   partie —, comme la démonstration demande un pseudo aujourd'hui. Un compte
    invité est alors créé, avec son identité de jeu, et une session longue dans
    un cookie.
 2. **On joue en invité** : historique, figure, album, statistiques sont gardés
@@ -174,9 +172,15 @@ sens simple (deux figures, deux albums).
   un nom réel, affiché à tout le monde dans les salons.
 - De 2 à 20 caractères, sans `:` ni `|` (séparateurs de l'identité, déjà
   retirés pour la démonstration par `makeDemoIdentity`).
-- Un filtre de mots refusés, court et en français, sur le modèle de
-  `prenomDeDemoRefuse` (`lib/auth/demo.ts`). Il ne sera jamais complet : c'est
-  un premier tamis, pas une modération.
+- Un filtre de mots refusés, court, en français et en anglais, sur le modèle
+  de `prenomDeDemoRefuse` (`lib/auth/demo.ts`). Il ne sera jamais complet :
+  c'est un premier tamis, pas une modération.
+- **Ce filtre refuse les insultes homophobes et transphobes, et laisse passer
+  les mots d'identité** : gay, gai, lesbienne, queer, trans, non-binaire,
+  enby, bi, pan, ace, intersexe… Les filtres naïfs bloquent ces mots-là
+  justement, et disent à qui les porte que son identité est une insulte. Un test
+  le garantit dans les deux sens, une liste de chaque côté. Ajouté le
+  27 novembre 2026.
 - Pas d'unicité exigée : le suffixe distingue les comptes.
 
 ### Ce qu'on demande aux fournisseurs **[proposé]**
@@ -245,20 +249,43 @@ Un bouton dans l'écran du compte, derrière une confirmation. **[proposé]** Le
 compte Better Auth est supprimé, et l'identité de jeu est **anonymisée** dans
 les 18 colonnes (`j:Léa|7f3a9c` → `supprime:7f3a9c`), sans effacer les lignes :
 une partie multijoueur appartient aussi aux autres, et retirer un joueur
-fausserait leur classement. `playerName()` affiche alors « Joueur supprimé ».
+fausserait leur classement. `playerName()` affiche alors « Compte supprimé »
+— et non « Joueur supprimé », qui genrait qui n'est plus là.
 
 ### Neutraliser un pseudo **[proposé]**
 
 Le filtre laissera passer des pseudos offensants, et le pseudo fait partie de
 la clé : sans rien faire, il resterait à vie dans les historiques et les
 classements des autres. Un **geste d'administration** dans le mode debug le
-neutralise : l'identité `j:<pseudo>|7f3a9c` devient `j:Joueur|7f3a9c` dans les
+neutralise : l'identité `j:<pseudo>|7f3a9c` devient `j:Anonyme|7f3a9c` dans les
 18 colonnes, comme la suppression de compte réécrit les siennes. Déclenché par
 un administrateur, jamais automatiquement.
 
 C'est une réécriture de colonnes : AGENTS.md la soumet à l'accord de Pierre.
 Cet accord porte ici sur le mécanisme, donné une fois en validant ce document,
 et non sur chaque neutralisation.
+
+### Changer de pseudo **[décidé le 27 novembre 2026]**
+
+Le 20 novembre, le pseudo devait être choisi une fois pour toutes. Une
+relecture du jeu pour le rendre accueillant aux personnes LGBTQ+ a montré ce
+que ça coûtait : une personne trans ou non-binaire qui change de nom verrait
+l'ancien rester à vie dans ses historiques **et dans ceux des autres**, dans
+chaque classement où elle a joué. Pierre l'a tranché : le pseudo se change.
+
+- Depuis l'écran du compte, invité compris : un nouveau pseudo, soumis aux
+  mêmes règles et au même filtre qu'au premier choix.
+- Le serveur réécrit l'identité `j:<ancien>|7f3a9c` en `j:<nouveau>|7f3a9c`
+  dans les 18 colonnes, **dans une seule transaction** : l'ancien pseudo ne
+  doit plus apparaître nulle part — ni historique, ni classement, ni Récap,
+  ni journal. Le suffixe ne change pas : c'est toujours le même compte.
+- **Aucune trace de l'ancien nom** : pas de « anciennement … », pas
+  d'historique des pseudos, pas même dans le mode debug. Le journal des
+  erreurs (onglet Système) n'en garde que ce qu'il avait déjà.
+- Un changement **par semaine** au plus **[proposé]**, pour qu'un pseudo ne
+  serve pas à se faire passer pour quelqu'un d'autre le temps d'une partie.
+- C'est le même mécanisme que la neutralisation : une seule fonction de
+  réécriture, deux portes — la personne elle-même, ou un administrateur.
 
 ### Combien de temps on garde **[proposé]**
 
@@ -330,7 +357,8 @@ d'invité ne doit sortir avant lui (voir l'étape 0).
 Tranché par Pierre le 20 novembre 2026 :
 
 - les joueurs jouent **le corpus**, transféré à Tricky Quiz ;
-- **pas de changement de pseudo** ;
+- ~~pas de changement de pseudo~~ — **revenu le 27 novembre 2026** : le
+  pseudo se change, voir « Changer de pseudo » ;
 - **pas d'âge minimal**.
 
 Proposés sans attendre de réponse, à relire : la neutralisation d'un pseudo

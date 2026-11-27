@@ -394,3 +394,11 @@ L'interface est en français, et le code aussi côté métier : les noms de
 [`lib/a11y/inclusive.test.ts`](lib/a11y/inclusive.test.ts) garde les textes
 affichés en écriture épicène — il échouera sur un participe accordé au
 masculin.
+
+**Le jeu ne parle jamais de quelqu'un par « il » ou « elle ».** Il dit son
+nom, ou une tournure qui s'en passe : « Léa répond », « la seule bonne
+réponse de la table », « qui reste debout gagne ». C'est ce qui permet de ne
+pas demander de pronoms — et ce n'est vrai que tant que chaque texte ajouté
+s'y tient. Même chose pour ce qu'on demande à qui joue : un **pseudo**, jamais
+un prénom ni un genre (décidé le 27 novembre 2026, avec la relecture « queer
+friendly » du jeu).

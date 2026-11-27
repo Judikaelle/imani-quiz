@@ -38,7 +38,7 @@ function randomSuffix(): string {
  * round-trip arbitrary punctuation, just render a name back cleanly.
  */
 export function makeDemoIdentity(displayName: string): string {
-  const safe = displayName.replace(/[|:]/g, "").trim().slice(0, 24) || "Invité";
+  const safe = displayName.replace(/[|:]/g, "").trim().slice(0, 24) || "Anonyme";
   return `${DEMO_USERNAME_PREFIX}${safe}|${randomSuffix()}`;
 }
 
@@ -65,10 +65,10 @@ function aplati(nom: string): string {
  */
 export function prenomDeDemoRefuse(prenom: string, roster: readonly string[]): string | null {
   // 🤖 était l'emoji des bots avant 👾 : les deux imitent un bot.
-  if (prenom.includes("🤖") || prenom.includes(EMOJI_BOT)) return "Ce prénom imite un bot — choisis-en un autre.";
+  if (prenom.includes("🤖") || prenom.includes(EMOJI_BOT)) return "Ce pseudo imite un bot — choisis-en un autre.";
   const cherche = aplati(prenom.replace(/[|:]/g, ""));
   if (roster.some((u) => u !== DEMO_LOGIN_USERNAME && aplati(u) === cherche)) {
-    return "Ce prénom est celui d'un compte du jeu — choisis-en un autre.";
+    return "Ce pseudo est celui d'un compte du jeu — choisis-en un autre.";
   }
   return null;
 }

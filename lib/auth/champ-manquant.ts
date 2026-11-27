@@ -25,6 +25,6 @@ export function champManquant({
 }): { champ: ChampDeConnexion; message: string } | null {
   if (!username.trim()) return { champ: "identifiant", message: "Il manque ton identifiant." };
   if (!password) return { champ: "mot-de-passe", message: "Il manque ton mot de passe." };
-  if (isDemo && !displayName.trim()) return { champ: "prenom", message: "Il manque ton prénom : c'est lui qui s'affiche en partie." };
+  if (isDemo && !displayName.trim()) return { champ: "prenom", message: "Il manque ton pseudo : c'est lui qui s'affiche en partie." };
   return null;
 }

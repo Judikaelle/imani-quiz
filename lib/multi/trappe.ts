@@ -1127,7 +1127,7 @@ const TAQUINERIES = {
   foule: ["On est beaucoup ici…", "Tout le monde a suivi ?", "Ça se bouscule !"],
   tard: ["Juste à temps !", "Ouf, in extremis !"],
   chute: ["Bon voyage, {nom} !", "À plus, {nom} !", "Adieu, {nom} !"],
-  chuteDeGroupe: ["Tchao les losers !", "Bon débarras !", "Bye bye la compagnie !", "Hop, tous à la trappe !", "Ciao ciao !"],
+  chuteDeGroupe: ["Tchao les losers !", "Bon débarras !", "Bye bye la compagnie !", "Hop, tout le monde à la trappe !", "Ciao ciao !"],
 } as const;
 
 /** Le nom à l'écran, sans l'emoji des bots : il s'écrit dans une phrase. */

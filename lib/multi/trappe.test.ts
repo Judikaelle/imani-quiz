@@ -727,7 +727,7 @@ describe("les taquineries", () => {
   });
 
   it("salue qui tombe, depuis la bonne case", () => {
-    const salut = plan.bulles.find((b) => /Bon voyage|À plus|Adieu|Tchao|débarras|Bye bye|tous à la trappe|Ciao/i.test(b.texte));
+    const salut = plan.bulles.find((b) => /Bon voyage|À plus|Adieu|Tchao|débarras|Bye bye|tout le monde à la trappe|Ciao/i.test(b.texte));
     assert.ok(salut, "personne ne salue les chutes");
     assert.equal(plan.figures.find((f) => f.username === salut!.username)!.juste, true);
   });
@@ -735,7 +735,7 @@ describe("les taquineries", () => {
   it("chambre la trappe qui emporte plusieurs figures, depuis la bonne case", () => {
     // « Tchao les losers ! » (Tony, 14 octobre 2026).
     const p = planDeTrappe(entree([sort("x1", "Jupiter", 2), sort("x2", "Jupiter", 2), sort("x3", "Jupiter", 2), sort("j1", "Saturne", 2), sort("j2", "Saturne", 2)]));
-    const chambre = p.bulles.find((b) => /Tchao|débarras|Bye bye|tous à la trappe/i.test(b.texte));
+    const chambre = p.bulles.find((b) => /Tchao|débarras|Bye bye|tout le monde à la trappe/i.test(b.texte));
     assert.ok(chambre, `personne ne chambre la chute : ${JSON.stringify(p.bulles.map((b) => b.texte))}`);
     assert.equal(p.figures.find((f) => f.username === chambre!.username)!.juste, true);
     const ouverture = p.cases.find((c) => c.label === "Jupiter")!.ouverture!;

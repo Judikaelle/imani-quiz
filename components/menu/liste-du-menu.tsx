@@ -97,5 +97,5 @@ export const MODES_DE_JEU: EntreeMenu[] = [
     border: "color-mix(in srgb, var(--candy-lose) 65%, black)",
     teinte: true,
   },
-  { href: "/solo", icon: "🎯", label: "Entraînement", aside: "seul, à ton rythme", background: "var(--candy-win)", border: "var(--candy-win-deep)", teinte: true },
+  { href: "/solo", icon: "🎯", label: "Entraînement", aside: "en solo, à ton rythme", background: "var(--candy-win)", border: "var(--candy-win-deep)", teinte: true },
 ];

@@ -60,7 +60,7 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
     <>
       <Affiche
         titre="Entraînement"
-        accroche="Seul, à ton rythme, avec la correction après chaque question."
+        accroche="En solo, à ton rythme, avec la correction après chaque question."
         teinte={COULEURS_DES_MODES.entrainement.teinte}
       >
         <PorteDeJeu
