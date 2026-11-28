@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.89.14",
+    date: "2026-11-28",
+    heure: "13:12",
+    pousseur: "Pierre",
+    title: "Vingt questions sur les fiertés, et un corpus relu pour ne plus présenter une femme par son mari",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Vingt questions d’histoire et de culture LGBTQ+**&nbsp;: Stonewall, le drapeau arc-en-ciel et le drapeau trans, le premier mariage pour tous aux Pays-Bas et la loi française de 2013, Badinter et la loi de 1982, le 17&nbsp;mai, Alan Turing, Sappho, Marsha P. Johnson, Harvey Milk, Magnus Hirschfeld, Billie Jean King, Sally Ride, James Baldwin, Act Up-Paris, Foucault, «&nbsp;Orlando&nbsp;» et «&nbsp;Moonlight&nbsp;». Le corpus n’en comptait qu’une sur 3&nbsp;218. Huit ont un dessin&nbsp;: le drapeau de 1978 qui passe de huit bandes à six, l’obélisque de la Concorde coiffé de rose, les quatre mariages d’Amsterdam à minuit…",
+      },
+      {
+        kind: "changement",
+        text: "**Dix-neuf questions relues**, après un audit du corpus&nbsp;: Frida Kahlo n’est plus présentée par Diego Rivera, ni Marie Curie, Beauvoir ou Lee Krasner par leur conjoint, Anna Bertha Röntgen a son nom sur la radiographie, et Judith Butler n’est plus genrée («&nbsp;Qui a théorisé…&nbsp;»). Les tournures «&nbsp;cloué au lit&nbsp;», «&nbsp;nain grotesque&nbsp;», «&nbsp;pygmées&nbsp;» ou «&nbsp;Indiens du Brésil&nbsp;» sont reprises. Et **238 astuces du lot&nbsp;6** sont arrivées dans le jeu.",
+      },
+      {
+        kind: "ajout",
+        text: "**Les nouvelles questions naissent dans Tricky Quiz**, plus dans Hyphe. `npm run questions:ajouter` les écrit, à blanc d’abord, et refuse un lot incomplet&nbsp;: deux sources par question, une astuce, un niveau, une note par mauvaise proposition, des propositions de 60&nbsp;caractères au plus, et une bonne réponse qu’on ne reconnaît pas à sa longueur.",
+      },
+    ],
+  },
+  {
     version: "0.89.13",
     date: "2026-11-27",
     heure: "22:53",

@@ -479,4 +479,14 @@ export const DESSIN_DU_CORPUS: Readonly<Record<string, string>> = {
   "dcbbe0a8-15cf-40f3-8577-49b208c66dbf": "siciledetroit", // Quelle est la plus grande île de la mer Méditerranée, avec environ 25 700 km², a
   "d8e33ede-1503-49bb-9d58-527eb0889226": "tchadsansmer", // Avec environ 1 284 000 km², quel est le plus grand pays enclavé (sans accès à la
   "88f27a9d-0248-4c9e-97c1-1aa0749bd687": "vietnamhanoi", // Hanoï est la capitale de quel pays ?
+
+  // Dessinés pour elles (lib/dessins/lots/lot-29).
+  "9e732702-3e3f-4cb2-b153-8536a36678a1": "arcencielsixbandes", // Combien de bandes de couleur compte la version la plus courante du drapeau arc-e
+  "dfb9e3cd-bf54-4975-89f0-1465be5ad6ea": "mariageamsterdam", // Quel pays a été le premier au monde à ouvrir le mariage civil aux couples de mêm
+  "c0135ce9-1b0c-4886-b04f-c39bc31ba636": "sapphofragments", // Quelle poétesse grecque, qui vivait sur l'île de Lesbos vers 600 av. J.-C., a ch
+  "5bdc06f9-2286-45c7-9cef-f76ca4fd8ca1": "sidaobelisque", // Quelle association a coiffé d'un préservatif rose géant l'obélisque de la Concor
+  "2beb2438-3f36-4f86-80af-1cc9c4b49fae": "spatialsallyride", // Quelle astronaute est devenue en 1983 la première Américaine à voler dans l'espa
+  "c87b6f72-41d8-4cb1-9441-69a41d90d026": "stonewallnewyork", // Dans quelle ville les émeutes de Stonewall, point de départ du mouvement moderne
+  "7a25b818-5021-4983-b3dc-301d6c8cde3c": "transhelms", // Quelle militante américaine a créé en 1999 le drapeau des fiertés trans, aux ban
+  "45e2016c-a426-4ea7-833e-e07a6f5c8ba9": "turinggrace", // Quel mathématicien britannique, pionnier de l'informatique, condamné en 1952 pou
 };

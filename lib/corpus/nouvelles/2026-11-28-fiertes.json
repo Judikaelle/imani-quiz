@@ -1,0 +1,482 @@
+[
+  {
+    "id": "c87b6f72-41d8-4cb1-9441-69a41d90d026",
+    "brouillon": "fiertes-01",
+    "theme": "cg-histoire",
+    "question": "Dans quelle ville les émeutes de Stonewall, point de départ du mouvement moderne des fiertés, ont-elles éclaté en juin 1969 ?",
+    "choices": [
+      "New York",
+      "San Francisco",
+      "Los Angeles",
+      "Chicago"
+    ],
+    "answer": "New York",
+    "choiceNotes": {
+      "San Francisco": "C'est à San Francisco que Gilbert Baker hisse le premier drapeau arc-en-ciel, le 25 juin 1978.",
+      "Los Angeles": "Los Angeles défile le 28 juin 1970, pour le premier anniversaire d'une émeute née à New York.",
+      "Chicago": "Environ 150 personnes y marchent le 27 juin 1970, pour l'anniversaire de l'émeute new-yorkaise."
+    },
+    "explanation": "Aux premières heures du 28 juin 1969, une descente de police au Stonewall Inn, un bar de Greenwich Village, tourne à l'émeute, et la révolte dure plusieurs nuits. Un an plus tard, fin juin 1970, des marches défilent pour l'anniversaire à New York, Los Angeles, Chicago et San Francisco : c'est pourquoi les fiertés ont souvent lieu en juin.\n\nSource : https://fr.wikipedia.org/wiki/Émeutes_de_Stonewall ; https://www.nps.gov/articles/stonewall-national-monument-rising-for-equality.htm",
+    "mnemonic": "Greenwich Village, le « village » de Manhattan : la fierté est née à New York.",
+    "difficulty": "facile",
+    "factCheckNote": "Vérifié : la ville (New York), le bar (Stonewall Inn, Greenwich Village), la descente du 28 juin 1969 et les nuits d'émeute, contre Wikipédia en français et le National Park Service (Stonewall National Monument). Les marches de juin 1970 : Wikipédia cite New York et Los Angeles (28 juin), National Geographic ajoute Chicago et San Francisco (27 juin) ; l'explication dit donc « fin juin 1970 » et nomme les quatre villes, au lieu d'un « 28 juin » qui ne vaut pas pour toutes. Ajout des notes des mauvaises propositions et d'une astuce (la proposition n'en avait pas).\nSource : https://fr.wikipedia.org/wiki/Émeutes_de_Stonewall ; https://www.nps.gov/articles/stonewall-national-monument-rising-for-equality.htm",
+    "dessin": "possible",
+    "idee": "Une carte des États-Unis où New York s'allume en rose, puis les trois autres villes s'éclairent un an plus tard."
+  },
+  {
+    "id": "9e732702-3e3f-4cb2-b153-8536a36678a1",
+    "brouillon": "fiertes-02",
+    "theme": "cg-histoire",
+    "question": "Combien de bandes de couleur compte la version la plus courante du drapeau arc-en-ciel des fiertés ?",
+    "choices": [
+      "Six",
+      "Cinq",
+      "Sept",
+      "Huit"
+    ],
+    "answer": "Six",
+    "choiceNotes": {
+      "Cinq": "Cinq bandes, bleu clair, rose et blanc : c'est le drapeau trans, créé par Monica Helms en 1999.",
+      "Sept": "Sept, c'est la version qui a perdu le rose, faute de tissu, avant le retrait du turquoise en 1979.",
+      "Huit": "Huit, c'est le drapeau original hissé à San Francisco le 25 juin 1978, avec le rose vif et le turquoise."
+    },
+    "explanation": "Le drapeau que Gilbert Baker hisse à San Francisco le 25 juin 1978 en comptait huit, chacune avec un sens. Le rose vif disparaît faute de tissu de cette couleur, puis le turquoise, pour garder un nombre pair de bandes à accrocher aux réverbères de Market Street : restent le rouge, l'orange, le jaune, le vert, le bleu et le violet.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_arc-en-ciel_(LGBT) ; https://glbthistory.org/rainbow-flag",
+    "mnemonic": "Une couleur de moins que l'arc-en-ciel de Newton : le drapeau n'a pas d'indigo.",
+    "difficulty": "moyen",
+    "factCheckNote": "Vérifié : six bandes pour la version courante, huit pour l'original du 25 juin 1978 à San Francisco, contre Wikipédia en français et la GLBT Historical Society. La proposition donnait « des raisons de fabrication » pour les deux retraits : c'est vrai du rose (tissu introuvable), mais le turquoise a été ôté pour obtenir un nombre pair de bandes, réparti des deux côtés des réverbères de Market Street en 1979 ; l'explication est corrigée. L'original comptait bien un indigo, et la version courante un bleu ; les sept couleurs de Newton, indigo compris, vérifiées sur la page « Arc-en-ciel ». Le drapeau trans à cinq bandes (Monica Helms, 1999) vérifié sur Wikipédia et le Smithsonian. Niveau relevé à moyen : l'arc-en-ciel à sept couleurs attire.\nSource : https://fr.wikipedia.org/wiki/Drapeau_arc-en-ciel_(LGBT) ; https://glbthistory.org/rainbow-flag",
+    "dessin": "utile",
+    "idee": "Huit bandes de points se posent l'une sous l'autre, puis le rose et le turquoise s'effacent et les six restantes se resserrent, la dernière en carillon."
+  },
+  {
+    "id": "dfb9e3cd-bf54-4975-89f0-1465be5ad6ea",
+    "brouillon": "fiertes-03",
+    "theme": "cg-histoire",
+    "question": "Quel pays a été le premier au monde à ouvrir le mariage civil aux couples de même sexe, en 2001 ?",
+    "choices": [
+      "Les Pays-Bas",
+      "La Belgique",
+      "Le Danemark",
+      "Le Canada"
+    ],
+    "answer": "Les Pays-Bas",
+    "choiceNotes": {
+      "La Belgique": "La Belgique suit deux ans plus tard : sa loi entre en vigueur le 1er juin 2003.",
+      "Le Danemark": "Le Danemark crée en 1989 le premier partenariat enregistré, mais n'ouvre le mariage qu'en 2012.",
+      "Le Canada": "Le Canada ouvre le mariage dans tout le pays en juillet 2005, après plusieurs provinces dès 2003."
+    },
+    "explanation": "La loi entre en vigueur le 1er avril 2001, et Job Cohen, alors maire d'Amsterdam, marie quatre couples juste après minuit. La Belgique suit en 2003, le Canada en 2005. Le Danemark avait été le premier, dès 1989, à créer un partenariat enregistré pour ces couples.\n\nSource : https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_aux_Pays-Bas ; https://www.wsls.com/news/world/2026/04/01/amsterdam-celebrates-25-years-since-the-worlds-first-same-sex-weddings/",
+    "mnemonic": "Entré en vigueur le 1er avril 2001 : ce premier mariage n'avait rien d'un poisson d'avril.",
+    "difficulty": "moyen",
+    "factCheckNote": "Vérifié : les Pays-Bas premier pays, loi en vigueur le 1er avril 2001, contre Wikipédia en français et l'Associated Press (25e anniversaire, avril 2026). Job Cohen, maire d'Amsterdam, a marié quatre couples peu après minuit (AP, PinkNews ; un article de 2004 dit six, minoritaire) : l'explication le précise. Belgique (1er juin 2003), Canada (juillet 2005) et Danemark (mariage en 2012) vérifiés sur la page « Mariage homosexuel » ; le partenariat danois de 1989, premier au monde, sur la page « Union civile » et la presse danoise.\nSource : https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_aux_Pays-Bas ; https://www.wsls.com/news/world/2026/04/01/amsterdam-celebrates-25-years-since-the-worlds-first-same-sex-weddings/",
+    "dessin": "possible",
+    "idee": "Une carte de l'Europe où les Pays-Bas s'allument en rose, puis la Belgique, et plus loin le Canada, à leur tour."
+  },
+  {
+    "id": "ce0b7c02-6b6d-485b-98c0-9b2f5c30c40b",
+    "brouillon": "fiertes-04",
+    "theme": "cg-histoire",
+    "question": "En quelle année la loi ouvrant le mariage aux couples de même sexe a-t-elle été promulguée en France ?",
+    "choices": [
+      "2013",
+      "1999",
+      "2004",
+      "2017"
+    ],
+    "answer": "2013",
+    "choiceNotes": {
+      "1999": "1999, c'est le PACS, ouvert à tous les couples par la loi du 15 novembre 1999.",
+      "2004": "Le 5 juin 2004, Noël Mamère marie deux hommes à Bègles, mais la justice annule ce mariage.",
+      "2017": "2017, c'est l'Allemagne : le Bundestag vote le mariage pour tous le 30 juin 2017."
+    },
+    "explanation": "Portée par la garde des Sceaux Christiane Taubira, la loi est promulguée le 17 mai 2013, après des mois de débats et de manifestations ; le premier mariage est célébré à Montpellier le 29 mai. Le PACS, ouvert à tous les couples, existait depuis 1999.\n\nSource : https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_en_France ; https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027414540",
+    "mnemonic": "17 mai 2013 : la loi naît le jour de la lutte contre l'homophobie et la transphobie.",
+    "difficulty": "facile",
+    "factCheckNote": "Vérifié : loi n° 2013-404 du 17 mai 2013, signée par Christiane Taubira et publiée au Journal officiel le 18, contre Légifrance et Wikipédia en français ; premier mariage à Montpellier le 29 mai 2013 (Wikipédia, Human Rights Watch). Le 17 mai, journée de lutte contre l'homophobie et la transphobie, en souvenir du retrait de l'homosexualité de la liste des maladies mentales de l'OMS le 17 mai 1990 (ministère des Affaires étrangères). La proposition « 2008 », sans fait à y attacher, est remplacée par 2004, l'année du mariage de Bègles, annulé (Wikipédia, Maire-info) ; 2017 rattaché au vote allemand du 30 juin 2017 (Al Jazeera, Slate). Astuce précisée : la journée du 17 mai vise aussi la transphobie.\nSource : https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_en_France ; https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027414540",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "62d4025b-fec3-47ee-95a7-5ac4f88dde29",
+    "brouillon": "fiertes-05",
+    "theme": "cg-histoire",
+    "question": "Quel garde des Sceaux a défendu à l'Assemblée nationale, en décembre 1981, la loi qui a mis fin en 1982 à la majorité sexuelle plus élevée imposée aux relations homosexuelles en France ?",
+    "choices": [
+      "Robert Badinter",
+      "Maurice Faure",
+      "Alain Peyrefitte",
+      "Gaston Defferre"
+    ],
+    "answer": "Robert Badinter",
+    "choiceNotes": {
+      "Maurice Faure": "Garde des Sceaux du 22 mai au 22 juin 1981 seulement, Maurice Faure cède ensuite la place à Badinter.",
+      "Alain Peyrefitte": "Garde des Sceaux de 1977 à mai 1981, Alain Peyrefitte a quitté le ministère avant décembre 1981.",
+      "Gaston Defferre": "De 1981 à 1984, Gaston Defferre est ministre de l'Intérieur et porte les lois de décentralisation."
+    },
+    "explanation": "Instaurée par le régime de Vichy en 1942, à 21 ans, cette règle visait les relations avec une personne mineure du même sexe ; depuis 1974, elle les interdisait avant 18 ans, contre 15 ans pour les autres. La loi du 4 août 1982, dont Gisèle Halimi était la rapporteuse, l'abroge. L'homosexualité en tant que telle n'était plus punie en France depuis 1791.\n\nSource : https://fr.wikipedia.org/wiki/Majorité_sexuelle_en_France ; https://www.publicsenat.fr/actualites/societe/depenalisation-de-lhomosexualite-lautre-combat-de-robert-badinter",
+    "mnemonic": "Peine de mort abolie en 1981, cette discrimination en 1982 : deux combats de Badinter.",
+    "difficulty": "moyen",
+    "factCheckNote": "Vérifié : le discours de Robert Badinter à l'Assemblée le 20 décembre 1981, Gisèle Halimi rapporteuse, la loi du 4 août 1982 (adoptée le 27 juillet), contre Wikipédia en français (« Majorité sexuelle en France », « Robert Badinter ») et Public Sénat ; 1942 à 21 ans, 18 ans depuis 1974, 15 ans pour les autres relations depuis 1945, 1791 : Wikipédia. La proposition disait « contre 15 ans pour les autres » dès 1942 : c'était 13 ans en 1942 ; l'explication le reformule. « Christiane Taubira », hors d'époque, est remplacée par Maurice Faure, garde des Sceaux de mai à juin 1981 ; dates de Peyrefitte et de Defferre vérifiées sur Wikipédia. Abolition de la peine de mort par la loi du 9 octobre 1981, pour l'astuce. Le mot « dépénalisation » est évité : c'est la différence d'âge qui tombe.\nSource : https://fr.wikipedia.org/wiki/Majorité_sexuelle_en_France ; https://www.publicsenat.fr/actualites/societe/depenalisation-de-lhomosexualite-lautre-combat-de-robert-badinter",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "45e2016c-a426-4ea7-833e-e07a6f5c8ba9",
+    "brouillon": "fiertes-06",
+    "theme": "cg-informatique",
+    "question": "Quel mathématicien britannique, pionnier de l'informatique, condamné en 1952 pour homosexualité, a reçu une grâce royale posthume en 2013 ?",
+    "choices": [
+      "Alan Turing",
+      "Max Newman",
+      "G. H. Hardy",
+      "Tommy Flowers"
+    ],
+    "answer": "Alan Turing",
+    "choiceNotes": {
+      "Max Newman": "Max Newman, mentor d'Alan Turing à Cambridge, dirigeait à Bletchley Park une section de décryptage, sans avoir jamais été condamné.",
+      "G. H. Hardy": "G. H. Hardy, spécialiste de la théorie des nombres, est mort en 1947, avant les premiers ordinateurs et sans procès.",
+      "Tommy Flowers": "Tommy Flowers, ingénieur des Postes britanniques et non mathématicien, a construit Colossus, la machine de décryptage de Bletchley Park."
+    },
+    "explanation": "Sommé de choisir entre la prison et une castration chimique, Alan Turing subit la seconde, puis meurt en juin 1954, à 41 ans. La grâce, signée le 24 décembre 2013, a été suivie en 2017 de la « loi Alan Turing », qui a gracié à titre posthume des milliers d'hommes condamnés pour des relations homosexuelles consenties.\n\nSource : https://fr.wikipedia.org/wiki/Alan_Turing ; https://www.gov.uk/government/news/royal-pardon-for-ww2-code-breaker-dr-alan-turing",
+    "mnemonic": "Le billet de 50 livres à l'effigie de TURING est sorti le 23 juin 2021, jour de son anniversaire.",
+    "difficulty": "facile",
+    "factCheckNote": "Condamnation de 1952, choix imposé entre prison et castration chimique, mort en 1954 à 41 ans et grâce royale du 24 décembre 2013 confirmés par Wikipédia en français et par le communiqué du gouvernement britannique (qui parle de « homosexual activity » et de castration chimique). La loi de 2017 est confirmée par le communiqué du ministère de la Justice du 31 janvier 2017 (https://www.gov.uk/government/news/thousands-officially-pardoned-under-turings-law) : grâce posthume pour les condamnations de relations homosexuelles consenties aujourd'hui abolies ; « étendu ce pardon aux milliers d'autres » devient « a gracié à titre posthume des milliers d'hommes », les vivants devant en faire la demande. Le billet de 50 livres du 23 juin 2021, jour anniversaire de la naissance d'Alan Turing, est confirmé par la Banque d'Angleterre (https://www.bankofengland.co.uk/news/2021/march/the-new-50-note-unveiled) ; passé de l'explication à l'astuce. Énoncé rendu sans « son » ; explication réécrite sans pronom personnel.\nSource : https://fr.wikipedia.org/wiki/Alan_Turing ; https://www.gov.uk/government/news/royal-pardon-for-ww2-code-breaker-dr-alan-turing",
+    "dessin": "possible",
+    "idee": "Le billet de 50 livres dessiné au pointillé, la bande de chiffres binaires qui donne la date de naissance s'allumant chiffre par chiffre."
+  },
+  {
+    "id": "c0135ce9-1b0c-4886-b04f-c39bc31ba636",
+    "brouillon": "fiertes-07",
+    "theme": "cg-litterature",
+    "question": "Quelle poétesse grecque, qui vivait sur l'île de Lesbos vers 600 av. J.-C., a chanté l'amour, notamment entre femmes, dans des poèmes dont il ne reste surtout que des fragments ?",
+    "choices": [
+      "Sappho",
+      "Corinne",
+      "Érinna",
+      "Praxilla"
+    ],
+    "answer": "Sappho",
+    "choiceNotes": {
+      "Corinne": "Corinne était une poétesse de Tanagra, en Béotie, sur le continent grec, et non de Lesbos.",
+      "Érinna": "Érinna, connue pour son poème « La Quenouille », venait de la petite île de Télos, dans le Dodécanèse.",
+      "Praxilla": "Praxilla était une poétesse de Sicyone, dans le Péloponnèse, au Ve siècle av. J.-C., bien après l'époque de Lesbos."
+    },
+    "explanation": "Les Anciens connaissaient neuf livres de ses poèmes, classés par les philologues d'Alexandrie ; ils nous sont parvenus en lambeaux, cités par d'autres auteurs ou retrouvés sur des papyrus, et seule l'Ode à Aphrodite est complète. Une épigramme longtemps attribuée à Platon fait de Sappho « la dixième Muse ».\n\nSource : https://fr.wikipedia.org/wiki/Sappho ; https://www.universalis.fr/encyclopedie/sappho/",
+    "mnemonic": "SAPPHO a donné « saphique », et son île, LESBOS, le mot « lesbienne ».",
+    "difficulty": "facile",
+    "factCheckNote": "Lesbos (Mytilène ou Érésos selon les sources), l'époque (fin VIIe-début VIe siècle av. J.-C., exil vers 600), les poèmes d'amour adressés à des femmes, les neuf livres et l'état fragmentaire confirmés par Wikipédia en français et par l'Encyclopædia Universalis. Les neuf livres viennent de la Souda, classés par les philologues d'Alexandrie selon Wikipédia : l'explication ne dit plus « rangés par les savants d'Alexandrie en neuf livres » mais « les Anciens connaissaient neuf livres… classés par les philologues d'Alexandrie ». L'épigramme de la « dixième Muse » : Universalis l'attribue à Platon, Wikipédia juge l'attribution probablement erronée, d'où « longtemps attribuée ». Ajouté : l'Ode à Aphrodite, seul poème complet. Les mots « saphique » et « lesbienne » tirés de Sappho et de Lesbos sont confirmés par Wikipédia.\nSource : https://fr.wikipedia.org/wiki/Sappho ; https://www.universalis.fr/encyclopedie/sappho/",
+    "dessin": "possible",
+    "idee": "L'île de Lesbos au pointillé dans la mer Égée, un papyrus déchiré dont les fragments se rapprochent sans jamais se rejoindre."
+  },
+  {
+    "id": "619274d7-85dd-4191-a59e-a3e21dfbfa43",
+    "brouillon": "fiertes-08",
+    "theme": "cg-histoire",
+    "question": "Quelle militante new-yorkaise, qui a pris part aux émeutes de Stonewall, a fondé en 1970 avec Sylvia Rivera l'association STAR, venant en aide aux jeunes trans à la rue ?",
+    "choices": [
+      "Marsha P. Johnson",
+      "Stormé DeLarverie",
+      "Miss Major Griffin-Gracy",
+      "Christine Jorgensen"
+    ],
+    "answer": "Marsha P. Johnson",
+    "choiceNotes": {
+      "Stormé DeLarverie": "L'altercation de Stormé DeLarverie avec la police passe, pour beaucoup de témoins, pour l'étincelle de Stonewall, mais STAR n'en est pas issue.",
+      "Miss Major Griffin-Gracy": "Miss Major Griffin-Gracy, autre vétérane de Stonewall, a dirigé plus tard en Californie une association de justice pour les personnes trans, le TGIJP.",
+      "Christine Jorgensen": "Christine Jorgensen a fait la une des journaux américains en 1952 avec sa transition, opérée au Danemark, bien avant Stonewall."
+    },
+    "explanation": "STAR ouvre, de novembre 1970 à juillet 1971, une « STAR House » dans un immeuble délabré de l'East Village pour héberger ces jeunes. Depuis le 24 août 2020, jour qui aurait été ses 75 ans, un parc d'État de Brooklyn porte le nom de Marsha P. Johnson : le premier de l'État de New York à honorer une personne LGBT.\n\nSource : https://fr.wikipedia.org/wiki/Marsha_P._Johnson ; https://www.nyclgbtsites.org/site/marsha-p-johnson-state-park/",
+    "mnemonic": "Le « P. » de Marsha P. JOHNSON ? « Pay it no mind » : n'y faites pas attention.",
+    "difficulty": "expert",
+    "factCheckNote": "Fondation de STAR en 1970 avec Sylvia Rivera, la maison pour jeunes trans à la rue, la participation aux émeutes et le parc renommé en 2020 confirmés par Wikipédia en français et par NYC LGBT Historic Sites ; « Pay it no mind » confirmé par Wikipédia et par le National Women's History Museum (https://womenshistory.org/education-resources/biographies/marsha-p-johnson). « Présente lors des émeutes » devient « a pris part aux émeutes » : Marsha P. Johnson disait être arrivée vers 2 h, l'émeute commencée, et NYC LGBT Historic Sites précise que Marsha P. Johnson n'était pas au bar lors du raid initial. La STAR House (213 East 2nd Street, East Village, novembre 1970-juillet 1971) et la date du 24 août 2020 viennent de NYC LGBT Historic Sites. L'anecdote du juge, attestée par la seule Wikipédia, est retirée ; le « P. » passe en astuce. Énoncé raccourci, explication sans pronom.\nSource : https://fr.wikipedia.org/wiki/Marsha_P._Johnson ; https://www.nyclgbtsites.org/site/marsha-p-johnson-state-park/",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "7f2fd6a6-b084-4efe-b47e-b0a5810cec9c",
+    "brouillon": "fiertes-09",
+    "theme": "cg-histoire",
+    "question": "Qui est devenu en 1977 le premier élu ouvertement gay de Californie, au conseil des superviseurs de San Francisco, avant d'être assassiné l'année suivante ?",
+    "choices": [
+      "Harvey Milk",
+      "Cleve Jones",
+      "Bayard Rustin",
+      "Larry Kramer"
+    ],
+    "answer": "Harvey Milk",
+    "choiceNotes": {
+      "Cleve Jones": "Cleve Jones, proche collaborateur de Harvey Milk, n'a jamais siégé au conseil, mais a lancé en 1985 l'idée du patchwork en mémoire des morts du sida.",
+      "Bayard Rustin": "Bayard Rustin, militant des droits civiques, est connu pour avoir organisé la marche sur Washington de 1963, pas pour un mandat électif.",
+      "Larry Kramer": "Larry Kramer, écrivain new-yorkais, a cofondé Act Up en 1987 pour la lutte contre le sida, sans jamais avoir été élu."
+    },
+    "explanation": "Le 27 novembre 1978, à l'hôtel de ville, Dan White, un ancien superviseur, tue le maire George Moscone puis Harvey Milk. Élu en novembre 1977 pour représenter le quartier du Castro, Harvey Milk n'aura siégé que onze mois.\n\nSource : https://fr.wikipedia.org/wiki/Harvey_Milk ; https://www.history.com/this-day-in-history/january-9/harvey-milk-first-openly-gay-person-elected-in-california",
+    "mnemonic": "Le film de Gus Van Sant porte son nom, « Harvey MILK », et a valu un Oscar à Sean Penn.",
+    "difficulty": "moyen",
+    "factCheckNote": "Élection de novembre 1977 au conseil des superviseurs de San Francisco, « premier élu ouvertement gay de l'histoire de la Californie », assassinat du 27 novembre 1978 avec le maire George Moscone par l'ancien superviseur Dan White confirmés par Wikipédia en français et par History.com (prise de fonction le 9 janvier 1978, quartier du Castro). Gardé « de Californie » : d'autres élus ouvertement homosexuels l'avaient précédé ailleurs aux États-Unis. Le film de Gus Van Sant et l'Oscar du meilleur acteur de Sean Penn sont confirmés par Wikipédia et par History.com (https://www.history.com/topics/lgbtq/harvey-milk) ; passés de l'explication à l'astuce, et l'année 2009 retirée. Explication réécrite sans pronom. Cleve Jones et le patchwork de 1985 vérifiés sur le site de l'AIDS Memorial (https://www.aidsmemorial.org/quilt-history).\nSource : https://fr.wikipedia.org/wiki/Harvey_Milk ; https://www.history.com/this-day-in-history/january-9/harvey-milk-first-openly-gay-person-elected-in-california",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "ca8b40f1-6488-472f-b3a3-9afaa7a71f81",
+    "brouillon": "fiertes-10",
+    "theme": "cg-histoire",
+    "question": "Quel médecin allemand a fondé à Berlin, en 1919, l'Institut de sexologie, pillé par les nazis en mai 1933 avant que sa bibliothèque ne soit brûlée en place publique ?",
+    "choices": [
+      "Magnus Hirschfeld",
+      "Richard von Krafft-Ebing",
+      "Wilhelm Reich",
+      "Sigmund Freud"
+    ],
+    "answer": "Magnus Hirschfeld",
+    "choiceNotes": {
+      "Richard von Krafft-Ebing": "Richard von Krafft-Ebing, auteur de « Psychopathia sexualis » en 1886, est mort en 1902, bien avant 1919.",
+      "Wilhelm Reich": "Wilhelm Reich, psychanalyste autrichien, est connu pour « La Fonction de l'orgasme » et sa théorie de l'orgone, pas pour cet institut.",
+      "Sigmund Freud": "Sigmund Freud, fondateur de la psychanalyse, a exercé toute sa carrière à Vienne avant de s'exiler à Londres en 1938."
+    },
+    "explanation": "Dès 1897, Magnus Hirschfeld avait cofondé le Comité scientifique humanitaire, qui réclamait l'abrogation du paragraphe 175, l'article punissant l'homosexualité masculine en Allemagne. À l'étranger en mai 1933, Magnus Hirschfeld voit la destruction de l'Institut aux actualités, dans un cinéma parisien, et meurt en exil à Nice en 1935.\n\nSource : https://fr.wikipedia.org/wiki/Institut_de_sexologie ; https://daily.jstor.org/90-years-on-the-destruction-of-the-institute-of-sexual-science",
+    "mnemonic": "HIRSCHFELD, « champ du cerf » en allemand : un cerf qui ne revint jamais à Berlin après 1933.",
+    "difficulty": "expert",
+    "factCheckNote": "Ouverture de l'Institut en 1919 (le 6 juillet selon Wikipédia), pillage du 6 mai 1933, autodafé de la bibliothèque le 10 mai sur l'Opernplatz, Comité scientifique humanitaire de 1897 et paragraphe 175 confirmés par Wikipédia en français et JSTOR Daily (qui ne date pas l'autodafé ; le 10 mai l'est aussi par le Holocaust Memorial Day Trust, https://hmd.org.uk/?p=11683). Wikipédia nomme aussi Arthur Kronfeld et Friedrich Wertheim parmi les fondateurs ; aucun n'est proposé, la réponse reste unique. La « tournée à l'étranger » ne se confirme pas : Wikipédia dit « en congrès à l'étranger », JSTOR Daily et le HMD Trust le montrent à Paris, voyant la destruction au cinéma ; l'explication le dit ainsi. La mort à Nice en 1935 vient de Wikipédia (le HMD Trust dit Paris, à tort selon Wikipédia). Explication sans pronom.\nSource : https://fr.wikipedia.org/wiki/Institut_de_sexologie ; https://daily.jstor.org/90-years-on-the-destruction-of-the-institute-of-sexual-science",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "7a25b818-5021-4983-b3dc-301d6c8cde3c",
+    "brouillon": "fiertes-11",
+    "theme": "cg-histoire",
+    "question": "Quelle militante américaine a créé en 1999 le drapeau des fiertés trans, aux bandes bleu clair, rose et blanche ?",
+    "choices": [
+      "Monica Helms",
+      "Christine Jorgensen",
+      "Sylvia Rivera",
+      "Janet Mock"
+    ],
+    "answer": "Monica Helms",
+    "choiceNotes": {
+      "Christine Jorgensen": "Christine Jorgensen, rendue célèbre en 1952 par son opération au Danemark, est morte en 1989, dix ans avant ce drapeau.",
+      "Sylvia Rivera": "Sylvia Rivera est connue pour avoir fondé en 1970, avec Marsha P. Johnson, le groupe d'entraide STAR à New York.",
+      "Janet Mock": "Janet Mock, née en 1983, est connue pour ses mémoires Redefining Realness (2014) et pour la série Pose."
+    },
+    "explanation": "Les bandes se suivent bleu clair, rose, blanc, rose, bleu clair : le drapeau reste le même à l'envers, pour dire qu'il n'y a pas de mauvaise façon de faire son chemin. Le blanc, au centre, représente notamment les personnes de genre neutre. Monica Helms a donné l'original au musée national d'histoire américaine, de la Smithsonian, le 19 août 2014.\n\nSource : https://fr.wikipedia.org/wiki/Monica_Helms ; https://roughdraftatlanta.com/2014/08/19/atlanta-transgender-activist-donates-flag-smithsonian/",
+    "mnemonic": "HELMS : « helm », c'est la barre d'un navire — elle a servi sur deux sous-marins.",
+    "difficulty": "expert",
+    "factCheckNote": "Vérifié sur Wikipédia (création en 1999 par Monica Helms, première sortie à la marche des fiertés de Phoenix en 2000, service sur deux sous-marins de l'US Navy jusqu'en 1978 — l'USS Francis Scott Key et l'USS Flasher selon la page anglaise) et sur Rough Draft Atlanta du 19 août 2014 (don de l'original à la Smithsonian ce jour-là, drapeau identique à l'envers, blanc pour les personnes de genre neutre ou en questionnement). Le sens donné au blanc varie selon les sources : seul « genre neutre », commun aux deux, est gardé. Notes des mauvaises propositions vérifiées sur les pages Wikipédia de Christine Jorgensen (morte le 3 mai 1989), Sylvia Rivera (STAR en 1970) et Janet Mock (née en 1983).\nSource : https://fr.wikipedia.org/wiki/Monica_Helms ; https://roughdraftatlanta.com/2014/08/19/atlanta-transgender-activist-donates-flag-smithsonian/",
+    "dessin": "possible",
+    "idee": "Les cinq bandes du drapeau, qui pivote d'un demi-tour et reste identique."
+  },
+  {
+    "id": "067b0f7c-e063-473b-a17d-ea0c451edc7f",
+    "brouillon": "fiertes-12",
+    "theme": "cg-histoire",
+    "question": "Quel événement la Journée mondiale contre l'homophobie et la transphobie rappelle-t-elle, chaque 17 mai ?",
+    "choices": [
+      "Le retrait de l'homosexualité des maladies mentales",
+      "Le début des émeutes de Stonewall, à New York",
+      "Le premier mariage de même sexe, aux Pays-Bas",
+      "La naissance du militant Harvey Milk, élu à San Francisco"
+    ],
+    "answer": "Le retrait de l'homosexualité des maladies mentales",
+    "choiceNotes": {
+      "Le début des émeutes de Stonewall, à New York": "Les émeutes de Stonewall ont commencé dans la nuit du 28 juin 1969, au Stonewall Inn de Greenwich Village.",
+      "Le premier mariage de même sexe, aux Pays-Bas": "Les Pays-Bas, premier pays à ouvrir le mariage aux couples de même sexe, l'ont fait le 1er avril 2001.",
+      "La naissance du militant Harvey Milk, élu à San Francisco": "Harvey Milk, élu en 1977 au conseil des superviseurs de San Francisco, est né le 22 mai 1930."
+    },
+    "explanation": "Le 17 mai 1990, l'OMS cesse de classer l'homosexualité parmi les maladies mentales, avec la dixième révision de sa Classification internationale des maladies, adoptée ce mois-là. La journée, née à l'initiative du militant français Louis-Georges Tin, a eu lieu pour la première fois dans le monde le 17 mai 2005, quinze ans jour pour jour après.\n\nSource : https://fr.wikipedia.org/wiki/Journée_mondiale_contre_l'homophobie,_la_transphobie_et_la_biphobie ; https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/journee-internationale-de-lutte-contre-les-lgbtphobies",
+    "mnemonic": "Le 17 mai fête un coup de gomme : celui de l'OMS sur l'homosexualité, en 1990.",
+    "difficulty": "moyen",
+    "factCheckNote": "Vérifié sur Wikipédia (date choisie à l'initiative de Louis-Georges Tin pour le 17 mai 1990, première édition internationale le 17 mai 2005) et sur le site du ministère des Affaires étrangères (le 17 mai 1990, l'homosexualité est retirée de la liste des maladies mentales de l'OMS). L'adoption de la CIM-10 en mai 1990 est confirmée par la page Wikipédia de la CIM, qui ne donne pas le jour : l'explication ne dit donc pas « adoptée le 17 mai ». Énoncé reformulé et propositions raccourcies entre 45 et 57 caractères, de longueurs voisines, la bonne n'étant plus la plus longue. Mauvaises propositions vérifiées sur Wikipédia : Stonewall le 28 juin 1969, mariage néerlandais le 1er avril 2001, Harvey Milk né le 22 mai 1930.\nSource : https://fr.wikipedia.org/wiki/Journée_mondiale_contre_l'homophobie,_la_transphobie_et_la_biphobie ; https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/journee-internationale-de-lutte-contre-les-lgbtphobies",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "f4c7024c-3f82-4474-9875-81c529e7c7c0",
+    "brouillon": "fiertes-13",
+    "theme": "cg-psychologie",
+    "question": "Depuis quelle révision de sa Classification internationale des maladies l'OMS ne range-t-elle plus la transidentité parmi les troubles mentaux ?",
+    "choices": [
+      "La CIM-11",
+      "La CIM-10",
+      "La CIM-9",
+      "Le DSM-5"
+    ],
+    "answer": "La CIM-11",
+    "choiceNotes": {
+      "La CIM-10": "Adoptée en 1990, la CIM-10 rangeait encore le « transsexualisme » dans son chapitre des troubles mentaux.",
+      "La CIM-9": "La CIM-9 a précédé la CIM-10, qui classait elle-même encore le « transsexualisme » parmi les troubles mentaux.",
+      "Le DSM-5": "Le DSM-5 n'est pas une révision de la CIM : c'est le manuel de l'Association américaine de psychiatrie, paru en 2013."
+    },
+    "explanation": "Adoptée en mai 2019 et en vigueur depuis le 1er janvier 2022, la CIM-11 parle d'« incongruence de genre » et la range dans un nouveau chapitre consacré à la santé sexuelle. Elle remplace le « transsexualisme » de la CIM-10, qui figurait au chapitre des troubles mentaux et du comportement.\n\nSource : https://fr.wikipedia.org/wiki/Dysphorie_de_genre ; https://www.who.int/standards/classifications/frequently-asked-questions/gender-incongruence-and-transgender-health-in-the-icd",
+    "mnemonic": "L'homosexualité est sortie avec la CIM-10 ; pour la transidentité, il a fallu la révision suivante.",
+    "difficulty": "moyen",
+    "factCheckNote": "Vérifié sur Wikipédia (incongruence de genre classée parmi les affections liées à la santé sexuelle ; DSM-5 de 2013) et sur la foire aux questions de l'OMS (sortie du chapitre des troubles mentaux, remplacement du « transsexualisme » de la CIM-10). Dates contrôlées à part : adoption en mai 2019 et entrée en vigueur le 1er janvier 2022, sur le communiqué de l'OMS du 25 mai 2019 et la page Wikipédia de la CIM. Le décret français de février 2010, cité par la proposition, n'a pas pu être confirmé par une seconde source et a été retiré de l'explication.\nSource : https://fr.wikipedia.org/wiki/Dysphorie_de_genre ; https://www.who.int/standards/classifications/frequently-asked-questions/gender-incongruence-and-transgender-health-in-the-icd",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "27307ca8-cd30-4048-abb9-a44c44c91326",
+    "brouillon": "fiertes-14",
+    "theme": "cg-litterature",
+    "question": "Quel roman de Virginia Woolf, paru en 1928, suit sur plus de trois siècles un personnage qui se réveille un jour femme, après avoir vécu en homme ?",
+    "choices": [
+      "Orlando",
+      "Mrs Dalloway",
+      "Les Vagues",
+      "Vers le phare"
+    ],
+    "answer": "Orlando",
+    "choiceNotes": {
+      "Mrs Dalloway": "Mrs Dalloway, paru en 1925, raconte une seule journée de la vie d'une femme de la haute société anglaise.",
+      "Les Vagues": "Les Vagues ne paraît qu'en 1931, trois ans après Orlando.",
+      "Vers le phare": "Vers le phare (To the Lighthouse) paraît en 1927, l'année qui précède Orlando."
+    },
+    "explanation": "Le livre est dédié à la poétesse Vita Sackville-West, avec qui Virginia Woolf a vécu une histoire d'amour, et trois photographies d'elle illustrent l'édition originale. Nigel Nicolson, le fils de Vita, y a vu « la plus longue et la plus charmante lettre d'amour de la littérature ».\n\nSource : https://fr.wikipedia.org/wiki/Orlando_(roman) ; https://www.smith.edu/libraries/libs/rarebook/exhibitions/penandpress/case11a.htm",
+    "mnemonic": "Au cinéma, en 1992, Tilda Swinton prête un seul visage aux deux vies d'Orlando.",
+    "difficulty": "moyen",
+    "factCheckNote": "Vérifié sur Wikipédia (parution en 1928, dédicace à Vita Sackville-West, récit de la fin du XVIe siècle à 1928, réveil en femme, formule de Nigel Nicolson) et sur la page d'exposition de la bibliothèque du Smith College (1928, dédicace, « trois photographies de Vita illustrent le texte »). La citation de Nicolson est rendue d'après l'anglais de Portrait of a Marriage (1973), cité par le NCGS Journal ; la formule de la proposition (« de l'histoire ») était celle de Wikipédia. Dates des autres romans sur la page Wikipédia de Virginia Woolf ; le film de Sally Potter avec Tilda Swinton (1992), confirmé par le BFI, porte l'astuce.\nSource : https://fr.wikipedia.org/wiki/Orlando_(roman) ; https://www.smith.edu/libraries/libs/rarebook/exhibitions/penandpress/case11a.htm",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "02aa4de1-aa45-4dff-949b-286ed6c0109d",
+    "brouillon": "fiertes-15",
+    "theme": "cg-sport",
+    "question": "Quelle joueuse de tennis a battu Bobby Riggs en 1973, lors d'un match surnommé « la bataille des sexes » ?",
+    "choices": [
+      "Billie Jean King",
+      "Margaret Court",
+      "Chris Evert",
+      "Martina Navrátilová"
+    ],
+    "answer": "Billie Jean King",
+    "choiceNotes": {
+      "Margaret Court": "Margaret Court a au contraire perdu contre Riggs le 13 mai 1973 (6-2, 6-1), quatre mois avant ce match.",
+      "Chris Evert": "En 1973, Riggs n'a affronté que deux joueuses, Margaret Court puis Billie Jean King.",
+      "Martina Navrátilová": "Martina Navrátilová a perdu sa propre « bataille », en 1992 à Las Vegas, contre Jimmy Connors."
+    },
+    "explanation": "Riggs, ancien champion âgé de 55 ans, avait battu Margaret Court en mai ; Billie Jean King l'emporte 6-4, 6-3, 6-3 le 20 septembre 1973, à l'Astrodome de Houston. Elle a fondé la WTA, dont elle a été la première présidente, et a reçu en 2009 la médaille présidentielle de la Liberté, notamment pour son engagement pour les droits des femmes et des personnes LGBT.\n\nSource : https://fr.wikipedia.org/wiki/Bataille_des_sexes_(tennis) ; https://prologue.blogs.archives.gov/2023/06/21/looking-beyond-the-battle-of-the-sexes",
+    "mnemonic": "Le KING de la bataille des sexes, en 1973, c'était une reine.",
+    "difficulty": "facile",
+    "factCheckNote": "Vérifié sur Wikipédia (20 septembre 1973, Astrodome de Houston, 6-4, 6-3, 6-3, Riggs âgé de 55 ans, Court battue le 13 mai 1973, Connors contre Navrátilová le 25 septembre 1992) et sur le blog des Archives nationales américaines (date, lieu, âge de Riggs, victoire préalable sur Court, première présidence de la WTA, médaille de la Liberté remise par Barack Obama le 12 août 2009 pour son engagement envers les femmes et les personnes LGBTQ+). « Ancien numéro un mondial » est devenu « ancien champion », seul titre que portent les deux sources ; la fondation de la WTA en 1973 n'est donnée que par Wikipédia et n'est plus datée.\nSource : https://fr.wikipedia.org/wiki/Bataille_des_sexes_(tennis) ; https://prologue.blogs.archives.gov/2023/06/21/looking-beyond-the-battle-of-the-sexes",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "2beb2438-3f36-4f86-80af-1cc9c4b49fae",
+    "brouillon": "fiertes-16",
+    "theme": "cg-physique",
+    "question": "Quelle astronaute est devenue en 1983 la première Américaine à voler dans l'espace ?",
+    "choices": [
+      "Sally Ride",
+      "Judith Resnik",
+      "Eileen Collins",
+      "Mae Jemison"
+    ],
+    "answer": "Sally Ride",
+    "choiceNotes": {
+      "Judith Resnik": "Deuxième Américaine dans l'espace, en 1984 à bord de Discovery ; Judith Resnik meurt dans l'explosion de Challenger en 1986.",
+      "Eileen Collins": "Première femme pilote de navette, en 1995 (STS-63), puis première commandante d'une mission, en 1999 (STS-93).",
+      "Mae Jemison": "Première Afro-Américaine dans l'espace, neuf ans plus tard : en septembre 1992, à bord d'Endeavour (STS-47)."
+    },
+    "explanation": "Docteure en physique, Sally Ride vole le 18 juin 1983 à bord de la navette Challenger (mission STS-7), vingt ans après la Soviétique Valentina Terechkova, première femme dans l'espace. À sa mort, en 2012, c'est sa nécrologie qui fait connaître au public ses 27 ans de vie commune avec Tam O'Shaughnessy, sa compagne depuis 1985.\n\nSource : https://fr.wikipedia.org/wiki/Sally_Ride ; https://physicstoday.aip.org/obituaries/obituary-of-sally-ride-1951-2012",
+    "mnemonic": "RIDE veut dire « faire un tour » en anglais : celui de la Terre, à bord de Challenger.",
+    "difficulty": "moyen",
+    "factCheckNote": "Wikipédia : Sally Ride, docteure en physique (1978), vole en juin 1983 sur Challenger (STS-7), « première Américaine et troisième femme à voler dans l'espace » ; morte le 23 juillet 2012 ; la nécrologie rend publique une relation de 27 ans avec Tam O'Shaughnessy. Physics Today (AIP) confirme le vol, le doctorat et « From 1985 until her death, Ride's partner was Tam E. O'Shaughnessy ». Les trois pièges vérifiés (Resnik 1984 puis Challenger 1986, Collins pilote en 1995 et commandante en 1999, Jemison 1992). Changé : « sa nécrologie rend publique » devient « fait connaître au public » (la sœur de Sally Ride a dit que la relation n'était pas cachée aux proches), la mention « ancienne joueuse de tennis et écrivaine » est retirée (une seule source), la date du vol est ajoutée.\nSource : https://fr.wikipedia.org/wiki/Sally_Ride ; https://physicstoday.aip.org/obituaries/obituary-of-sally-ride-1951-2012",
+    "dessin": "possible",
+    "idee": "La navette Challenger fait le tour d'une Terre en pointillé, la trace de son orbite s'allumant derrière elle comme un tour de manège."
+  },
+  {
+    "id": "f0267aa9-14cd-4c3e-a7b8-a001247c2e8e",
+    "brouillon": "fiertes-17",
+    "theme": "cg-litterature",
+    "question": "Quel écrivain afro-américain a publié en 1956 « La Chambre de Giovanni », roman d'un amour entre deux hommes à Paris ?",
+    "choices": [
+      "James Baldwin",
+      "Richard Wright",
+      "Ralph Ellison",
+      "Langston Hughes"
+    ],
+    "answer": "James Baldwin",
+    "choiceNotes": {
+      "Richard Wright": "Auteur d'« Un enfant du pays » (Native Son, 1940) ; Richard Wright vit aussi à Paris après la guerre, mais n'a pas écrit ce roman.",
+      "Ralph Ellison": "Auteur d'« Homme invisible, pour qui chantes-tu ? » (1952), couronné du National Book Award en 1953.",
+      "Langston Hughes": "Poète de la Renaissance de Harlem, connu pour « The Weary Blues » (1926), et non romancier de Paris."
+    },
+    "explanation": "James Baldwin débarque à Paris le 11 novembre 1948, à 24 ans, las des discriminations raciales aux États-Unis ; Richard Wright, qui avait recommandé son premier manuscrit à ses éditeurs, y vit déjà. L'écrivain passe ensuite une grande partie de sa vie en France, et meurt à Saint-Paul-de-Vence le 1er décembre 1987.\n\nSource : https://fr.wikipedia.org/wiki/James_Baldwin_(écrivain) ; https://www.paris.fr/pages/sur-les-traces-de-l-ecrivain-james-baldwin-a-paris-26658",
+    "mnemonic": "Baldwin a la Chambre, Ellison l'Homme invisible, Wright l'Enfant du pays.",
+    "difficulty": "moyen",
+    "factCheckNote": "Wikipédia (La Chambre de Giovanni ; James Baldwin) : roman de 1956, David, Américain à Paris, entre Giovanni et sa fiancée Hella ; Baldwin quitte les États-Unis à 24 ans, frustré par les discriminations, et meurt le 1er décembre 1987 à Saint-Paul-de-Vence. Le site de la Ville de Paris donne l'arrivée le 11 novembre 1948 et fait de La Chambre de Giovanni « son grand livre parisien ». Wikipédia en anglais : rencontre de Wright fin 1945, qui pousse ses éditeurs à lire le premier manuscrit, et que Baldwin cesse ensuite de regarder comme un mentor. Changé : « dans le Paris des années 1950 » devient « à Paris » (la décennie de l'intrigue n'est pas donnée par les sources), « mentor » remplacé par le geste vérifié de Wright (Wikipédia en français donne le peintre Beauford Delaney comme mentor), date d'arrivée précisée, astuce ajoutée.\nSource : https://fr.wikipedia.org/wiki/La_Chambre_de_Giovanni ; https://www.paris.fr/pages/sur-les-traces-de-l-ecrivain-james-baldwin-a-paris-26658",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "5bdc06f9-2286-45c7-9cef-f76ca4fd8ca1",
+    "brouillon": "fiertes-18",
+    "theme": "cg-histoire",
+    "question": "Quelle association a coiffé d'un préservatif rose géant l'obélisque de la Concorde, à Paris, le 1er décembre 1993 ?",
+    "choices": [
+      "Act Up-Paris",
+      "Aides",
+      "Sidaction",
+      "Médecins du monde"
+    ],
+    "answer": "Act Up-Paris",
+    "choiceNotes": {
+      "Aides": "Fondée en 1984 par Daniel Defert après la mort de Michel Foucault, l'association Aides n'a pas mené cette action.",
+      "Sidaction": "N'existait pas encore : Ensemble contre le sida naît en février 1994, et sa première soirée télévisée a lieu le 7 avril 1994.",
+      "Médecins du monde": "ONG humanitaire née en 1980 autour de Bernard Kouchner, qui soigne sur le terrain et n'a pas mené cette action."
+    },
+    "explanation": "Créée le 9 juin 1989 sur le modèle d'Act Up New York, née deux ans plus tôt, Act Up-Paris multiplie les coups d'éclat contre l'indifférence face à l'épidémie ; celui de l'obélisque marque la sixième Journée mondiale de lutte contre le sida. Robin Campillo, militant au début des années 1990, en tire « 120 battements par minute », Grand Prix à Cannes en 2017.\n\nSource : https://fr.wikipedia.org/wiki/Act_Up-Paris ; https://mediaclip.ina.fr/en/cab93077669-aids-a-giant-condom-on-place-de-la-concorde.html",
+    "mnemonic": "ACT UP, sigle anglais d'« AIDS Coalition to Unleash Power » : agir, et fort.",
+    "difficulty": "moyen",
+    "factCheckNote": "Wikipédia : Act Up-Paris, créée le 9 juin 1989 par Didier Lestrade, Pascal Loubet et Luc Coulavin, sur le modèle américain né deux ans plus tôt ; « encapotage » de l'obélisque de la Concorde le 1er décembre 1993. L'INA (archive du 1er décembre 1993) : un préservatif géant en nylon rose, pour la sixième Journée mondiale de lutte contre le sida. Universalis : Robin Campillo milite à Act Up-Paris au début des années 1990 ; Grand Prix à Cannes 2017. Pièges : Aides fondée en 1984 par Daniel Defert (Livres Hebdo, OutHistory), Ensemble contre le sida créée le 17 février 1994 (dossier de presse de Sidaction), Médecins du monde fondée en 1980. Changé : « de lutte contre le sida » retiré de l'énoncé, où il écartait d'emblée Médecins du monde ; date mise dans l'énoncé, puisque les deux sources la portent.\nSource : https://fr.wikipedia.org/wiki/Act_Up-Paris ; https://mediaclip.ina.fr/en/cab93077669-aids-a-giant-condom-on-place-de-la-concorde.html",
+    "dessin": "possible",
+    "idee": "L'obélisque de la Concorde en pointillé se couvre de bas en haut d'une gaine rose, qui se gonfle et se dégonfle doucement."
+  },
+  {
+    "id": "bc41fc5e-d9fc-48b6-97db-dfa93e39a44f",
+    "brouillon": "fiertes-19",
+    "theme": "cg-philosophie",
+    "question": "Quel philosophe français a publié en 1976 « La Volonté de savoir », premier tome d'une « Histoire de la sexualité » ?",
+    "choices": [
+      "Michel Foucault",
+      "Gilles Deleuze",
+      "Roland Barthes",
+      "Guy Hocquenghem"
+    ],
+    "answer": "Michel Foucault",
+    "choiceNotes": {
+      "Gilles Deleuze": "Coauteur avec Félix Guattari de « L'Anti-Œdipe » (1972), critique de la psychanalyse, sans « Histoire de la sexualité ».",
+      "Roland Barthes": "Sémiologue, auteur de « Mythologies » (1957) et des « Fragments d'un discours amoureux » (1977), pas de cette histoire.",
+      "Guy Hocquenghem": "Figure du FHAR, auteur du « Désir homosexuel » en 1972, quatre ans avant ce livre."
+    },
+    "explanation": "Michel Foucault y soutient que le XIXe siècle a fait de l'homosexuel un type de personne, là où l'on ne condamnait auparavant que des actes : « Le sodomite était un relaps, l'homosexuel est maintenant une espèce. » Après sa mort, en juin 1984, son compagnon Daniel Defert fonde l'association Aides.\n\nSource : https://fr.wikipedia.org/wiki/Histoire_de_la_sexualité ; https://www.college-de-france.fr/sites/default/files/media/document/2025-06/Michel%20Foucault%20%E2%80%93%20Bibliographie.pdf",
+    "mnemonic": "Un an après « Surveiller et punir », Foucault traque le pouvoir jusque dans le sexe.",
+    "difficulty": "moyen",
+    "factCheckNote": "Wikipédia : Histoire de la sexualité, quatre tomes de 1976 à 2018, le premier étant La Volonté de savoir (1976). La bibliographie du Collège de France donne « Histoire de la sexualité. I. La Volonté de savoir, Paris, Gallimard, 1976 », juste après Surveiller et punir (1975). Citation vérifiée : « Le sodomite était un relaps, l'homosexuel est maintenant une espèce » (p. 59 de l'édition de 1976, citée par plusieurs travaux universitaires). Wikipédia (Michel Foucault) : mort le 25 juin 1984, Daniel Defert compagnon depuis 1963 ; Aides fondée en 1984 par Defert (Livres Hebdo, OutHistory). Changé : « la médecine du XIXe siècle a fait de l'homosexualité une identité » devient « le XIXe siècle a fait de l'homosexuel un type de personne » (les sources parlent de discours, pas de la seule médecine), citation donnée en entier, astuce ajoutée ; niveau passé d'expert à moyen, le titre « Histoire de la sexualité » étant très associé à Foucault.\nSource : https://fr.wikipedia.org/wiki/Histoire_de_la_sexualité ; https://www.college-de-france.fr/sites/default/files/media/document/2025-06/Michel%20Foucault%20%E2%80%93%20Bibliographie.pdf",
+    "dessin": "non",
+    "idee": ""
+  },
+  {
+    "id": "8590ad86-dd3c-48b3-9965-77ee7d8a3e41",
+    "brouillon": "fiertes-20",
+    "theme": "cg-cinema",
+    "question": "Quel film de Barry Jenkins, sur un garçon noir et gay qui grandit à Miami, a reçu l'Oscar du meilleur film en 2017, après l'annonce erronée de « La La Land » ?",
+    "choices": [
+      "Moonlight",
+      "Fences",
+      "Les Figures de l'ombre",
+      "Manchester by the Sea"
+    ],
+    "answer": "Moonlight",
+    "choiceNotes": {
+      "Fences": "Film de Denzel Washington, nommé la même année ; Viola Davis y gagne l'Oscar du meilleur second rôle féminin.",
+      "Les Figures de l'ombre": "Film de Theodore Melfi sur des mathématiciennes noires de la NASA, nommé au meilleur film en 2017 sans le gagner.",
+      "Manchester by the Sea": "Film de Kenneth Lonergan, nommé la même année ; Casey Affleck y gagne l'Oscar du meilleur acteur."
+    },
+    "explanation": "Adapté de « In Moonlight Black Boys Look Blue », pièce de Tarell Alvin McCraney, le film suit Chiron à trois âges, joué par trois acteurs. L'erreur venait d'une enveloppe : Warren Beatty et Faye Dunaway avaient reçu celle de la meilleure actrice, Emma Stone pour « La La Land ». Mahershala Ali y devient le premier acteur musulman oscarisé.\n\nSource : https://fr.wikipedia.org/wiki/Moonlight_(film,_2016) ; https://www.aljazeera.com/amp/features/2017/2/27/moonlight-wins-best-picture-oscar-after-onstage-gaffe",
+    "mnemonic": "MOONLIGHT : le clair de lune a fini par éclipser la « City of Stars » de La La Land.",
+    "difficulty": "moyen",
+    "factCheckNote": "Wikipédia (Moonlight ; 89e cérémonie des Oscars) : Oscar du meilleur film le 26 février 2017, remis d'abord par erreur à La La Land après une confusion d'enveloppes ; adaptation d'In Moonlight Black Boys Look Blue de Tarell Alvin McCraney ; Chiron joué par Alex Hibbert, Ashton Sanders et Trevante Rhodes ; Mahershala Ali premier acteur musulman oscarisé ; Fences, Les Figures de l'ombre et Manchester by the Sea bien nommés au meilleur film. Al Jazeera confirme la victoire, la confusion, le sujet (un garçon afro-américain qui grandit gay dans un quartier pauvre de Miami) et Mahershala Ali. Changé : « premier film LGBT » et « premier au casting entièrement noir » à recevoir cet Oscar sont retirés (une seule source chacun, et formulations discutées), remplacés par l'origine de l'erreur ; « jeune homme » devient « garçon qui grandit », le film suivant Chiron de l'enfance à l'âge adulte ; astuce ajoutée.\nSource : https://fr.wikipedia.org/wiki/Moonlight_(film,_2016) ; https://www.aljazeera.com/amp/features/2017/2/27/moonlight-wins-best-picture-oscar-after-onstage-gaffe",
+    "dessin": "non",
+    "idee": ""
+  }
+]
