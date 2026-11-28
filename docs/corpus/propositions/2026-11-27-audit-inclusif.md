@@ -13,6 +13,16 @@ points 2 et 3 ; ce qu'on y a vu est signalé à part.
 de Debug › Corpus ou des lots d'astuces appliqués depuis ont pu changer un
 texte : relire chaque question dans Debug › Corpus avant de la corriger.
 
+**Appliqué le 28 novembre 2026.** Les corrections des sections 2, 3 et 4 —
+« à corriger d'abord » comme « de moindre priorité », 19 questions — ont été
+écrites dans la base de questions, par le chemin de Debug › Corpus (journal
+des retouches, signé `pierre`). Deux formulations ont changé en route : Pierre
+Curie a reçu « avec Marie Curie […] la moitié du prix » (Becquerel l'a aussi
+partagé avec elle), et Toulouse-Lautrec est présenté par l'affiche « Moulin
+Rouge – La Goulue » (Jules Chéret, l'une des propositions, a lui aussi fait
+une affiche du Moulin Rouge). Hamilton se promène « le long du Royal Canal »,
+le nom de son épouse n'ayant pas été vérifié.
+
 ## En bref
 
 | | |

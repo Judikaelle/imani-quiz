@@ -115,10 +115,33 @@ la vérification : statut `verified`, et une note qui commence par « Vérifiée
 à la main par … », la note d'avant gardée dessous. Un jeton en lecture seule
 couperait ces écritures, sans un mot.
 
-**Les nouvelles questions naissent toujours dans Hyphe**, qui les vérifie et
-leur donne leur niveau, puis les livre par une sauvegarde :
-`scripts/importer-questions.ts --ajouter` n'écrit que ce qui manque, et ne
-touche jamais à une question déjà là.
+**Les nouvelles questions naissent dans Tricky Quiz**, plus dans Hyphe
+(décision de Pierre, 28 novembre 2026). Chacune a, comme les autres :
+
+- quatre propositions, **la bonne d'abord**, de **60 caractères au plus**
+  chacune, et une bonne réponse qu'on **ne reconnaît pas à sa longueur** ;
+- une note par mauvaise proposition, qui dit pourquoi elle est fausse ;
+- une explication qui finit par **deux sources** —
+  `\n\nSource : <url> ; <url>` —, chaque fait vérifié contre les deux ;
+- une **astuce** (cent caractères, une phrase — voir
+  [`lib/corpus/ASTUCES.md`](lib/corpus/ASTUCES.md)), un **niveau**, et une
+  note de vérification qui dit ce qui a été contrôlé ;
+- **un dessin quand il aide** : un lot de `lib/dessins/lots/`, relié par
+  l'identifiant de la question.
+
+[`lib/corpus/nouvelles.ts`](lib/corpus/nouvelles.ts) le vérifie, et un lot
+qui y manque n'écrit rien. Les lots sont dans `lib/corpus/nouvelles/`, avec
+leurs identifiants fixés d'avance ; l'écriture se fait à la main, après une
+sauvegarde, comme les astuces :
+
+```bash
+npm run questions:ajouter -- lib/corpus/nouvelles/<lot>.json            # à blanc
+npm run sauvegarde
+npm run questions:ajouter -- lib/corpus/nouvelles/<lot>.json --ecrire
+```
+
+Une question entre « vérifiée », dans la fiche de son thème, et une question
+déjà là — même identifiant ou même énoncé — est laissée.
 
 **La base des parcours se migre toute seule, et c'est récent.** Elle est
 jetable, donc personne ne pense à elle : on change le schéma, on lance les
