@@ -9,10 +9,18 @@ import { compterUnEssai, CONNEXIONS_PAR_ADRESSE, CONNEXIONS_PAR_COMPTE, limiteAt
  * Sorti de l'action `login`, qui pose le cookie et redirige — deux gestes
  * qu'un test ne peut pas faire hors d'une requête. Ce qui décide est ici.
  */
-export type VerdictDeConnexion = { ok: true; compte: AuthUser } | { ok: false; erreur: string };
+export type VerdictDeConnexion = { ok: true; compte: AuthUser } | { ok: false; erreur: ErreurDeConnexion };
 
-export const TROP_D_ESSAIS = "Trop d'essais. Réessaie dans un quart d'heure.";
-export const IDENTIFIANTS_INCORRECTS = "Identifiant ou mot de passe incorrect.";
+/**
+ * Pourquoi la connexion est refusée : un code, que l'écran met en phrase dans
+ * la langue de la personne. Le serveur ne compose rien dans une seule langue.
+ */
+export type ErreurDeConnexion =
+  | "trop-d-essais"
+  | "identifiants-incorrects"
+  | "pseudo-manquant"
+  | "pseudo-imite-un-bot"
+  | "pseudo-d-un-compte";
 
 /**
  * Un mot de passe haché pour personne, contre lequel vérifier quand le compte
@@ -39,18 +47,18 @@ export async function verifierConnexion(
   ].filter((c) => c !== null);
 
   for (const { cle, limite } of cles) {
-    if (await limiteAtteinte(db, cle, limite, maintenant)) return { ok: false, erreur: TROP_D_ESSAIS };
+    if (await limiteAtteinte(db, cle, limite, maintenant)) return { ok: false, erreur: "trop-d-essais" };
   }
 
   const bon = verifyPassword(saisie.motDePasse, compte?.passwordHash ?? LEURRE) && compte !== undefined;
   if (!bon) {
     for (const { cle, limite } of cles) await compterUnEssai(db, cle, limite, maintenant);
-    return { ok: false, erreur: IDENTIFIANTS_INCORRECTS };
+    return { ok: false, erreur: "identifiants-incorrects" };
   }
 
   if (compte.username === DEMO_LOGIN_USERNAME) {
     const prenom = (saisie.prenom ?? "").trim();
-    if (!prenom) return { ok: false, erreur: "Choisis un pseudo à afficher." };
+    if (!prenom) return { ok: false, erreur: "pseudo-manquant" };
     const refus = prenomDeDemoRefuse(
       prenom,
       getAuthUsers().map((u) => u.username),

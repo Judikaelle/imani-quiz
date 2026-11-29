@@ -3,7 +3,7 @@ import { after, before, describe, it } from "node:test";
 import type { DrizzleDb } from "@/lib/db/client";
 import { tentative } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
-import { IDENTIFIANTS_INCORRECTS, TROP_D_ESSAIS, verifierConnexion } from "./connexion";
+import { verifierConnexion } from "./connexion";
 import { hashPassword } from "./session";
 
 /**
@@ -40,9 +40,9 @@ describe("verifierConnexion", () => {
     const adresse = "203.0.113.8";
     for (let i = 0; i < 10; i++) {
       const v = await verifierConnexion({ identifiant: "tony", motDePasse: `essai-${i}`, adresse });
-      assert.deepEqual(v, { ok: false, erreur: IDENTIFIANTS_INCORRECTS });
+      assert.deepEqual(v, { ok: false, erreur: "identifiants-incorrects" });
     }
-    assert.deepEqual(await verifierConnexion({ identifiant: "tony", motDePasse: BON, adresse }), { ok: false, erreur: TROP_D_ESSAIS });
+    assert.deepEqual(await verifierConnexion({ identifiant: "tony", motDePasse: BON, adresse }), { ok: false, erreur: "trop-d-essais" });
     // Une autre adresse n'est pas concernée.
     assert.equal((await verifierConnexion({ identifiant: "tony", motDePasse: BON, adresse: "198.51.100.1" })).ok, true);
   });
@@ -52,7 +52,7 @@ describe("verifierConnexion", () => {
     await viderLesTentatives();
     const adresse = "203.0.113.9";
     for (let i = 0; i < 10; i++) await verifierConnexion({ identifiant: `inconnu-${i}`, motDePasse: "x", adresse });
-    assert.deepEqual(await verifierConnexion({ identifiant: "pierre", motDePasse: BON, adresse }), { ok: false, erreur: TROP_D_ESSAIS });
+    assert.deepEqual(await verifierConnexion({ identifiant: "pierre", motDePasse: BON, adresse }), { ok: false, erreur: "trop-d-essais" });
   });
 
   it("bloque un compte nommé visé depuis beaucoup d'adresses", async () => {
@@ -62,7 +62,7 @@ describe("verifierConnexion", () => {
     }
     assert.deepEqual(await verifierConnexion({ identifiant: "pierre", motDePasse: BON, adresse: "192.0.2.200" }), {
       ok: false,
-      erreur: TROP_D_ESSAIS,
+      erreur: "trop-d-essais",
     });
   });
 
@@ -92,13 +92,18 @@ describe("le prénom d'un compte de démonstration", () => {
     await viderLesTentatives();
     for (const prenom of ["PIERRE", "Piérre", " tony "]) {
       const v = await verifierConnexion({ identifiant: "demo", motDePasse: BON, adresse: null, prenom });
-      assert.equal(v.ok, false, `« ${prenom} » est passé`);
+      assert.deepEqual(v, { ok: false, erreur: "pseudo-d-un-compte" }, `« ${prenom} » est passé`);
     }
+  });
+
+  it("doit être renseigné", async () => {
+    const v = await verifierConnexion({ identifiant: "demo", motDePasse: BON, adresse: null, prenom: "  " });
+    assert.deepEqual(v, { ok: false, erreur: "pseudo-manquant" });
   });
 
   it("ne peut pas imiter un bot", async () => {
     const v = await verifierConnexion({ identifiant: "demo", motDePasse: BON, adresse: null, prenom: "🤖 Bip" });
-    assert.equal(v.ok, false);
+    assert.deepEqual(v, { ok: false, erreur: "pseudo-imite-un-bot" });
   });
 
   it("reste libre sinon", async () => {
