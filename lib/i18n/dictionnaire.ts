@@ -1,0 +1,57 @@
+import { en } from "./en";
+import { type Dictionnaire, fr } from "./fr";
+import type { Langue } from "./langues";
+import type { Traduction } from "./types";
+
+type Arbre = { [cle: string]: unknown };
+
+const estArbre = (x: unknown): x is Arbre => typeof x === "object" && x !== null;
+
+/** Fusion profonde : une feuille absente de `t` garde celle de `ref`. */
+export function fusionner(ref: Dictionnaire, t: Traduction): Dictionnaire {
+  const fondre = (r: Arbre, tr: Arbre): Arbre => {
+    const sortie: Arbre = {};
+    for (const cle of Object.keys(r)) {
+      const v = r[cle];
+      const w = tr[cle];
+      sortie[cle] = estArbre(v) ? fondre(v, estArbre(w) ? w : {}) : w === undefined ? v : w;
+    }
+    return sortie;
+  };
+  return fondre(ref as Arbre, t as Arbre) as Dictionnaire;
+}
+
+const memoire = new Map<Langue, Dictionnaire>();
+
+const traductions: Record<Langue, Traduction | null> = { fr: null, en };
+
+export function dictionnaire(langue: Langue): Dictionnaire {
+  let d = memoire.get(langue);
+  if (!d) {
+    const t = traductions[langue];
+    d = t ? fusionner(fr, t) : fr;
+    memoire.set(langue, d);
+  }
+  return d;
+}
+
+/** Les chemins pointés des feuilles d'un arbre (une fonction est une feuille). */
+function feuilles(arbre: Arbre, prefixe = ""): string[] {
+  return Object.keys(arbre).flatMap((cle) => {
+    const v = arbre[cle];
+    const chemin = prefixe ? `${prefixe}.${cle}` : cle;
+    return estArbre(v) && typeof v !== "function" ? feuilles(v, chemin) : [chemin];
+  });
+}
+
+/** Ce que le français a et que `t` n'a pas : rendu en français, à traduire. */
+export function feuillesManquantes(t: Traduction): string[] {
+  const presentes = new Set(feuilles(t as Arbre));
+  return feuilles(fr as Arbre).filter((c) => !presentes.has(c));
+}
+
+/** Ce que `t` a et que le français n'a pas : une clé qui ne sert à rien. */
+export function feuillesOrphelines(t: Traduction): string[] {
+  const connues = new Set(feuilles(fr as Arbre));
+  return feuilles(t as Arbre).filter((c) => !connues.has(c));
+}
