@@ -56,19 +56,22 @@ function aplati(nom: string): string {
 }
 
 /**
- * Pourquoi ce prénom d'invité est refusé — null s'il est permis.
+ * Pourquoi ce prénom d'invité est refusé, en code — null s'il est permis.
  *
  * Un invité pouvait s'appeler « Pierre » : la grille et le classement
  * montraient alors deux Pierre, sans moyen de savoir lequel fait le jeu. Ou
  * « 🤖 Bip », et il passait pour un bot. `roster` est la liste des
  * identifiants du jeu ; « demo » lui-même n'y compte pas.
  */
-export function prenomDeDemoRefuse(prenom: string, roster: readonly string[]): string | null {
+export function prenomDeDemoRefuse(
+  prenom: string,
+  roster: readonly string[],
+): "pseudo-imite-un-bot" | "pseudo-d-un-compte" | null {
   // 🤖 était l'emoji des bots avant 👾 : les deux imitent un bot.
-  if (prenom.includes("🤖") || prenom.includes(EMOJI_BOT)) return "Ce pseudo imite un bot — choisis-en un autre.";
+  if (prenom.includes("🤖") || prenom.includes(EMOJI_BOT)) return "pseudo-imite-un-bot";
   const cherche = aplati(prenom.replace(/[|:]/g, ""));
   if (roster.some((u) => u !== DEMO_LOGIN_USERNAME && aplati(u) === cherche)) {
-    return "Ce pseudo est celui d'un compte du jeu — choisis-en un autre.";
+    return "pseudo-d-un-compte";
   }
   return null;
 }
