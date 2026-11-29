@@ -18,6 +18,7 @@ import { marquerJournalVu } from "@/lib/settings";
 const POUSSEURS: Pousseur[] = ["Tony", "Pierre"];
 const NATURES: ChangeKind[] = ["ajout", "changement", "correctif"];
 
+// Le journal reste en français, quelle que soit la langue de l'interface.
 const dateLongue = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 

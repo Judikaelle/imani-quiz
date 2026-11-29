@@ -1,3 +1,5 @@
+import { LOCALE_INTL, type Langue } from "@/lib/i18n/langues";
+
 /**
  * Les dates d'historique, dans le fuseau de qui les lit.
  *
@@ -13,6 +15,11 @@
 export const FUSEAU_DU_SERVEUR = "Europe/Paris";
 
 /** Sans `timeZone`, celui de la machine qui formate — le navigateur, côté client. */
-export function dateLisible(ms: number, options: Intl.DateTimeFormatOptions, timeZone?: string): string {
-  return new Date(ms).toLocaleString("fr-FR", timeZone ? { ...options, timeZone } : options);
+export function dateLisible(
+  ms: number,
+  options: Intl.DateTimeFormatOptions,
+  timeZone?: string,
+  langue: Langue = "fr",
+): string {
+  return new Date(ms).toLocaleString(LOCALE_INTL[langue], timeZone ? { ...options, timeZone } : options);
 }
