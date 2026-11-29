@@ -15,6 +15,8 @@ import { RapporteurErreurs } from "@/components/ui/rapporteur-erreurs";
 import { RouteAnnouncer } from "@/components/ui/route-announcer";
 import { CONTENU_ID } from "@/lib/nav/routes";
 import { Signature } from "@/components/ui/signature";
+import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
+import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { SystemBar } from "@/components/ui/system-bar";
 import "./globals.css";
 
@@ -51,21 +53,23 @@ const atkinson = Atkinson_Hyperlegible({
   preload: false,
 });
 
-export const metadata: Metadata = {
-  title: "Tricky Quiz",
-  description: "Duel de quiz en temps réel",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await traductions();
+  return { title: t.meta.titre, description: t.meta.description };
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const langue = await langueDeLaRequete();
   return (
     // `suppressHydrationWarning` : le script ci-dessous pose l'attribut de
     // l'animation d'arrivée avant l'hydratation, que le serveur ne connaît pas.
     <html
-      lang="fr"
+      lang={langue}
       className={`dark ${geistSans.variable} ${geistMono.variable} ${modak.variable} ${atkinson.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <FournisseurDeLangue langue={langue}>
         {/* L'animation d'arrivée choisie dans Options (lib/arrivee.ts), posée
             avant que la page ne s'affiche : sinon la première arrivée
             jouerait celle par défaut. */}
@@ -102,6 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id={CONTENU_ID} tabIndex={-1} className="flex min-h-full flex-1 flex-col outline-none">
           {children}
         </main>
+        </FournisseurDeLangue>
       </body>
     </html>
   );
