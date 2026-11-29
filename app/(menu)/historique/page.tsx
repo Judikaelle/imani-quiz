@@ -1,3 +1,5 @@
+import { nomDeMatiere } from "@/lib/i18n/matieres";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { ViewTransition } from "react";
 import { ListeDesParties } from "@/components/historique/liste-des-parties";
 import { isDemoUsername } from "@/lib/auth/demo";
@@ -21,6 +23,7 @@ export default async function HistoriquePage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts garantit déjà une session
 
+  const langue = await langueDeLaRequete();
   const [resultats, matchs, seances, themes] = await Promise.all([
     listerResultats(username),
     lireMatchsJoues(username),
@@ -29,7 +32,7 @@ export default async function HistoriquePage() {
     // Un compte de démonstration ne lit jamais le corpus, pas même la liste des matières.
     isDemoUsername(username) ? Promise.resolve([]) : listQuizThemes(),
   ]);
-  const nomDe = new Map(themes.map((t) => [t.slug, t.name]));
+  const nomDe = new Map(themes.map((t) => [t.slug, nomDeMatiere(t.slug, t.name, langue)]));
   const lignes = historiqueDe({ resultats, matchs, seances }, username, (theme) => libelleDesMatieres(theme, (slug) => nomDe.get(slug)));
 
   return (

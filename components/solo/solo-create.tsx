@@ -4,8 +4,10 @@ import { useState, useTransition } from "react";
 import { creerSeanceAction } from "@/app/solo/actions";
 import { Affiche, Ajustements, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
+import { useLangue } from "@/components/i18n/fournisseur-de-langue";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
+import { nomDeMatiere } from "@/lib/i18n/matieres";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { LECTURES, type LectureId, RYTHME_PAR_DEFAUT, TEMPS_DE_REPONSE, type TempsDeReponse } from "@/lib/solo/rythme";
@@ -30,6 +32,11 @@ import { AvisDEchec } from "@/components/ui/avis-d-echec";
  * arbitrer ici, une seule chose à faire, et elle dit ce qu'elle va lancer.
  */
 export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
+  const langue = useLangue();
+  const nomDeLaMatiere = (slug: string) => {
+    const t = themes.find((x) => x.slug === slug);
+    return t && nomDeMatiere(t.slug, t.name, langue);
+  };
   const [count, setCount] = useState(10);
   // Retenu par l'appareil (lib/settings.ts), et lu sans contredire le rendu serveur.
   const rythme = useReglage(readRythmeSolo, RYTHME_PAR_DEFAUT);
@@ -68,7 +75,7 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
           // Un réglage absent qu'on explique, sous la porte : pas une note de
           // bas de page.
           note={`Chaque question te laisse ${rythme.tempsDeReponse} secondes, une fois l’énoncé lu. La pause arrête le chrono.`}
-          resume={`${count} questions · ${rythme.tempsDeReponse} s · lecture ${lectureChoisie.label.toLowerCase()} · ${libelleDesMatieres(theme, (slug) => themes.find((t) => t.slug === slug)?.name)}`}
+          resume={`${count} questions · ${rythme.tempsDeReponse} s · lecture ${lectureChoisie.label.toLowerCase()} · ${libelleDesMatieres(theme, nomDeLaMatiere)}`}
           {...COULEURS_DES_MODES.entrainement}
           principal
           enCours={enCours}

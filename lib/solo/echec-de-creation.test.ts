@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { createElement } from "react";
+import { type ComponentProps, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
 import { SoloCreatePanel } from "@/components/solo/solo-create";
 import { PANNE_DE_CREATION, phraseDeLEchec, SEANCE_VIDE, SeanceVide, SESSION_EXPIREE } from "./echec-de-creation";
 
@@ -33,7 +34,9 @@ describe("l'échec de création d'une séance", () => {
     // Le <p> du message n'avait pas de rôle, et naissait avec son texte :
     // appuyer ne produisait rien d'audible, ni pour la panne, ni pour le
     // refus de quota des comptes de démonstration.
-    const html = renderToStaticMarkup(createElement(SoloCreatePanel, { themes: [] }));
+    const html = renderToStaticMarkup(
+      createElement(FournisseurDeLangue, { langue: "fr" } as ComponentProps<typeof FournisseurDeLangue>, createElement(SoloCreatePanel, { themes: [] })),
+    );
     assert.match(html, /<p role="alert"/);
   });
 });

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLangue } from "@/components/i18n/fournisseur-de-langue";
+import { nomDeMatiere } from "@/lib/i18n/matieres";
 import Link from "next/link";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -214,6 +216,11 @@ export function RoyalePlay({
   // partie d'avant retournent dans la pile de la barre plutôt que de couvrir
   // quelqu'un (components/stickers/planche.tsx).
   useEffect(() => prendreLesMarges(), []);
+  const langue = useLangue();
+  const nomDeLaMatiere = (slug: string) => {
+    const t = themes.find((x) => x.slug === slug);
+    return t && nomDeMatiere(t.slug, t.name, langue);
+  };
   const [source, setSource] = useState<SourceDeRoyale>(null);
   /**
    * La dernière résolution arrivée, et ce qu'on a vu à son arrivée.
@@ -686,7 +693,7 @@ export function RoyalePlay({
               matieres={
                 themes.length > 0
                   ? {
-                      resume: libelleDesMatieres(ecran.etat.theme, (slug) => themes.find((t) => t.slug === slug)?.name),
+                      resume: libelleDesMatieres(ecran.etat.theme, nomDeLaMatiere),
                       editeur: (
                         <MatieresPicker
                           themes={themes}

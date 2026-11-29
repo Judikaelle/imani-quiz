@@ -144,6 +144,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.90.0",
+    date: "2026-11-29",
+    pousseur: "Pierre",
+    title: "Le jeu parle anglais",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Le jeu parle anglais**&nbsp;: la langue se choisit dans Options › Affichage et à la connexion. Par défaut, c’est celle du navigateur, et l’anglais si elle n’est pas connue. Les noms des matières sont déjà traduits&nbsp;; le reste de l’interface le sera au fil des prochaines versions, et les questions restent en français pour l’instant.",
+      },
+    ],
+  },
+  {
     version: "0.89.14",
     date: "2026-11-28",
     heure: "13:12",

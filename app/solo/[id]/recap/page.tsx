@@ -1,3 +1,5 @@
+import { nomDeMatiere } from "@/lib/i18n/matieres";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,11 +30,12 @@ export default async function RecapPage({ params }: { params: Promise<{ id: stri
 
   const recap = await recapSeance(id, username);
   if (!recap) notFound();
+  const langue = await langueDeLaRequete();
   const [themes, signalees] = await Promise.all([
     listQuizThemes(),
     mesSignalements(username, id).then((l) => new Set(l.map((s) => s.questionId))),
   ]);
-  const noms = new Map(themes.map((t) => [t.slug, t.name]));
+  const noms = new Map(themes.map((t) => [t.slug, nomDeMatiere(t.slug, t.name, langue)]));
 
   const chiffres = [
     { quoi: "points", valeur: recap.points, ton: "var(--candy-gold)" },

@@ -15,6 +15,7 @@ import {
   retirerBotAction,
 } from "@/app/multi/actions";
 import { RevealMulti } from "@/components/multi/reveal-multi";
+import { useLangue } from "@/components/i18n/fournisseur-de-langue";
 import { BandeauDeLAlbum } from "@/components/album/bandeau-de-l-album";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
 import { tuileDesBots, tuileDuFormat, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
@@ -38,6 +39,7 @@ import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
 import { estBot } from "@/lib/multi/bots";
 import { garderReglagesDuMultijoueur } from "@/lib/multi/derniers-reglages";
 import { CRANS } from "@/lib/multi/reglages-du-salon";
+import { nomDeMatiere } from "@/lib/i18n/matieres";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
@@ -86,6 +88,11 @@ export function MultiPlay({
 }) {
   const [etat, setEtat] = useState<EtatDePartie | null>(null);
   const router = useRouter();
+  const langue = useLangue();
+  const nomDeLaMatiere = (slug: string) => {
+    const t = themes.find((x) => x.slug === slug);
+    return t && nomDeMatiere(t.slug, t.name, langue);
+  };
   /** Un refus du salon à dire — un format qui ne peut plus changer. */
   const [refusDuSalon, setRefusDuSalon] = useState<string | null>(null);
   /** Le projecteur quitté pour soi seul : les autres le regardent encore. */
@@ -200,7 +207,7 @@ export function MultiPlay({
   }
 
   if (etat.status === "waiting") {
-    const nomDe = (slug: string) => themes.find((t) => t.slug === slug)?.name;
+    const nomDe = nomDeLaMatiere;
     return enveloppe(
       <SalonDePartie
         surtitre="Salon"

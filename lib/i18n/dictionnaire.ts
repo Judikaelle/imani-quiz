@@ -7,6 +7,13 @@ type Arbre = { [cle: string]: unknown };
 
 const estArbre = (x: unknown): x is Arbre => typeof x === "object" && x !== null;
 
+/**
+ * Les branches rangées par clé libre (un slug de la base) : le français les
+ * laisse vides, et chaque langue y porte ce qu'elle veut. Ni orphelines ni
+ * manquantes — il n'y a pas de liste fermée à comparer.
+ */
+const BRANCHES_LIBRES = ["matieres"];
+
 /** Fusion profonde : une feuille absente de `t` garde celle de `ref`. */
 export function fusionner(ref: Dictionnaire, t: Traduction): Dictionnaire {
   const fondre = (r: Arbre, tr: Arbre): Arbre => {
@@ -14,7 +21,8 @@ export function fusionner(ref: Dictionnaire, t: Traduction): Dictionnaire {
     for (const cle of Object.keys(r)) {
       const v = r[cle];
       const w = tr[cle];
-      sortie[cle] = estArbre(v) ? fondre(v, estArbre(w) ? w : {}) : w === undefined ? v : w;
+      if (BRANCHES_LIBRES.includes(cle)) sortie[cle] = { ...(v as Arbre), ...(estArbre(w) ? w : {}) };
+      else sortie[cle] = estArbre(v) ? fondre(v, estArbre(w) ? w : {}) : w === undefined ? v : w;
     }
     return sortie;
   };
@@ -59,5 +67,7 @@ export function feuillesManquantes(t: Traduction): string[] {
 /** Ce que `t` a et que le français n'a pas : une clé qui ne sert à rien. */
 export function feuillesOrphelines(t: Traduction): string[] {
   const connues = new Set(feuilles(fr as Arbre));
-  return feuilles(t as Arbre).filter((c) => !connues.has(c));
+  return feuilles(t as Arbre).filter(
+    (c) => !connues.has(c) && !BRANCHES_LIBRES.some((b) => c.startsWith(`${b}.`)),
+  );
 }

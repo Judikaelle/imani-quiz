@@ -3,7 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
+import { useLangue } from "@/components/i18n/fournisseur-de-langue";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
+import { nomDeMatiere } from "@/lib/i18n/matieres";
 import { libelleDesMatieres, matieresEnTheme, slugsDeMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 
@@ -63,6 +65,7 @@ export function MatieresPicker({
    */
   court?: boolean;
 }) {
+  const langue = useLangue();
   const [ouvert, setOuvert] = useState(false);
   const declencheur = useRef<HTMLButtonElement>(null);
   const fenetre = useRef<HTMLDivElement>(null);
@@ -71,7 +74,10 @@ export function MatieresPicker({
   const id = useId();
   const sentinelle = sentinelles.find((s) => s.value === value) ?? null;
   const choisies = sentinelle ? [] : slugsDeMatieres(value);
-  const nom = (slug: string) => themes.find((t) => t.slug === slug)?.name;
+  const nom = (slug: string) => {
+    const t = themes.find((x) => x.slug === slug);
+    return t && nomDeMatiere(t.slug, t.name, langue);
+  };
   usePiegeAFocus(fenetre, ouvert);
 
   // Échap, B et le clic à côté referment : les trois gestes qu'on fait sans y
@@ -188,7 +194,7 @@ export function MatieresPicker({
                         onChange={() => basculer(t.slug)}
                         className="size-4 shrink-0 accent-[var(--candy-p1)]"
                       />
-                      <span className={`flex-1 truncate ${coche ? "font-black" : ""}`}>{t.name}</span>
+                      <span className={`flex-1 truncate ${coche ? "font-black" : ""}`}>{nomDeMatiere(t.slug, t.name, langue)}</span>
                       {/* Le nombre de questions : choisir une matière qui n'en a que
                           six change la partie, et c'est ici qu'on peut le savoir. */}
                       <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{t.count}</span>
