@@ -125,6 +125,9 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   use: {
     baseURL: "http://127.0.0.1:3210",
+    // Les parcours lisent le jeu en français : sans cela, la langue du
+    // navigateur de la machine déciderait de ce qu'ils voient.
+    locale: "fr-FR",
     /*
      * La chronologie d'un échec, pas son film.
      *

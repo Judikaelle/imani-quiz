@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChoixDeLaLangue } from "@/components/i18n/choix-de-la-langue";
 import { BoutonSeDeconnecter } from "@/components/quiz/options/se-deconnecter";
 import { ChoixDeLArrivee } from "@/components/quiz/choix-de-l-arrivee";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
@@ -95,6 +96,8 @@ export function SectionAffichage() {
 
   return (
     <>
+      <ChoixDeLaLangue />
+
       <Toggle
         on={fullscreen}
         onChange={toggleFullscreen}

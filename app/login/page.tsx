@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { ChoixDeLaLangue } from "@/components/i18n/choix-de-la-langue";
 import { LoginForm } from "@/components/auth/login-form";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { navTransition } from "@/lib/nav/transition";
@@ -45,6 +46,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               Pas d&apos;inscription — deux comptes, plus le compte de démonstration.
             </p>
             <LoginForm next={next ?? "/"} />
+          </div>
+          <div className="lg:col-start-2">
+            <ChoixDeLaLangue compact />
           </div>
         </div>
       </ViewTransition>
