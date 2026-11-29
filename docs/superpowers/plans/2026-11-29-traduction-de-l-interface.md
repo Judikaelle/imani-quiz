@@ -36,7 +36,7 @@
 
 ## Livraison 0.90.0 — le cadre (tâches 1 à 5, un seul envoi)
 
-### Tâche 1 : les langues et les dictionnaires
+### Task 1: les langues et les dictionnaires
 
 **Fichiers :**
 - Créer : `lib/i18n/langues.ts`, `lib/i18n/fr.ts`, `lib/i18n/en.ts`, `lib/i18n/types.ts`, `lib/i18n/dictionnaire.ts`, `lib/i18n/pluriel.ts`
@@ -92,7 +92,7 @@ assert.equal(pluriel("en", 1, { one: "# point", other: "# points" }), "1 point")
 - [ ] **Étape 5 : mutation** — faire rendre `"fr"` au repli de `choisirLangue`, voir rouge ; supprimer le tri par poids, voir rouge ; remettre.
 - [ ] **Étape 6 : commit** — `git add lib/i18n && git commit -m "Pose les dictionnaires de langue"`.
 
-### Tâche 2 : la langue de la requête, le contexte, `<html lang>`
+### Task 2: la langue de la requête, le contexte, `<html lang>`
 
 **Fichiers :**
 - Créer : `lib/i18n/serveur.ts`, `components/i18n/fournisseur-de-langue.tsx`
@@ -110,7 +110,7 @@ assert.equal(pluriel("en", 1, { one: "# point", other: "# points" }), "1 point")
 
 Pas de test unitaire ici : le branchement est éprouvé par le parcours de la tâche 3.
 
-### Tâche 3 : choisir sa langue — Options et écran de connexion
+### Task 3: choisir sa langue — Options et écran de connexion
 
 **Fichiers :**
 - Créer : `lib/i18n/changer.ts`, `components/i18n/choix-de-la-langue.tsx`, `e2e/langue.spec.ts`
@@ -130,7 +130,7 @@ Pas de test unitaire ici : le branchement est éprouvé par le parcours de la t�
 - [ ] **Étape 6 : vérifier à l'œil le changement en pleine partie** — dans le navigateur intégré, son coupé, lancer un Multijoueur contre un bot, ouvrir le menu pause › Options › English, revenir : la partie continue. Dire le résultat dans le compte rendu (non testable par parcours, voir point d'attention 3).
 - [ ] **Étape 7 : commit** — `git commit -m "Laisse choisir la langue, dans les Options et à la connexion"`.
 
-### Tâche 4 : les garde-fous et les dates
+### Task 4: les garde-fous et les dates
 
 **Fichiers :**
 - Créer : `lib/i18n/completude.test.ts`, `lib/i18n/ecrans-traduits.ts`, `lib/i18n/fuite.test.ts`
@@ -150,7 +150,7 @@ Pas de test unitaire ici : le branchement est éprouvé par le parcours de la t�
 - [ ] **Étape 3 : les dates** — `dateLisible` formate avec `LOCALE_INTL[langue]` ; `DateLocale` passe `useLangue()` ; `journal-filtrable.tsx` garde `"fr-FR"` (le journal reste en français, conception). `npm test` vert.
 - [ ] **Étape 4 : commit** — `git commit -m "Garde la traduction : orphelines, fuites, écriture épicène en anglais"`.
 
-### Tâche 5 : les noms des matières
+### Task 5: les noms des matières
 
 **Fichiers :**
 - Modifier : `lib/i18n/fr.ts` / `en.ts` (branche `matieres`, rangée par slug), `components/quiz/matieres-picker.tsx` (l. 74, 191), et chaque écran qui affiche `theme.name` (`grep -rn "\.name" components | grep -i "theme\|matiere"`)
@@ -180,7 +180,7 @@ Pour chaque fichier de la tâche :
 6. **Vérifier** : `npm test` (fuite, orphelines, épicène), `npm run lint`, les parcours de l'écran en Chromium (`npm run e2e -- e2e/<écran>.spec.ts --project=chromium`) — toujours en français, ils ne doivent pas bouger. Puis, dans le navigateur intégré, son coupé, l'écran en anglais : rien ne déborde, aucune clé brute affichée ; une capture dans le compte rendu.
 7. **Livrer** : une entrée de journal (« L'écran X en anglais »), version (dernier chiffre), verrou, commit, push, déploiement, version servie.
 
-### Tâche 6 : connexion, menu, barre système, menu pause, erreurs — 0.90.1
+### Task 6: connexion, menu, barre système, menu pause, erreurs — 0.90.1
 
 Fichiers : `app/login/page.tsx`, `components/auth/login-form.tsx`, `app/login/actions.ts` + `lib/auth/connexion.ts` (erreurs l. 42-58 → codes : `trop-d-essais`, `identifiants-incorrects`, `pseudo-manquant`, et le refus de pseudo), `app/(menu)/layout.tsx`, `app/(menu)/page.tsx`, `app/(menu)/jouer/page.tsx`, `components/menu/liste-du-menu.tsx`, `components/menu/rejoindre-une-table.tsx`, `components/menu/pastille-nouveautes.tsx`, `components/ui/*.tsx` (sauf `date-locale.tsx`, `icons.tsx`), `app/error.tsx`, `app/global-error.tsx`, `app/not-found.tsx`, `lib/nav/routes.ts` (noms annoncés par `RouteAnnouncer`).
 
@@ -188,21 +188,21 @@ Fichiers : `app/login/page.tsx`, `components/auth/login-form.tsx`, `app/login/ac
 
 Test propre à la tâche : `lib/auth/connexion.test.ts` attend désormais des codes ; voir rouge avec l'ancienne phrase.
 
-### Tâche 7 : Solo — 0.90.2
+### Task 7: Solo — 0.90.2
 
 Fichiers : `app/(menu)/solo/page.tsx`, `app/solo/[id]/page.tsx`, `app/solo/[id]/recap/page.tsx`, `components/solo/*.tsx`, et les pièces de `components/quiz/` qu'il monte : `matieres-picker.tsx`, `choix-du-rythme.tsx`, `tour-de-question.tsx`, `crans.tsx`, `astuce-en-valeur.tsx`, `explication-saillante.tsx`, `explication-sourcee.tsx`, `annonce-vivante.tsx`, `time-announcer.tsx`, `portes-de-jeu.tsx`, `bilan-panels.tsx`, `components/signalement/*.tsx`.
 
-### Tâche 8 : Multijoueur — 0.90.3
+### Task 8: Multijoueur — 0.90.3
 
 Fichiers : `app/(menu)/multi/page.tsx`, `app/(menu)/multi/match/page.tsx`, `app/multi/**`, `app/rejoindre/[code]/page.tsx`, `components/multi/*.tsx`, `components/quiz/reveal/*.tsx`, `components/quiz/tuto-des-points.tsx`, `components/figure/menu-emotes.tsx`, `components/figure/bulle-d-emote.tsx`, et les libellés de `lib/multi/` montrés à l'écran (formats, règles, podium).
 
 Point d'attention 4 en tête : relire `lib/multi/*.ts` et les routes `app/api/multi/**` pour toute phrase diffusée à la table.
 
-### Tâche 9 : Battle Royale — 0.90.4
+### Task 9: Battle Royale — 0.90.4
 
 Fichiers : `app/(menu)/royale/page.tsx`, `app/royale/[id]/page.tsx`, `components/royale/*.tsx`, et les libellés de la royale tenus dans `lib/` (`grep -rln royale lib --include=*.ts | grep -v test`) montrés à l'écran. Même relecture des phrases diffusées.
 
-### Tâche 10 : le reste — 0.90.5
+### Task 10: le reste — 0.90.5
 
 Fichiers : `app/(menu)/options/page.tsx`, `components/quiz/options/*.tsx`, `lib/options/rubriques.ts`, `components/quiz/choix-de-l-arrivee.tsx`, `components/quiz/gamepad-diagnostic.tsx`, `app/(menu)/historique/**`, `components/historique/*.tsx`, `components/album/*.tsx`, `components/stickers/*.tsx` (titres d'autocollants : clé = le titre français gardé en base, `autocollant_gagne.titre` — aucune colonne réécrite), `components/figure/atelier.tsx`, `components/figure/bouton-de-figure.tsx`, `app/(menu)/a-propos/page.tsx` + `lib/a-propos.ts`, le tuto (`lib/tuto/`).
 
