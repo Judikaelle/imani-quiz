@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { createElement } from "react";
+import { type ComponentProps, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { LoginForm } from "@/components/auth/login-form";
+import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
+import { fr } from "@/lib/i18n/fr";
+import type { Langue } from "@/lib/i18n/langues";
 import { champManquant } from "./champ-manquant";
 
 /**
@@ -29,9 +32,10 @@ describe("le champ qui manque", () => {
   });
 
   it("dit lequel, en toutes lettres", () => {
-    assert.match(champManquant(vide)!.message, /identifiant/i);
-    assert.match(champManquant({ ...vide, username: "tony" })!.message, /mot de passe/i);
-    assert.match(champManquant({ ...vide, username: "demo", password: "x", isDemo: true })!.message, /pseudo/i);
+    const dit = (champ: "identifiant" | "mot-de-passe" | "prenom") => fr.connexion.manque[champ];
+    assert.match(dit(champManquant(vide)!.champ), /identifiant/i);
+    assert.match(dit(champManquant({ ...vide, username: "tony" })!.champ), /mot de passe/i);
+    assert.match(dit(champManquant({ ...vide, username: "demo", password: "x", isDemo: true })!.champ), /pseudo/i);
   });
 
   it("ne compte pas des espaces pour un identifiant", () => {
@@ -40,7 +44,16 @@ describe("le champ qui manque", () => {
 });
 
 describe("le formulaire de connexion", () => {
-  const html = renderToStaticMarkup(createElement(LoginForm, { next: "/" }));
+  const rendu = (langue: Langue) =>
+    renderToStaticMarkup(createElement(FournisseurDeLangue, { langue } as ComponentProps<typeof FournisseurDeLangue>, createElement(LoginForm, { next: "/" })));
+  const html = rendu("fr");
+
+  it("se dit en anglais quand la langue l'est", () => {
+    const en = rendu("en");
+    assert.match(en, /<label[^>]*>Username<\/label>/);
+    assert.match(en, />Log in<\/button>/);
+    assert.doesNotMatch(en, /Identifiant|Se connecter/);
+  });
 
   it("a une étiquette visible, reliée, pour l'identifiant et le mot de passe", () => {
     for (const texte of ["Identifiant", "Mot de passe"]) {

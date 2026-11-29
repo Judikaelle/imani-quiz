@@ -144,8 +144,26 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.90.1",
+    date: "2026-11-29",
+    heure: "23:40",
+    pousseur: "Pierre",
+    title: "La connexion et le menu en anglais",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**La connexion, le menu, la barre du haut, la pause et les écrans d’erreur parlent anglais**&nbsp;: tout ce qu’on lit avant la première question se traduit avec la langue choisie. Les refus de la connexion (trop d’essais, pseudo refusé…) passent par des codes que l’écran met en phrase, au lieu d’arriver en français du serveur.",
+      },
+      {
+        kind: "changement",
+        text: "**Outillage**&nbsp;: le détecteur de texte en dur reconnaît aussi les gabarits à variables et les libellés conditionnels dans un objet, et laisse passer les codes en minuscules à tirets. Un parcours joue la connexion et le menu en anglais.",
+      },
+    ],
+  },
+  {
     version: "0.90.0",
     date: "2026-11-29",
+    heure: "23:22",
     pousseur: "Pierre",
     title: "Le jeu parle anglais",
     entries: [

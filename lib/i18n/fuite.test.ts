@@ -33,6 +33,9 @@ describe("fuites de texte français", () => {
     "<p title={`Salut ${n}`} />",
     "<p>{ok && `Salut ${n}`}</p>",
     'const R = [{ label: ok ? "A" : "B" }];',
+    "<p>OK</p>",
+    'const R = [{ erreur: "Trop d essais" }];',
+    'const R = [{ erreur: "Fini" }];',
     "const R = [{ label: `Salut ${n}` }];",
   ];
   for (const source of A_SIGNALER) {
@@ -49,6 +52,8 @@ describe("fuites de texte français", () => {
     '<div className="flex gap-2" />',
     "<p>{t.menu.jouer}</p>",
     "// <b>Jouer</b>",
+    "<span>· v{n}</span>",
+    'const R = [{ erreur: "trop-d-essais" }];',
     '<p className={`flex ${ok ? "a" : "b"}`} />',
     "const R = [{ label: t.menu.jouer }];",
     'const R = [{ label: ok ? t.a : t.b }];',

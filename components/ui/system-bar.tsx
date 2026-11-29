@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { quitterPartieAction } from "@/app/multi/actions";
 import { quitterPartieMatchAction } from "@/app/multi/match/actions";
 import { BoutonDeFigure } from "@/components/figure/bouton-de-figure";
@@ -55,6 +56,7 @@ function useDepuis(): string | null {
 export function SystemBar() {
   const pathname = usePathname();
   const router = useRouter();
+  const t = useT();
   // L'adresse dit qu'on est sur l'écran d'une partie ; seul l'état dit qu'elle
   // tourne encore. Le tableau des résultats vit à la même adresse que la
   // question précédente.
@@ -185,9 +187,9 @@ export function SystemBar() {
           retour disparaît — on ne recule pas d'un clic distrait — mais le menu
           reste, et demande confirmation. */}
       {boutons && (
-        <nav ref={coinGauche} aria-label="Navigation du jeu" className="fixed left-4 top-4 z-50 flex gap-2">
+        <nav ref={coinGauche} aria-label={t.barre.navigation} className="fixed left-4 top-4 z-50 flex gap-2">
           {boutons.menu && (
-            <button type="button" onClick={() => aller("/")} className={BOUTON} title="Menu principal" aria-label="Aller au menu principal">
+            <button type="button" onClick={() => aller("/")} className={BOUTON} title={t.barre.menuPrincipal} aria-label={t.barre.allerAuMenu}>
               <IconHome />
             </button>
           )}
@@ -196,8 +198,8 @@ export function SystemBar() {
               type="button"
               onClick={() => aller(retour.href)}
               className={BOUTON}
-              title={`Retour — ${retour.label}`}
-              aria-label={`Retour vers ${retour.label}`}
+              title={t.barre.retourTitre(t.nav.destinations[retour.cle])}
+              aria-label={t.barre.retourAria(t.nav.destinations[retour.cle])}
             >
               <IconBack />
             </button>
@@ -205,7 +207,7 @@ export function SystemBar() {
         </nav>
       )}
 
-      <div ref={coinDroit} role="group" aria-label="Réglages" className="fixed right-4 top-4 z-50 flex items-center gap-2">
+      <div ref={coinDroit} role="group" aria-label={t.barre.reglages} className="fixed right-4 top-4 z-50 flex items-center gap-2">
         {/* Ma figure, qui ouvre l'atelier — hors partie et hors salon, qui a
             son propre bouton. */}
         <BoutonDeFigure className={BOUTON} visible={!enPartie} />
@@ -220,8 +222,8 @@ export function SystemBar() {
             type="button"
             onClick={() => writeMaster(master > 0 ? 0 : avantCoupure.current)}
             className="-my-[3px] -ml-[3px] grid size-10 shrink-0 place-items-center rounded-xl text-muted-foreground transition-colors hover:text-foreground"
-            title={master > 0 ? "Couper le son" : "Rétablir le son"}
-            aria-label={master > 0 ? "Couper le son" : "Rétablir le son"}
+            title={master > 0 ? t.barre.couperLeSon : t.barre.retablirLeSon}
+            aria-label={master > 0 ? t.barre.couperLeSon : t.barre.retablirLeSon}
           >
             <IconVolume level={master} />
           </button>
@@ -233,8 +235,8 @@ export function SystemBar() {
             value={master}
             onChange={(e) => writeMaster(Number(e.target.value))}
             data-adjust-id={adjustId}
-            aria-label="Volume général"
-            title={`Volume général : ${Math.round(master * 100)} %`}
+            aria-label={t.barre.volume}
+            title={t.barre.volumeEnPourcent(Math.round(master * 100))}
             className="h-8 w-20 cursor-pointer"
             style={{ accentColor: "var(--candy-gold)" }}
           />
@@ -245,8 +247,8 @@ export function SystemBar() {
           onClick={toggleFullscreen}
           aria-pressed={fullscreen}
           className={BOUTON}
-          title={fullscreen ? "Quitter le plein écran" : "Passer en plein écran"}
-          aria-label={fullscreen ? "Quitter le plein écran" : "Passer en plein écran"}
+          title={fullscreen ? t.barre.quitterLePleinEcran : t.barre.passerEnPleinEcran}
+          aria-label={fullscreen ? t.barre.quitterLePleinEcran : t.barre.passerEnPleinEcran}
           style={fullscreen ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)" } : undefined}
         >
           {fullscreen ? <IconCompress /> : <IconExpand />}
@@ -262,8 +264,8 @@ export function SystemBar() {
             data-ouvrir-options=""
             onClick={() => window.dispatchEvent(new Event(OUVRIR_LES_OPTIONS))}
             className={BOUTON}
-            title="Options"
-            aria-label="Ouvrir les options"
+            title={t.barre.options}
+            aria-label={t.barre.ouvrirLesOptions}
           >
             <IconGear />
           </button>
@@ -279,12 +281,12 @@ export function SystemBar() {
           className="fixed inset-0 z-[60] grid place-items-center bg-black/70 px-6"
         >
           <div className="candy-card max-w-md p-8 text-center">
-            <p id="titre-abandon" className="candy-title mb-2 text-3xl">Quitter la partie ?</p>
+            <p id="titre-abandon" className="candy-title mb-2 text-3xl">{t.barre.quitterLaPartie}</p>
             <p className="mb-7 text-sm text-muted-foreground">
               {/* L'écran de jeu sait mieux que l'adresse ce que coûte le
                   départ — un hôte qui ferme son salon, un dernier adversaire
                   qui arrête la partie. À défaut, ce que l'adresse en dit. */}
-              {consequence ?? "Tu la quittes ; elle continue sans toi."}
+              {consequence ?? t.barre.consequenceParDefaut}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button
@@ -301,7 +303,7 @@ export function SystemBar() {
                 className="candy-btn px-6 py-3 text-base text-[var(--candy-ink)]"
                 style={{ background: "var(--candy-lose)", borderColor: "var(--candy-p2-deep)" }}
               >
-                Quitter
+                {t.barre.quitter}
               </button>
               {/* Le choix sûr a le focus ET la cible de la manette. Sans la
                   seconde, la manette entrait par le premier bouton —
@@ -314,7 +316,7 @@ export function SystemBar() {
                 onClick={() => setAConfirmer(null)}
                 className="candy-btn bg-card px-6 py-3 text-base"
               >
-                Continuer à jouer
+                {t.barre.continuer}
               </button>
             </div>
           </div>

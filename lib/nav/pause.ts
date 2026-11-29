@@ -1,3 +1,5 @@
+import type { Dictionnaire } from "@/lib/i18n/fr";
+
 /**
  * La ligne sous le titre du menu de pause.
  *
@@ -11,13 +13,18 @@
  */
 export type PlaceAuSalon = "hote" | "invite";
 
-export function legendeDePause(enPartie: boolean, salon: PlaceAuSalon | null, chronoArrete = false): string {
-  if (salon === "hote") return "Au salon, rien ne tourne : la partie attend que tu la lances.";
-  if (salon === "invite") return "Au salon, rien ne tourne encore : la partie commence quand l'hôte la lance.";
+export function legendeDePause(
+  legende: Dictionnaire["pause"]["legende"],
+  enPartie: boolean,
+  salon: PlaceAuSalon | null,
+  chronoArrete = false,
+): string {
+  if (salon === "hote") return legende.salonHote;
+  if (salon === "invite") return legende.salonInvite;
   // L'Entraînement arrête son chrono pendant la pause (pauseSolo) : seul, il
   // n'y a personne à protéger. Ailleurs, d'autres jouent pendant qu'on s'arrête.
-  if (chronoArrete) return "Le chrono est arrêté : il repart quand tu reprends.";
-  return enPartie ? "Le chrono continue de tourner — l'arbitrage est côté serveur." : "Start ou Échap pour refermer.";
+  if (chronoArrete) return legende.chronoArrete;
+  return enPartie ? legende.enPartie : legende.auMenu;
 }
 
 /**

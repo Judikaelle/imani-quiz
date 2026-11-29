@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { E2E_MOT_DE_PASSE } from "./env";
 import { seConnecter } from "./parcours";
 
 /**
@@ -32,5 +33,45 @@ test("sans cookie, une langue inconnue sert l'anglais, et la connexion laisse ch
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.getByRole("button", { name: "Français" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await contexte.close();
+});
+
+/**
+ * L'écran de connexion, le menu et la barre système en anglais.
+ *
+ * Une personne dont le navigateur demande l'anglais, sans cookie, doit pouvoir
+ * se connecter et trouver le menu dans sa langue — sans qu'aucun libellé
+ * français ne reste.
+ */
+test("la connexion et le menu se lisent en anglais", async ({ browser }, info) => {
+  const contexte = await browser.newContext({ locale: "en-US" });
+  const page = await contexte.newPage();
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("duel-master-volume", "0");
+      localStorage.setItem("duel-music-volume-full", "0");
+      localStorage.setItem("duel-fx", "off");
+      Object.defineProperty(navigator, "getGamepads", { value: () => [], configurable: true });
+    } catch {
+      /* stockage refusé : on s'en passe */
+    }
+  });
+  await page.goto("/login");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
+  await page.getByPlaceholder("Username").fill("demo");
+  await page.getByPlaceholder("Password").fill(E2E_MOT_DE_PASSE);
+  await page.getByPlaceholder("Your nickname").fill("Testeuse");
+  await page.screenshot({ path: `test-results/connexion-en-anglais-${info.project.name}.png` });
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.waitForURL("/", { timeout: 30_000 });
+  const menu = page.getByRole("navigation", { name: "Main menu" });
+  for (const nom of ["Play", "History", "Options", "What's new", "About"]) {
+    await expect(menu.getByRole("link", { name: new RegExp(nom) })).toBeVisible();
+  }
+  await expect(page.getByText("Welcome, Testeuse")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Mute" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Go to the main menu" })).toBeVisible();
+  await page.screenshot({ path: `test-results/menu-en-anglais-${info.project.name}.png` });
   await contexte.close();
 });

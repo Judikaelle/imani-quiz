@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import type { Dictionnaire } from "@/lib/i18n/fr";
 import { plafondDe } from "@/lib/multi/regles";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 
@@ -86,16 +87,16 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
  * L'ORDRE EST PORTEUR : `data-gamepad-default` va sur la première entrée
  * (voir ListeDuMenu), et c'est elle que la manette éclaire en arrivant.
  */
-export const MODES_DE_JEU: EntreeMenu[] = [
-  { href: "/multi", icon: "🎉", label: "Multijoueur", aside: "de 2 à 8", background: "var(--candy-p2)", border: "var(--candy-p2-deep)", teinte: true },
+export const modesDeJeu = (t: Dictionnaire): EntreeMenu[] => [
+  { href: "/multi", icon: "🎉", label: t.menu.modes.multi, aside: t.menu.modes.multiDe, background: "var(--candy-p2)", border: "var(--candy-p2-deep)", teinte: true },
   {
     href: "/royale",
     icon: "👑",
-    label: "Battle Royale",
-    aside: `jusqu’à ${plafondDe("royale")}`,
+    label: t.menu.modes.royale,
+    aside: t.menu.modes.royaleJusqua(plafondDe("royale")),
     background: "var(--candy-lose)",
     border: "color-mix(in srgb, var(--candy-lose) 65%, black)",
     teinte: true,
   },
-  { href: "/solo", icon: "🎯", label: "Entraînement", aside: "en solo, à ton rythme", background: "var(--candy-win)", border: "var(--candy-win-deep)", teinte: true },
+  { href: "/solo", icon: "🎯", label: t.menu.modes.solo, aside: t.menu.modes.soloAside, background: "var(--candy-win)", border: "var(--candy-win-deep)", teinte: true },
 ];

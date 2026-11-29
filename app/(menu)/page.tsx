@@ -5,6 +5,8 @@ import { playerName } from "@/lib/duel/display";
 import { PastilleNouveautes } from "@/components/menu/pastille-nouveautes";
 import { VERSION } from "@/lib/changelog";
 import { peutDebugger } from "@/lib/debug/acces";
+import { traductions } from "@/lib/i18n/serveur";
+import type { Dictionnaire } from "@/lib/i18n/fr";
 import { navTransition } from "@/lib/nav/transition";
 
 /**
@@ -39,29 +41,30 @@ import { navTransition } from "@/lib/nav/transition";
  * dit ce qu'on ne peut pas deviner — et c'est lui qu'on vient chercher pour
  * savoir si on a déjà lu la dernière livraison.
  */
-const ENTRIES: EntreeMenu[] = [
-  { href: "/jouer", icon: "🎮", label: "Jouer", background: "var(--candy-p1)", border: "var(--candy-p1-deep)", teinte: true },
+const entrees = (t: Dictionnaire): EntreeMenu[] => [
+  { href: "/jouer", icon: "🎮", label: t.menu.entrees.jouer, background: "var(--candy-p1)", border: "var(--candy-p1-deep)", teinte: true },
   // Statistiques et Mes erreurs, sous un seul toit : l'Historique, à onglets
   // (30 octobre 2026). Deux entrées pour une même question — qu'est-ce que
   // j'ai fait, et qu'en tirer —, juste sous Jouer : on y vient au sortir d'une
   // partie.
-  { href: "/historique", icon: "📜", label: "Historique", background: "var(--card)", border: "var(--border)" },
-  { href: "/options", icon: "🔧", label: "Options", background: "var(--card)", border: "var(--border)" },
-  { href: "/nouveautes", icon: "✨", label: "Nouveautés", aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
-  { href: "/a-propos", icon: "💬", label: "À propos", background: "var(--card)", border: "var(--border)" },
+  { href: "/historique", icon: "📜", label: t.menu.entrees.historique, background: "var(--card)", border: "var(--border)" },
+  { href: "/options", icon: "🔧", label: t.menu.entrees.options, background: "var(--card)", border: "var(--border)" },
+  { href: "/nouveautes", icon: "✨", label: t.menu.entrees.nouveautes, aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
+  { href: "/a-propos", icon: "💬", label: t.menu.entrees.aPropos, background: "var(--card)", border: "var(--border)" },
 ];
 
 /** Réservée aux comptes nommés — voir lib/debug/acces.ts, qui porte la garde. */
-const DEBUG: EntreeMenu = {
+const entreeDebug = (t: Dictionnaire): EntreeMenu => ({
   href: "/debug",
   icon: "🔧",
-  label: "Debug",
+  label: t.menu.entrees.debug,
   background: "var(--card)",
   border: "var(--border)",
-};
+});
 
 export default async function MainMenuPage() {
   const username = await getSessionUsername();
+  const t = await traductions();
   if (!username) return null; // proxy.ts already guarantees a session for every route
 
   return (
@@ -70,16 +73,16 @@ export default async function MainMenuPage() {
         <div className="flex flex-col gap-10">
           <div className="ui-arrivee">
             <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">
-              Bienvenue, {playerName(username)}
+              {t.menu.bienvenue(playerName(username))}
             </p>
             <h1 className="candy-title ui-arrivee text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
-              Tricky Quiz
+              {t.meta.titre}
             </h1>
           </div>
 
           <ListeDuMenu
-            entrees={[...ENTRIES, ...(peutDebugger(username) ? [DEBUG] : [])]}
-            etiquette="Menu principal"
+            entrees={[...entrees(t), ...(peutDebugger(username) ? [entreeDebug(t)] : [])]}
+            etiquette={t.menu.etiquette}
           />
 
         </div>
@@ -99,7 +102,7 @@ export default async function MainMenuPage() {
               {/* Le nom du jeu, et non celui d'un mode : « Duel » était resté
                   là depuis que le duel occupait tout l'écran Jouer. */}
               <span className="candy-title text-4xl" style={{ color: "var(--candy-p2)" }}>
-                Tricky
+                {t.menu.nomCourt}
               </span>
             </div>
           </div>

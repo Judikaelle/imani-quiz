@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { fr } from "@/lib/i18n/fr";
 import { echapPourLaPause, legendeDePause } from "./pause";
+
+const L = fr.pause.legende;
 
 /**
  * Échap ouvrait la pause par-dessus ce qu'il venait de refermer : le menu des
@@ -27,17 +30,17 @@ test("Échap, seul à l'écran, ouvre ou referme la pause ; les autres touches n
  */
 test("au salon, le menu de pause ne parle pas d'un chrono qui ne tourne pas", () => {
   for (const place of ["hote", "invite"] as const) {
-    const legende = legendeDePause(true, place);
+    const legende = legendeDePause(L, true, place);
     assert.doesNotMatch(legende, /chrono/, `${place} : ${legende}`);
     assert.match(legende, /rien ne tourne/);
   }
-  assert.match(legendeDePause(true, "hote"), /que tu la lances/);
-  assert.match(legendeDePause(true, "invite"), /quand l'hôte la lance/);
+  assert.match(legendeDePause(L, true, "hote"), /que tu la lances/);
+  assert.match(legendeDePause(L, true, "invite"), /quand l'hôte la lance/);
 });
 
 test("en question, il le dit toujours ; hors partie, il dit comment refermer", () => {
-  assert.match(legendeDePause(true, null), /chrono continue de tourner/);
-  assert.match(legendeDePause(false, null), /Start ou Échap/);
+  assert.match(legendeDePause(L, true, null), /chrono continue de tourner/);
+  assert.match(legendeDePause(L, false, null), /Start ou Échap/);
 });
 
 /**
@@ -45,9 +48,9 @@ test("en question, il le dit toujours ; hors partie, il dit comment refermer", (
  * qu'il tourne (audit d'accessibilité du 20 novembre 2026).
  */
 test("quand l'écran arrête son chrono, le menu le dit", () => {
-  const legende = legendeDePause(true, null, true);
+  const legende = legendeDePause(L, true, null, true);
   assert.doesNotMatch(legende, /continue de tourner/, legende);
   assert.match(legende, /chrono est arrêté/);
   // Au salon, rien ne tourne de toute façon : la phrase du salon l'emporte.
-  assert.match(legendeDePause(true, "hote", true), /rien ne tourne/);
+  assert.match(legendeDePause(L, true, "hote", true), /rien ne tourne/);
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import { VERSION } from "@/lib/changelog";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { journalDejaVu } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
 
@@ -22,6 +23,7 @@ import { useReglage } from "@/lib/use-reglage";
 export function PastilleNouveautes() {
   // `useReglage` et non un état : le rendu serveur ne voit pas le stockage de
   // l'appareil, et le premier rendu du navigateur ne doit pas le contredire.
+  const t = useT();
   const vu = useReglage(journalDejaVu, VERSION);
   if (vu === VERSION) return null;
 
@@ -30,7 +32,7 @@ export function PastilleNouveautes() {
       className="candy-bling ml-2 inline-block size-2 shrink-0 rounded-full align-middle"
       style={{ background: "var(--candy-gold)" }}
       role="status"
-      aria-label="Des nouveautés que tu n'as pas encore lues"
+      aria-label={t.menu.nouveautesNonLues}
     />
   );
 }

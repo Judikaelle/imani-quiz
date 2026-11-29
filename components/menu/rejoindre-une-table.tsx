@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { rejoindrePartieAction } from "@/app/multi/actions";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { NAV_FORWARD } from "@/lib/nav/transition";
 
 /**
@@ -21,6 +22,7 @@ import { NAV_FORWARD } from "@/lib/nav/transition";
  */
 export function RejoindreUneTable() {
   const router = useRouter();
+  const t = useT();
   const [code, setCode] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -31,7 +33,7 @@ export function RejoindreUneTable() {
     startTransition(async () => {
       const r = await rejoindrePartieAction(code);
       if ("error" in r) {
-        setErreur(r.error === "full" ? "Cette table est complète." : "Code introuvable, ou la partie a déjà commencé.");
+        setErreur(r.error === "full" ? t.menu.rejoindre.complete : t.menu.rejoindre.introuvable);
         return;
       }
       router.push(r.ou, { transitionTypes: [NAV_FORWARD] });
@@ -41,9 +43,9 @@ export function RejoindreUneTable() {
   return (
     <section aria-labelledby="titre-rejoindre" className="candy-card flex w-full max-w-md flex-col gap-4 p-6">
       <div className="flex flex-col gap-1">
-        <p className="text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">On t&apos;attend quelque part ?</p>
+        <p className="text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">{t.menu.rejoindre.surtitre}</p>
         <h2 id="titre-rejoindre" className="candy-title text-4xl leading-none" style={{ color: "var(--candy-p2)" }}>
-          Rejoindre
+          {t.menu.rejoindre.titre}
         </h2>
       </div>
       <form
@@ -54,14 +56,14 @@ export function RejoindreUneTable() {
         }}
       >
         <label htmlFor="code-de-la-table" className="text-sm font-black">
-          Code de la table
+          {t.menu.rejoindre.code}
         </label>
         <div className="flex gap-3">
           <input
             id="code-de-la-table"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            placeholder="XXXXX"
+            placeholder={t.menu.rejoindre.modeleDeCode}
             maxLength={5}
             autoComplete="off"
             className="min-w-0 flex-1 rounded-2xl border-[3px] border-foreground/15 bg-card px-3 py-3 text-center font-mono text-2xl font-black tracking-[0.3em] outline-none transition placeholder:text-border focus:border-foreground/35"
@@ -72,7 +74,7 @@ export function RejoindreUneTable() {
             className="candy-btn px-5 py-3 text-base disabled:opacity-50"
             style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)", color: "#06232c" }}
           >
-            Rejoindre
+            {t.menu.rejoindre.titre}
           </button>
         </div>
       </form>
@@ -81,7 +83,7 @@ export function RejoindreUneTable() {
           {erreur}
         </p>
       ) : (
-        <p className="text-xs font-bold text-muted-foreground">Partie rapide, Playoffs ou Battle Royale : le code suffit.</p>
+        <p className="text-xs font-bold text-muted-foreground">{t.menu.rejoindre.aide}</p>
       )}
     </section>
   );

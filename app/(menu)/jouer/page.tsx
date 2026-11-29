@@ -1,7 +1,8 @@
 import { ViewTransition } from "react";
-import { ListeDuMenu, MODES_DE_JEU } from "@/components/menu/liste-du-menu";
+import { ListeDuMenu, modesDeJeu } from "@/components/menu/liste-du-menu";
 import { RejoindreUneTable } from "@/components/menu/rejoindre-une-table";
 import { getSessionUsername } from "@/lib/auth/session";
+import { traductions } from "@/lib/i18n/serveur";
 import { navTransition } from "@/lib/nav/transition";
 
 /**
@@ -15,6 +16,7 @@ import { navTransition } from "@/lib/nav/transition";
  */
 export default async function JouerPage() {
   const username = await getSessionUsername();
+  const t = await traductions();
   if (!username) return null; // proxy.ts garantit déjà une session
 
   return (
@@ -23,14 +25,14 @@ export default async function JouerPage() {
         <div className="flex flex-col gap-10">
           <div className="ui-arrivee">
             <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">
-              À plusieurs, ou seul
+              {t.menu.jouer.surtitre}
             </p>
             <h1 className="candy-title ui-arrivee text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
-              Jouer
+              {t.menu.jouer.titre}
             </h1>
           </div>
 
-          <ListeDuMenu entrees={MODES_DE_JEU} etiquette="Modes de jeu" />
+          <ListeDuMenu entrees={modesDeJeu(t)} etiquette={t.menu.jouer.etiquette} />
         </div>
 
         {/* Rejoindre, là où vivait le paquet de cartes : le code se tape avant

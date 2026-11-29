@@ -20,6 +20,10 @@ const ATTRIBUTS_LISIBLES = new Set(["aria-label", "title", "placeholder", "alt",
 const CLES_DE_TEXTE = new Set(["label", "hint", "titre", "quoi", "texte", "description", "message", "erreur", "aide"]);
 
 const LETTRE = /\p{L}/u;
+/** Un mot d'au moins deux lettres : une lettre seule (le « v » d'un numéro de version) est un signe, pas une phrase. */
+const MOT = /\p{L}{2,}/u;
+/** Un code (`trop-d-essais`) que l'écran met en phrase : minuscules, tirets, pas de blanc. */
+const CODE = /^[a-z0-9]+(?:-[a-z0-9]+)+$/;
 const ENTITE = /&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi;
 
 type Texte = ts.StringLiteral | ts.NoSubstitutionTemplateLiteral | ts.TemplateExpression;
@@ -69,7 +73,7 @@ export function fuitesDeTexte(source: string): string[] {
 
   const visiter = (n: ts.Node) => {
     if (ts.isJsxText(n)) {
-      if (LETTRE.test(n.text.replace(ENTITE, ""))) signaler(n, n.text);
+      if (MOT.test(n.text.replace(ENTITE, ""))) signaler(n, n.text);
     } else if (estTexte(n) && LETTRE.test(texteEcrit(n))) {
       const parent = n.parent;
       if (ts.isJsxAttribute(parent)) {
@@ -78,7 +82,7 @@ export function fuitesDeTexte(source: string): string[] {
         const sommet = sommetDeBranche(n);
         const haut = sommet.parent;
         if (ts.isPropertyAssignment(haut) && haut.initializer === sommet) {
-          if (CLES_DE_TEXTE.has(nomDePropriete(haut))) signaler(n, n.getText(fichier));
+          if (CLES_DE_TEXTE.has(nomDePropriete(haut)) && !CODE.test(texteEcrit(n))) signaler(n, n.getText(fichier));
         } else if (ts.isJsxExpression(haut)) {
           const attribut = haut.parent;
           if (!ts.isJsxAttribute(attribut)) signaler(n, n.getText(fichier));
