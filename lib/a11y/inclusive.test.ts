@@ -114,3 +114,28 @@ test("aucune tournure genrée retirée n'est revenue", () => {
   }
   assert.deepEqual(fautifs, []);
 });
+
+/**
+ * L'anglais a ses propres pièges : « he », « she » et « first name » font ce
+ * que « prêt » et « prénom » font en français. On lit le dictionnaire lui-même,
+ * pas les sources, parce que c'est là que le texte anglais vit.
+ */
+const TOURNURES_EN = [
+  /\bhe\b/i,
+  /\bshe\b/i,
+  /\bhis\b/i,
+  /\bhim\b/i,
+  /\bher\b/i,
+  /\bhers\b/i,
+  /\bguys\b/i,
+  /\bfirst name\b/i,
+  /\bladies and gentlemen\b/i,
+];
+
+test("aucune tournure genrée dans les traductions", () => {
+  const fautifs: string[] = [];
+  for (const [i, ligne] of sansCommentaires(readFileSync(join(RACINE, "lib/i18n/en.ts"), "utf8")).split("\n").entries()) {
+    if (TOURNURES_EN.some((t) => t.test(ligne))) fautifs.push(`lib/i18n/en.ts:${i + 1} ${ligne.trim()}`);
+  }
+  assert.deepEqual(fautifs, []);
+});

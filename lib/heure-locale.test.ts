@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
 import { DateLocale } from "@/components/ui/date-locale";
 import { dateLisible, FUSEAU_DU_SERVEUR } from "@/lib/heure-locale";
 
@@ -21,14 +22,50 @@ const JOUR_MOIS = { day: "2-digit", month: "2-digit" } as const;
 
 describe("une date d'historique", () => {
   it("se lit à l'heure de Paris quand le serveur la rend", () => {
-    assert.equal(dateLisible(MINUIT_ET_DEMIE, JOUR_MOIS, FUSEAU_DU_SERVEUR), "01/10");
+    assert.equal(
+      dateLisible(MINUIT_ET_DEMIE, JOUR_MOIS, FUSEAU_DU_SERVEUR),
+      "01/10",
+    );
   });
 
   it("le composant rend l'heure de Paris côté serveur, et garde l'instant exact", () => {
     // Le navigateur la réécrit ensuite dans son propre fuseau ; le rendu
     // serveur et l'hydratation, eux, doivent tomber d'accord — sur Paris.
-    const html = renderToStaticMarkup(createElement(DateLocale, { ms: MINUIT_ET_DEMIE, options: JOUR_MOIS }));
+    const html = renderToStaticMarkup(
+      createElement(FournisseurDeLangue, {
+        langue: "fr",
+        children: createElement(DateLocale, {
+          ms: MINUIT_ET_DEMIE,
+          options: JOUR_MOIS,
+        }),
+      }),
+    );
     assert.match(html, />01\/10</);
     assert.match(html, /datetime="2026-09-30T22:30:00\.000Z"/i);
+  });
+
+  it("dateLisible suit la langue demandée", () => {
+    const options: Intl.DateTimeFormatOptions = { month: "long" };
+    assert.equal(
+      dateLisible(MINUIT_ET_DEMIE, options, FUSEAU_DU_SERVEUR),
+      "octobre",
+    );
+    assert.equal(
+      dateLisible(MINUIT_ET_DEMIE, options, FUSEAU_DU_SERVEUR, "en"),
+      "October",
+    );
+  });
+
+  it("le composant rend la date dans la langue du fournisseur", () => {
+    const html = renderToStaticMarkup(
+      createElement(FournisseurDeLangue, {
+        langue: "en",
+        children: createElement(DateLocale, {
+          ms: MINUIT_ET_DEMIE,
+          options: { month: "long" },
+        }),
+      }),
+    );
+    assert.match(html, />October</);
   });
 });
