@@ -22,9 +22,11 @@ export function champManquant({
   password: string;
   isDemo: boolean;
   displayName: string;
-}): { champ: ChampDeConnexion; message: string } | null {
-  if (!username.trim()) return { champ: "identifiant", message: "Il manque ton identifiant." };
-  if (!password) return { champ: "mot-de-passe", message: "Il manque ton mot de passe." };
-  if (isDemo && !displayName.trim()) return { champ: "prenom", message: "Il manque ton pseudo : c'est lui qui s'affiche en partie." };
+}): { champ: ChampDeConnexion } | null {
+  // Le message est celui du dictionnaire, par champ (`connexion.manque`) :
+  // la phrase se dit dans la langue de la personne, pas ici.
+  if (!username.trim()) return { champ: "identifiant" };
+  if (!password) return { champ: "mot-de-passe" };
+  if (isDemo && !displayName.trim()) return { champ: "prenom" };
   return null;
 }

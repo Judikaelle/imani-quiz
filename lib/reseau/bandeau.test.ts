@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { createElement } from "react";
+import { type ComponentProps, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
 import { BandeauHorsLigne } from "@/components/ui/bandeau-hors-ligne";
 import { texteLu } from "@/lib/a11y/texte-lu";
 
@@ -14,7 +15,9 @@ import { texteLu } from "@/lib/a11y/texte-lu";
  */
 describe("le bandeau des échecs du sondage", () => {
   const rendu = (props: { visible: boolean; panneServeur?: boolean }) =>
-    renderToStaticMarkup(createElement(BandeauHorsLigne, props));
+    renderToStaticMarkup(
+      createElement(FournisseurDeLangue, { langue: "fr" } as ComponentProps<typeof FournisseurDeLangue>, createElement(BandeauHorsLigne, props)),
+    );
 
   it("dit que c'est le serveur quand c'est lui", () => {
     const html = rendu({ visible: true, panneServeur: true });
@@ -24,6 +27,14 @@ describe("le bandeau des échecs du sondage", () => {
 
   it("garde « Connexion perdue » pour une coupure", () => {
     assert.match(rendu({ visible: true }), /Connexion perdue/);
+  });
+
+  it("se dit en anglais quand la langue l'est", () => {
+    const html = renderToStaticMarkup(
+      createElement(FournisseurDeLangue, { langue: "en" } as ComponentProps<typeof FournisseurDeLangue>, createElement(BandeauHorsLigne, { visible: true })),
+    );
+    assert.match(html, /Connection lost/);
+    assert.doesNotMatch(html, /Connexion perdue/);
   });
 
   it("ne dit rien tant que le sondage répond", () => {

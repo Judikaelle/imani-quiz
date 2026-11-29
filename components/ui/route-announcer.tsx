@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { CONTENU_ID, titleOf } from "@/lib/nav/routes";
 
 /**
@@ -18,6 +19,7 @@ import { CONTENU_ID, titleOf } from "@/lib/nav/routes";
  */
 export function RouteAnnouncer() {
   const pathname = usePathname();
+  const t = useT();
   const [annonce, setAnnonce] = useState("");
 
   // L'ajustement se fait au rendu, pas dans un effet : c'est l'état dérivé
@@ -27,7 +29,7 @@ export function RouteAnnouncer() {
   const change = dernier !== pathname;
   if (change) {
     setDernier(pathname);
-    setAnnonce(titleOf(pathname));
+    setAnnonce(titleOf(pathname, t));
   }
 
   // Le focus, lui, est un effet de bord sur le DOM : il attend le rendu.

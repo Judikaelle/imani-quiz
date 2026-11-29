@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
+
 /**
  * La croix qui referme une fenêtre, en haut à droite.
  *
@@ -20,12 +22,13 @@ export function CroixDeFermeture({
   /** De quoi la poser dans un en-tête déjà construit. */
   className?: string;
 }) {
+  const t = useT();
   return (
     <button
       type="button"
       onClick={onFermer}
-      aria-label="Fermer"
-      title="Fermer"
+      aria-label={t.commun.fermer}
+      title={t.commun.fermer}
       className={`grid size-8 shrink-0 place-items-center rounded-full border-2 border-border bg-card text-muted-foreground transition-colors hover:text-foreground ${className}`}
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">

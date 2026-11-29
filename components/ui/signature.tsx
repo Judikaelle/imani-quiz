@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { VERSION } from "@/lib/changelog";
 import { isInGame } from "@/lib/nav/routes";
 
@@ -25,12 +26,13 @@ import { isInGame } from "@/lib/nav/routes";
  */
 export function Signature() {
   const pathname = usePathname();
+  const t = useT();
   if (isInGame(pathname)) return null;
 
   return (
     <div className="pointer-events-none fixed bottom-3 right-4 z-40 select-none">
       <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-semibold tracking-wide text-muted-foreground/70">
-        La singerie grecque
+        {t.signature.studio}
         <span aria-hidden="true" className="opacity-70"> · v{VERSION}</span>
       </p>
     </div>

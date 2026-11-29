@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { rejoindreLAttente } from "@/components/ui/attente";
 
 /**
@@ -17,14 +18,15 @@ import { rejoindreLAttente } from "@/components/ui/attente";
  * `useFinDeChargement` — une attente qui s'est vue finit dessous, une
  * attente trop courte pour se voir finit d'un coup.
  */
-export function LoadingScreen({ label = "Chargement" }: { label?: string }) {
+export function LoadingScreen({ label }: { label?: string }) {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   // Avant la première image : calée après, l'attente partirait d'une frame en retard.
   useLayoutEffect(() => (ref.current ? rejoindreLAttente(ref.current) : undefined), []);
 
   return (
     <div ref={ref} data-chargement="" aria-busy="true" className="duel-load relative z-10 min-h-[60vh]">
-      <span className="sr-only">{label}…</span>
+      <span className="sr-only">{label ?? t.commun.chargement}…</span>
     </div>
   );
 }

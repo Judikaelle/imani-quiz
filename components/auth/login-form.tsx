@@ -5,6 +5,7 @@ import { login } from "@/app/login/actions";
 import { AvisDEchec } from "@/components/ui/avis-d-echec";
 import { type ChampDeConnexion, champManquant } from "@/lib/auth/champ-manquant";
 import { DEMO_LOGIN_USERNAME } from "@/lib/auth/demo";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 
 const inputClass =
   "rounded-2xl border-[3px] border-foreground/15 bg-card px-4 py-3 text-base font-semibold outline-none transition focus:border-foreground/35";
@@ -25,6 +26,7 @@ const labelClass = "text-sm font-black";
  * maintenant le champ manquant et y pose le focus (lib/auth/champ-manquant.ts).
  */
 export function LoginForm({ next }: { next: string }) {
+  const t = useT();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -45,14 +47,14 @@ export function LoginForm({ next }: { next: string }) {
     if (pending) return;
     const manque = champManquant({ username, password, isDemo, displayName });
     if (manque) {
-      setError(manque.message);
+      setError(t.connexion.manque[manque.champ]);
       champs[manque.champ].current?.focus();
       return;
     }
     setError(null);
     startTransition(async () => {
       const result = await login(username.trim(), password, next, isDemo ? displayName.trim() : undefined);
-      if (result?.error) setError(result.error);
+      if (result?.error) setError(t.connexion.erreurs[result.error]);
     });
   };
 
@@ -72,7 +74,7 @@ export function LoginForm({ next }: { next: string }) {
           champ n'a aucune raison de se battre contre ce qu'on lui donne. */}
       <div className="flex flex-col gap-1">
         <label htmlFor="identifiant" className={labelClass}>
-          Identifiant
+          {t.connexion.identifiant}
         </label>
         <input
           ref={identifiant}
@@ -80,7 +82,7 @@ export function LoginForm({ next }: { next: string }) {
           autoFocus
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          placeholder="Identifiant"
+          placeholder={t.connexion.identifiant}
           autoComplete="username"
           autoCapitalize="none"
           autoCorrect="off"
@@ -90,7 +92,7 @@ export function LoginForm({ next }: { next: string }) {
       </div>
       <div className="flex flex-col gap-1">
         <label htmlFor="mot-de-passe" className={labelClass}>
-          Mot de passe
+          {t.connexion.motDePasse}
         </label>
         <input
           ref={motDePasse}
@@ -98,7 +100,7 @@ export function LoginForm({ next }: { next: string }) {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Mot de passe"
+          placeholder={t.connexion.motDePasse}
           autoComplete="current-password"
           className={inputClass}
         />
@@ -106,12 +108,12 @@ export function LoginForm({ next }: { next: string }) {
       {isDemo && (
         <div className="ui-arrivee flex flex-col gap-1">
           <label htmlFor="prenom-de-demo" className={labelClass}>
-            Ton pseudo
+            {t.connexion.pseudo}
           </label>
           {/* La consigne reste écrite : en placeholder, elle s'effaçait à la
               première lettre. */}
           <p id="consigne-du-prenom" className="text-xs text-muted-foreground">
-            C&apos;est lui qui s&apos;affiche aux autres pendant les parties.
+            {t.connexion.consigneDuPseudo}
           </p>
           <input
             ref={prenom}
@@ -119,7 +121,7 @@ export function LoginForm({ next }: { next: string }) {
             aria-describedby="consigne-du-prenom"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
-            placeholder="Ton pseudo"
+            placeholder={t.connexion.pseudo}
             maxLength={24}
             className={inputClass}
           />
@@ -132,7 +134,7 @@ export function LoginForm({ next }: { next: string }) {
         className="candy-btn px-4 py-3 text-base text-[var(--candy-ink)] disabled:opacity-50"
         style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
       >
-        {pending ? "Connexion…" : "Se connecter"}
+        {pending ? t.connexion.connexionEnCours : t.connexion.seConnecter}
       </button>
     </form>
   );

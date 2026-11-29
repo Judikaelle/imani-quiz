@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
+import { fr } from "@/lib/i18n/fr";
 import { abandonTargetOf, boutonsDeNavigation, demandeConfirmation, depuisLHistorique, isInGame, parentOf, titleOf } from "./routes";
 
 test("parentOf : le menu et la connexion n'ont pas de parent", () => {
@@ -10,7 +12,7 @@ test("parentOf : le menu et la connexion n'ont pas de parent", () => {
 
 test("parentOf : les écrans du menu remontent au menu", () => {
   for (const chemin of ["/jouer", "/historique", "/historique/statistiques", "/historique/questions", "/options", "/nouveautes", "/a-propos"]) {
-    assert.deepEqual(parentOf(chemin), { href: "/", label: "Menu" }, chemin);
+    assert.deepEqual(parentOf(chemin), { href: "/", cle: "menu" }, chemin);
   }
 });
 
@@ -18,13 +20,13 @@ test("parentOf : un mode de jeu remonte à Jouer, pas au menu", () => {
   // Sans quoi le retour sauterait l'écran qu'on vient d'utiliser pour venir,
   // et changer d'avis entre deux modes demanderait de traverser le menu.
   for (const chemin of ["/multi", "/royale", "/solo"]) {
-    assert.deepEqual(parentOf(chemin), { href: "/jouer", label: "Jouer" }, chemin);
+    assert.deepEqual(parentOf(chemin), { href: "/jouer", cle: "jouer" }, chemin);
   }
 });
 
 test("parentOf : une salle remonte à son écran de création, pas au menu", () => {
-  assert.deepEqual(parentOf("/multi/AB12CD"), { href: "/jouer", label: "Jouer" });
-  assert.deepEqual(parentOf("/multi/match/AB12CD"), { href: "/jouer", label: "Jouer" });
+  assert.deepEqual(parentOf("/multi/AB12CD"), { href: "/jouer", cle: "jouer" });
+  assert.deepEqual(parentOf("/multi/match/AB12CD"), { href: "/jouer", cle: "jouer" });
 });
 
 test("isInGame : seules les salles comptent comme une partie en cours", () => {
@@ -41,17 +43,17 @@ test("isInGame : seules les salles comptent comme une partie en cours", () => {
 });
 
 test("titleOf : chaque écran a un nom à annoncer", () => {
-  assert.equal(titleOf("/"), "Menu principal");
-  assert.equal(titleOf("/jouer"), "Jouer");
-  assert.equal(titleOf("/options"), "Options");
-  assert.equal(titleOf("/historique"), "Historique");
-  assert.equal(titleOf("/historique/statistiques"), "Statistiques");
-  assert.equal(titleOf("/historique/questions"), "Questions");
+  assert.equal(titleOf("/", fr), "Menu principal");
+  assert.equal(titleOf("/jouer", fr), "Jouer");
+  assert.equal(titleOf("/options", fr), "Options");
+  assert.equal(titleOf("/historique", fr), "Historique");
+  assert.equal(titleOf("/historique/statistiques", fr), "Statistiques");
+  assert.equal(titleOf("/historique/questions", fr), "Questions");
   // Une salle n'est pas dans la table : elle est reconnue à sa forme.
-  assert.equal(titleOf("/multi/AB12CD"), "Partie à plusieurs");
-  assert.equal(titleOf("/multi/match/AB12CD"), "Salon des Playoffs à plusieurs");
+  assert.equal(titleOf("/multi/AB12CD", fr), "Partie à plusieurs");
+  assert.equal(titleOf("/multi/match/AB12CD", fr), "Salon des Playoffs à plusieurs");
   // Un chemin inconnu ne doit pas annoncer un nom faux.
-  assert.equal(titleOf("/quelque-chose"), "Tricky Quiz");
+  assert.equal(titleOf("/quelque-chose", fr), "Tricky Quiz");
 });
 
 test("abandonTargetOf : seule une salle abandonne quelque chose", () => {
@@ -90,7 +92,7 @@ test("boutonsDeNavigation : le menu reste pendant une partie, le retour non", ()
   // La partie terminée, tout revient : le classement a la même adresse que
   // la question précédente.
   const apres = boutonsDeNavigation("/multi/AB12CD", false);
-  assert.deepEqual(apres?.retour, { href: "/jouer", label: "Jouer" });
+  assert.deepEqual(apres?.retour, { href: "/jouer", cle: "jouer" });
   assert.equal(apres?.menu, true);
 });
 
@@ -103,7 +105,7 @@ test("boutonsDeNavigation : le menu partout, le retour au deuxième cran", () =>
 
   const salle = boutonsDeNavigation("/multi/match/AB12CD", false);
   assert.equal(salle?.menu, true);
-  assert.deepEqual(salle?.retour, { href: "/jouer", label: "Jouer" });
+  assert.deepEqual(salle?.retour, { href: "/jouer", cle: "jouer" });
 });
 
 test("boutonsDeNavigation : le menu s'affiche jusque sur le menu", () => {
@@ -119,13 +121,13 @@ test("boutonsDeNavigation : le menu s'affiche jusque sur le menu", () => {
 });
 
 test("la partie à plusieurs : sa salle remonte à son écran, et la quitter se confirme", () => {
-  assert.deepEqual(parentOf("/multi"), { href: "/jouer", label: "Jouer" });
-  assert.deepEqual(parentOf("/multi/abc-123"), { href: "/jouer", label: "Jouer" });
+  assert.deepEqual(parentOf("/multi"), { href: "/jouer", cle: "jouer" });
+  assert.deepEqual(parentOf("/multi/abc-123"), { href: "/jouer", cle: "jouer" });
   assert.equal(isInGame("/multi/abc-123"), true);
   assert.equal(isInGame("/multi"), false);
   assert.deepEqual(abandonTargetOf("/multi/abc-123"), { kind: "multi", id: "abc-123" });
   assert.equal(abandonTargetOf("/multi"), null);
-  assert.equal(titleOf("/multi"), "Multijoueur");
+  assert.equal(titleOf("/multi", fr), "Multijoueur");
 });
 
 test("le Battle Royale : sa salle remonte à son écran, et la quitter se confirme", () => {
@@ -140,19 +142,19 @@ test("le Battle Royale : sa salle remonte à son écran, et la quitter se confir
   // Une royale est une partie : elle se quitte par le même geste que le
   // Multijoueur, quitterPartieAction.
   assert.deepEqual(abandonTargetOf("/royale/abc-123"), { kind: "multi", id: "abc-123" });
-  assert.deepEqual(parentOf("/royale/abc-123"), { href: "/jouer", label: "Jouer" });
-  assert.equal(titleOf("/royale/abc-123"), "Partie de Battle Royale");
+  assert.deepEqual(parentOf("/royale/abc-123"), { href: "/jouer", cle: "jouer" });
+  assert.equal(titleOf("/royale/abc-123", fr), "Partie de Battle Royale");
 
   // Son écran de configuration n'est pas une salle, et vit sous Jouer.
   assert.equal(isInGame("/royale"), false);
   assert.equal(abandonTargetOf("/royale"), null);
-  assert.deepEqual(parentOf("/royale"), { href: "/jouer", label: "Jouer" });
-  assert.equal(titleOf("/royale"), "Battle Royale");
+  assert.deepEqual(parentOf("/royale"), { href: "/jouer", cle: "jouer" });
+  assert.equal(titleOf("/royale", fr), "Battle Royale");
 
   // Pendant la partie, pas de retour d'un clic distrait ; le classement
   // affiché, il ramène à Jouer : /royale ouvre un salon (30 octobre 2026).
   assert.equal(boutonsDeNavigation("/royale/abc-123", true)?.retour, null);
-  assert.deepEqual(boutonsDeNavigation("/royale/abc-123", false)?.retour, { href: "/jouer", label: "Jouer" });
+  assert.deepEqual(boutonsDeNavigation("/royale/abc-123", false)?.retour, { href: "/jouer", cle: "jouer" });
 });
 
 test("les Playoffs à plusieurs : /multi/match n'est pas une salle, sa salle si", () => {
@@ -160,28 +162,37 @@ test("les Playoffs à plusieurs : /multi/match n'est pas une salle, sa salle si"
   // en être une : c'est l'adresse qui ouvre un salon de Playoffs.
   assert.equal(isInGame("/multi/match"), false);
   assert.equal(abandonTargetOf("/multi/match"), null);
-  assert.deepEqual(parentOf("/multi/match"), { href: "/jouer", label: "Jouer" });
-  assert.equal(titleOf("/multi/match"), "Playoffs à plusieurs");
+  assert.deepEqual(parentOf("/multi/match"), { href: "/jouer", cle: "jouer" });
+  assert.equal(titleOf("/multi/match", fr), "Playoffs à plusieurs");
 
   // Sa salle, elle, une fois le match créé.
   assert.equal(isInGame("/multi/match/abc-123"), true);
   assert.deepEqual(abandonTargetOf("/multi/match/abc-123"), { kind: "multi-match", id: "abc-123" });
-  assert.deepEqual(parentOf("/multi/match/abc-123"), { href: "/jouer", label: "Jouer" });
-  assert.equal(titleOf("/multi/match/abc-123"), "Salon des Playoffs à plusieurs");
+  assert.deepEqual(parentOf("/multi/match/abc-123"), { href: "/jouer", cle: "jouer" });
+  assert.equal(titleOf("/multi/match/abc-123", fr), "Salon des Playoffs à plusieurs");
 });
 
 test("parentOf : une partie ouverte depuis l'Historique y ramène, et seulement elle", () => {
   for (const chemin of ["/multi/abc123", "/multi/match/abc123", "/royale/abc123", "/solo/abc123/recap", "/solo/abc123"]) {
-    assert.deepEqual(parentOf(chemin, "historique"), { href: "/historique", label: "Historique" }, chemin);
+    assert.deepEqual(parentOf(chemin, "historique"), { href: "/historique", cle: "historique" }, chemin);
   }
   // Sans le dire, une salle remonte toujours à Jouer : c'est le chemin de qui vient de jouer.
-  assert.deepEqual(parentOf("/multi/abc123"), { href: "/jouer", label: "Jouer" });
+  assert.deepEqual(parentOf("/multi/abc123"), { href: "/jouer", cle: "jouer" });
   // Le paramètre ne détourne pas les écrans de menu.
-  assert.deepEqual(parentOf("/multi", "historique"), { href: "/jouer", label: "Jouer" });
-  assert.deepEqual(boutonsDeNavigation("/multi/abc123", false, "historique")?.retour, { href: "/historique", label: "Historique" });
+  assert.deepEqual(parentOf("/multi", "historique"), { href: "/jouer", cle: "jouer" });
+  assert.deepEqual(boutonsDeNavigation("/multi/abc123", false, "historique")?.retour, { href: "/historique", cle: "historique" });
 });
 
 test("depuisLHistorique : le paramètre s'ajoute à l'adresse, qu'elle en ait déjà ou non", () => {
   assert.equal(depuisLHistorique("/multi/abc"), "/multi/abc?depuis=historique");
   assert.equal(depuisLHistorique("/solo/abc/recap?x=1"), "/solo/abc/recap?x=1&depuis=historique");
+});
+
+test("titleOf et les destinations se disent en anglais", () => {
+  const en = dictionnaire("en");
+  assert.equal(titleOf("/", en), "Main menu");
+  assert.equal(titleOf("/multi/AB12CD", en), "Multiplayer game");
+  assert.equal(titleOf("/login", en), "Log in");
+  assert.equal(en.nav.destinations[parentOf("/multi")!.cle], "Play");
+  assert.equal(en.nav.destinations[parentOf("/solo/abc")!.cle], "Practice");
 });

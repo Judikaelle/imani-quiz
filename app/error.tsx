@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 
 /**
@@ -18,6 +19,7 @@ import { rapporterErreur } from "@/lib/erreurs/rapport";
  * serveur, il rejouait la réponse cassée (voir lib/erreurs/reessayer.test.ts).
  */
 export default function Erreur({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
+  const t = useT();
   const titre = useRef<HTMLHeadingElement>(null);
   const reessayer = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -44,13 +46,12 @@ export default function Erreur({ error, retry }: { error: Error & { digest?: str
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 text-center">
-      <p className="duel-rise text-xs font-black uppercase tracking-[0.3em] text-muted-foreground">Aïe</p>
+      <p className="duel-rise text-xs font-black uppercase tracking-[0.3em] text-muted-foreground">{t.erreur.surtitre}</p>
       <h1 ref={titre} tabIndex={-1} className="duel-slam candy-title my-3 text-5xl outline-none" style={{ color: "var(--candy-lose-texte)" }}>
-        Ça a cassé
+        {t.erreur.titre}
       </h1>
       <p role="alert" className="duel-rise mb-8 text-sm text-muted-foreground" style={{ animationDelay: "200ms" }}>
-        Quelque chose n&apos;a pas tenu de notre côté. L&apos;incident est remonté ; rien de ce que tu as joué
-        n&apos;est perdu.
+        {t.erreur.explication}
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
@@ -61,16 +62,16 @@ export default function Erreur({ error, retry }: { error: Error & { digest?: str
           className="candy-btn px-8 py-3 text-lg text-[var(--candy-ink)]"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >
-          Réessayer
+          {t.erreur.reessayer}
         </button>
         <Link href="/" className="candy-btn bg-card px-6 py-3 text-sm">
-          Retour au menu
+          {t.commun.retourAuMenu}
         </Link>
       </div>
       {error.digest && (
         // De quoi retrouver la trace dans le journal du serveur, si on vient
         // à en parler.
-        <p className="mt-8 font-mono text-[calc(0.65rem*var(--echelle-texte,1))] text-muted-foreground">réf. {error.digest}</p>
+        <p className="mt-8 font-mono text-[calc(0.65rem*var(--echelle-texte,1))] text-muted-foreground">{t.erreur.reference} {error.digest}</p>
       )}
     </div>
   );

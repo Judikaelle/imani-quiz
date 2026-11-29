@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { createElement } from "react";
+import { type ComponentProps, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Erreur from "@/app/error";
+import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
 
 /**
  * « Ça a cassé » se dit, et reprend le focus.
@@ -21,7 +22,13 @@ import Erreur from "@/app/error";
  * reçoit au montage. Le geste lui-même se vérifie au clavier.
  */
 describe("l'écran « Ça a cassé »", () => {
-  const html = renderToStaticMarkup(createElement(Erreur, { error: new Error("boum"), retry: () => {} }));
+  const html = renderToStaticMarkup(
+    createElement(
+      FournisseurDeLangue,
+      { langue: "fr" } as ComponentProps<typeof FournisseurDeLangue>,
+      createElement(Erreur, { error: new Error("boum"), retry: () => {} }),
+    ),
+  );
 
   it("pose son titre comme cible du focus", () => {
     assert.match(html, /<h1[^>]*tabindex="-1"[^>]*>\s*Ça a cassé/);

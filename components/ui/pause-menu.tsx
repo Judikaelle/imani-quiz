@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { OptionsPanel } from "@/components/quiz/options/panneau";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { setPauseOuverte, useChronoArretable, usePartieEnCours, useSalon } from "@/lib/nav/partie";
@@ -38,6 +39,7 @@ export const OUVRIR_LES_OPTIONS = "duel:options";
  * est déjà dans la barre système, les secondes au menu principal.
  */
 export function PauseMenu() {
+  const t = useT();
   const [ouvert, setOuvert] = useState(false);
   const [vue, setVue] = useState<"menu" | "options">("menu");
   // Ouvertes par la roue crantée, les options n'ont pas de menu derrière
@@ -181,11 +183,11 @@ export function PauseMenu() {
         <div ref={boite} data-fenetre-options="" className="candy-card flex max-h-full w-full max-w-4xl flex-col overflow-y-auto p-6 sm:p-8">
           <div className="mb-6 flex flex-wrap items-center gap-4">
             <p id="titre-pause" className="candy-title mr-auto text-4xl" style={{ color: "var(--candy-gold)" }}>
-              Options
+              {t.pause.options}
             </p>
             {!direct && (
               <button type="button" onClick={() => setVue("menu")} className="candy-btn bg-card px-5 py-2.5 text-sm">
-                ‹ Retour
+                {t.pause.retour}
               </button>
             )}
             {/* La croix, en haut à droite, comme toute fenêtre qui se referme
@@ -194,8 +196,8 @@ export function PauseMenu() {
               type="button"
               onClick={fermerTout}
               className="flex size-11 items-center justify-center rounded-xl border-[3px] border-border bg-card text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground"
-              aria-label="Fermer les options"
-              title="Fermer"
+              aria-label={t.pause.fermerLesOptions}
+              title={t.commun.fermer}
             >
               <IconClose size={20} />
             </button>
@@ -205,10 +207,10 @@ export function PauseMenu() {
       ) : (
         <div ref={boite} className="candy-card w-full max-w-sm p-8">
           <p id="titre-pause" className="candy-title mb-1 text-center text-4xl" style={{ color: "var(--candy-gold)" }}>
-            {enPartie ? "Pause" : "Menu"}
+            {enPartie ? t.pause.pause : t.pause.menu}
           </p>
           <p className="mb-7 text-center text-xs text-muted-foreground">
-            {legendeDePause(enPartie, salon, chronoArrete)}
+            {legendeDePause(t.pause.legende, enPartie, salon, chronoArrete)}
           </p>
 
           <div className="flex flex-col gap-3">
@@ -221,11 +223,11 @@ export function PauseMenu() {
               className={lien}
               style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" }}
             >
-              Reprendre
+              {t.pause.reprendre}
             </button>
 
             <button ref={boutonOptions} type="button" onClick={() => setVue("options")} className={`${lien} bg-card`}>
-              Options
+              {t.pause.options}
             </button>
 
             {/* Déjà au menu principal : le bouton n'aurait nulle part où aller. */}
@@ -249,7 +251,7 @@ export function PauseMenu() {
                     : { borderColor: "var(--border)", boxShadow: "none" }
                 }
               >
-                {enPartie ? "Quitter la partie" : "Retour au menu"}
+                {enPartie ? t.pause.quitterLaPartie : t.commun.retourAuMenu}
               </button>
             )}
           </div>

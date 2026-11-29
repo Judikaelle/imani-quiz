@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
+
 /**
  * Ce qu'on dit quand le serveur ne répond plus.
  *
@@ -16,6 +18,7 @@
  * en erreur — voir estUnePanneDuServeur.
  */
 export function BandeauHorsLigne({ visible, panneServeur = false }: { visible: boolean; panneServeur?: boolean }) {
+  const t = useT();
   // LA RÉGION VIVANTE RESTE MONTÉE, VIDE, tant que tout va bien. Elle naissait
   // avec « Connexion perdue », et un conteneur qui apparaît en même temps que
   // son texte n'est pas lu par une bonne partie des couples navigateur et
@@ -34,7 +37,7 @@ export function BandeauHorsLigne({ visible, panneServeur = false }: { visible: b
           }}
         >
           <span aria-hidden="true" className="duel-pulse inline-block size-2 rounded-full bg-white" />
-          {panneServeur ? "Le serveur a un souci — on réessaie…" : "Connexion perdue — on réessaie…"}
+          {panneServeur ? t.horsLigne.serveur : t.horsLigne.connexion}
         </p>
       )}
     </div>

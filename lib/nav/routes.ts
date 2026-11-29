@@ -1,3 +1,5 @@
+import type { Dictionnaire } from "@/lib/i18n/fr";
+
 /**
  * D'où l'on vient, écran par écran.
  *
@@ -9,9 +11,16 @@
  */
 export interface Destination {
   href: string;
-  /** Ce qu'annonce le bouton, pour que l'on sache où l'on va avant d'appuyer. */
-  label: string;
+  /**
+   * Ce qu'annonce le bouton, pour que l'on sache où l'on va avant d'appuyer :
+   * la clé du nom dans le dictionnaire (`nav.destinations`), que l'écran met
+   * dans la langue de la personne.
+   */
+  cle: CleDeDestination;
 }
+
+export type CleDeDestination = keyof Dictionnaire["nav"]["destinations"];
+export type CleDeTitre = keyof Dictionnaire["nav"]["titres"];
 
 /**
  * Le repère qui porte le contenu de l'écran.
@@ -23,9 +32,9 @@ export interface Destination {
  */
 export const CONTENU_ID = "contenu";
 
-const ACCUEIL: Destination = { href: "/", label: "Menu" };
-const JOUER: Destination = { href: "/jouer", label: "Jouer" };
-const HISTORIQUE: Destination = { href: "/historique", label: "Historique" };
+const ACCUEIL: Destination = { href: "/", cle: "menu" };
+const JOUER: Destination = { href: "/jouer", cle: "jouer" };
+const HISTORIQUE: Destination = { href: "/historique", cle: "historique" };
 
 /**
  * L'Historique ouvre une partie jouée en le disant dans l'adresse
@@ -83,7 +92,7 @@ export function parentOf(pathname: string, depuis: string | null = null): Destin
     return HISTORIQUE;
   }
   if (estSalleMatchMulti(pathname) || estSalleMulti(pathname) || estSalleRoyale(pathname) || pathname === "/multi/match") return JOUER;
-  if (pathname.startsWith("/solo/")) return { href: "/solo", label: "Entraînement" };
+  if (pathname.startsWith("/solo/")) return { href: "/solo", cle: "solo" };
   // Les trois modes vivent sous Jouer : y revenir rend le choix qu'on vient
   // de faire, et non le menu d'où l'on était parti deux écrans plus tôt.
   if (ECRANS_JEU.has(pathname)) return JOUER;
@@ -113,34 +122,37 @@ export function isInGame(pathname: string): boolean {
  * quitter. Ces libellés sont ceux du menu, pour que ce qui est entendu
  * corresponde à ce qui a été choisi.
  */
-const TITRES: Record<string, string> = {
-  "/": "Menu principal",
-  "/jouer": "Jouer",
-  "/multi": "Multijoueur",
-  "/multi/match": "Playoffs à plusieurs",
-  "/royale": "Battle Royale",
-  "/historique": "Historique",
-  "/historique/statistiques": "Statistiques",
-  "/historique/questions": "Questions",
-  "/historique/album": "Album",
-  "/solo": "Entraînement",
-  "/options": "Options",
-  "/nouveautes": "Nouveautés",
-  "/a-propos": "À propos",
-  "/debug": "Debug",
-  "/login": "Connexion",
+const TITRES: Record<string, CleDeTitre> = {
+  "/": "accueil",
+  "/jouer": "jouer",
+  "/multi": "multi",
+  "/multi/match": "matchMulti",
+  "/royale": "royale",
+  "/historique": "historique",
+  "/historique/statistiques": "statistiques",
+  "/historique/questions": "questions",
+  "/historique/album": "album",
+  "/solo": "solo",
+  "/options": "options",
+  "/nouveautes": "nouveautes",
+  "/a-propos": "aPropos",
+  "/debug": "debug",
+  "/login": "connexion",
 };
 
-export function titleOf(pathname: string): string {
+/** Quel nom porte cet écran : la clé dans `nav.titres`. */
+export function cleDeTitre(pathname: string): CleDeTitre {
   const connu = TITRES[pathname];
   if (connu) return connu;
-  if (estSalleMatchMulti(pathname)) return "Salon des Playoffs à plusieurs";
-  if (estSalleMulti(pathname)) return "Partie à plusieurs";
-  if (estSalleRoyale(pathname)) return "Partie de Battle Royale";
-  if (estSeanceSolo(pathname)) return "Séance d'entraînement";
-  if (pathname.endsWith("/recap")) return "Bilan de la séance";
-  return "Tricky Quiz";
+  if (estSalleMatchMulti(pathname)) return "salonMatchMulti";
+  if (estSalleMulti(pathname)) return "salleMulti";
+  if (estSalleRoyale(pathname)) return "salleRoyale";
+  if (estSeanceSolo(pathname)) return "seanceSolo";
+  if (pathname.endsWith("/recap")) return "bilan";
+  return "ailleurs";
 }
+
+export const titleOf = (pathname: string, t: Dictionnaire): string => t.nav.titres[cleDeTitre(pathname)];
 
 /**
  * La partie à abandonner en quittant cet écran, s'il y en a une.

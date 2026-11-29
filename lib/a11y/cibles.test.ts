@@ -87,7 +87,7 @@ describe("l'intitulé d'un curseur des Options transmet le clic", () => {
 describe("le bouton « Couper le son » a la taille de ses voisins", () => {
   it("40 × 40, comme le plein écran et les options", () => {
     const source = lire("components/ui/system-bar.tsx");
-    const i = source.indexOf('"Couper le son"');
+    const i = source.indexOf("t.barre.couperLeSon");
     assert.notEqual(i, -1, "le bouton est introuvable");
     const balise = source.slice(source.lastIndexOf("<button", i), source.indexOf(">", i));
     assert.equal(hauteurPx(balise), 40, "le geste le plus urgent de la barre n'a pas la cible la plus petite");

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
+import { estLangue, LANGUE_DE_REPLI, type Langue } from "@/lib/i18n/langues";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 
 /**
@@ -17,13 +19,25 @@ import { rapporterErreur } from "@/lib/erreurs/rapport";
  * `reset()`, qui rejouait ce qui venait de casser (voir
  * lib/erreurs/reessayer.test.ts).
  */
+/**
+ * La langue de la page qui vient de casser : la mise en page racine, qui la
+ * pose sur `<html lang>`, est précisément ce qu'on remplace, et le fournisseur
+ * de langue avec elle. À défaut de document (rendu serveur), le repli.
+ */
+function langueDeLaPage(): Langue {
+  const lang = typeof document === "undefined" ? undefined : document.documentElement.lang;
+  return estLangue(lang) ? lang : LANGUE_DE_REPLI;
+}
+
 export default function ErreurGlobale({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
+  const langue = langueDeLaPage();
+  const t = dictionnaire(langue).erreur;
   useEffect(() => {
     rapporterErreur(error, "mise en page racine", error.digest);
   }, [error]);
 
   return (
-    <html lang="fr">
+    <html lang={langue} suppressHydrationWarning>
       <body
         style={{
           margin: 0,
@@ -38,9 +52,9 @@ export default function ErreurGlobale({ error, retry }: { error: Error & { diges
         }}
       >
         <div>
-          <h1 style={{ fontSize: "1.75rem", margin: "0 0 0.75rem" }}>Tricky Quiz n&apos;a pas pu démarrer</h1>
+          <h1 style={{ fontSize: "1.75rem", margin: "0 0 0.75rem" }}>{t.demarrage}</h1>
           <p style={{ opacity: 0.7, margin: "0 0 1.5rem", fontSize: "0.95rem" }}>
-            L&apos;incident est remonté. Un rechargement suffit le plus souvent.
+            {t.incidentRemonte}
           </p>
           <button
             type="button"
@@ -56,11 +70,11 @@ export default function ErreurGlobale({ error, retry }: { error: Error & { diges
               cursor: "pointer",
             }}
           >
-            Recharger
+            {t.recharger}
           </button>
           {error.digest && (
             <p style={{ marginTop: "2rem", fontFamily: "monospace", fontSize: "0.7rem", opacity: 0.5 }}>
-              réf. {error.digest}
+              {t.reference} {error.digest}
             </p>
           )}
         </div>
