@@ -28,6 +28,12 @@ describe("fuites de texte français", () => {
     '<p aria-label={"Fermer"} />',
     "<p title={`Salut`} />",
     'const R = [{ label: "Audio" }];',
+    "<p>{`Salut ${n}`}</p>",
+    "<p>{ok ? `Salut ${n}` : null}</p>",
+    "<p title={`Salut ${n}`} />",
+    "<p>{ok && `Salut ${n}`}</p>",
+    'const R = [{ label: ok ? "A" : "B" }];',
+    "const R = [{ label: `Salut ${n}` }];",
   ];
   for (const source of A_SIGNALER) {
     it(`signale ${source}`, () => {
@@ -43,6 +49,9 @@ describe("fuites de texte français", () => {
     '<div className="flex gap-2" />',
     "<p>{t.menu.jouer}</p>",
     "// <b>Jouer</b>",
+    '<p className={`flex ${ok ? "a" : "b"}`} />',
+    "const R = [{ label: t.menu.jouer }];",
+    'const R = [{ label: ok ? t.a : t.b }];',
   ];
   for (const source of A_LAISSER) {
     it(`laisse passer ${source}`, () => {

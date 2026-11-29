@@ -11,7 +11,9 @@ import ts from "typescript";
  *    conditionnel ou d'un `&&` dans une telle expression ;
  *  - une chaîne en valeur d'un attribut lisible (`aria-label`, `title`,
  *    `placeholder`, `alt`, `label`, `hint`), écrite `a="…"` ou `a={"…"}` ;
- *  - une propriété d'objet dont la clé nomme un texte (`label`, `titre`…).
+ *  - une propriété d'objet dont la clé nomme un texte (`label`, `titre`…),
+ *    aussi quand la valeur est une branche de conditionnel.
+ * Un gabarit à substitutions (`` `Salut ${n}` ``) compte comme une chaîne.
  * Les commentaires n'existent pas dans l'arbre : ils parlent à l'équipe.
  */
 const ATTRIBUTS_LISIBLES = new Set(["aria-label", "title", "placeholder", "alt", "label", "hint"]);
@@ -20,16 +22,21 @@ const CLES_DE_TEXTE = new Set(["label", "hint", "titre", "quoi", "texte", "descr
 const LETTRE = /\p{L}/u;
 const ENTITE = /&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi;
 
-const estChaine = (n: ts.Node): n is ts.StringLiteral | ts.NoSubstitutionTemplateLiteral =>
-  ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n);
+type Texte = ts.StringLiteral | ts.NoSubstitutionTemplateLiteral | ts.TemplateExpression;
 
-/** Remonte les parenthèses, branches de conditionnel et `&&` jusqu'à l'expression JSX qui porte la chaîne. */
-function expressionJsxDe(n: ts.Node): ts.JsxExpression | null {
+const estTexte = (n: ts.Node): n is Texte =>
+  ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isTemplateExpression(n);
+
+/** Ce que la chaîne écrit en dur : un gabarit à substitutions compte ses morceaux fixes. */
+const texteEcrit = (n: Texte): string =>
+  ts.isTemplateExpression(n) ? [n.head.text, ...n.templateSpans.map((s) => s.literal.text)].join(" ") : n.text;
+
+/** Remonte les parenthèses, branches de conditionnel et `&&` jusqu'au nœud qui porte la chaîne. */
+function sommetDeBranche(n: ts.Node): ts.Node {
   let courant: ts.Node = n;
   for (;;) {
     const parent = courant.parent;
-    if (!parent) return null;
-    if (ts.isJsxExpression(parent)) return parent;
+    if (!parent) return courant;
     if (ts.isParenthesizedExpression(parent)) {
       courant = parent;
     } else if (ts.isConditionalExpression(parent) && parent.condition !== courant) {
@@ -43,10 +50,13 @@ function expressionJsxDe(n: ts.Node): ts.JsxExpression | null {
     ) {
       courant = parent;
     } else {
-      return null;
+      return courant;
     }
   }
 }
+
+const nomDePropriete = (p: ts.PropertyAssignment): string =>
+  ts.isIdentifier(p.name) || ts.isStringLiteral(p.name) ? p.name.text : "";
 
 /** Les extraits de `source` qui sont du texte affiché en dur, avec leur ligne ; vide si l'écran est propre. */
 export function fuitesDeTexte(source: string): string[] {
@@ -60,17 +70,17 @@ export function fuitesDeTexte(source: string): string[] {
   const visiter = (n: ts.Node) => {
     if (ts.isJsxText(n)) {
       if (LETTRE.test(n.text.replace(ENTITE, ""))) signaler(n, n.text);
-    } else if (estChaine(n) && LETTRE.test(n.text)) {
+    } else if (estTexte(n) && LETTRE.test(texteEcrit(n))) {
       const parent = n.parent;
       if (ts.isJsxAttribute(parent)) {
         if (ATTRIBUTS_LISIBLES.has(parent.name.getText(fichier))) signaler(n, n.getText(fichier));
-      } else if (ts.isPropertyAssignment(parent) && parent.initializer === n) {
-        const cle = ts.isIdentifier(parent.name) || ts.isStringLiteral(parent.name) ? parent.name.text : "";
-        if (CLES_DE_TEXTE.has(cle)) signaler(n, n.getText(fichier));
       } else {
-        const expression = expressionJsxDe(n);
-        if (expression) {
-          const attribut = expression.parent;
+        const sommet = sommetDeBranche(n);
+        const haut = sommet.parent;
+        if (ts.isPropertyAssignment(haut) && haut.initializer === sommet) {
+          if (CLES_DE_TEXTE.has(nomDePropriete(haut))) signaler(n, n.getText(fichier));
+        } else if (ts.isJsxExpression(haut)) {
+          const attribut = haut.parent;
           if (!ts.isJsxAttribute(attribut)) signaler(n, n.getText(fichier));
           else if (ATTRIBUTS_LISIBLES.has(attribut.name.getText(fichier))) signaler(n, n.getText(fichier));
         }
