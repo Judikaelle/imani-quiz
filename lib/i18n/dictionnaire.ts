@@ -21,15 +21,21 @@ export function fusionner(ref: Dictionnaire, t: Traduction): Dictionnaire {
   return fondre(ref as Arbre, t as Arbre) as Dictionnaire;
 }
 
-const memoire = new Map<Langue, Dictionnaire>();
+/** Les traductions inscrites ; le français, qui est la référence, n'y figure pas. */
+const traductions: Partial<Record<Langue, Traduction>> = { en };
 
-const traductions: Record<Langue, Traduction | null> = { fr: null, en };
+/** Une langue sans traduction inscrite rend le français. */
+export function dictionnaireAvec(langue: Langue, table: Partial<Record<Langue, Traduction>>): Dictionnaire {
+  const t = table[langue];
+  return t ? fusionner(fr, t) : fr;
+}
+
+const memoire = new Map<Langue, Dictionnaire>();
 
 export function dictionnaire(langue: Langue): Dictionnaire {
   let d = memoire.get(langue);
   if (!d) {
-    const t = traductions[langue];
-    d = t ? fusionner(fr, t) : fr;
+    d = dictionnaireAvec(langue, traductions);
     memoire.set(langue, d);
   }
   return d;
