@@ -1,3 +1,5 @@
+import { nomDeMatiere as nomTraduit } from "@/lib/i18n/matieres";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { enTexte } from "@/lib/apparence";
 import { ViewTransition } from "react";
 import {
@@ -34,13 +36,14 @@ export default async function StatistiquesPage() {
   // Tous les modes : le duel est sorti du menu, et la page ne comptait que
   // lui — dix parties de Multijoueur y donnaient « Aucun duel terminé ».
   // Les Playoffs aussi, depuis le 30 octobre 2026 : un match, une issue.
+  const langue = await langueDeLaRequete();
   const [resultats, themes, calibration, bilan] = await Promise.all([
     listerLePalmares(username),
     listQuizThemes(),
     getDuelCalibration(username),
     getDuelBilan(username),
   ]);
-  const themeNames = new Map(themes.map((t) => [t.slug, t.name]));
+  const themeNames = new Map(themes.map((t) => [t.slug, nomTraduit(t.slug, t.name, langue)]));
   const stats = palmaresDe(resultats);
   const total = resultats.length;
 

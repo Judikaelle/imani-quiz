@@ -1,3 +1,5 @@
+import { nomDeMatiere } from "@/lib/i18n/matieres";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { ViewTransition } from "react";
 import { MultiMatchPlay } from "@/components/multi/multi-match-play";
 import { DuelStage } from "@/components/quiz/duel-stage";
@@ -11,8 +13,9 @@ export default async function MultiMatchRoomPage({ params }: { params: Promise<{
   const username = await getSessionUsername();
   if (!username) return null;
 
+  const langue = await langueDeLaRequete();
   const [themes, auSalon] = await Promise.all([listQuizThemes(), matieresDuSalon(username)]);
-  const themeNames = Object.fromEntries(themes.map((t) => [t.slug, t.name]));
+  const themeNames = Object.fromEntries(themes.map((t) => [t.slug, nomDeMatiere(t.slug, t.name, langue)]));
 
   return (
     <>

@@ -1,3 +1,5 @@
+import { nomDeMatiere } from "@/lib/i18n/matieres";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { ViewTransition } from "react";
 import { AlbumDAutocollants } from "@/components/album/album";
 import { albumDe, succesDe } from "@/lib/album/catalogue";
@@ -15,6 +17,7 @@ export default async function AlbumPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts garantit déjà une session
 
+  const langue = await langueDeLaRequete();
   const [gagnes, themes] = await Promise.all([
     lireAutocollantsGagnes(username),
     // Un compte de démonstration ne lit jamais le corpus, pas même la liste des matières.
@@ -27,7 +30,7 @@ export default async function AlbumPage() {
         <h2 id="titre-de-l-album" className="sr-only">
           Album
         </h2>
-        <AlbumDAutocollants album={albumDe(gagnes)} succes={succesDe(gagnes)} noms={Object.fromEntries(themes.map((t) => [t.slug, t.name]))} />
+        <AlbumDAutocollants album={albumDe(gagnes)} succes={succesDe(gagnes)} noms={Object.fromEntries(themes.map((t) => [t.slug, nomDeMatiere(t.slug, t.name, langue)]))} />
       </section>
     </ViewTransition>
   );

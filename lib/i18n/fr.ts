@@ -5,6 +5,8 @@
  */
 export const fr = {
   commun: {},
+  /** Rangée par slug (`cg-histoire`) ; vide en français, qui vient de la base. */
+  matieres: {} as Record<string, string>,
   langue: {
     titre: "Langue",
     aide: "La langue de l'interface. Les questions restent en français pour l'instant.",
