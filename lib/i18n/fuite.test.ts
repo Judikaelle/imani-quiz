@@ -21,6 +21,35 @@ describe("fuites de texte français", () => {
     assert.deepEqual(fuitesDeTexte("<p>{t.menu.jouer}</p>\n{/* <p>Jouer</p> */}\n// <b>Jouer</b>"), []);
   });
 
+  const A_SIGNALER = [
+    "<p>Jouer {n} fois</p>",
+    "<p><b>{n}</b> parties</p>",
+    '<p>{ok ? "Oui" : "Non"}</p>',
+    '<p aria-label={"Fermer"} />',
+    "<p title={`Salut`} />",
+    'const R = [{ label: "Audio" }];',
+  ];
+  for (const source of A_SIGNALER) {
+    it(`signale ${source}`, () => {
+      assert.ok(fuitesDeTexte(source).length >= 1);
+    });
+  }
+
+  const A_LAISSER = [
+    "const f = (a: number, b: number) => a < b;",
+    "const m = new Map<string, number>();",
+    "<span>&nbsp;</span>",
+    "<span>🎮</span>",
+    '<div className="flex gap-2" />',
+    "<p>{t.menu.jouer}</p>",
+    "// <b>Jouer</b>",
+  ];
+  for (const source of A_LAISSER) {
+    it(`laisse passer ${source}`, () => {
+      assert.deepEqual(fuitesDeTexte(source), []);
+    });
+  }
+
   for (const fichier of ECRANS_TRADUITS) {
     it(`${fichier} n'a plus de texte en dur`, () => {
       assert.deepEqual(fuitesDeTexte(readFileSync(join(RACINE, fichier), "utf8")), []);

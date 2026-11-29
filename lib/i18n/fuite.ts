@@ -1,24 +1,83 @@
+import ts from "typescript";
+
 /**
  * Le texte en dur qui reste dans un écran censé être traduit.
  *
- * Deux formes sont cherchées : un nœud de texte JSX contenant une lettre, et un
- * attribut lisible (`label`, `title`, `aria-label`, `placeholder`, `hint`,
- * `alt`) écrit en chaîne littérale. Les commentaires sont retirés d'abord :
- * ils parlent à l'équipe, pas aux joueurs.
+ * Lu sur l'arbre du compilateur TypeScript plutôt qu'à coups d'expressions
+ * régulières : une expression ne distingue pas `a < b` d'une balise, ni
+ * `{ok ? "Oui" : "Non"}` d'un nom de classe. Quatre formes sont signalées :
+ *  - un nœud de texte JSX contenant une lettre (les entités `&nbsp;` retirées) ;
+ *  - une chaîne littérale enfant d'une expression JSX, ou branche d'un
+ *    conditionnel ou d'un `&&` dans une telle expression ;
+ *  - une chaîne en valeur d'un attribut lisible (`aria-label`, `title`,
+ *    `placeholder`, `alt`, `label`, `hint`), écrite `a="…"` ou `a={"…"}` ;
+ *  - une propriété d'objet dont la clé nomme un texte (`label`, `titre`…).
+ * Les commentaires n'existent pas dans l'arbre : ils parlent à l'équipe.
  */
-const NOEUD_DE_TEXTE = />\s*[^<>{}\s][^<>{}]*\p{L}[^<>{}]*</u;
-const ATTRIBUT_LISIBLE = /\b(?:label|title|aria-label|placeholder|hint|alt)=(?:"[^"]*\p{L}[^"]*"|'[^']*\p{L}[^']*')/u;
+const ATTRIBUTS_LISIBLES = new Set(["aria-label", "title", "placeholder", "alt", "label", "hint"]);
+const CLES_DE_TEXTE = new Set(["label", "hint", "titre", "quoi", "texte", "description", "message", "erreur", "aide"]);
 
-function sansCommentaires(source: string): string {
-  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+const LETTRE = /\p{L}/u;
+const ENTITE = /&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi;
+
+const estChaine = (n: ts.Node): n is ts.StringLiteral | ts.NoSubstitutionTemplateLiteral =>
+  ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n);
+
+/** Remonte les parenthèses, branches de conditionnel et `&&` jusqu'à l'expression JSX qui porte la chaîne. */
+function expressionJsxDe(n: ts.Node): ts.JsxExpression | null {
+  let courant: ts.Node = n;
+  for (;;) {
+    const parent = courant.parent;
+    if (!parent) return null;
+    if (ts.isJsxExpression(parent)) return parent;
+    if (ts.isParenthesizedExpression(parent)) {
+      courant = parent;
+    } else if (ts.isConditionalExpression(parent) && parent.condition !== courant) {
+      courant = parent;
+    } else if (
+      ts.isBinaryExpression(parent) &&
+      parent.right === courant &&
+      [ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(
+        parent.operatorToken.kind,
+      )
+    ) {
+      courant = parent;
+    } else {
+      return null;
+    }
+  }
 }
 
-/** Les extraits de `source` qui sont du texte affiché en dur ; vide si l'écran est propre. */
+/** Les extraits de `source` qui sont du texte affiché en dur, avec leur ligne ; vide si l'écran est propre. */
 export function fuitesDeTexte(source: string): string[] {
-  const propre = sansCommentaires(source);
+  const fichier = ts.createSourceFile("ecran.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const trouvees: string[] = [];
-  const noeud = propre.match(new RegExp(NOEUD_DE_TEXTE.source, "gu")) ?? [];
-  const attribut = propre.match(new RegExp(ATTRIBUT_LISIBLE.source, "gu")) ?? [];
-  for (const m of [...noeud, ...attribut]) trouvees.push(m.trim());
+  const signaler = (n: ts.Node, texte: string) => {
+    const { line } = fichier.getLineAndCharacterOfPosition(n.getStart(fichier));
+    trouvees.push(`${line + 1}: ${texte.trim().replace(/\s+/g, " ")}`);
+  };
+
+  const visiter = (n: ts.Node) => {
+    if (ts.isJsxText(n)) {
+      if (LETTRE.test(n.text.replace(ENTITE, ""))) signaler(n, n.text);
+    } else if (estChaine(n) && LETTRE.test(n.text)) {
+      const parent = n.parent;
+      if (ts.isJsxAttribute(parent)) {
+        if (ATTRIBUTS_LISIBLES.has(parent.name.getText(fichier))) signaler(n, n.getText(fichier));
+      } else if (ts.isPropertyAssignment(parent) && parent.initializer === n) {
+        const cle = ts.isIdentifier(parent.name) || ts.isStringLiteral(parent.name) ? parent.name.text : "";
+        if (CLES_DE_TEXTE.has(cle)) signaler(n, n.getText(fichier));
+      } else {
+        const expression = expressionJsxDe(n);
+        if (expression) {
+          const attribut = expression.parent;
+          if (!ts.isJsxAttribute(attribut)) signaler(n, n.getText(fichier));
+          else if (ATTRIBUTS_LISIBLES.has(attribut.name.getText(fichier))) signaler(n, n.getText(fichier));
+        }
+      }
+    }
+    ts.forEachChild(n, visiter);
+  };
+  visiter(fichier);
   return trouvees;
 }

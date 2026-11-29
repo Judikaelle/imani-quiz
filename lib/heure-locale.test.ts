@@ -32,6 +32,7 @@ describe("une date d'historique", () => {
     // Le navigateur la réécrit ensuite dans son propre fuseau ; le rendu
     // serveur et l'hydratation, eux, doivent tomber d'accord — sur Paris.
     const html = renderToStaticMarkup(
+      // eslint-disable-next-line react/no-children-prop -- createElement typé exige `children` dans les props
       createElement(FournisseurDeLangue, {
         langue: "fr",
         children: createElement(DateLocale, {
@@ -58,6 +59,7 @@ describe("une date d'historique", () => {
 
   it("le composant rend la date dans la langue du fournisseur", () => {
     const html = renderToStaticMarkup(
+      // eslint-disable-next-line react/no-children-prop -- createElement typé exige `children` dans les props
       createElement(FournisseurDeLangue, {
         langue: "en",
         children: createElement(DateLocale, {
