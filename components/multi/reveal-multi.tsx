@@ -15,7 +15,7 @@ import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/co
 import { mancheDe, type SonDuRecap, sonsDe, tempsDe } from "@/lib/multi/recap-gros-plan";
 import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import { SceneArene } from "@/components/multi/arene";
-import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, numeroDeLaCourse } from "@/lib/multi/arene";
+import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, motsDeLEnonce, numeroDeLaCourse } from "@/lib/multi/arene";
 import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
 import { SceneBataille } from "@/components/multi/bataille-au-temps";
 import { RecapGrosPlan } from "@/components/multi/recap-gros-plan";
@@ -98,8 +98,6 @@ export function RevealMulti({
   // s'élargit jusqu'aux bords : les autocollants détachés vont dans la pile de
   // la barre plutôt que dans des marges qui n'existent plus (lib/stickers/planche.ts).
   const avecClassement = format !== "face";
-  // Avant tout retour anticipé, comme tout crochet : voir plus bas, à « enArene ».
-  const classementDessous = useClassementDessous(format === "arene", joueurs.length);
   useEffect(() => (avecClassement ? prendreLesMarges() : undefined), [avecClassement]);
   const mouvements = useMemo(
     () => (ligne ? mouvementsDe(index > 0 ? recap[index - 1].cumul : null, ligne.cumul, joueurs, ligne.questionId, partis) : null),
@@ -285,43 +283,190 @@ export function RevealMulti({
   // Dans l'Arène, la bataille ne remplace pas la salle : elle se court autour (lib/multi/arene.ts).
   const gauche = enBataille && format !== "face" && format !== "arene" ? "bataille" : scene === "tableau" ? premierTemps : scene;
   const petiteTable = { ligne, histoire, frise, trappes, elapsed, joueurs, partis, username, avatarDe };
-  /*
-   * L'Arène tient dans la fenêtre, sans défiler, et l'hémicycle y prend la
-   * plus grande place possible. Le classement se range là où il lui en vole
-   * le moins : dessous, sur deux colonnes, sur un écran haut — à côté, il
-   * volait un quart de la largeur à une salle deux fois plus large que haute,
-   * qui restait petite au-dessus d'un grand vide ; à côté, sur un écran large
-   * et bas, où dessous il la réduirait de moitié.
-   */
   const enArene = format === "arene" && !enRecap;
+  const enTete = (
+    <div className="mb-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+      <span className="font-black">{enRecap ? "Toute la partie" : `Question ${index + 1}/${etat.totalQuestions}`}</span>
+      <button type="button" onClick={onVoirClassement} className="text-xs underline">
+        Passer au classement
+      </button>
+    </div>
+  );
+  const enonce = !enRecap && (
+    <div className={`candy-card relative flex shrink-0 items-center gap-4 px-8 ${enArene ? "mb-4 justify-center py-4 text-center" : "mb-6 py-6"}`}>
+      <p className={`min-w-0 flex-1 break-words font-extrabold leading-snug ${enArene ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}>
+        {enArene ? <EnonceQuiTombe key={ligne.question.id} texte={ligne.question.question} elapsed={elapsed} /> : ligne.question.question}
+      </p>
+      {enArene && <EnonceEnLumiere key={ligne.question.id} elapsed={elapsed} />}
+      {histoire.surEnonce && (
+        <Creneau largeur="9.5rem">
+          {elapsed >= frise.verdict + 500 && (
+            <Autocollant id={`${ligne.question.id}:enonce:${histoire.surEnonce.titre}`} a={histoire.surEnonce} penche="5deg" echelle={0.8} />
+          )}
+        </Creneau>
+      )}
+    </div>
+  );
+  const boutons = (
+    <div className={`flex shrink-0 flex-col gap-2 ${enArene ? "mt-4 items-start" : "mt-8 items-center text-center"}`}>
+      {jeMene ? (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            data-gamepad-default=""
+            onClick={() => onAvancer(index)}
+            className="candy-btn px-8 py-3 text-lg text-[var(--candy-ink)]"
+            style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
+          >
+            {derniere ? "Voir le classement" : "Question suivante"}
+          </button>
+          {/* La bascule contre le bouton qu'elle remplace, comme au projecteur
+              du duel : c'est là qu'on se dit « encore un clic ». */}
+          <button
+            type="button"
+            aria-pressed={auto}
+            data-reveal-auto=""
+            onClick={() => {
+              const suite = !auto;
+              setAuto(suite);
+              writeRevealMultiAuto(suite);
+            }}
+            title={auto ? "Le projecteur enchaîne tout seul" : "Enchaîner les questions sans cliquer"}
+            className="candy-btn flex items-center gap-1.5 px-3 py-3 text-xs"
+            style={
+              auto
+                ? { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }
+                : { background: "var(--card)" }
+            }
+          >
+            <span
+              aria-hidden="true"
+              className={`inline-block size-2 rounded-full ${auto ? "duel-pulse" : ""}`}
+              style={{ background: auto ? "var(--candy-ink)" : "var(--muted-foreground)" }}
+            />
+            Auto
+          </button>
+        </div>
+      ) : (
+        <p className="text-xs font-bold text-muted-foreground">
+          {etat.meneur ? `${playerName(etat.meneur)} mène le projecteur.` : "Le projecteur avance tout seul."}
+        </p>
+      )}
+    </div>
+  );
+  const laScene = (
+    <div className={enArene ? "arene-cadre min-h-0 min-w-0 flex-1" : "min-w-0"}>
+      {gauche === "prelude" && (
+        <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
+          Le projecteur s&apos;allume…
+        </p>
+      )}
+      {gauche === "tuiles" && (
+        <SceneTuiles
+          ligne={ligne}
+          elapsed={elapsed}
+          debut={frise.tuiles}
+          trappes={trappes}
+          troupeau={histoire.troupeau}
+          avatarDe={avatarDe}
+          joueurs={joueurs}
+          partis={partis}
+        />
+      )}
+      {gauche === "face" && (
+        <SceneFace {...petiteTable} course={course} avant={avant} mouvements={mouvements} bataille={laBataille} tempsLisible={tempsLisible} />
+      )}
+      {gauche === "arene" && (
+        <SceneArene
+          {...petiteTable}
+          course={bataille && course.bataille ? { bataille, debut: frise.vagues + course.bataille.debut, eclair, fete } : null}
+        />
+      )}
+      {gauche === "colonnes" && <SceneColonnes {...petiteTable} tempsLisible={tempsLisible} />}
+      {gauche === "urnes" && <SceneUrnes {...petiteTable} />}
+      {gauche === "vedettes" && (
+        <SceneVedettes
+          ligne={ligne}
+          histoire={histoire}
+          elapsed={elapsed}
+          debut={frise.vedettes!}
+          avatarDe={avatarDe}
+          joueurs={joueurs}
+          partis={partis}
+        />
+      )}
+      {gauche === "bataille" && laBataille && (
+        <SceneBataille
+          bataille={laBataille.bataille}
+          t={laBataille.t}
+          questionId={ligne.question.id}
+          eclair={eclair}
+          username={username}
+          partis={partis}
+          avatarDe={avatarDe}
+        />
+      )}
+    </div>
+  );
+  const classementEnDirect = (
+    <ClassementEnDirect
+      questionId={ligne.question.id}
+      ligne={ligne}
+      course={course}
+      avant={avant}
+      mouvements={mouvements}
+      trappes={trappes}
+      elapsed={elapsed}
+      vagues={frise.vagues}
+      reclassement={frise.reclassement}
+      stickerDuTableau={frise.stickerDuTableau}
+      avatarDe={avatarDe}
+      username={username}
+      partis={partis}
+      // Les urnes n'ont pas de scène des vedettes : leurs autocollants se collent sur leur ligne.
+      vedettes={format === "urnes" && frise.enPlace !== null ? { liste: histoire.vedettes, enPlace: frise.enPlace } : undefined}
+    />
+  );
+
+  /*
+   * L'ARÈNE EN BOL (Tony, 30 novembre 2026, maquette « L'Arène à l'envers »,
+   * planche B, « la colonne arrimée ») : le classement en colonne, sur toute
+   * la hauteur, à côté de tout le reste ; l'énoncé centré sur l'arène, et non
+   * sur la page ; le bouton à gauche, sous la salle.
+   */
+  if (enArene) {
+    return (
+      <div
+        className="mx-auto grid h-dvh w-full max-w-[110rem] grid-cols-[minmax(0,1fr)_22rem] gap-6 overflow-hidden px-10 pb-5 pt-[max(3vh,4.5rem)]"
+        data-reveal-multi={scene}
+        data-format={format}
+      >
+        <div className="flex min-h-0 min-w-0 flex-col">
+          {enTete}
+          {enonce}
+          <div className="relative flex min-h-0 flex-1 flex-col">
+            {frise.annonce && elapsed < frise.annonce.a && <AnnonceDeLaFinale elapsed={elapsed} annonce={frise.annonce} />}
+            {laScene}
+          </div>
+          {boutons}
+        </div>
+        {/* Le classement au milieu de la hauteur, quel que soit le nombre de joueurs (Tony, 30/11) : `my-auto`
+            le centre, et le laisse défiler depuis son haut s'il ne tient pas. */}
+        <div className="flex min-h-0 flex-col overflow-y-auto">
+          <div className="my-auto">{classementEnDirect}</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
-      className={`mx-auto flex w-full flex-col px-10 ${
-        enArene ? "h-dvh max-w-[110rem] overflow-hidden pb-5 pt-[max(3vh,4.5rem)]" : `min-h-dvh pb-10 pt-[max(5vh,4.5rem)] ${avecClassement ? "max-w-7xl" : "max-w-5xl"}`
-      }`}
+      className={`mx-auto flex w-full flex-col px-10 min-h-dvh pb-10 pt-[max(5vh,4.5rem)] ${avecClassement ? "max-w-7xl" : "max-w-5xl"}`}
       data-reveal-multi={scene}
       data-format={format}
     >
-      <div className="mb-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-        <span className="font-black">{enRecap ? "Toute la partie" : `Question ${index + 1}/${etat.totalQuestions}`}</span>
-        <button type="button" onClick={onVoirClassement} className="text-xs underline">
-          Passer au classement
-        </button>
-      </div>
-
-      {!enRecap && (
-      <div className={`candy-card relative flex shrink-0 items-center gap-4 px-8 ${enArene ? "mb-4 py-4" : "mb-6 py-6"}`}>
-        <p className="min-w-0 flex-1 break-words text-xl font-extrabold leading-snug sm:text-2xl">{ligne.question.question}</p>
-        {histoire.surEnonce && (
-          <Creneau largeur="9.5rem">
-            {elapsed >= frise.verdict + 500 && (
-              <Autocollant id={`${ligne.question.id}:enonce:${histoire.surEnonce.titre}`} a={histoire.surEnonce} penche="5deg" echelle={0.8} />
-            )}
-          </Creneau>
-        )}
-      </div>
-      )}
+      {enTete}
+      {enonce}
 
       {enRecap && grosPlan && frise.finDePartie !== null ? (
         <RecapGrosPlan
@@ -334,165 +479,51 @@ export function RevealMulti({
         />
       ) : (
       <div
-        className={`relative ${
-          enArene
-            ? `flex min-h-0 flex-1 gap-6 ${classementDessous ? "flex-col" : "flex-row [&>[data-classement-en-direct]]:w-[22rem] [&>[data-classement-en-direct]]:shrink-0 [&>[data-classement-en-direct]]:self-start"}`
-            : avecClassement
-              ? "grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]"
-              : "flex-1"
-        }`}
+        className={`relative ${avecClassement ? "grid flex-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]" : "flex-1"}`}
       >
         {frise.annonce && elapsed < frise.annonce.a && <AnnonceDeLaFinale elapsed={elapsed} annonce={frise.annonce} />}
-        <div className={enArene ? "arene-cadre min-h-0 min-w-0 flex-1" : "min-w-0"}>
-          {gauche === "prelude" && (
-            <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-              Le projecteur s&apos;allume…
-            </p>
-          )}
-          {gauche === "tuiles" && (
-            <SceneTuiles
-              ligne={ligne}
-              elapsed={elapsed}
-              debut={frise.tuiles}
-              trappes={trappes}
-              troupeau={histoire.troupeau}
-              avatarDe={avatarDe}
-              joueurs={joueurs}
-              partis={partis}
-            />
-          )}
-          {gauche === "face" && (
-            <SceneFace {...petiteTable} course={course} avant={avant} mouvements={mouvements} bataille={laBataille} tempsLisible={tempsLisible} />
-          )}
-          {gauche === "arene" && (
-            <SceneArene
-              {...petiteTable}
-              course={bataille && course.bataille ? { bataille, debut: frise.vagues + course.bataille.debut, eclair, fete } : null}
-            />
-          )}
-          {gauche === "colonnes" && <SceneColonnes {...petiteTable} tempsLisible={tempsLisible} />}
-          {gauche === "urnes" && <SceneUrnes {...petiteTable} />}
-          {gauche === "vedettes" && (
-            <SceneVedettes
-              ligne={ligne}
-              histoire={histoire}
-              elapsed={elapsed}
-              debut={frise.vedettes!}
-              avatarDe={avatarDe}
-              joueurs={joueurs}
-              partis={partis}
-            />
-          )}
-          {gauche === "bataille" && laBataille && (
-            <SceneBataille
-              bataille={laBataille.bataille}
-              t={laBataille.t}
-              questionId={ligne.question.id}
-              eclair={eclair}
-              username={username}
-              partis={partis}
-              avatarDe={avatarDe}
-            />
-          )}
-        </div>
-        {avecClassement && (
-          <ClassementEnDirect
-            questionId={ligne.question.id}
-            ligne={ligne}
-            course={course}
-            avant={avant}
-            mouvements={mouvements}
-            trappes={trappes}
-            elapsed={elapsed}
-            vagues={frise.vagues}
-            reclassement={frise.reclassement}
-            stickerDuTableau={frise.stickerDuTableau}
-            avatarDe={avatarDe}
-            username={username}
-            partis={partis}
-            // Les urnes n'ont pas de scène des vedettes : leurs autocollants se collent sur leur ligne.
-            vedettes={format === "urnes" && frise.enPlace !== null ? { liste: histoire.vedettes, enPlace: frise.enPlace } : undefined}
-            colonnes={enArene && classementDessous ? 2 : 1}
-          />
-        )}
+        {laScene}
+        {avecClassement && classementEnDirect}
       </div>
       )}
 
-      <div className={`flex shrink-0 flex-col items-center gap-2 text-center ${enArene ? "mt-4" : "mt-8"}`}>
-        {jeMene ? (
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              data-gamepad-default=""
-              onClick={() => onAvancer(index)}
-              className="candy-btn px-8 py-3 text-lg text-[var(--candy-ink)]"
-              style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
-            >
-              {derniere ? "Voir le classement" : "Question suivante"}
-            </button>
-            {/* La bascule contre le bouton qu'elle remplace, comme au projecteur
-                du duel : c'est là qu'on se dit « encore un clic ». */}
-            <button
-              type="button"
-              aria-pressed={auto}
-              data-reveal-auto=""
-              onClick={() => {
-                const suite = !auto;
-                setAuto(suite);
-                writeRevealMultiAuto(suite);
-              }}
-              title={auto ? "Le projecteur enchaîne tout seul" : "Enchaîner les questions sans cliquer"}
-              className="candy-btn flex items-center gap-1.5 px-3 py-3 text-xs"
-              style={
-                auto
-                  ? { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }
-                  : { background: "var(--card)" }
-              }
-            >
-              <span
-                aria-hidden="true"
-                className={`inline-block size-2 rounded-full ${auto ? "duel-pulse" : ""}`}
-                style={{ background: auto ? "var(--candy-ink)" : "var(--muted-foreground)" }}
-              />
-              Auto
-            </button>
-          </div>
-        ) : (
-          <p className="text-xs font-bold text-muted-foreground">
-            {etat.meneur ? `${playerName(etat.meneur)} mène le projecteur.` : "Le projecteur avance tout seul."}
-          </p>
-        )}
-      </div>
+      {boutons}
     </div>
   );
 }
 
 /**
- * Le classement de l'Arène va-t-il sous l'hémicycle, ou à côté ?
- *
- * Celui des deux qui laisse la plus grande salle, calculé sur la fenêtre :
- * la salle est deux fois plus large que haute, et ce qui l'entoure — l'énoncé
- * au-dessus, le bouton dessous, le classement à côté ou dessous — se mesure
- * sur l'écran du 27 novembre 2026 (1600 × 1305).
+ * L'énoncé de l'Arène, mot par mot (lib/multi/arene.ts, `motsDeLEnonce`) : chaque mot
+ * tombe à son tour. Des animations CSS, pour la fluidité — l'horloge partagée ne
+ * bat que toutes les 60 ms —, calées sur elle au montage : un écran qui arrive en
+ * cours de question les voit déjà posés.
  */
-function useClassementDessous(actif: boolean, joueurs: number): boolean {
-  const [dessous, setDessous] = useState(true);
-  useEffect(() => {
-    if (!actif) return;
-    const calculer = () => {
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      const largeur = Math.min(window.innerWidth, 110 * rem) - 5 * rem;
-      const autour = window.innerHeight - 300;
-      const classement = Math.ceil(joueurs / 2) * (joueurs > 6 ? 3.1 : 3.5) * rem + 120;
-      const salleDessous = Math.min(largeur, 2 * (autour - classement - 1.5 * rem));
-      const salleACote = Math.min(largeur - 23.5 * rem, 2 * autour);
-      setDessous(salleDessous >= salleACote);
-    };
-    calculer();
-    window.addEventListener("resize", calculer);
-    return () => window.removeEventListener("resize", calculer);
-  }, [actif, joueurs]);
-  return dessous;
+function EnonceQuiTombe({ texte, elapsed }: { texte: string; elapsed: number }) {
+  const [depart] = useState(elapsed);
+  return (
+    <>
+      {motsDeLEnonce(texte).map((m, k) =>
+        m.mot.trim() ? (
+          <span key={k} className="enonce-mot" style={{ animationDelay: `${Math.round(m.retard - depart)}ms`, rotate: `${k % 4 === 0 ? -4 : k % 4 === 2 ? 3 : 0}deg` }}>
+            {m.mot}
+          </span>
+        ) : (
+          m.mot
+        ),
+      )}
+    </>
+  );
+}
+
+/** Puis un reflet doré balaie la carte, et un soulignement au pointillé se dessine sous l'énoncé. */
+function EnonceEnLumiere({ elapsed }: { elapsed: number }) {
+  const [depart] = useState(elapsed);
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+      <span className="enonce-reflet" style={{ animationDelay: `${380 - depart}ms` }} />
+      <span className="enonce-pointille" style={{ animationDelay: `${300 - depart}ms` }} />
+    </span>
+  );
 }
 
 /** « Dernière question », en grand, sur la scène assombrie, avant que les figures ne tombent. */

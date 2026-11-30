@@ -7,17 +7,21 @@ import { BulleSi, etatDeLaTuile } from "@/components/multi/trappes";
 import { playerName } from "@/lib/duel/display";
 import { APRES_LA_LIGNE_MS, auCentieme, type Bataille, verdictDe } from "@/lib/multi/bataille-au-temps";
 import {
+  afficheA,
   arcDe,
   arcDuMetalA,
   arretSurLAnneau,
   courseA,
+  entreeDeTuileA,
   eclatDeMedailleA,
   type Fete,
   graduationsDe,
   HAUTEUR,
   horlogeDeLaCourse,
   LARGEUR,
+  lumiereA,
   medailleA,
+  placeDeLaVedette,
   placeDeLEclair,
   type PlanDArene,
   planDArene,
@@ -27,7 +31,10 @@ import {
   projecteurA,
   regardA,
   secousseA,
+  situationDe,
+  suspenseDe,
   SUR_LA_TUILE,
+  surLArc,
   tuileA,
   verdictDeLaPlaque,
   voileA,
@@ -39,7 +46,7 @@ import type { Trappes } from "@/lib/multi/trappes";
 import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 /**
- * L'Arène : le projecteur de trois à huit, dans l'hémicycle — voir
+ * L'Arène : le projecteur de trois à huit, dans un bol — voir
  * lib/multi/arene.ts, où tout se calcule et se teste.
  *
  * React pose la salle une fois par question ; un peintre la redessine à
@@ -47,26 +54,39 @@ import { mouvementReduit } from "@/lib/a11y/mouvement";
  * toutes les 60 ms : le peintre l'interpole entre deux battements, sans
  * quoi les figures volaient à seize images par seconde.
  *
- * Les unités de dessin (1600 × 800) deviennent des `cqw` : la salle suit la
+ * Les unités de dessin (1600 × 1000) deviennent des `cqw` : la salle suit la
  * largeur de sa colonne, à côté du classement.
  */
 
 const U = (v: number) => `${(v / (LARGEUR / 100)).toFixed(3)}cqw`;
 const GRAINS = 4;
+/** Les emoji qui pleuvent autour de l'affiche d'une situation. */
+const PLUIE = 12;
+/** La couleur d'une situation, en classe écrite en entier : lib/styles-vivants.test.ts cherche chaque classe dans le code. */
+const TONS = { or: "arene-ton--or", vert: "arene-ton--vert", rouge: "arene-ton--rouge", blanc: "arene-ton--blanc" } as const;
 const ECLATS = 24;
 /** L'or, l'argent, le bronze : la marche, la médaille, l'arc allumé. Au-delà, une pastille. */
 const METAUX = ["arene-metal--or", "arene-metal--argent", "arene-metal--bronze"];
 /** Les trois anneaux de grains de l'éclat, comme dans la Royale : la figure, l'or, le blanc. */
 const ANNEAUX_DE_L_ECLAT = ["arene-eclat--0", "arene-eclat--1", "arene-eclat--2"];
 
-/** Les deux rangs de gradins, au pointillé, au-dessus et au-dessous des sièges. */
+/** Les deux rangs de gradins, au pointillé, au-dessous et au-dessus des sièges : deux bols. */
 function cheminDeGradin(n: number, decalage: number): string {
   const a = arcDe(n);
   const R = a.rayon + decalage;
   const p = a.ouverture / 2 + 0.05;
-  const y = a.centre.y - R * Math.cos(p);
-  return `M${a.centre.x - R * Math.sin(p)},${y} A${R},${R} 0 0 1 ${a.centre.x + R * Math.sin(p)},${y}`;
+  const g = surLArc(n, R, -p);
+  const d = surLArc(n, R, p);
+  return `M${g.x},${g.y} A${R},${R * a.etire} 0 0 0 ${d.x},${d.y}`;
 }
+
+/** Les étincelles autour de la bonne tuile : leur place autour d'elle, leur taille, leur décalage. */
+const ETINCELLES = Array.from({ length: 12 }, (_, k) => ({
+  angle: (k / 12) * Math.PI * 2 + 0.3,
+  loin: 1 + (k % 3) * 0.1,
+  taille: 12 + ((k * 7) % 12),
+  retard: (k * 137) % 600,
+}));
 
 /** Un anneau de la course, de son départ jusqu'à l'avancée `jusqua` : un arc à l'intérieur des sièges. */
 function cheminDAnneau(plan: PlanDArene, k: number, jusqua = 1): string {
@@ -130,6 +150,9 @@ export function SceneArene({
     [ligne, tuiles, joueurs, partis, trappes, frise.tuiles, bataille, debutDeLaCourse, fete],
   );
   const C = plan.course;
+  // La situation rigolote de la question, et le suspense qui la précède (lib/multi/arene.ts).
+  const situation = useMemo(() => situationDe(plan), [plan]);
+  const suspense = suspenseDe(plan, elapsed);
   const eclairIci = placeDeLEclair(plan);
   const horlogeIci = horlogeDeLaCourse(plan);
   const jouee = C !== null && elapsed >= C.debut + C.b.decision + APRES_LA_LIGNE_MS;
@@ -188,7 +211,10 @@ export function SceneArene({
                 const r0 = arc.rayon - 150 + 22;
                 const r1 = arc.rayon - 150 + (g.chiffre ? 46 : 34);
                 const r2 = arc.rayon - 150 + 70;
-                const xy = (r: number) => ({ x: arc.centre.x + r * Math.sin(phi), y: arc.centre.y - r * Math.cos(phi) + 6 });
+                const xy = (r: number) => {
+                  const q = surLArc(plan.n, r, phi);
+                  return { x: q.x, y: q.y + 6 };
+                };
                 const [a, b, c] = [xy(r0), xy(r1), xy(r2)];
                 return (
                   <Fragment key={g.s}>
@@ -217,6 +243,19 @@ export function SceneArene({
               ))}
         </svg>
 
+        {/* La lumière sur la bonne réponse : le voile troué sur elle, et les rayons qui tournent derrière. */}
+        <span className="arene-lumiere-voile" data-arene-lumiere-voile="" />
+        {plan.tuiles
+          .filter((t) => t.juste)
+          .map((t) => (
+            <span
+              key={t.texte}
+              className="arene-rayons"
+              data-arene-rayons={t.texte}
+              style={{ left: U(t.base.x), top: U(t.base.y), width: U(620), height: U(620) }}
+            />
+          ))}
+
         {plan.tuiles.map((t) => {
           const etat = etatDeLaTuile(trappes, t.texte, t.juste, elapsed);
           return (
@@ -235,6 +274,11 @@ export function SceneArene({
                 <div className="trappe-vantail trappe-vantail--d" />
                 <span className="trappe-clac candy-title">Clac !</span>
               </div>
+              {t.juste && (
+                <span className="arene-reflet-cadre" aria-hidden="true">
+                  <span className="arene-reflet" data-arene-reflet="" />
+                </span>
+              )}
               <span className="arene-tuile__texte" title={t.texte}>
                 {t.texte}
               </span>
@@ -242,6 +286,47 @@ export function SceneArene({
             </div>
           );
         })}
+
+        {/* La poussière de grains que soulève chaque tuile en se posant, à l'entrée de la question. */}
+        {plan.tuiles.map((t) => (
+          <span
+            key={t.texte}
+            className="arene-poussiere"
+            data-arene-poussiere={t.texte}
+            style={{ left: U(t.base.x), top: U(t.base.y + t.base.h / 2), width: U(t.base.w * 1.1), height: U(60) }}
+            aria-hidden="true"
+          />
+        ))}
+
+        {/* « Bonne réponse », qui claque au-dessus de la tuile, et ses étincelles. */}
+        {plan.tuiles
+          .filter((t) => t.juste)
+          .map((t) => (
+            <Fragment key={t.texte}>
+              <span
+                className="arene-etiquette"
+                data-arene-etiquette={t.texte}
+                style={{ left: U(t.base.x), top: U(t.base.y - t.base.h / 2) }}
+                aria-hidden="true"
+              >
+                Bonne réponse
+              </span>
+              {ETINCELLES.map((e, k) => (
+                <span
+                  key={k}
+                  className="arene-etincelle"
+                  data-arene-etincelle={t.texte}
+                  style={{
+                    left: U(t.base.x + Math.cos(e.angle) * (t.base.w * 0.62) * e.loin),
+                    top: U(t.base.y + Math.sin(e.angle) * (t.base.h * 0.85) * e.loin),
+                    width: U(e.taille),
+                    height: U(e.taille),
+                  }}
+                  aria-hidden="true"
+                />
+              ))}
+            </Fragment>
+          ))}
 
         {/* Le podium : il se lève à la place des tuiles, quand c'est son tour. */}
         {C?.podium && (
@@ -292,6 +377,10 @@ export function SceneArene({
                 data-joueur={f.username}
               >
                 {moi && <span className="arene-halo" aria-hidden="true" />}
+                {f.juste && <span className="arene-halo-juste" data-arene-halo-juste="" aria-hidden="true" />}
+                {situation?.qui.includes(f.username) && (
+                  <span className={`arene-halo-situation ${TONS[situation.ton]}`} data-arene-halo-situation="" aria-hidden="true" />
+                )}
                 <FigureDeLArene avatar={avatarDe(f.username)} joueur={f.username} />
                 <span className="arene-zz" data-arene-zz="" aria-hidden="true">
                   zZ
@@ -318,8 +407,9 @@ export function SceneArene({
           histoire.vedettes.map((v, k) => {
             const f = plan.figures.find((x) => x.username === v.username);
             if (!f) return null;
+            const ici = placeDeLaVedette(f.siege);
             return (
-              <span key={v.username} className="arene-collant" style={{ left: U(f.siege.x + 40), top: U(f.siege.y - 150) }}>
+              <span key={v.username} className="arene-collant" style={{ left: U(ici.x), top: U(ici.y) }}>
                 <Creneau largeur="9rem">
                   {elapsed >= frise.enPlace! + k * VEDETTE_EN_PLACE_MS && (
                     <Autocollant id={`${ligne.question.id}:vedette-${k}:${v.sticker.titre}`} a={v.sticker} penche={k % 2 ? "-6deg" : "7deg"} echelle={0.65} />
@@ -374,6 +464,33 @@ export function SceneArene({
           </>
         )}
 
+        {/* Le suspense, avant le verdict : seulement ce que tout le monde voit. */}
+        {suspense && (
+          <p className="arene-suspense" style={{ left: U(LARGEUR / 2), top: U(430) }}>
+            {suspense.texte}
+          </p>
+        )}
+
+        {/* La situation rigolote, quand elle est rare : une affiche qui claque au milieu du bol, et sa pluie d'emoji. */}
+        {situation?.rare && (
+          <>
+            <div
+              className={`arene-affiche ${TONS[situation.ton]}`}
+              data-arene-affiche={situation.cle}
+              style={{ left: U(LARGEUR / 2), top: U(520) }}
+              role="status"
+            >
+              <strong className="candy-title">{situation.titre}</strong>
+              <small>{situation.detail}</small>
+            </div>
+            {Array.from({ length: PLUIE }, (_, k) => (
+              <span key={k} className="arene-pluie" data-arene-pluie="" aria-hidden="true">
+                {situation.emoji}
+              </span>
+            ))}
+          </>
+        )}
+
         <svg className="arene-calque arene-calque--eclats" viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} aria-hidden="true">
           {plan.figures.map((f) => (
             <g key={f.username} data-arene-eclat={f.username}>
@@ -409,7 +526,26 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene): (t: number) => void {
   const podium = un("[data-arene-podium]");
   let dernierChrono = "";
   const projecteur = racine.querySelector<SVGPolygonElement>("[data-arene-projecteur]");
-  const tuiles = new Map(tous("[data-arene-tuile]").map((e) => [e.dataset.areneTuile!, { e }]));
+  const tuiles = new Map(
+    tous("[data-arene-tuile]").map((e) => [
+      e.dataset.areneTuile!,
+      { e, reflet: e.querySelector<HTMLElement>("[data-arene-reflet]"), poussiere: un(`[data-arene-poussiere="${CSS.escape(e.dataset.areneTuile!)}"]`) },
+    ]),
+  );
+  const voileDeLumiere = un("[data-arene-lumiere-voile]");
+  const rayons = tous("[data-arene-rayons]");
+  const etiquettes = tous("[data-arene-etiquette]");
+  const etincelles = tous("[data-arene-etincelle]");
+  const halos = tous("[data-arene-halo-juste]");
+  const affiche = un("[data-arene-affiche]");
+  const pluie = tous("[data-arene-pluie]");
+  const halosDeSituation = tous("[data-arene-halo-situation]");
+  // Le voile est troué sur la première bonne tuile : son centre, en pour cent de la salle.
+  const bonne = plan.tuiles.find((x) => x.juste);
+  if (voileDeLumiere && bonne) {
+    voileDeLumiere.style.setProperty("--trou-x", `${((bonne.base.x / LARGEUR) * 100).toFixed(2)}%`);
+    voileDeLumiere.style.setProperty("--trou-y", `${((bonne.base.y / HAUTEUR) * 100).toFixed(2)}%`);
+  }
   // Un attribut n'est écrit que s'il change : rejouer l'animation des battants à chaque image les figerait.
   const ecrire = (e: HTMLElement, attr: string, oui: boolean) => {
     if (oui !== e.hasAttribute(attr)) e.toggleAttribute(attr, oui);
@@ -437,6 +573,44 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene): (t: number) => void {
     const s = secousseA(plan, t);
     if (monde) monde.style.transform = s.x || s.y ? `translate(${U(s.x)}, ${U(s.y)})` : "";
     if (voile) voile.style.opacity = String(voileA(plan, t));
+    const L = lumiereA(plan, t);
+    if (voileDeLumiere) voileDeLumiere.style.opacity = L.voile.toFixed(3);
+    for (const r of rayons) {
+      r.style.opacity = L.rayons.toFixed(3);
+      r.style.transform = `translate(-50%, -50%) scale(${(0.4 + 0.6 * L.rayons).toFixed(3)}) rotate(${((t * 0.0225) % 360).toFixed(1)}deg)`;
+    }
+    for (const e of etiquettes) {
+      e.style.opacity = L.etiquette > 0 ? "1" : "0";
+      e.style.transform = `translate(-50%, -60%) rotate(-4deg) scale(${L.etiquette.toFixed(3)})`;
+    }
+    etincelles.forEach((e, k) => {
+      const d = t - plan.verdict - 200 - ETINCELLES[k % ETINCELLES.length].retard;
+      const p = d < 0 || d > 1_800 ? 0 : d / 1_800;
+      const brille = p === 0 ? 0 : Math.sin(Math.PI * p) * (0.6 + 0.4 * Math.sin(d / 90));
+      e.style.opacity = (brille * (L.rayons > 0 ? 1 : 0)).toFixed(3);
+      e.style.transform = `translate(-50%, -50%) scale(${(0.3 + brille).toFixed(3)}) rotate(${(p * 180).toFixed(0)}deg)`;
+    });
+    const A = afficheA(plan, t);
+    if (affiche) {
+      affiche.style.opacity = A.a.toFixed(3);
+      affiche.style.transform = `translate(-50%, -50%) rotate(${A.rot.toFixed(2)}deg) scale(${A.s.toFixed(3)})`;
+    }
+    pluie.forEach((e, k) => {
+      // Chacun tombe dans sa colonne, en boucle, de part et d'autre de l'affiche.
+      const d = t - plan.verdict - 500 + k * 170;
+      const x = LARGEUR / 2 + (k - (PLUIE - 1) / 2) * 62 + Math.sin(d / 260 + k) * 14;
+      const y = 380 + ((d * 0.22) % 300);
+      placer(e, x, y, `rotate(${Math.sin(d / 300 + k) * 25}deg)`);
+      e.style.opacity = (A.a * (y < 640 ? 1 : 0)).toFixed(3);
+    });
+    for (const h of halosDeSituation) {
+      h.style.opacity = A.a.toFixed(3);
+      h.style.transform = `scale(${(1 + 0.08 * Math.sin(t / 120)).toFixed(3)})`;
+    }
+    for (const h of halos) {
+      h.style.opacity = L.halo.toFixed(3);
+      h.style.transform = `scale(${(0.7 + 0.3 * L.halo).toFixed(3)})`;
+    }
 
     // La course : la piste se dessine, l'horloge court, les temps se rangent à mesure des arrivées.
     const course = courseA(plan, t);
@@ -481,19 +655,31 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene): (t: number) => void {
       if (arc) arc.style.opacity = arcDuMetalA(plan, f, t).toFixed(3);
     }
 
-    for (const tu of plan.tuiles) {
+    plan.tuiles.forEach((tu, k) => {
       const x = tuiles.get(tu.texte);
-      if (!x) continue;
+      if (!x) return;
       const st = tuileA(plan, tu.texte, t);
-      placer(x.e, st.x, st.y, `rotate(${st.rot.toFixed(2)}deg)`);
+      // L'entrée : la tuile sort de la question, tombe à sa place et s'écrase en touchant.
+      const en = entreeDeTuileA(k, t);
+      const pop = tu.juste ? L.pop : 0;
+      placer(x.e, st.x, st.y + en.dy, `rotate(${st.rot.toFixed(2)}deg) scale(${(en.sx * (1 + pop)).toFixed(3)}, ${(en.sy * (1 + pop)).toFixed(3)})`);
+      if (x.poussiere) {
+        x.poussiere.style.opacity = en.poussiere === null ? "0" : (1 - en.poussiere).toFixed(3);
+        x.poussiere.style.transform = `translate(-50%, -50%) scale(${(0.6 + 0.7 * (1 - (1 - (en.poussiere ?? 0)) ** 3)).toFixed(3)})`;
+      }
+      if (x.reflet) {
+        x.reflet.style.opacity = L.balaie === null ? "0" : "1";
+        x.reflet.style.transform = `translateX(${((L.balaie ?? -1) * 140).toFixed(1)}%) skewX(-20deg)`;
+      }
       // Les attributs de la trappe de la Royale : ses règles CSS jouent les battants.
       ecrire(x.e, "data-tremble", st.tremble);
       ecrire(x.e, "data-ouverte", st.ouverte);
       ecrire(x.e, "data-refermee", st.refermee);
       ecrire(x.e, "data-clac", st.clac);
-      x.e.style.opacity = st.opacite < 1 ? st.opacite.toFixed(3) : "";
+      const a = Math.min(st.opacite, en.a);
+      x.e.style.opacity = a < 1 ? a.toFixed(3) : "";
       x.e.classList.toggle("arene-tuile--allumee", st.allumee);
-    }
+    });
 
     for (const p of parFigure) {
       const { f } = p;
@@ -557,14 +743,14 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene): (t: number) => void {
       });
     }
 
-    // Le projecteur : du bas de la salle jusqu'à la figure seule, ou la seule voix.
+    // Le projecteur : du haut de la salle — d'où tombent les réponses — jusqu'à la figure seule, ou la seule voix.
     const cible = projecteurA(plan, t);
     if (projecteur) {
       const f = cible ? plan.figures.find((x) => x.username === cible.qui) : undefined;
       if (f && cible) {
         const c = poseA(plan, f, t);
         const w = 70 * c.s + 20;
-        projecteur.setAttribute("points", `${LARGEUR / 2 - 16},${HAUTEUR} ${LARGEUR / 2 + 16},${HAUTEUR} ${c.x + w},${c.y + 40 * c.s} ${c.x - w},${c.y + 40 * c.s}`);
+        projecteur.setAttribute("points", `${LARGEUR / 2 - 16},0 ${LARGEUR / 2 + 16},0 ${c.x + w},${c.y + 40 * c.s} ${c.x - w},${c.y + 40 * c.s}`);
         projecteur.setAttribute("opacity", cible.or ? "0.3" : "0.17");
       } else projecteur.setAttribute("opacity", "0");
     }
