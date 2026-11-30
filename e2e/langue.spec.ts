@@ -13,26 +13,45 @@ test("on passe en anglais depuis les Options, et le choix tient", async ({ page 
   await seConnecter(page);
   await page.goto("/options");
   await page.getByRole("button", { name: "Affichage" }).click();
-  const anglais = page.getByRole("button", { name: "English" });
-  await expect(page.getByRole("button", { name: "Français" })).toHaveAttribute("aria-pressed", "true");
+  const anglais = page.getByRole("button", { name: "English", exact: true });
+  await expect(page.getByRole("button", { name: "Français", exact: true })).toHaveAttribute("aria-pressed", "true");
   await anglais.click();
 
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByText("Language", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "English", exact: true })).toHaveAttribute("aria-pressed", "true");
   expect(messages.filter((m) => /hydrat/i.test(m))).toEqual([]);
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
-test("sans cookie, une langue inconnue sert l'anglais, et la connexion laisse choisir", async ({ browser }) => {
+test("sans cookie, une langue inconnue sert l'anglais, et le drapeau de la barre change la langue", async ({ browser }, info) => {
   const contexte = await browser.newContext({ locale: "de-DE" });
   const page = await contexte.newPage();
   await page.goto("/login");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.getByRole("button", { name: "Français" }).click();
+  const bouton = page.getByRole("button", { name: "Language: English" });
+  await expect(bouton).toHaveAttribute("aria-expanded", "false");
+  await bouton.click();
+  await expect(bouton).toHaveAttribute("aria-expanded", "true");
+  const menu = page.getByRole("menu");
+  await expect(menu.getByRole("menuitemradio", { name: "English" })).toHaveAttribute("aria-checked", "true");
+  await page.screenshot({ path: `test-results/drapeau-menu-en-${info.project.name}.png` });
+  // Échap ferme le menu sans rien changer.
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+  await bouton.click();
+  await menu.getByRole("menuitemradio", { name: "Français" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  const boutonFr = page.getByRole("button", { name: "Langue : Français" });
+  await expect(boutonFr).toBeVisible();
+  await expect(menu).toHaveCount(0);
+  await boutonFr.click();
+  await page.screenshot({ path: `test-results/drapeau-menu-fr-${info.project.name}.png` });
+  // Un clic à côté le ferme.
+  await page.mouse.click(300, 400);
+  await expect(menu).toHaveCount(0);
   await contexte.close();
 });
 

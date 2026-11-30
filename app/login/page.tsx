@@ -1,5 +1,4 @@
 import { ViewTransition } from "react";
-import { ChoixDeLaLangue } from "@/components/i18n/choix-de-la-langue";
 import { LoginForm } from "@/components/auth/login-form";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { traductions } from "@/lib/i18n/serveur";
@@ -40,9 +39,6 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <div className="candy-card p-8">
             <h2 className="candy-title mb-7 text-3xl">{t.connexion.titre}</h2>
             <LoginForm next={next ?? "/"} />
-          </div>
-          <div className="lg:col-start-2">
-            <ChoixDeLaLangue compact />
           </div>
         </div>
       </ViewTransition>
