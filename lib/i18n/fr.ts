@@ -20,7 +20,6 @@ export const fr = {
     description: "Quiz à plusieurs, en temps réel",
   },
   connexion: {
-    surtitre: "Quiz en duel · à deux",
     accroche:
       "Même question, deux écrans. Mise sur ta certitude, garde ta série en vie, et découvre les points au projecteur.",
     atouts: {
@@ -29,7 +28,6 @@ export const fr = {
       playoffs: "Playoffs BO3, BO5, BO7",
     },
     titre: "Connexion",
-    aide: "Pas d'inscription — deux comptes, plus le compte de démonstration.",
     identifiant: "Identifiant",
     motDePasse: "Mot de passe",
     pseudo: "Ton pseudo",
@@ -54,6 +52,7 @@ export const fr = {
   menu: {
     bienvenue: (pseudo: string) => `Bienvenue, ${pseudo}`,
     nomCourt: "Tricky",
+    version: (v: string) => `v${v}`,
     etiquette: "Menu principal",
     entrees: {
       jouer: "Jouer",
@@ -161,6 +160,7 @@ export const fr = {
   },
   signature: {
     studio: "La singerie grecque",
+    version: (v: string) => `· v${v}`,
   },
   erreur: {
     surtitre: "Aïe",

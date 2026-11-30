@@ -33,7 +33,7 @@ export function Signature() {
     <div className="pointer-events-none fixed bottom-3 right-4 z-40 select-none">
       <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-semibold tracking-wide text-muted-foreground/70">
         {t.signature.studio}
-        <span aria-hidden="true" className="opacity-70"> · v{VERSION}</span>
+        <span aria-hidden="true" className="opacity-70"> {t.signature.version(VERSION)}</span>
       </p>
     </div>
   );

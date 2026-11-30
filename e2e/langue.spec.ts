@@ -70,8 +70,32 @@ test("la connexion et le menu se lisent en anglais", async ({ browser }, info) =
     await expect(menu.getByRole("link", { name: new RegExp(nom) })).toBeVisible();
   }
   await expect(page.getByText("Welcome, Testeuse")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tricky Quiz" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Mute" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Go to the main menu" })).toBeVisible();
-  await page.screenshot({ path: `test-results/menu-en-anglais-${info.project.name}.png` });
+  // Après les animations d'arrivée : une capture prise en route montre deux écrans superposés.
+  const capture = async (nom: string) => {
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: `test-results/${nom}-en-anglais-${info.project.name}.png` });
+  };
+  await capture("menu");
+
+  await page.goto("/jouer");
+  await expect(page.getByRole("heading", { name: "Play" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Multiplayer/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Practice/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Join" })).toBeVisible();
+  await expect(page.getByLabel("Table code")).toBeVisible();
+  await capture("jouer");
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Resume" })).toBeVisible();
+  await capture("pause");
+  await page.keyboard.press("Escape");
+
+  await page.goto("/une-adresse-qui-n-existe-pas");
+  await expect(page.getByText("This address leads nowhere")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back to menu" })).toBeVisible();
+  await capture("404");
   await contexte.close();
 });

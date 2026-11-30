@@ -152,7 +152,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**La connexion, le menu, la barre du haut, la pause et les écrans d’erreur parlent anglais**&nbsp;: tout ce qu’on lit avant la première question se traduit avec la langue choisie. Les refus de la connexion (trop d’essais, pseudo refusé…) passent par des codes que l’écran met en phrase, au lieu d’arriver en français du serveur.",
+        text: "**La connexion, le menu, la barre du haut, la pause et les écrans d’erreur se traduisent en anglais** avec la langue choisie. Les refus de la connexion (trop d’essais, pseudo refusé…) passent par des codes que l’écran met en phrase, au lieu d’arriver en français du serveur. Sur l’écran de connexion, le surtitre «&nbsp;Quiz en duel · à deux&nbsp;» et la ligne «&nbsp;Pas d’inscription — deux comptes, plus le compte de démonstration&nbsp;» sont supprimés.",
       },
       {
         kind: "changement",

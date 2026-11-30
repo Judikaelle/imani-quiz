@@ -22,9 +22,6 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <ViewTransition {...navTransition}>
         <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-6xl items-center gap-16 px-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
           <div className="ui-arrivee flex flex-col gap-7">
-            <p className="text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">
-              {t.connexion.surtitre}
-            </p>
             <h1 className="candy-title ui-arrivee text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
               {t.meta.titre}
             </h1>
@@ -41,10 +38,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </div>
 
           <div className="candy-card p-8">
-            <h2 className="candy-title mb-1 text-3xl">{t.connexion.titre}</h2>
-            <p className="mb-7 text-xs text-muted-foreground">
-              {t.connexion.aide}
-            </p>
+            <h2 className="candy-title mb-7 text-3xl">{t.connexion.titre}</h2>
             <LoginForm next={next ?? "/"} />
           </div>
           <div className="lg:col-start-2">
