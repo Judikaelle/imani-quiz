@@ -209,3 +209,25 @@ Fichiers : `app/(menu)/options/page.tsx`, `components/quiz/options/*.tsx`, `lib/
 `app/(menu)/nouveautes/page.tsx` : le cadre de la page se traduit, les entrées du journal restent en français.
 
 À la fin : `feuillesManquantes(en)` doit être vide ; passer le test de complétude en **bloquant** pour l'anglais, et le dire dans le journal (« l'interface entière est en anglais »).
+
+### Task 11: le drapeau de langue dans la barre du haut — avec la 0.90.1
+
+Demandé par Pierre le 30 novembre 2026 : un accès direct à la langue, par un drapeau, dans la barre du haut (à côté du volume), sur tous les écrans où la barre s'affiche — connexion comprise.
+
+**Fichiers :**
+- Créer : `components/i18n/drapeaux.tsx` (drapeaux en **SVG**, pas en emoji : Chrome et Edge sous Windows affichent les drapeaux emoji en lettres), `components/i18n/menu-des-langues.tsx`
+- Modifier : `components/ui/system-bar.tsx` (le bouton, à côté du volume), `app/login/page.tsx` (retirer le sélecteur compact sous la carte : le drapeau de la barre le remplace), `lib/i18n/fr.ts` / `en.ts` (libellés du bouton), `e2e/langue.spec.ts`
+- Test : `components/i18n/menu-des-langues.test.tsx` ou `lib/i18n/…test.ts` selon le motif des tests de composants du dépôt
+
+**Décisions de Pierre :** l'anglais porte le drapeau du **Royaume-Uni** ; le français celui de la France. Le bouton montre le drapeau de la langue courante ; un clic ouvre **un petit menu déroulant** qui liste chaque langue par son drapeau **et son nom écrit dans sa langue** (« Français », « English »).
+
+**Interfaces :**
+- Consomme : `LANGUES`, `NOMS_DES_LANGUES`, `useLangue`, `useT`, `ecrireLangue` (lib/i18n/changer.ts) puis `router.refresh()` comme `ChoixDeLaLangue`.
+- Produit : `DRAPEAUX: Record<Langue, (props: { className?: string }) => JSX.Element>` ; `MenuDesLangues()`.
+
+- [ ] **Étape 1 : parcours qui échoue** — dans `e2e/langue.spec.ts`, remplacer le passage par les boutons de la page de connexion : contexte `de-DE` → `/login` a `lang="en"` ; ouvrir le bouton de langue de la barre (nom accessible « Language: English ») ; choisir « Français » → `lang="fr"`, et le bouton se nomme « Langue : Français ». Le voir rouge.
+- [ ] **Étape 2 : drapeaux SVG** — tricolore français (bleu `#0055A4`, blanc, rouge `#EF4135`) ; Union Jack simplifié lisible à 20 px ; un `aria-hidden` sur chaque SVG (le nom vient du bouton).
+- [ ] **Étape 3 : le menu** — bouton `aria-haspopup="menu"` / `aria-expanded` ; menu `role="menu"`, entrées `role="menuitemradio"` avec `aria-checked` sur la courante, chaque nom porte `lang={l}` ; Échap et un clic à côté le ferment ; atteignable à la manette comme les autres boutons de la barre (reprendre leur mécanique) ; même habillage que les boutons voisins (volume, plein écran).
+- [ ] **Étape 4 : retirer le sélecteur compact de `/login`** ; garder celui d'Options › Affichage.
+- [ ] **Étape 5 : vérifier** — `npm test`, `npm run lint`, `e2e/langue.spec.ts` et `e2e/navigation.spec.ts` en Chromium ; une capture de la barre, menu ouvert, en français et en anglais.
+- [ ] **Étape 6 : journal** — ajouter le drapeau à l'entrée de la 0.90.1 (pas de nouvelle version), commit.
