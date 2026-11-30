@@ -41,6 +41,7 @@ test("sans cookie, une langue inconnue sert l'anglais, et le drapeau de la barre
   // Échap ferme le menu sans rien changer.
   await page.keyboard.press("Escape");
   await expect(menu).toHaveCount(0);
+  await expect(bouton).toBeFocused();
   await bouton.click();
   await menu.getByRole("menuitemradio", { name: "Français" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
