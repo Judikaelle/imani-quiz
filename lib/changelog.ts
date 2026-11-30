@@ -145,8 +145,8 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 export const CHANGELOG: Release[] = [
   {
     version: "0.90.1",
-    date: "2026-11-30",
-    heure: "23:50",
+    date: "2026-12-01",
+    heure: "00:15",
     pousseur: "Pierre",
     title: "La connexion et le menu en anglais",
     entries: [
