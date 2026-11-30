@@ -2,6 +2,7 @@ import { type Bataille, horlogeDe } from "@/lib/multi/bataille-au-temps";
 import type { QuestionAuProjecteur } from "@/lib/multi/reveal";
 import { CHUTE_DE_LA_MISE, SAUT_DE_LA_MISE, type Trappes, tuileAllumee } from "@/lib/multi/trappes";
 import type { Confidence } from "@/lib/quiz/confidence";
+import { playerName } from "@/lib/duel/display";
 
 /**
  * L'Arène : le projecteur du Multijoueur, de trois à huit, dans un hémicycle.
@@ -40,9 +41,20 @@ import type { Confidence } from "@/lib/quiz/confidence";
    --------------------------------------------------------------------------- */
 
 export const LARGEUR = 1600;
-export const HAUTEUR = 800;
-/** L'air au-dessus de l'arc : les figures du haut s'envolent avant de descendre, et sortaient du cadre. */
-const MARGE_HAUT = 40;
+/**
+ * L'ARÈNE EN BOL (Tony, 30 novembre 2026, maquette « L'Arène à l'envers »,
+ * planche B) : la question reste en haut et les réponses se révèlent par le
+ * haut — l'arc s'ouvre donc vers elles, en demi-cercle qui descend. La salle
+ * est plus haute qu'avant (1600 × 800) : le classement est à côté, et le bol
+ * prend la hauteur qu'il lui laisse.
+ */
+export const HAUTEUR = 1000;
+/** Le fond du bol : le siège le plus bas, sa plaque tient dessous. */
+const FOND = 860;
+/** Le bol est un peu plus profond que large, comme sur la maquette : un cercle étiré en hauteur. */
+const ETIRE = 1.15;
+/** Le milieu des tuiles, en haut du bol, sous la question. */
+const HAUT_DES_TUILES = 215;
 /** La taille d'une figure à son siège ; sur sa tuile, elle en fait `SUR_LA_TUILE`. */
 export const D = 100;
 export const SUR_LA_TUILE = 0.6;
@@ -53,18 +65,24 @@ export interface Point {
 }
 
 /** L'arc de la table : son ouverture grandit de 70° à deux jusqu'à 180° à huit, à largeur à peu près constante. */
-export function arcDe(n: number): { ouverture: number; rayon: number; centre: Point } {
+export function arcDe(n: number): { ouverture: number; rayon: number; centre: Point; etire: number } {
   const k = Math.max(0, Math.min(6, n - 2));
   const ouverture = ((70 + (k * 110) / 6) * Math.PI) / 180;
   const rayon = (680 - (k * 120) / 6) / Math.sin(ouverture / 2);
-  return { ouverture, rayon, centre: { x: LARGEUR / 2, y: 178 + MARGE_HAUT + rayon } };
+  return { ouverture, rayon, centre: { x: LARGEUR / 2, y: FOND - rayon * ETIRE }, etire: ETIRE };
+}
+
+/** Le point de l'arc à l'angle `phi` (0 : au fond du bol) et au rayon `r`. */
+export function surLArc(n: number, r: number, phi: number): Point {
+  const a = arcDe(n);
+  return { x: a.centre.x + r * Math.sin(phi), y: a.centre.y + r * a.etire * Math.cos(phi) };
 }
 
 /** Le siège `i` d'une table de `n` : au milieu de sa part d'arc, pour que personne ne tombe pile au bord. */
 export function siegeDe(n: number, i: number): Point {
   const a = arcDe(n);
   const phi = -a.ouverture / 2 + (a.ouverture * (i + 0.5)) / n;
-  return { x: a.centre.x + a.rayon * Math.sin(phi), y: a.centre.y - a.rayon * Math.cos(phi) };
+  return surLArc(n, a.rayon, phi);
 }
 
 export interface Rect extends Point {
@@ -73,15 +91,15 @@ export interface Rect extends Point {
 }
 
 /**
- * Les tuiles au creux de l'arc, sur deux colonnes ; une tuile seule sur sa rangée se centre.
- * Assez étroites pour ne pas mordre sur les plaques des sièges du milieu, à huit : vu dans le jeu.
+ * Les tuiles en haut du bol, sous la question, sur deux colonnes ; une tuile seule sur sa rangée se centre.
+ * Assez étroites pour ne pas mordre sur les plaques des sièges des bouts, à huit.
  */
 export function placesDesTuiles(tuiles: string[]): Record<string, Rect> {
   const rangs = Math.max(1, Math.ceil(tuiles.length / 2));
   // À trois rangées, plus basses et plus serrées : la première mordait sur les sièges du haut de l'arc, à huit.
   const h = rangs <= 2 ? 130 : 92;
   const pas = rangs <= 2 ? 150 : 105;
-  const centre = MARGE_HAUT + (rangs <= 2 ? 475 : 490);
+  const centre = HAUT_DES_TUILES + (rangs <= 2 ? 0 : 15);
   const places: Record<string, Rect> = {};
   tuiles.forEach((t, k) => {
     const r = Math.floor(k / 2);
@@ -174,13 +192,21 @@ export function comptesDe(ligne: Pick<QuestionAuProjecteur, "reponses">, joueurs
 export function formeDe(comptes: Comptes): Forme {
   const { repondants, justes, troupeau } = comptes;
   const faux = repondants - justes;
-  // TODO(human) — l'ordre des formes. Une échelle de `if (…) return "…";`,
-  // de la plus particulière à la plus banale, qui finit par « partage ».
-  // Les tests de lib/multi/arene.test.ts (« la forme de la table ») disent
-  // ce qu'on attend des cas francs ; l'ordre tranche les cas doubles.
-  void faux;
-  void troupeau;
-  return repondants === 0 ? "silence" : "partage";
+  // De la plus particulière à la plus banale (30 novembre 2026 : jusque-là,
+  // tout était « partage », et aucune des mises en scène qui suivent — le
+  // héros, le voile de l'hécatombe, l'ola du carton — ne se jouait).
+  // « Contre tous » passe avant « troupeau » : une voix juste face au groupe
+  // est l'histoire, le groupe n'en est que le décor.
+  if (repondants === 0) return "silence";
+  if (repondants === 1) return "solo";
+  if (justes === 0) return "hecatombe";
+  if (faux === 0) return "carton";
+  if (repondants === 2) return "duel";
+  if (justes === 1) return "contre-tous";
+  if (faux === 1) return "mouton-noir";
+  if (justes === faux && troupeau === faux) return "coupee";
+  if (troupeau >= 3 && troupeau > justes) return "troupeau";
+  return "partage";
 }
 
 /* ---------------------------------------------------------------------------
@@ -535,7 +561,8 @@ export function tuileA(plan: PlanDArene, texte: string, t: number): EtatDeTuile 
   const refermee = !tuile.juste && tuile.quand !== null && t >= plan.fermeture;
   const allumee = tuileAllumee(plan.trappes.face, t) === texte;
   // Pendant la course, les tuiles s'effacent : l'arène est aux coureurs, et le podium prend leur place.
-  const opacite = 1 - courseA(plan, t).visible;
+  // Effacée pendant la course, et tant que le podium tient leur place.
+  const opacite = 1 - Math.max(courseA(plan, t).visible, podiumA(plan, t));
   return { x, y, w: tuile.base.w, h: tuile.base.h, rot, tremble, ouverte, refermee, clac, allumee, opacite };
 }
 
@@ -756,7 +783,7 @@ export function regardA(plan: PlanDArene, f: FigureDArene, t: number): Point {
     const l = plan.tuiles.find((x) => tuileAllumee(plan.trappes.face, t) === x.texte);
     if (l) return vers(tuileA(plan, l.texte, t));
   }
-  if (!f.choix || f.depart === null || t < f.depart) return vers({ x: LARGEUR / 2, y: 475 + MARGE_HAUT });
+  if (!f.choix || f.depart === null || t < f.depart) return vers({ x: LARGEUR / 2, y: HAUT_DES_TUILES });
   const angle = f.phase * 3 + Math.floor(t / 1_400 + f.phase) * 2.4;
   return { x: Math.cos(angle) * 0.7, y: Math.sin(angle) * 0.5 };
 }
@@ -798,7 +825,8 @@ export function pointDeLAnneau(plan: PlanDArene, k: number, a: number): Point {
   const arc = arcDe(plan.n);
   const r = arc.rayon - 150 - k * ECART_DES_ANNEAUX;
   const phi = -arc.ouverture / 2 + arc.ouverture * (0.12 + 0.76 * a);
-  return { x: arc.centre.x + r * Math.sin(phi), y: arc.centre.y - r * Math.cos(phi) - 20 };
+  const q = surLArc(plan.n, r, phi);
+  return { x: q.x, y: q.y - 20 };
 }
 
 /**
@@ -842,7 +870,9 @@ export function arretSurLAnneau(plan: PlanDArene, f: FigureDArene): Point {
 }
 
 /**
- * Le podium, au creux de l'arène, là où étaient les tuiles. Il se resserre
+ * Le podium, en haut du bol, À LA PLACE des tuiles : elles s'effacent tant
+ * qu'il est levé (`tuileA`) — elles revenaient à la fin de la course, sous lui
+ * (vu dans le jeu, 30/11). Plus bas, les anneaux intérieurs le traversaient. Il se resserre
  * quand les anneaux sont nombreux : le plus intérieur finit plus près du
  * centre, et ses bouts tombaient sur les marches à huit.
  */
@@ -858,7 +888,7 @@ export function podiumDe(n: number, couloirs: number): Podium {
       { x: LARGEUR / 2 - pas, haut: 68, w },
       { x: LARGEUR / 2 + pas, haut: 46, w },
     ],
-    base: 706,
+    base: HAUT_DES_TUILES + 165,
     echelle: Math.min(0.72, w / 165),
   };
 }
@@ -885,9 +915,9 @@ export function podiumA(plan: PlanDArene, t: number): number {
   return leve * (1 - prog(t, C.debut + C.b.duree + C.b.couloirs.length * ETALEMENT_APRES_LA_COURSE_MS + RETOUR_MS, 500));
 }
 
-/** Où se lit l'horloge : au fond du creux, ou sous le podium, plus petite. */
+/** Où se lit l'horloge : au milieu du bol, sous les tuiles, ou sous le podium, plus petite. */
 export function horlogeDeLaCourse(plan: PlanDArene): Point & { s: number } {
-  return plan.course?.podium ? { x: LARGEUR / 2, y: 762, s: 0.72 } : { x: LARGEUR / 2, y: 640, s: 1 };
+  return plan.course?.podium ? { x: LARGEUR / 2, y: 470, s: 0.72 } : { x: LARGEUR / 2, y: 480, s: 1 };
 }
 
 /**
@@ -896,7 +926,7 @@ export function horlogeDeLaCourse(plan: PlanDArene): Point & { s: number } {
  * dans le jeu).
  */
 export function placeDeLEclair(plan: PlanDArene): Point {
-  return plan.course?.podium ? { x: LARGEUR / 2 + 250, y: 752 } : { x: LARGEUR / 2, y: 735 };
+  return plan.course?.podium ? { x: LARGEUR / 2 + 250, y: 470 } : { x: LARGEUR / 2, y: 575 };
 }
 
 /**
@@ -942,4 +972,236 @@ export function graduationsDe(plan: PlanDArene): { a: number; s: number; chiffre
   const marques: { a: number; s: number; chiffre: boolean }[] = [];
   for (let k = 0; k * pas * 1000 <= C.max; k++) marques.push({ a: (k * pas * 1000) / C.max, s: k * pas, chiffre: k % 2 === 0 });
   return marques;
+}
+
+/* ---------------------------------------------------------------------------
+   LA LUMIÈRE SUR LA BONNE RÉPONSE
+   --------------------------------------------------------------------------- */
+
+/**
+ * Où se colle l'autocollant d'une vedette : au-dessus de son siège — sauf aux
+ * sièges des bouts, en haut du bol, où il sortait de la salle : dessous.
+ */
+export function placeDeLaVedette(siege: Point): Point {
+  return siege.y < 450 ? { x: siege.x, y: siege.y + 150 } : { x: siege.x + 40, y: siege.y - 150 };
+}
+
+export interface Lumiere {
+  /** Le voile sombre, troué sur la bonne tuile. */
+  voile: number;
+  /** Les rayons dorés qui tournent derrière elle. */
+  rayons: number;
+  /** Ce que la bonne tuile grandit : l'éclat au verdict, puis un peu, tant qu'elle brille. */
+  pop: number;
+  /** « Bonne réponse », qui claque au-dessus d'elle : son échelle. */
+  etiquette: number;
+  /** Le reflet qui la balaie, de -1 (à gauche, hors d'elle) à 1 ; null hors de ses deux passages. */
+  balaie: number | null;
+  /** Le halo des figures qui avaient bon. */
+  halo: number;
+}
+
+const BALAYAGES = [300, 1_600];
+const BALAYAGE_MS = 520;
+
+/**
+ * La lumière à l'instant t (maquette « L'Arène à l'envers », 30 novembre
+ * 2026) : rien avant le verdict — rien ne s'y devine —, puis le voile tombe,
+ * la bonne tuile éclate et grandit, les rayons s'ouvrent derrière elle, le
+ * reflet la balaie deux fois, « Bonne réponse » claque, et les figures qui
+ * avaient bon s'entourent d'un halo. Tout s'éteint avant que les coureurs ne
+ * quittent la tuile, ou avant la fin de la scène.
+ */
+export function lumiereA(plan: PlanDArene, t: number): Lumiere {
+  const v = plan.verdict;
+  const fin = (plan.course ? plan.course.depart : plan.fin) - 500;
+  const reste = 1 - prog(t, fin, 500);
+  const d = t - v;
+  if (d < 0 || reste <= 0) return { voile: 0, rayons: 0, pop: 0, etiquette: 0, balaie: null, halo: 0 };
+  // L'éclat : la tuile grandit d'un coup, puis se pose un peu plus grande qu'elle n'était.
+  const pop = (d < 170 ? (0.12 * d) / 170 : 0.05 + 0.07 * Math.exp(-(d - 170) / 220)) * reste;
+  const etiquette = d < 150 ? 0 : (1 + 0.18 * Math.exp(-(d - 150) / 120) * Math.cos((d - 150) / 60)) * Math.min(1, (d - 150) / 90) * reste;
+  const passage = BALAYAGES.find((b) => d >= b && d < b + BALAYAGE_MS);
+  return {
+    voile: doux(prog(d, -100, 500)) * reste,
+    rayons: doux(prog(d, 100, 600)) * reste,
+    pop,
+    etiquette,
+    balaie: passage === undefined ? null : -1 + (2 * (d - passage)) / BALAYAGE_MS,
+    halo: doux(prog(d, 300, 400)) * reste,
+  };
+}
+
+/* ---------------------------------------------------------------------------
+   L'ENTRÉE DE LA QUESTION ET DE SES RÉPONSES
+   --------------------------------------------------------------------------- */
+
+/**
+ * L'ENTRÉE (Tony, 30 novembre 2026, « un truc joliment graphique au reveal du
+ * texte de la question et des réponses ») : les mots de l'énoncé tombent l'un
+ * après l'autre, puis les tuiles sortent de la question et tombent à leur
+ * place, s'écrasent en touchant et soulèvent une couronne de grains.
+ *
+ * Tout tient AVANT le premier départ des figures (`DEBUT_DES_TUILES_MS`,
+ * 700 ms) : l'entrée n'allonge ni la question ni la frise que compte le
+ * serveur.
+ */
+
+/** Ce que met un mot à tomber. */
+export const CHUTE_D_UN_MOT_MS = 250;
+/** Les mots tombent dans les 420 premières millisecondes, quel que soit leur nombre. */
+const ETALEMENT_DES_MOTS_MS = 420;
+
+/** Les morceaux de l'énoncé, espaces compris, et quand chaque mot commence à tomber. */
+export function motsDeLEnonce(texte: string): { mot: string; retard: number }[] {
+  const morceaux = texte.split(/(\s+)/).filter((m) => m !== "");
+  const n = morceaux.filter((m) => m.trim()).length;
+  const pas = Math.min(45, ETALEMENT_DES_MOTS_MS / Math.max(1, n));
+  let k = 0;
+  return morceaux.map((mot) => ({ mot, retard: mot.trim() ? pas * k++ : pas * Math.max(0, k - 1) }));
+}
+
+const SORTIE_DES_TUILES_MS = 80;
+const PAS_DES_TUILES_MS = 55;
+const CHUTE_DES_TUILES_MS = 260;
+const ECRASEMENT_MS = 260;
+export const POUSSIERE_MS = 520;
+/** D'où tombent les tuiles : de la question, au-dessus de la salle. */
+const HAUT_DE_LA_CHUTE = -120;
+
+/**
+ * La tuile `k` (dans l'ordre de l'écran) à l'instant t : son décalage vertical
+ * pendant la chute, son écrasement à l'arrivée, sa présence, et la poussière
+ * de grains qu'elle soulève (de 0, le choc, à 1, plus rien ; null hors d'elle).
+ */
+export function entreeDeTuileA(k: number, t: number): { dy: number; sx: number; sy: number; a: number; poussiere: number | null } {
+  const sortie = SORTIE_DES_TUILES_MS + k * PAS_DES_TUILES_MS;
+  const pose = sortie + CHUTE_DES_TUILES_MS;
+  if (t < sortie) return { dy: 0, sx: 1, sy: 1, a: 0, poussiere: null };
+  if (t < pose) {
+    const p = (t - sortie) / CHUTE_DES_TUILES_MS;
+    return { dy: (HAUT_DE_LA_CHUTE - HAUT_DES_TUILES) * (1 - accelere(p)), sx: 0.92, sy: 1.06, a: Math.min(1, p * 3), poussiere: null };
+  }
+  const q = t - pose;
+  const e = q < ECRASEMENT_MS ? Math.exp(-q / 70) * Math.cos(q / 40) : 0;
+  return { dy: 0, sx: 1 + 0.1 * e, sy: 1 - 0.14 * e, a: 1, poussiere: q < POUSSIERE_MS ? q / POUSSIERE_MS : null };
+}
+
+/* ---------------------------------------------------------------------------
+   LES SITUATIONS RIGOLOTES
+   --------------------------------------------------------------------------- */
+
+/**
+ * LES SITUATIONS RIGOLOTES (Tony, 30 novembre 2026 : « quand une personne a
+ * bon face à toutes les autres, ça crée des situations marrantes »). La forme
+ * de la table, croisée avec les mises : une seule par question, la plus drôle,
+ * qui s'affiche en grand au verdict. Une table sans histoire n'en a pas.
+ *
+ * Les textes passent par le nom de la personne : jamais d'accord au masculin.
+ */
+export interface Situation {
+  cle: "coup-de-bol" | "contre-tous" | "hecatombe" | "carton" | "tout-perdu" | "a-cote" | "troupeau";
+  titre: string;
+  detail: string;
+  /** Les figures que l'affiche met en avant. */
+  qui: string[];
+  /** La couleur de l'affiche. */
+  ton: "or" | "vert" | "rouge" | "blanc";
+  /** L'emoji qui pleut autour d'elle. */
+  emoji: string;
+  /**
+   * Rare : elle a son affiche et sa pluie d'emoji. Les autres n'ont que le
+   * halo sur les personnes qu'elles nomment — sur le film du 30/11, une
+   * affiche à 7 questions sur 9 ne surprenait plus (Tony : « réserve aux
+   * rares »).
+   */
+  rare: boolean;
+}
+
+/** Les situations qui méritent l'affiche : une voix contre toute la table, personne, ou tout le monde. */
+const RARES: ReadonlySet<Situation["cle"]> = new Set(["coup-de-bol", "contre-tous", "hecatombe", "carton"]);
+
+export function situationDe(plan: PlanDArene): Situation | null {
+  const s = situationBruteDe(plan);
+  return s && { ...s, rare: RARES.has(s.cle) };
+}
+
+const noms = (us: string[]) =>
+  us.length <= 1 ? us.map(playerName).join("") : `${us.slice(0, -1).map(playerName).join(", ")} et ${playerName(us[us.length - 1])}`;
+
+function situationBruteDe(plan: PlanDArene): Omit<Situation, "rare"> | null {
+  const enJeu = plan.figures.filter((f) => f.choix && !f.parti);
+  const justes = enJeu.filter((f) => f.juste);
+  const faux = enJeu.filter((f) => !f.juste);
+  const yeuxFermesFaux = faux.filter((f) => f.mise === "certain");
+  switch (plan.forme) {
+    case "contre-tous": {
+      const h = justes[0];
+      if (h.mise === "low" || h.mise === "unsure")
+        return { cle: "coup-de-bol", titre: "Coup de bol !", detail: `${playerName(h.username)} contre toute la table… au hasard`, qui: [h.username], ton: "vert", emoji: "🍀" };
+      return {
+        cle: "contre-tous",
+        titre: `${playerName(h.username)} contre toute la table !`,
+        detail: h.mise === "certain" ? "Et les yeux fermés" : "Une seule bonne réponse, et c'est la sienne",
+        qui: [h.username],
+        ton: "or",
+        emoji: h.mise === "certain" ? "🎯" : "✨",
+      };
+    }
+    case "hecatombe":
+      return {
+        cle: "hecatombe",
+        titre: "Hécatombe !",
+        detail: yeuxFermesFaux.length >= 2 ? `Personne n'a trouvé — et ${yeuxFermesFaux.length} les yeux fermés` : "Personne n'a trouvé",
+        qui: yeuxFermesFaux.map((f) => f.username),
+        ton: "rouge",
+        emoji: "💀",
+      };
+    case "carton":
+      return { cle: "carton", titre: "Carton plein !", detail: "Toute la table a trouvé", qui: justes.map((f) => f.username), ton: "vert", emoji: "🎉" };
+  }
+  if (yeuxFermesFaux.length && justes.length >= faux.length)
+    return {
+      cle: "tout-perdu",
+      titre: "Tout misé, tout perdu",
+      detail: `${noms(yeuxFermesFaux.map((f) => f.username))} : les yeux fermés… et à côté`,
+      qui: yeuxFermesFaux.map((f) => f.username),
+      ton: "rouge",
+      emoji: "💸",
+    };
+  if (plan.forme === "mouton-noir")
+    return { cle: "a-cote", titre: "À côté de la plaque", detail: `Toute la table a trouvé, sauf ${playerName(faux[0].username)}`, qui: [faux[0].username], ton: "blanc", emoji: "🙈" };
+  if (plan.forme === "troupeau") {
+    const parTuile = new Map<string, string[]>();
+    for (const f of faux) parTuile.set(f.choix!, [...(parTuile.get(f.choix!) ?? []), f.username]);
+    const [tuile, troupe] = [...parTuile].sort((a, b) => b[1].length - a[1].length)[0];
+    return { cle: "troupeau", titre: "Le troupeau !", detail: `${troupe.length} sur « ${tuile} », et c'est faux`, qui: troupe, ton: "blanc", emoji: "🐑" };
+  }
+  return null;
+}
+
+/**
+ * Le suspense, AVANT le verdict : il ne lit que ce que tout le monde voit —
+ * combien de figures sur chaque tuile (RIEN NE S'Y DEVINE). Des figures posées
+ * au verdict.
+ */
+export function suspenseDe(plan: PlanDArene, t: number): { texte: string; qui: string[] } | null {
+  if (t < plan.finPose || t >= plan.verdict) return null;
+  if (plan.isolee) return { texte: "Une voix contre toutes ?", qui: [plan.isolee] };
+  if (plan.camps) return { texte: "La table coupée en deux ?", qui: [] };
+  return null;
+}
+
+const AFFICHE_APRES_LE_VERDICT_MS = 500;
+const CLAQUE_MS = 300;
+
+/** L'affiche à l'instant t : sa présence, son échelle (elle claque en arrivant) et sa rotation. */
+export function afficheA(plan: PlanDArene, t: number): { a: number; s: number; rot: number } {
+  const debut = plan.verdict + AFFICHE_APRES_LE_VERDICT_MS;
+  const fin = (plan.course ? plan.course.depart : plan.fin) - 300;
+  if (t < debut) return { a: 0, s: 1, rot: 0 };
+  const d = t - debut;
+  const claque = d < CLAQUE_MS ? 1.7 - 0.7 * doux(d / CLAQUE_MS) : 1 + 0.06 * Math.exp(-(d - CLAQUE_MS) / 90) * Math.cos((d - CLAQUE_MS) / 35);
+  const a = Math.min(1, d / 120) * (1 - prog(t, fin - 300, 300));
+  return { a, s: claque, rot: -5 + 2 * Math.exp(-d / 200) };
 }

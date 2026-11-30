@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.0",
+    date: "2026-12-01",
+    heure: "22:21",
+    pousseur: "Tony",
+    title: "L’Arène en bol, et la lumière sur la bonne réponse",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L’Arène s’ouvre vers le haut, en bol**&nbsp;: la question reste en haut, les propositions se posent juste dessous, et les sièges font un demi-cercle qui descend autour d’elles — les réponses tombent dans le bol au lieu de monter dans un dôme. La course autour de l’arène suit le bol, et le podium se lève en haut, à la place des propositions. **Le classement devient une colonne sur toute la hauteur**, à côté de la question et de l’arène, et **la question se centre sur l’arène**, en plus grand. Le bouton «&nbsp;Question suivante&nbsp;» passe à gauche, sous l’arène.",
+      },
+      {
+        kind: "ajout",
+        text: "**La lumière sur la bonne réponse**&nbsp;: au verdict, l’arène s’assombrit autour d’elle, la tuile éclate en grandissant, des rayons dorés tournent derrière, un reflet la balaie deux fois, «&nbsp;Bonne réponse&nbsp;» claque au-dessus, des étincelles l’entourent et les figures qui avaient bon prennent un halo vert. Tout s’éteint avant la course.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le classement réagit à ce qui s’y passe**&nbsp;: qui prend la tête s’allume d’or, un reflet balaie sa ligne et sa couronne grossit en arrivant&nbsp;; qui double s’allume de vert, qui est doublé de rouge, en tremblant&nbsp;; une égalité allume les deux lignes de blanc. Au reclassement, une remontée ou une chute de deux places ou plus s’allume aussi. Et **la colonne se centre dans la hauteur de la page**, quel que soit le nombre de joueurs.",
+      },
+      {
+        kind: "ajout",
+        text: "**La question entre en scène**&nbsp;: dans l’Arène, les mots de l’énoncé tombent l’un après l’autre, un reflet doré balaie la carte et un soulignement au pointillé se dessine dessous. Puis **les propositions sortent de la question et tombent à leur place**, s’écrasent un instant en touchant et soulèvent une couronne de grains. Tout se joue avant que les figures ne quittent leur siège&nbsp;: la question ne dure pas plus longtemps.",
+      },
+      {
+        kind: "ajout",
+        text: "**Les situations rares ont leur affiche**&nbsp;: au verdict, une affiche de BD claque au milieu de l’arène, sous une pluie d’emoji — «&nbsp;Coup de bol&nbsp;!&nbsp;» (seule bonne réponse, au hasard), «&nbsp;Léa contre toute la table&nbsp;!&nbsp;», «&nbsp;Hécatombe&nbsp;!&nbsp;» (avec le compte des yeux fermés), «&nbsp;Carton plein&nbsp;!&nbsp;». Les situations plus courantes — tout misé et à côté, seule erreur de la table, le troupeau — n’ont qu’un halo de couleur sur les personnes concernées&nbsp;: une affiche à chaque question ne surprendrait plus. Avant le verdict, un suspense ne dit que ce qui se voit&nbsp;: «&nbsp;Une voix contre toutes&nbsp;?&nbsp;». **Les mises en scène de l’Arène selon la table se jouent enfin**&nbsp;: la forme de la table restait toujours «&nbsp;partagée&nbsp;», si bien que le retour du héros, le voile de l’hécatombe et l’ola du carton plein n’apparaissaient jamais.",
+      },
+    ],
+  },
+  {
     version: "0.90.1",
     date: "2026-12-01",
     heure: "00:15",

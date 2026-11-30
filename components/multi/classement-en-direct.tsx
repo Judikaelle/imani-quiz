@@ -5,6 +5,7 @@ import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, piec
 import { Autocollant, Figure, signe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
 import type { Course } from "@/lib/multi/course-au-classement";
+import { emphaseDe, emphaseDuReclassement } from "@/lib/multi/emphase-du-classement";
 import type { LigneDeRecap } from "@/lib/multi/etat";
 import { type mouvementsDe, VEDETTE_EN_PLACE_MS, type Vedette } from "@/lib/multi/reveal";
 import type { Trappes } from "@/lib/multi/trappes";
@@ -120,6 +121,14 @@ export function ClassementEnDirect({
           const k = vedettes ? vedettes.liste.findIndex((v) => v.username === u) : -1;
           const vedette = vedettes && k >= 0 && elapsed >= vedettes.enPlace + k * VEDETTE_EN_PLACE_MS ? vedettes.liste[k] : null;
           const sticker = mouvements.sticker?.username === u && elapsed >= stickerDuTableau ? mouvements.sticker : null;
+          // L'emphase (lib/multi/emphase-du-classement.ts) : l'or de la tête, le vert de qui double, le rouge de
+          // qui est doublé, le blanc d'une égalité — puis, au reclassement, les grands bonds.
+          const em = t >= 0 && !partis.includes(u) ? emphaseDe(course, t, u) : null;
+          // À la première question, il n'y avait pas de rang d'avant : pas de bond à fêter.
+          const bond = emphaseDuReclassement(mouvements.premiere ? 0 : bouge, elapsed - reclassement);
+          const vert = Math.max(em?.monte ?? 0, bond.monte);
+          const rouge = Math.max(em?.recule ?? 0, bond.recule);
+          const lumiere = lumiereDeLigne(em?.tete ?? 0, vert, rouge, em?.egal ?? 0);
           return (
             <li
               key={u}
@@ -129,9 +138,14 @@ export function ClassementEnDirect({
                 ...place(c.ordre.indexOf(u)),
                 height: `${pas - 0.45}rem`,
                 borderColor: u === username ? "var(--candy-gold)" : undefined,
+                boxShadow: lumiere ?? undefined,
+                transform: em?.secousse ? `translateX(${em.secousse.toFixed(1)}px)` : undefined,
+                zIndex: lumiere ? 2 : undefined,
                 opacity: partis.includes(u) ? 0.55 : undefined,
                 background:
-                  apres && bouge > 0
+                  em && em.tete > 0.02
+                    ? `color-mix(in srgb, var(--candy-gold) ${Math.round(30 * em.tete)}%, var(--card))`
+                    : apres && bouge > 0
                     ? "color-mix(in srgb, var(--candy-win) 14%, var(--card))"
                     : apres && bouge < 0
                       ? "color-mix(in srgb, var(--candy-lose) 12%, var(--card))"
@@ -146,6 +160,18 @@ export function ClassementEnDirect({
                   background: u === username ? "color-mix(in srgb, var(--candy-gold) 24%, transparent)" : "color-mix(in srgb, var(--foreground) 9%, transparent)",
                 }}
               />
+              {em?.reflet != null && (
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+                  <span
+                    className="absolute inset-y-0 w-2/5"
+                    style={{
+                      left: "30%",
+                      transform: `translateX(${(em.reflet * 160).toFixed(0)}%) skewX(-20deg)`,
+                      background: "linear-gradient(90deg, transparent, color-mix(in srgb, white 70%, transparent), transparent)",
+                    }}
+                  />
+                </span>
+              )}
               {depart !== null && (
                 <span
                   aria-hidden="true"
@@ -173,7 +199,11 @@ export function ClassementEnDirect({
               </span>
               <span className="relative flex min-w-0 items-center gap-1.5 font-black">
                 <span className="min-w-0 truncate text-sm">{playerName(u)}</span>
-                {c.rangs.get(u) === 1 && !(mouvements.premiere && !c.finie) && <span className="shrink-0 text-xs">👑</span>}
+                {c.rangs.get(u) === 1 && !(mouvements.premiere && !c.finie) && (
+                  <span className="inline-block shrink-0 text-xs" style={em && em.couronne > 1 ? { transform: `scale(${em.couronne.toFixed(2)}) rotate(${((em.couronne - 1) * -25).toFixed(0)}deg)` } : undefined}>
+                    👑
+                  </span>
+                )}
                 {m && (
                   <span data-marque={m.texte} className="shrink-0 text-sm" style={{ color: enTexte(m.couleur) }}>
                     {m.texte}
@@ -203,4 +233,16 @@ export function ClassementEnDirect({
       <MonAddition course={course} t={t} username={username} ligne={ligne} rangAvant={moi?.rangAvant} rangApres={moi?.rangApres} premiere={mouvements.premiere} />
     </section>
   );
+}
+
+/** La lueur d'une ligne : la plus forte de ses lumières, en ombre portée autour d'elle. Rien quand tout est éteint. */
+function lumiereDeLigne(tete: number, vert: number, rouge: number, egal: number): string | null {
+  const [force, couleur] = [
+    [tete, "var(--candy-gold)"],
+    [vert, "var(--candy-win)"],
+    [rouge, "var(--candy-lose)"],
+    [egal, "white"],
+  ].reduce((a, b) => ((b[0] as number) > (a[0] as number) ? b : a)) as [number, string];
+  if (force < 0.02) return null;
+  return `0 0 0 ${(3 * force).toFixed(1)}px ${couleur}, 0 0 ${(26 * force).toFixed(0)}px ${(5 * force).toFixed(1)}px color-mix(in srgb, ${couleur} ${Math.round(60 * force)}%, transparent)`;
 }
