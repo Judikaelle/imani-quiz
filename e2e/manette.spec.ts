@@ -329,3 +329,24 @@ test("l'atelier des figures se pilote à la manette : LB et RB, Y, Start qui gar
   await presser(page, START);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("B ferme le menu des langues, et rien d'autre", async ({ page }) => {
+  await poserUneManette(page);
+  await seConnecter(page);
+  // Dans un salon, le retour de la barre demande confirmation : si B le
+  // déclenchait aussi, « Quitter la partie ? » s'ouvrirait sous le menu.
+  await partieContreUnBot(page, { lancer: false });
+  const adresse = page.url();
+  await presser(page, START);
+  await page.keyboard.press("Escape");
+  const bouton = page.getByRole("button", { name: /^(Langue|Language) : ?/ });
+  await bouton.click();
+  await expect(page.getByRole("menu")).toBeVisible();
+
+  await presser(page, B);
+
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  expect(page.url()).toBe(adresse);
+  await expect(bouton).toBeFocused();
+});
