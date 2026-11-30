@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { type RefObject, useEffect, useId, useRef, useState } from "react";
 import { DRAPEAUX } from "@/components/i18n/drapeaux";
 import { useChoisirLaLangue } from "@/components/i18n/choix-de-la-langue";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
+import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { LANGUES, NOMS_DES_LANGUES } from "@/lib/i18n/langues";
 
 /**
  * Le drapeau de la langue courante, dans la barre du haut ; un clic ouvre un
  * petit menu qui liste chaque langue par son drapeau et son nom, écrit dans la
- * sienne. Échap, un clic à côté ou B à la manette le referment ; Échap et B
- * rendent le focus au bouton.
+ * sienne. Échap, un clic à côté ou B à la manette le referment ; le piège à
+ * focus de lib/a11y rend le focus au drapeau en partant.
  *
  * Le conteneur du menu se déclare `aria-modal` : c'est ce qui fait que B envoie
  * `duel:fermer` plutôt que `duel:back` (use-gamepad-navigation.ts ne le fait
@@ -27,41 +28,40 @@ export function MenuDesLangues({ className }: { className: string }) {
   const choisir = useChoisirLaLangue();
   const [ouvert, setOuvert] = useState(false);
   const racine = useRef<HTMLDivElement>(null);
-  const bouton = useRef<HTMLButtonElement>(null);
+  const fenetre = useRef<HTMLDivElement>(null);
   const idMenu = useId();
   const Drapeau = DRAPEAUX[langue];
   const nom = t.barre.langue(NOMS_DES_LANGUES[langue]);
 
+  // Le piège fait entrer le focus dans le menu, le garde dedans, et le rend
+  // au drapeau en partant : Échap, B ou un choix.
+  usePiegeAFocus(fenetre as RefObject<HTMLElement | null>, ouvert);
+
   useEffect(() => {
     if (!ouvert) return;
     const fermer = () => setOuvert(false);
-    const fermerEtRendreLeFocus = () => {
-      fermer();
-      bouton.current?.focus();
-    };
     const auClavier = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       // Que la pause, qui écoute aussi Échap, ne s'ouvre pas par-dessus.
       e.preventDefault();
-      fermerEtRendreLeFocus();
+      fermer();
     };
     const aCote = (e: PointerEvent) => {
       if (racine.current && !racine.current.contains(e.target as Node)) fermer();
     };
     window.addEventListener("keydown", auClavier);
     window.addEventListener("pointerdown", aCote);
-    window.addEventListener("duel:fermer", fermerEtRendreLeFocus);
+    window.addEventListener("duel:fermer", fermer);
     return () => {
       window.removeEventListener("keydown", auClavier);
       window.removeEventListener("pointerdown", aCote);
-      window.removeEventListener("duel:fermer", fermerEtRendreLeFocus);
+      window.removeEventListener("duel:fermer", fermer);
     };
   }, [ouvert]);
 
   return (
     <div ref={racine} className="relative">
       <button
-        ref={bouton}
         type="button"
         onClick={() => setOuvert((o) => !o)}
         aria-haspopup="menu"
@@ -74,7 +74,7 @@ export function MenuDesLangues({ className }: { className: string }) {
         <Drapeau className="h-4 w-6 rounded-[3px] border border-black/25" />
       </button>
       {ouvert && (
-        <div aria-modal="true" className="absolute right-0 top-full z-10 mt-2">
+        <div ref={fenetre} aria-modal="true" className="absolute right-0 top-full z-10 mt-2">
           <div
             id={idMenu}
             role="menu"
@@ -92,8 +92,7 @@ export function MenuDesLangues({ className }: { className: string }) {
                   lang={l}
                   onClick={() => {
                     setOuvert(false);
-                    bouton.current?.focus();
-                    if (l !== langue) choisir(l);
+                      if (l !== langue) choisir(l);
                   }}
                   className="flex items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-bold transition-colors hover:bg-foreground/10"
                   style={langue === l ? { color: "var(--candy-gold)" } : undefined}
