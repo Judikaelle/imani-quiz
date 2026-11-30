@@ -30,6 +30,19 @@ function sources(dossier: string): string[] {
 const MODALES = ["components", "app"]
   .flatMap((d) => sources(join(RACINE, d)))
   .filter((f) => readFileSync(f, "utf8").includes('aria-modal="true"'));
+/**
+ * Les fenêtres dispensées du portail, chemin exact et raison à l'appui — pas
+ * de motif : chaque ajout se discute.
+ *
+ * La règle du portail tient à l'empilement : une modale rendue dans l'écran en
+ * `relative z-10` laissait la barre système passer par-dessus son voile. Le
+ * menu des langues vit dans la barre système elle-même, montée à la racine
+ * (app/layout.tsx) et au-dessus des écrans ; un portail le détacherait du
+ * drapeau sous lequel il s'ancre.
+ */
+const SANS_PORTAIL: Readonly<Record<string, string>> = {
+  "components/i18n/menu-des-langues.tsx": "vit dans la barre système, montée à la racine, et s'ancre sous son drapeau",
+};
 const MISE_EN_PAGE = readFileSync(join(RACINE, "app", "layout.tsx"), "utf8");
 
 describe("une fenêtre modale", () => {
@@ -48,6 +61,7 @@ describe("une fenêtre modale", () => {
     const enferme = MODALES.filter((f) => {
       const chemin = relative(RACINE, f).replace(/\.tsx$/, "");
       const alaRacine = MISE_EN_PAGE.includes(`"@/${chemin}"`);
+      if (`${chemin}.tsx` in SANS_PORTAIL) return false;
       return !alaRacine && !readFileSync(f, "utf8").includes("createPortal(");
     }).map((f) => relative(RACINE, f));
     assert.deepEqual(enferme, []);
