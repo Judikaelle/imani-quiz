@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { quitterPartieAction } from "@/app/multi/actions";
 import { quitterPartieMatchAction } from "@/app/multi/match/actions";
+import { MenuDesLangues } from "@/components/i18n/menu-des-langues";
 import { BoutonDeFigure } from "@/components/figure/bouton-de-figure";
 import { IconBack, IconCompress, IconExpand, IconGear, IconHome, IconVolume } from "@/components/ui/icons";
 import { OUVRIR_LES_OPTIONS } from "@/components/ui/pause-menu";
@@ -241,6 +242,8 @@ export function SystemBar() {
             style={{ accentColor: "var(--candy-gold)" }}
           />
         </div>
+
+        <MenuDesLangues className={BOUTON} />
 
         <button
           type="button"

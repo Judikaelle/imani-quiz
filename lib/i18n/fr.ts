@@ -131,6 +131,7 @@ export const fr = {
     volumeEnPourcent: (pourcent: number) => `Volume général : ${pourcent} %`,
     quitterLePleinEcran: "Quitter le plein écran",
     passerEnPleinEcran: "Passer en plein écran",
+    langue: (nom: string) => `Langue : ${nom}`,
     options: "Options",
     ouvrirLesOptions: "Ouvrir les options",
     quitterLaPartie: "Quitter la partie ?",

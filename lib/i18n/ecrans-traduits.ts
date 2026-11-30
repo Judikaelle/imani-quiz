@@ -27,6 +27,7 @@ export const ECRANS_TRADUITS: readonly string[] = [
   "components/ui/rapporteur-erreurs.tsx",
   "components/ui/route-announcer.tsx",
   "components/ui/signature.tsx",
+  "components/i18n/menu-des-langues.tsx",
   "components/ui/system-bar.tsx",
   "app/error.tsx",
   "app/global-error.tsx",

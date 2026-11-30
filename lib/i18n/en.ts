@@ -132,6 +132,7 @@ export const en: Traduction = {
     volumeEnPourcent: (pourcent: number) => `Master volume: ${pourcent}%`,
     quitterLePleinEcran: "Exit full screen",
     passerEnPleinEcran: "Enter full screen",
+    langue: (nom: string) => `Language: ${nom}`,
     ouvrirLesOptions: "Open options",
     quitterLaPartie: "Leave the game?",
     consequenceParDefaut: "You leave; the game goes on without you.",

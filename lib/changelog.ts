@@ -145,14 +145,14 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 export const CHANGELOG: Release[] = [
   {
     version: "0.90.1",
-    date: "2026-11-29",
-    heure: "23:40",
+    date: "2026-11-30",
+    heure: "23:50",
     pousseur: "Pierre",
     title: "La connexion et le menu en anglais",
     entries: [
       {
         kind: "ajout",
-        text: "**La connexion, le menu, la barre du haut, la pause et les écrans d’erreur se traduisent en anglais** avec la langue choisie. Les refus de la connexion (trop d’essais, pseudo refusé…) passent par des codes que l’écran met en phrase, au lieu d’arriver en français du serveur. Sur l’écran de connexion, le surtitre «&nbsp;Quiz en duel · à deux&nbsp;» et la ligne «&nbsp;Pas d’inscription — deux comptes, plus le compte de démonstration&nbsp;» sont supprimés.",
+        text: "**La connexion, le menu, la barre du haut, la pause et les écrans d’erreur se traduisent en anglais** avec la langue choisie. Les refus de la connexion (trop d’essais, pseudo refusé…) passent par des codes que l’écran met en phrase, au lieu d’arriver en français du serveur. Sur l’écran de connexion, le surtitre «&nbsp;Quiz en duel · à deux&nbsp;» et la ligne «&nbsp;Pas d’inscription — deux comptes, plus le compte de démonstration&nbsp;» sont supprimés. **Un drapeau dans la barre du haut, à côté du volume, donne la langue d’un clic**&nbsp;: le drapeau du Royaume-Uni pour l’anglais, celui de la France pour le français, et un petit menu pour passer de l’une à l’autre — sur tous les écrans, connexion comprise, où le choix de langue sous le formulaire disparaît.",
       },
       {
         kind: "changement",
