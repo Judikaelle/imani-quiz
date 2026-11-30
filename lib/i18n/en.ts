@@ -35,7 +35,6 @@ export const en: Traduction = {
     description: "Real-time multiplayer quiz",
   },
   connexion: {
-    surtitre: "Duel quiz · for two",
     accroche:
       "Same question, two screens. Bet on your confidence, keep your streak alive, and watch the points get revealed in the spotlight.",
     atouts: {
@@ -44,7 +43,6 @@ export const en: Traduction = {
       playoffs: "BO3, BO5, BO7 playoffs",
     },
     titre: "Log in",
-    aide: "No sign-up — two accounts, plus the demo account.",
     identifiant: "Username",
     motDePasse: "Password",
     pseudo: "Your nickname",

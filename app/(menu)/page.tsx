@@ -49,7 +49,7 @@ const entrees = (t: Dictionnaire): EntreeMenu[] => [
   // partie.
   { href: "/historique", icon: "📜", label: t.menu.entrees.historique, background: "var(--card)", border: "var(--border)" },
   { href: "/options", icon: "🔧", label: t.menu.entrees.options, background: "var(--card)", border: "var(--border)" },
-  { href: "/nouveautes", icon: "✨", label: t.menu.entrees.nouveautes, aside: `v${VERSION}`, background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
+  { href: "/nouveautes", icon: "✨", label: t.menu.entrees.nouveautes, aside: t.menu.version(VERSION), background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
   { href: "/a-propos", icon: "💬", label: t.menu.entrees.aPropos, background: "var(--card)", border: "var(--border)" },
 ];
 
