@@ -1,7 +1,7 @@
 import { DEMO_LOGIN_USERNAME, prenomDeDemoRefuse } from "@/lib/auth/demo";
 import { type AuthUser, findUser, getAuthUsers, verifyPassword } from "@/lib/auth/session";
 import { getDuelDb } from "@/lib/duel/db";
-import { compterUnEssai, CONNEXIONS_PAR_ADRESSE, CONNEXIONS_PAR_COMPTE, limiteAtteinte } from "@/lib/securite/limites";
+import { CONNEXIONS_PAR_ADRESSE, CONNEXIONS_PAR_COMPTE, reserverSousToutes } from "@/lib/securite/limites";
 
 /**
  * Qui peut se connecter, avant qu'aucun cookie ne soit posé.
@@ -46,15 +46,15 @@ export async function verifierConnexion(
       : null,
   ].filter((c) => c !== null);
 
-  for (const { cle, limite } of cles) {
-    if (await limiteAtteinte(db, cle, limite, maintenant)) return { ok: false, erreur: "trop-d-essais" };
-  }
+  // L'essai prend sa place AVANT la vérification, et la rend s'il réussit :
+  // lu puis écrit plus loin, une rafale simultanée essayait autant de mots de
+  // passe qu'elle comptait d'appels (voir reserverUnEssai).
+  const place = await reserverSousToutes(db, cles, maintenant);
+  if (!place.accepte) return { ok: false, erreur: "trop-d-essais" };
 
   const bon = verifyPassword(saisie.motDePasse, compte?.passwordHash ?? LEURRE) && compte !== undefined;
-  if (!bon) {
-    for (const { cle, limite } of cles) await compterUnEssai(db, cle, limite, maintenant);
-    return { ok: false, erreur: "identifiants-incorrects" };
-  }
+  if (!bon) return { ok: false, erreur: "identifiants-incorrects" };
+  await place.rendre();
 
   if (compte.username === DEMO_LOGIN_USERNAME) {
     const prenom = (saisie.prenom ?? "").trim();

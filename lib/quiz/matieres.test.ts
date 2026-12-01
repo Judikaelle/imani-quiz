@@ -76,3 +76,26 @@ describe("le libellé du sélecteur", () => {
     assert.equal(libelleDesMatieres("a,b,c", nom, en), "3 subjects");
   });
 });
+
+describe("themeRecevable — la matière qu'envoie le navigateur", () => {
+  // Audit du 1er décembre 2026 : stockée brute jusqu'à un mégaoctet, montrée
+  // aux autres joueurs du salon, et redécoupée pour chacune des questions du corpus.
+  it("garde une liste de matières ordinaire", async () => {
+    const { themeRecevable } = await import("./matieres");
+    assert.equal(themeRecevable("cg-histoire,cg-geographie"), "cg-histoire,cg-geographie");
+    assert.equal(themeRecevable("culture-generale"), "culture-generale");
+  });
+
+  it("ramène à « toutes » ce qui n'est pas une chaîne, ou vide", async () => {
+    const { themeRecevable } = await import("./matieres");
+    for (const brut of [null, undefined, 42, ["cg-histoire"], "", " , "]) assert.equal(themeRecevable(brut), null, JSON.stringify(brut));
+  });
+
+  it("écarte un texte libre ou géant", async () => {
+    const { themeRecevable } = await import("./matieres");
+    assert.equal(themeRecevable("<b>Abonnez-vous</b> à ma chaîne"), null);
+    assert.equal(themeRecevable("a".repeat(1_000_000)), null);
+    const tres = Array.from({ length: 500 }, (_, k) => `cg-m${k}`).join(",");
+    assert.ok((themeRecevable(tres) ?? "").length <= 2_000, "une liste de cinq cents matières est gardée entière");
+  });
+});

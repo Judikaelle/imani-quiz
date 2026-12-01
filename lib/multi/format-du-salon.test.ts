@@ -116,6 +116,35 @@ describe("le format, au salon", () => {
   });
 });
 
+describe("le format, appelé à la main", () => {
+  // Audit du 1er décembre 2026 : l'action serveur s'appelle avec n'importe quoi.
+  it("refuse un genre de salon inconnu, au lieu d'ouvrir des Playoffs hors quota", async () => {
+    const { id } = await creerPartie(HOTE, { count: 5 });
+    const avant = (await db.select().from(partieMatch).all()).length;
+    const r = await changerDeFormat({ genre: "x" as "partie", id }, HOTE, 3);
+    assert.ok("refus" in r, JSON.stringify(r));
+    assert.equal((await db.select().from(partieMatch).all()).length, avant, "un match a été ouvert");
+  });
+
+  it("refuse un nombre de manches hors de la liste, sans rien construire", async () => {
+    const { id } = await creerPartie(HOTE, { count: 5, theme: THEME });
+    for (const format of [200_000_000, 4, -3, 0, Number.NaN, "7" as unknown as number]) {
+      const r = await changerDeFormat({ genre: "partie", id }, HOTE, format);
+      assert.ok("refus" in r, `${format} : ${JSON.stringify(r)}`);
+    }
+    const p = (await db.select().from(partie).where(eq(partie.id, id)).get())!;
+    assert.equal(p.status, "waiting", "le salon a été fermé");
+  });
+
+  it("refuse aussi un format de match hors de la liste entre deux Playoffs", async () => {
+    const { changement } = await salonDePlayoffs();
+    const r = await changerDeFormat({ genre: "match", id: changement }, HOTE, 1_000);
+    assert.ok("refus" in r, JSON.stringify(r));
+    const m = (await db.select().from(partieMatch).where(eq(partieMatch.id, changement)).get())!;
+    assert.equal(m.maxRounds, 3);
+  });
+});
+
 describe("ce que le format regarde", () => {
   it("l'hôte seul avec ses bots", () => {
     assert.equal(seulAvecSesBots([{ username: HOTE }, { username: "bot:bip" }], HOTE), true);

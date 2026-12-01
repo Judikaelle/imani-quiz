@@ -24,6 +24,24 @@ export function slugsDeMatieres(theme: string | null | undefined): string[] {
     .filter(Boolean);
 }
 
+/** Un identifiant de matière : des lettres, des chiffres, des tirets. */
+const SLUG = /^[\p{Ll}\p{N}][\p{Ll}\p{N}_-]{0,63}$/u;
+/** Plus que tout le catalogue des matières, et bien moins qu'un texte qu'on colle. */
+const MATIERES_MAX = 120;
+
+/**
+ * La matière qu'envoie le navigateur, ramenée à ce qui peut en être une — ou
+ * null, « toutes ». Elle se stockait brute, jusqu'à un mégaoctet, s'affichait
+ * aux autres joueurs du salon et se redécoupait pour chaque question du
+ * corpus (audit du 1er décembre 2026).
+ */
+export function themeRecevable(brut: unknown): string | null {
+  if (typeof brut !== "string" || brut.length > MATIERES_MAX * 66) return null;
+  const slugs = slugsDeMatieres(brut);
+  if (slugs.length > MATIERES_MAX || !slugs.every((s) => SLUG.test(s))) return null;
+  return matieresEnTheme(slugs);
+}
+
 /** L'écriture inverse, pour la colonne. Une liste vide vaut null — « toutes ». */
 export function matieresEnTheme(slugs: string[]): string | null {
   const propres = [...new Set(slugs.map((s) => s.trim()).filter(Boolean))];

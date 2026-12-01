@@ -1,6 +1,6 @@
 import { estAdministrateur } from "@/lib/auth/roles";
 import { getDuelDb } from "@/lib/duel/db";
-import { compterUnEssai, CREATIONS_PAR_ADRESSE, CREATIONS_PAR_IDENTITE, limiteAtteinte } from "@/lib/securite/limites";
+import { CREATIONS_PAR_ADRESSE, CREATIONS_PAR_IDENTITE, reserverSousToutes } from "@/lib/securite/limites";
 
 /**
  * Le quota de créations d'un compte de démonstration.
@@ -33,9 +33,7 @@ export async function refusDeCreation(username: string, adresse: string | null, 
     adresse ? { cle: `creation:ip:${adresse}`, limite: CREATIONS_PAR_ADRESSE } : null,
     { cle: `creation:id:${username}`, limite: CREATIONS_PAR_IDENTITE },
   ].filter((c) => c !== null);
-  for (const { cle, limite } of cles) {
-    if (await limiteAtteinte(db, cle, limite, maintenant)) return TROP_DE_CREATIONS;
-  }
-  for (const { cle, limite } of cles) await compterUnEssai(db, cle, limite, maintenant);
-  return null;
+  // Réservé d'abord, compté ensuite : une rafale ne passe pas la limite (voir reserverUnEssai).
+  const place = await reserverSousToutes(db, cles, maintenant);
+  return place.accepte ? null : TROP_DE_CREATIONS;
 }

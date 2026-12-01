@@ -1,3 +1,4 @@
+import { themeRecevable } from "@/lib/quiz/matieres";
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
@@ -143,7 +144,7 @@ export async function creerSeance(
   // démarrage rapide — n'ouvrait aucune séance. Le pool local n'étant pas
   // thématisé, la matière est laissée tomber plutôt que refusée.
   const demo = isDemoUsername(username);
-  const theme = demo ? null : options.theme;
+  const theme = demo ? null : themeRecevable(options.theme);
   const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme);
   // Une erreur à elle : l'action la reconnaît et la rend en refus, que
   // l'écran peut dire (lib/solo/echec-de-creation.ts).

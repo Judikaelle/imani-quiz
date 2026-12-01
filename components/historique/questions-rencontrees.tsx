@@ -6,6 +6,8 @@ import { rejouerQuestionsAction } from "@/app/solo/actions";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { readRythmeSolo } from "@/lib/settings";
 import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
+import { AvisDEchec } from "@/components/ui/avis-d-echec";
+import type { RefusDeCreation } from "@/lib/solo/echec-de-creation";
 import { ExplicationSourcee } from "@/components/quiz/explication-sourcee";
 import { DateLocale } from "@/components/ui/date-locale";
 import type { QuestionRencontree } from "@/lib/duel/history";
@@ -43,15 +45,18 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
 
   const router = useRouter();
   const [enCours, demarrer] = useTransition();
+  const [refus, setRefus] = useState<RefusDeCreation | null>(null);
   // Ce que la liste montre, c'est ce qu'on rejoue : se rappeler, plutôt que relire.
   const rejouer = () =>
     demarrer(async () => {
       // Au rythme choisi pour l'Entraînement, que l'appareil retient.
-      const { id } = await rejouerQuestionsAction(
+      const r = await rejouerQuestionsAction(
         visibles.map((q) => q.questionId),
         readRythmeSolo(),
       );
-      router.push(`/solo/${id}`);
+      if ("refus" in r) return setRefus(r.refus);
+      setRefus(null);
+      router.push(`/solo/${r.id}`);
     });
 
   if (questions.length === 0) {
@@ -103,6 +108,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
             {enCours ? c.onPrepare : c.rejouer(visibles.length)}
           </button>
         )}
+        <AvisDEchec texte={refus && t.solo.creer.refus[refus]} className="basis-full text-xs" />
       </div>
 
       <ul className="flex flex-col gap-4">
