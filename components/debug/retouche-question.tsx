@@ -149,7 +149,7 @@ export function RetoucheQuestion({ id, version, etat }: { id: string; version: s
         >
           Fermer
         </button>
-        <p className="text-xs text-muted-foreground">Écrit dans la base de questions de Tricky Quiz, et consigné.</p>
+        <p className="text-xs text-muted-foreground">Écrit dans la base de questions de Imani Quizz, et consigné.</p>
       </div>
 
       {resultat && !resultat.ok && (

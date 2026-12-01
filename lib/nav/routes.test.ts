@@ -53,7 +53,7 @@ test("titleOf : chaque écran a un nom à annoncer", () => {
   assert.equal(titleOf("/multi/AB12CD", fr), "Partie à plusieurs");
   assert.equal(titleOf("/multi/match/AB12CD", fr), "Salon des Playoffs à plusieurs");
   // Un chemin inconnu ne doit pas annoncer un nom faux.
-  assert.equal(titleOf("/quelque-chose", fr), "Tricky Quiz");
+  assert.equal(titleOf("/quelque-chose", fr), "Imani Quizz");
 });
 
 test("abandonTargetOf : seule une salle abandonne quelque chose", () => {
