@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { SectionApparence } from "@/components/quiz/options/apparence";
 import { SectionAnimations } from "@/components/quiz/options/animations";
 import {
@@ -36,6 +37,7 @@ import { RUBRIQUE_PAR_DEFAUT, RUBRIQUES, type RubriqueId } from "@/lib/options/r
  * partie en cours — au salon, on la retouche depuis sa place.
  */
 export function OptionsPanel({ profil }: { profil?: { playerName: string; isDemo: boolean } }) {
+  const t = useT().options;
   const rubriques = profil ? RUBRIQUES : RUBRIQUES.filter((r) => r.id !== "profil");
   const [ouverte, setOuverte] = useState<RubriqueId>(RUBRIQUE_PAR_DEFAUT);
   const rubrique = rubriques.find((r) => r.id === ouverte) ?? rubriques[0];
@@ -44,7 +46,7 @@ export function OptionsPanel({ profil }: { profil?: { playerName: string; isDemo
     <div className="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
       <div
         role="group"
-        aria-label="Rubriques des options"
+        aria-label={t.groupeDesRubriques}
         // En ligne sur téléphone, en colonne dès qu'il y a la place : la
         // colonne resterait plus haute que large sur un écran étroit.
         className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
@@ -68,7 +70,7 @@ export function OptionsPanel({ profil }: { profil?: { playerName: string; isDemo
               }}
             >
               <span className="text-lg leading-none">{r.icone}</span>
-              <span className="text-sm font-black">{r.label}</span>
+              <span className="text-sm font-black">{t.rubriques[r.id].label}</span>
             </button>
           );
         })}
@@ -77,7 +79,7 @@ export function OptionsPanel({ profil }: { profil?: { playerName: string; isDemo
       {/* Nommée, parce que deux rubriques n'ont pas de titre à elles : les
           bascules d'Affichage sont déjà des cartes, et les recoiffer d'un
           en-tête ferait une carte dans une carte. */}
-      <div role="region" aria-label={rubrique.label} className="flex flex-col gap-6">
+      <div role="region" aria-label={t.rubriques[rubrique.id].label} className="flex flex-col gap-6">
         {ouverte === "audio" && <SectionAudio />}
         {ouverte === "apparence" && <SectionApparence />}
         {ouverte === "animations" && <SectionAnimations />}

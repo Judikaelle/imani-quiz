@@ -1,11 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useReducer, useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { type Bandeau, bandeauSuivant } from "@/lib/gamepad/bandeau";
 import { useGamepadNavigation } from "@/lib/gamepad/use-gamepad-navigation";
 
 /** How long the "connected" toast stays up before it retires itself. */
 const TOAST_MS = 2500;
+
+/** Les glyphes des deux boutons de la manette, tels qu'ils sont gravés dessus : pas du texte à traduire. */
+const BOUTON_VALIDER = "A";
+const BOUTON_RETOUR = "B";
 
 /**
  * Le bandeau « Manette détectée », et sa région vivante.
@@ -16,6 +21,7 @@ const TOAST_MS = 2500;
  * d'accessibilité du 20 novembre 2026). Seul le bandeau, dedans, va et vient.
  */
 export function AnnonceDeManette({ toast }: { toast: Bandeau }) {
+  const t = useT().options.manette;
   return (
     <div role="status" aria-live="polite" className="pointer-events-none fixed top-20 right-4 z-50">
       {toast !== "aucun" && (
@@ -33,7 +39,7 @@ export function AnnonceDeManette({ toast }: { toast: Bandeau }) {
           <span aria-hidden="true" className="text-lg">
             🎮
           </span>
-          {toast === "detectee" ? "Manette détectée — mode manette actif" : "Manette déconnectée"}
+          {toast === "detectee" ? t.detectee : t.deconnectee}
         </p>
       )}
     </div>
@@ -54,6 +60,7 @@ export function AnnonceDeManette({ toast }: { toast: Bandeau }) {
  * lib/gamepad/bandeau.ts).
  */
 export function GamepadNavigator() {
+  const t = useT().options.manette;
   const [active, setActive] = useState(false);
   // « Manette déconnectée » reste tant qu'elle manque : voir lib/gamepad/bandeau.ts.
   const [toast, signaler] = useReducer(bandeauSuivant, "aucun");
@@ -106,9 +113,9 @@ export function GamepadNavigator() {
               style={{ background: "var(--candy-win)" }}
               aria-hidden="true"
             >
-              A
+              {BOUTON_VALIDER}
             </span>
-            Valider
+            {t.valider}
           </span>
           <span
             className="flex items-center gap-1.5 rounded-full border-[3px] px-3 py-1.5 text-xs font-bold text-foreground"
@@ -119,9 +126,9 @@ export function GamepadNavigator() {
               style={{ background: "var(--candy-lose)" }}
               aria-hidden="true"
             >
-              B
+              {BOUTON_RETOUR}
             </span>
-            Retour
+            {t.retour}
           </span>
         </div>
       )}

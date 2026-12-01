@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import { RUBRIQUE_PAR_DEFAUT, RUBRIQUES } from "./rubriques";
 
 test("les rubriques ont des identifiants distincts", () => {
@@ -20,9 +21,12 @@ test("la rubrique d'arrivée existe", () => {
 });
 
 test("chaque rubrique s'annonce", () => {
-  for (const r of RUBRIQUES) {
-    assert.ok(r.label.length > 0, r.id);
-    assert.ok(r.quoi.length > 0, `${r.id} doit dire ce qu'elle contient`);
-    assert.ok(r.icone.length > 0, `${r.id} doit porter une figure`);
+  for (const langue of ["fr", "en"] as const) {
+    const textes = dictionnaire(langue).options.rubriques;
+    for (const r of RUBRIQUES) {
+      assert.ok(textes[r.id].label.length > 0, `${langue} : ${r.id}`);
+      assert.ok(textes[r.id].quoi.length > 0, `${langue} : ${r.id} doit dire ce qu'elle contient`);
+    }
   }
+  for (const r of RUBRIQUES) assert.ok(r.icone.length > 0, `${r.id} doit porter une figure`);
 });

@@ -13,42 +13,15 @@
  * suivante, pour tout le monde (lib/multi/passages.ts).
  */
 
+/** Les noms et les descriptions de chaque saignée sont dans le dictionnaire : `options.saignees`. */
 export const SAIGNEES = [
-  {
-    id: "recommandee",
-    nom: "Recommandée",
-    quoi: "Le compteur et la vignette en Duel et en Multijoueur ; les pièces à l’Entraînement, où le score est à l’écran.",
-  },
-  {
-    id: "compteur-vignette",
-    nom: "Compteur + vignette",
-    quoi: "Le compteur dit combien et quand, la vignette dit que ça continue — partout.",
-  },
-  {
-    id: "compteur",
-    nom: "Le compteur",
-    quoi: "Un badge rouge porte la perte ; son anneau se remplit jusqu’au tic suivant.",
-  },
-  {
-    id: "vignette",
-    nom: "La vignette",
-    quoi: "Les bords de l’écran rougissent et se resserrent, avec un battement à chaque tic.",
-  },
-  {
-    id: "barre",
-    nom: "La barre qui saigne",
-    quoi: "La barre du chrono se remplit de rouge sombre, et chaque tic en détache une goutte.",
-  },
-  {
-    id: "pieces",
-    nom: "Les pièces",
-    quoi: "Les points s’envolent du score, pièce par pièce. Là où le score est caché, le compteur.",
-  },
-  {
-    id: "texte",
-    nom: "Texte seul",
-    quoi: "La phrase sous les propositions, sans rien qui bouge.",
-  },
+  { id: "recommandee" },
+  { id: "compteur-vignette" },
+  { id: "compteur" },
+  { id: "vignette" },
+  { id: "barre" },
+  { id: "pieces" },
+  { id: "texte" },
 ] as const;
 
 export type SaigneeId = (typeof SAIGNEES)[number]["id"];

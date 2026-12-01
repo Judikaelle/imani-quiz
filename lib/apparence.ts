@@ -26,7 +26,6 @@
 
 export interface Fond {
   id: string;
-  nom: string;
   /** Un fond clair demande des touches plus soutenues — voir `Touche.clair`. */
   clair: boolean;
   fond: string;
@@ -45,17 +44,18 @@ export interface Fond {
  * les consignes — et chaque touche à 3:1 sur le fond, puisqu'elle dessine
  * l'anneau de focus.
  */
+/** Les noms des fonds, des touches et des décors sont dans le dictionnaire : `options.fonds`, `.touches`, `.decors`. */
 export const FONDS = [
-  { id: "bonbon", nom: "Bonbon nuit", clair: false, fond: "#1a0e2e", texte: "#ffeaf6", discret: "#b795d8", bordure: "#3d2560", carte: "#291645", accent: "#241340" },
-  { id: "minuit", nom: "Minuit", clair: false, fond: "#0e1630", texte: "#eaf2ff", discret: "#93a7d6", bordure: "#243463", carte: "#17234a", accent: "#131d3d" },
-  { id: "reglisse", nom: "Réglisse", clair: false, fond: "#121214", texte: "#f2f0ee", discret: "#a3a09c", bordure: "#2e2d31", carte: "#1d1c20", accent: "#18171b" },
-  { id: "foret", nom: "Forêt", clair: false, fond: "#0d1f1a", texte: "#eafaf2", discret: "#8fc4ad", bordure: "#20443a", carte: "#143029", accent: "#102822" },
-  { id: "cacao", nom: "Cacao", clair: false, fond: "#1e1410", texte: "#fbeee4", discret: "#c9a58f", bordure: "#45302a", carte: "#2c1e18", accent: "#251913" },
-  { id: "ardoise", nom: "Ardoise", clair: false, fond: "#1f2533", texte: "#eceff4", discret: "#a3b0c6", bordure: "#3b4458", carte: "#2a3142", accent: "#252b3a" },
-  { id: "framboise", nom: "Framboise", clair: false, fond: "#2a0f1f", texte: "#ffe9f1", discret: "#d596b3", bordure: "#54223d", carte: "#3a1529", accent: "#321226" },
-  { id: "guimauve", nom: "Guimauve", clair: true, fond: "#fdf0f5", texte: "#2d1236", discret: "#76566f", bordure: "#e9c9d9", carte: "#ffffff", accent: "#f7e1ec" },
-  { id: "papier", nom: "Papier", clair: true, fond: "#f6f0e4", texte: "#2b2118", discret: "#6a5b4a", bordure: "#e0d3bd", carte: "#fffdf8", accent: "#efe6d4" },
-  { id: "ciel", nom: "Ciel", clair: true, fond: "#eef5fc", texte: "#152238", discret: "#51627b", bordure: "#cadcf0", carte: "#ffffff", accent: "#e1edf9" },
+  { id: "bonbon", clair: false, fond: "#1a0e2e", texte: "#ffeaf6", discret: "#b795d8", bordure: "#3d2560", carte: "#291645", accent: "#241340" },
+  { id: "minuit", clair: false, fond: "#0e1630", texte: "#eaf2ff", discret: "#93a7d6", bordure: "#243463", carte: "#17234a", accent: "#131d3d" },
+  { id: "reglisse", clair: false, fond: "#121214", texte: "#f2f0ee", discret: "#a3a09c", bordure: "#2e2d31", carte: "#1d1c20", accent: "#18171b" },
+  { id: "foret", clair: false, fond: "#0d1f1a", texte: "#eafaf2", discret: "#8fc4ad", bordure: "#20443a", carte: "#143029", accent: "#102822" },
+  { id: "cacao", clair: false, fond: "#1e1410", texte: "#fbeee4", discret: "#c9a58f", bordure: "#45302a", carte: "#2c1e18", accent: "#251913" },
+  { id: "ardoise", clair: false, fond: "#1f2533", texte: "#eceff4", discret: "#a3b0c6", bordure: "#3b4458", carte: "#2a3142", accent: "#252b3a" },
+  { id: "framboise", clair: false, fond: "#2a0f1f", texte: "#ffe9f1", discret: "#d596b3", bordure: "#54223d", carte: "#3a1529", accent: "#321226" },
+  { id: "guimauve", clair: true, fond: "#fdf0f5", texte: "#2d1236", discret: "#76566f", bordure: "#e9c9d9", carte: "#ffffff", accent: "#f7e1ec" },
+  { id: "papier", clair: true, fond: "#f6f0e4", texte: "#2b2118", discret: "#6a5b4a", bordure: "#e0d3bd", carte: "#fffdf8", accent: "#efe6d4" },
+  { id: "ciel", clair: true, fond: "#eef5fc", texte: "#152238", discret: "#51627b", bordure: "#cadcf0", carte: "#ffffff", accent: "#e1edf9" },
 ] as const satisfies readonly Fond[];
 
 export type FondId = (typeof FONDS)[number]["id"];
@@ -63,7 +63,6 @@ export const FOND_PAR_DEFAUT: FondId = "bonbon";
 
 export interface Touche {
   id: string;
-  nom: string;
   /** Sur un fond sombre : [la principale, qui remplace l'or ; la seconde, qui remplace le violet]. */
   sombre: readonly [string, string];
   /**
@@ -77,25 +76,25 @@ export interface Touche {
 }
 
 export const TOUCHES = [
-  { id: "bonbon", nom: "Or et violet", sombre: ["#ffc63d", "#a46bff"], clair: ["#b17e1b", "#9c6fe8"] },
-  { id: "agrume", nom: "Agrume", sombre: ["#ff9f43", "#2ec4b6"], clair: ["#c37429", "#39958e"] },
-  { id: "fraise", nom: "Fraise et ciel", sombre: ["#ff7eb6", "#4cc3ff"], clair: ["#ca6791", "#408ebb"] },
-  { id: "menthe", nom: "Menthe et citron", sombre: ["#4ee0a8", "#e8d44d"], clair: ["#3b9677", "#97872f"] },
-  { id: "lagon", nom: "Lagon", sombre: ["#6ec6ff", "#e9c46a"], clair: ["#478ebc", "#9e8537"] },
-  { id: "lilas", nom: "Lilas et pêche", sombre: ["#c3a3ff", "#ffb38a"], clair: ["#9573e1", "#bf754b"] },
-  { id: "corail", nom: "Corail et jade", sombre: ["#ff8577", "#35c9a0"], clair: ["#ca6c62", "#3f957f"] },
+  { id: "bonbon", sombre: ["#ffc63d", "#a46bff"], clair: ["#b17e1b", "#9c6fe8"] },
+  { id: "agrume", sombre: ["#ff9f43", "#2ec4b6"], clair: ["#c37429", "#39958e"] },
+  { id: "fraise", sombre: ["#ff7eb6", "#4cc3ff"], clair: ["#ca6791", "#408ebb"] },
+  { id: "menthe", sombre: ["#4ee0a8", "#e8d44d"], clair: ["#3b9677", "#97872f"] },
+  { id: "lagon", sombre: ["#6ec6ff", "#e9c46a"], clair: ["#478ebc", "#9e8537"] },
+  { id: "lilas", sombre: ["#c3a3ff", "#ffb38a"], clair: ["#9573e1", "#bf754b"] },
+  { id: "corail", sombre: ["#ff8577", "#35c9a0"], clair: ["#ca6c62", "#3f957f"] },
   // Les fiertés, deux couleurs de chaque drapeau (27 novembre 2026). Celles du
   // drapeau quand le contraste le permet — le bleu ciel et le rose trans, le
   // jaune non-binaire —, éclaircies ou soutenues sinon : le bleu roi du
   // drapeau bi disparaîtrait sur un fond sombre, et un bouton allumé s'écrit
   // en encre sur la principale. Le drapeau entier, lui, se porte en badge sur
   // sa figure (lib/figure/dessin.ts, DRAPEAUX).
-  { id: "trans", nom: "Fierté trans", sombre: ["#5bcefa", "#f5a9b8"], clair: ["#2f8fbf", "#c2667c"] },
-  { id: "bi", nom: "Fierté bi", sombre: ["#ea3f95", "#7d8fff"], clair: ["#d63d8a", "#3f5fd6"] },
-  { id: "pan", nom: "Fierté pan", sombre: ["#ff5cad", "#3fc0ff"], clair: ["#dc4592", "#2f86c4"] },
-  { id: "lesbienne", nom: "Fierté lesbienne", sombre: ["#ff9a56", "#e06aae"], clair: ["#c2622a", "#b5508e"] },
-  { id: "nonbinaire", nom: "Fierté non-binaire", sombre: ["#fcf434", "#a874e0"], clair: ["#8f8a1c", "#8a4fc8"] },
-  { id: "ace", nom: "Fierté ace", sombre: ["#b77ce0", "#b0b0b0"], clair: ["#9d66cc", "#7a7a7a"] },
+  { id: "trans", sombre: ["#5bcefa", "#f5a9b8"], clair: ["#2f8fbf", "#c2667c"] },
+  { id: "bi", sombre: ["#ea3f95", "#7d8fff"], clair: ["#d63d8a", "#3f5fd6"] },
+  { id: "pan", sombre: ["#ff5cad", "#3fc0ff"], clair: ["#dc4592", "#2f86c4"] },
+  { id: "lesbienne", sombre: ["#ff9a56", "#e06aae"], clair: ["#c2622a", "#b5508e"] },
+  { id: "nonbinaire", sombre: ["#fcf434", "#a874e0"], clair: ["#8f8a1c", "#8a4fc8"] },
+  { id: "ace", sombre: ["#b77ce0", "#b0b0b0"], clair: ["#9d66cc", "#7a7a7a"] },
 ] as const satisfies readonly Touche[];
 
 export type ToucheId = (typeof TOUCHES)[number]["id"];
@@ -103,7 +102,6 @@ export const TOUCHE_PAR_DEFAUT: ToucheId = "bonbon";
 
 export interface Decor {
   id: string;
-  nom: string;
   /** La grande figure posée sur le flanc gauche. */
   embleme: string | null;
   /** Ce qui monte lentement en fond — huit, un par couloir du décor. */
@@ -111,17 +109,17 @@ export interface Decor {
 }
 
 export const DECORS = [
-  { id: "friandises", nom: "Friandises", embleme: "🃏", semis: ["🍬", "🎲", "🍭", "🎈", "🍰", "⭐", "🍌", "🍌"] },
-  { id: "savoirs", nom: "Savoirs", embleme: "💡", semis: ["📚", "💡", "🔭", "🔬", "🌍", "✏️", "❓", "🎓"] },
-  { id: "espace", nom: "Espace", embleme: "🌠", semis: ["🚀", "⭐", "🌙", "💫", "👽", "✨", "🌟", "🌍"] },
-  { id: "jardin", nom: "Jardin", embleme: "🌻", semis: ["🍃", "🌸", "🐝", "🍄", "🌼", "🐛", "🐞", "🌿"] },
-  { id: "jeux", nom: "Salle de jeux", embleme: "🎲", semis: ["🎮", "👾", "🎴", "🎱", "🎯", "🃏", "🎳", "🏆"] },
-  { id: "ocean", nom: "Océan", embleme: "🐙", semis: ["🐠", "🐚", "🐬", "🐳", "🐋", "🌊", "🐟", "🐡"] },
+  { id: "friandises", embleme: "🃏", semis: ["🍬", "🎲", "🍭", "🎈", "🍰", "⭐", "🍌", "🍌"] },
+  { id: "savoirs", embleme: "💡", semis: ["📚", "💡", "🔭", "🔬", "🌍", "✏️", "❓", "🎓"] },
+  { id: "espace", embleme: "🌠", semis: ["🚀", "⭐", "🌙", "💫", "👽", "✨", "🌟", "🌍"] },
+  { id: "jardin", embleme: "🌻", semis: ["🍃", "🌸", "🐝", "🍄", "🌼", "🐛", "🐞", "🌿"] },
+  { id: "jeux", embleme: "🎲", semis: ["🎮", "👾", "🎴", "🎱", "🎯", "🃏", "🎳", "🏆"] },
+  { id: "ocean", embleme: "🐙", semis: ["🐠", "🐚", "🐬", "🐳", "🐋", "🌊", "🐟", "🐡"] },
   // L'arc-en-ciel, et des cœurs à ses couleurs. Pas de drapeau : la police
   // d'emojis du jeu n'en dessine aucun (lib/emoji/firefox.ts), ni le cœur
   // orange, venu deux ans après elle.
-  { id: "fierte", nom: "Fierté", embleme: "🌈", semis: ["❤️", "💛", "💚", "💙", "💜", "🌈", "✨", "💖"] },
-  { id: "aucun", nom: "Aucun", embleme: null, semis: [] },
+  { id: "fierte", embleme: "🌈", semis: ["❤️", "💛", "💚", "💙", "💜", "🌈", "✨", "💖"] },
+  { id: "aucun", embleme: null, semis: [] },
 ] as const satisfies readonly Decor[];
 
 export type DecorId = (typeof DECORS)[number]["id"];

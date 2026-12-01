@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { ARRIVEES, ARRIVEE_PAR_DEFAUT } from "@/lib/arrivee";
 import { readArrivee, writeArrivee } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
@@ -12,6 +13,7 @@ import { useReglage } from "@/lib/use-reglage";
  * regardant, pas en lisant son nom.
  */
 export function ChoixDeLArrivee() {
+  const t = useT().options;
   const arrivee = useReglage(readArrivee, ARRIVEE_PAR_DEFAUT);
   // Changer la clé remonte l'aperçu, et rejoue son animation.
   const [prise, setPrise] = useState(0);
@@ -19,11 +21,11 @@ export function ChoixDeLArrivee() {
 
   return (
     <div className="candy-card p-6">
-      <p className="text-lg font-black">Animation d&apos;arrivée</p>
+      <p className="text-lg font-black">{t.arrivee.titre}</p>
       <p className="mb-4 mt-1 text-xs text-muted-foreground">
-        Comment les titres, les boutons et les cartes arrivent à l&apos;écran.
+        {t.arrivee.aide}
       </p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Animation d'arrivée">
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t.arrivee.titre}>
         {ARRIVEES.map((a) => (
           <button
             key={a.id}
@@ -40,18 +42,18 @@ export function ChoixDeLArrivee() {
                 : { background: "var(--card)", borderColor: "var(--border)" }
             }
           >
-            {a.nom}
+            {t.arrivees[a.id].nom}
           </button>
         ))}
       </div>
       <div className="mt-5 flex items-center gap-4">
         <span key={prise} className="ui-arrivee candy-btn inline-block px-5 py-2 text-sm text-[var(--candy-ink)]" style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }} data-apercu-arrivee="">
-          Aperçu
+          {t.arrivee.apercu}
         </span>
         <button type="button" onClick={() => setPrise((n) => n + 1)} className="text-xs underline">
-          Rejouer
+          {t.arrivee.rejouer}
         </button>
-        <span className="text-xs text-muted-foreground">{choisie.quoi}</span>
+        <span className="text-xs text-muted-foreground">{t.arrivees[choisie.id].quoi}</span>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { ChoixDeLaLangue } from "@/components/i18n/choix-de-la-langue";
 import { BoutonSeDeconnecter } from "@/components/quiz/options/se-deconnecter";
 import { ChoixDeLArrivee } from "@/components/quiz/choix-de-l-arrivee";
@@ -55,13 +56,14 @@ function Bloc({ titre, children }: { titre: string; children: React.ReactNode })
 }
 
 export function SectionAudio() {
+  const t = useT().options;
   const musicVolume = useReglage(readMusicVolume, SETTINGS_DEFAULTS.musicVolume);
   const fxEnabled = useReglage(readFxEnabled, SETTINGS_DEFAULTS.fxEnabled);
   const fxVolume = useReglage(readFxVolume, SETTINGS_DEFAULTS.fxVolume);
 
   return (
-    <Bloc titre="Son">
-      <Slider value={musicVolume} onChange={writeMusicVolume} icon="🎵" label="Musique" tone="var(--candy-magic)" />
+    <Bloc titre={t.audio.titre}>
+      <Slider value={musicVolume} onChange={writeMusicVolume} icon="🎵" label={t.audio.musique} tone="var(--candy-magic)" />
 
       {/* Une bascule, et non plus un bouton « Couper les bruitages » : le même
           geste que pour le plein écran ou le code du salon. Un bouton qui
@@ -73,14 +75,14 @@ export function SectionAudio() {
         onChange={() => writeFxEnabled(!fxEnabled)}
         icon="🔔"
         tone="var(--candy-p1)"
-        label="Bruitages"
-        hint="Les sons du jeu : réponses, décompte, verdict."
+        label={t.audio.bruitages}
+        hint={t.audio.bruitagesAide}
       />
       <Slider
         value={fxVolume}
         onChange={writeFxVolume}
         icon="🔊"
-        label="Volume des bruitages"
+        label={t.audio.volumeBruitages}
         tone="var(--candy-p1)"
         disabled={!fxEnabled}
       />
@@ -89,6 +91,7 @@ export function SectionAudio() {
 }
 
 export function SectionAffichage() {
+  const t = useT().options.affichage;
   const fullscreen = useIsFullscreen();
   const hideCode = useReglage(readHideCode, SETTINGS_DEFAULTS.hideCode);
   const masquerEmotes = useReglage(readMasquerEmotes, SETTINGS_DEFAULTS.masquerEmotes);
@@ -103,8 +106,8 @@ export function SectionAffichage() {
         onChange={toggleFullscreen}
         icon="🖥️"
         tone="var(--candy-gold)"
-        label="Plein écran"
-        hint="Masque le navigateur. F11 fait la même chose de son côté, sans que la page le sache."
+        label={t.pleinEcran}
+        hint={t.pleinEcranAide}
       />
 
       <Toggle
@@ -112,8 +115,8 @@ export function SectionAffichage() {
         onChange={() => writeHideCode(!hideCode)}
         icon="📺"
         tone="var(--candy-magic)"
-        label="Masquer le code du salon"
-        hint="Pour diffuser sa partie : le code reste copiable, mais n'est plus lisible à l'écran."
+        label={t.masquerCode}
+        hint={t.masquerCodeAide}
       />
 
       {/* Une protection, à côté de l'autre réglage des parties à plusieurs :
@@ -124,8 +127,8 @@ export function SectionAffichage() {
         onChange={() => writeMasquerEmotes(!masquerEmotes)}
         icon="🙈"
         tone="var(--candy-p1)"
-        label="Masquer les emotes des autres"
-        hint="Les réactions des autres ne s'affichent plus, ni ne sonnent. Les tiennes, si."
+        label={t.masquerEmotes}
+        hint={t.masquerEmotesAide}
       />
 
       <ChoixDeLaTailleDuTexte />
@@ -137,8 +140,8 @@ export function SectionAffichage() {
         onChange={() => writePoliceLisible(!policeLisible)}
         icon="👓"
         tone="var(--candy-gold)"
-        label="Police très lisible"
-        hint="Atkinson Hyperlegible, dessinée pour la basse vision : des lettres qu'on ne confond pas."
+        label={t.policeLisible}
+        hint={t.policeLisibleAide}
       />
 
       <ChoixDeLArrivee />
@@ -152,30 +155,31 @@ export function SectionAffichage() {
  * l'instant où on le fait — y compris sur ce réglage.
  */
 function ChoixDeLaTailleDuTexte() {
+  const t = useT().options.tailleDuTexte;
   const taille = useReglage(readTailleDeTexte, 100);
   return (
     <div className="candy-card p-6">
       <p className="text-lg font-black" id="titre-taille-du-texte">
-        Taille du texte
+        {t.titre}
       </p>
       <p className="mb-4 mt-1 text-xs text-muted-foreground">
-        Tout le jeu grandit avec elle, sans toucher au zoom du navigateur.
+        {t.aide}
       </p>
       <div role="group" aria-labelledby="titre-taille-du-texte" className="flex flex-wrap gap-2">
-        {TAILLES_DE_TEXTE.map((t) => (
+        {TAILLES_DE_TEXTE.map((px) => (
           <button
-            key={t}
+            key={px}
             type="button"
-            onClick={() => writeTailleDeTexte(t)}
-            aria-pressed={taille === t}
+            onClick={() => writeTailleDeTexte(px)}
+            aria-pressed={taille === px}
             className="candy-btn px-5 py-2.5 text-sm"
             style={
-              taille === t
+              taille === px
                 ? { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }
                 : { background: "var(--card)", borderColor: "var(--border)" }
             }
           >
-            {t} %
+            {px} %
           </button>
         ))}
       </div>
@@ -183,29 +187,23 @@ function ChoixDeLaTailleDuTexte() {
   );
 }
 
-/** Ce que fait chaque bouton, tel que lib/gamepad/lecture.ts les lit. */
-const BOUTONS_MANETTE = [
-  ["Croix directionnelle", "Se déplacer"],
-  ["A", "Valider, ou entrer dans un réglage"],
-  ["◀ ▶ en réglage", "Changer la valeur"],
-  ["B", "Retour, ou sortir du réglage"],
-  ["Start", "Menu de pause"],
-] as const;
+/** Les boutons de la manette, dans l'ordre où la fiche les liste — leur texte est dans le dictionnaire. */
+const BOUTONS_MANETTE = ["croix", "a", "reglage", "b", "start"] as const;
 
 export function SectionManette() {
+  const t = useT().options.manette;
   return (
-    <Bloc titre="Manette">
-      <p className="-mt-3 text-xs text-muted-foreground">Branchée, elle prend la main sans réglage.</p>
+    <Bloc titre={t.titre}>
+      <p className="-mt-3 text-xs text-muted-foreground">{t.aide}</p>
 
-      <TableauDesTouches lignes={BOUTONS_MANETTE} />
+      <TableauDesTouches lignes={BOUTONS_MANETTE.map((id) => [t.boutons[id].touche, t.boutons[id].action] as const)} />
 
       {/* Les navigateurs ne révèlent une manette qu'après un appui, et
           seulement si la page a le focus : branchée avant l'ouverture du jeu,
           elle reste invisible tant qu'on n'a rien pressé. Le dire ici évite le
           réflexe de débrancher pour « réveiller » la manette. */}
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Manette non détectée ? Clique une fois dans la fenêtre, puis appuie sur un bouton : les navigateurs n&apos;en
-        révèlent l&apos;existence qu&apos;à ce moment-là. Inutile de la débrancher.
+        {t.nonDetectee}
       </p>
 
       <GamepadDiagnostic />
@@ -220,38 +218,33 @@ export function SectionManette() {
  * les flèches sur un réglage — mais il fallait les découvrir. Une manette a
  * toujours eu sa fiche ; le clavier, non.
  */
-const TOUCHES_CLAVIER = [
-  ["Tab · Maj+Tab", "Passer d'un élément au suivant"],
-  ["Entrée", "Valider"],
-  ["Espace", "Avancer le projecteur d'un temps"],
-  ["◀ ▶", "Changer la valeur d'un réglage"],
-  ["Début · Fin", "Valeur minimale ou maximale"],
-  ["Échap", "Menu de pause, ou fermer une fenêtre"],
-] as const;
+const TOUCHES_CLAVIER = ["tab", "entree", "espace", "fleches", "debutFin", "echap"] as const;
 
 export function SectionClavier() {
+  const t = useT().options.clavier;
   return (
-    <Bloc titre="Clavier">
-      <p className="-mt-3 text-xs text-muted-foreground">Tout le jeu se joue sans la souris.</p>
-      <TableauDesTouches lignes={TOUCHES_CLAVIER} />
+    <Bloc titre={t.titre}>
+      <p className="-mt-3 text-xs text-muted-foreground">{t.aide}</p>
+      <TableauDesTouches lignes={TOUCHES_CLAVIER.map((id) => [t.touches[id].touche, t.touches[id].action] as const)} />
     </Bloc>
   );
 }
 
 export function SectionProfil({ playerName, isDemo }: { playerName: string; isDemo: boolean }) {
+  const t = useT().options.profil;
   const ma = useMaFigure();
   const [atelier, setAtelier] = useState(false);
 
   return (
-    <Bloc titre="Compte">
+    <Bloc titre={t.titre}>
       <div className="flex flex-wrap items-center gap-4">
         <span className="grid size-16 place-items-center rounded-[1.2rem] border-[3px] bg-card" style={{ borderColor: "var(--candy-gold)" }}>
-          {ma && <FigureDuJoueur avatar={ma.figure} joueur={ma.joueur} className="size-14" label={`Ta figure`} />}
+          {ma && <FigureDuJoueur avatar={ma.figure} joueur={ma.joueur} className="size-14" label={t.saFigure} />}
         </span>
         <span>
           <span className="block text-lg font-black">{playerName}</span>
           <span className="block text-xs text-muted-foreground">
-            {isDemo ? "Compte de démonstration" : "Compte personnel"}
+            {isDemo ? t.demo : t.personnel}
           </span>
         </span>
         {/* La figure suit le compte, d'un appareil à l'autre, et part dans
@@ -259,7 +252,7 @@ export function SectionProfil({ playerName, isDemo }: { playerName: string; isDe
             comme depuis la barre système ou le salon. */}
         {ma && (
           <button type="button" onClick={() => setAtelier(true)} className="candy-btn ml-auto bg-card px-4 py-2 text-sm">
-            Modifier ma figure
+            {t.modifierMaFigure}
           </button>
         )}
       </div>
