@@ -93,6 +93,6 @@ describe("les succès", () => {
 
   it("disent ce qui les rapproche le plus", () => {
     const page = succesDe([gagne("Remontada", "commune", "p1", 1), gagne("Remontada", "holo", "p2", 2)]).find((s) => s.id === "page-complete")!;
-    assert.deepEqual([page.progres, page.detail], [2, "Remontada"]);
+    assert.deepEqual([page.progres, page.detail], [2, { code: "titre", titre: "Remontada" }]);
   });
 });

@@ -13,6 +13,8 @@ import {
 } from "react";
 import { type Carte, coinSaisi, decisionAuLacher, deplacementComplet, enClipPath, type Point, pliDe } from "@/lib/reveal/pelage";
 import { detacher, marquerDecolle } from "@/lib/stickers/planche";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
+import { titreDAutocollant } from "@/lib/album/traduire";
 import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 /**
@@ -88,6 +90,7 @@ export function Pelable({
   style,
   "data-bloc": dataBloc,
 }: PelableProps) {
+  const t = useT();
   const [phase, setPhase] = useState<Phase>("colle");
   const [pli, setPli] = useState<{ carte: Carte; coin: Point; deplacement: Point } | null>(null);
   const boutonRef = useRef<HTMLButtonElement>(null);
@@ -319,7 +322,7 @@ export function Pelable({
       onPointerCancel={decollable ? lacher : undefined}
       data-bloc={dataBloc}
       data-pelage={phase}
-      aria-label={`${libelle} — cliquer pour décoller`}
+      aria-label={t.collection.stickers.decoller(titreDAutocollant(t, libelle))}
       // Il prend toujours le pointeur, même posé sur une couche qui le laisse
       // passer — y compris au Banc, où un clic ouvre les réglages du bloc.
       className={`pointer-events-auto relative ${decollable ? "candy-pelable" : ""} ${className}`}

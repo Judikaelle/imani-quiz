@@ -1,6 +1,6 @@
 import { matiereDe } from "@/lib/duel/bilan";
 import { listDuelHistory } from "@/lib/duel/history";
-import { issueParmi, resultatDeMatch } from "@/lib/stats/historique";
+import { type Bilan, type Intitule, issueParmi, resultatDeMatch } from "@/lib/stats/historique";
 import { lireMatchsJoues } from "@/lib/stats/matchs-joues";
 import { lirePartiesJouees, type PartieJouee } from "@/lib/stats/parties-jouees";
 
@@ -22,19 +22,14 @@ export interface Resultat {
   theme: string | null;
   issue: Issue;
   /** À gauche de la ligne d'historique : contre qui, ou à combien. */
-  contre: string;
+  contre: Intitule;
   /** À droite : le score du duel, ou le rang. */
-  bilan: string;
+  bilan: Bilan;
   /**
    * L'écran de la partie, ou null pour un duel : retiré le 4 octobre 2026, il
    * reste compté ici, mais son écran n'existe plus.
    */
   lien: string | null;
-}
-
-/** « 1er », « 2e » : le rang comme il se dit. */
-export function rangLisible(rang: number): string {
-  return rang === 1 ? "1er" : `${rang}e`;
 }
 
 /** L'issue d'un rang partagé entre `aEgalite` personnes. */
@@ -53,8 +48,8 @@ export function resultatDePartie(p: PartieJouee, username: string): Resultat | n
       quand: p.quand,
       theme: p.theme,
       issue: issueParmi(p.vainqueurs, username),
-      contre: `Battle Royale à ${p.joueurs}`,
-      bilan: `${rangLisible(mien.rang)} sur ${p.joueurs}`,
+      contre: { code: "royale", joueurs: p.joueurs },
+      bilan: { code: "rang", rang: mien.rang, sur: p.joueurs },
       lien: `/royale/${p.id}`,
     };
   }
@@ -67,8 +62,8 @@ export function resultatDePartie(p: PartieJouee, username: string): Resultat | n
     quand: p.quand,
     theme: p.theme,
     issue: issueDuRang(mien.rang, aEgalite),
-    contre: `Multijoueur à ${p.joueurs}`,
-    bilan: `${rangLisible(mien.rang)} sur ${p.joueurs}`,
+    contre: { code: "multi", joueurs: p.joueurs },
+    bilan: { code: "rang", rang: mien.rang, sur: p.joueurs },
     lien: `/multi/${p.id}`,
   };
 }
@@ -82,8 +77,8 @@ export async function listerResultats(username: string): Promise<Resultat[]> {
     quand: d.createdAt,
     theme: d.theme,
     issue: d.myScore > d.opponentScore ? "victoire" : d.myScore < d.opponentScore ? "defaite" : "nul",
-    contre: d.opponent ?? "Adversaire inconnu",
-    bilan: `${d.myScore}–${d.opponentScore}`,
+    contre: { code: "duel", adversaire: d.opponent },
+    bilan: { code: "score", moi: d.myScore, autre: d.opponentScore },
     lien: null,
   }));
   // Une manche de Playoffs n'est pas une partie : son match l'est (listerLePalmares).

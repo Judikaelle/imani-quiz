@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { rejouerQuestionsAction } from "@/app/solo/actions";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { readRythmeSolo } from "@/lib/settings";
 import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
 import { ExplicationSourcee } from "@/components/quiz/explication-sourcee";
@@ -30,6 +31,8 @@ const plat = (texte: string) =>
  * retenir —, puis l'explication.
  */
 export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { questions: QuestionRencontree[]; filtreInitial?: FiltreDesQuestions }) {
+  const t = useT();
+  const c = t.collection.questions;
   const [filtre, setFiltre] = useState<FiltreDesQuestions>(filtreInitial);
   const [recherche, setRecherche] = useState("");
   const cherche = plat(recherche.trim());
@@ -54,7 +57,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
   if (questions.length === 0) {
     return (
       <p className="candy-panel px-6 py-8 text-center text-sm text-muted-foreground">
-        Aucune question pour l&apos;instant. Joue une partie : chaque question rencontrée viendra se ranger ici, avec de quoi la retenir.
+        {c.vide}
       </p>
     );
   }
@@ -77,7 +80,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
                   : { background: "var(--card)", borderColor: "var(--border)" }
               }
             >
-              {f.label} <span className="ml-1 text-xs opacity-70">{compteDe(f.id)}</span>
+              {c.filtres[f.id]} <span className="ml-1 text-xs opacity-70">{compteDe(f.id)}</span>
             </button>
           );
         })}
@@ -85,8 +88,8 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
           type="search"
           value={recherche}
           onChange={(e) => setRecherche(e.target.value)}
-          placeholder="Chercher une question…"
-          aria-label="Chercher une question"
+          placeholder={c.chercherPlaceholder}
+          aria-label={c.chercher}
           className="h-11 min-w-0 flex-1 basis-56 rounded-2xl border-[3px] border-border bg-card px-4 text-sm font-bold outline-none focus:border-[var(--candy-gold)]"
         />
         {visibles.length > 0 && (
@@ -97,7 +100,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
             className="candy-btn px-5 py-2 text-sm text-[var(--candy-ink)] disabled:opacity-60"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
-            {enCours ? "On prépare…" : `🎯 Rejouer ${visibles.length > 1 ? "ces questions" : "cette question"}`}
+            {enCours ? c.onPrepare : c.rejouer(visibles.length)}
           </button>
         )}
       </div>
@@ -112,7 +115,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
                 <p className="flex-1 text-lg font-black leading-snug">{q.question}</p>
                 {q.ratees > 1 && (
                   <span className="shrink-0 text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
-                    ratée {q.ratees} fois
+                    {c.ratee(q.ratees)}
                   </span>
                 )}
                 {/* Avec quelle assurance on s'est trompé : « au hasard » et
@@ -121,39 +124,39 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
                   <span
                     className="shrink-0 text-xs font-bold"
                     style={{ color: assuree(q) ? "var(--candy-gold)" : "var(--muted-foreground)" }}
-                    title={assuree(q) ? "Annoncée haut : une croyance fausse, pas un trou" : undefined}
+                    title={assuree(q) ? c.assureeIndice : undefined}
                   >
-                    {CONFIDENCE_BY_VALUE[erreur.confidence].emoji} {CONFIDENCE_BY_VALUE[erreur.confidence].label}
+                    {CONFIDENCE_BY_VALUE[erreur.confidence].emoji} {t.commun.certitudes[erreur.confidence]}
                   </span>
                 )}
                 {rattrapee && (
                   <span className="shrink-0 text-xs font-black" style={{ color: "var(--candy-win-texte)" }}>
-                    ✓ rattrapée
+                    {c.rattrapee}
                   </span>
                 )}
               </div>
 
               <div className="mb-4 flex flex-wrap gap-x-8 gap-y-2 text-sm">
                 <span>
-                  <span className="text-xs uppercase tracking-widest text-muted-foreground">La bonne</span>
+                  <span className="text-xs uppercase tracking-widest text-muted-foreground">{c.laBonne}</span>
                   <br />
                   <span className="font-bold" style={{ color: "var(--candy-win-texte)" }}>
-                    « {q.answer} »
+                    {c.citer(q.answer)}
                   </span>
                 </span>
                 <span>
-                  <span className="text-xs uppercase tracking-widest text-muted-foreground">Ta dernière réponse</span>
+                  <span className="text-xs uppercase tracking-widest text-muted-foreground">{c.taDerniereReponse}</span>
                   <br />
                   <span className="font-bold" style={{ color: q.derniere.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
-                    {q.derniere.choice ? `« ${q.derniere.choice} »` : "—"} {q.derniere.correct ? "✓" : "✗"}
+                    {q.derniere.choice ? c.citer(q.derniere.choice) : "—"} {q.derniere.correct ? "✓" : "✗"}
                   </span>
                 </span>
                 {erreur && q.derniere.correct && erreur.choice && (
                   <span>
-                    <span className="text-xs uppercase tracking-widest text-muted-foreground">Ton erreur d&apos;avant</span>
+                    <span className="text-xs uppercase tracking-widest text-muted-foreground">{c.tonErreurDAvant}</span>
                     <br />
                     <span className="font-bold" style={{ color: "var(--candy-lose-texte)" }}>
-                      « {erreur.choice} »
+                      {c.citer(erreur.choice)}
                     </span>
                   </span>
                 )}
@@ -173,14 +176,14 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
               )}
               {erreur?.note && (
                 <p className="mb-2 text-sm text-muted-foreground">
-                  <span className="font-bold">Pourquoi « {erreur.choice} » était faux :</span> {erreur.note}
+                  <span className="font-bold">{c.pourquoiFaux(erreur.choice ?? "")}</span> {erreur.note}
                 </p>
               )}
               {q.explanation && <ExplicationSourcee texte={q.explanation} />}
 
               <p className="mt-4 text-xs text-muted-foreground">
-                {q.documentTitle} · {q.vues > 1 ? `vue ${q.vues} fois` : "vue une fois"}
-                {q.ratees > 0 ? `, ratée ${q.ratees === 1 ? "une fois" : `${q.ratees} fois`}` : ", jamais ratée"} · dernière fois le{" "}
+                {q.documentTitle} · {c.vue(q.vues)}
+                {c.ratees(q.ratees)} · {c.derniereFois}{" "}
                 <DateLocale ms={q.derniere.quand.getTime()} options={{ day: "numeric", month: "long" }} />
               </p>
             </li>
@@ -190,7 +193,7 @@ export function QuestionsRencontrees({ questions, filtreInitial = "toutes" }: { 
 
       {visibles.length === 0 && (
         <p className="candy-panel px-6 py-8 text-center text-sm text-muted-foreground">
-          {cherche ? "Aucune question ne correspond à ta recherche." : "Rien dans ce filtre — ce qui est plutôt une bonne nouvelle."}
+          {cherche ? c.aucuneCorrespondance : c.rienDansCeFiltre}
         </p>
       )}
     </>

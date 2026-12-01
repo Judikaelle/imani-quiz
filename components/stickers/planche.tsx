@@ -6,6 +6,8 @@ import { Pelable } from "@/components/stickers/pelable";
 import { abonnerPlanche, connu, lirePlanche, margesLibres, marquerDecolle, type StickerDetache } from "@/lib/stickers/planche";
 import { paquetsDe, type PlaceEnMarge, placesDansLesMarges, representantDe } from "@/lib/stickers/marges";
 import { placeDansLaPile, VISIBLES_DANS_LA_PILE } from "@/lib/stickers/pile";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
+import { titreDAutocollant } from "@/lib/album/traduire";
 import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 const AUCUN: readonly StickerDetache[] = [];
@@ -116,6 +118,7 @@ export function PlancheDeStickers() {
 }
 
 function Pile({ stickers, onDecolle }: { stickers: readonly StickerDetache[]; onDecolle: () => void }) {
+  const t = useT();
   const pile = useRef<HTMLDivElement>(null);
   const largeur = useLargeur(pile);
   const visibles = stickers.slice(-VISIBLES_DANS_LA_PILE);
@@ -142,7 +145,7 @@ function Pile({ stickers, onDecolle }: { stickers: readonly StickerDetache[]; on
         <span
           className="absolute top-1/2 -translate-y-1/2 rounded-full bg-card px-1.5 font-mono text-[calc(0.65rem*var(--echelle-texte,1))] font-black text-muted-foreground"
           style={{ left: `calc(50% + ${(dessus.largeur * echelleDuDessus) / 2 + 6}px)` }}
-          aria-label={`${stickers.length} autocollants dans la pile`}
+          aria-label={t.collection.stickers.dansLaPile(stickers.length)}
           data-pile-compte=""
         >
           {stickers.length}
@@ -177,6 +180,7 @@ function EnMarge({
   nombre: number;
   onDecolle: () => void;
 }) {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const versLeBord = (place.cote === "gauche" ? -5 : 5) * profondeur;
   const transform = `translate(-50%, -50%) translate(${versLeBord}px, ${-4 * profondeur}px) rotate(${place.rotation + (place.cote === "gauche" ? -3 : 3) * profondeur}deg) scale(${place.echelle})`;
@@ -206,7 +210,7 @@ function EnMarge({
       {profondeur === 0 ? (
         <>
           <Pelable
-            libelle={nombre > 1 ? `${sticker.libelle}, ${nombre} exemplaires` : sticker.libelle}
+            libelle={nombre > 1 ? t.collection.stickers.exemplaires(titreDAutocollant(t, sticker.libelle), nombre) : sticker.libelle}
             dos={sticker.dos}
             className="block h-full w-full"
             onDecolle={onDecolle}

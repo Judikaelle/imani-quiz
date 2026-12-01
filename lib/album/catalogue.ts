@@ -155,6 +155,8 @@ export function nouveautesDe(gagnes: readonly AutocollantGagne[], partieId: stri
   });
 }
 
+export type DetailDeSucces = { code: "manque" | "titre"; titre: string };
+
 export interface Succes {
   id: string;
   nom: string;
@@ -163,8 +165,12 @@ export interface Succes {
   objectif: number;
   /** En millisecondes : la partie qui l'a fait atteindre ; null tant qu'il ne l'est pas. */
   atteintLe: number | null;
-  /** Ce qui le rapproche le plus, quand ça se dit — l'autocollant presque complet. */
-  detail?: string;
+  /**
+   * Ce qui le rapproche le plus, quand ça se dit — l'autocollant presque
+   * complet. Un code et le titre (français) de l'autocollant : l'écran en fait
+   * une phrase, dans sa langue.
+   */
+  detail?: DetailDeSucces;
 }
 
 interface DefinitionDeSucces {
@@ -172,7 +178,7 @@ interface DefinitionDeSucces {
   nom: string;
   description: string;
   objectif: number;
-  progres: (album: Album) => { progres: number; detail?: string };
+  progres: (album: Album) => { progres: number; detail?: DetailDeSucces };
 }
 
 const totalDe = (album: Album, titre: string) => album.cases.find((c) => c.entree.titre === titre)?.total ?? 0;
@@ -192,7 +198,7 @@ const SUCCES: readonly DefinitionDeSucces[] = [
     objectif: CATALOGUE.length,
     progres: (a) => {
       const manquants = a.cases.filter((c) => c.total === 0);
-      return { progres: CATALOGUE.length - manquants.length, detail: manquants.length === 1 ? `il manque ${manquants[0].entree.titre}` : undefined };
+      return { progres: CATALOGUE.length - manquants.length, detail: manquants.length === 1 ? { code: "manque", titre: manquants[0].entree.titre } : undefined };
     },
   },
   {
@@ -205,7 +211,7 @@ const SUCCES: readonly DefinitionDeSucces[] = [
         (x, y) => RARETES_DE_L_ALBUM.filter((r) => y.parRarete[r] > 0).length - RARETES_DE_L_ALBUM.filter((r) => x.parRarete[r] > 0).length,
       )[0];
       const n = meilleure ? RARETES_DE_L_ALBUM.filter((r) => meilleure.parRarete[r] > 0).length : 0;
-      return { progres: n, detail: n > 0 ? meilleure.entree.titre : undefined };
+      return { progres: n, detail: n > 0 ? { code: "titre", titre: meilleure.entree.titre } : undefined };
     },
   },
   {
