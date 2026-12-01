@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { readHideCode, writeHideCode } from "@/lib/settings";
 
 /** 20px, tracé, currentColor — lisibles à cette taille là où un emoji ne le serait pas. */
@@ -59,6 +60,7 @@ export async function copierLeLienDInvitation(code: string): Promise<boolean> {
  * pour le recopier.
  */
 export function CodeCard({ code }: { code: string }) {
+  const t = useT().quiz.codeDuSalon;
   // Initialiseur gardé pour le SSR : ce composant s'exécute aussi au rendu
   // serveur, où le réglage de l'appareil n'existe pas.
   // Même réglage que celui de l'écran Options — une seule clé, lue ici au montage.
@@ -87,7 +89,7 @@ export function CodeCard({ code }: { code: string }) {
 
   return (
     <div className="ui-arrivee">
-      <p className="mb-2 text-sm text-muted-foreground">Partage ce code&nbsp;:</p>
+      <p className="mb-2 text-sm text-muted-foreground">{t.partage}</p>
       <div className="flex items-center justify-center gap-2">
         <p
           className="duel-wobble candy-card inline-block px-7 py-3 text-4xl font-black tracking-[0.3em]"
@@ -100,7 +102,7 @@ export function CodeCard({ code }: { code: string }) {
           <button
             type="button"
             onClick={copy}
-            aria-label={copied ? "Lien copié" : "Copier le lien d'invitation"}
+            aria-label={copied ? t.lienCopie : t.copierLeLien}
             className={iconBtn}
             style={copied ? { borderColor: "var(--candy-win)", color: "var(--candy-win-texte)" } : undefined}
           >
@@ -110,7 +112,7 @@ export function CodeCard({ code }: { code: string }) {
             type="button"
             onClick={toggleHidden}
             aria-pressed={hidden}
-            aria-label={hidden ? "Afficher le code" : "Masquer le code pour le stream"}
+            aria-label={hidden ? t.afficher : t.masquer}
             className={iconBtn}
             style={hidden ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)" } : undefined}
           >
@@ -119,7 +121,7 @@ export function CodeCard({ code }: { code: string }) {
         </div>
       </div>
       <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
-        {copied ? "Lien d'invitation copié !" : hidden ? "Masqué pour le stream — le lien se copie toujours." : "En stream ? Masque-le avec l'œil."}
+        {copied ? t.lienCopieFait : hidden ? t.masqueConseil : t.streamConseil}
       </p>
     </div>
   );

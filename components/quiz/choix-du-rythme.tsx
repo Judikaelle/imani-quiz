@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { TEMPOS, readTempo, writeTempo } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
 
@@ -16,30 +17,31 @@ import { useReglage } from "@/lib/use-reglage";
 export function ChoixDuRythme() {
   // Lu par useReglage et non par useState : le serveur ne voit pas le stockage
   // de l'appareil, et le premier rendu du navigateur ne doit pas le contredire.
+  const t = useT().quiz.rythme;
   const tempo = useReglage(readTempo, "normal");
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="text-sm font-black">Rythme du reveal</span>
+      <span className="text-sm font-black">{t.titre}</span>
       <div className="flex flex-wrap gap-2">
-        {TEMPOS.map((t) => (
+        {TEMPOS.map((r) => (
           <button
-            key={t.id}
+            key={r.id}
             type="button"
-            onClick={() => writeTempo(t.id)}
-            aria-pressed={tempo === t.id}
+            onClick={() => writeTempo(r.id)}
+            aria-pressed={tempo === r.id}
             className="candy-btn px-4 py-2 text-sm"
             style={
-              tempo === t.id
+              tempo === r.id
                 ? { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }
                 : { background: "var(--card)", borderColor: "var(--border)" }
             }
           >
-            {t.label}
+            {t.tempos[r.id]}
           </button>
         ))}
       </div>
-      <span className="text-xs text-muted-foreground">Le projecteur du duel, au Banc d&apos;essai et dans cet aperçu.</span>
+      <span className="text-xs text-muted-foreground">{t.aide}</span>
     </div>
   );
 }

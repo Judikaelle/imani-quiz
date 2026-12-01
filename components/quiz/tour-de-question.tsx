@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { finDuChrono, teinteDuChrono } from "@/lib/apparence";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type DuelSound } from "@/components/quiz/duel-sounds";
@@ -157,6 +158,7 @@ export function TourDeQuestion({
    */
   sansAnnonce?: boolean;
 }) {
+  const t = useT();
   const answeringRef = useRef(false);
   /**
    * Le temps de lecture de CETTE question, déduit de son énoncé.
@@ -390,7 +392,7 @@ export function TourDeQuestion({
                 total: totalQuestions,
                 enonce: question.question,
                 propositions: mode === "libre" ? null : shuffledChoices,
-              })
+              }, t)
             : ""
         }
       />
@@ -416,7 +418,7 @@ export function TourDeQuestion({
                   texte peut changer sans les casser. Le lecteur d'écran, lui,
                   entend encore « Question » : le mot n'est caché qu'à l'œil. */}
               <span data-question={currentIndex + 1}>
-                <span className="sr-only">Question </span>
+                <span className="sr-only">{t.quiz.question} </span>
                 {currentIndex + 1}
                 {totalQuestions !== undefined && <>/{totalQuestions}</>}
               </span>
@@ -440,12 +442,12 @@ export function TourDeQuestion({
           <div className="ui-arrivee relative mb-4">
             <div
               role="progressbar"
-              aria-label="Temps restant"
+              aria-label={t.commun.tempsRestant}
               data-fige={engage ? "" : undefined}
               aria-valuemin={0}
               aria-valuemax={timerSeconds}
               aria-valuenow={secondesRestantes}
-              aria-valuetext={texteDuChrono(secondesRestantes, { saignee: !sansCertitude, engage })}
+              aria-valuetext={texteDuChrono(secondesRestantes, { saignee: !sansCertitude, engage }, t)}
               className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
               style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
             >
@@ -502,7 +504,7 @@ export function TourDeQuestion({
           {phase !== "reponse" ? (
             sansAnnonce ? null : (
               <p className="py-6 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-                {tapes < enonce.length ? "Lecture de la question…" : "Les réponses arrivent…"}
+                {tapes < enonce.length ? t.quiz.lectureDeLaQuestion : t.quiz.reponsesArrivent}
               </p>
             )
           ) : mode === "libre" ? (
@@ -512,7 +514,7 @@ export function TourDeQuestion({
                 disabled={locked}
                 onChange={(e) => setFreeText(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleFreeAnswer()}
-                placeholder="Ta réponse…"
+                placeholder={t.quiz.taReponse}
                 className="flex-1 rounded-full border-[3px] border-foreground/15 bg-card px-5 py-3 text-base font-semibold outline-none transition focus:border-foreground/35 disabled:opacity-50"
                 style={myPick ? { borderColor: "var(--candy-p1)" } : undefined}
               />
@@ -523,7 +525,7 @@ export function TourDeQuestion({
                 className="candy-btn px-5 py-3 text-base text-[var(--candy-ink)] disabled:opacity-50"
                 style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
               >
-                Valider
+                {t.commun.valider}
               </button>
             </div>
           ) : (
@@ -602,7 +604,7 @@ export function TourDeQuestion({
                   pour en faire quoi que ce soit. */}
                {!engage && timeUp && (
                  <p className="mb-3 text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
-                   {`Chaque seconde coûte maintenant : −${saigneeEnCours} pt${saigneeEnCours > 1 ? "s" : ""} pour l'instant.`}
+                   {t.quiz.chaqueSecondeCoute(saigneeEnCours)}
                  </p>
                )}
               {/* Big targets: this is the one click that commits the answer
@@ -635,7 +637,7 @@ export function TourDeQuestion({
                       }`}
                     >
                       <span className="text-3xl leading-none">{opt.emoji}</span>
-                      <span className="text-center text-[calc(0.7rem*var(--echelle-texte,1))] font-extrabold leading-tight sm:text-xs">{opt.label}</span>
+                      <span className="text-center text-[calc(0.7rem*var(--echelle-texte,1))] font-extrabold leading-tight sm:text-xs">{t.commun.certitudes[opt.value]}</span>
                     </button>
                   );
                 })}
@@ -659,12 +661,11 @@ export function TourDeQuestion({
               mensonge plus discret, pas moins faux. */}
           {!sansCertitude && timeUp && !myAnswered && !engage ? (
             <p className="mt-3 text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
-              Temps écoulé, mais la question reste ouverte — chaque seconde coûte&nbsp;: −{saigneeEnCours} pt
-              {saigneeEnCours > 1 ? "s" : ""} pour l&rsquo;instant.
+              {t.quiz.tempsEcouleOuverte(saigneeEnCours)}
             </p>
           ) : horsJeu && phase === "reponse" ? (
             <p className="mt-3 text-xs font-black uppercase tracking-widest text-muted-foreground" data-hors-jeu="">
-              Tu es hors jeu : tu regardes la suite, sans y répondre.
+              {t.quiz.horsJeu}
             </p>
           ) : (
             <p className="mt-3 text-xs text-muted-foreground">

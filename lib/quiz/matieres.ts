@@ -11,6 +11,8 @@
  * était, et les parties déjà jouées se relisent sans rien migrer.
  */
 
+import type { Dictionnaire } from "@/lib/i18n/fr";
+
 const SEPARATEUR = ",";
 
 /** Les matières d'une partie. Vide veut dire « toutes ». */
@@ -38,10 +40,12 @@ export function matieresEnTheme(slugs: string[]): string | null {
 export function libelleDesMatieres(
   theme: string | null | undefined,
   nom: (slug: string) => string | undefined,
+  // Sans défaut : un appel qui l'oubliait restait en français (le salon royale).
+  t: Dictionnaire,
 ): string {
   const slugs = slugsDeMatieres(theme);
-  if (slugs.length === 0) return "Toutes les matières";
+  if (slugs.length === 0) return t.quiz.choixDeMatieres.toutes;
   if (slugs.length === 1) return nom(slugs[0]) ?? slugs[0];
-  if (slugs.length === 2) return `${nom(slugs[0]) ?? slugs[0]} et ${nom(slugs[1]) ?? slugs[1]}`;
-  return `${slugs.length} matières`;
+  if (slugs.length === 2) return t.quiz.choixDeMatieres.et(nom(slugs[0]) ?? slugs[0], nom(slugs[1]) ?? slugs[1]);
+  return t.quiz.choixDeMatieres.nombre(slugs.length);
 }

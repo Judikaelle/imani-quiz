@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import { SEUILS, texteDuChrono, timeAnnouncement } from "./announce";
 
 test("le chrono ne parle qu'aux seuils", () => {
@@ -68,4 +69,19 @@ test("une fois la réponse engagée, la barre cesse de décompter", () => {
   for (const s of [9, 3, 0, -4]) {
     assert.equal(texteDuChrono(s, { saignee: true, engage: true }), "Réponse engagée");
   }
+});
+
+test("les annonces du chrono se disent en anglais, aux mêmes seuils et avec la même franchise", () => {
+  const en = dictionnaire("en");
+  assert.equal(timeAnnouncement(10, { saignee: true }, en), "10 seconds.");
+  assert.equal(timeAnnouncement(7, { saignee: true }, en), null);
+  // La saignée : la question reste ouverte, et ça se dit aussi en anglais.
+  const fin = timeAnnouncement(0, { saignee: true }, en);
+  assert.match(fin ?? "", /stays open/);
+  assert.match(fin ?? "", /points/);
+  assert.equal(timeAnnouncement(0, { saignee: false }, en), "Time's up.");
+  assert.equal(texteDuChrono(1, { saignee: true, engage: false }, en), "1 second");
+  assert.equal(texteDuChrono(7, { saignee: true, engage: false }, en), "7 seconds");
+  assert.equal(texteDuChrono(3, { saignee: true, engage: true }, en), "Answer locked in");
+  assert.doesNotMatch(texteDuChrono(0, { saignee: true, engage: false }, en), /0 second/);
 });

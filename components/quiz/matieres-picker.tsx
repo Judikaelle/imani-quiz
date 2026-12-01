@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
-import { useLangue } from "@/components/i18n/fournisseur-de-langue";
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { nomDeMatiere } from "@/lib/i18n/matieres";
 import { libelleDesMatieres, matieresEnTheme, slugsDeMatieres } from "@/lib/quiz/matieres";
@@ -66,6 +66,7 @@ export function MatieresPicker({
   court?: boolean;
 }) {
   const langue = useLangue();
+  const t = useT();
   const [ouvert, setOuvert] = useState(false);
   const declencheur = useRef<HTMLButtonElement>(null);
   const fenetre = useRef<HTMLDivElement>(null);
@@ -75,8 +76,8 @@ export function MatieresPicker({
   const sentinelle = sentinelles.find((s) => s.value === value) ?? null;
   const choisies = sentinelle ? [] : slugsDeMatieres(value);
   const nom = (slug: string) => {
-    const t = themes.find((x) => x.slug === slug);
-    return t && nomDeMatiere(t.slug, t.name, langue);
+    const theme = themes.find((x) => x.slug === slug);
+    return theme && nomDeMatiere(theme.slug, theme.name, langue);
   };
   usePiegeAFocus(fenetre, ouvert);
 
@@ -100,8 +101,8 @@ export function MatieresPicker({
     };
   }, [ouvert]);
 
-  const libelle = sentinelle ? sentinelle.label : libelleDesMatieres(value, nom);
-  const titre = etiquette ?? "Matières";
+  const libelle = sentinelle ? sentinelle.label : libelleDesMatieres(value, nom, t);
+  const titre = etiquette ?? t.quiz.choixDeMatieres.titre;
 
   const basculer = (slug: string) => {
     const suite = choisies.includes(slug) ? choisies.filter((s) => s !== slug) : [...choisies, slug];
@@ -117,10 +118,10 @@ export function MatieresPicker({
         onClick={() => setOuvert(true)}
         aria-expanded={ouvert}
         aria-controls={id}
-        aria-label={etiquette ? `${etiquette} : ${libelle}` : undefined}
+        aria-label={etiquette ? t.quiz.choixDeMatieres.nomAccessible(etiquette, libelle) : undefined}
         className="flex w-full items-center justify-between gap-2 rounded-xl border-[3px] border-foreground/15 bg-card px-3 py-2 text-left text-sm font-semibold transition hover:border-foreground/35 disabled:opacity-50"
       >
-        <span className="truncate">{court && !sentinelle && choisies.length === 0 ? "Toutes" : libelle}</span>
+        <span className="truncate">{court && !sentinelle && choisies.length === 0 ? t.quiz.choixDeMatieres.toutesCourt : libelle}</span>
         <span aria-hidden="true" className="shrink-0 text-xs opacity-60">
           ▼
         </span>
@@ -163,7 +164,7 @@ export function MatieresPicker({
                   className="candy-btn px-4 py-2 text-sm"
                   style={choisies.length === 0 && !sentinelle ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)", color: "#06232c" } : undefined}
                 >
-                  Toutes les matières
+                  {t.quiz.choixDeMatieres.toutes}
                 </button>
                 {sentinelles.map((s) => (
                   <button
@@ -180,24 +181,24 @@ export function MatieresPicker({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4">
-                {themes.map((t) => {
-                  const coche = choisies.includes(t.slug);
+                {themes.map((theme) => {
+                  const coche = choisies.includes(theme.slug);
                   return (
                     <label
-                      key={t.slug}
+                      key={theme.slug}
                       className="flex cursor-pointer items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-sm transition hover:bg-accent"
                       style={{ borderColor: coche ? "var(--candy-p1)" : "transparent" }}
                     >
                       <input
                         type="checkbox"
                         checked={coche}
-                        onChange={() => basculer(t.slug)}
+                        onChange={() => basculer(theme.slug)}
                         className="size-4 shrink-0 accent-[var(--candy-p1)]"
                       />
-                      <span className={`flex-1 truncate ${coche ? "font-black" : ""}`}>{nomDeMatiere(t.slug, t.name, langue)}</span>
+                      <span className={`flex-1 truncate ${coche ? "font-black" : ""}`}>{nomDeMatiere(theme.slug, theme.name, langue)}</span>
                       {/* Le nombre de questions : choisir une matière qui n'en a que
                           six change la partie, et c'est ici qu'on peut le savoir. */}
-                      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{t.count}</span>
+                      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{theme.count}</span>
                     </label>
                   );
                 })}
@@ -211,7 +212,7 @@ export function MatieresPicker({
                   className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)]"
                   style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
                 >
-                  Valider
+                  {t.commun.valider}
                 </button>
               </div>
             </div>

@@ -1,3 +1,5 @@
+import { type Dictionnaire, fr } from "@/lib/i18n/fr";
+
 /**
  * Ce qu'on dit à qui vient de lever ou de baisser un drapeau.
  *
@@ -43,14 +45,17 @@ export type Lieu = "partie" | "recap";
 export const DUREE_MS = 6_400;
 
 /**
- * Le texte de l'annonce.
+ * Quelle annonce dire : la clé de `signalement.annonces`, dont le texte vit
+ * dans le dictionnaire.
  *
  * « Signalée » s'accorde avec la question, pas avec qui joue : l'écriture
  * épicène du jeu est sauve (voir lib/a11y/inclusive.test.ts).
  */
-export function annonceDe(geste: Geste, ou: Lieu = "partie"): string {
-  if (geste === "retire") return "Signalement retiré.";
-  return ou === "recap"
-    ? "🚩 Question signalée — dis pourquoi dans la fenêtre des signalements."
-    : "🚩 Question signalée — tu diras pourquoi à la fin de la partie.";
+export function cleDAnnonce(geste: Geste, ou: Lieu = "partie"): "retire" | Lieu {
+  return geste === "retire" ? "retire" : ou;
+}
+
+/** Le texte de l'annonce, dans la langue du dictionnaire. */
+export function annonceDe(geste: Geste, ou: Lieu = "partie", t: Dictionnaire = fr): string {
+  return t.signalement.annonces[cleDAnnonce(geste, ou)];
 }

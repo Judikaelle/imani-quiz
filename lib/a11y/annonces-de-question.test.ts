@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import { annonceDeQuestion, annonceDuTourDeRoyale, annonceDuVerdict } from "./annonces-de-question";
 
 const Q = { numero: 2, total: 5, enonce: "Quelle est la capitale de l'Australie ?", propositions: ["Sydney", "Canberra", "Melbourne", "Perth"] };
@@ -109,5 +110,44 @@ describe("la royale branche son annonce", () => {
   it("dit le tour par annonceDuTourDeRoyale, et une seule fois", () => {
     assert.match(lire("components/royale/royale-play.tsx"), /annonceDuTourDeRoyale\(/);
     assert.doesNotMatch(lire("components/royale/trappe-de-royale.tsx"), /className="sr-only">La bonne réponse/);
+  });
+});
+
+describe("l'annonce de la royale en anglais", () => {
+  const en = dictionnaire("en");
+  const base = { enLice: 7, mesVies: 2, solution: "Canberra", mot: null };
+
+  it("dit mon sort puis la bonne réponse, sans une phrase française", () => {
+    assert.equal(
+      annonceDuTourDeRoyale({ ...base, sort: { juste: false, elimineIci: false, spectateur: false } }, en),
+      "You lose a life. 2 left. The right answer: Canberra.",
+    );
+    assert.equal(annonceDuTourDeRoyale({ ...base, sort: { juste: true, elimineIci: false, spectateur: false } }, en), "Right answer. 7 still in. The right answer: Canberra.");
+    assert.match(annonceDuTourDeRoyale({ ...base, sort: { juste: false, elimineIci: true, spectateur: false } }, en), /^You're out\./);
+  });
+
+  it("met le rang en ordinal anglais", () => {
+    assert.equal(en.royale.fin.tuFinis(2, 50), "You finish 2nd out of 50.");
+    assert.equal(en.royale.fin.tuFinis(11, 50), "You finish 11th out of 50.");
+    assert.equal(en.royale.fin.tuFinis(23, 50), "You finish 23rd out of 50.");
+  });
+});
+
+describe("les annonces de l'Entraînement en anglais", () => {
+  const en = dictionnaire("en");
+
+  it("annonce la question, puis les propositions", () => {
+    assert.match(annonceDeQuestion({ ...Q, phase: "lecture" }, en), /^Question 2 of 5\. /);
+    assert.match(annonceDeQuestion({ ...Q, phase: "reponse" }, en), /The timer starts\. Choices: /);
+    assert.equal(annonceDeQuestion({ ...Q, phase: "decompte" }, en), "");
+  });
+
+  it("dit le verdict, ses points au singulier ou au pluriel, et la bonne réponse", () => {
+    assert.equal(annonceDuVerdict({ correct: true, horsDelai: false, gagne: 12, bonneReponse: "Canberra" }, en), "Right, plus 12 points.");
+    assert.equal(annonceDuVerdict({ correct: true, horsDelai: false, gagne: 1, bonneReponse: "x" }, en), "Right, plus 1 point.");
+    assert.equal(
+      annonceDuVerdict({ correct: false, horsDelai: true, gagne: -3, bonneReponse: "Canberra" }, en),
+      "Too late, minus 3 points. The right answer: Canberra.",
+    );
   });
 });

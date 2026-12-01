@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { expliquerSignalementsAction } from "@/app/signalements/actions";
 import { useMesSignalements } from "@/components/signalement/use-mes-signalements";
 import { Modale } from "@/components/ui/modale";
@@ -26,6 +27,7 @@ import { avecMotif, MOTIFS, RAISON_MAX } from "@/lib/signalements/regles";
  * dans les mains.
  */
 export function ExpliquerSignalements({ partieId }: { partieId: string }) {
+  const t = useT().signalement;
   const liste = useMesSignalements(partieId);
   // Seulement ce qu'on a tapé ici : le reste se lit dans ce que le serveur
   // connaît, et une relecture ne doit pas effacer une phrase en cours.
@@ -66,7 +68,7 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
       });
   };
 
-  const titre = `🚩 Tes signalements (${liste.length})`;
+  const titre = t.titreDeLaListe(liste.length);
   return (
     <>
       {/* Le bouton reste après la fermeture : c'est par lui qu'on revient, et
@@ -86,16 +88,13 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
           {titre}
         </button>
         <p className="text-xs text-muted-foreground">
-          {etat === "envoye" ? "Merci ! C'est transmis à l'équipe." : "Dis-nous ce qui ne va pas : on relit chaque question signalée."}
+          {etat === "envoye" ? t.merci : t.invite}
         </p>
       </div>
 
       <Modale titre={titre} ouverte={ouverte} onFermer={() => setOuverte(false)}>
         <div className="flex flex-col gap-5">
-          <p className="text-xs text-muted-foreground">
-            Dis-nous ce qui ne va pas : on relit chaque question signalée. Laisser vide reste permis — on saura au moins
-            laquelle a gêné.
-          </p>
+          <p className="text-xs text-muted-foreground">{t.inviteLongue}</p>
 
           <ol className="flex flex-col gap-5">
             {liste.map((s) => {
@@ -103,15 +102,15 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
               return (
                 <li key={s.questionId} className="flex flex-col gap-2">
                   <p className="text-sm font-bold">{s.enonce}</p>
-                  <div className="flex flex-wrap gap-1.5" role="group" aria-label="Motifs">
+                  <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.motifsAria}>
                     {MOTIFS.map((m) => (
                       <button
                         key={m}
                         type="button"
-                        onClick={() => ecrire(s.questionId, avecMotif(texte, m))}
+                        onClick={() => ecrire(s.questionId, avecMotif(texte, t.motifs[m]))}
                         className="rounded-full border-2 border-border px-2.5 py-0.5 text-[calc(0.7rem*var(--echelle-texte,1))] font-bold text-muted-foreground hover:text-foreground"
                       >
-                        {m}
+                        {t.motifs[m]}
                       </button>
                     ))}
                   </div>
@@ -120,8 +119,8 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
                     onChange={(e) => ecrire(s.questionId, e.target.value)}
                     maxLength={RAISON_MAX}
                     rows={2}
-                    aria-label={`Pourquoi signaler : ${s.enonce}`}
-                    placeholder="Pourquoi ? Si la réponse est fausse, laquelle est juste ?"
+                    aria-label={t.pourquoiAria(s.enonce)}
+                    placeholder={t.pourquoi}
                     className="w-full resize-y rounded-2xl border-[3px] border-border bg-card px-4 py-2.5 text-sm outline-none focus:border-foreground/35"
                   />
                 </li>
@@ -137,17 +136,17 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
               className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)] disabled:opacity-60"
               style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
             >
-              {etat === "envoi" ? "Envoi…" : "Envoyer"}
+              {etat === "envoi" ? t.envoi : t.envoyer}
             </button>
             <button
               type="button"
               onClick={() => setOuverte(false)}
               className="rounded-full border-2 border-border px-4 py-2 text-xs font-bold text-muted-foreground hover:text-foreground"
             >
-              Plus tard
+              {t.plusTard}
             </button>
             <p role="status" className="text-xs font-bold" style={{ color: "var(--candy-win-texte)" }}>
-              {etat === "envoye" ? "Merci ! C'est transmis à l'équipe." : ""}
+              {etat === "envoye" ? t.merci : ""}
             </p>
           </div>
         </div>

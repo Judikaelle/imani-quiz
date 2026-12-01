@@ -49,6 +49,9 @@ const TOURNURES = [
   // porte d'accent.
   /éliminée?s?/i,
   /\bsortis\b/i,
+  // « On compte les survivantes » supposait un féminin à qui reste en lice
+  // (Pierre, 1er décembre 2026).
+  /\bles survivantes\b/i,
   // Retirées le 27 novembre 2026, d'une relecture « queer friendly » du jeu.
   // « Prénom » poussait à donner son nom d'état civil, quand un pseudo suffit ;
   // « Invité » genrait qui n'avait rien écrit. Les autres supposaient un
@@ -127,15 +130,26 @@ const TOURNURES_EN = [
   /\bhim\b/i,
   /\bher\b/i,
   /\bhers\b/i,
+  // « their » et « themselves » pour une personne (« {nom} is changing their
+  // mind ») : le jeu dit le nom, ou tourne autrement. « them » reste permis —
+  // il désigne ici des places, des questions, des autocollants, un groupe.
+  /\btheir\b/i,
+  /\bthemselves\b/i,
   /\bguys\b/i,
   /\bfirst name\b/i,
   /\bladies and gentlemen\b/i,
 ];
 
+/** `en.ts` et toutes ses branches (`lib/i18n/en/`) : la garde ne lisait que le premier. */
+const TRADUCTIONS_EN = ["lib/i18n/en.ts", ...fichiers(join(RACINE, "lib/i18n/en")).map((f) => f.replace(RACINE + "/", ""))];
+
 test("aucune tournure genrée dans les traductions", () => {
+  assert.ok(TRADUCTIONS_EN.length > 1, "les branches de lib/i18n/en/ ne sont pas lues");
   const fautifs: string[] = [];
-  for (const [i, ligne] of sansCommentaires(readFileSync(join(RACINE, "lib/i18n/en.ts"), "utf8")).split("\n").entries()) {
-    if (TOURNURES_EN.some((t) => t.test(ligne))) fautifs.push(`lib/i18n/en.ts:${i + 1} ${ligne.trim()}`);
+  for (const f of TRADUCTIONS_EN) {
+    for (const [i, ligne] of sansCommentaires(readFileSync(join(RACINE, f), "utf8")).split("\n").entries()) {
+      if (TOURNURES_EN.some((t) => t.test(ligne))) fautifs.push(`${f}:${i + 1} ${ligne.trim()}`);
+    }
   }
   assert.deepEqual(fautifs, []);
 });

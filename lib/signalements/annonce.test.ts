@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { ASTUCE_MS } from "@/lib/multi/trappe";
-import { annonceDe, DUREE_MS } from "@/lib/signalements/annonce";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
+import { annonceDe, cleDAnnonce, DUREE_MS } from "@/lib/signalements/annonce";
 
 describe("l'annonce d'un signalement", () => {
   it("dit où la raison se donnera, et pas seulement que c'est pris", () => {
@@ -34,6 +35,16 @@ describe("l'annonce d'un signalement", () => {
     // « Tu es signalé » accorderait au masculin et ferait tomber
     // lib/a11y/inclusive.test.ts — c'est la question qui est signalée.
     assert.doesNotMatch(annonceDe("pose"), /\btu es\b/i);
+  });
+
+  it("se dit dans la langue du dictionnaire, avec la même promesse", () => {
+    const en = dictionnaire("en");
+    assert.match(annonceDe("pose", "partie", en), /reported/i);
+    assert.match(annonceDe("pose", "partie", en), /end of the game/i);
+    assert.doesNotMatch(annonceDe("pose", "recap", en), /end of the game/i);
+    assert.match(annonceDe("retire", "recap", en), /withdrawn/i);
+    assert.equal(cleDAnnonce("retire", "recap"), "retire");
+    assert.equal(cleDAnnonce("pose", "recap"), "recap");
   });
 
   it("part avant la question suivante", () => {

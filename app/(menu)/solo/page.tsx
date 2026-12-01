@@ -4,6 +4,7 @@ import { ViewTransition } from "react";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { CeQueTuRetiens } from "@/components/solo/ce-que-tu-retiens";
 import { SoloCreatePanel } from "@/components/solo/solo-create";
+import { traductions } from "@/lib/i18n/serveur";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
@@ -35,6 +36,7 @@ function teinteDeSeance(s: { finishedAt: Date | null; justes: number; repondues:
 export default async function SoloConfigPage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts garantit déjà une session
+  const t = await traductions();
 
   // Même règle qu'au duel : un compte de démonstration ne lit jamais le
   // corpus, pas même la liste des matières.
@@ -63,11 +65,9 @@ export default async function SoloConfigPage() {
           <CeQueTuRetiens retenues={retenues} />
 
           <div className="candy-card p-5">
-            <h2 className="mb-3 font-black">Tes dernières séances</h2>
+            <h2 className="mb-3 font-black">{t.solo.seances.titre}</h2>
             {seances.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                Rien encore. La première séance ouvre cette liste.
-              </p>
+              <p className="text-sm text-muted-foreground">{t.solo.seances.vide}</p>
             ) : (
               <ul className="flex flex-col">
                 {seances.map((s) => (
@@ -87,11 +87,9 @@ export default async function SoloConfigPage() {
                         style={{ background: teinteDeSeance(s) }}
                       />
                       <span className="flex min-w-0 flex-col">
-                        <span className="text-sm font-bold">
-                          {s.total} question{s.total > 1 ? "s" : ""}
-                        </span>
+                        <span className="text-sm font-bold">{t.solo.seances.questions(s.total)}</span>
                         <span className="text-xs text-muted-foreground">
-                          {s.finishedAt ? `${s.justes} sur ${s.repondues}` : "à reprendre"}
+                          {s.finishedAt ? t.solo.seances.resultat(s.justes, s.repondues) : t.solo.seances.aReprendre}
                         </span>
                       </span>
                       <span className="ml-auto shrink-0 font-mono text-xs text-muted-foreground">

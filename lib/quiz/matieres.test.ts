@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
+import { fr } from "@/lib/i18n/fr";
 import { libelleDesMatieres, matieresEnTheme, slugsDeMatieres } from "@/lib/quiz/matieres";
 import { matchesTheme } from "@/lib/quiz/queries";
 
@@ -51,19 +53,26 @@ describe("le tri des questions suit la liste", () => {
 
 describe("le libellé du sélecteur", () => {
   it("dit « toutes » quand rien n'est coché", () => {
-    assert.equal(libelleDesMatieres(null, nom), "Toutes les matières");
+    assert.equal(libelleDesMatieres(null, nom, fr), "Toutes les matières");
   });
 
   it("nomme une matière, en nomme deux", () => {
-    assert.equal(libelleDesMatieres("cg-histoire", nom), "Histoire");
-    assert.equal(libelleDesMatieres("cg-histoire,cg-sciences", nom), "Histoire et Sciences");
+    assert.equal(libelleDesMatieres("cg-histoire", nom, fr), "Histoire");
+    assert.equal(libelleDesMatieres("cg-histoire,cg-sciences", nom, fr), "Histoire et Sciences");
   });
 
   it("compte au-delà de deux, faute de place", () => {
-    assert.equal(libelleDesMatieres("a,b,c", nom), "3 matières");
+    assert.equal(libelleDesMatieres("a,b,c", nom, fr), "3 matières");
   });
 
   it("retombe sur le slug quand la matière n'a pas de nom connu", () => {
-    assert.equal(libelleDesMatieres("cg-inconnu", nom), "cg-inconnu");
+    assert.equal(libelleDesMatieres("cg-inconnu", nom, fr), "cg-inconnu");
+  });
+
+  it("se dit en anglais avec le dictionnaire anglais", () => {
+    const en = dictionnaire("en");
+    assert.equal(libelleDesMatieres(null, nom, en), "All subjects");
+    assert.equal(libelleDesMatieres("cg-histoire,cg-sciences", nom, en), "Histoire and Sciences");
+    assert.equal(libelleDesMatieres("a,b,c", nom, en), "3 subjects");
   });
 });

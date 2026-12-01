@@ -1,3 +1,5 @@
+import { type Dictionnaire, fr } from "@/lib/i18n/fr";
+
 /**
  * Ce que coûte de quitter une séance d'entraînement, dit dans la confirmation
  * « Quitter la partie ? » de la barre système.
@@ -10,7 +12,6 @@
  *
  * Pur, sans écran : importable d'un test.
  */
-export function departDeSeance(enQuestion: boolean): string {
-  const attente = "Ta séance reste ouverte : tu la reprendras depuis l'Entraînement";
-  return enQuestion ? `${attente}, mais la question en cours comptera sans réponse.` : `${attente}, à la question suivante.`;
+export function departDeSeance(enQuestion: boolean, t: Dictionnaire = fr): string {
+  return enQuestion ? t.solo.depart.enQuestion : t.solo.depart.entreQuestions;
 }

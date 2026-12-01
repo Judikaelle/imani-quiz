@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { timeAnnouncement } from "@/lib/a11y/announce";
 
 /**
@@ -20,9 +21,10 @@ import { timeAnnouncement } from "@/lib/a11y/announce";
  * 2026).
  */
 export function TimeAnnouncer({ actif, secondsLeft, saignee }: { actif: boolean; secondsLeft: number; saignee: boolean }) {
+  const t = useT();
   return (
     <div aria-live="polite" aria-atomic="true" className="sr-only">
-      {actif ? (timeAnnouncement(secondsLeft, { saignee }) ?? "") : ""}
+      {actif ? (timeAnnouncement(secondsLeft, { saignee }, t) ?? "") : ""}
     </div>
   );
 }

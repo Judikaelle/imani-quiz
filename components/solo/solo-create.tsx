@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { creerSeanceAction } from "@/app/solo/actions";
 import { Affiche, Ajustements, Tuile } from "@/components/quiz/affiche";
 import { Crans } from "@/components/quiz/crans";
-import { useLangue } from "@/components/i18n/fournisseur-de-langue";
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
 import { COULEURS_DES_MODES, PorteDeJeu } from "@/components/quiz/portes-de-jeu";
 import { nomDeMatiere } from "@/lib/i18n/matieres";
@@ -14,7 +14,7 @@ import { LECTURES, type LectureId, RYTHME_PAR_DEFAUT, TEMPS_DE_REPONSE, type Tem
 import { readRythmeSolo, writeRythmeSolo } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
 import { SOLO_QUESTION_COUNTS } from "@/lib/solo/format";
-import { phraseDeLEchec } from "@/lib/solo/echec-de-creation";
+import { type EchecDeCreation, phraseDeLEchec } from "@/lib/solo/echec-de-creation";
 import { AvisDEchec } from "@/components/ui/avis-d-echec";
 
 /**
@@ -33,6 +33,8 @@ import { AvisDEchec } from "@/components/ui/avis-d-echec";
  */
 export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const langue = useLangue();
+  const t = useT();
+  const c = t.solo.creer;
   const nomDeLaMatiere = (slug: string) => {
     const t = themes.find((x) => x.slug === slug);
     return t && nomDeMatiere(t.slug, t.name, langue);
@@ -42,7 +44,8 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   const rythme = useReglage(readRythmeSolo, RYTHME_PAR_DEFAUT);
   const lectureChoisie = LECTURES.find((l) => l.id === rythme.lecture) ?? LECTURES[0];
   const [theme, setTheme] = useState<string | null>(null);
-  const [erreur, setErreur] = useState<string | null>(null);
+  // Un code, mis en phrase à l'affichage : l'action serveur ne parle pas notre langue.
+  const [erreur, setErreur] = useState<EchecDeCreation | null>(null);
   const [enCours, demarrer] = useTransition();
 
   const commencer = () =>
@@ -66,48 +69,48 @@ export function SoloCreatePanel({ themes }: { themes: ThemeWithCount[] }) {
   return (
     <>
       <Affiche
-        titre="Entraînement"
-        accroche="En solo, à ton rythme, avec la correction après chaque question."
+        titre={c.titre}
+        accroche={c.accroche}
         teinte={COULEURS_DES_MODES.entrainement.teinte}
       >
         <PorteDeJeu
-          titre="Commencer une séance"
+          titre={c.commencer}
           // Un réglage absent qu'on explique, sous la porte : pas une note de
           // bas de page.
-          note={`Chaque question te laisse ${rythme.tempsDeReponse} secondes, une fois l’énoncé lu. La pause arrête le chrono.`}
-          resume={`${count} questions · ${rythme.tempsDeReponse} s · lecture ${lectureChoisie.label.toLowerCase()} · ${libelleDesMatieres(theme, nomDeLaMatiere)}`}
+          note={c.note(rythme.tempsDeReponse)}
+          resume={c.resume(count, rythme.tempsDeReponse, c.lectures[lectureChoisie.id].toLowerCase(), libelleDesMatieres(theme, nomDeLaMatiere, t))}
           {...COULEURS_DES_MODES.entrainement}
           principal
           enCours={enCours}
           onClick={commencer}
         />
-        <AvisDEchec texte={erreur} />
+        <AvisDEchec texte={erreur && c.refus[erreur]} />
       </Affiche>
 
-      <Ajustements titre="Ajuster la séance" colonnes={2}>
-        <Tuile nom="Questions" valeur={count} note="dans la séance">
-          <Crans value={count} options={SOLO_QUESTION_COUNTS} etiquette="Questions" onChange={setCount} />
+      <Ajustements titre={c.ajuster} colonnes={2}>
+        <Tuile nom={c.questions} valeur={count} note={c.dansLaSeance}>
+          <Crans value={count} options={SOLO_QUESTION_COUNTS} etiquette={c.questions} onChange={setCount} />
         </Tuile>
-        <Tuile nom="Temps de réponse" valeur={`${rythme.tempsDeReponse} s`} note="par question, après la lecture">
+        <Tuile nom={c.tempsDeReponse} valeur={c.secondes(rythme.tempsDeReponse)} note={c.parQuestion}>
           <Crans
             value={rythme.tempsDeReponse}
             options={TEMPS_DE_REPONSE}
-            label={(t) => `${t} s`}
-            etiquette="Temps de réponse"
-            onChange={(t: TempsDeReponse) => writeRythmeSolo({ ...readRythmeSolo(), tempsDeReponse: t })}
+            label={c.secondes}
+            etiquette={c.tempsDeReponse}
+            onChange={(s: TempsDeReponse) => writeRythmeSolo({ ...readRythmeSolo(), tempsDeReponse: s })}
           />
         </Tuile>
-        <Tuile nom="Lecture" valeur={lectureChoisie.label} note="la vitesse à laquelle l’énoncé s’écrit">
+        <Tuile nom={c.lecture} valeur={c.lectures[lectureChoisie.id]} note={c.vitesse}>
           <Crans
             value={rythme.lecture}
             options={LECTURES.map((l) => l.id)}
-            label={(l) => LECTURES.find((x) => x.id === l)?.label ?? String(l)}
-            etiquette="Lecture"
+            label={(l) => c.lectures[l]}
+            etiquette={c.lecture}
             onChange={(l: LectureId) => writeRythmeSolo({ ...readRythmeSolo(), lecture: l })}
           />
         </Tuile>
-        <Tuile nom="Matières">
-          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette="Matières" />
+        <Tuile nom={c.sujets}>
+          <MatieresPicker themes={themes} value={theme} onChange={setTheme} etiquette={c.sujets} />
         </Tuile>
       </Ajustements>
     </>

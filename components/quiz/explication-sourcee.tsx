@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { explicationSourcee } from "@/lib/quiz/explication";
 
@@ -16,6 +17,7 @@ import { explicationSourcee } from "@/lib/quiz/explication";
  * veut pouvoir aller vérifier. `max` borne le texte, jamais la source.
  */
 export function ExplicationSourcee({ texte, max }: { texte: string; max?: number }) {
+  const t = useT();
   const { texte: corps, source } = explicationSourcee(texte, max);
   return (
     <p className="text-sm leading-relaxed text-muted-foreground">
@@ -24,7 +26,7 @@ export function ExplicationSourcee({ texte, max }: { texte: string; max?: number
         <>
           {" "}
           <span className="whitespace-nowrap">
-            Source&nbsp;:{" "}
+            {t.quiz.source}{" "}
             <a
               href={source.url}
               target="_blank"

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { marqueDuVerdict } from "@/lib/a11y/marque-du-verdict";
 import { finDuChrono, teinteDuChrono } from "@/lib/apparence";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -54,6 +55,7 @@ import { melange } from "@/lib/quiz/melange";
  */
 export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   const router = useRouter();
+  const t = useT();
   const [etat, setEtat] = useState(initial);
   const [monPick, setMonPick] = useState<string | null>(null);
   const file = useRef<Promise<void>>(Promise.resolve());
@@ -68,9 +70,9 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   // si elle tourne encore, se perd (voir departDeSeance).
   const enQuestion = !etat.corrige;
   useEffect(() => {
-    setPartieEnCours(!etat.finie, departDeSeance(enQuestion));
+    setPartieEnCours(!etat.finie, departDeSeance(enQuestion, t));
     return () => setPartieEnCours(false);
-  }, [etat.finie, enQuestion]);
+  }, [etat.finie, enQuestion, t]);
 
   // La séance s'est refermée sur la dernière question : on va au bilan. Dans
   // un effet et non pendant le rendu — naviguer en plein rendu est un effet de
@@ -254,37 +256,40 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
       <AnnonceVivante
         texte={
           corrige
-            ? annonceDuVerdict({
-                correct: corrige.correct,
-                horsDelai: !!corrige.horsDelai,
-                gagne: corrige.points - corrige.saignee,
-                bonneReponse: corrige.bonneReponse,
-              })
+            ? annonceDuVerdict(
+                {
+                  correct: corrige.correct,
+                  horsDelai: !!corrige.horsDelai,
+                  gagne: corrige.points - corrige.saignee,
+                  bonneReponse: corrige.bonneReponse,
+                },
+                t,
+              )
             : etat.question
-              ? annonceDeQuestion({
-                  phase,
-                  numero: etat.currentIndex + 1,
-                  total: etat.total,
-                  enonce: etat.question.question,
-                  propositions: propositions.length ? propositions : null,
-                })
+              ? annonceDeQuestion(
+                  {
+                    phase,
+                    numero: etat.currentIndex + 1,
+                    total: etat.total,
+                    enonce: etat.question.question,
+                    propositions: propositions.length ? propositions : null,
+                  },
+                  t,
+                )
               : ""
         }
       />
 
       <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-2.5">
-          <span>
-            Question {etat.currentIndex + 1}/{etat.total}
-          </span>
+          <span>{t.solo.jeu.question(etat.currentIndex + 1, etat.total)}</span>
           {etat.question && phase !== "decompte" && (
             <BoutonSignaler questionId={etat.question.id} mode="solo" partieId={etat.id} />
           )}
         </span>
         <span className="flex items-center gap-3">
           <span>
-            <span className="font-black text-foreground">{etat.justes}</span> juste
-            {etat.justes > 1 ? "s" : ""}
+            <span className="font-black text-foreground">{etat.justes}</span> {t.solo.jeu.justes(etat.justes)}
           </span>
           {couches.pieces ? (
             <ScoreQuiSaigne points={etat.points} etat={saigneeVisible} />
@@ -293,7 +298,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
               <span className="font-black" style={{ color: "var(--candy-gold)" }}>
                 {etat.points}
               </span>{" "}
-              pts
+              {t.commun.pts}
             </span>
           )}
           {saigneeVisible && couches.badge && <BadgeDeSaignee etat={saigneeVisible} />}
@@ -305,13 +310,13 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
       <div className="relative mb-4">
         <div
           role="progressbar"
-          aria-label="Temps restant"
+          aria-label={t.commun.tempsRestant}
           aria-valuemin={0}
           aria-valuemax={etat.timerSeconds}
           aria-valuenow={restant}
           // Sans lui, le lecteur d'écran lisait le nombre nu — « 0 » pendant
           // toute la saignée, sur une question toujours ouverte.
-          aria-valuetext={texteDuChrono(restant, { saignee: true, engage: corrige !== null })}
+          aria-valuetext={texteDuChrono(restant, { saignee: true, engage: corrige !== null }, t)}
           className="h-4 w-full overflow-hidden rounded-full border-[3px] border-foreground/15"
           style={{ background: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
         >
@@ -352,7 +357,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
 
           {phase !== "reponse" ? (
             <p className="py-6 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-              Lecture de la question…
+              {t.quiz.lectureDeLaQuestion}
             </p>
           ) : (
             <div data-dans-la-vue="propositions" className="mb-5 grid gap-3 sm:grid-cols-2">
@@ -414,7 +419,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           {monPick !== null && !corrige && !horsGrace && (
             <div data-dans-la-vue="certitude" className="ui-arrivee candy-panel mb-4 p-4">
               <p className="mb-1 text-sm font-medium">
-                {tempsEcoule ? "Le temps imparti est passé." : "Tu peux encore changer d'avis."}
+                {tempsEcoule ? t.solo.jeu.tempsPasse : t.solo.jeu.changerDAvis}
               </p>
               {/* La saignée chiffrée pendant qu'elle court, comme en duel :
                   découverte à la correction, elle arrivait trop tard pour en
@@ -423,9 +428,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                 className={`mb-3 text-xs ${tempsEcoule ? "font-black" : "text-muted-foreground"}`}
                 style={tempsEcoule ? { color: "var(--candy-lose-texte)" } : undefined}
               >
-                {tempsEcoule
-                  ? `Chaque seconde coûte maintenant : −${saignee} pt${saignee > 1 ? "s" : ""} pour l'instant.`
-                  : "Quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide — et qui déclenche la correction."}
+                {tempsEcoule ? t.quiz.chaqueSecondeCoute(saignee) : t.solo.jeu.confiance}
               </p>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 {CONFIDENCE_OPTIONS.map((opt, i) => (
@@ -453,7 +456,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
                   >
                     <span className="text-3xl leading-none">{opt.emoji}</span>
                     <span className="text-center text-[calc(0.7rem*var(--echelle-texte,1))] font-extrabold leading-tight sm:text-xs">
-                      {opt.label}
+                      {t.commun.certitudes[opt.value]}
                     </span>
                   </button>
                 ))}
@@ -463,9 +466,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
 
           {tempsEcoule && monPick === null && !corrige && (
             <p className="mb-4 text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
-              {horsGrace
-                ? "Temps écoulé — la question se referme."
-                : `Temps écoulé, mais la question reste ouverte — chaque seconde coûte : −${saignee} pt${saignee > 1 ? "s" : ""} pour l'instant.`}
+              {horsGrace ? t.solo.jeu.referme : t.quiz.tempsEcouleOuverte(saignee)}
             </p>
           )}
 
@@ -493,6 +494,7 @@ function Corrige({
   etat: EtatSolo;
   agir: (geste: () => Promise<EtatSolo | null>, son?: DuelSound) => Promise<void>;
 }) {
+  const t = useT();
   const gagne = corrige.points - corrige.saignee;
   const dernier = etat.currentIndex + 1 >= etat.total;
 
@@ -523,15 +525,15 @@ function Corrige({
           className="candy-title text-3xl"
           style={{ color: corrige.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}
         >
-          {corrige.correct ? "Juste" : corrige.horsDelai ? "Trop tard" : "Raté"}
+          {corrige.correct ? t.quiz.verdict.juste : corrige.horsDelai ? t.quiz.verdict.tropTard : t.quiz.verdict.rate}
         </p>
         <p className="text-lg font-black tabular-nums" style={{ color: "var(--candy-gold)" }}>
           {gagne >= 0 ? "+" : "−"}
-          {Math.abs(gagne)} pts
+          {Math.abs(gagne)} {t.commun.pts}
         </p>
         {!corrige.correct && (
           <p className="text-sm text-muted-foreground">
-            La bonne réponse : <span className="font-black text-foreground">{corrige.bonneReponse}</span>
+            {t.quiz.laBonneReponse} <span className="font-black text-foreground">{corrige.bonneReponse}</span>
           </p>
         )}
       </div>
@@ -542,7 +544,7 @@ function Corrige({
           style={{ borderColor: "var(--candy-gold)", background: "color-mix(in srgb, var(--candy-gold) 12%, transparent)" }}
         >
           <p className="mb-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em]" style={{ color: "var(--candy-gold)" }}>
-            Pour t&apos;en souvenir
+            {t.solo.jeu.astuce}
           </p>
           <p className="text-sm leading-relaxed">
             <AstuceEnValeur texte={corrige.astuce} />
@@ -552,7 +554,7 @@ function Corrige({
 
       {corrige.notePourMaReponse && (
         <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
-          <span className="font-black text-foreground">Pourquoi c&apos;était faux : </span>
+          <span className="font-black text-foreground">{t.solo.jeu.pourquoiFaux}</span>
           {corrige.notePourMaReponse}
         </p>
       )}
@@ -572,7 +574,7 @@ function Corrige({
           className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)]"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >
-          {dernier ? "Voir le bilan" : "Question suivante ›"}
+          {dernier ? t.solo.jeu.voirLeBilan : t.solo.jeu.suivante}
         </button>
         {/* LA PAUSE, ET NON PLUS « ARRÊTER LÀ ». Le lien menait au bilan
             sans refermer la séance : il annonçait « Séance terminée », montrait
@@ -585,10 +587,10 @@ function Corrige({
           <Link
             href="/solo"
             transitionTypes={[NAV_BACK]}
-            title="La séance t'attend dans l'Entraînement, « à reprendre » à la question suivante."
+            title={t.solo.jeu.pauseTitre}
             className="candy-btn flex items-center gap-2 bg-card px-5 py-2.5 text-sm"
           >
-            <span aria-hidden="true">⏸</span> Pause
+            <span aria-hidden="true">⏸</span> {t.solo.jeu.pause}
           </Link>
         )}
       </div>

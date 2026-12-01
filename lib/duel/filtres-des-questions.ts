@@ -8,14 +8,10 @@ import { CONFIDENCE_RANK } from "@/lib/quiz/confidence";
  * `?filtre=` de l'adresse avec cette liste, et un module client n'exporte côté
  * serveur que des références — la liste y était introuvable, et l'onglet
  * cassait.
+ *
+ * Leur nom se lit dans le dictionnaire (`t.collection.questions.filtres`).
  */
-export const FILTRES_DES_QUESTIONS = [
-  { id: "toutes", label: "Toutes" },
-  { id: "ratees", label: "Mes erreurs" },
-  { id: "a-revoir", label: "À revoir" },
-  { id: "repetees", label: "Répétées" },
-  { id: "assurees", label: "Annoncées haut" },
-] as const;
+export const FILTRES_DES_QUESTIONS = [{ id: "toutes" }, { id: "ratees" }, { id: "a-revoir" }, { id: "repetees" }, { id: "assurees" }] as const;
 
 export type FiltreDesQuestions = (typeof FILTRES_DES_QUESTIONS)[number]["id"];
 

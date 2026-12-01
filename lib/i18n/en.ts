@@ -1,3 +1,9 @@
+import { pluriel } from "./pluriel";
+import { multi as multiEn } from "./en/multi";
+import { royale as royaleEn } from "./en/royale";
+import { options as optionsEn } from "./en/options";
+import { pages as pagesEn } from "./en/pages";
+import { collection as collectionEn } from "./en/collection";
 import type { Traduction } from "./types";
 
 export const en: Traduction = {
@@ -5,6 +11,16 @@ export const en: Traduction = {
     chargement: "Loading",
     fermer: "Close",
     retourAuMenu: "Back to menu",
+    valider: "Confirm",
+    tempsRestant: "Time left",
+    pts: "pts",
+    certitudes: {
+      low: "Guessing",
+      unsure: "Not really",
+      medium: "So-so",
+      high: "Pretty sure",
+      certain: "Eyes closed",
+    },
   },
   matieres: {
     "cg-anthropologie": "Anthropology",
@@ -64,8 +80,11 @@ export const en: Traduction = {
   },
   menu: {
     bienvenue: (pseudo: string) => `Welcome, ${pseudo}`,
+    nomCourt: "Tricky",
+    version: (v: string) => `v${v}`,
     etiquette: "Main menu",
     entrees: {
+      debug: "Debug",
       jouer: "Play",
       historique: "History",
       options: "Options",
@@ -82,6 +101,7 @@ export const en: Traduction = {
       multi: "Multiplayer",
       multiDe: "2 to 8",
       royaleJusqua: (n: number) => `up to ${n}`,
+      royale: "Battle Royale",
       solo: "Practice",
       soloAside: "solo, at your own pace",
     },
@@ -92,12 +112,18 @@ export const en: Traduction = {
       complete: "This table is full.",
       introuvable: "Code not found, or the game has already started.",
       aide: "Quick game, Playoffs or Battle Royale: the code is all you need.",
+      modeleDeCode: "XXXXX",
     },
   },
   nav: {
     titres: {
       accueil: "Main menu",
       jouer: "Play",
+      royale: "Battle Royale",
+      album: "Album",
+      options: "Options",
+      debug: "Debug",
+      ailleurs: "Tricky Quiz",
       multi: "Multiplayer",
       matchMulti: "Multiplayer Playoffs",
       historique: "History",
@@ -114,6 +140,7 @@ export const en: Traduction = {
       bilan: "Session summary",
     },
     destinations: {
+      menu: "Menu",
       jouer: "Play",
       historique: "History",
       solo: "Practice",
@@ -125,6 +152,7 @@ export const en: Traduction = {
     allerAuMenu: "Go to the main menu",
     retourTitre: (ecran: string) => `Back — ${ecran}`,
     retourAria: (ecran: string) => `Back to ${ecran}`,
+    options: "Options",
     reglages: "Settings",
     couperLeSon: "Mute",
     retablirLeSon: "Unmute",
@@ -140,6 +168,9 @@ export const en: Traduction = {
     continuer: "Keep playing",
   },
   pause: {
+    options: "Options",
+    pause: "Pause",
+    menu: "Menu",
     retour: "‹ Back",
     fermerLesOptions: "Close options",
     reprendre: "Resume",
@@ -156,6 +187,10 @@ export const en: Traduction = {
     serveur: "The server is having trouble — retrying…",
     connexion: "Connection lost — retrying…",
   },
+  signature: {
+    studio: "La singerie grecque",
+    version: (v: string) => `· v${v}`,
+  },
   erreur: {
     surtitre: "Oops",
     titre: "Something broke",
@@ -167,4 +202,224 @@ export const en: Traduction = {
     recharger: "Reload",
     introuvable: "This address leads nowhere. It may have existed once, or is closed to you.",
   },
+  quiz: {
+    question: "Question",
+    lectureDeLaQuestion: "Reading the question…",
+    reponsesArrivent: "Answers coming…",
+    taReponse: "Your answer…",
+    horsJeu: "You're out: you watch the rest, without answering.",
+    chaqueSecondeCoute: (pertes: number) =>
+      `Every second costs now: −${pluriel("en", pertes, { one: "# pt", other: "# pts" })} so far.`,
+    tempsEcouleOuverte: (pertes: number) =>
+      `Time's up, but the question stays open — every second costs: −${pluriel("en", pertes, { one: "# pt", other: "# pts" })} so far.`,
+    verdict: { juste: "Right", tropTard: "Too late", rate: "Wrong" },
+    laBonneReponse: "The right answer:",
+    source: "Source:",
+    porteEnCours: "Getting ready…",
+    choixDeMatieres: {
+      titre: "Subjects",
+      toutes: "All subjects",
+      toutesCourt: "All",
+      nomAccessible: (etiquette: string, libelle: string) => `${etiquette}: ${libelle}`,
+      et: (a: string, b: string) => `${a} and ${b}`,
+      nombre: (n: number) => pluriel("en", n, { one: "# subject", other: "# subjects" }),
+    },
+    rythme: {
+      titre: "Reveal pace",
+      aide: "The duel spotlight, in the test bench and in this preview.",
+      tempos: { pose: "Relaxed", normal: "Normal", rapide: "Fast" },
+    },
+    saignee: {
+      ouverte: "Question open",
+      fermee: "question closed",
+      plusRienAPerdre: "nothing left to lose",
+      prochain: (n: number) => `next: −${n}`,
+      pointsPerdus: (n: number) => pluriel("en", n, { one: "# point lost", other: "# points lost" }),
+    },
+    codeDuSalon: {
+      partage: "Share this code:",
+      lienCopie: "Link copied",
+      copierLeLien: "Copy invite link",
+      afficher: "Show code",
+      masquer: "Hide code for streaming",
+      lienCopieFait: "Invite link copied!",
+      masqueConseil: "Hidden for streaming — the link still copies.",
+      streamConseil: "Streaming? Hide it with the eye.",
+    },
+  },
+  annonces: {
+    secondes: (n: number) => pluriel("en", n, { one: "# second.", other: "# seconds." }),
+    tempsEcoule: "Time's up.",
+    finAvecSaignee: "Time's up, but the question stays open: every second costs points.",
+    chronoEngage: "Answer locked in",
+    chronoSecondes: (n: number) => pluriel("en", n, { one: "# second", other: "# seconds" }),
+    chronoEcouleOuvert: "Time's up, the question stays open",
+    chronoEcoule: "Time's up",
+    question: (numero: number, enonce: string) => `Question ${numero}. ${enonce}`,
+    questionSurTotal: (numero: number, total: number, enonce: string) => `Question ${numero} of ${total}. ${enonce}`,
+    ecrisTaReponse: "The timer starts: write your answer.",
+    propositions: (liste: string) => `The timer starts. Choices: ${liste}.`,
+    gagne: (n: number) => `plus ${pluriel("en", n, { one: "# point", other: "# points" })}`,
+    perdu: (n: number) => `minus ${pluriel("en", n, { one: "# point", other: "# points" })}`,
+    laBonneReponse: (reponse: string) => `The right answer: ${reponse}.`,
+  },
+  solo: {
+    seances: {
+      titre: "Your latest sessions",
+      vide: "Nothing yet. Your first session starts this list.",
+      questions: (n: number) => pluriel("en", n, { one: "# question", other: "# questions" }),
+      resultat: (justes: number, repondues: number) => `${justes} of ${repondues}`,
+      aReprendre: "to resume",
+    },
+    creer: {
+      secondes: (s: number) => `${s} s`,
+      titre: "Practice",
+      accroche: "Solo, at your own pace, with the correction after every question.",
+      commencer: "Start a session",
+      note: (secondes: number) =>
+        `Every question gives you ${secondes} seconds, once the statement is read. Pausing stops the timer.`,
+      resume: (n: number, secondes: number, lecture: string, matieres: string) =>
+        `${pluriel("en", n, { one: "# question", other: "# questions" })} · ${secondes} s · ${lecture} reading · ${matieres}`,
+      ajuster: "Adjust the session",
+      questions: "Questions",
+      dansLaSeance: "in the session",
+      tempsDeReponse: "Answer time",
+      parQuestion: "per question, after reading",
+      lecture: "Reading",
+      vitesse: "how fast the statement is typed out",
+      lectures: { 100: "Normal", 150: "Relaxed", 200: "Slow" },
+      sujets: "Subjects",
+      refus: {
+        "seance-vide": "No questions available for these subjects — try another setting.",
+        "session-expiree": "Your session has expired — log in again to start a session.",
+        "trop-de-creations": "A lot of games were created from here in a short time — try again in an hour.",
+        panne: "The session couldn't start: the connection or the server dropped. Try again in a moment.",
+      },
+    },
+    retenu: {
+      titre: "What you retain",
+      vide: "Nothing to say yet. This block compares each question with the time before: it needs a second encounter to have an opinion.",
+      rencontrees: (n: number) =>
+        `Out of ${pluriel("en", n, { one: "# question met", other: "# questions met" })}, in duels as in practice.`,
+      familles: {
+        acquises: { nom: "learned", quoi: "Missed once, right last time." },
+        resistent: { nom: "resisting", quoi: "Wrong the last time." },
+        sues: { nom: "known", quoi: "Right every time — you knew them." },
+      },
+      aucuneRevue:
+        "No question has come back yet: until a question has come up a second time, nobody can say whether it sticks.",
+      revues: (n: number) =>
+        `${pluriel("en", n, { one: "# question has come back", other: "# questions have come back" })} at least twice — that's what “retaining” means.`,
+      rattrape: (n: number) => `You caught up on ${n}.`,
+      reprendre: (n: number) => `Retry the ${n} that resist →`,
+    },
+    bilan: {
+      termine: "Session over",
+      enMoyenne: (secondes: string) => `${secondes} s on average`,
+      points: "points",
+      surTotal: (n: number) => `of ${n}`,
+      meilleureSerie: "best streak",
+      parQuestion: "Question by question",
+      taReponse: (choix: string) => `Your answer: “${choix}” — `,
+      sansReponse: "No answer — ",
+      laBonne: "the right one:",
+      autreSeance: "Another session",
+      revoirErreurs: "Review my mistakes",
+    },
+    jeu: {
+      question: (numero: number, total: number) => `Question ${numero}/${total}`,
+      justes: () => "right",
+      tempsPasse: "The allotted time is up.",
+      changerDAvis: "You can still change your mind.",
+      confiance:
+        "How confident are you in your answer? This choice is what confirms it — and triggers the correction.",
+      referme: "Time's up — the question is closing.",
+      astuce: "To remember it",
+      pourquoiFaux: "Why it was wrong: ",
+      voirLeBilan: "See the summary",
+      suivante: "Next question ›",
+      pause: "Pause",
+      pauseTitre: "The session waits for you in Practice, “to resume” at the next question.",
+    },
+    depart: {
+      enQuestion:
+        "Your session stays open: you'll resume it from Practice, but the current question will count as unanswered.",
+      entreQuestions: "Your session stays open: you'll resume it from Practice, at the next question.",
+    },
+  },
+  signalement: {
+    signaler: "Report",
+    signalee: "Reported",
+    ariaSignalee: "Question reported — click to undo",
+    ariaSignaler: "Report this question",
+    titreSignalee: "Reported: you can say why at the end of the game.",
+    titreSignaler: "Report this question — a mistake, an ambiguity, a typo",
+    annonces: {
+      retire: "Report withdrawn.",
+      partie: "🚩 Question reported — you'll say why at the end of the game.",
+      recap: "🚩 Question reported — say why in the reports window.",
+    },
+    titreDeLaListe: (n: number) => `🚩 Your reports (${n})`,
+    merci: "Thanks! The team has it.",
+    invite: "Tell us what's wrong: we review every reported question.",
+    inviteLongue:
+      "Tell us what's wrong: we review every reported question. Leaving it empty is fine — we'll at least know which one got in the way.",
+    motifsAria: "Reasons",
+    motifs: {
+      fausse: "The answer is wrong",
+      ambigue: "The question is ambiguous",
+      faute: "There is a typo",
+      plusieurs: "Several answers fit",
+      blessant: "The content is hurtful or stereotyped",
+    },
+    pourquoiAria: (enonce: string) => `Why report: ${enonce}`,
+    pourquoi: "Why? If the answer is wrong, which one is right?",
+    envoyer: "Send",
+    envoi: "Sending…",
+    plusTard: "Later",
+  },
+  bilan: {
+    toutesMatieres: "All subjects",
+    plusieursMatieres: "Several subjects",
+    pointsParQuestion: "Points per question",
+    surQuestions: (n: number) =>
+      `over ${pluriel("en", n, { one: "# question played", other: "# questions played" })}`,
+    tendance: "over your last ten games",
+    tendanceContre: "against the ten before",
+    ventilation: {
+      titre: "Where your points come from",
+      intro:
+        "All games combined. The scoring seen from afar: what your bets really earn you, and what hesitation takes back.",
+      base: "base",
+      bonnesReponses: "right answers",
+      annonces: "bets",
+      vitesse: "speed",
+      series: "streaks",
+      tempsPerdu: "time lost",
+      total: "total",
+    },
+    parMatiere: {
+      titre: "What each subject earns",
+      intro:
+        "Per question, not per game: it's the only way to compare a subject played twice with one played thirty times.",
+      laPlusCouteuse: "The costliest:",
+      aLaQuestion: (valeur: string, n: number) =>
+        `, at ${valeur} ${pluriel("en", n, { one: "point", other: "points" }, { minimumFractionDigits: 1 })} a question`,
+      annoncesPerdent: (n: number) =>
+        ` — and your bets lose ${pluriel("en", n, { one: "# point", other: "# points" })} there.`,
+    },
+    calibration: {
+      titre: "What you bet, subject by subject",
+      intro:
+        "The share of right answers behind each confidence level. It's the cross-check the overall calibration doesn't show: you can be right on average and overreach badly on a single subject.",
+      matiere: "subject",
+      surTotal: (justes: number, total: number) => `${justes} of ${total}`,
+      pourcent: (n: number) => `${n}%`,
+    },
+  },
+  multi: multiEn,
+  royale: royaleEn,
+  options: optionsEn,
+  pages: pagesEn,
+  collection: collectionEn,
 };

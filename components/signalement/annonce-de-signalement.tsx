@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { annonceDe, DUREE_MS, type Geste, type Lieu } from "@/lib/signalements/annonce";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
+import { cleDAnnonce, DUREE_MS, type Geste, type Lieu } from "@/lib/signalements/annonce";
 import { EVENEMENT_SIGNALEMENTS } from "@/components/signalement/use-mes-signalements";
 
 /**
@@ -18,6 +19,7 @@ import { EVENEMENT_SIGNALEMENTS } from "@/components/signalement/use-mes-signale
  * couper la question.
  */
 export function AnnonceDeSignalement() {
+  const t = useT();
   const [annonce, setAnnonce] = useState<{ geste: Geste; ou: Lieu } | null>(null);
   const minuteur = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -59,7 +61,7 @@ export function AnnonceDeSignalement() {
             color: "var(--foreground)",
           }}
         >
-          {annonceDe(annonce.geste, annonce.ou)}
+          {t.signalement.annonces[cleDAnnonce(annonce.geste, annonce.ou)]}
         </p>
       )}
     </div>

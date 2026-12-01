@@ -7,6 +7,8 @@ import { DEMO_QUESTIONS } from "@/lib/duel/demo-questions";
 import { creerPartie, rejoindrePartie } from "@/lib/multi/salle";
 import { creerSeance } from "@/lib/solo/queries";
 import { useTestDb } from "@/lib/test-support/db";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
+import { fr } from "@/lib/i18n/fr";
 import { avecMotif, lienDeTicket, MOTIFS, normaliserRaison, RAISON_MAX, SIGNALEMENTS_PAR_JOUR } from "./regles";
 
 /**
@@ -63,7 +65,20 @@ describe("les motifs en un clic", () => {
     // Ajouté le 27 novembre 2026 : on ne pouvait signaler qu'une erreur de
     // fond ou de forme, et une question qui blesse ou caricature n'avait pas
     // de mot pour le dire.
-    assert.ok(MOTIFS.some((m) => /blessant/i.test(m) && /stéréotypé/i.test(m)), MOTIFS.join(" · "));
+    assert.ok(MOTIFS.includes("blessant"), MOTIFS.join(" · "));
+    assert.match(fr.signalement.motifs.blessant, /blessant/);
+    assert.match(fr.signalement.motifs.blessant, /stéréotypé/);
+  });
+
+  it("ont une phrase dans chaque langue, et la raison reçoit la phrase affichée", () => {
+    // Les motifs sont des codes : c'est l'écran qui les met en phrase, et la
+    // phrase choisie entre dans la raison que le joueur lit puis envoie.
+    for (const langue of ["fr", "en"] as const) {
+      const t = dictionnaire(langue);
+      for (const m of MOTIFS) assert.ok(t.signalement.motifs[m], `${langue} : ${m}`);
+    }
+    assert.notEqual(dictionnaire("en").signalement.motifs.fausse, fr.signalement.motifs.fausse);
+    assert.equal(avecMotif("", dictionnaire("en").signalement.motifs.faute), "There is a typo. ");
   });
 });
 
