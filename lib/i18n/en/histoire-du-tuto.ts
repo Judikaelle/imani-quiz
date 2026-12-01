@@ -2,8 +2,8 @@
  * The scoring tutorial's story, in English — see lib/i18n/fr/histoire-du-tuto.ts.
  *
  * HTML fragments, with the bold and the colours (`o`, `v`, `r`, `tt-o`…) part
- * of the sentence. The illustration questions stay in French, like every
- * question for now.
+ * of the sentence. The illustration questions follow the language, like the
+ * Options preview question: they are part of the lesson, not the corpus.
  */
 import type { Traduction } from "../types";
 
@@ -30,7 +30,7 @@ export const histoireDuTuto: NonNullable<NonNullable<Traduction["multi"]>["tuto"
     suite: `Want to understand <b>how the points are worked out, in detail</b>? <span class="o">It's right over here!</span>`,
   },
   repondre: {
-    enonce: "Quelle est la capitale de l'Australie ?",
+    enonce: "What is the capital of Australia?",
     choix: ["Sydney", "Canberra", "Melbourne", "Perth"],
     morale: (base: number) => `<b>Answering = ${base} points.</b><span>Right or wrong. It's your starting capital for the question.</span>`,
     tesPoints: "Your points",
@@ -60,7 +60,7 @@ export const histoireDuTuto: NonNullable<NonNullable<Traduction["multi"]>["tuto"
       `${emoji} ${label}: <span class="v">${siJuste}</span> if it's right, <span class="${classeFaux}">${siFaux}</span> if it's wrong.`,
   },
   yeuxFermes: {
-    enonce: "Combien de cœurs a une pieuvre ?",
+    enonce: "How many hearts does an octopus have?",
     choix: ["1", "2", "3", "8"],
     lea: "Léa",
     morale: (emojiMoyen: string, labelMoyen: string, gardes: number, emojiYeux: string) =>
@@ -128,7 +128,7 @@ export const histoireDuTuto: NonNullable<NonNullable<Traduction["multi"]>["tuto"
     regle: `You need <b>at least two right answers</b>, and only one fastest. In a perfect tie, nobody gets it.`,
   },
   temps: {
-    enonce: "Combien de pattes a une araignée ?",
+    enonce: "How many legs does a spider have?",
     choix: ["6", "8", "10", "12"],
     tonScore: "Your score",
     chrono: "The clock is ticking. It runs <b>until you give your confidence</b>.",

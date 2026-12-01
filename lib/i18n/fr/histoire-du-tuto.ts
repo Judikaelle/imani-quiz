@@ -8,8 +8,8 @@
  * paramètre : aucun nombre n'est écrit ici.
  *
  * Les questions d'illustration (capitale de l'Australie, pieuvre, araignée)
- * restent en français dans les deux langues : ce sont des questions, et les
- * questions ne se traduisent pas encore.
+ * suivent la langue, comme la question d'aperçu des Options : elles font
+ * partie de la leçon, pas du corpus (décision de Pierre, 1er décembre 2026).
  */
 export const histoireDuTuto = {
   /** Le nom de l'avatar de qui lit, sous sa figure (lecteurs d'écran). */

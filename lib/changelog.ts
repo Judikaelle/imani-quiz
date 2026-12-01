@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.90.3",
+    date: "2026-12-01",
+    heure: "14:45",
+    pousseur: "Pierre",
+    title: "Les questions du tuto suivent la langue",
+    entries: [
+      {
+        kind: "changement",
+        text: "**En anglais, le tuto des points pose ses questions en anglais**&nbsp;: la capitale de l’Australie, les cœurs de la pieuvre et les pattes de l’araignée, comme la question d’aperçu des Options. Elles font partie de la leçon, pas des questions du jeu, qui restent en français pour l’instant.",
+      },
+    ],
+  },
+  {
     version: "0.90.2",
     date: "2026-12-01",
     heure: "10:55",
