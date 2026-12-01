@@ -1,7 +1,7 @@
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { soloAnswer, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
-import { DUEL_TIMER_SECONDS, nextWholeSecond, propositionRecevable } from "@/lib/duel/chrono";
+import { DUEL_TIMER_SECONDS, nextWholeSecond, propositionRecevable, tempsRetenu } from "@/lib/duel/chrono";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
 import { isDemoUsername } from "@/lib/auth/demo";
@@ -285,11 +285,8 @@ export async function repondreSolo(
     .run();
 }
 
-/** Le temps annoncé par le navigateur, borné par ce que le serveur a vu. */
-function borne(annonceMs: number | undefined, serveurMs: number): number {
-  if (annonceMs === undefined || !Number.isFinite(annonceMs)) return Math.max(0, serveurMs);
-  return Math.max(0, Math.min(Math.round(annonceMs), serveurMs));
-}
+/** Le temps annoncé par le navigateur, borné par ce que le serveur a vu — la règle de tous les modes. */
+const borne = tempsRetenu;
 
 /**
  * Engage la réponse. C'est ce geste qui ferme la question et déclenche la
@@ -467,11 +464,22 @@ export async function recapSeance(id: string, username: string): Promise<RecapSo
     (qid) => questionTimerSeconds(questions.get(qid) ?? null, seance) * 1000,
   );
 
+  // En pleine séance, le récap ne corrige que ce qui est réglé : les questions
+  // passées, et celle à l'écran une fois sa certitude annoncée. Il s'ouvrait
+  // avant la fin et donnait toutes les réponses (audit du 1er décembre 2026).
+  const enCours = seance.questionIds[seance.currentIndex];
+  const reglees = seance.finishedAt
+    ? seance.questionIds
+    : seance.questionIds.slice(
+        0,
+        seance.currentIndex + (reponses.some((r) => r.questionId === enCours && r.confidence !== null) ? 1 : 0),
+      );
+
   return {
     ...bilan,
     total: seance.questionIds.length,
     theme: seance.theme,
-    lignes: seance.questionIds.flatMap((qid) => {
+    lignes: reglees.flatMap((qid) => {
       const question = questions.get(qid);
       if (!question) return [];
       const r = reponses.find((x) => x.questionId === qid);

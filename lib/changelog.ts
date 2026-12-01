@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.2",
+    date: "2026-12-01",
+    heure: "23:00",
+    pousseur: "Pierre",
+    title: "L’audit de sécurité, suite",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le récap et l’Historique ne donnent plus les réponses d’une séance en cours**&nbsp;: le récap d’un entraînement s’ouvrait avant la fin et corrigeait toutes les questions, à venir comprises&nbsp;; il ne montre plus que celles déjà réglées. Et l’Historique ne dit plus juste ou faux d’une proposition touchée tant que la certitude n’est pas annoncée.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le temps de réponse ne se triche plus**&nbsp;: le temps qu’annonce le navigateur reste cru, mais pas plus de deux secondes en avance sur ce que le serveur a vu — une annonce à zéro forgée à la main gagnait le point de la plus vive, effaçait la saignée et départageait le classement. En Multijoueur classique, une réponse ou une certitude datée d’avant l’apparition des propositions est refusée, comme en Battle Royale, et une certitude posée après la grâce aussi.",
+      },
+    ],
+  },
+  {
     version: "0.91.1",
     date: "2026-12-01",
     heure: "22:10",

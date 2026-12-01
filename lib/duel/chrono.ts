@@ -80,6 +80,15 @@ export function nextWholeSecond(atMs: number = Date.now()): Date {
 
 
 /**
+ * De combien une annonce peut devancer ce que le serveur a vu.
+ *
+ * L'écart honnête, c'est le sondage (une seconde au plus avant que la question
+ * n'apparaisse) et l'aller-retour réseau. Deux secondes couvrent une connexion
+ * lente ; au-delà, l'annonce ne s'explique plus que par une requête forgée.
+ */
+export const ECART_D_ANNONCE_MAX_MS = 2_000;
+
+/**
  * Retient le temps annoncé par le navigateur, borné par ce que le serveur a vu.
  *
  * Le chronométrage était entièrement côté serveur : chaque joueur payait alors
@@ -89,12 +98,13 @@ export function nextWholeSecond(atMs: number = Date.now()): Date {
  *
  * On lui fait donc confiance, mais pas les yeux fermés : le temps retenu ne
  * peut pas être postérieur à l'instant où le serveur a reçu l'appel — une
- * requête ne voyage pas dans le temps — ni négatif. Ce qui reste possible,
- * c'est qu'un appel fabriqué à la main annonce zéro : le compromis est assumé,
- * et il ne porte que sur le chronomètre. La justesse de la réponse, elle, se
- * juge en base et ne se déclare pas.
+ * requête ne voyage pas dans le temps —, ni antérieur de plus de
+ * ECART_D_ANNONCE_MAX_MS, ni négatif. Une annonce à zéro forgée à la main
+ * passait jusqu'au 1er décembre 2026 : elle décidait le point de vitesse, la
+ * saignée et le départage, pas seulement le chronomètre affiché. La justesse
+ * de la réponse, elle, se juge en base et ne se déclare pas.
  */
 export function tempsRetenu(annonceMs: number | undefined, serveurMs: number): number {
   if (annonceMs === undefined || !Number.isFinite(annonceMs)) return Math.max(0, serveurMs);
-  return Math.max(0, Math.min(Math.round(annonceMs), serveurMs));
+  return Math.max(0, serveurMs - ECART_D_ANNONCE_MAX_MS, Math.min(Math.round(annonceMs), serveurMs));
 }

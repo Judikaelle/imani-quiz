@@ -92,22 +92,19 @@ export async function repondreMulti(
   if (p.modeDeJeu === "royale" ? questionCloseRoyale(elapsedMs, limitMs) : !propositionRecevable(elapsedMs, limitMs)) {
     return false;
   }
-  // LA ROYALE REFUSE TOUT ÉCOULÉ NÉGATIF, et elle seule.
+  // AUCUN MODE N'ACCEPTE UN ÉCOULÉ NÉGATIF.
   //
-  // Un écoulé négatif est une convention assumée du dépôt, héritée du duel :
-  // un clic pendant le « 3, 2, 1 »
-  // est juste une réponse très rapide, parce que les propositions sont à
-  // l'écran pendant le décompte. En royale elles n'y sont pas : ce temps-là
-  // réserve le passage vers la question suivante (1,6 s) puis la lecture de
-  // l'énoncé, et la charge de résolution met cet énoncé entre les
-  // mains des cinquante clients dès le début de cette fenêtre. Il n'y a donc
-  // aucun clic légitime à protéger, et une requête forgée répondrait juste, à
-  // zéro milliseconde, à une question que personne ne voit encore — pour une
-  // vie.
+  // Le classique l'acceptait, par une convention héritée du duel : un clic
+  // pendant le « 3, 2, 1 » passait pour une réponse très rapide, parce que les
+  // propositions étaient à l'écran pendant le décompte. Elles n'y sont plus
+  // depuis le temps de lecture (lib/duel/lecture.ts) : elles n'apparaissent
+  // qu'à zéro. Il n'y a donc aucun clic légitime à protéger, et une requête
+  // forgée répondait au temps 0 — le point de vitesse à chaque question
+  // (audit du 1er décembre 2026). La royale le refusait déjà, pour une vie.
   //
   // Sans tolérance de dérive d'horloge, et c'est volontaire : le temps retenu
   // est celui du serveur (voir tempsRetenu), qui est l'autorité.
-  if (p.modeDeJeu === "royale" && elapsedMs < 0) return false;
+  if (elapsedMs < 0) return false;
 
   const correct =
     question.mode === "qcm" ? choice === question.answer : answerMatches(choice, question.answer, question.acceptedAnswers);
@@ -159,11 +156,15 @@ export async function miserMulti(
   if (!moi || moi.abandonne) return;
   if (p.modeDeJeu === "royale" && estElimine(moi)) return;
   const elapsedMs = p.questionStartedAt ? Date.now() - p.questionStartedAt.getTime() : null;
-  // La même garde que repondreMulti, et pour la même raison : en royale, un
-  // geste daté d'avant l'affichage porte sur une question que personne ne voit.
-  // Le mode ne mise aucune certitude — c'est bien pourquoi ses questions ferment
-  // au chrono — mais cette adresse existe et s'appelle à la main.
-  if (p.modeDeJeu === "royale" && elapsedMs !== null && elapsedMs < 0) return;
+  // La même garde que repondreMulti, et pour la même raison : un geste daté
+  // d'avant l'affichage porte sur une question que personne ne voit.
+  if (elapsedMs !== null && elapsedMs < 0) return;
+  // Et, au classique, rien après la grâce : la question est close, et une
+  // certitude posée alors ne se mesure plus à rien (audit du 1er décembre 2026).
+  if (elapsedMs !== null && p.modeDeJeu !== "royale") {
+    const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+    if (!question || !propositionRecevable(elapsedMs, questionTimerSeconds(question, p) * 1000)) return;
+  }
   const stakedAtMs = elapsedMs === null ? null : tempsRetenu(annonceMs, elapsedMs);
   await db
     .update(partieReponse)
