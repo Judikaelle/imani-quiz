@@ -1,3 +1,4 @@
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
@@ -10,11 +11,19 @@ import {
   surLaMarche,
   comptesDe,
   DUREE_DU_VOL_MS,
+  afficheA,
+  entreeDeTuileA,
+  situationDe,
+  suspenseDe,
+  motsDeLEnonce,
   formeDe,
   HAUTEUR,
   LARGEUR,
+  lumiereA,
+  placeDeLaVedette,
   placesDesTuiles,
   planDArene,
+  podiumA,
   poseA,
   projecteurA,
   RETOMBEE_MS,
@@ -72,6 +81,39 @@ describe("la salle de l'Arène", () => {
         const miroir = siegeDe(n, n - 1 - i);
         assert.ok(s.x > 100 && s.x < LARGEUR - 100 && s.y > 150 && s.y < HAUTEUR - 100, `${n} joueurs, siège ${i}`);
         assert.ok(Math.abs(s.x + miroir.x - LARGEUR) < 1e-6 && Math.abs(s.y - miroir.y) < 1e-6, `${n} joueurs, siège ${i}`);
+      }
+    }
+  });
+
+  // L'ARÈNE EN BOL (Tony, 30 novembre 2026) : la question est en haut, les
+  // réponses tombent d'en haut — l'arc s'ouvre donc vers elles.
+  it("l'arc est un bol : le siège du milieu est le plus bas, et l'arc remonte vers ses bouts", () => {
+    for (let n = 3; n <= 8; n++) {
+      const ys = Array.from({ length: n }, (_, i) => siegeDe(n, i).y);
+      const milieu = (n - 1) / 2;
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+          if (Math.abs(i - milieu) < Math.abs(j - milieu)) assert.ok(ys[i] > ys[j], `${n} joueurs : ${i} plus bas que ${j}`);
+        }
+      }
+    }
+  });
+
+  it("les tuiles sont au-dessus de tous les sièges : les réponses tombent dans le bol", () => {
+    for (const nb of [4, 6]) {
+      const places = Object.values(placesDesTuiles(TUILES.concat(["Hobart", "Darwin"]).slice(0, nb)));
+      for (let n = 3; n <= 8; n++) {
+        const plusHaut = Math.min(...Array.from({ length: n }, (_, i) => siegeDe(n, i).y));
+        for (const p of places) assert.ok(p.y < plusHaut, `${nb} propositions, ${n} joueurs`);
+      }
+    }
+  });
+
+  it("l'autocollant d'une vedette tient dans la salle, quel que soit son siège", () => {
+    for (let n = 3; n <= 8; n++) {
+      for (let i = 0; i < n; i++) {
+        const q = placeDeLaVedette(siegeDe(n, i));
+        assert.ok(q.x > 80 && q.x < LARGEUR - 80 && q.y > 40 && q.y < HAUTEUR - 80, `${n} joueurs, siège ${i}`);
       }
     }
   });
@@ -165,7 +207,7 @@ describe("rien ne s'y devine", () => {
 // EN ATTENTE : `formeDe` est le TODO(human) de Tony, dans lib/multi/arene.ts.
 // Ces tests disent ce qu'on attend d'elle ; ils échouent tant qu'elle n'est pas
 // écrite, et ne doivent pas bloquer une poussée d'ici là. Retirer `todo` en l'écrivant.
-describe("la forme de la table", { todo: "formeDe attend Tony (TODO(human), lib/multi/arene.ts)" }, () => {
+describe("la forme de la table", () => {
   const forme = (choix: (string | null)[]) => formeDe(comptesDe(question(choix), NOMS.slice(0, choix.length)));
 
   it("silence, une seule voix, hécatombe, carton plein", () => {
@@ -205,8 +247,8 @@ describe("le tour de l'arène", () => {
 
   /** L'angle d'une pose autour du centre de l'arc : là où elle en est du tour, quel que soit son anneau. */
   const angleDe = (p: ReturnType<typeof plan>, x: number, y: number) => {
-    const c = arcDe(p.n).centre;
-    return Math.atan2(x - c.x, c.y - 20 - y);
+    const { centre: c, etire } = arcDe(p.n);
+    return Math.atan2(x - c.x, (y - (c.y - 20)) / etire);
   };
 
   it("au cadran, tout le monde avance à la même vitesse, au pas de l'horloge", () => {
@@ -250,8 +292,8 @@ describe("le tour de l'arène", () => {
       for (let k = 1; k < 20; k++) {
         const t = C.debut + (Math.min(C.b.arrivees[f.username], derniere) * k) / 20;
         const q = poseA(p, f, t);
-        const c = arcDe(p.n).centre;
-        assert.ok(Math.abs(Math.hypot(q.x - c.x, q.y - (c.y - 20)) - r) < 0.5, `${f.username} sur son anneau à ${k}/20`);
+        const { centre: c, etire } = arcDe(p.n);
+        assert.ok(Math.abs(Math.hypot(q.x - c.x, (q.y - (c.y - 20)) / etire) - r) < 0.5, `${f.username} sur son anneau à ${k}/20`);
       }
     }
   });
@@ -315,6 +357,17 @@ describe("les médailles du cadran", () => {
     }
   });
 
+  it("le podium prend la place des tuiles : elles restent effacées tant qu'il est levé", () => {
+    const p = plan(choix, BONNE, [], "q-arene", true, "podium");
+    const C = p.course!;
+    // De la mise en place jusqu'à ce que le podium redescende, au-delà de la fin de la course.
+    for (let t = C.depart + 600; t < p.fin; t += 100) {
+      if (podiumA(p, t) < 0.99) continue;
+      for (const tu of TUILES) assert.ok(tuileA(p, tu, t).opacite < 0.01, `${tu} à ${t - C.debut} ms`);
+    }
+    assert.ok(podiumA(p, C.debut + C.b.duree + 600) > 0.99, "le podium tient encore après la course");
+  });
+
   it("au cou, personne ne quitte son anneau avant la fin de la course", () => {
     const p = plan(choix, BONNE, [], "q-arene", true, "cou");
     const C = p.course!;
@@ -337,5 +390,205 @@ describe("l'allure de la course", () => {
       assert.ok(Math.abs(horlogeDe(e, e.arrivees[u]) - b.temps[u]) < 1e-6, `${u} : l'horloge affiche son temps à son arrivée`);
     }
     assert.equal(etireeDe(b, 1), b);
+  });
+});
+
+describe("la lumière sur la bonne réponse", () => {
+  const choix = ["Canberra", "Sydney", "Canberra", "Sydney", "Canberra", "Melbourne", "Canberra", "Sydney"];
+
+  it("rien ne s'allume avant le verdict : rien ne s'y devine", () => {
+    const p = plan(choix);
+    const l = lumiereA(p, p.verdict - 150);
+    assert.deepEqual([l.voile, l.rayons, l.pop, l.etiquette, l.halo], [0, 0, 0, 0, 0]);
+  });
+
+  it("après le verdict, le voile, les rayons, l'étiquette et le halo des justes sont là", () => {
+    const p = plan(choix);
+    const l = lumiereA(p, p.verdict + 1_500);
+    for (const k of ["voile", "rayons", "etiquette", "halo"] as const) assert.ok(l[k] > 0.95, k);
+    assert.ok(l.pop > 0, "la tuile reste un peu plus grande");
+  });
+
+  it("la tuile éclate au verdict, plus grande qu'elle ne reste ensuite", () => {
+    const p = plan(choix);
+    assert.ok(lumiereA(p, p.verdict + 160).pop > lumiereA(p, p.verdict + 1_500).pop);
+  });
+
+  it("la lumière s'éteint avant que les coureurs ne quittent la tuile", () => {
+    const p = plan(choix, BONNE, [], "q-arene", true);
+    const l = lumiereA(p, p.course!.depart);
+    for (const k of ["voile", "rayons", "etiquette", "halo", "pop"] as const) assert.equal(l[k], 0, k);
+  });
+
+  it("sans course, elle s'éteint avant la fin de la scène", () => {
+    const p = plan(["Canberra", "Sydney", "Sydney"]);
+    assert.equal(lumiereA(p, p.fin).voile, 0);
+  });
+});
+
+describe("l'entrée de la question et de ses réponses", () => {
+  const choix = ["Canberra", "Sydney", "Canberra", "Sydney", "Canberra", "Melbourne", "Canberra", "Sydney"];
+
+  it("les mots de l'énoncé tombent l'un après l'autre, et redonnent l'énoncé tel quel", () => {
+    const texte = "Bissau est la capitale de quel pays ?";
+    const mots = motsDeLEnonce(texte);
+    assert.equal(mots.map((m) => m.mot).join(""), texte);
+    const retards = mots.filter((m) => m.mot.trim()).map((m) => m.retard);
+    for (let i = 1; i < retards.length; i++) assert.ok(retards[i] > retards[i - 1], `mot ${i}`);
+  });
+
+  it("même un long énoncé a fini de tomber avant que la première tuile ne sorte de la question", () => {
+    const long = Array.from({ length: 40 }, (_, i) => `mot${i}`).join(" ");
+    const dernier = Math.max(...motsDeLEnonce(long).map((m) => m.retard));
+    assert.ok(dernier + 250 <= 700, `le dernier mot posé à ${dernier + 250} ms`);
+  });
+
+  it("une tuile n'est pas là avant sa sortie, puis tombe d'en haut", () => {
+    const e0 = entreeDeTuileA(0, 0);
+    assert.equal(e0.a, 0);
+    const milieu = entreeDeTuileA(0, 260);
+    assert.ok(milieu.a > 0 && milieu.dy < 0, "en l'air, au-dessus de sa place");
+    assert.ok(entreeDeTuileA(0, 120).dy < entreeDeTuileA(0, 300).dy, "elle descend vers sa place, elle ne monte pas");
+  });
+
+  it("toutes les tuiles sont posées avant que la première figure ne quitte son siège, à quatre comme à six", () => {
+    const p = plan(choix);
+    const premier = Math.min(...p.figures.filter((f) => f.depart !== null).map((f) => f.depart!));
+    for (let k = 0; k < 6; k++) {
+      const e = entreeDeTuileA(k, premier);
+      assert.ok(e.a === 1 && e.dy === 0, `tuile ${k} posée à ${premier} ms`);
+    }
+  });
+
+  it("elles se posent dans l'ordre de l'écran, et s'écrasent un instant en touchant", () => {
+    const pose = (k: number) => {
+      let t = 0;
+      // Posée, c'est arrivée à sa place ET visible : avant sa sortie, elle est à sa place mais absente.
+      while (!(entreeDeTuileA(k, t).dy === 0 && entreeDeTuileA(k, t).a === 1)) t += 5;
+      return t;
+    };
+    assert.ok(pose(0) < pose(1) && pose(1) < pose(2) && pose(2) < pose(3));
+    const t = pose(1);
+    assert.ok(entreeDeTuileA(1, t + 30).sy < 1, "écrasée");
+    assert.ok(entreeDeTuileA(1, t + 30).poussiere !== null, "la poussière se soulève");
+    assert.equal(entreeDeTuileA(1, t + 2_000).sy, 1, "puis plus rien");
+  });
+});
+
+describe("les situations rigolotes", () => {
+  const sit = (choix: (string | null)[], mises: Confidence[] = []) => situationDe(plan(choix, BONNE, mises));
+
+  it("seule bonne réponse au hasard face à la table : coup de bol", () => {
+    const s = sit(["Canberra", "Sydney", "Sydney", "Perth"], ["low", "high", "certain", "medium"])!;
+    assert.equal(s.cle, "coup-de-bol");
+    assert.deepEqual(s.qui, ["tony"]);
+  });
+
+  it("seule bonne réponse, les yeux fermés : contre toute la table", () => {
+    const s = sit(["Canberra", "Sydney", "Sydney", "Perth"], ["certain", "high", "medium", "medium"])!;
+    assert.equal(s.cle, "contre-tous");
+    assert.deepEqual(s.qui, ["tony"]);
+  });
+
+  it("personne n'a trouvé : hécatombe, et l'on compte les yeux fermés", () => {
+    const s = sit(["Sydney", "Sydney", "Perth", "Melbourne"], ["certain", "certain", "medium", "low"])!;
+    assert.equal(s.cle, "hecatombe");
+    assert.match(s.detail, /2 les yeux fermés/);
+  });
+
+  it("tout le monde a trouvé : carton plein", () => {
+    assert.equal(sit(["Canberra", "Canberra", "Canberra"])!.cle, "carton");
+  });
+
+  it("les yeux fermés et faux, quand la table a trouvé : tout misé, tout perdu", () => {
+    const s = sit(["Canberra", "Canberra", "Sydney", "Canberra", "Perth"], ["medium", "medium", "certain", "medium", "low"])!;
+    assert.equal(s.cle, "tout-perdu");
+    assert.deepEqual(s.qui, ["lea"]);
+  });
+
+  it("seul·e à côté, sans avoir tout misé : à côté de la plaque", () => {
+    const s = sit(["Canberra", "Canberra", "Canberra", "Sydney"], ["medium", "medium", "medium", "high"])!;
+    assert.equal(s.cle, "a-cote");
+    assert.deepEqual(s.qui, ["sami"]);
+  });
+
+  it("la majorité sur la même mauvaise tuile : le troupeau, qui la nomme", () => {
+    const s = sit(["Canberra", "Canberra", "Sydney", "Sydney", "Sydney"])!;
+    assert.equal(s.cle, "troupeau");
+    assert.deepEqual(s.qui, ["lea", "sami", "ines"]);
+    assert.match(s.detail, /Sydney/);
+  });
+
+  it("seules les situations rares ont leur affiche ; les autres n'ont que le halo", () => {
+    const rare = (choix: (string | null)[], mises: Confidence[] = []) => sit(choix, mises)!.rare;
+    assert.equal(rare(["Canberra", "Sydney", "Sydney", "Perth"], ["low"]), true, "coup de bol");
+    assert.equal(rare(["Canberra", "Sydney", "Sydney", "Perth"], ["certain"]), true, "contre toute la table");
+    assert.equal(rare(["Sydney", "Sydney", "Perth", "Melbourne"]), true, "hécatombe");
+    assert.equal(rare(["Canberra", "Canberra", "Canberra"]), true, "carton plein");
+    assert.equal(rare(["Canberra", "Canberra", "Sydney", "Canberra", "Perth"], ["medium", "medium", "certain"]), false, "tout misé, tout perdu");
+    assert.equal(rare(["Canberra", "Canberra", "Canberra", "Sydney"], ["medium", "medium", "medium", "high"]), false, "à côté de la plaque");
+    assert.equal(rare(["Canberra", "Canberra", "Sydney", "Sydney", "Sydney"]), false, "le troupeau");
+  });
+
+  it("une table sans histoire n'a pas d'affiche", () => {
+    assert.equal(sit(["Canberra", "Canberra", "Sydney", "Perth"]), null);
+  });
+
+  it("les textes ne nomment personne au masculin : ils passent par le nom", () => {
+    for (const s of [
+      sit(["Canberra", "Sydney", "Sydney", "Perth"], ["low"]),
+      sit(["Canberra", "Canberra", "Canberra", "Sydney"], ["medium", "medium", "medium", "high"]),
+    ]) assert.doesNotMatch(`${s!.titre} ${s!.detail}`, /\b(seul|sûr|perdant|gagnant)\b/);
+  });
+});
+
+describe("les situations et le suspense en anglais", () => {
+  const en = dictionnaire("en").multi.arene;
+  const sit = (choix: (string | null)[], mises: Confidence[] = []) => situationDe(plan(choix, BONNE, mises), en)!;
+
+  it("disent chaque situation dans la langue de qui regarde, sans un mot de français", () => {
+    for (const s of [
+      sit(["Canberra", "Sydney", "Sydney", "Perth"], ["low"]),
+      sit(["Canberra", "Sydney", "Sydney", "Perth"], ["certain"]),
+      sit(["Canberra", "Sydney", "Sydney", "Perth"], ["high"]),
+      sit(["Sydney", "Sydney", "Perth", "Melbourne"], ["certain", "certain"]),
+      sit(["Canberra", "Canberra", "Canberra"]),
+      sit(["Canberra", "Canberra", "Sydney", "Canberra", "Perth"], ["medium", "medium", "certain", "medium", "low"]),
+      sit(["Canberra", "Canberra", "Canberra", "Sydney"], ["medium", "medium", "medium", "high"]),
+      sit(["Canberra", "Canberra", "Sydney", "Sydney", "Sydney"]),
+    ]) {
+      const texte = `${s.titre} ${s.detail}`;
+      assert.doesNotMatch(texte, /\b(toute|trouvé|yeux|côté|personne|sur|et|sauf|hasard|réponse)\b|é|à|«/i, texte);
+      assert.doesNotMatch(texte, /\b(he|she|his|her|him|their|them)\b/i, texte);
+    }
+  });
+
+  it("pose son suspense en anglais", () => {
+    const p = plan(["Canberra", "Sydney", "Sydney", "Sydney"]);
+    const s = suspenseDe(p, p.verdict - 300, en);
+    assert.ok(s);
+    assert.equal(s.texte, en.isolee);
+    assert.notEqual(s.texte, dictionnaire("fr").multi.arene.isolee);
+  });
+});
+
+describe("le suspense et l'affiche", () => {
+  it("avant le verdict, le suspense ne dit que ce qui se voit : une figure seule face au groupe", () => {
+    const p = plan(["Canberra", "Sydney", "Sydney", "Sydney"]);
+    const s = suspenseDe(p, p.verdict - 300);
+    assert.ok(s && /contre/.test(s.texte));
+    assert.equal(suspenseDe(p, p.verdict + 10), null, "il s'efface au verdict");
+    assert.equal(suspenseDe(p, p.finPose - 400), null, "pas avant que les figures ne soient posées");
+  });
+
+  it("l'affiche n'arrive qu'après le verdict, claque, puis s'éteint avant la course", () => {
+    // pierre, les yeux fermés et à côté, quand la table a trouvé : il y a une affiche.
+    const p = plan(["Canberra", "Sydney", "Canberra", "Sydney", "Canberra", "Canberra", "Canberra", "Canberra"], BONNE, ["medium", "certain"], "q-arene", true);
+    assert.ok(situationDe(p));
+    assert.equal(afficheA(p, p.verdict).a, 0);
+    const pleine = afficheA(p, p.verdict + 1_400);
+    assert.equal(pleine.a, 1);
+    assert.ok(afficheA(p, p.verdict + 650).s > pleine.s, "elle claque, plus grande en arrivant");
+    assert.equal(afficheA(p, p.course!.depart).a, 0, "partie avant la course");
   });
 });
