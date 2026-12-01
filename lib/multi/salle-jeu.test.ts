@@ -1101,19 +1101,37 @@ describe("une réponse posée avant le départ de la question", () => {
     assert.equal((await reponseDe(id, INVITE))?.confidence, null, "une certitude posée avant l'affichage a été écrite");
   });
 
-  it("reste acceptée en Multijoueur classique, où un clic pendant le « 3, 2, 1 » est une réponse très rapide", async () => {
-    // Le jumeau du précédent, et c'est LUI qui garde la convention partagée :
-    // accepter un écoulé négatif est assumé depuis le duel, parce que les
-    // propositions y étaient à l'écran pendant le décompte — comme en
-    // Multijoueur classique. La garde ci-dessus est
-    // propre à la royale, et doit le rester.
+  it("est refusée aussi en Multijoueur classique, où les propositions n'apparaissent qu'à zéro", async () => {
+    // Ce test gardait l'inverse : un clic pendant le « 3, 2, 1 » passait pour
+    // une réponse très rapide, parce que les propositions étaient à l'écran
+    // pendant le décompte. Elles n'y sont plus depuis le temps de lecture
+    // (lib/duel/lecture.ts) : une réponse datée d'avant zéro ne peut venir
+    // que d'une requête forgée, qui gagnait le point de vitesse à chaque
+    // question (audit du 1er décembre 2026).
     const { id, questionId } = await partieLancee();
     await reculer(id, -5_000);
 
     await repondreMulti(id, HOTE, questionId, await unChoix(questionId));
-    assert.notEqual(await reponseDe(id, HOTE), undefined, "un clic pendant le décompte a été refusé au classique");
+    assert.equal(await reponseDe(id, HOTE), undefined, "un clic d'avant l'affichage a été écrit au classique");
+    await db
+      .insert(partieReponse)
+      .values({ partieId: id, username: HOTE, questionId, correct: true, choice: "x", answeredAtMs: 500, confidence: null })
+      .run();
     await miserMulti(id, HOTE, questionId, "high");
-    assert.equal((await reponseDe(id, HOTE))?.confidence, "high", "une certitude du décompte a été refusée au classique");
+    assert.equal((await reponseDe(id, HOTE))?.confidence, null, "une certitude d'avant l'affichage a été écrite au classique");
+  });
+
+  it("refuse au classique une certitude posée après la grâce, question close", async () => {
+    const { id, questionId } = await partieLancee();
+    const question = (await getQuestionsByIds([questionId])).get(questionId)!;
+    const p = await lirePartie(id);
+    await db
+      .insert(partieReponse)
+      .values({ partieId: id, username: HOTE, questionId, correct: true, choice: "x", answeredAtMs: 500, confidence: null })
+      .run();
+    await reculer(id, questionTimerSeconds(question, p) * 1000 + DUEL_STAKE_GRACE_SECONDS * 1000 + 2_000);
+    await miserMulti(id, HOTE, questionId, "high");
+    assert.equal((await reponseDe(id, HOTE))?.confidence, null, "une certitude posée question close a été écrite");
   });
 });
 

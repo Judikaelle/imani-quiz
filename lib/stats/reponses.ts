@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNotNull, or } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelSession, partie, partieReponse, soloAnswer, soloSession } from "@/lib/db/schema";
 import type { Confidence } from "@/lib/quiz/confidence";
@@ -75,7 +75,16 @@ export async function reponsesDe(db: DrizzleDb, username: string): Promise<Repon
       })
       .from(soloAnswer)
       .innerJoin(soloSession, eq(soloSession.id, soloAnswer.soloSessionId))
-      .where(and(eq(soloSession.username, username), eq(soloSession.debug, false)))
+      // Une proposition touchée sans certitude n'est pas une réponse : on peut
+      // encore en changer, et l'Historique la donnait juste ou fausse avant
+      // (audit du 1er décembre 2026). Elle paraît une fois la séance finie.
+      .where(
+        and(
+          eq(soloSession.username, username),
+          eq(soloSession.debug, false),
+          or(isNotNull(soloAnswer.confidence), isNotNull(soloSession.finishedAt)),
+        ),
+      )
       .orderBy(desc(soloAnswer.id))
       .all(),
   ]);
