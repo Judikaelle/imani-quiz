@@ -16,7 +16,7 @@ import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/co
 import { mancheDe, type SonDuRecap, sonsDe, tempsDe } from "@/lib/multi/recap-gros-plan";
 import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import { SceneArene } from "@/components/multi/arene";
-import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, motsDeLEnonce, numeroDeLaCourse } from "@/lib/multi/arene";
+import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, histoireSansAutocollants, horlogeDeLArene, motsDeLEnonce, numeroDeLaCourse } from "@/lib/multi/arene";
 import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
 import { SceneBataille } from "@/components/multi/bataille-au-temps";
 import { RecapGrosPlan } from "@/components/multi/recap-gros-plan";
@@ -81,7 +81,7 @@ export function RevealMulti({
     () => (brute?.choices ? { ...brute, choices: ordreDesTuiles(brute.choices, brute.questionId, ordresVus[brute.questionId]) } : brute),
     [brute, ordresVus],
   );
-  const elapsed = useHorlogePartagee(etat.revealElapsedMs, index);
+  const horlogePartagee = useHorlogePartagee(etat.revealElapsedMs, index);
   // Tenus par leur contenu, pas par l'état que le sondage renouvelle chaque
   // seconde : la course au classement ne se recalcule qu'à chaque question.
   const cleJoueurs = etat.joueurs.map((j) => j.username).join("\n");
@@ -92,12 +92,18 @@ export function RevealMulti({
 
   // L'Éclair ne fait plus partie des vedettes à l'écran : il se colle dans la
   // bataille au temps, quand son couloir passe la ligne.
-  const { histoire, eclair } = useMemo(
-    () => (ligne ? eclairHorsDesVedettes(histoireDe(ligne, joueurs, partis), ligne.vitesse) : { histoire: null, eclair: null }),
-    [ligne, joueurs, partis],
-  );
   // La forme suit la table : le face-à-face, les colonnes, les urnes ou la foule.
   const format = formatDuProjecteur(joueurs.length);
+  // Dans l'Arène, plus d'autocollants pour le moment (Tony, 1er décembre 2026) :
+  // l'histoire s'y raconte sans eux, et la frise ne leur garde plus de temps.
+  const { histoire, eclair } = useMemo(() => {
+    if (!ligne) return { histoire: null, eclair: null };
+    const h = eclairHorsDesVedettes(histoireDe(ligne, joueurs, partis), ligne.vitesse);
+    return format === "arene" ? { histoire: histoireSansAutocollants(h.histoire), eclair: null } : h;
+  }, [ligne, joueurs, partis, format]);
+  // L'Arène se joue sur son tempo, plus lent (lib/multi/arene.ts) : tout ce
+  // qui suit — frise, trappes, sons, classement — lit cette horloge-là.
+  const elapsed = format === "arene" ? horlogeDeLArene(horlogePartagee) : horlogePartagee;
   // À trois et plus, le classement s'ajoute à côté des tuiles et la page
   // s'élargit jusqu'aux bords : les autocollants détachés vont dans la pile de
   // la barre plutôt que dans des marges qui n'existent plus (lib/stickers/planche.ts).
@@ -235,7 +241,7 @@ export function RevealMulti({
       const t0 = frise.finDePartie;
       grosPlan.sons.forEach((x) => top(`recap-${x.cle}`, t0 + x.t, SONS_DU_RECAP[x.son][0], SONS_DU_RECAP[x.son][1]));
     }
-    if (mouvements.sticker) {
+    if (mouvements.sticker && format !== "arene") {
       top("rang", frise.stickerDuTableau, mouvements.sticker.titre === "Dégringolade" ? "fail" : "cheer");
     }
   });
@@ -431,6 +437,7 @@ export function RevealMulti({
       partis={partis}
       // Les urnes n'ont pas de scène des vedettes : leurs autocollants se collent sur leur ligne.
       vedettes={format === "urnes" && frise.enPlace !== null ? { liste: histoire.vedettes, enPlace: frise.enPlace } : undefined}
+      epure={enArene}
     />
   );
 
@@ -510,7 +517,7 @@ function EnonceQuiTombe({ texte, elapsed }: { texte: string; elapsed: number }) 
     <>
       {motsDeLEnonce(texte).map((m, k) =>
         m.mot.trim() ? (
-          <span key={k} className="enonce-mot" style={{ animationDelay: `${Math.round(m.retard - depart)}ms`, rotate: `${k % 4 === 0 ? -4 : k % 4 === 2 ? 3 : 0}deg` }}>
+          <span key={k} className="enonce-mot" style={{ animationDelay: `${Math.round(m.retard - depart)}ms` }}>
             {m.mot}
           </span>
         ) : (
@@ -521,13 +528,15 @@ function EnonceQuiTombe({ texte, elapsed }: { texte: string; elapsed: number }) 
   );
 }
 
-/** Puis un reflet doré balaie la carte, et un soulignement au pointillé se dessine sous l'énoncé. */
+/**
+ * Puis un reflet doré balaie la carte. Le soulignement au pointillé est retiré
+ * (Tony, 1er décembre 2026), comme la pente des mots : l'énoncé se lit droit.
+ */
 function EnonceEnLumiere({ elapsed }: { elapsed: number }) {
   const [depart] = useState(elapsed);
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
       <span className="enonce-reflet" style={{ animationDelay: `${380 - depart}ms` }} />
-      <span className="enonce-pointille" style={{ animationDelay: `${300 - depart}ms` }} />
     </span>
   );
 }
