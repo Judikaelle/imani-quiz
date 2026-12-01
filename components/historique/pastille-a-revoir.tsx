@@ -1,5 +1,6 @@
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
+import { traductions } from "@/lib/i18n/serveur";
 import { listDuelMistakes } from "@/lib/duel/history";
 
 /**
@@ -20,13 +21,14 @@ export async function PastilleARevoir() {
   if (!username || isDemoUsername(username)) return null;
   const aRevoir = (await listDuelMistakes(username)).filter((m) => !m.recovered).length;
   if (aRevoir === 0) return null;
+  const t = await traductions();
   return (
     <span
       className="ml-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--candy-lose)] px-1.5 text-xs font-black text-[var(--candy-ink)] group-aria-[current=page]:bg-[var(--candy-ink)] group-aria-[current=page]:text-[var(--candy-ink)]"
       data-a-revoir={aRevoir}
     >
       {aRevoir}
-      <span className="sr-only"> à revoir</span>
+      <span className="sr-only"> {t.collection.historique.aRevoir}</span>
     </span>
   );
 }

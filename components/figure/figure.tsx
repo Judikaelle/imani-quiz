@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useId, useMemo } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { type Cadrage, svgDeFigure } from "@/lib/figure/dessin";
 import { decalageDeVie, decrireFigure, type Figure, figureDe } from "@/lib/figure/figure";
 import { emoteBoucle } from "@/lib/figure/emotes";
@@ -42,6 +43,8 @@ export function FigureSvg({
   emote?: string | null;
 }) {
   const id = useId();
+  const t = useT();
+  const noms = t.collection.figure;
   const svg = useMemo(
     () =>
       svgDeFigure(figure, {
@@ -49,10 +52,10 @@ export function FigureSvg({
         cadrage,
         vivant: vivante,
         ombre,
-        label: label === true ? decrireFigure(figure) : label,
+        label: label === true ? decrireFigure(figure, noms) : label,
         abimee,
       }),
-    [figure, id, cadrage, vivante, ombre, label, abimee],
+    [figure, id, cadrage, vivante, ombre, label, abimee, noms],
   );
   // `boucle` est déjà le nom du @keyframes (« emote-salue ») : globals.css le
   // lit dans --emote-boucle, sous `.figure[data-emote]`.

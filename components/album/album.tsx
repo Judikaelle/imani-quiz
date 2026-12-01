@@ -2,11 +2,14 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { PeauDAutocollant } from "@/components/multi/reveal-pieces";
 import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
 import { DateLocale } from "@/components/ui/date-locale";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { type Album, CAPACITE_DE_L_ALBUM, type CaseDeLAlbum, type Famille, RARETES_DE_L_ALBUM, type Succes } from "@/lib/album/catalogue";
+import { ficheTraduite } from "@/lib/album/traduire";
+import type { Dictionnaire } from "@/lib/i18n/fr";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import { RARETES, type Rarete } from "@/lib/reveal/rarete";
 
@@ -24,18 +27,16 @@ export const TEINTE_DE_RARETE: Record<Rarete, string> = {
   legendaire: "#d8b4ff",
 };
 
-export const nomDeRarete = (r: Rarete) => RARETES.find((x) => x.id === r)?.nom ?? r;
+/** Le nom d'une rareté dans la langue de `t` : le français de la liste sans lui. */
+export const nomDeRarete = (r: Rarete, t?: Dictionnaire) => t?.collection.album.raretesNoms[r] ?? RARETES.find((x) => x.id === r)?.nom ?? r;
 const chanceDe = (r: Rarete) => Math.round((RARETES.find((x) => x.id === r)?.chance ?? 0) * 100);
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-const FAMILLES: { id: Famille | "tout"; libelle: string }[] = [
-  { id: "tout", libelle: "Tout" },
-  { id: "exploit", libelle: "Exploits" },
-  { id: "ensemble", libelle: "Ensemble" },
-  { id: "gaffe", libelle: "Gaffes" },
-];
+const FAMILLES: (Famille | "tout")[] = ["tout", "exploit", "ensemble", "gaffe"];
 
 export function AlbumDAutocollants({ album, succes, noms }: { album: Album; succes: Succes[]; noms: Record<string, string> }) {
+  const t = useT();
+  const c = t.collection.album;
   const [vue, setVue] = useState<"autocollants" | "succes">("autocollants");
   const [famille, setFamille] = useState<Famille | "tout">("tout");
   const [ouverte, setOuverte] = useState<string | null>(null);
@@ -49,9 +50,9 @@ export function AlbumDAutocollants({ album, succes, noms }: { album: Album; succ
         <div className="flex flex-col gap-2">
           <p className="flex flex-wrap items-baseline gap-x-3">
             <span className="candy-title text-4xl leading-none" data-album-remplies={album.remplies}>
-              {album.remplies} sur {CAPACITE_DE_L_ALBUM}
+              {c.sur(album.remplies, CAPACITE_DE_L_ALBUM)}
             </span>
-            <span className="text-sm text-muted-foreground">cases remplies — chaque autocollant dans ses quatre raretés</span>
+            <span className="text-sm text-muted-foreground">{c.casesRemplies}</span>
           </p>
           <div className="h-3 overflow-hidden rounded-full bg-foreground/10" aria-hidden="true">
             <div className="h-full rounded-full" style={{ width: `${(album.remplies / CAPACITE_DE_L_ALBUM) * 100}%`, background: "var(--candy-p1)" }} />
@@ -60,34 +61,34 @@ export function AlbumDAutocollants({ album, succes, noms }: { album: Album; succ
             {RARETES_DE_L_ALBUM.map((r) => (
               <span key={r} className="inline-flex items-center gap-1.5">
                 <span className="inline-block size-3 rounded-full" style={{ background: TEINTE_DE_RARETE[r] }} aria-hidden="true" />
-                {majuscule(nomDeRarete(r))} {album.parRarete[r]}/{album.cases.length}
+                {majuscule(nomDeRarete(r, t))} {album.parRarete[r]}/{album.cases.length}
               </span>
             ))}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Dans l'album">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={c.dansLAlbum}>
           <Pilule active={vue === "autocollants"} onClick={() => setVue("autocollants")}>
-            Autocollants · {album.remplies}/{CAPACITE_DE_L_ALBUM}
+            {c.autocollants} · {album.remplies}/{CAPACITE_DE_L_ALBUM}
           </Pilule>
           <Pilule active={vue === "succes"} onClick={() => setVue("succes")}>
-            Succès · {atteints}/{succes.length}
+            {c.succes} · {atteints}/{succes.length}
           </Pilule>
         </div>
       </div>
 
       {vue === "autocollants" ? (
         <>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer l'album">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={c.filtrer}>
             {FAMILLES.map((f) => (
-              <Pilule key={f.id} active={famille === f.id} onClick={() => setFamille(f.id)}>
-                {f.libelle}
+              <Pilule key={f} active={famille === f} onClick={() => setFamille(f)}>
+                {c.familles[f]}
               </Pilule>
             ))}
           </div>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-label="Les autocollants">
-            {visibles.map((c) => (
-              <li key={c.entree.titre}>
-                <CaseDAlbum c={c} onOuvrir={() => setOuverte(c.entree.titre)} />
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-label={c.listeDesAutocollants}>
+            {visibles.map((cas) => (
+              <li key={cas.entree.titre}>
+                <CaseDAlbum c={cas} onOuvrir={() => setOuverte(cas.entree.titre)} />
               </li>
             ))}
           </ul>
@@ -117,8 +118,9 @@ function Pilule({ active, onClick, children }: { active: boolean; onClick: () =>
 
 /** Les quatre pastilles d'une case : les raretés qu'on a, du bronze au shiny. */
 function Pastilles({ c }: { c: CaseDeLAlbum }) {
+  const t = useT();
   return (
-    <span className="flex gap-1.5" aria-label={`Raretés : ${RARETES_DE_L_ALBUM.filter((r) => c.parRarete[r] > 0).map(nomDeRarete).join(", ") || "aucune"}`}>
+    <span className="flex gap-1.5" aria-label={t.collection.album.raretes(RARETES_DE_L_ALBUM.filter((r) => c.parRarete[r] > 0).map((r) => nomDeRarete(r, t)))}>
       {RARETES_DE_L_ALBUM.map((r) => (
         <span
           key={r}
@@ -131,6 +133,8 @@ function Pastilles({ c }: { c: CaseDeLAlbum }) {
 }
 
 function CaseDAlbum({ c, onOuvrir }: { c: CaseDeLAlbum; onOuvrir: () => void }) {
+  const t = useT();
+  const f = ficheTraduite(t, c.entree.titre, c.entree.sous, c.entree.comment);
   const remplie = c.plusRare !== null;
   return (
     <button
@@ -153,12 +157,12 @@ function CaseDAlbum({ c, onOuvrir }: { c: CaseDeLAlbum; onOuvrir: () => void }) 
       )}
       {/* Vide, la case ne dit pas son nom : elle dit comment l'avoir. */}
       {remplie ? (
-        <span className="text-sm font-black leading-tight">{c.entree.titre}</span>
+        <span className="text-sm font-black leading-tight">{f.titre}</span>
       ) : (
-        <span className="text-xs font-semibold leading-snug text-muted-foreground">{c.entree.comment}</span>
+        <span className="text-xs font-semibold leading-snug text-muted-foreground">{f.comment}</span>
       )}
       <Pastilles c={c} />
-      <span className="font-mono text-xs font-bold text-muted-foreground">{remplie ? `×${c.total}` : "pas encore"}</span>
+      <span className="font-mono text-xs font-bold text-muted-foreground">{remplie ? `×${c.total}` : t.collection.album.pasEncore}</span>
     </button>
   );
 }
@@ -170,6 +174,9 @@ function CaseDAlbum({ c, onOuvrir }: { c: CaseDeLAlbum; onOuvrir: () => void }) 
  * conteneur `relative z-10` qui bornerait le voile.
  */
 function FicheDAutocollant({ c, noms, onFermer }: { c: CaseDeLAlbum; noms: Record<string, string>; onFermer: () => void }) {
+  const t = useT();
+  const a = t.collection.album;
+  const f = ficheTraduite(t, c.entree.titre, c.entree.sous, c.entree.comment);
   const boite = useRef<HTMLDivElement>(null);
   usePiegeAFocus(boite, true);
   // Échap et B referment, comme toute fenêtre du jeu.
@@ -186,10 +193,10 @@ function FicheDAutocollant({ c, noms, onFermer }: { c: CaseDeLAlbum; noms: Recor
   }, [onFermer]);
 
   const lignes: { libelle: string; valeur: ReactNode }[] = [];
-  if (c.total > 0) lignes.push({ libelle: "En tout", valeur: `${c.total} fois` });
-  if (c.premiere) lignes.push({ libelle: "La première", valeur: <DateLocale ms={c.premiere.quand} options={{ day: "numeric", month: "long", year: "numeric" }} /> });
-  if (c.derniere && c.total > 1) lignes.push({ libelle: "La dernière", valeur: <DateLocale ms={c.derniere.quand} options={{ day: "numeric", month: "long", year: "numeric" }} /> });
-  if (c.matiere) lignes.push({ libelle: "Le plus souvent", valeur: `${libelleDesMatieres(c.matiere.theme, (s) => noms[s])} (${c.matiere.fois} fois)` });
+  if (c.total > 0) lignes.push({ libelle: a.enTout, valeur: a.fois(c.total) });
+  if (c.premiere) lignes.push({ libelle: a.laPremiere, valeur: <DateLocale ms={c.premiere.quand} options={{ day: "numeric", month: "long", year: "numeric" }} /> });
+  if (c.derniere && c.total > 1) lignes.push({ libelle: a.laDerniere, valeur: <DateLocale ms={c.derniere.quand} options={{ day: "numeric", month: "long", year: "numeric" }} /> });
+  if (c.matiere) lignes.push({ libelle: a.lePlusSouvent, valeur: a.lePlusSouventDans(libelleDesMatieres(c.matiere.theme, (s) => noms[s], t), c.matiere.fois) });
 
   return createPortal(
     <div
@@ -206,15 +213,15 @@ function FicheDAutocollant({ c, noms, onFermer }: { c: CaseDeLAlbum; noms: Recor
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
             <h2 id="titre-de-la-fiche" className="candy-title text-4xl leading-none">
-              {c.entree.titre}
+              {f.titre}
             </h2>
-            <p className="text-sm font-semibold text-muted-foreground">{c.entree.comment}</p>
+            <p className="text-sm font-semibold text-muted-foreground">{f.comment}</p>
           </div>
           <CroixDeFermeture onFermer={onFermer} />
         </div>
 
         <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
-          Ses quatre raretés · {RARETES_DE_L_ALBUM.filter((r) => c.parRarete[r] > 0).length} sur 4
+          {a.ensembleDesRaretes(RARETES_DE_L_ALBUM.filter((r) => c.parRarete[r] > 0).length)}
         </p>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {RARETES_DE_L_ALBUM.map((r) => (
@@ -228,9 +235,9 @@ function FicheDAutocollant({ c, noms, onFermer }: { c: CaseDeLAlbum; noms: Recor
                   ?
                 </span>
               )}
-              <span className="text-sm font-black">{majuscule(nomDeRarete(r))}</span>
+              <span className="text-sm font-black">{majuscule(nomDeRarete(r, t))}</span>
               <span className="font-mono text-xs font-bold text-muted-foreground">
-                {c.parRarete[r] > 0 ? `×${c.parRarete[r]}` : "pas encore"} · {chanceDe(r)} %
+                {c.parRarete[r] > 0 ? `×${c.parRarete[r]}` : a.pasEncore} · {a.chance(chanceDe(r))}
               </span>
             </li>
           ))}
@@ -253,9 +260,13 @@ function FicheDAutocollant({ c, noms, onFermer }: { c: CaseDeLAlbum; noms: Recor
 }
 
 function ListeDesSucces({ succes }: { succes: Succes[] }) {
+  const t = useT();
+  const a = t.collection.album;
   return (
-    <ul className="flex flex-col gap-3" aria-label="Les succès">
+    <ul className="flex flex-col gap-3" aria-label={a.listeDesSucces}>
       {succes.map((s) => {
+        const texte = (t.collection.succes as Record<string, { nom: string; description: string } | undefined>)[s.id] ?? s;
+        const detail = s.detail ? a.detail[s.detail.code](ficheTraduite(t, s.detail.titre).titre) : null;
         const atteint = s.atteintLe !== null;
         return (
           <li
@@ -275,8 +286,8 @@ function ListeDesSucces({ succes }: { succes: Succes[] }) {
               </svg>
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="font-black">{s.nom}</span>
-              <span className="text-xs font-semibold text-muted-foreground">{s.description}</span>
+              <span className="font-black">{texte.nom}</span>
+              <span className="text-xs font-semibold text-muted-foreground">{texte.description}</span>
             </span>
             <span className="flex flex-col gap-1.5">
               <span className="h-2.5 overflow-hidden rounded-full bg-foreground/10" aria-hidden="true">
@@ -288,10 +299,10 @@ function ListeDesSucces({ succes }: { succes: Succes[] }) {
               <span className="text-right font-mono text-xs font-bold text-muted-foreground">
                 {atteint ? (
                   <>
-                    Obtenu le <DateLocale ms={s.atteintLe!} options={{ day: "numeric", month: "long" }} />
+                    {a.obtenuLe} <DateLocale ms={s.atteintLe!} options={{ day: "numeric", month: "long" }} />
                   </>
                 ) : (
-                  `${s.progres} sur ${s.objectif}${s.detail ? ` — ${s.detail}` : ""}`
+                  `${a.progres(s.progres, s.objectif)}${detail ? ` — ${detail}` : ""}`
                 )}
               </span>
             </span>

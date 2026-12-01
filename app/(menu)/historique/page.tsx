@@ -1,5 +1,5 @@
 import { nomDeMatiere } from "@/lib/i18n/matieres";
-import { langueDeLaRequete } from "@/lib/i18n/serveur";
+import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { ViewTransition } from "react";
 import { ListeDesParties } from "@/components/historique/liste-des-parties";
 import { isDemoUsername } from "@/lib/auth/demo";
@@ -23,7 +23,7 @@ export default async function HistoriquePage() {
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts garantit déjà une session
 
-  const langue = await langueDeLaRequete();
+  const [langue, t] = await Promise.all([langueDeLaRequete(), traductions()]);
   const [resultats, matchs, seances, themes] = await Promise.all([
     listerResultats(username),
     lireMatchsJoues(username),
@@ -33,13 +33,13 @@ export default async function HistoriquePage() {
     isDemoUsername(username) ? Promise.resolve([]) : listQuizThemes(),
   ]);
   const nomDe = new Map(themes.map((t) => [t.slug, nomDeMatiere(t.slug, t.name, langue)]));
-  const lignes = historiqueDe({ resultats, matchs, seances }, username, (theme) => libelleDesMatieres(theme, (slug) => nomDe.get(slug)));
+  const lignes = historiqueDe({ resultats, matchs, seances }, username, (theme) => libelleDesMatieres(theme, (slug) => nomDe.get(slug), t));
 
   return (
     <ViewTransition {...navTransition}>
       <section aria-labelledby="titre-des-parties">
         <h2 id="titre-des-parties" className="sr-only">
-          Parties
+          {t.collection.parties.titre}
         </h2>
         <ListeDesParties lignes={lignes} />
       </section>

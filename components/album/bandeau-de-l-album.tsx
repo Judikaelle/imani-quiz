@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nouveautesDeLAlbumAction } from "@/app/actions";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { PeauDAutocollant } from "@/components/multi/reveal-pieces";
 import { CATALOGUE } from "@/lib/album/catalogue";
 import { NAV_FORWARD } from "@/lib/nav/transition";
@@ -18,6 +19,8 @@ import type { Rarete } from "@/lib/reveal/rarete";
  * le classement n'a pas à l'attendre. Rien reçu, rien d'affiché.
  */
 export function BandeauDeLAlbum({ partieId }: { partieId: string }) {
+  const t = useT();
+  const b = t.collection.album.bandeau;
   const [gains, setGains] = useState<{ titre: string; rarete: Rarete; nouveau: boolean }[] | null>(null);
 
   useEffect(() => {
@@ -39,19 +42,19 @@ export function BandeauDeLAlbum({ partieId }: { partieId: string }) {
 
   return (
     <section
-      aria-label="Pour ton album"
+      aria-label={b.titre}
       data-bandeau-album={gains.length}
       className="ui-arrivee mx-auto mb-8 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-4 rounded-3xl border-[3px] px-5 py-4"
       style={{ borderColor: "var(--candy-p1)", background: "color-mix(in srgb, var(--candy-p1) 14%, var(--card))" }}
     >
       <div className="flex flex-col items-center sm:items-start">
         <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.18em]" style={{ color: "var(--candy-p1)" }}>
-          Pour ton album
+          {b.titre}
         </p>
         <p className="candy-title text-4xl leading-none">+{gains.length}</p>
         {nouveaux > 0 && (
           <p className="text-xs font-bold text-muted-foreground">
-            {nouveaux === 1 ? "dont une nouvelle case" : `dont ${nouveaux} nouvelles cases`}
+            {b.dontNouvelles(nouveaux)}
           </p>
         )}
       </div>
@@ -67,7 +70,7 @@ export function BandeauDeLAlbum({ partieId }: { partieId: string }) {
                 className="absolute -right-3 -top-3 rounded-full px-2 py-0.5 text-[calc(0.65rem*var(--echelle-texte,1))] font-black"
                 style={{ background: "var(--candy-p2)", color: "var(--candy-ink)", transform: "rotate(6deg)" }}
               >
-                Nouveau !
+                {b.nouveau}
               </span>
             )}
           </li>
@@ -79,7 +82,7 @@ export function BandeauDeLAlbum({ partieId }: { partieId: string }) {
         className="candy-btn px-4 py-2 text-sm"
         style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)", color: "#06232c" }}
       >
-        Voir l&apos;album
+        {b.voir}
       </Link>
     </section>
   );

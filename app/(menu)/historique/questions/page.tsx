@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import { QuestionsRencontrees } from "@/components/historique/questions-rencontrees";
 import { filtreDe } from "@/lib/duel/filtres-des-questions";
 import { getSessionUsername } from "@/lib/auth/session";
+import { traductions } from "@/lib/i18n/serveur";
 import { listQuestionsRencontrees } from "@/lib/duel/history";
 import { navTransition } from "@/lib/nav/transition";
 
@@ -17,16 +18,17 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
   const username = await getSessionUsername();
   if (!username) return null; // proxy.ts already guarantees a session for every route
 
-  const [questions, { filtre }] = await Promise.all([listQuestionsRencontrees(username), searchParams]);
+  const [questions, { filtre }, t] = await Promise.all([listQuestionsRencontrees(username), searchParams, traductions()]);
+  const c = t.collection.questions;
 
   return (
     <ViewTransition {...navTransition}>
       <section aria-labelledby="titre-des-questions" className="flex flex-col gap-6">
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h2 id="titre-des-questions" className="sr-only">
-            Questions
+            {c.titre}
           </h2>
-          <p className="text-sm text-muted-foreground">Toutes les questions déjà tombées, et de quoi les retenir.</p>
+          <p className="text-sm text-muted-foreground">{c.intro}</p>
         </div>
         <QuestionsRencontrees questions={questions} filtreInitial={filtreDe(filtre)} />
       </section>

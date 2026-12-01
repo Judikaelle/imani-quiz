@@ -1,6 +1,12 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { estUnEmoji } from "@/lib/figure/emotes";
+import type { Dictionnaire } from "@/lib/i18n/fr";
+
+/** La base garde la phrase en français : elle se lit dans la langue de qui regarde. Un emoji reste tel quel. */
+export const texteDEmote = (emotes: Dictionnaire["collection"]["emotes"], emote: string) =>
+  (emotes.texte as Record<string, string | undefined>)[emote] ?? emote;
 
 /**
  * La bulle d'une emote, au-dessus de la tête d'une figure : une bulle de
@@ -12,9 +18,10 @@ import { estUnEmoji } from "@/lib/figure/emotes";
  * parent, le rejoue pour chaque nouvelle emote.
  */
 export function BulleDEmote({ emote }: { emote: string }) {
+  const texte = texteDEmote(useT().collection.emotes, emote);
   return (
     <span className="emote-bulle" data-seul={estUnEmoji(emote) ? "" : undefined} aria-hidden="true">
-      {emote}
+      {texte}
     </span>
   );
 }

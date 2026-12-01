@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { type ReactNode, useState, useSyncExternalStore } from "react";
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { DateLocale } from "@/components/ui/date-locale";
 import { dateLisible, FUSEAU_DU_SERVEUR } from "@/lib/heure-locale";
 import { depuisLHistorique } from "@/lib/nav/routes";
 import { NAV_FORWARD } from "@/lib/nav/transition";
+import type { Dictionnaire } from "@/lib/i18n/fr";
 import { type LigneDHistoire, type ModeDHistoire, MODES_DE_L_HISTORIQUE, parJour, type Ton } from "@/lib/stats/historique";
 
 /** Rien à écouter : le fuseau d'un navigateur ne change pas en cours de visite. */
@@ -62,6 +64,52 @@ const PICTO: Record<ModeDHistoire, ReactNode> = {
   ),
 };
 
+type Textes = Dictionnaire["collection"]["parties"];
+
+/** Ce qu'une ligne dit à gauche, mis en phrase dans la langue de qui lit. */
+function intitule(titre: LigneDHistoire["titre"], c: Textes): string {
+  switch (titre.code) {
+    case "multi":
+      return c.intitules.multi(titre.joueurs);
+    case "royale":
+      return c.intitules.royale(titre.joueurs);
+    case "playoffs":
+      return c.intitules.playoffs(titre.bo, titre.adversaire);
+    case "playoffs-table":
+      return c.intitules.playoffsTable(titre.bo, titre.joueurs);
+    case "duel":
+      return c.intitules.duel(titre.adversaire);
+    case "entrainement":
+      return c.intitules.entrainement;
+  }
+}
+
+function soustitre(sous: LigneDHistoire["sousTitre"], c: Textes): string {
+  switch (sous.code) {
+    case "matiere":
+      return sous.nom;
+    case "manches":
+      return c.manches;
+    case "seance":
+      return c.seance(sous.nom, sous.questions);
+  }
+}
+
+function resultatDe(r: LigneDHistoire["resultat"], c: Textes): string {
+  switch (r.code) {
+    case "rang":
+      return c.rang(r.rang, r.sur);
+    case "score": {
+      const score = c.score(r.moi, r.autre);
+      return r.issue ? `${c.issues[r.issue]} ${score}` : score;
+    }
+    case "seance":
+      return c.seanceFinie(r.justes, r.repondues);
+    case "a-reprendre":
+      return c.aReprendre;
+  }
+}
+
 /**
  * L'onglet Parties : tout ce qu'on a joué, par jour, filtrable par mode —
  * voir lib/stats/historique.ts.
@@ -72,6 +120,9 @@ const PICTO: Record<ModeDHistoire, ReactNode> = {
  * Paris, puis le navigateur recompte d'un seul geste dans le sien.
  */
 export function ListeDesParties({ lignes }: { lignes: LigneDHistoire[] }) {
+  const t = useT();
+  const langue = useLangue();
+  const c = t.collection.parties;
   const [filtre, setFiltre] = useState<ModeDHistoire | "tout">("tout");
   const fuseau = useSyncExternalStore(
     immobile,
@@ -82,28 +133,28 @@ export function ListeDesParties({ lignes }: { lignes: LigneDHistoire[] }) {
   const [maintenant] = useState(() => Date.now());
 
   if (lignes.length === 0) {
-    return <p className="text-sm text-muted-foreground">Rien encore. Ta première partie ouvrira cet historique.</p>;
+    return <p className="text-sm text-muted-foreground">{c.vide}</p>;
   }
 
-  const jourDe = (ms: number) => dateLisible(ms, { year: "numeric", month: "2-digit", day: "2-digit" }, fuseau);
+  const jourDe = (ms: number) => dateLisible(ms, { year: "numeric", month: "2-digit", day: "2-digit" }, fuseau, langue);
   const aujourdhui = jourDe(maintenant);
   const hier = jourDe(maintenant - 86_400_000);
   const nomDuJour = (ms: number, cle: string) =>
     cle === aujourdhui
-      ? "Aujourd’hui"
+      ? c.aujourdhui
       : cle === hier
-        ? "Hier"
-        : dateLisible(ms, { weekday: "long", day: "numeric", month: "long", year: "numeric" }, fuseau);
+        ? c.hier
+        : dateLisible(ms, { weekday: "long", day: "numeric", month: "long", year: "numeric" }, fuseau, langue);
 
-  const modes = MODES_DE_L_HISTORIQUE.map((m) => ({ ...m, nombre: lignes.filter((l) => l.mode === m.mode).length })).filter(
+  const modes = MODES_DE_L_HISTORIQUE.map((mode) => ({ mode, libelle: c.modes[mode], nombre: lignes.filter((l) => l.mode === mode).length })).filter(
     (m) => m.nombre > 0,
   );
   const vues = filtre === "tout" ? lignes : lignes.filter((l) => l.mode === filtre);
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer les parties">
-        {[{ mode: "tout" as const, libelle: "Tout", nombre: lignes.length }, ...modes].map((m) => (
+      <div className="flex flex-wrap gap-2" role="group" aria-label={c.filtrer}>
+        {[{ mode: "tout" as const, libelle: c.tout, nombre: lignes.length }, ...modes].map((m) => (
           <button
             key={m.mode}
             type="button"
@@ -123,7 +174,7 @@ export function ListeDesParties({ lignes }: { lignes: LigneDHistoire[] }) {
           <ul className="flex flex-col gap-2.5">
             {duJour.map((l) => (
               <li key={l.cle} data-partie={l.mode}>
-                <LigneDePartie l={l} />
+                <LigneDePartie l={l} t={t} />
               </li>
             ))}
           </ul>
@@ -133,21 +184,23 @@ export function ListeDesParties({ lignes }: { lignes: LigneDHistoire[] }) {
   );
 }
 
-function LigneDePartie({ l }: { l: LigneDHistoire }) {
+function LigneDePartie({ l, t }: { l: LigneDHistoire; t: Dictionnaire }) {
+  const c = t.collection.parties;
+  const { titre, sousTitre, resultat } = l;
   const contenu = (
     <>
       <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: TEINTE_DU_MODE[l.mode] }}>
         {PICTO[l.mode]}
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate font-black">{l.titre}</span>
-        <span className="truncate text-xs font-semibold text-muted-foreground">{l.sousTitre}</span>
+        <span className="truncate font-black">{intitule(titre, c)}</span>
+        <span className="truncate text-xs font-semibold text-muted-foreground">{soustitre(sousTitre, c)}</span>
       </span>
       <span
         className="inline-flex h-8 shrink-0 items-center rounded-full px-3.5 text-sm font-black"
         style={{ background: TEINTE_DU_TON[l.ton], color: "var(--candy-ink)" }}
       >
-        {l.resultat}
+        {resultatDe(resultat, c)}
       </span>
       <span className="hidden w-12 shrink-0 text-right font-mono text-xs font-bold text-muted-foreground sm:block">
         <DateLocale ms={l.quand} options={{ hour: "2-digit", minute: "2-digit" }} />

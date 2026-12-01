@@ -12,8 +12,8 @@ const resultat = (r: Partial<Resultat>): Resultat => ({
   quand: new Date("2026-10-30T10:00:00Z"),
   theme: null,
   issue: "victoire",
-  contre: "Multijoueur à 4",
-  bilan: "1er sur 4",
+  contre: { code: "multi", joueurs: 4 },
+  bilan: { code: "rang", rang: 1, sur: 4 },
   lien: "/multi/p1",
   ...r,
 });
@@ -55,17 +55,20 @@ describe("l'historique", () => {
   });
 
   it("dit le rang d'une partie à plusieurs, et le score d'un ancien duel avec son issue", () => {
-    assert.equal(ligneDeResultat(resultat({}), noms).resultat, "1er sur 4");
-    const duel = ligneDeResultat(resultat({ genre: "duel", contre: "Tony", bilan: "3–2", issue: "defaite", lien: null }), noms);
-    assert.equal(duel.titre, "Duel contre Tony");
-    assert.equal(duel.resultat, "Défaite 3–2");
+    assert.deepEqual(ligneDeResultat(resultat({}), noms).resultat, { code: "rang", rang: 1, sur: 4 });
+    const duel = ligneDeResultat(
+      resultat({ genre: "duel", contre: { code: "duel", adversaire: "Tony" }, bilan: { code: "score", moi: 3, autre: 2 }, issue: "defaite", lien: null }),
+      noms,
+    );
+    assert.deepEqual(duel.titre, { code: "duel", adversaire: "Tony" });
+    assert.deepEqual(duel.resultat, { code: "score", moi: 3, autre: 2, issue: "defaite" });
     assert.equal(duel.lien, null);
   });
 
   it("un match de Playoffs : contre qui à deux, à combien au-delà, et l'issue avec les manches", () => {
     const aDeux = ligneDeMatch(match({}), "pierre", noms);
-    assert.equal(aDeux.titre, "Playoffs BO3 contre Tony");
-    assert.equal(aDeux.resultat, "Victoire 2–1");
+    assert.deepEqual(aDeux.titre, { code: "playoffs", bo: 3, adversaire: "Tony" });
+    assert.deepEqual(aDeux.resultat, { code: "score", moi: 2, autre: 1, issue: "victoire" });
     assert.equal(aDeux.ton, "victoire");
     assert.equal(aDeux.lien, "/multi/match/m1");
 
@@ -74,8 +77,8 @@ describe("l'historique", () => {
       "pierre",
       noms,
     );
-    assert.equal(aQuatre.titre, "Playoffs BO3 à 4");
-    assert.equal(aQuatre.resultat, "Défaite 1–2");
+    assert.deepEqual(aQuatre.titre, { code: "playoffs-table", bo: 3, joueurs: 4 });
+    assert.deepEqual(aQuatre.resultat, { code: "score", moi: 1, autre: 2, issue: "defaite" });
     assert.equal(aQuatre.ton, "defaite");
 
     const partage = ligneDeMatch(match({ wins: { pierre: 1, tony: 1 }, vainqueurs: ["pierre", "tony"] }), "pierre", noms);
@@ -83,20 +86,20 @@ describe("l'historique", () => {
   });
 
   it("dit les matières d'un match : une seule pour tout le match, ou une par manche", () => {
-    assert.equal(ligneDeMatch(match({ themes: ["cg-histoire", "cg-histoire", "cg-histoire"] }), "pierre", noms).sousTitre, "Histoire");
-    assert.equal(ligneDeMatch(match({ themes: ["cg-histoire", null, null] }), "pierre", noms).sousTitre, "Une matière par manche");
+    assert.deepEqual(ligneDeMatch(match({ themes: ["cg-histoire", "cg-histoire", "cg-histoire"] }), "pierre", noms).sousTitre, { code: "matiere", nom: "Histoire" });
+    assert.deepEqual(ligneDeMatch(match({ themes: ["cg-histoire", null, null] }), "pierre", noms).sousTitre, { code: "manches" });
   });
 
   it("une séance finie mène à son bilan et se colore à sa part de justes ; en cours, elle se reprend", () => {
     const finie = ligneDeSeance(seance({}), noms);
-    assert.equal(finie.resultat, "8 sur 10");
+    assert.deepEqual(finie.resultat, { code: "seance", justes: 8, repondues: 10 });
     assert.equal(finie.ton, "victoire");
     assert.equal(finie.lien, "/solo/s1/recap");
-    assert.equal(finie.sousTitre, "Histoire · 10 questions");
+    assert.deepEqual(finie.sousTitre, { code: "seance", nom: "Histoire", questions: 10 });
     assert.equal(ligneDeSeance(seance({ justes: 3 }), noms).ton, "defaite");
 
     const enCours = ligneDeSeance(seance({ finishedAt: null, repondues: 2, justes: 1 }), noms);
-    assert.equal(enCours.resultat, "À reprendre");
+    assert.deepEqual(enCours.resultat, { code: "a-reprendre" });
     assert.equal(enCours.ton, "en-cours");
     assert.equal(enCours.lien, "/solo/s1");
   });

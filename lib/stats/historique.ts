@@ -20,14 +20,40 @@ import type { Issue, Resultat } from "@/lib/stats/resultats";
 
 export type ModeDHistoire = "multi" | "playoffs" | "royale" | "entrainement" | "duel";
 
-/** Les filtres de l'onglet, dans l'ordre où ils se lisent. */
-export const MODES_DE_L_HISTORIQUE: readonly { mode: ModeDHistoire; libelle: string }[] = [
-  { mode: "multi", libelle: "Multijoueur" },
-  { mode: "playoffs", libelle: "Playoffs" },
-  { mode: "royale", libelle: "Battle Royale" },
-  { mode: "entrainement", libelle: "Entraînement" },
-  { mode: "duel", libelle: "Anciens duels" },
-];
+/**
+ * Les filtres de l'onglet, dans l'ordre où ils se lisent. Leur nom se lit dans
+ * le dictionnaire (`t.collection.parties.modes`) : le fichier part dans le
+ * navigateur avec l'onglet, et chaque langue y met le sien.
+ */
+export const MODES_DE_L_HISTORIQUE: readonly ModeDHistoire[] = ["multi", "playoffs", "royale", "entrainement", "duel"];
+
+/**
+ * Ce qui se lit à gauche d'une ligne — contre qui, ou à combien. Un code et
+ * ses paramètres, jamais une phrase : l'écran la met dans la langue de qui lit
+ * (`t.collection.parties.intitules`).
+ */
+export type Intitule =
+  | { code: "multi"; joueurs: number }
+  | { code: "royale"; joueurs: number }
+  | { code: "playoffs"; bo: number; adversaire: string }
+  | { code: "playoffs-table"; bo: number; joueurs: number }
+  | { code: "duel"; adversaire: string | null }
+  | { code: "entrainement" };
+
+/** Ce qu'une partie a donné : un rang, ou un score. */
+export type Bilan = { code: "rang"; rang: number; sur: number } | { code: "score"; moi: number; autre: number };
+
+/** Ce qui se lit sous le titre d'une ligne : la matière, et ce qui distingue la partie. */
+export type SousTitre =
+  | { code: "matiere"; nom: string }
+  | { code: "manches" }
+  | { code: "seance"; nom: string; questions: number };
+
+/** Ce qui se lit à droite d'une ligne : le bilan, avec l'issue en mot pour un duel ou un match. */
+export type ResultatDeLigne =
+  | (Bilan & { issue?: Issue })
+  | { code: "seance"; justes: number; repondues: number }
+  | { code: "a-reprendre" };
 
 /** La couleur d'un résultat. Une séance n'est ni gagnée ni perdue : elle se lit à sa part de justes. */
 export type Ton = "victoire" | "defaite" | "nul" | "neutre" | "en-cours";
@@ -38,11 +64,11 @@ export interface LigneDHistoire {
   mode: ModeDHistoire;
   /** En millisecondes : le jour se calcule dans le fuseau de qui lit. */
   quand: number;
-  titre: string;
+  titre: Intitule;
   /** Les matières, et ce qui distingue la partie. */
-  sousTitre: string;
+  sousTitre: SousTitre;
   /** Ce qu'elle a donné : « 1er sur 4 », « Victoire 2–1 », « 8 sur 10 ». */
-  resultat: string;
+  resultat: ResultatDeLigne;
   ton: Ton;
   /** Son écran — classement, salon du match, bilan de séance —, ou null : un duel n'en a plus. */
   lien: string | null;
@@ -66,8 +92,6 @@ export interface MatchJoue {
 /** Le nom des matières d'une partie : « Toutes les matières », « Histoire »… */
 export type NomsDesMatieres = (theme: string | null) => string;
 
-const MOT: Record<"victoire" | "defaite" | "nul", string> = { victoire: "Victoire", defaite: "Défaite", nul: "Égalité" };
-
 export function ligneDeResultat(r: Resultat, noms: NomsDesMatieres): LigneDHistoire {
   const mode: ModeDHistoire = r.genre === "partie" ? "multi" : r.genre;
   return {
@@ -75,9 +99,9 @@ export function ligneDeResultat(r: Resultat, noms: NomsDesMatieres): LigneDHisto
     mode,
     quand: r.quand.getTime(),
     // Un duel dit contre qui ; une partie à plusieurs, à combien — `contre` le porte déjà.
-    titre: mode === "duel" ? `Duel contre ${r.contre}` : r.contre,
-    sousTitre: noms(r.theme),
-    resultat: mode === "duel" ? `${MOT[r.issue]} ${r.bilan}` : r.bilan,
+    titre: r.contre,
+    sousTitre: { code: "matiere", nom: noms(r.theme) },
+    resultat: mode === "duel" ? { ...r.bilan, issue: r.issue } : r.bilan,
     ton: r.issue,
     lien: r.lien,
   };
@@ -106,8 +130,11 @@ export function resultatDeMatch(m: MatchJoue, username: string): Resultat {
     quand: m.quand,
     theme: distinctes.length === 1 ? distinctes[0] : matieresEnTheme(distinctes.flatMap(slugsDeMatieres)),
     issue: issueParmi(m.vainqueurs, username),
-    contre: autres.length === 1 ? `Playoffs BO${m.maxRounds} contre ${playerName(autres[0])}` : `Playoffs BO${m.maxRounds} à ${m.joueurs.length}`,
-    bilan: `${m.wins[username] ?? 0}–${meilleurAutre}`,
+    contre:
+      autres.length === 1
+        ? { code: "playoffs", bo: m.maxRounds, adversaire: playerName(autres[0]) }
+        : { code: "playoffs-table", bo: m.maxRounds, joueurs: m.joueurs.length },
+    bilan: { code: "score", moi: m.wins[username] ?? 0, autre: meilleurAutre },
     lien: `/multi/match/${m.id}`,
   };
 }
@@ -122,8 +149,8 @@ export function ligneDeMatch(m: MatchJoue, moi: string, noms: NomsDesMatieres): 
     mode: "playoffs",
     quand: r.quand.getTime(),
     titre: r.contre,
-    sousTitre: distinctes.length === 1 ? noms(distinctes[0]) : "Une matière par manche",
-    resultat: `${MOT[r.issue]} ${r.bilan}`,
+    sousTitre: distinctes.length === 1 ? { code: "matiere", nom: noms(distinctes[0]) } : { code: "manches" },
+    resultat: { ...r.bilan, issue: r.issue },
     ton: r.issue,
     lien: r.lien,
   };
@@ -136,9 +163,9 @@ export function ligneDeSeance(s: SeanceListee, noms: NomsDesMatieres): LigneDHis
     cle: `entrainement:${s.id}`,
     mode: "entrainement",
     quand: s.createdAt.getTime(),
-    titre: "Entraînement",
-    sousTitre: `${noms(s.theme)} · ${s.total} question${s.total > 1 ? "s" : ""}`,
-    resultat: finie ? `${s.justes} sur ${s.repondues}` : "À reprendre",
+    titre: { code: "entrainement" },
+    sousTitre: { code: "seance", nom: noms(s.theme), questions: s.total },
+    resultat: finie ? { code: "seance", justes: s.justes, repondues: s.repondues } : { code: "a-reprendre" },
     // Les couleurs de la liste des séances, sur l'écran Entraînement : une
     // séance en cours est en attente, pas ratée.
     ton: !finie ? "en-cours" : part === null ? "neutre" : part >= 0.7 ? "victoire" : part >= 0.4 ? "nul" : "defaite",

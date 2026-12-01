@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { AtelierDeFigure } from "@/components/figure/atelier";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { garderMaFigure, relireMaFigure, useMaFigure } from "@/components/figure/ma-figure";
@@ -18,6 +19,7 @@ import { encoderFigure, figureDe } from "@/lib/figure/figure";
  * ci n'écrit que celle du compte.
  */
 export function BoutonDeFigure({ className, visible }: { className: string; visible: boolean }) {
+  const t = useT().collection.atelier;
   const pathname = usePathname();
   const ma = useMaFigure();
   const [ouvert, setOuvert] = useState(false);
@@ -37,8 +39,8 @@ export function BoutonDeFigure({ className, visible }: { className: string; visi
         type="button"
         onClick={() => setOuvert(true)}
         className={className}
-        title="Ta figure"
-        aria-label="Ta figure : ouvrir l'atelier"
+        title={t.titre}
+        aria-label={t.ouvrir}
         data-bouton-figure=""
       >
         {/* Vivante, comme partout ailleurs : une figure figée dans le coin avait

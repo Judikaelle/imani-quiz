@@ -2,6 +2,7 @@
 
 import { type KeyboardEvent, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { PHRASES, REACTIONS, type Emote } from "@/lib/figure/emotes";
 import { useEmotesRecentes } from "@/components/figure/emotes-recentes";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
@@ -32,6 +33,7 @@ export function MenuEmotes({
   onJouer: (texte: string) => void;
   onFermer: () => void;
 }) {
+  const x = useT().collection.emotes;
   const recentes = useEmotesRecentes();
   const boite = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<{ left: number; top: number; cote: "droite" | "gauche" } | null>(null);
@@ -98,7 +100,7 @@ export function MenuEmotes({
       // reste dans la bulle, B la referme, et Start n'ouvre pas la pause
       // par-dessus.
       aria-modal="true"
-      aria-label="Tes emotes"
+      aria-label={x.menu}
       data-cote={place?.cote}
       className="menu-emotes"
       style={{ left: place?.left ?? -9999, top: place?.top ?? 0, width: LARGEUR }}
@@ -106,7 +108,7 @@ export function MenuEmotes({
     >
       {recentes.length > 0 && (
         <>
-          <span className="menu-emotes__titre">Récentes</span>
+          <span className="menu-emotes__titre">{x.recentes}</span>
           <div className="menu-emotes__recentes">
             {recentes.map((e) => (
               <BoutonEmote key={e.texte} emote={e} onJouer={onJouer} />
@@ -115,14 +117,14 @@ export function MenuEmotes({
         </>
       )}
       <span className="menu-emotes__titre">
-        Réactions <kbd>touches 1 à 0</kbd>
+        {x.reactions} <kbd>{x.touches}</kbd>
       </span>
       <div className="menu-emotes__reactions" data-groupe="reactions">
         {REACTIONS.map((e, i) => (
           <BoutonEmote key={e.texte} emote={e} touche={String((i + 1) % 10)} onJouer={onJouer} />
         ))}
       </div>
-      <span className="menu-emotes__titre">Phrases</span>
+      <span className="menu-emotes__titre">{x.phrases}</span>
       <div className="menu-emotes__phrases">
         {PHRASES.map((e) => (
           <BoutonEmote key={e.texte} emote={e} onJouer={onJouer} />
@@ -133,16 +135,19 @@ export function MenuEmotes({
   );
 }
 
-function BoutonEmote({ emote, touche, onJouer }: { emote: Emote; touche?: string; onJouer: (texte: string) => void }) {
+export function BoutonEmote({ emote, touche, onJouer }: { emote: Emote; touche?: string; onJouer: (texte: string) => void }) {
+  const e = useT().collection.emotes;
+  const nom = ((emote.genre === "phrase" ? e.texte : e.noms) as Record<string, string | undefined>)[emote.texte] ?? emote.nom;
   return (
     <button
       type="button"
       onClick={() => onJouer(emote.texte)}
-      aria-label={touche ? `${emote.nom}, touche ${touche}` : emote.nom}
-      title={emote.nom}
+      aria-label={touche ? e.touche(nom, touche) : nom}
+      title={nom}
       data-emote={emote.texte}
     >
-      <span aria-hidden="true">{emote.texte}</span>
+      {/* Une phrase se lit dans la langue ; c'est le français qui part (onJouer). */}
+      <span aria-hidden="true">{emote.genre === "phrase" ? nom : emote.texte}</span>
       {touche && <kbd aria-hidden="true">{touche}</kbd>}
     </button>
   );

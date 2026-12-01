@@ -19,6 +19,11 @@
  * de visage d'un affichage à l'autre. Plus aucun emoji ne se montre.
  */
 
+import type { Dictionnaire } from "@/lib/i18n/fr";
+
+/** La branche du dictionnaire qui nomme les réglages d'une figure (`t.collection.figure`). */
+export type NomsDeFigure = Dictionnaire["collection"]["figure"];
+
 export interface Option {
   id: string;
   nom: string;
@@ -190,13 +195,34 @@ export function memeFigure(a: Figure, b: Figure): boolean {
   return CATEGORIES.every((c) => a[c.id] === b[c.id]);
 }
 
-/** Le nom d'une option, pour les lecteurs d'écran et l'atelier. */
-export function nomDe(categorie: Categorie, id: string): string {
+/**
+ * Le nom d'une option, pour les lecteurs d'écran et l'atelier. Sans `noms`, le
+ * français de la liste ; avec, celui de la langue (`t.collection.figure`).
+ */
+export function nomDe(categorie: Categorie, id: string, noms?: NomsDeFigure): string {
+  if (noms) {
+    const traduit = (noms.options[categorie] as Record<string, string | undefined>)[id];
+    if (traduit !== undefined) return traduit;
+  }
   return CATEGORIES.find((c) => c.id === categorie)?.options.find((o) => o.id === id)?.nom ?? id;
 }
 
+/** Le nom d'un réglage (« Couleur », « Yeux »…), dans la langue de `noms` — le français sans. */
+export function nomDeCategorie(categorie: Categorie, noms?: NomsDeFigure): string {
+  return noms?.categories[categorie] ?? CATEGORIES.find((c) => c.id === categorie)!.nom;
+}
+
 /** La figure dite en mots : ce que lit un lecteur d'écran à sa place. */
-export function decrireFigure(f: Figure): string {
+export function decrireFigure(f: Figure, noms?: NomsDeFigure): string {
+  if (noms) {
+    return noms.description(
+      nomDe("forme", f.forme, noms),
+      nomDe("couleur", f.couleur, noms),
+      f.coiffe === "aucune" ? null : nomDe("coiffe", f.coiffe, noms),
+      f.accessoire === "aucun" ? null : nomDe("accessoire", f.accessoire, noms),
+      f.badge === "aucun" ? null : nomDe("badge", f.badge, noms),
+    );
+  }
   const coiffe = f.coiffe === "aucune" ? "" : `, ${nomDe("coiffe", f.coiffe).toLowerCase()}`;
   const accessoire = f.accessoire === "aucun" ? "" : `, ${nomDe("accessoire", f.accessoire).toLowerCase()}`;
   const badge = f.badge === "aucun" ? "" : `, drapeau ${nomDe("badge", f.badge).toLowerCase()}`;

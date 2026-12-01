@@ -134,7 +134,7 @@ describe("les résultats", () => {
       ],
     });
     const [r] = await listerResultats(moi);
-    assert.deepEqual([r.genre, r.issue, r.bilan], ["partie", "victoire", "1er sur 2"]);
+    assert.deepEqual([r.genre, r.issue, r.bilan], ["partie", "victoire", { code: "rang", rang: 1, sur: 2 }]);
   });
 
   it("une royale se gagne debout, et se perd tombé", async () => {
@@ -152,7 +152,7 @@ describe("les résultats", () => {
     const [gagne] = await listerResultats(debout);
     const [perdu] = await listerResultats(tombe);
     assert.deepEqual([gagne.genre, gagne.issue], ["royale", "victoire"]);
-    assert.deepEqual([perdu.issue, perdu.bilan], ["defaite", "2e sur 2"]);
+    assert.deepEqual([perdu.issue, perdu.bilan], ["defaite", { code: "rang", rang: 2, sur: 2 }]);
   });
 });
 
@@ -190,7 +190,7 @@ describe("le palmarès", () => {
       ],
     });
     const [lu] = await listerLePalmares(gagnant);
-    assert.deepEqual([lu.genre, lu.bilan], ["playoffs", "2–0"]);
+    assert.deepEqual([lu.genre, lu.bilan], ["playoffs", { code: "score", moi: 2, autre: 0 }]);
     const pourLeGagnant = palmaresDe(await listerLePalmares(gagnant));
     const pourLePerdant = palmaresDe(await listerLePalmares(perdant));
     assert.deepEqual([pourLeGagnant.victoires, pourLeGagnant.defaites], [1, 0]);
@@ -204,8 +204,8 @@ describe("le palmarès", () => {
     quand: new Date(10_000 - i),
     theme: null,
     issue,
-    contre: "",
-    bilan: "",
+    contre: { code: "multi", joueurs: 2 },
+    bilan: { code: "rang", rang: 1, sur: 2 },
     lien: "",
   });
 

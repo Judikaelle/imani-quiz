@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 
 /**
  * Les onglets de l'Historique — la maquette A, retenue par Pierre le
@@ -20,15 +21,16 @@ import { type ReactNode, useEffect } from "react";
  * onglets n'ont pas de nombre.
  */
 export const ONGLETS = [
-  { href: "/historique", libelle: "Parties", teinte: "var(--candy-gold)" },
-  { href: "/historique/statistiques", libelle: "Statistiques", teinte: "var(--candy-p1)" },
+  { href: "/historique", id: "parties", teinte: "var(--candy-gold)" },
+  { href: "/historique/statistiques", id: "statistiques", teinte: "var(--candy-p1)" },
   // Mes erreurs, devenu un filtre des questions rencontrées le 1er novembre 2026.
-  { href: "/historique/questions", libelle: "Questions", teinte: "var(--candy-lose)" },
+  { href: "/historique/questions", id: "questions", teinte: "var(--candy-lose)" },
   // L'album d'autocollants, le 30 octobre 2026 : ce que le projecteur a collé, gardé.
-  { href: "/historique/album", libelle: "Album", teinte: "var(--candy-win)" },
+  { href: "/historique/album", id: "album", teinte: "var(--candy-win)" },
 ] as const;
 
 export function OngletsDeLHistorique({ aRevoir }: { aRevoir?: ReactNode }) {
+  const t = useT().collection.historique;
   const pathname = usePathname();
   const router = useRouter();
   const actif = ONGLETS.findIndex((o) => o.href === pathname);
@@ -53,7 +55,7 @@ export function OngletsDeLHistorique({ aRevoir }: { aRevoir?: ReactNode }) {
   }, [actif, router]);
 
   return (
-    <nav aria-label="Historique" className="w-full sm:w-auto sm:self-start">
+    <nav aria-label={t.navigation} className="w-full sm:w-auto sm:self-start">
       {/* Sur un téléphone, quatre onglets et la pastille débordaient : la bande
           défile plutôt que de couper le dernier. */}
       <ul className="flex gap-1.5 overflow-x-auto rounded-full border-[3px] border-foreground/15 bg-card/60 p-1.5 [scrollbar-width:none]">
@@ -65,7 +67,7 @@ export function OngletsDeLHistorique({ aRevoir }: { aRevoir?: ReactNode }) {
               className="group flex h-11 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-[calc(0.82rem*var(--echelle-texte,1))] font-black transition-colors sm:px-5 sm:text-base"
               style={i === actif ? { background: o.teinte, color: "var(--candy-ink)" } : { color: "var(--muted-foreground)" }}
             >
-              {o.libelle}
+              {t.onglets[o.id]}
               {o.href === "/historique/questions" && aRevoir}
             </Link>
           </li>

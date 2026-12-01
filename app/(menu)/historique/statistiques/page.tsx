@@ -1,5 +1,5 @@
 import { nomDeMatiere as nomTraduit } from "@/lib/i18n/matieres";
-import { langueDeLaRequete } from "@/lib/i18n/serveur";
+import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { enTexte } from "@/lib/apparence";
 import { ViewTransition } from "react";
 import {
@@ -20,9 +20,9 @@ import { listerLePalmares, palmaresDe } from "@/lib/stats/resultats";
 
 /** Les trois issues, dans la couleur qu'elles ont partout ailleurs dans le jeu. */
 const OUTCOMES = [
-  { key: "victoires", label: "Victoires", tone: "var(--candy-win)" },
-  { key: "defaites", label: "Défaites", tone: "var(--candy-lose)" },
-  { key: "nuls", label: "Nuls", tone: "var(--candy-gold)" },
+  { key: "victoires", tone: "var(--candy-win)" },
+  { key: "defaites", tone: "var(--candy-lose)" },
+  { key: "nuls", tone: "var(--candy-gold)" },
 ] as const;
 
 /**
@@ -36,7 +36,8 @@ export default async function StatistiquesPage() {
   // Tous les modes : le duel est sorti du menu, et la page ne comptait que
   // lui — dix parties de Multijoueur y donnaient « Aucun duel terminé ».
   // Les Playoffs aussi, depuis le 30 octobre 2026 : un match, une issue.
-  const langue = await langueDeLaRequete();
+  const [langue, t] = await Promise.all([langueDeLaRequete(), traductions()]);
+  const s = t.collection.statistiques;
   const [resultats, themes, calibration, bilan] = await Promise.all([
     listerLePalmares(username),
     listQuizThemes(),
@@ -52,13 +53,13 @@ export default async function StatistiquesPage() {
       <section aria-labelledby="titre-des-statistiques">
         <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h2 id="titre-des-statistiques" className="sr-only">
-            Statistiques
+            {s.titre}
           </h2>
-          <p className="text-sm text-muted-foreground">Toutes les parties terminées : Multijoueur, Playoffs, Battle Royale, et les anciens duels.</p>
+          <p className="text-sm text-muted-foreground">{s.intro}</p>
         </div>
 
         {total === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucune partie terminée pour l&apos;instant.</p>
+          <p className="text-sm text-muted-foreground">{s.vide}</p>
         ) : (
           <>
             {/* Le rendement d'abord : « combien me rapporte une question »
@@ -70,7 +71,7 @@ export default async function StatistiquesPage() {
                 {OUTCOMES.map((outcome) => (
                 <div key={outcome.key} className="candy-card p-7 text-center" style={{ borderColor: outcome.tone }}>
                   <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.3em] text-muted-foreground">
-                    {outcome.label}
+                    {s[outcome.key]}
                   </p>
                   <p className="text-6xl font-black tabular-nums" style={{ color: enTexte(outcome.tone) }}>
                     {stats[outcome.key]}
@@ -83,36 +84,34 @@ export default async function StatistiquesPage() {
             <div className="mb-6 flex flex-wrap gap-3 text-xs font-bold">
               {stats.serieEnCours && (
                 <span className="candy-panel px-4 py-2">
-                  🔥 Série en cours : {stats.serieEnCours.longueur}{" "}
-                  {stats.serieEnCours.issue === "victoire" ? "victoire" : "défaite"}
-                  {stats.serieEnCours.longueur > 1 ? "s" : ""} d&apos;affilée
+                  {s.serieEnCours(stats.serieEnCours.issue, stats.serieEnCours.longueur)}
                 </span>
               )}
               <span className="candy-panel px-4 py-2 text-muted-foreground">
-                Meilleure série de victoires : {stats.meilleureSerie}
+                {s.meilleureSerie(stats.meilleureSerie)}
               </span>
             </div>
 
             <div className="grid items-start gap-6 lg:grid-cols-2">
               <div className="candy-card p-7">
-                <h2 className="mb-5 text-lg font-black">Par thème</h2>
+                <h2 className="mb-5 text-lg font-black">{s.parTheme}</h2>
                 <ul className="flex flex-col gap-4">
-                  {stats.parTheme.map((t) => {
-                    const played = t.victoires + t.defaites + t.nuls;
+                  {stats.parTheme.map((r) => {
+                    const played = r.victoires + r.defaites + r.nuls;
                     // Part de victoires sur ce thème : la barre dit d'un coup
                     // d'œil ce que la ligne de chiffres demandait de calculer.
-                    const share = played > 0 ? Math.round((t.victoires / played) * 100) : 0;
+                    const share = played > 0 ? Math.round((r.victoires / played) * 100) : 0;
                     return (
-                      <li key={t.theme}>
+                      <li key={r.theme}>
                         <div className="mb-1.5 flex items-center justify-between text-sm">
                           <span className="flex items-center gap-2 font-bold">
                             <span aria-hidden="true">
-                              {t.theme === "culture-generale" || t.theme === "plusieurs" ? "🎲" : themeIcon(t.theme)}
+                              {r.theme === "culture-generale" || r.theme === "plusieurs" ? "🎲" : themeIcon(r.theme)}
                             </span>
-                            {nomDeMatiere(t.theme, themeNames)}
+                            {nomDeMatiere(r.theme, themeNames, t)}
                           </span>
                           <span className="text-xs text-muted-foreground">
-                            {t.victoires}V · {t.defaites}D{t.nuls > 0 ? ` · ${t.nuls}N` : ""}
+                            {s.bilanParTheme(r.victoires, r.defaites, r.nuls)}
                           </span>
                         </div>
                         <div className="h-3 overflow-hidden rounded-full bg-accent">
