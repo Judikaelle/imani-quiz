@@ -1,10 +1,12 @@
 "use client";
 
 import { type CSSProperties, memo, type ReactNode, useEffect, useMemo } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { BulleDEmote } from "@/components/figure/bulle-d-emote";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { ParticulesDEmotes } from "@/components/figure/particules-d-emotes";
 import { playerName } from "@/lib/duel/display";
+import type { Dictionnaire } from "@/lib/i18n/fr";
 import { reactionDeTouche } from "@/lib/figure/emotes";
 import { estBot } from "@/lib/multi/bots";
 import type { FigureDeRoyale, PalierDeRoyale } from "@/lib/multi/royale-ecran";
@@ -224,6 +226,7 @@ function FigureAEmote({
   children: ReactNode;
 }) {
   const style = grise ? GRISE : undefined;
+  const t = useT().royale.figures;
   return (
     <span data-boite="" className={`relative ${className}`}>
       {onEmote ? (
@@ -231,8 +234,8 @@ function FigureAEmote({
           type="button"
           onClick={(ev) => onEmote(ev.currentTarget)}
           data-ma-figure=""
-          aria-label="Tes emotes (touche E)"
-          title="Tes emotes — E, ou 1 à 0 pour une réaction"
+          aria-label={t.emotesAria}
+          title={t.emotesTitre}
           className="block cursor-pointer select-none rounded-full outline-offset-2 focus-visible:outline-3 focus-visible:outline-candy-gold"
           style={style}
         >
@@ -250,13 +253,10 @@ function FigureAEmote({
   );
 }
 
-const LIBELLE: Record<string, string> = {
-  parti: "a quitté",
-  tombe: "sort du jeu",
-  spectateur: "regarde",
-  blesse: "perd une vie",
-  "en-jeu": "en lice",
-};
+/** Le mot de l'état d'une figure, dans la langue de qui lit. */
+function libelleDeLEtat(t: Dictionnaire["royale"]["figures"], etat: ReturnType<typeof etatDeLaFigure>): string {
+  return t.etats[etat === "en-jeu" ? "enJeu" : etat];
+}
 
 function Coeur({ taille, plein }: { taille: number; plein: boolean }) {
   return (
@@ -296,6 +296,7 @@ function Figure({
   /** Ouvrir le menu d'emotes quand c'est SA figure. */
   onEmote?: (ancre: HTMLElement) => void;
 }) {
+  const t = useT().royale.figures;
   const etat = etatDeLaFigure(f);
   const moi = f.ligne.username === monUsername;
   const ami = estAmi(f.ligne.username, monUsername);
@@ -312,8 +313,8 @@ function Figure({
     // Sur sa dernière vie, la tuile clignote en rouge — la mienne garde son or,
     // celle d'un ami son bleu : c'est leur cadre qui les fait retrouver.
     "data-derniere-vie": auBord && !moi && !ami && etat !== "tombe" ? "" : undefined,
-    title: `${nom} — ${LIBELLE[etat]}`,
-    "aria-label": `${nom} — ${LIBELLE[etat]}`,
+    title: `${nom} — ${libelleDeLEtat(t, etat)}`,
+    "aria-label": `${nom} — ${libelleDeLEtat(t, etat)}`,
   };
 
   /*
@@ -336,7 +337,7 @@ function Figure({
         : "var(--border)";
   // Le nom, à toutes les tailles pour un ami et pour moi : la pastille n'en
   // montre aucun, et c'est à cette taille-là, à cinquante, qu'on les cherche.
-  const etiquette = mesures.nom !== "" ? nom : moi ? "toi" : ami ? nom : null;
+  const etiquette = mesures.nom !== "" ? nom : moi ? t.toi : ami ? nom : null;
 
   const coeurs = (
     <div className="flex gap-0.5" aria-hidden="true">
@@ -411,10 +412,11 @@ const ColonneDeFigures = memo(function ColonneDeFigures({
   cote: "gauche" | "droite";
   onEmote?: (ancre: HTMLElement) => void;
 }) {
+  const t = useT().royale.figures;
   return (
     <ul
       data-colonne={cote}
-      aria-label={cote === "gauche" ? "Les figures, première moitié" : "Les figures, seconde moitié"}
+      aria-label={cote === "gauche" ? t.premiereMoitie : t.secondeMoitie}
       /* LE MÊME DÉCALAGE HAUT QUE LA COLONNE DE JEU, DES DEUX CÔTÉS. La barre
          système a un bloc fixe en haut à gauche ET à droite, et sans ce
          décalage les premières figures sont recouvertes : un clic destiné à
@@ -431,10 +433,11 @@ const ColonneDeFigures = memo(function ColonneDeFigures({
 
 /** Les écrans étroits : l'emoji seul, dix par rangée, et mes cœurs nulle part — la jauge les porte. */
 const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername, onEmote }: { figures: FigureDeRoyale[]; monUsername: string; onEmote?: (ancre: HTMLElement) => void }) {
+  const t = useT().royale.figures;
   return (
     <ul
       data-colonne="bande"
-      aria-label="Les figures"
+      aria-label={t.bande}
       className="order-last mx-auto grid w-full max-w-5xl grid-cols-10 gap-1 px-4 pb-6 lg:hidden"
     >
       {figures.map((f, rang) => {
@@ -453,8 +456,8 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername, onEmot
                 ? ""
                 : undefined
             }
-            title={`${nom} — ${LIBELLE[etat]}`}
-            aria-label={`${nom} — ${LIBELLE[etat]}`}
+            title={`${nom} — ${libelleDeLEtat(t, etat)}`}
+            aria-label={`${nom} — ${libelleDeLEtat(t, etat)}`}
             className="royale-pose-figure flex aspect-square flex-col items-center justify-center gap-0.5 rounded-xl border-2 py-1"
             style={{
               ["--royale-rang" as string]: rang,
@@ -513,14 +516,15 @@ const BandeDeRoyale = memo(function BandeDeRoyale({ figures, monUsername, onEmot
  * trace.
  */
 const BandeDesSorties = memo(function BandeDesSorties({ figures }: { figures: FigureDeRoyale[] }) {
+  const t = useT().royale.figures;
   return (
     <div className="flex flex-col items-center gap-1.5 px-4 pt-2" data-colonne="sorties">
       {/* TOUT EN BAS ET CENTRÉE. Elle était collée à gauche derrière son
           étiquette, ce qui en faisait une ligne de plus à lire au lieu d'une
           rangée qu'on embrasse d'un coup d'œil. */}
-      <span className="text-[calc(0.6rem*var(--echelle-texte,1))] font-black uppercase tracking-widest text-muted-foreground">Sorties</span>
+      <span className="text-[calc(0.6rem*var(--echelle-texte,1))] font-black uppercase tracking-widest text-muted-foreground">{t.sorties}</span>
       <ul
-        aria-label="Les figures sorties du jeu"
+        aria-label={t.sortiesListe}
         className="flex max-w-full flex-wrap items-center justify-center gap-1"
       >
         {figures.map((f) => {
@@ -531,8 +535,8 @@ const BandeDesSorties = memo(function BandeDesSorties({ figures }: { figures: Fi
               key={f.ligne.username}
               data-figure={f.ligne.username}
               data-etat={etat}
-              title={`${nom} — ${LIBELLE[etat]}`}
-              aria-label={`${nom} — ${LIBELLE[etat]}`}
+              title={`${nom} — ${libelleDeLEtat(t, etat)}`}
+              aria-label={`${nom} — ${libelleDeLEtat(t, etat)}`}
               className="text-lg leading-none"
               style={{ filter: "grayscale(1)", opacity: etat === "parti" ? 0.22 : 0.42 }}
             >

@@ -1,6 +1,7 @@
 "use client";
 
-import { useLangue } from "@/components/i18n/fournisseur-de-langue";
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
+import type { Dictionnaire } from "@/lib/i18n/fr";
 import { nomDeMatiere } from "@/lib/i18n/matieres";
 import Link from "next/link";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -217,9 +218,11 @@ export function RoyalePlay({
   // quelqu'un (components/stickers/planche.tsx).
   useEffect(() => prendreLesMarges(), []);
   const langue = useLangue();
+  const t = useT();
+  const tr = t.royale;
   const nomDeLaMatiere = (slug: string) => {
-    const t = themes.find((x) => x.slug === slug);
-    return t && nomDeMatiere(t.slug, t.name, langue);
+    const theme = themes.find((x) => x.slug === slug);
+    return theme && nomDeMatiere(theme.slug, theme.name, langue);
   };
   const [source, setSource] = useState<SourceDeRoyale>(null);
   /**
@@ -440,6 +443,7 @@ export function RoyalePlay({
         hote,
         deboutSiJePars(table.grille, username),
         "royale",
+        t.multi.depart,
       )
     : null;
   useEffect(() => {
@@ -466,7 +470,7 @@ export function RoyalePlay({
         mesVies: table.mesVies,
         solution: resolution.solution,
         mot: resolution.motDeLaFin,
-      })
+      }, t)
     : "";
 
 
@@ -629,10 +633,10 @@ export function RoyalePlay({
                 className="royale-fini candy-title leading-none"
                 style={{ fontSize: "clamp(2.4rem, 9vw, 5rem)", color: "var(--candy-gold)" }}
               >
-                C&apos;est fini
+                {tr.salle.cEstFini}
               </span>
               <p className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-                On compte les survivantes…
+                {tr.salle.onCompte}
               </p>
             </div>
           ) : (
@@ -646,10 +650,10 @@ export function RoyalePlay({
           contenu: (
             <div className="mx-auto max-w-md px-6 py-16 text-center">
               <p className="mb-4 text-sm text-muted-foreground">
-                {ecran.parti ? "Tu as quitté cette royale." : "Cette royale s'est arrêtée."}
+                {ecran.parti ? tr.salle.aQuitte : tr.salle.arretee}
               </p>
               <Link href="/royale" transitionTypes={[NAV_BACK]} className="text-sm underline">
-                Nouvelle royale
+                {tr.salle.nouvelle}
               </Link>
             </div>
           ),
@@ -660,18 +664,18 @@ export function RoyalePlay({
           cle: "salon",
           contenu: (
             <SalonDePartie
-              surtitre="Salon"
-              titre="Battle Royale"
-              accroche={`Jusqu’à ${plafondDe("royale")} à table. Une erreur coûte une vie, le silence aussi. Qui reste debout gagne.`}
+              surtitre={tr.salle.salon}
+              titre={tr.salle.titre}
+              accroche={tr.salle.accroche(plafondDe("royale"))}
               teinte={COULEURS_DES_MODES.royale.teinte}
               tuiles={[
                 {
                   cle: "vies",
-                  nom: "Vies",
-                  etiquette: "Vies au départ",
+                  nom: tr.salle.viesNom,
+                  etiquette: tr.salle.viesEtiquette,
                   options: CRANS.vies,
                   valeur: ecran.etat.mesVies,
-                  note: "au départ, pour tout le monde",
+                  note: tr.salle.viesNote,
                   regler: (v) => {
                     garderReglagesDeLaRoyale({ vies: Number(v) });
                     return modifierReglagesAction(partieId, { viesInitiales: Number(v) });
@@ -683,7 +687,7 @@ export function RoyalePlay({
                     garderReglagesDeLaRoyale({ temps: v });
                     return modifierReglagesAction(partieId, { timerSeconds: v });
                   },
-                  "pour répondre, une fois l’énoncé lu",
+                  tr.salle.tempsNote,
                 ),
                 tuileDesBots("royale", ecran.etat.joueurs.filter((j) => estBot(j.username)).length, (v) => {
                   garderReglagesDeLaRoyale({ bots: v });
@@ -693,12 +697,12 @@ export function RoyalePlay({
               matieres={
                 themes.length > 0
                   ? {
-                      resume: libelleDesMatieres(ecran.etat.theme, nomDeLaMatiere),
+                      resume: libelleDesMatieres(ecran.etat.theme, nomDeLaMatiere, t),
                       editeur: (
                         <MatieresPicker
                           themes={themes}
                           value={ecran.etat.theme}
-                          etiquette="Matières"
+                          etiquette={tr.salle.matieres}
                           onChange={(theme) => {
                             garderReglagesDeLaRoyale({ theme });
                             void modifierReglagesAction(partieId, { theme });
@@ -718,16 +722,13 @@ export function RoyalePlay({
               choisirFigure={(id) => envoyer(choisirAvatarMultiAction(partieId, id), "choisir sa figure")}
               playFx={playFx}
               lancement={{
-                libelle: "Lancer la royale",
-                quoi: "la royale",
+                libelle: tr.salle.lancer,
+                quoi: tr.salle.lancerQuoi,
                 teinte: "or",
                 onLancer: () => envoyer(lancerPartieAction(partieId), "lancer la royale"),
               }}
               regle={
-                <>
-                  Une erreur coûte une vie, le silence aussi. À zéro vie on reste à table&nbsp;: regarder la suite fait partie du
-                  jeu.
-                </>
+                tr.salle.regle
               }
             />
           ),
@@ -785,7 +786,7 @@ export function RoyalePlay({
                   {reste}
                 </span>
                 <p className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-                  {table.enLice} en lice
+                  {tr.jauge.enLice(table.enLice)}
                 </p>
               </div>
             ),
@@ -845,14 +846,14 @@ export function RoyalePlay({
  * pleine ne fait pas.
  */
 /** Comment une royale s'est terminée pour quelqu'un, en toutes lettres. */
-function issueDe(ligne: RangDeRoyale): string {
-  if (ligne.sort === "parti") return "A quitté";
-  if (ligne.sort === "debout") return "Debout";
+function issueDe(ligne: RangDeRoyale, t: Dictionnaire["royale"]["fin"]): string {
+  if (ligne.sort === "parti") return t.aQuitte;
+  if (ligne.sort === "debout") return t.debout;
   // « Hors jeu » plutôt qu'un participe accordé au masculin : l'interface
   // s'adresse à qui joue sans lui supposer un genre, et `inclusive.test.ts`
   // le garde désormais — sa liste ne nommait pas ce cas, et la royale est
   // passée par le trou.
-  return ligne.elimineAuTour === null ? "Hors jeu" : `Question ${ligne.elimineAuTour + 1}`;
+  return ligne.elimineAuTour === null ? t.horsJeu : t.question(ligne.elimineAuTour + 1);
 }
 
 /**
@@ -880,6 +881,8 @@ function FinDeRoyale({
   username: string;
   partieId: string;
 }) {
+  const dict = useT().royale;
+  const t = dict.fin;
   const avatarDe = (u: string) => grille.find((l) => l.username === u)?.avatar ?? null;
   const jaiGagne = vainqueurs.includes(username);
   const monRang = classement.find((l) => l.username === username)?.rang;
@@ -890,19 +893,19 @@ function FinDeRoyale({
         className="ui-arrivee candy-title mb-2 text-center text-5xl sm:text-6xl"
         style={{ color: jaiGagne ? "var(--candy-gold)" : "var(--candy-lose-texte)" }}
       >
-        {jaiGagne ? "Victoire !" : "Fin de la royale"}
+        {jaiGagne ? t.victoire : t.finDeLaRoyale}
       </h1>
 
       <p className="mb-8 text-center text-sm font-bold text-muted-foreground">
         {vainqueurs.length === 0
-          ? "Personne ne reste debout."
+          ? t.personne
           : vainqueurs.length === 1
-            ? `${playerName(vainqueurs[0])} reste debout.`
-            : `${vainqueurs.length} ex aequo, sortie à la même question.`}
+            ? t.resteDebout(playerName(vainqueurs[0]))
+            : t.exAequo(vainqueurs.length)}
         {/* Le rang 1 à part : « 1ᵉ » n'est pas un ordinal français, et le
             vainqueur passait par cette phrase comme tout le monde. */}
-        {monRang === 1 && ` Tu restes en tête sur ${classement.length}.`}
-        {monRang !== undefined && monRang > 1 && ` Tu finis ${monRang}ᵉ sur ${classement.length}.`}
+        {monRang === 1 && ` ${t.enTete(classement.length)}`}
+        {monRang !== undefined && monRang > 1 && ` ${t.tuFinis(monRang, classement.length)}`}
       </p>
 
       {/* Les vainqueurs en grand, avant le tableau : c'est ce qu'on vient voir. */}
@@ -920,12 +923,12 @@ function FinDeRoyale({
         ))}
       </div>
 
-      <table className="candy-card w-full overflow-hidden text-sm" aria-label="Classement de la royale">
+      <table className="candy-card w-full overflow-hidden text-sm" aria-label={t.classement}>
         <thead>
           <tr className="text-left text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
-            <th className="px-4 py-3">Rang</th>
-            <th className="px-4 py-3">Pseudo</th>
-            <th className="px-4 py-3 text-right">Fin</th>
+            <th className="px-4 py-3">{t.rang}</th>
+            <th className="px-4 py-3">{t.pseudo}</th>
+            <th className="px-4 py-3 text-right">{t.fin}</th>
           </tr>
         </thead>
         <tbody>
@@ -950,7 +953,7 @@ function FinDeRoyale({
                 </span>
                 {playerName(l.username)}
               </td>
-              <td className="px-4 py-2.5 text-right font-mono text-muted-foreground">{issueDe(l)}</td>
+              <td className="px-4 py-2.5 text-right font-mono text-muted-foreground">{issueDe(l, t)}</td>
             </tr>
           ))}
         </tbody>
@@ -966,7 +969,7 @@ function FinDeRoyale({
           className="candy-btn px-8 py-4 text-lg text-[var(--candy-ink)]"
           style={{ background: "var(--candy-lose)", borderColor: "rgba(0,0,0,0.25)" }}
         >
-          Nouvelle royale
+          {dict.salle.nouvelle}
         </Link>
       </div>
     </div>
