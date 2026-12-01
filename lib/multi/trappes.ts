@@ -1,3 +1,4 @@
+import { fr } from "@/lib/i18n/fr";
 import { playerName } from "@/lib/duel/display";
 import {
   CONFIDENCE_BONUS_CORRECT,
@@ -136,8 +137,6 @@ function rangDe(scores: Record<string, number>, joueurs: string[], u: string): n
   return 1 + joueurs.filter((v) => scores[v] > scores[u]).length;
 }
 
-const rangEcrit = (r: number) => (r === 1 ? "1ʳᵉ" : `${r}ᵉ`);
-
 /**
  * Ce que dit « Si c'est… » sous chacune des deux tuiles : qui mènerait, sinon
  * ma place, sinon combien auraient trouvé. Il dit l'enjeu des deux côtés, donc
@@ -151,28 +150,29 @@ export function textesSi(
   series: Record<string, number>,
   moi: string,
   finale: boolean,
+  ms: (typeof fr)["multi"]["si"] = fr.multi.si,
 ): [string, string] {
   const chefAvant = enTete(avant, joueurs);
   const [a, b] = duo.map((t) => scoresSiCetait(t, ligne, joueurs, avant, series));
   const tete = (l: string | null) => {
-    if (!l) return "égalité en tête";
-    if (finale) return l === moi ? "tu gagnes la partie" : `${playerName(l)} gagne la partie`;
-    if (l === moi) return l === chefAvant ? "tu gardes la tête" : "tu prends la tête";
-    return `${playerName(l)} ${l === chefAvant ? "garde" : "prend"} la tête`;
+    if (!l) return ms.egaliteTete;
+    if (finale) return l === moi ? ms.gagneMoi : ms.gagne(playerName(l));
+    if (l === moi) return l === chefAvant ? ms.gardesTete : ms.prendsTete;
+    return ms.teteAutre(playerName(l), l === chefAvant);
   };
   const rangAvant = joueurs.includes(moi) ? rangDe(avant, joueurs, moi) : 0;
-  const place = (r: number) => (r < rangAvant ? `tu passes ${rangEcrit(r)}` : r === rangAvant ? `tu restes ${rangEcrit(r)}` : `tu recules ${rangEcrit(r)}`);
+  const place = (r: number) => (r < rangAvant ? ms.passes(ms.rang(r)) : r === rangAvant ? ms.restes(ms.rang(r)) : ms.recules(ms.rang(r)));
   const compte = (t: string) => {
     const k = joueurs.filter((u) => ligne.reponses[u]?.choice === t).length;
     const repondants = joueurs.filter((u) => ligne.reponses[u]).length;
-    return k === 0 ? "personne" : k === repondants && k >= 2 ? "carton plein" : `${k} bonne${k > 1 ? "s" : ""} réponse${k > 1 ? "s" : ""}`;
+    return k === 0 ? ms.personne : k === repondants && k >= 2 ? ms.cartonPlein : ms.bonnes(k);
   };
   const [ta, tb] = [enTete(a, joueurs), enTete(b, joueurs)];
   let dit: [string, string];
   if (ta !== tb) dit = [tete(ta), tete(tb)];
   else if (joueurs.includes(moi) && rangDe(a, joueurs, moi) !== rangDe(b, joueurs, moi)) dit = [place(rangDe(a, joueurs, moi)), place(rangDe(b, joueurs, moi))];
   else dit = [compte(duo[0]), compte(duo[1])];
-  return [`Si c’est ça : ${dit[0]}`, `Si c’est ça : ${dit[1]}`];
+  return [ms.siCestCa(dit[0]), ms.siCestCa(dit[1])];
 }
 
 /**
@@ -192,6 +192,7 @@ export function trappesDe({
   finChute,
   finale,
   moi,
+  mots,
 }: {
   ligne: Pick<QuestionAuProjecteur, "questionId" | "answer" | "choices" | "reponses" | "detail">;
   /** Les tuiles, dans l'ordre de l'écran. */
@@ -202,6 +203,8 @@ export function trappesDe({
   finChute: number;
   finale: boolean;
   moi: string;
+  /** Les mots du « Si c'est ça », dans la langue de l'écran. */
+  mots?: (typeof fr)["multi"]["si"];
 }): Trappes {
   const figures = (t: string) => joueurs.filter((u) => ligne.reponses[u]?.choice === t);
   const juste = (t: string) => t === ligne.answer || figures(t).some((u) => ligne.reponses[u]!.correct);
@@ -239,7 +242,7 @@ export function trappesDe({
     tuiles: duo,
     debut: c,
     fin: c + (finale ? FACE_A_FACE_FINALE_MS : FACE_A_FACE_MS),
-    si: textesSi(duo, ligne, joueurs, avant, series, moi, finale),
+    si: textesSi(duo, ligne, joueurs, avant, series, moi, finale, mots),
   };
   c = face.fin;
   quand[adversaire] = c;

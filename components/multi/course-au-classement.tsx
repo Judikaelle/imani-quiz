@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { enTexte } from "@/lib/apparence";
 import { emojiDe, signe } from "@/components/multi/reveal-pieces";
 import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
@@ -8,6 +9,7 @@ import {
   type CleDeVague,
   type Course,
   evenementAffiche,
+  miseEnPhrase,
   ordreDansLaCourse,
   phraseDe,
   placeDansLaCourse,
@@ -85,6 +87,7 @@ export function Piece({ piece, grande = false }: { piece: { texte: string; fond:
  * La hauteur est tenue même vide, pour que le tableau ne saute pas.
  */
 export function EnTeteDeLaCourse({ course, t, username }: { course: Course; t: number; username: string }) {
+  const m = useT().multi.course;
   const vague = t >= 0 ? vagueEnCours(course, t) : null;
   const e = t >= 0 ? evenementAffiche(course, t) : null;
   const lent = course.ralenti !== null && t >= course.ralenti.de && t < course.ralenti.a;
@@ -109,9 +112,9 @@ export function EnTeteDeLaCourse({ course, t, username }: { course: Course; t: n
       {vague && (
         <span key={vague.cle} className="multi-annonce flex items-center gap-2">
           <span className="rounded-full px-3 py-1 text-sm font-black" style={{ background: TEINTES[vague.cle], color: "var(--candy-ink)" }}>
-            {vague.nom}
+            {m.vagues[vague.cle].nom}
           </span>
-          <span className="text-xs font-bold text-muted-foreground">{vague.regle}</span>
+          <span className="text-xs font-bold text-muted-foreground">{vague.cle === "mise" && vague.mises.length > 0 ? vague.mises.map((x) => miseEnPhrase(x, m)).join(" · ") : m.vagues[vague.cle].regle}</span>
         </span>
       )}
       <span className="ml-auto flex items-center gap-2">
@@ -121,12 +124,12 @@ export function EnTeteDeLaCourse({ course, t, username }: { course: Course; t: n
             className="duel-pulse rounded-full px-3 py-1 text-xs font-black uppercase tracking-[0.14em]"
             style={{ background: "var(--candy-gold)", color: "var(--candy-ink)" }}
           >
-            ◀◀ ralenti
+            {m.ralenti}
           </span>
         )}
         {e && (
           <span key={`${e.t}`} data-course-fil="" className="multi-annonce text-right text-sm font-black" style={{ color: enTexte(couleur) }}>
-            <span aria-hidden="true">{signeDe}</span> {phraseDe(e, username)}
+            <span aria-hidden="true">{signeDe}</span> {phraseDe(e, username, m.phrases)}
           </span>
         )}
       </span>
@@ -155,13 +158,14 @@ export function MonAddition({
   rangApres: number | undefined;
   premiere: boolean;
 }) {
+  const m = useT().multi.course;
   if (rangApres === undefined) return null;
   const pieces = course.vagues
     .filter((v) => t >= v.debut && v.delta[username])
-    .map((v) => ({ cle: v.cle, nom: v.cle === "reponse" ? "réponse" : null, piece: pieceDe(v, username, ligne)! }));
+    .map((v) => ({ cle: v.cle, nom: v.cle === "reponse" ? m.reponseCourt : null, piece: pieceDe(v, username, ligne)! }));
   const finie = t >= course.duree;
   const total = course.vagues.reduce((a, v) => a + (v.delta[username] ?? 0), 0);
-  const place = finie && rangAvant !== undefined ? placeDansLaCourse({ rangAvant, rangApres, premiere }) : null;
+  const place = finie && rangAvant !== undefined ? placeDansLaCourse({ rangAvant, rangApres, premiere }, m.place) : null;
   // MA PLACE SE DIT, dans une région vivante montée dès le départ de la course
   // — c'est la seule phrase de la révélation qui me regarde, et elle restait
   // muette (audit d'accessibilité du 20 novembre 2026). Sans flèche ni
@@ -172,7 +176,7 @@ export function MonAddition({
   return (
     <div className="mt-3 flex min-h-9 flex-wrap items-center gap-2 text-sm" data-mon-addition="">
       {annonce}
-      <span className="font-black text-muted-foreground">Toi</span>
+      <span className="font-black text-muted-foreground">{m.toi}</span>
       {pieces.map(({ cle, nom, piece }) => (
         <span key={cle} className="multi-gommette inline-flex h-7 items-center rounded-full px-2.5 font-mono font-black" style={{ background: piece.fond, color: "var(--candy-ink)" }}>
           {nom ? `${nom} ` : ""}

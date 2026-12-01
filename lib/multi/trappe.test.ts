@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { encoderFigure, figureDe } from "@/lib/figure/figure";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import { DUREE_DE_LA_FEINTE_MS, DUREE_DE_LA_RUEE_MS, DUREE_DE_REVELATION_MS, dureeDeRevelation, FEINTES, feinteDuTour, rueeAuTour } from "./royale";
 import type { SortDeJoueur } from "./resolution";
 import {
@@ -755,6 +756,26 @@ describe("les taquineries", () => {
       const tri = [...l].sort((x, y) => x.de - y.de);
       for (let i = 1; i < tri.length; i++) assert.ok(tri[i].de >= tri[i - 1].a, `${qui} parle deux fois en même temps`);
     }
+  });
+});
+
+describe("la trappe en anglais", () => {
+  // Les taquineries fusionnées étaient devenues des objets `{0:…,1:…}` :
+  // `remplir(choisir(TAQUINERIES.chute))` levait sur `.replace`, et la
+  // Royale plantait à presque chaque tour.
+  it("se planifie sans lever, et ses bulles disent quelque chose", () => {
+    const sorts = [
+      sort("a1", "Jupiter", 1),
+      sort("a2", "Jupiter", 3, { trajet: ["Uranus", "Saturne", "Neptune", "Jupiter"].map((choix, k) => ({ choix, ms: 2_000 + k * 1_500, entree: "souris" as const })) }),
+      sort("x1", "Uranus", 2),
+      sort("b1", "Saturne", 2),
+      sort("b2", "Saturne", 2),
+      sort("moi", "Saturne", 1),
+    ];
+    const e = entree(sorts);
+    const plan = planSur(e, geometrie(e), dictionnaire("en").multi.trappe);
+    assert.ok(plan.bulles.length > 0, "aucune bulle");
+    for (const b of plan.bulles) assert.ok(typeof b.texte === "string" && b.texte.trim() !== "", `bulle vide : ${JSON.stringify(b)}`);
   });
 });
 

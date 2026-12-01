@@ -1,6 +1,9 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
+import { titreDAutocollant } from "@/lib/album/traduire";
 import { type CSSProperties, type ReactNode, useMemo } from "react";
+import { texteDEmote } from "@/components/figure/bulle-d-emote";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { reducedMotion } from "@/components/quiz/use-count-up";
 import { playerName } from "@/lib/duel/display";
@@ -111,6 +114,8 @@ export function RecapGrosPlan({
   /** Le classement de la partie, celui de la page de fin. */
   classement: { username: string; rang: number }[];
 }) {
+  const tr = useT();
+  const rg = tr.multi.recap;
   const mouvement = useMemo(() => !reducedMotion(), []);
   // L'écran se redessine à chaque image, et `avatarDe` avec lui : on tient les couleurs par les avatars eux-mêmes.
   const cleAvatars = M.joueurs.map((u) => avatarDe(u) ?? "").join("\n");
@@ -121,10 +126,10 @@ export function RecapGrosPlan({
   // les miennes.
   const masquerEmotes = useReglage(readMasquerEmotes, SETTINGS_DEFAULTS.masquerEmotes);
   const emotes = useMemo(
-    () => emotesDe(M, T).filter((e) => emoteAMontrer(e.texte, M.joueurs[e.p], username, masquerEmotes) !== null),
-    [M, T, username, masquerEmotes],
+    () => emotesDe(M, T, rg).filter((e) => emoteAMontrer(e.texte, M.joueurs[e.p], username, masquerEmotes) !== null),
+    [M, T, rg, username, masquerEmotes],
   );
-  const lignes = useMemo(() => classementFinal(M, classement), [M, classement]);
+  const lignes = useMemo(() => classementFinal(M, classement, rg), [M, classement, rg]);
   const nom = (p: number) => playerName(M.joueurs[p]);
   const Q = M.Q;
   // Sans mouvement, le récap s'affiche fini : la courbe entière et le classement.
@@ -334,7 +339,7 @@ export function RecapGrosPlan({
     const sc = lerp(0.15, 1, rebond(clamp(depuis / 450))) * lerp(1, 0.2, vol);
     const c = M.coups[b.q - 1][b.heros];
     const mise = c.mise ? CONFIDENCE_BY_VALUE[c.mise] : null;
-    const titre = b.type === "chute" ? `${nom(b.heros)} dégringole !` : b.type === "rejoint" ? `${nom(b.heros)} rejoint ${nom(b.victime!)} !` : `${nom(b.heros)} passe devant !`;
+    const titre = b.type === "chute" ? rg.medChute(nom(b.heros)) : b.type === "rejoint" ? rg.medRejoint(nom(b.heros), nom(b.victime!)) : rg.medPasse(nom(b.heros));
     medaillon = (
       <div className="recap-gp-medaillon" style={place(x, y, `scale(${sc.toFixed(3)}) rotate(${(Math.sin(depuis / 260) * 4 - vol * 20).toFixed(1)}deg)`)}>
         <div className="recap-gp-rayons" style={{ rotate: `${(depuis / 12).toFixed(1)}deg` }} />
@@ -345,10 +350,10 @@ export function RecapGrosPlan({
           <b style={{ background: couleurs[b.heros] }}>{titre}</b>
           <span className="recap-gp-etiquette" style={teinteDe(b.raison.collant)}>
             {b.decisif ? "👑 " : ""}
-            {b.raison.collant} · Q{b.q}
+            {titreDAutocollant(tr, b.raison.collant)} · {rg.q(b.q)}
           </span>
           <span className="recap-gp-sa-reponse">
-            {c.juste ? "✓" : "✗"} « {c.choix ?? "pas de réponse"} »{mise ? ` · ${mise.emoji} ${mise.label}` : ""} · {c.pts >= 0 ? "+" : ""}
+            {c.juste ? "✓" : "✗"} {rg.citeReponse(c.choix ?? rg.pasDeReponse)}{mise ? ` · ${mise.emoji} ${tr.commun.certitudes[mise.value]}` : ""} · {c.pts >= 0 ? "+" : ""}
             {c.pts}
           </span>
         </div>
@@ -365,6 +370,8 @@ export function RecapGrosPlan({
     const d = tt - em.t0;
     const f = d / em.duree;
     const seul = estUnSeulSigne(em.texte) || em.texte === "GG";
+    // Les tests portent sur le texte brut (français) ; la bulle, elle, se lit dans la langue.
+    const affiche = texteDEmote(tr.collection.emotes, em.texte);
     const sc = f < 0.09 ? lerp(0.3, 1.1, f / 0.09) : f < 0.16 ? lerp(1.1, 0.97, (f - 0.09) / 0.07) : f < 0.22 ? lerp(0.97, 1, (f - 0.16) / 0.06) : 1;
     const op = f < 0.09 ? f / 0.09 : f > 0.85 ? 1 - (f - 0.85) / 0.15 : 1;
     // La grappe : les figures voisines partagent une hauteur de bulle, au-dessus de la plus haute tête.
@@ -376,7 +383,7 @@ export function RecapGrosPlan({
     const haut = plusHaute - auDessus;
     const part = PARTICULES[em.texte];
     // Les particules : « HA » et étincelles au-dessus de la bulle, larmes sous la figure.
-    const lb = (seul ? 40 : em.texte.length * 13 + 24) * contre * 1.15;
+    const lb = (seul ? 40 : affiche.length * 13 + 24) * contre * 1.15;
     const hb = (seul ? 40 : 28) * contre * 1.15;
     const centreB = ancreX + (em.cote < 0 ? -lb / 2 : em.cote > 0 ? lb / 2 : 0);
     const particules = part
@@ -414,7 +421,7 @@ export function RecapGrosPlan({
             } as CSSProperties
           }
         >
-          {em.texte}
+          {affiche}
         </div>
       ),
       particules,
@@ -492,8 +499,8 @@ export function RecapGrosPlan({
           opacity: 1 - clamp((us - (SACRE_MS - 700)) / 500),
         }}
       >
-        <b>{noms.length === 1 ? `${noms[0]} gagne la partie !` : `Ex æquo : ${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]} !`}</b>
-        <small>{maxQ} points</small>
+        <b>{noms.length === 1 ? rg.gagne(noms[0]) : rg.exAequoBandeau(noms.slice(0, -1).join(", "), noms[noms.length - 1])}</b>
+        <small>{rg.points(maxQ)}</small>
       </div>
     ) : null;
   const dob = uo - OUVERTURE_POSE_MS;
@@ -506,9 +513,9 @@ export function RecapGrosPlan({
           opacity: 1 - clamp((uo - (OUVERTURE_MS - 600)) / 500),
         }}
       >
-        <b>{nom(premier.p)} prend la tête !</b>
+        <b>{rg.prendLaTeteBandeau(nom(premier.p))}</b>
         <small>
-          Q{premier.q} · {M.coups[premier.q - 1][premier.p].juste ? "✓" : "✗"} · +{M.coups[premier.q - 1][premier.p].pts}
+          {rg.q(premier.q)} · {M.coups[premier.q - 1][premier.p].juste ? "✓" : "✗"} · +{M.coups[premier.q - 1][premier.p].pts}
         </small>
       </div>
     ) : null;
@@ -534,7 +541,7 @@ export function RecapGrosPlan({
       className="recap-gp"
       data-recap-gros-plan=""
       role="img"
-      aria-label={`La courbe des scores de la partie. ${M.bascules.map((x) => `Question ${x.q} : ${x.raison.phrase}`).join(" ")} ${noms.length === 1 ? `${noms[0]} gagne la partie` : `Ex æquo : ${noms.join(", ")}`}, avec ${maxQ} points.`}
+      aria-label={rg.aria(M.bascules.map((x) => rg.ariaQuestion(x.q, x.raison.phrase)).join(" "), noms.length === 1 ? rg.ariaGagne(noms[0]) : rg.ariaExAequo(noms.join(", ")), maxQ)}
     >
       <div className="recap-gp-fenetre" style={{ width: U(FENETRE), height: U(H) }}>
         <div className="recap-gp-monde" style={{ width: U(L), height: U(H), ...monde }}>
@@ -631,7 +638,7 @@ export function RecapGrosPlan({
               title={M.textes[q - 1]}
               style={{ ...place(X(q), 812, `scale(${contre.toFixed(3)})`, "translate(-50%, 0)"), opacity: q > XMAX + 0.01 ? 0 : qt >= q - 0.01 ? 1 : 0.35 }}
             >
-              <span>Q{q}</span>
+              <span>{rg.q(q)}</span>
               {Q <= 10 && <span className="recap-gp-sujet">{M.sujets[q - 1]}</span>}
             </div>
           ))}
@@ -737,13 +744,13 @@ export function RecapGrosPlan({
                 <FigureDuJoueur avatar={avatarDe(M.joueurs[bb.heros])} joueur={M.joueurs[bb.heros]} className="block size-full" cadrage="serre" />
               </span>
               <span className="recap-gp-collant" style={teinteDe(bb.raison.collant)}>
-                {bb.raison.collant}
+                {titreDAutocollant(tr, bb.raison.collant)}
                 <span className="recap-gp-reflet" style={{ opacity: dt > 80 && dt < 640 ? 1 : 0, left: `${(-40 + clamp((dt - 80) / 520) * 180).toFixed(1)}%` }} />
               </span>
             </div>
             <div className="recap-gp-carte-question">
               <span className="recap-gp-theme">
-                Q{bb.q} · {M.sujets[bb.q - 1]}
+                {rg.q(bb.q)} · {M.sujets[bb.q - 1]}
               </span>
               <span className="recap-gp-enonce">{M.textes[bb.q - 1]}</span>
               <span className="recap-gp-bonne">✓ {M.bonnes[bb.q - 1]}</span>
@@ -753,7 +760,7 @@ export function RecapGrosPlan({
       })}
 
       {tc >= 0 && (
-        <ol className="recap-gp-classement" aria-label="Classement final" style={{ left: U(COLONNE.x - 10), top: U(COLONNE.y0), width: U(L - COLONNE.x - 20) }}>
+        <ol className="recap-gp-classement" aria-label={rg.classementFinal} style={{ left: U(COLONNE.x - 10), top: U(COLONNE.y0), width: U(L - COLONNE.x - 20) }}>
           {lignes.map((l, i) => {
             // De la dernière place à la première.
             const dl = tc - (lignes.length - 1 - i) * CLASSE_MS;
@@ -771,7 +778,7 @@ export function RecapGrosPlan({
                   transform: vu ? `translateY(${((1 - sortie(clamp(dl / 320))) * 18).toFixed(1)}px) scale(${pop.toFixed(3)})` : "translateY(18px)",
                 }}
               >
-                <span className="recap-gp-place" aria-label={`${l.rang}${l.rang === 1 ? "re" : "e"} place`}>
+                <span className="recap-gp-place" aria-label={rg.place(l.rang)}>
                   {medaille ?? l.rang}
                 </span>
                 <span className="recap-gp-fig">
@@ -787,11 +794,11 @@ export function RecapGrosPlan({
                       <b>
                         {l.bonnes}/{Q}
                       </b>{" "}
-                      bonnes
+                      {rg.bonnes}
                     </span>
                     {l.serie >= 2 && (
                       <span>
-                        🔥 série de <b>{l.serie}</b>
+                        {rg.serie} <b>{l.serie}</b>
                       </span>
                     )}
                     {l.eclairs > 0 && (
@@ -799,9 +806,9 @@ export function RecapGrosPlan({
                         ⚡ <b>{l.eclairs}</b>
                       </span>
                     )}
-                    {l.moments.map((m, k2) => (
-                      <span key={k2} className="recap-gp-puce" style={teinteDe(m)}>
-                        {m}
+                    {l.moments.map((mo, k2) => (
+                      <span key={k2} className="recap-gp-puce" style={teinteDe(mo)}>
+                        {titreDAutocollant(tr, mo)}
                       </span>
                     ))}
                   </span>

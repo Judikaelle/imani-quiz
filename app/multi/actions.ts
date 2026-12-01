@@ -27,7 +27,7 @@ async function requireUsername(): Promise<string> {
   return username;
 }
 
-/** Un refus du quota de création, que l'écran affiche tel quel — voir lib/securite/quota.ts. */
+/** Un refus du quota de création, par code que l'écran met en phrase — voir lib/securite/quota.ts. */
 export async function creerPartieAction(options?: CreerPartieOptions): Promise<{ id: string; code: string } | { refus: string }> {
   const username = await requireUsername();
   const refus = await refusDeCreation(username, adresseDe(await headers()));

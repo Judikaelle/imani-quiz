@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { copierLeLienDInvitation } from "@/components/quiz/duel-menu";
@@ -55,6 +56,7 @@ function Bulle({
   remplir?: () => void;
   onFermer: () => void;
 }) {
+  const m = useT().multi.place;
   const [copie, setCopie] = useState(false);
   /** L'appui a-t-il commencé à côté ? Un glisser qui finit dehors ne referme rien. */
   const appuiACote = useRef(false);
@@ -119,11 +121,11 @@ function Bulle({
         ref={boite}
         role="dialog"
         aria-modal="true"
-        aria-label="Place libre"
+        aria-label={m.titre}
         className="candy-card ui-arrivee fixed flex flex-col gap-2 p-3"
         style={{ left, width: LARGEUR, ...position }}
       >
-        <p className="px-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">Place libre</p>
+        <p className="px-1 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">{m.titre}</p>
         <button
           type="button"
           autoFocus
@@ -135,7 +137,7 @@ function Bulle({
           style={copie ? { borderColor: "var(--candy-win)", color: "var(--candy-win-texte)" } : undefined}
         >
           <span aria-hidden="true">{copie ? "✓" : "🔗"}</span>
-          <span aria-live="polite">{copie ? "Lien d'invitation copié !" : "Copier le code"}</span>
+          <span aria-live="polite">{copie ? m.lienCopie : m.copierLeCode}</span>
         </button>
         {ajouter && (
           <button
@@ -147,7 +149,7 @@ function Bulle({
             className={bouton}
           >
             <span aria-hidden="true">🤖</span>
-            Ajouter un bot
+            {m.ajouterUnBot}
           </button>
         )}
         {/* À une place près, remplir et ajouter font le même geste. */}
@@ -162,8 +164,8 @@ function Bulle({
           >
             <span aria-hidden="true">🤖</span>
             <span className="flex flex-col leading-tight">
-              Remplir avec des bots
-              <span className="text-xs text-muted-foreground">{restantes} places</span>
+              {m.remplir}
+              <span className="text-xs text-muted-foreground">{m.placesRestantes(restantes)}</span>
             </span>
           </button>
         )}

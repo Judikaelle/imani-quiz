@@ -1,5 +1,6 @@
 "use client";
 
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DuelSound } from "@/components/quiz/duel-sounds";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
@@ -67,6 +68,9 @@ export function RevealMulti({
   /** Quitte le projecteur pour soi seul. */
   onVoirClassement: () => void;
 }) {
+  const tr = useT();
+  const m = tr.multi.reveal;
+  const recapMots = tr.multi.recap;
   const index = etat.revealIndex;
   // Les tuiles dans l'ordre où je les ai vues en jouant — sinon la bonne
   // réponse, rangée la première au contenu, s'affichait toujours en haut à
@@ -135,10 +139,11 @@ export function RevealMulti({
       joueurs,
       classement.filter((l) => l.rang === 1).map((l) => l.username),
       playerName,
+      recapMots,
     );
     const T = tempsDe(M);
     return { M, T, sons: sonsDe(M, T) };
-  }, [finale, classement, joueurs, recap]);
+  }, [finale, classement, joueurs, recap, recapMots]);
   // Les trappes et le face-à-face : quand chaque tuile tombe, puis la bonne
   // (lib/multi/trappes.ts). Le verdict de la frise vient d'elles.
   const trappes = useMemo(() => {
@@ -154,8 +159,9 @@ export function RevealMulti({
       finChute: debutDesTuiles(finale) + joueurs.length * CHUTE_PAR_FIGURE_MS + (format === "arene" ? DUREE_DU_VOL_MS : 0),
       finale,
       moi: username,
+      mots: tr.multi.si,
     });
-  }, [ligne, avant, joueurs, recap, index, finale, username, format]);
+  }, [ligne, avant, joueurs, recap, index, finale, username, format, tr.multi.si]);
   const frise = useMemo(
     () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale, grosPlan?.T.fin) : null),
     [histoire, joueurs.length, format, course, trappes, finale, grosPlan],
@@ -304,9 +310,9 @@ export function RevealMulti({
       data-format={format}
     >
       <div className="mb-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-        <span className="font-black">{enRecap ? "Toute la partie" : `Question ${index + 1}/${etat.totalQuestions}`}</span>
+        <span className="font-black">{enRecap ? m.touteLaPartie : m.question(index + 1, etat.totalQuestions)}</span>
         <button type="button" onClick={onVoirClassement} className="text-xs underline">
-          Passer au classement
+          {m.passer}
         </button>
       </div>
 
@@ -346,7 +352,7 @@ export function RevealMulti({
         <div className={enArene ? "arene-cadre min-h-0 min-w-0 flex-1" : "min-w-0"}>
           {gauche === "prelude" && (
             <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
-              Le projecteur s&apos;allume…
+              {m.allume}
             </p>
           )}
           {gauche === "tuiles" && (
@@ -428,7 +434,7 @@ export function RevealMulti({
               className="candy-btn px-8 py-3 text-lg text-[var(--candy-ink)]"
               style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
             >
-              {derniere ? "Voir le classement" : "Question suivante"}
+              {derniere ? m.voirClassement : m.suivante}
             </button>
             {/* La bascule contre le bouton qu'elle remplace, comme au projecteur
                 du duel : c'est là qu'on se dit « encore un clic ». */}
@@ -441,7 +447,7 @@ export function RevealMulti({
                 setAuto(suite);
                 writeRevealMultiAuto(suite);
               }}
-              title={auto ? "Le projecteur enchaîne tout seul" : "Enchaîner les questions sans cliquer"}
+              title={auto ? m.autoOn : m.autoOff}
               className="candy-btn flex items-center gap-1.5 px-3 py-3 text-xs"
               style={
                 auto
@@ -454,12 +460,12 @@ export function RevealMulti({
                 className={`inline-block size-2 rounded-full ${auto ? "duel-pulse" : ""}`}
                 style={{ background: auto ? "var(--candy-ink)" : "var(--muted-foreground)" }}
               />
-              Auto
+              {m.auto}
             </button>
           </div>
         ) : (
           <p className="text-xs font-bold text-muted-foreground">
-            {etat.meneur ? `${playerName(etat.meneur)} mène le projecteur.` : "Le projecteur avance tout seul."}
+            {etat.meneur ? m.mene(playerName(etat.meneur)) : m.avanceSeul}
           </p>
         )}
       </div>
@@ -497,6 +503,8 @@ function useClassementDessous(actif: boolean, joueurs: number): boolean {
 
 /** « Dernière question », en grand, sur la scène assombrie, avant que les figures ne tombent. */
 function AnnonceDeLaFinale({ elapsed, annonce }: { elapsed: number; annonce: { de: number; a: number } }) {
+  const tr = useT();
+  const m = tr.multi.reveal;
   const entree = Math.min(1, Math.max(0, (elapsed - annonce.de) / 250));
   const sortie = Math.min(1, Math.max(0, (annonce.a - elapsed) / 350));
   return (
@@ -509,7 +517,7 @@ function AnnonceDeLaFinale({ elapsed, annonce }: { elapsed: number; annonce: { d
         className="text-center text-6xl leading-none sm:text-7xl"
         style={{ fontFamily: "var(--font-display)", color: "var(--candy-gold)", textShadow: "0 6px 0 var(--candy-ink)" }}
       >
-        Dernière question
+        {m.derniere}
       </p>
     </div>
   );
@@ -535,6 +543,8 @@ function SceneTuiles({
   joueurs: string[];
   partis: string[];
 }) {
+  const tr = useT();
+  const m = tr.multi.reveal;
   // Les figures tombent dans l'ordre où les réponses ont été données.
   const ordre = joueurs.filter((u) => ligne.reponses[u]).sort((a, b) => ligne.reponses[a]!.ms - ligne.reponses[b]!.ms);
   const muets = joueurs.filter((u) => !ligne.reponses[u]);
@@ -566,7 +576,7 @@ function SceneTuiles({
                     <span key={u} className={`multi-jeton flex flex-col items-center gap-1 ${m.className}`} style={m.style} data-joueur={u}>
                       <span className="relative">
                         <Figure avatar={avatarDe(u)} joueur={u} />
-                        <span className="absolute -bottom-1.5 -right-2 text-sm" title={libelleDe(ligne.reponses[u]!.confidence)}>
+                        <span className="absolute -bottom-1.5 -right-2 text-sm" title={libelleDe(ligne.reponses[u]!.confidence, tr.commun.certitudes, tr.multi.reveal.sansCertitude)}>
                           {emojiDe(ligne.reponses[u]!.confidence)}
                         </span>
                       </span>
@@ -591,12 +601,12 @@ function SceneTuiles({
       </div>
       {muets.length > 0 && (
         <p className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          Sans réponse&nbsp;:
+          {m.sansReponseListe}
           {muets.map((u) => (
             <span key={u} className="flex items-center gap-1 font-bold" style={{ opacity: partis.includes(u) ? 0.55 : 1 }}>
               <Figure avatar={avatarDe(u)} joueur={u} taille="size-7 text-sm" />
               {playerName(u)}
-              {partis.includes(u) && <span className="font-normal">(a quitté)</span>}
+              {partis.includes(u) && <span className="font-normal">{m.aQuitte}</span>}
             </span>
           ))}
         </p>
@@ -622,6 +632,9 @@ function SceneVedettes({
   joueurs: string[];
   partis: string[];
 }) {
+  const tr = useT();
+  const m = tr.multi.reveal;
+  const langue = useLangue();
   const vedettes = histoire.vedettes.map((v) => v.username);
   const autres = joueurs.filter((u) => !vedettes.includes(u));
   return (
@@ -649,12 +662,12 @@ function SceneVedettes({
               </div>
               <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-foreground/5 px-4 py-2.5 font-bold">
                 <span className="break-words">
-                  {r?.correct ? "✓" : "✗"} {r?.choice ?? "Sans réponse"}
+                  {r?.correct ? "✓" : "✗"} {r?.choice ?? m.sansReponse}
                 </span>
-                <span className="shrink-0 font-mono text-sm text-muted-foreground">{r ? secondes(r.ms) : "—"}</span>
+                <span className="shrink-0 font-mono text-sm text-muted-foreground">{r ? secondes(r.ms, langue) : "—"}</span>
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
-                {emojiDe(r?.confidence)} {libelleDe(r?.confidence)}
+                {emojiDe(r?.confidence)} {libelleDe(r?.confidence, tr.commun.certitudes, m.sansCertitude)}
               </p>
               <p
                 className="mt-2 font-mono text-2xl font-black"
@@ -668,14 +681,14 @@ function SceneVedettes({
       </div>
       {autres.length > 0 && (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-foreground/5 px-4 py-3 text-xs text-muted-foreground">
-          <span className="font-black uppercase tracking-[0.14em]">Les autres</span>
+          <span className="font-black uppercase tracking-[0.14em]">{m.autres}</span>
           {autres.map((u) => {
             const r = ligne.reponses[u];
             return (
               <span key={u} className="flex items-center gap-1.5 font-bold" style={{ opacity: r && !partis.includes(u) ? 1 : 0.55 }}>
                 <Figure avatar={avatarDe(u)} joueur={u} taille="size-7 text-sm" />
                 {playerName(u)}
-                {partis.includes(u) && <span className="font-normal">(a quitté)</span>}
+                {partis.includes(u) && <span className="font-normal">{m.aQuitte}</span>}
                 <span style={{ color: r?.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>{r ? (r.correct ? "✓" : "✗") : "—"}</span>
                 <span className="font-mono">{signe(ligne.points[u] ?? 0)}</span>
               </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import type { TuileDuSalon } from "@/components/multi/salon-de-partie";
 import { Crans } from "@/components/quiz/crans";
 import { MatieresPicker } from "@/components/quiz/matieres-picker";
@@ -44,7 +45,8 @@ export function tuileDuFormat(valeur: "rapide" | number, regler: (f: string | nu
   };
 }
 
-export function tuileDuTemps(valeur: number, regler: (v: number) => Promise<unknown>, note = "pour répondre"): TuileDuSalon {
+/** `note` absente : « pour répondre », dit par le salon dans la langue de l'écran. */
+export function tuileDuTemps(valeur: number, regler: (v: number) => Promise<unknown>, note?: string): TuileDuSalon {
   return {
     cle: "temps",
     nom: "Temps",
@@ -63,6 +65,7 @@ export function tuileDesBots(mode: keyof typeof BOTS_DU_SALON, valeur: number, r
     nom: "Bots",
     etiquette: "Bots à la table",
     options: BOTS_DU_SALON[mode],
+    mode,
     valeur,
     note: mode === "royale" ? "pour remplir l’arène" : "assis tout de suite",
     regler: (v) => regler(Number(v)),
@@ -88,6 +91,7 @@ export function ProgrammeDesMatieres({
   depart: { themeMode: MatchThemeMode; themes: string[] };
   onChange: (themeMode: MatchThemeMode, parManche: string[]) => void;
 }) {
+  const m = useT().multi.tuiles;
   const [themeMode, setThemeMode] = useState<MatchThemeMode>(depart.themeMode);
   // Indexé par manche, jamais retaillé quand le format change : passer à un
   // format plus long retrouve ce qui avait déjà été choisi.
@@ -103,8 +107,8 @@ export function ProgrammeDesMatieres({
       <Crans
         value={themeMode}
         options={[...MATCH_THEME_MODES]}
-        label={(v) => MATCH_THEME_MODE_LABELS[v]}
-        etiquette="Le programme"
+        label={(v) => m.modes[v] ?? MATCH_THEME_MODE_LABELS[v]}
+        etiquette={m.programme}
         onChange={(v) => {
           setThemeMode(v);
           programme(v, parManche);
@@ -116,11 +120,11 @@ export function ProgrammeDesMatieres({
         <div className="grid grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-2 text-left">
           {Array.from({ length: maxRounds }, (_, i) => (
             <div key={i} className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-[calc(0.65rem*var(--echelle-texte,1))] font-bold text-muted-foreground">Manche {i + 1}</span>
+              <span className="text-[calc(0.65rem*var(--echelle-texte,1))] font-bold text-muted-foreground">{m.manche(i + 1)}</span>
               <span className="min-w-0">
                 <MatieresPicker
                   themes={themes}
-                  sentinelles={[{ value: RANDOM_THEME, label: "🎲 Une matière au hasard" }]}
+                  sentinelles={[{ value: RANDOM_THEME, label: m.hasard }]}
                   value={(parManche[i] ?? ALL_THEMES) === ALL_THEMES ? null : parManche[i]}
                   onChange={(v) => {
                     const suite = [...parManche];
@@ -128,7 +132,7 @@ export function ProgrammeDesMatieres({
                     setParManche(suite);
                     programme("manual", suite);
                   }}
-                  etiquette={`Manche ${i + 1}`}
+                  etiquette={m.manche(i + 1)}
                   court
                 />
               </span>
@@ -137,11 +141,7 @@ export function ProgrammeDesMatieres({
         </div>
       )}
       <p className="text-xs font-bold text-muted-foreground">
-        {themeMode === "all"
-          ? "Chaque manche mélange des questions de toutes les matières."
-          : themeMode === "random-per-round"
-            ? "Chaque manche tire une seule matière au hasard, révélée au début de la manche — même toi, tu ne la sais pas d'avance."
-            : "Chaque manche garde la sienne secrète jusqu'à ce qu'elle commence."}
+        {m.explications[themeMode]}
       </p>
     </div>
   );

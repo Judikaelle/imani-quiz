@@ -1,4 +1,5 @@
 import { playerName } from "@/lib/duel/display";
+import { fr } from "@/lib/i18n/fr";
 import type { DuelPointsBreakdown } from "@/lib/duel/scoring";
 import { CONFIDENCE_OPTIONS, type Confidence } from "@/lib/quiz/confidence";
 
@@ -77,6 +78,8 @@ export interface VagueDeCourse {
   cle: CleDeVague;
   nom: string;
   regle: string;
+  /** Les mises que la vague des mises énonce, les plus lourdes d'abord — l'écran les met en phrase dans sa langue. */
+  mises: { emoji: string; juste: boolean; delta: number }[];
   delta: Record<string, number>;
   /** Les scores quand la vague part. */
   depart: Record<string, number>;
@@ -125,19 +128,32 @@ function chefDe(scores: Record<string, number>, joueurs: string[]): string | nul
   return tries.length === 1 || (tries.length > 1 && scores[tries[0]] > scores[tries[1]] + EPS) ? tries[0] : null;
 }
 
-function regleDesMises(
+/** Les mises de la vague : les trois plus lourdes, une seule fois chacune. */
+export function misesDe(
   delta: Record<string, number>,
   reponses: Record<string, { correct: boolean; confidence: Confidence | null } | undefined>,
-): string {
-  const vues = new Map<string, number>();
+): VagueDeCourse["mises"] {
+  const vues = new Map<string, VagueDeCourse["mises"][number]>();
   for (const [u, d] of Object.entries(delta)) {
     const r = reponses[u];
     if (!d || !r) continue;
     const emoji = CONFIDENCE_OPTIONS.find((o) => o.value === r.confidence)?.emoji ?? "";
-    vues.set(`${emoji} ${r.correct ? "juste" : "raté"} ${d > 0 ? "+" : "−"}${Math.abs(d)}`, Math.abs(d));
+    vues.set(`${emoji} ${r.correct} ${d}`, { emoji, juste: r.correct, delta: d });
   }
-  const lignes = [...vues].sort((a, b) => b[1] - a[1]).slice(0, 3);
-  return lignes.length ? lignes.map(([l]) => l).join(" · ") : VAGUES.find((v) => v.cle === "mise")!.regle;
+  return [...vues.values()].sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, 3);
+}
+
+/** Une mise en toutes lettres : « 🎯 juste +10 ». */
+export function miseEnPhrase(x: VagueDeCourse["mises"][number], m: (typeof fr)["multi"]["course"] = fr.multi.course): string {
+  return m.mise(x.emoji, x.juste, x.delta > 0 ? "+" : "−", Math.abs(x.delta));
+}
+
+function regleDesMises(
+  delta: Record<string, number>,
+  reponses: Record<string, { correct: boolean; confidence: Confidence | null } | undefined>,
+): string {
+  const lignes = misesDe(delta, reponses);
+  return lignes.length ? lignes.map((x) => miseEnPhrase(x)).join(" · ") : VAGUES.find((v) => v.cle === "mise")!.regle;
 }
 
 /**
@@ -272,6 +288,7 @@ export function courseDe({
       cle: V.cle,
       nom: V.nom,
       regle: V.cle === "mise" ? regleDesMises(delta, reponses) : V.regle,
+      mises: V.cle === "mise" ? misesDe(delta, reponses) : [],
       delta,
       depart,
       debut: c,
@@ -388,53 +405,47 @@ export function placeDansLaCourse({
   rangAvant: number | undefined;
   rangApres: number;
   premiere: boolean;
-}): { affichee: string; fleche: string; parlee: string } | null {
-  const ecrit = (r: number) => (r === 1 ? "1ʳᵉ" : `${r}ᵉ`);
-  const dit = (r: number) => (r === 1 ? "1re" : `${r}e`);
-  const places = (n: number, accord: string) => `${n} place${n > 1 ? "s" : ""} de ${accord}${n > 1 ? "s" : ""}`;
+}, m: (typeof fr)["multi"]["course"]["place"] = fr.multi.course.place): { affichee: string; fleche: string; parlee: string } | null {
   const pareil = (texte: string) => ({ affichee: texte, fleche: "", parlee: texte });
-  if (premiere) return { affichee: `Tu pars ${ecrit(rangApres)}.`, fleche: "", parlee: `Tu pars ${dit(rangApres)}.` };
+  if (premiere) return { affichee: m.pars(m.ecrit(rangApres)), fleche: "", parlee: m.pars(m.dit(rangApres)) };
   if (rangAvant === undefined) return null;
   if (rangApres < rangAvant) {
-    if (rangApres === 1) return pareil("Tu prends la tête !");
+    if (rangApres === 1) return pareil(m.prendsLaTete);
     const n = rangAvant - rangApres;
-    return { affichee: `Tu passes ${ecrit(rangApres)}`, fleche: `▲${n}`, parlee: `Tu passes ${dit(rangApres)}, ${places(n, "gagnée")}.` };
+    return { affichee: m.passes(m.ecrit(rangApres)), fleche: `▲${n}`, parlee: m.passesDit(m.dit(rangApres), m.places(n, true)) };
   }
   if (rangApres > rangAvant) {
     const n = rangApres - rangAvant;
     return {
-      affichee: `Tu recules à la ${ecrit(rangApres)} place`,
+      affichee: m.recules(m.ecrit(rangApres)),
       fleche: `▼${n}`,
-      parlee: `Tu recules à la ${dit(rangApres)} place, ${places(n, "perdue")}.`,
+      parlee: m.reculesDit(m.dit(rangApres), m.places(n, false)),
     };
   }
-  if (rangApres === 1) return pareil("Tu gardes la tête.");
-  return { affichee: `Tu restes ${ecrit(rangApres)}.`, fleche: "", parlee: `Tu restes ${dit(rangApres)}.` };
+  if (rangApres === 1) return pareil(m.gardesLaTete);
+  return { affichee: m.restes(m.ecrit(rangApres)), fleche: "", parlee: m.restes(m.dit(rangApres)) };
 }
 
 /** Un événement de la course, en toutes lettres, vu par `moi`. */
-export function phraseDe(e: Evenement, moi: string): string {
+export function phraseDe(e: Evenement, moi: string, m: (typeof fr)["multi"]["course"]["phrases"] = fr.multi.course.phrases): string {
   const nom = (u: string) => playerName(u);
-  if (e.type === "tete") {
-    if (e.qui === moi) return e.reprend ? "Tu reprends la tête" : "Tu prends la tête";
-    return `${nom(e.qui)} ${e.reprend ? "reprend" : "prend"} la tête`;
-  }
-  if (e.type === "egaliteTete") return `Égalité en tête : ${e.qui.map((u) => (u === moi ? "toi" : nom(u))).join(" et ")}`;
+  if (e.type === "tete") return e.qui === moi ? m.teteMoi(e.reprend) : m.teteAutre(nom(e.qui), e.reprend);
+  if (e.type === "egaliteTete") return m.egaliteTete(e.qui.map((u) => (u === moi ? m.toi : nom(u))).join(m.et));
   if (e.type === "egalite" && e.recule) {
-    if (e.qui === moi) return `Tu redescends à égalité avec ${nom(e.sur)}`;
-    if (e.sur === moi) return `${nom(e.qui)} redescend à ta hauteur`;
-    return `${nom(e.qui)} redescend à égalité avec ${nom(e.sur)}`;
+    if (e.qui === moi) return m.redescendMoiAvec(nom(e.sur));
+    if (e.sur === moi) return m.redescendVersMoi(nom(e.qui));
+    return m.redescendAvec(nom(e.qui), nom(e.sur));
   }
   if (e.type === "egalite") {
-    if (e.qui === moi) return `Tu reviens à égalité avec ${nom(e.sur)}`;
-    if (e.sur === moi) return `${nom(e.qui)} revient à ta hauteur`;
-    return `${nom(e.qui)} revient à égalité avec ${nom(e.sur)}`;
+    if (e.qui === moi) return m.revientMoiAvec(nom(e.sur));
+    if (e.sur === moi) return m.revientVersMoi(nom(e.qui));
+    return m.revientAvec(nom(e.qui), nom(e.sur));
   }
   if (e.recule) {
-    if (e.sur === moi) return `Tu recules derrière ${nom(e.qui)}`;
-    return `${nom(e.sur)} recule derrière ${e.qui === moi ? "toi" : nom(e.qui)}`;
+    if (e.sur === moi) return m.reculeMoi(nom(e.qui));
+    return m.reculeAutre(nom(e.sur), e.qui === moi ? m.toi : nom(e.qui));
   }
-  if (e.qui === moi) return `Tu passes devant ${nom(e.sur)}`;
-  if (e.sur === moi) return `${nom(e.qui)} te double`;
-  return `${nom(e.qui)} double ${nom(e.sur)}`;
+  if (e.qui === moi) return m.passeMoi(nom(e.sur));
+  if (e.sur === moi) return m.doubleMoi(nom(e.qui));
+  return m.double(nom(e.qui), nom(e.sur));
 }

@@ -1,3 +1,4 @@
+import { fr } from "@/lib/i18n/fr";
 /**
  * La trappe : la scène qui dit la bonne réponse d'une question de royale, hors
  * React.
@@ -673,21 +674,18 @@ export function capaciteDeTrappe(entree: EntreeDeTrappe): number {
   return Math.max(1, ...effectifsDeTrappe(entree));
 }
 
-/** Un mot pour dire combien, au singulier comme au pluriel. */
-const combien = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;
-
 /** L'en-tête de la scène : « 50 en lice », puis, au vert, « 33 debout · 2 sortent ». */
-export function enteteA(plan: PlanDeTrappe, t: number): string {
-  if (t < plan.temps.verdict) return `${plan.enLiceAvant} en lice`;
-  const sortent = plan.sortent === 0 ? "personne ne sort" : combien(plan.sortent, "sort", "sortent");
-  return `${plan.debout} debout · ${sortent}`;
+export function enteteA(plan: PlanDeTrappe, t: number, mt: (typeof fr)["multi"]["trappe"] = fr.multi.trappe): string {
+  if (t < plan.temps.verdict) return mt.enLice(plan.enLiceAvant);
+  const sortent = plan.sortent === 0 ? mt.personneNeSort : mt.sortent(plan.sortent);
+  return mt.deboutEtSortent(plan.debout, sortent);
 }
 
 /** Le ruban du bilan : « 33 debout · 17 à la trappe ». */
-function texteDuBilan(debout: number, tombes: number): string {
-  if (tombes === 0) return "Tout le monde debout";
-  if (debout === 0) return `${tombes} à la trappe`;
-  return `${debout} debout · ${tombes} à la trappe`;
+function texteDuBilan(debout: number, tombes: number, mt: (typeof fr)["multi"]["trappe"]): string {
+  if (tombes === 0) return mt.toutDebout;
+  if (debout === 0) return mt.alaTrappe(tombes);
+  return mt.deboutEtTombes(debout, tombes);
 }
 
 /**
@@ -700,6 +698,7 @@ function momentsDeFeinte(
   fin: number,
   cible: number | null,
   bonne: number | null,
+  mt: (typeof fr)["multi"]["trappe"],
 ): Moment[] {
   const m = (cle: string, genre: Moment["genre"], texte: string, de: number, a: number, ou: Moment["ou"] = "centre", rotation = 0, fond: Moment["fond"] = "encre"): Moment => ({
     cle,
@@ -715,45 +714,45 @@ function momentsDeFeinte(
   switch (feinte) {
     case "hesite":
       return [
-        m("oups", "sticker", "Oups.", F + 450, F + 1_500, sur(bonne), 6, "or"),
-        m("pascelle", "sticker", "…pas celle-là.", F + 1_550, fin + 300, sur(bonne), -4, "encre"),
+        m("oups", "sticker", mt.oups, F + 450, F + 1_500, sur(bonne), 6, "or"),
+        m("pascelle", "sticker", mt.pasCelleLa, F + 1_550, fin + 300, sur(bonne), -4, "encre"),
       ];
     case "coupure":
       return [
         m("panne", "panne", "", F + 100, F + 2_400),
-        m("plombs", "sticker", "Désolé, les plombs.", F + 2_400, fin + 700, "centre", -3, "or"),
+        m("plombs", "sticker", mt.plombs, F + 2_400, fin + 700, "centre", -3, "or"),
       ];
     case "pub":
       return [
-        m("pub", "pub", "Publicité", F + 150, F + 2_350),
-        m("reprend", "sticker", "…on reprend.", F + 2_350, fin + 300, "centre", 4, "encre"),
+        m("pub", "pub", mt.publicite, F + 150, F + 2_350),
+        m("reprend", "sticker", mt.reprend, F + 2_350, fin + 300, "centre", 4, "encre"),
       ];
     case "begaie":
       return [
-        ...["3", "2", "2…", "2,5", "1", "0,5", "0,25", "0,1"].map((mot, k) => m(`begaie${k}`, "geant", mot, F + 100 + k * 300, F + 100 + (k + 1) * 300)),
-        m("bon", "geant", "Bon.", F + 100 + 8 * 300, fin + 300),
+        ...mt.begaie.map((mot, k) => m(`begaie${k}`, "geant", mot, F + 100 + k * 300, F + 100 + (k + 1) * 300)),
+        m("bon", "geant", mt.bon, F + 100 + 8 * 300, fin + 300),
       ];
     case "eternue":
       return [
-        m("atch0", "geant", "a…", F + 100, F + 600),
-        m("atch1", "geant", "a… a…", F + 600, F + 1_100),
-        m("atch2", "geant-fort", "ATCHOUM !", F + 1_100, F + 1_900),
-        m("pardon", "sticker", "Pardon.", F + 1_900, fin + 300, "centre", -4, "encre"),
+        m("atch0", "geant", mt.atch0, F + 100, F + 600),
+        m("atch1", "geant", mt.atch1, F + 600, F + 1_100),
+        m("atch2", "geant-fort", mt.atchoum, F + 1_100, F + 1_900),
+        m("pardon", "sticker", mt.pardon, F + 1_900, fin + 300, "centre", -4, "encre"),
       ];
     case "attente":
       return [
-        m("attente", "attente", "Veuillez patienter…", F + 100, F + 2_700),
-        m("patience", "sticker", "Merci de votre patience.", F + 2_700, fin + 300, "centre", -3, "encre"),
+        m("attente", "attente", mt.patienter, F + 100, F + 2_700),
+        m("patience", "sticker", mt.patience, F + 2_700, fin + 300, "centre", -3, "encre"),
       ];
     case "pile":
       return [
         m("piece", "piece", "", F + 100, F + 2_400),
-        m("face", "sticker", "Face : on fait durer.", F + 2_000, fin + 300, "centre", 4, "or"),
+        m("face", "sticker", mt.face, F + 2_000, fin + 300, "centre", 4, "or"),
       ];
     case "generique":
       return [
         m("generique", "generique", "", F + 100, F + 2_400),
-        m("ilreste", "sticker", "…ah non, il reste la réponse.", F + 2_400, fin + 300, "centre", -3, "encre"),
+        m("ilreste", "sticker", mt.ilReste, F + 2_400, fin + 300, "centre", -3, "encre"),
       ];
   }
 }
@@ -761,7 +760,7 @@ function momentsDeFeinte(
 /**
  * Tout ce que la scène va jouer, décidé d'un coup, sur la géométrie mesurée.
  */
-export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTrappe {
+export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe, mt: (typeof fr)["multi"]["trappe"] = fr.multi.trappe): PlanDeTrappe {
   const n = e.propositions.length;
   const indexDe = new Map(e.propositions.map((p, i) => [p, i]));
   // L'ordre d'arrivée dans la salle : celui des sorts, comme les colonnes de la question.
@@ -1011,66 +1010,66 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
     const justesIci = surCase(bonne).filter((f) => !f.orateur);
     switch (feinte.quoi) {
       case "hesite":
-        dire(justesIci[0], F + 300, F + 1_450, "Non non non");
-        dire(justesIci[1], F + 1_650, finFeinte + 200, "Ouf.");
+        dire(justesIci[0], F + 300, F + 1_450, mt.paroles.nonNonNon);
+        dire(justesIci[1], F + 1_650, finFeinte + 200, mt.paroles.ouf);
         break;
       case "coupure":
-        dire(justesIci[0], F + 500, F + 1_800, "Qui a éteint ?");
+        dire(justesIci[0], F + 500, F + 1_800, mt.paroles.quiAEteint);
         break;
       case "pub":
-        dire(visee[0] ?? justesIci[0], F + 900, F + 2_300, "Encore une pub…");
+        dire(visee[0] ?? justesIci[0], F + 900, F + 2_300, mt.paroles.encoreUnePub);
         break;
       case "begaie":
-        dire(justesIci[0], F + 1_400, F + 2_500, "Allez !");
+        dire(justesIci[0], F + 1_400, F + 2_500, mt.paroles.allez);
         break;
       case "eternue":
-        dire(justesIci[1] ?? justesIci[0], F + 1_500, finFeinte + 200, "À tes souhaits !");
+        dire(justesIci[1] ?? justesIci[0], F + 1_500, finFeinte + 200, mt.paroles.souhaits);
         break;
       case "attente":
-        dire(justesIci[0], F + 1_100, F + 2_500, "J'adore ce morceau.");
+        dire(justesIci[0], F + 1_100, F + 2_500, mt.paroles.adoreMorceau);
         break;
       case "pile":
-        dire(visee[0] ?? justesIci[0], F + 2_100, finFeinte + 150, "Triche !");
+        dire(visee[0] ?? justesIci[0], F + 2_100, finFeinte + 150, mt.paroles.triche);
         break;
       case "generique":
-        dire(justesIci[0], F + 500, F + 1_500, "Déjà ?!");
-        dire(visee[0] ?? justesIci[1], F + 1_300, F + 2_300, "Et la réponse ?");
+        dire(justesIci[0], F + 500, F + 1_500, mt.paroles.deja);
+        dire(visee[0] ?? justesIci[1], F + 1_300, F + 2_300, mt.paroles.etLaReponse);
         break;
     }
   }
   const lesResquilleurs = figures.filter((f) => f.resquille);
   if (lesResquilleurs.length > 0) {
-    dire(lesResquilleurs[0], debutRuee + 350, debutRuee + 1_450, "pardon… pardon…");
+    dire(lesResquilleurs[0], debutRuee + 350, debutRuee + 1_450, mt.paroles.pardonPardon);
     const gardienne = surCase(bonne).filter((f) => !f.orateur);
-    dire(gardienne[2] ?? gardienne[0], debutRuee + 800, debutRuee + 1_700, "Eh, ho !");
-    dire(lesResquilleurs[0], ejection, ejection + 700, "Aïe !");
+    dire(gardienne[2] ?? gardienne[0], debutRuee + 800, debutRuee + 1_700, mt.paroles.ehHo);
+    dire(lesResquilleurs[0], ejection, ejection + 700, mt.paroles.aie);
   }
   const premiere = pleines[0];
   if (premiere) {
     const tombeur = surCase(premiere.i).at(-1);
-    if (tombeur?.tChute != null) dire(tombeur, tombeur.tChute - 250, tombeur.tChute + 500, "Nooon");
+    if (tombeur?.tChute != null) dire(tombeur, tombeur.tChute - 250, tombeur.tChute + 500, mt.paroles.nooon);
   }
   const seconde = pleines[1];
   if (seconde) {
     const condamnee = surCase(seconde.i).find((f) => f.stress);
-    if (condamnee?.tChute != null) dire(condamnee, condamnee.tChute - 650, condamnee.tChute + 150, "Pas ma dernière vie !");
+    if (condamnee?.tChute != null) dire(condamnee, condamnee.tChute - 650, condamnee.tChute + 150, mt.paroles.pasMaDerniere);
   }
   const soulagee = figures.find((f) => f.juste && f.stress && !f.orateur);
-  if (soulagee) dire(soulagee, verdict + 250, verdict + 1_400, "Ouf…");
-  bulles.push(...taquineries(e, figures, bulles, { annonce, trappes, bonne }));
+  if (soulagee) dire(soulagee, verdict + 250, verdict + 1_400, mt.paroles.ouf2);
+  bulles.push(...taquineries(e, figures, bulles, { annonce, trappes, bonne }, mt));
 
   // Les étiquettes par-dessus la scène : la feinte, la ruée, le bilan.
   const debout = effectifs[bonne ?? -1] ?? 0;
   const tombes = sorts.length - debout;
   const sortent = figures.filter((f) => f.sort).length;
   const moments: Moment[] = [];
-  if (feinte) moments.push(...momentsDeFeinte(feinte.quoi, F, trappes, cible, bonne));
+  if (feinte) moments.push(...momentsDeFeinte(feinte.quoi, F, trappes, cible, bonne, mt));
   if (lesResquilleurs.length > 0 && bonne !== null) {
-    moments.push({ cle: "pasta", genre: "sticker", texte: "Pas ta case !", de: ejection, a: ejection + 1_400, ou: { case: bonne, fy: 0.58 }, rotation: 7, fond: "faux" });
+    moments.push({ cle: "pasta", genre: "sticker", texte: mt.pasTaCase, de: ejection, a: ejection + 1_400, ou: { case: bonne, fy: 0.58 }, rotation: 7, fond: "faux" });
   }
   const finDeScene = Math.max(retour + RETOUR_MS, ...figures.map((f) => (f.tRetour !== null ? f.tRetour + RETOUR_MS : 0)));
   // Le ruban se décolle le temps du mot de la fin, qui prend le milieu, puis revient.
-  const ruban = (de: number, a: number, cle: string): Moment => ({ cle, genre: "sticker", texte: texteDuBilan(debout, tombes), de, a, ou: "centre", rotation: -4, fond: "or" });
+  const ruban = (de: number, a: number, cle: string): Moment => ({ cle, genre: "sticker", texte: texteDuBilan(debout, tombes, mt), de, a, ou: "centre", rotation: -4, fond: "or" });
   if (mot) {
     moments.push(ruban(bilan, mot.de, "bilan"));
     moments.push(ruban(mot.a + 200, finDeScene, "bilan-apres"));
@@ -1119,16 +1118,6 @@ export function planDeTrappe(e: EntreeDeTrappe, g: GeometrieDeTrappe): PlanDeTra
    LES TAQUINERIES
    --------------------------------------------------------------------------- */
 
-const TAQUINERIES = {
-  derniereVie: ["Plus qu'une vie, {nom} !", "Attention {nom}, dernière vie…", "Ne te plante pas, {nom} !", "{nom}, ta dernière vie…"],
-  maDerniereVie: ["Attention, plus qu'une vie !", "Ne te plante pas…", "Dernière vie, hein…", "Ça sent le roussi…"],
-  hesite: ["Décide-toi, {nom} !", "Alors, c'est laquelle ?", "{nom} change encore d'avis…"],
-  seule: ["Personne avec toi, {nom} ?", "Pari risqué, {nom}…"],
-  foule: ["On est beaucoup ici…", "Tout le monde a suivi ?", "Ça se bouscule !"],
-  tard: ["Juste à temps !", "Ouf, in extremis !"],
-  chute: ["Bon voyage, {nom} !", "À plus, {nom} !", "Adieu, {nom} !"],
-  chuteDeGroupe: ["Tchao les losers !", "Bon débarras !", "Bye bye la compagnie !", "Hop, tout le monde à la trappe !", "Ciao ciao !"],
-} as const;
 
 /** Le nom à l'écran, sans l'emoji des bots : il s'écrit dans une phrase. */
 const nomCourt = (username: string) => playerName(username).replace(new RegExp(`^${EMOJI_BOT}\\s*`, "u"), "");
@@ -1149,7 +1138,9 @@ function taquineries(
   figures: FigureDeTrappe[],
   dejaDites: readonly Bulle[],
   t: { annonce: number; trappes: number; bonne: number | null },
+  mt: (typeof fr)["multi"]["trappe"],
 ): Bulle[] {
+  const TAQUINERIES = mt.taquineries;
   const r = tirage(hacher(`${e.questionId}|${e.tour}|taquineries`));
   const dites: Bulle[] = [];
   const occupee = (u: string, de: number, a: number) => [...dejaDites, ...dites].some((b) => b.username === u && de < b.a && a > b.de);

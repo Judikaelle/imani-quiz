@@ -1,10 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import type { LigneDeRecap } from "@/lib/multi/etat";
 import type { Autocollant as DonneesDAutocollant } from "@/lib/multi/reveal";
 import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
+import { fr } from "@/lib/i18n/fr";
+import { ficheTraduite, titreDAutocollant } from "@/lib/album/traduire";
+import type { Langue } from "@/lib/i18n/langues";
 import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
 import { Pelable } from "@/components/stickers/pelable";
 import { useConnu } from "@/components/stickers/planche";
@@ -30,6 +34,7 @@ import { useConnu } from "@/components/stickers/planche";
  * doublerait.
  */
 export function Autocollant({ id, a, penche, echelle }: { id: string; a: DonneesDAutocollant; penche: string; echelle: number }) {
+  const t = useT();
   const parti = useConnu(id);
   if (parti) return null;
   const vinyle = REGLAGE_ACTIF.stickers.vinyle;
@@ -38,7 +43,7 @@ export function Autocollant({ id, a, penche, echelle }: { id: string; a: Donnees
   return (
     <span className="multi-autocollant__place" style={{ ["--penche" as string]: penche, ["--echelle" as string]: echelle }}>
       <Pelable
-        libelle={a.titre}
+        libelle={titreDAutocollant(t, a.titre)}
         dos={vinyle === "transparent" ? "envers" : "papier"}
         marge={4.8}
         persistant={{ id, rendu: <span className="block" style={{ transform: `rotate(${penche})` }}>{peau}</span> }}
@@ -55,7 +60,14 @@ export function Autocollant({ id, a, penche, echelle }: { id: string; a: Donnees
  * (components/album/) le montre tel qu'il a été reçu.
  */
 export function PeauDAutocollant({ a, data = true }: { a: DonneesDAutocollant; data?: boolean }) {
+  const t = useT();
   const vinyle = REGLAGE_ACTIF.stickers.vinyle;
+  const fiche = ficheTraduite(t, a.titre, a.sous);
+  // La légende fixe du catalogue se traduit ; celle qui porte un nombre se refait ici.
+  const souvent = (fr.collection.catalogue as Record<string, { sous: string } | undefined>)[a.titre]?.sous === a.sous;
+  const troupeau = /^(\d+) au même endroit, à tort$/.exec(a.sous);
+  const places = /^([+−-]?\d+) places$/.exec(a.sous);
+  const sous = souvent ? fiche.sous : troupeau ? t.multi.autocollants.troupeau(troupeau[1]) : places ? t.multi.autocollants.places(places[1]) : a.sous;
   return (
     <span
       className={`multi-autocollant candy-sticker-peau sticker--${a.rarete} sticker--vinyle-${vinyle}`}
@@ -68,8 +80,8 @@ export function PeauDAutocollant({ a, data = true }: { a: DonneesDAutocollant; d
           <span className="sticker-reflet__lueur" />
         </span>
       )}
-      <span className="multi-autocollant__titre">{a.titre}</span>
-      <span className="multi-autocollant__sous">{a.sous}</span>
+      <span className="multi-autocollant__titre">{fiche.titre}</span>
+      <span className="multi-autocollant__sous">{sous}</span>
     </span>
   );
 }
@@ -96,8 +108,10 @@ export function Figure({ avatar, joueur, taille = "size-10 text-xl" }: { avatar:
 }
 
 export const emojiDe = (c: string | null | undefined) => CONFIDENCE_OPTIONS.find((o) => o.value === c)?.emoji ?? "";
-export const libelleDe = (c: string | null | undefined) => CONFIDENCE_OPTIONS.find((o) => o.value === c)?.label ?? "Sans certitude";
-export const secondes = (ms: number) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
+/** Sans défaut : un appel qui les oubliait restait en français (l'arène). */
+export const libelleDe = (c: string | null | undefined, certitudes: Record<string, string>, sans: string) =>
+  CONFIDENCE_OPTIONS.find((o) => o.value === c) ? (certitudes[c as string] ?? sans) : sans;
+export const secondes = (ms: number, langue: Langue = "fr") => `${(ms / 1000).toFixed(1).replace(".", langue === "fr" ? "," : ".")} s`;
 export const signe = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "±0");
 
 /**

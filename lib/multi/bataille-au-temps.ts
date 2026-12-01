@@ -1,3 +1,5 @@
+import { fr } from "@/lib/i18n/fr";
+import type { Langue } from "@/lib/i18n/langues";
 import { playerName } from "@/lib/duel/display";
 import type { Histoire, QuestionAuProjecteur, Vedette } from "@/lib/multi/reveal";
 
@@ -164,7 +166,8 @@ export function etireeDe(b: Bataille, f: number): Bataille {
 }
 
 /** Au centième : un photo-finish se joue sous le dixième. */
-export const auCentieme = (ms: number) => `${(ms / 1000).toFixed(2).replace(".", ",")} s`;
+/** Les secondes au centième, avec la virgule du français ou le point de l'anglais. */
+export const auCentieme = (ms: number, langue: Langue = "fr") => `${(ms / 1000).toFixed(2).replace(".", langue === "fr" ? "," : ".")} s`;
 
 /** Ce qu'affiche l'horloge, `t` millisecondes après le début de la bataille. */
 export function horlogeDe(b: Bataille, t: number): number {
@@ -214,11 +217,11 @@ export function eclairHorsDesVedettes(h: Histoire, vitesse: string | null): { hi
 }
 
 /** Ce que la bataille a donné, en toutes lettres, vu par `moi`. */
-export function verdictDe(b: Bataille, moi: string): string {
+export function verdictDe(b: Bataille, moi: string, m: (typeof fr)["multi"]["bataille"]["verdict"] = fr.multi.bataille.verdict, langue: Langue = "fr"): string {
   const [premier, second] = [...b.couloirs].sort((x, y) => b.temps[x] - b.temps[y]);
-  const avance = auCentieme(b.temps[second] - b.temps[premier]);
-  if (!b.eclair) return "Ex æquo en tête : pas d'Éclair";
-  if (b.eclair === moi) return `Éclair : ta réponse était la plus vive, ${avance} d'avance. +1 !`;
-  if (b.couloirs.includes(moi)) return `${playerName(b.eclair)} a répondu plus vite : ${auCentieme(b.temps[b.eclair])} contre ${auCentieme(b.temps[moi])}`;
-  return `⚡ Éclair pour ${playerName(b.eclair)}, ${avance} devant ${playerName(second)}`;
+  const avance = auCentieme(b.temps[second] - b.temps[premier], langue);
+  if (!b.eclair) return m.exAequo;
+  if (b.eclair === moi) return m.moi(avance);
+  if (b.couloirs.includes(moi)) return m.plusVite(playerName(b.eclair), auCentieme(b.temps[b.eclair], langue), auCentieme(b.temps[moi], langue));
+  return m.eclairPour(playerName(b.eclair), avance, playerName(second));
 }

@@ -1,3 +1,4 @@
+import { fr } from "@/lib/i18n/fr";
 import { BORNES } from "@/lib/duel/bornes";
 import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
 import { tempsDeReponse } from "@/lib/duel/scoring";
@@ -424,9 +425,10 @@ export function consequenceDuDepart(
   hote: boolean,
   restants: string[],
   mode: ModeDePartie = "classique",
+  m: (typeof fr)["multi"]["depart"] = fr.multi.depart,
 ): string {
   if (statut === "waiting") {
-    return hote ? "Le salon fermera : personne d'autre ne peut lancer la partie." : "Tu quittes le salon ; les autres t'y attendaient.";
+    return hote ? m.salonFerme : m.salonQuitte;
   }
   if (mode === "royale") {
     // En royale, ce que partir coûte n'est pas la suite de la partie — elle
@@ -435,11 +437,11 @@ export function consequenceDuDepart(
     // alors que rester à table, même sans vie, garde le sien.
     if (partieSArreteApresDepart(restants, mode)) {
       return restants.length === 1
-        ? "La royale s'arrêtera : la dernière personne debout la gagnera."
-        : "La royale s'arrêtera : il ne restera personne debout.";
+        ? m.royaleDernier
+        : m.royaleAucun;
     }
-    return "Tu passeras en fin de classement, derrière qui a perdu toutes ses vies : rester à table, même sans vie, garde ton rang.";
+    return m.royaleRang;
   }
-  if (partieSArreteApresDepart(restants, mode)) return "La partie s'arrêtera : il ne restera personne à affronter.";
-  return "Tu la quittes ; elle continue sans toi.";
+  if (partieSArreteApresDepart(restants, mode)) return m.partieArret;
+  return m.continue;
 }

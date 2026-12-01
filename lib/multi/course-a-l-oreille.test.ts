@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { createElement } from "react";
+import { type ComponentProps, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
 import { EnTeteDeLaCourse, MonAddition } from "@/components/multi/course-au-classement";
 import { texteLu } from "@/lib/a11y/texte-lu";
 import type { LigneDeRecap } from "@/lib/multi/etat";
@@ -50,7 +51,7 @@ describe("la place dans la course, dite", () => {
 describe("la course au classement, au lecteur d'écran", () => {
   it("ne débite pas le fil des dépassements dans une région vivante", () => {
     for (let t = 0; t <= COURSE.duree; t += 100) {
-      const html = renderToStaticMarkup(createElement(EnTeteDeLaCourse, { course: COURSE, t, username: "toi" }));
+      const html = renderToStaticMarkup(createElement(FournisseurDeLangue, { langue: "fr" } as ComponentProps<typeof FournisseurDeLangue>, createElement(EnTeteDeLaCourse, { course: COURSE, t, username: "toi" })));
       assert.doesNotMatch(html, /aria-live="(polite|assertive)"/, `à ${t} ms`);
       assert.doesNotMatch(texteLu(html), /[👑▲▼◀]/u, `à ${t} ms : ${texteLu(html)}`);
     }
@@ -58,9 +59,9 @@ describe("la course au classement, au lecteur d'écran", () => {
 
   it("dit ma place, dans une région vivante montée dès le départ", () => {
     const props = { course: COURSE, username: "toi", ligne: LIGNE, rangAvant: 2, rangApres: 1, premiere: false };
-    const auDepart = renderToStaticMarkup(createElement(MonAddition, { ...props, t: 0 }));
+    const auDepart = renderToStaticMarkup(createElement(FournisseurDeLangue, { langue: "fr" } as ComponentProps<typeof FournisseurDeLangue>, createElement(MonAddition, { ...props, t: 0 })));
     assert.match(auDepart, /aria-live="polite"/);
-    const fin = renderToStaticMarkup(createElement(MonAddition, { ...props, t: COURSE.duree }));
+    const fin = renderToStaticMarkup(createElement(FournisseurDeLangue, { langue: "fr" } as ComponentProps<typeof FournisseurDeLangue>, createElement(MonAddition, { ...props, t: COURSE.duree })));
     const vivante = fin.match(/<div aria-live="polite"[^>]*>([^<]*)<\/div>/);
     assert.equal(vivante?.[1], "Tu prends la tête !");
     assert.doesNotMatch(texteLu(fin), /[▲▼]/u);

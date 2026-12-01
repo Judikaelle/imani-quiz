@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
+import { traductions } from "@/lib/i18n/serveur";
 import { rejoindreAuCode } from "@/lib/multi/rejoindre";
 
 /**
@@ -25,20 +26,21 @@ export default async function RejoindrePage({ params }: { params: Promise<{ code
   const rejoint = await rejoindreAuCode(decodeURIComponent(code), username);
   if ("ou" in rejoint) redirect(rejoint.ou);
 
+  const m = (await traductions()).multi.rejoindre;
   return (
     <>
       <DuelStage />
       <main className="relative z-10 mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center justify-center gap-6 px-6 text-center">
         <h1 className="candy-title text-5xl leading-[0.9]" style={{ color: "var(--candy-p2)" }}>
-          {rejoint.error === "full" ? "Table complète" : "Plus de table ici"}
+          {rejoint.error === "full" ? m.pleineTitre : m.absenteTitre}
         </h1>
         <p className="text-muted-foreground">
           {rejoint.error === "full"
-            ? "Toutes les places sont prises : il faudra une autre invitation."
-            : "Ce code ne mène à aucune table qui attend : la partie a peut-être déjà commencé."}
+            ? m.pleine
+            : m.absente}
         </p>
         <Link href="/jouer" className="candy-btn px-6 py-3 text-base" style={{ background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }}>
-          Jouer
+          {m.jouer}
         </Link>
       </main>
     </>

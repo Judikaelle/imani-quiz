@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { createPortal } from "react-dom";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
 import { creerMoteur, ARRET, type Moteur } from "@/components/tuto/moteur";
 import { SCENES } from "@/components/tuto/scenes";
+import { DUEL_POINTS_BASE } from "@/lib/duel/scoring";
 import type { Figure } from "@/lib/figure/figure";
 import {
   CLE_TUTO_VU,
   SCENE_D_OUVERTURE,
-  SCENES_DU_TUTO,
   baremeDuTuto,
   doitSOuvrirSeul,
   etapeDe,
@@ -47,6 +48,7 @@ export function TutoDesPoints({
   figure: Figure;
   nom: string;
 }) {
+  const m = useT().multi.tuto;
   const [ouvert, setOuvert] = useState<IdDeScene | null>(null);
 
   // La première visite : une seule fois par navigateur, et seulement là.
@@ -83,7 +85,7 @@ export function TutoDesPoints({
         >
           ?
         </span>
-        Comment on marque des points
+        {m.ouvrir}
       </button>
 
       {/* RENDUE DANS <body>, ET NON SUR PLACE. Le bouton vit dans des écrans
@@ -116,6 +118,9 @@ const LARGEUR_DE_SCENE = 1100;
 const LARGEUR_ETROITE = 480;
 
 function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; figure: Figure; nom: string; onFermer: () => void }) {
+  const t = useT();
+  const m = t.multi.tuto;
+  const certitudes = t.commun.certitudes;
   // `aria-modal` promet que rien n'existe derrière : la tabulation ressortait
   // pourtant vers « Lancer la partie », caché sous le voile.
   const boite = useRef<HTMLDivElement>(null);
@@ -178,14 +183,17 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
   }, []);
 
   // Le moteur vit autant que la fenêtre.
+  const histoire = m.histoire;
   useEffect(() => {
     if (!scene.current || !lu.current) return;
+    const bareme = baremeDuTuto();
     const m = creerMoteur({
       scene: scene.current,
       lu: lu.current,
       figure: guide.figure,
       nom: guide.nom,
-      bareme: baremeDuTuto(),
+      bareme: { ...bareme, niveaux: bareme.niveaux.map((n) => ({ ...n, label: certitudes[n.value as keyof typeof certitudes] ?? n.label })) },
+      textes: histoire,
       echelle: () => echelle.current,
     });
     moteur.current = m;
@@ -196,7 +204,7 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
       m.detruire();
       moteur.current = null;
     };
-  }, [guide]);
+  }, [guide, histoire, certitudes]);
 
   // Chaque scène, jouée de bout en bout ; une autre l'interrompt.
   useEffect(() => {
@@ -210,7 +218,7 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
       .catch((ev: unknown) => {
         if (ev !== ARRET) console.error(ev);
       });
-  }, [courante, jeu]);
+  }, [courante, jeu, histoire, certitudes]);
 
   // Échap referme, comme toute fenêtre du jeu ; B à la manette aussi. P met en pause.
   useEffect(() => {
@@ -232,7 +240,7 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
     };
   }, [onFermer]);
 
-  const titre = SCENES_DU_TUTO.find((s) => s.id === courante)!.titre;
+  const titre = courante === "repondre" ? m.repondre(DUEL_POINTS_BASE) : m.titres[courante];
   const etape = etapeDe(courante);
   const suivante = sceneSuivante(courante);
   const precedente = scenePrecedente(courante);
@@ -248,7 +256,7 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
       aria-labelledby="titre-tuto"
       className="fixed inset-0 z-[60] flex bg-black/80 p-2 sm:p-3"
     >
-      <section className="tt-fenetre candy-card flex min-h-0 w-full flex-col" aria-label="Comment on marque des points">
+      <section className="tt-fenetre candy-card flex min-h-0 w-full flex-col" aria-label={m.ouvrir}>
         <div ref={cadre} className="tt-cadre">
           <div ref={scene} className="tt-scene" />
           <div className="absolute right-3 top-3 z-40">
@@ -263,7 +271,7 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
           <div className="flex flex-wrap items-center gap-2">
             {precedente && !auPrincipe && (
               <button type="button" onClick={() => lancer(precedente)} className="candy-btn bg-card px-4 py-2 text-sm">
-                ‹ Précédent
+                {m.precedent}
               </button>
             )}
             {!finie && (
@@ -277,11 +285,11 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
                 data-gamepad-default={auPrincipe ? "" : undefined}
                 className="candy-btn bg-card px-4 py-2 text-sm"
               >
-                {enPause ? "▶ Reprendre" : "⏸ Pause"}
+                {enPause ? m.reprendre : m.pause}
               </button>
             )}
             <button type="button" onClick={() => lancer(courante)} className="candy-btn bg-card px-4 py-2 text-sm">
-              ⟲ Rejouer
+              {m.rejouer}
             </button>
             {(!auPrincipe || finie) && (
               <button
@@ -294,7 +302,7 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
                 className={`candy-btn px-5 py-2 text-sm text-[var(--candy-ink)]${finie ? " tt-appel" : ""}`}
                 style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
               >
-                {libelleDeSuivant(courante)}
+                {libelleDeSuivant(courante, m)}
               </button>
             )}
           </div>

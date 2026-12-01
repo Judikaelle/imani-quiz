@@ -25,7 +25,7 @@ async function requireUsername(): Promise<string> {
 
 export async function creerPartieMatchAction(options: CreerPartieMatchOptions) {
   const username = await requireUsername();
-  // Voir lib/securite/quota.ts : un refus que l'écran affiche tel quel.
+  // Voir lib/securite/quota.ts : un code de refus que l'écran met en phrase.
   const refus = await refusDeCreation(username, adresseDe(await headers()));
   if (refus) return { refus };
   return creerPartieMatch(username, options);

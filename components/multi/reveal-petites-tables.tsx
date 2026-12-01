@@ -1,5 +1,6 @@
 "use client";
 
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { marqueDuVerdict } from "@/lib/a11y/marque-du-verdict";
 import { enTexte } from "@/lib/apparence";
 import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, pieceDe } from "@/components/multi/course-au-classement";
@@ -136,6 +137,8 @@ export function SceneFace({
   username: string;
   avatarDe: (u: string) => string | null;
 }) {
+  const tr = useT();
+  const m = tr.multi.reveal;
   const t = elapsed - frise.vagues;
   const c = etatDeLaCourse(course, avant, joueurs, t);
   const maLigne = mouvements.lignes.find((l) => l.username === username);
@@ -166,7 +169,7 @@ export function SceneFace({
           c.vague
             ? pieceDe(c.vague, u, ligne)
             : c.finie
-              ? { texte: `${signe(ligne.points[u] ?? 0)} cette question`, fond: fondDuTotal(ligne.points[u] ?? 0) }
+              ? { texte: m.cetteQuestion(signe(ligne.points[u] ?? 0)), fond: fondDuTotal(ligne.points[u] ?? 0) }
               : null
         }
         sticker={mouvements.sticker?.username === u && elapsed >= frise.stickerDuTableau ? mouvements.sticker : null}
@@ -252,13 +255,13 @@ export function SceneFace({
           <div
             className="flex h-7 overflow-hidden rounded-full border-[3px] border-foreground/15"
             role="img"
-            aria-label={`${playerName(gauche)} ${Math.round(part * 100)} % des points, ${playerName(droite)} ${100 - Math.round(part * 100)} %`}
+            aria-label={m.partAria(playerName(gauche), Math.round(part * 100), playerName(droite), 100 - Math.round(part * 100))}
           >
             <span className="transition-[width] duration-150" style={{ width: `${part * 100}%`, background: teinte(gauche) }} />
             <span className="flex-1" style={{ background: teinte(droite) }} />
           </div>
           <div className="flex justify-between text-xs font-bold text-muted-foreground">
-            <span>{Math.round(part * 100)} % des points</span>
+            <span>{m.partDesPoints(Math.round(part * 100))}</span>
             <span>{100 - Math.round(part * 100)} %</span>
           </div>
         </div>
@@ -303,6 +306,9 @@ function PanneauDeFace({
   parti: boolean;
   avatarDe: (u: string) => string | null;
 }) {
+  const tr = useT();
+  const m = tr.multi.reveal;
+  const langue = useLangue();
   const r = ligne.reponses[u];
   return (
     <div
@@ -326,19 +332,19 @@ function PanneauDeFace({
       <Figure avatar={avatarDe(u)} joueur={u} taille="size-24 text-5xl" />
       <span className="text-2xl font-black">
         {playerName(u)}
-        {moi && <span className="ml-2 text-sm" style={{ color: "var(--candy-gold)" }}>toi</span>}
-        {parti && <span className="ml-2 text-sm font-normal text-muted-foreground">(a quitté)</span>}
+        {moi && <span className="ml-2 text-sm" style={{ color: "var(--candy-gold)" }}>{m.toi}</span>}
+        {parti && <span className="ml-2 text-sm font-normal text-muted-foreground">{m.aQuitte}</span>}
       </span>
       <span
         className="inline-flex h-10 items-center rounded-full px-5 text-lg font-black"
         style={verdictDonne ? { background: r?.correct ? VERT : r ? ROUGE : "var(--muted)", color: "var(--candy-ink)" } : undefined}
       >
-        {verdictDonne ? (r ? (r.correct ? "Juste" : "Raté") : "Sans réponse") : ""}
+        {verdictDonne ? (r ? (r.correct ? m.juste : m.rate) : m.sansReponse) : ""}
       </span>
       <div className="flex flex-wrap justify-center gap-2 text-sm font-bold text-muted-foreground">
-        {r && <span className={`rounded-full bg-foreground/5 px-3 py-1 ${tempsLisible ? "" : "invisible"}`}>{secondes(r.ms)}</span>}
+        {r && <span className={`rounded-full bg-foreground/5 px-3 py-1 ${tempsLisible ? "" : "invisible"}`}>{secondes(r.ms, langue)}</span>}
         <span className="rounded-full bg-foreground/5 px-3 py-1">
-          {emojiDe(r?.confidence)} {libelleDe(r?.confidence)}
+          {emojiDe(r?.confidence)} {libelleDe(r?.confidence, tr.commun.certitudes, m.sansCertitude)}
         </span>
       </div>
       <span data-score={score} className="text-6xl leading-[0.85] tabular-nums" style={{ fontFamily: "var(--font-display)", color: moi ? "var(--candy-gold)" : "var(--candy-p1)" }}>
@@ -386,6 +392,9 @@ export function SceneColonnes({
   username: string;
   avatarDe: (u: string) => string | null;
 }) {
+  const tr = useT();
+  const m = tr.multi.reveal;
+  const langue = useLangue();
   const ordre = ordreDeChute(ligne, joueurs);
   const tombe = (u: string) => ligne.reponses[u] !== undefined && elapsed >= frise.tuiles + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS;
   const tuiles = tuilesDe(ligne);
@@ -455,7 +464,7 @@ export function SceneColonnes({
               <Figure avatar={avatarDe(u)} joueur={u} taille="size-20 text-4xl" />
               <span className="max-w-full truncate text-lg font-black">
                 {playerName(u)}
-                {parti && <span className="ml-1 text-xs font-normal text-muted-foreground">(a quitté)</span>}
+                {parti && <span className="ml-1 text-xs font-normal text-muted-foreground">{m.aQuitte}</span>}
               </span>
               <span
                 className="flex min-h-11 w-full items-center justify-center rounded-xl px-2 py-1.5 text-sm font-black"
@@ -467,13 +476,13 @@ export function SceneColonnes({
               >
                 <span className="line-clamp-2 break-words">
                   {decide(u) && r && <span aria-hidden="true">{marqueDuVerdict(r.correct)} </span>}
-                  {r ? (tombe(u) ? r.choice : "…") : "Sans réponse"}
+                  {r ? (tombe(u) ? r.choice : "…") : m.sansReponse}
                 </span>
               </span>
               <span className="flex flex-col items-center text-xs font-bold text-muted-foreground">
-                {r && <span className={tempsLisible(u) ? undefined : "invisible"}>{secondes(r.ms)}</span>}
+                {r && <span className={tempsLisible(u) ? undefined : "invisible"}>{secondes(r.ms, langue)}</span>}
                 <span>
-                  {emojiDe(r?.confidence)} {libelleDe(r?.confidence)}
+                  {emojiDe(r?.confidence)} {libelleDe(r?.confidence, tr.commun.certitudes, m.sansCertitude)}
                 </span>
               </span>
               {/* Le total de la question, une fois la course courue : au verdict,
@@ -522,6 +531,8 @@ export function SceneUrnes({
   username: string;
   avatarDe: (u: string) => string | null;
 }) {
+  const tr = useT();
+  const m = tr.multi.reveal;
   const ordre = ordreDeChute(ligne, joueurs);
   const muets = joueurs.filter((u) => !ligne.reponses[u]);
   const tombe = (u: string) => elapsed >= frise.tuiles + ordre.indexOf(u) * CHUTE_PAR_FIGURE_MS;
@@ -558,7 +569,7 @@ export function SceneUrnes({
                         <span className="rounded-full" style={u === username ? { boxShadow: "0 0 0 3px var(--candy-gold)", display: "inline-flex" } : undefined}>
                           <Figure avatar={avatarDe(u)} joueur={u} taille="size-14 text-3xl" />
                         </span>
-                        <span className="absolute -bottom-1.5 -right-2 text-base" title={libelleDe(ligne.reponses[u]!.confidence)}>
+                        <span className="absolute -bottom-1.5 -right-2 text-base" title={libelleDe(ligne.reponses[u]!.confidence, tr.commun.certitudes, tr.multi.reveal.sansCertitude)}>
                           {emojiDe(ligne.reponses[u]!.confidence)}
                         </span>
                       </span>
@@ -579,12 +590,12 @@ export function SceneUrnes({
       </div>
       {muets.length > 0 && (
         <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          Sans réponse&nbsp;:
+          {m.sansReponseListe}
           {muets.map((u) => (
             <span key={u} className="flex items-center gap-1 font-bold" style={{ opacity: partis.includes(u) ? 0.55 : 1 }}>
               <Figure avatar={avatarDe(u)} joueur={u} taille="size-7 text-sm" />
               {playerName(u)}
-              {partis.includes(u) && <span className="font-normal">(a quitté)</span>}
+              {partis.includes(u) && <span className="font-normal">{m.aQuitte}</span>}
             </span>
           ))}
         </p>
