@@ -158,6 +158,14 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**Le temps de réponse ne se triche plus**&nbsp;: le temps qu’annonce le navigateur reste cru, mais pas plus de deux secondes en avance sur ce que le serveur a vu — une annonce à zéro forgée à la main gagnait le point de la plus vive, effaçait la saignée et départageait le classement. En Multijoueur classique, une réponse ou une certitude datée d’avant l’apparition des propositions est refusée, comme en Battle Royale, et une certitude posée après la grâce aussi.",
       },
+      {
+        kind: "correctif",
+        text: "**Les limites tiennent face à une rafale**&nbsp;: le quota de créations et la limite d’essais de connexion lisaient leur compteur avant d’écrire l’essai, si bien que des appels simultanés passaient tous. Chaque essai prend désormais sa place d’abord. «&nbsp;Rejouer ces questions&nbsp;», dans l’Historique, passe aussi par le quota, et un accès IPv6 compte pour une seule adresse au lieu de 2⁶⁴.",
+      },
+      {
+        kind: "correctif",
+        text: "**Ce qu’envoie le navigateur est borné**&nbsp;: un format de salon inventé n’ouvre plus de Playoffs hors quota ni un programme d’un million de manches, une matière qui n’en est pas une revient à «&nbsp;toutes&nbsp;», et un pseudo d’invité est contrôlé sous la forme où il s’affichera — «&nbsp;Pierre&nbsp;» suivi d’espaces, ou d’un caractère invisible, ne passe plus.",
+      },
     ],
   },
   {

@@ -1,7 +1,7 @@
 import { getSessionUsername } from "@/lib/auth/session";
 import { getDuelDb } from "@/lib/duel/db";
 import { enregistrerErreur } from "@/lib/erreurs/journal";
-import { adresseDe, compterUnEssai, ERREURS_PAR_ADRESSE, limiteAtteinte } from "@/lib/securite/limites";
+import { adresseDe, ERREURS_PAR_ADRESSE, reserverUnEssai } from "@/lib/securite/limites";
 
 /**
  * Le point de chute des erreurs du navigateur.
@@ -25,8 +25,7 @@ export async function POST(request: Request) {
   const adresse = adresseDe(request.headers);
   if (adresse) {
     const cle = `erreur:ip:${adresse}`;
-    if (await limiteAtteinte(getDuelDb(), cle, ERREURS_PAR_ADRESSE)) return new Response(null, { status: 429 });
-    await compterUnEssai(getDuelDb(), cle, ERREURS_PAR_ADRESSE);
+    if (!(await reserverUnEssai(getDuelDb(), cle, ERREURS_PAR_ADRESSE)).accepte) return new Response(null, { status: 429 });
   }
 
   let corps: unknown;

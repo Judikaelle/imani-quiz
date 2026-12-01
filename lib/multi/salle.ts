@@ -1,3 +1,4 @@
+import { themeRecevable } from "@/lib/quiz/matieres";
 import { and, desc, eq, gt, inArray, like, notLike } from "drizzle-orm";
 import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import type { DrizzleDb } from "@/lib/db/client";
@@ -95,7 +96,8 @@ export async function joueursDe(db: DrizzleDb, partieId: string) {
 }
 
 export async function creerPartie(hote: string, options: CreerPartieOptions = {}) {
-  const { theme = null } = options;
+  // La matière vient du navigateur : voir themeRecevable.
+  const theme = themeRecevable(options.theme);
   // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
   const count = borner(options.count ?? BORNES.questions.defaut, BORNES.questions);
   const timerSeconds = borner(options.timerSeconds ?? DUEL_TIMER_SECONDS, BORNES.chrono);
@@ -406,7 +408,7 @@ export async function modifierReglagesPartie(partieId: string, username: string,
   // fondue (30 octobre 2026) : d'autres matières, d'autres questions. Une
   // démonstration joue sur son petit lot, sans matière.
   const demo = isDemoUsername(p.hostUsername);
-  const theme = reglages.theme === undefined || demo ? p.theme : reglages.theme;
+  const theme = reglages.theme === undefined || demo ? p.theme : themeRecevable(reglages.theme);
   const count = royale ? p.questionIds.length : borner(reglages.count ?? p.questionIds.length, BORNES.questions);
   if (count !== p.questionIds.length || theme !== p.theme) {
     const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, p.mode, theme);

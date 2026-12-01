@@ -30,6 +30,32 @@ describe("l'adresse de qui appelle", () => {
   });
 });
 
+describe("une adresse IPv6", () => {
+  // Un accès IPv6 reçoit tout un /64 : 2⁶⁴ adresses. Comptées une à une, chacune
+  // repartait de zéro, et le quota par adresse ne bornait rien (audit du 1er décembre 2026).
+  it("compte tout son /64 comme une seule adresse", () => {
+    const a = adresseDe(entetes({ "x-forwarded-for": "2001:db8:abcd:12:1111:2222:3333:4444" }));
+    const b = adresseDe(entetes({ "x-forwarded-for": "2001:db8:abcd:12:ffff:0:0:1" }));
+    assert.ok(a);
+    assert.equal(a, b);
+  });
+
+  it("sépare deux /64 voisins, et lit la forme abrégée", () => {
+    assert.notEqual(
+      adresseDe(entetes({ "x-forwarded-for": "2001:db8:abcd:12::1" })),
+      adresseDe(entetes({ "x-forwarded-for": "2001:db8:abcd:13::1" })),
+    );
+    assert.equal(
+      adresseDe(entetes({ "x-forwarded-for": "2001:db8::1" })),
+      adresseDe(entetes({ "x-forwarded-for": "2001:0db8:0:0:9::1" })),
+    );
+  });
+
+  it("laisse une adresse IPv4 telle quelle", () => {
+    assert.equal(adresseDe(entetes({ "x-forwarded-for": "203.0.113.7" })), "203.0.113.7");
+  });
+});
+
 describe("une limite", () => {
   const limite = { max: 3, fenetreMs: 60_000 };
 

@@ -15,7 +15,7 @@ import {
   retirerBot,
   emettreEmoteMulti,
 } from "@/lib/multi/salle";
-import { type Changement, changerDeFormat, type FormatDuSalon } from "@/lib/multi/format-du-salon";
+import { type Changement, changementRecevable, changerDeFormat, type FormatDuSalon } from "@/lib/multi/format-du-salon";
 import { rejoindreAuCode, type Rejoint } from "@/lib/multi/rejoindre";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { adresseDe } from "@/lib/securite/limites";
@@ -99,6 +99,7 @@ export async function reglerLesBotsAction(partieId: string, nombre: number) {
  */
 export async function changerDeFormatAction(depuis: { genre: "partie" | "match"; id: string }, format: FormatDuSalon): Promise<Changement> {
   const username = await requireUsername();
+  if (!changementRecevable(depuis, format)) return { refus: "salon-ferme" };
   const changeDeTable = depuis.genre === "partie" ? format !== "rapide" : format === "rapide";
   if (changeDeTable) {
     const refus = await refusDeCreation(username, adresseDe(await headers()));

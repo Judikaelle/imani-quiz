@@ -1,4 +1,5 @@
 import { BORNES, borner } from "@/lib/duel/bornes";
+import { MATCH_ROUND_COUNTS } from "@/lib/duel/match-format";
 import { getDuelDb } from "@/lib/duel/db";
 import { estBot } from "@/lib/multi/bots";
 import { creerPartieMatch, matchPourJoueur, modifierReglagesMatch, quitterPartieMatch } from "@/lib/multi/match";
@@ -35,11 +36,25 @@ export function themeDuProgramme(themes: readonly (string | null)[]): string | n
   return distincts.length === 1 ? distincts[0] : null;
 }
 
+/**
+ * Ce que l'écran peut envoyer, et rien d'autre. L'action serveur s'appelle à
+ * la main : un genre inconnu ouvrait des Playoffs sans passer le quota, et un
+ * nombre de manches géant construisait un programme d'autant de manches avant
+ * tout bornage (audit du 1er décembre 2026).
+ */
+export function changementRecevable(depuis: unknown, format: unknown): depuis is { genre: "partie" | "match"; id: string } {
+  if (!depuis || typeof depuis !== "object") return false;
+  const { genre, id } = depuis as { genre?: unknown; id?: unknown };
+  if ((genre !== "partie" && genre !== "match") || typeof id !== "string") return false;
+  return format === "rapide" || MATCH_ROUND_COUNTS.includes(format as number);
+}
+
 export async function changerDeFormat(
   depuis: { genre: "partie" | "match"; id: string },
   username: string,
   format: FormatDuSalon,
 ): Promise<Changement> {
+  if (!changementRecevable(depuis, format)) return { refus: "salon-ferme" };
   const db = getDuelDb();
 
   if (depuis.genre === "match") {

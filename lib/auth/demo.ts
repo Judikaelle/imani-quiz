@@ -37,8 +37,25 @@ function randomSuffix(): string {
  * "demo:" prefix) rather than escaped — a testing feature doesn't need to
  * round-trip arbitrary punctuation, just render a name back cleanly.
  */
+/**
+ * Le pseudo tel qu'il s'affichera : sans « | » ni « : », sans caractère
+ * invisible, les blancs ramenés à un seul, coupé à vingt-quatre caractères.
+ * Le contrôle des pseudos et l'identité lisent CETTE forme : contrôler la
+ * saisie puis tronquer après laissait passer « Pierre » suivi d'espaces et
+ * d'un « x » (audit du 1er décembre 2026).
+ */
+export function pseudoAffiche(saisie: string): string {
+  return saisie
+    .replace(/[|:]/g, "")
+    .replace(/[\p{Cf}\p{Cc}]/gu, (c) => (c === "\t" || c === "\n" ? " " : ""))
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 24)
+    .trim();
+}
+
 export function makeDemoIdentity(displayName: string): string {
-  const safe = displayName.replace(/[|:]/g, "").trim().slice(0, 24) || "Anonyme";
+  const safe = pseudoAffiche(displayName) || "Anonyme";
   return `${DEMO_USERNAME_PREFIX}${safe}|${randomSuffix()}`;
 }
 
@@ -69,7 +86,7 @@ export function prenomDeDemoRefuse(
 ): "pseudo-imite-un-bot" | "pseudo-d-un-compte" | null {
   // 🤖 était l'emoji des bots avant 👾 : les deux imitent un bot.
   if (prenom.includes("🤖") || prenom.includes(EMOJI_BOT)) return "pseudo-imite-un-bot";
-  const cherche = aplati(prenom.replace(/[|:]/g, ""));
+  const cherche = aplati(pseudoAffiche(prenom));
   if (roster.some((u) => u !== DEMO_LOGIN_USERNAME && aplati(u) === cherche)) {
     return "pseudo-d-un-compte";
   }

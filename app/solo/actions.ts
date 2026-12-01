@@ -75,8 +75,14 @@ export async function creerSeanceAction(options: {
  * composer une séance sur mesure — bénin ici, mais c'est la porte qu'on
  * laisse ouverte qui finit par servir.
  */
-export async function rejouerQuestionsAction(questionIds: string[], rythme?: Rythme) {
+export async function rejouerQuestionsAction(
+  questionIds: string[],
+  rythme?: Rythme,
+): Promise<{ id: string } | { refus: RefusDeCreation }> {
   const username = await joueur();
+  // Une séance comme une autre : le quota compte (lib/securite/quota-partout.test.ts).
+  if (await refusDeCreation(username, adresseDe(await headers()))) return { refus: TROP_DE_CREATIONS };
+  if (!Array.isArray(questionIds)) return { refus: SEANCE_VIDE };
   const siennes = new Set((await listQuestionsRencontrees(username)).map((q) => q.questionId));
   const retenues = questionIds.filter((id) => siennes.has(id));
   if (retenues.length === 0) throw new Error("Aucune question à rejouer.");
