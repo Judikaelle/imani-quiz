@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.3",
+    date: "2026-12-01",
+    heure: "23:30",
+    pousseur: "Tony",
+    title: "Les bulles du tuto ne cachent plus rien",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Les bulles du tuto des points ne cachent plus rien**&nbsp;: dans «&nbsp;Une addition complète&nbsp;», les termes apparaissaient un à un sous la bulle qui les annonçait, et la réaction du guide (😬, 😮‍💨) se posait sur ses propres mots. Une bulle évite désormais ce qui va paraître pendant qu’elle est ouverte.",
+      },
+    ],
+  },
+  {
     version: "0.91.2",
     date: "2026-12-01",
     heure: "23:00",
