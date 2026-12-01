@@ -235,7 +235,7 @@ export async function lireEtatDePartie(
     joueurs: vus,
     currentIndex: p.currentIndex,
     totalQuestions: p.questionIds.length,
-    question: question ? withoutSolution(question) : null,
+    question: question ? withoutSolution(question, p.id) : null,
     questionElapsedMs: p.questionStartedAt ? Date.now() - p.questionStartedAt.getTime() : null,
     timerSeconds: Math.round(limitMs / 1000),
     myAnswered: moi?.aRepondu ?? false,

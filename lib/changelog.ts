@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.1",
+    date: "2026-12-01",
+    heure: "22:10",
+    pousseur: "Pierre",
+    title: "La bonne réponse ne voyage plus en tête",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**La bonne réponse ne se lit plus dans l’onglet Réseau**&nbsp;: le serveur envoyait les propositions dans l’ordre du corpus, où la bonne vient toujours en premier, et seul l’écran les mélangeait. Il les mélange désormais lui-même, d’un tirage qu’on ne peut pas refaire chez soi, et le même à chaque rafraîchissement — en Entraînement, en Multijoueur et en Battle Royale. Trouvé par l’audit de sécurité du 1er décembre.",
+      },
+    ],
+  },
+  {
     version: "0.91.0",
     date: "2026-12-01",
     heure: "22:21",

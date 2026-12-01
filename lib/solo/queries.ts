@@ -432,7 +432,7 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
     currentIndex: seance.currentIndex,
     theme: seance.theme,
     timerSeconds: questionTimerSeconds(question, seance),
-    question: question ? withoutSolution(question) : null,
+    question: question ? withoutSolution(question, seance.id) : null,
     questionElapsedMs: ecoule,
     enPause: seance.pauseDepuis !== null,
     lecture: facteurDeLecture(seance.lecture),
