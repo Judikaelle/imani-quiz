@@ -5,7 +5,13 @@ import type { Traduction } from "./types";
 
 type Arbre = { [cle: string]: unknown };
 
-const estArbre = (x: unknown): x is Arbre => typeof x === "object" && x !== null;
+/**
+ * Une branche : un objet qui n'est pas un tableau. Un tableau est une feuille
+ * — les propositions d'une question du tuto, les taquineries de la trappe —,
+ * qu'une langue remplace en entier ; fondu clé à clé, il devenait un objet
+ * `{0:…,1:…}`, et l'écran qui l'attendait plantait.
+ */
+const estArbre = (x: unknown): x is Arbre => typeof x === "object" && x !== null && !Array.isArray(x);
 
 /**
  * Les branches rangées par clé libre (un slug de la base) : le français les
@@ -16,17 +22,19 @@ const BRANCHES_LIBRES = ["matieres"];
 
 /** Fusion profonde : une feuille absente de `t` garde celle de `ref`. */
 export function fusionner(ref: Dictionnaire, t: Traduction): Dictionnaire {
-  const fondre = (r: Arbre, tr: Arbre): Arbre => {
+  // Une branche libre l'est à la racine seulement : une clé `matieres` plus bas
+  // est une feuille ordinaire (elle était écrasée en objet de lettres).
+  const fondre = (r: Arbre, tr: Arbre, racine: boolean): Arbre => {
     const sortie: Arbre = {};
     for (const cle of Object.keys(r)) {
       const v = r[cle];
       const w = tr[cle];
-      if (BRANCHES_LIBRES.includes(cle)) sortie[cle] = { ...(v as Arbre), ...(estArbre(w) ? w : {}) };
-      else sortie[cle] = estArbre(v) ? fondre(v, estArbre(w) ? w : {}) : w === undefined ? v : w;
+      if (racine && BRANCHES_LIBRES.includes(cle)) sortie[cle] = { ...(v as Arbre), ...(estArbre(w) ? w : {}) };
+      else sortie[cle] = estArbre(v) ? fondre(v, estArbre(w) ? w : {}, false) : w === undefined ? v : w;
     }
     return sortie;
   };
-  return fondre(ref as Arbre, t as Arbre) as Dictionnaire;
+  return fondre(ref as Arbre, t as Arbre, true) as Dictionnaire;
 }
 
 /** Les traductions inscrites ; le français, qui est la référence, n'y figure pas. */

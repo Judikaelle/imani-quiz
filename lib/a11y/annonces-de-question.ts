@@ -1,3 +1,4 @@
+import { type Dictionnaire, fr } from "@/lib/i18n/fr";
 import type { PhaseQuestion } from "@/lib/duel/lecture";
 import type { SortDeJoueur } from "@/lib/multi/resolution";
 import type { MotDeLaFin } from "@/lib/multi/trappe";
@@ -15,13 +16,14 @@ import type { MotDeLaFin } from "@/lib/multi/trappe";
  * Le chrono a sa propre région (lib/a11y/announce.ts) : celle-ci ne dit que
  * ce qui change de question en question, une fois par phase.
  */
-export function annonceDeQuestion({
-  phase,
-  numero,
-  total,
-  enonce,
-  propositions,
-}: {
+export function annonceDeQuestion(
+  {
+    phase,
+    numero,
+    total,
+    enonce,
+    propositions,
+  }: {
   phase: PhaseQuestion;
   /** À partir de 1. */
   numero: number;
@@ -29,13 +31,17 @@ export function annonceDeQuestion({
   enonce: string;
   /** Dans l'ordre de l'écran, ou null pour une réponse à écrire. */
   propositions: readonly string[] | null;
-}): string {
+  },
+  t: Dictionnaire = fr,
+): string {
   // Le décompte a son propre son, et la question n'est pas encore là.
   if (phase === "decompte") return "";
-  if (phase === "lecture") return `Question ${numero}${total ? ` sur ${total}` : ""}. ${enonce.trim()}`;
+  if (phase === "lecture") {
+    return total ? t.annonces.questionSurTotal(numero, total, enonce.trim()) : t.annonces.question(numero, enonce.trim());
+  }
   // La phase de réponse : ce qu'on peut faire, maintenant que le chrono part.
-  if (!propositions?.length) return "Le chrono part : écris ta réponse.";
-  return `Le chrono part. Propositions : ${propositions.join(", ")}.`;
+  if (!propositions?.length) return t.annonces.ecrisTaReponse;
+  return t.annonces.propositions(propositions.join(", "));
 }
 
 /**
@@ -45,22 +51,25 @@ export function annonceDeQuestion({
  * focus disparaissait avec lui : on validait, et l'on n'entendait plus rien.
  * Le mode fait pour apprendre taisait précisément ce qu'on venait apprendre.
  */
-export function annonceDuVerdict({
-  correct,
-  horsDelai,
-  gagne,
-  bonneReponse,
-}: {
+export function annonceDuVerdict(
+  {
+    correct,
+    horsDelai,
+    gagne,
+    bonneReponse,
+  }: {
   correct: boolean;
   horsDelai: boolean;
   /** Les points de la question, saignée déduite : peut être négatif. */
   gagne: number;
   bonneReponse: string;
-}): string {
-  const titre = correct ? "Juste" : horsDelai ? "Trop tard" : "Raté";
+  },
+  t: Dictionnaire = fr,
+): string {
+  const titre = correct ? t.quiz.verdict.juste : horsDelai ? t.quiz.verdict.tropTard : t.quiz.verdict.rate;
   const n = Math.abs(gagne);
-  const points = `${gagne >= 0 ? "plus" : "moins"} ${n} point${n > 1 ? "s" : ""}`;
-  return correct ? `${titre}, ${points}.` : `${titre}, ${points}. La bonne réponse : ${bonneReponse}.`;
+  const points = gagne >= 0 ? t.annonces.gagne(n) : t.annonces.perdu(n);
+  return correct ? `${titre}, ${points}.` : `${titre}, ${points}. ${t.annonces.laBonneReponse(bonneReponse)}`;
 }
 
 /**
@@ -77,32 +86,30 @@ export function annonceDuVerdict({
  * Qui regarde, déjà sortie du jeu, n'entend pas « Tu perds une vie » : il n'y
  * a plus de vie à perdre.
  */
-export function annonceDuTourDeRoyale({
-  sort,
-  enLice,
-  mesVies,
-  solution,
-  mot,
-}: {
-  sort: Pick<SortDeJoueur, "juste" | "elimineIci" | "spectateur"> | null;
-  enLice: number;
-  mesVies: number;
-  solution: string;
-  mot: MotDeLaFin | null;
-}): string {
+export function annonceDuTourDeRoyale(
+  {
+    sort,
+    enLice,
+    mesVies,
+    solution,
+    mot,
+  }: {
+    sort: Pick<SortDeJoueur, "juste" | "elimineIci" | "spectateur"> | null;
+    enLice: number;
+    mesVies: number;
+    solution: string;
+    mot: MotDeLaFin | null;
+  },
+  t: Dictionnaire = fr,
+): string {
+  const a = t.royale.annonce;
   const phrase = (t: string) => (/[.!?…]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`);
   const morceaux: string[] = [];
   if (sort && !sort.spectateur) {
-    morceaux.push(
-      sort.elimineIci
-        ? "Tu sors du jeu. Tu peux rester regarder la suite."
-        : sort.juste
-          ? `Bonne réponse. Il reste ${enLice} en lice.`
-          : `Tu perds une vie. Il t'en reste ${mesVies}.`,
-    );
+    morceaux.push(sort.elimineIci ? a.tuSors : sort.juste ? a.bonne(enLice) : a.perdu(mesVies));
   }
-  morceaux.push(phrase(`La bonne réponse : ${solution}`));
-  if (mot?.info) morceaux.push(`Le savais-tu ? ${phrase(mot.info)}`);
-  if (mot?.astuce) morceaux.push(`Pour s'en souvenir : ${phrase(mot.astuce)}`);
+  morceaux.push(phrase(a.laBonneReponse(solution)));
+  if (mot?.info) morceaux.push(a.leSavaisTu(phrase(mot.info)));
+  if (mot?.astuce) morceaux.push(a.pourSEnSouvenir(phrase(mot.astuce)));
   return morceaux.join(" ");
 }

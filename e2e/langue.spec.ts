@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { E2E_MOT_DE_PASSE } from "./env";
-import { seConnecter } from "./parcours";
+import { cran, seConnecter } from "./parcours";
 
 /**
  * Le choix de la langue : dans les Options, et sur l'écran de connexion pour
@@ -117,5 +117,97 @@ test("la connexion et le menu se lisent en anglais", async ({ browser }, info) =
   await expect(page.getByText("This address leads nowhere")).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to menu" })).toBeVisible();
   await capture("404");
+  await contexte.close();
+});
+
+/**
+ * L'Entraînement en anglais, de la configuration au bilan.
+ *
+ * Les questions restent en français — elles viennent du corpus —, mais tout ce
+ * qui les entoure se lit dans la langue : réglages, chrono, certitudes,
+ * correction, bilan. Les captures attendent leur titre avant de partir : une
+ * image prise en route montrerait deux écrans superposés.
+ */
+test("l'Entraînement se joue en anglais, de la configuration au bilan", async ({ browser }, info) => {
+  test.setTimeout(180_000);
+  const contexte = await browser.newContext({ locale: "en-US" });
+  const page = await contexte.newPage();
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("duel-master-volume", "0");
+      localStorage.setItem("duel-music-volume-full", "0");
+      localStorage.setItem("duel-fx", "off");
+      Object.defineProperty(navigator, "getGamepads", { value: () => [], configurable: true });
+    } catch {
+      /* stockage refusé : on s'en passe */
+    }
+  });
+  await page.goto("/login");
+  await page.getByPlaceholder("Username").fill("demo");
+  await page.getByPlaceholder("Password").fill(E2E_MOT_DE_PASSE);
+  await page.getByPlaceholder("Your nickname").fill("Testeuse");
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.waitForURL("/", { timeout: 30_000 });
+
+  const capture = async (nom: string) => {
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: `test-results/solo-${nom}-en-anglais-${info.project.name}.png` });
+  };
+
+  await page.goto("/solo");
+  await expect(page.getByRole("heading", { name: "Practice" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Start a session/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Adjust the session" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your latest sessions" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What you retain" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Subjects: All subjects/ })).toBeVisible();
+  await expect(page.getByText(/Every question gives you 15 seconds/)).toBeVisible();
+  await capture("configuration");
+
+  await cran(page, "Questions", "5").click();
+  await page.getByRole("button", { name: /Start a session/ }).click();
+  await page.waitForURL(/\/solo\/[0-9a-f-]+$/, { timeout: 60_000 });
+
+  await expect(page.getByText("Reading the question…")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("progressbar", { name: "Time left" })).toBeVisible();
+  await expect(page.getByText("Question 1/5")).toBeVisible();
+  const active = page.locator('[data-testid="proposition"]:enabled').first();
+  await expect(active).toBeVisible({ timeout: 40_000 });
+  await active.click();
+  // Les cinq certitudes, dans la langue, et l'invitation à la valider.
+  await expect(page.getByText("You can still change your mind.")).toBeVisible();
+  for (const nom of ["Guessing", "Not really", "So-so", "Pretty sure", "Eyes closed"]) {
+    await expect(page.getByTestId("certitude").filter({ hasText: nom })).toBeVisible();
+  }
+  await capture("question");
+
+  await page.getByTestId("certitude").first().click();
+  const verdict = page.getByText("Right", { exact: true }).or(page.getByText("Wrong", { exact: true }));
+  await expect(verdict.first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("button", { name: /Next question/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Pause/ })).toBeVisible();
+  await capture("correction");
+
+  const bilan = page.getByRole("heading", { name: "Session over" });
+  for (let i = 0; i < 8; i++) {
+    await page.getByRole("button", { name: /Next question|See the summary/ }).click();
+    await expect(active.or(bilan).first()).toBeVisible({ timeout: 40_000 });
+    if (await bilan.isVisible()) break;
+    await active.click();
+    await page.getByTestId("certitude").first().click();
+    await expect(verdict.first()).toBeVisible({ timeout: 20_000 });
+  }
+
+  await page.waitForURL(/\/solo\/[0-9a-f-]+\/recap$/, { timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Session over" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Question by question" })).toBeVisible();
+  await expect(page.getByText("best streak")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Another session" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Review my mistakes" })).toBeVisible();
+  await capture("bilan");
+
+  // Et la liste de l'écran d'accueil de l'Entraînement parle anglais, elle aussi.
+  await page.goto("/solo");
+  await expect(page.getByText(/Out of \d+ questions? met/)).toBeVisible({ timeout: 20_000 });
   await contexte.close();
 });

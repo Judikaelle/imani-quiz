@@ -4,7 +4,8 @@ import { type ComponentProps, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
 import { SoloCreatePanel } from "@/components/solo/solo-create";
-import { PANNE_DE_CREATION, phraseDeLEchec, SEANCE_VIDE, SeanceVide, SESSION_EXPIREE } from "./echec-de-creation";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
+import { PANNE_DE_CREATION, phraseDeLEchec, SEANCE_VIDE, SeanceVide, SESSION_EXPIREE, TROP_DE_CREATIONS } from "./echec-de-creation";
 
 /**
  * Un échec de création de séance dit ce qui s'est passé.
@@ -25,9 +26,29 @@ describe("l'échec de création d'une séance", () => {
     }
   });
 
-  it("a trois phrases distinctes, pour trois causes", () => {
-    assert.equal(new Set([SEANCE_VIDE, SESSION_EXPIREE, PANNE_DE_CREATION]).size, 3);
+  it("a quatre codes distincts, pour quatre causes, et une phrase pour chacun dans chaque langue", () => {
+    const codes = [SEANCE_VIDE, SESSION_EXPIREE, TROP_DE_CREATIONS, PANNE_DE_CREATION];
+    assert.equal(new Set(codes).size, 4);
     assert.match(new SeanceVide().message, /Aucune question disponible/);
+    // L'action serveur ne rend plus de phrase : le code est mis en phrase par
+    // l'écran, dans la langue de qui joue.
+    for (const langue of ["fr", "en"] as const) {
+      const phrases = dictionnaire(langue).solo.creer.refus;
+      for (const code of codes) assert.ok(phrases[code]?.length > 10, `${langue} : ${code}`);
+      assert.equal(new Set(codes.map((c) => phrases[c])).size, 4, langue);
+    }
+    assert.match(dictionnaire("fr").solo.creer.refus[SEANCE_VIDE], /Aucune question disponible/);
+    assert.match(dictionnaire("en").solo.creer.refus[SEANCE_VIDE], /No questions available/);
+  });
+
+  it("se lit en anglais sur l'écran de création, sans un mot de français", () => {
+    const html = renderToStaticMarkup(
+      createElement(FournisseurDeLangue, { langue: "en" } as ComponentProps<typeof FournisseurDeLangue>, createElement(SoloCreatePanel, { themes: [] })),
+    );
+    assert.match(html, /Start a session/);
+    assert.match(html, /Adjust the session/);
+    assert.match(html, /All subjects/);
+    assert.doesNotMatch(html, /Commencer une séance|Ajuster la séance|Toutes les matières/);
   });
 
   it("se dit dans une alerte montée d'avance sous « Commencer une séance »", () => {

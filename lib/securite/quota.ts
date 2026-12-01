@@ -17,10 +17,16 @@ import { compterUnEssai, CREATIONS_PAR_ADRESSE, CREATIONS_PAR_IDENTITE, limiteAt
  * Tous les autres l'ont, joueurs inscrits compris — l'exemption allait à tout
  * compte nommé, et l'inscription libre de la V1 l'aurait donnée à chacun.
  */
-export const TROP_DE_CREATIONS = "Beaucoup de parties ont été créées d'ici en peu de temps — réessaie dans une heure.";
+export const TROP_DE_CREATIONS = "trop-de-creations";
 
-/** Le refus à opposer à cette création, ou null — et la création est alors comptée. */
-export async function refusDeCreation(username: string, adresse: string | null, maintenant = Date.now()): Promise<string | null> {
+/**
+ * Le refus se dit par code, jamais par phrase : chaque écran (Solo, Multijoueur,
+ * Battle Royale) le met en mots dans la langue de qui joue.
+ */
+export type RefusDeQuota = typeof TROP_DE_CREATIONS;
+
+/** Le code du refus à opposer à cette création, ou null — et la création est alors comptée. */
+export async function refusDeCreation(username: string, adresse: string | null, maintenant = Date.now()): Promise<RefusDeQuota | null> {
   if (estAdministrateur(username)) return null;
   const db = getDuelDb();
   const cles = [

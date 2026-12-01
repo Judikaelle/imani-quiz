@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { useTween } from "@/components/quiz/use-count-up";
 import { aLHeure } from "@/components/royale/a-l-heure";
 import { type EtatDeSaignee, montantDuTic, perteSurLeScore } from "@/lib/duel/saignee-ecran";
@@ -42,15 +43,20 @@ import { SAIGNEE_INTERVAL_MS } from "@/lib/duel/scoring";
 
 /** Le badge du compteur : combien, et quand le prochain tic tombera. */
 export function BadgeDeSaignee({ etat }: { etat: EtatDeSaignee }) {
+  const t = useT();
   const perte = etat.cumul > 0 ? `−${etat.cumul}` : "0";
   return (
     <span className="saignee-badge flex items-center gap-2" data-saignee-badge="" role="status" aria-live="off">
       <span className="grid gap-0.5 text-right leading-tight">
-        <span className="text-xs font-black text-muted-foreground">Question ouverte</span>
+        <span className="text-xs font-black text-muted-foreground">{t.quiz.saignee.ouverte}</span>
         <span className="whitespace-nowrap text-xs font-black tabular-nums" style={{ color: "var(--candy-lose-texte)" }}>
           {/* Zéro ne veut pas dire « fermée » : la question reste ouverte, mais
               il n'y a plus rien à prendre (saigneeVue). */}
-          {etat.prochain === null ? "question fermée" : etat.prochain === 0 ? "plus rien à perdre" : `prochain : −${etat.prochain}`}
+          {etat.prochain === null
+            ? t.quiz.saignee.fermee
+            : etat.prochain === 0
+              ? t.quiz.saignee.plusRienAPerdre
+              : t.quiz.saignee.prochain(etat.prochain)}
         </span>
       </span>
       <span key={etat.tics} className={`saignee-badge__rond ${etat.tics > 0 ? "saignee-badge__rond--tic" : ""}`}>
@@ -76,7 +82,7 @@ export function BadgeDeSaignee({ etat }: { etat: EtatDeSaignee }) {
           />
         </svg>
         <span className="saignee-badge__disque">
-          <b className="saignee-badge__chiffre tabular-nums" aria-label={`${etat.cumul} points perdus`}>
+          <b className="saignee-badge__chiffre tabular-nums" aria-label={t.quiz.saignee.pointsPerdus(etat.cumul)}>
             {perte}
           </b>
         </span>
@@ -150,6 +156,7 @@ export function SangDeLaBarre({ etat }: { etat: EtatDeSaignee }) {
  * réellement perdu.
  */
 export function ScoreQuiSaigne({ points, etat }: { points: number; etat: EtatDeSaignee | null }) {
+  const t = useT();
   const { perte, pieces } = perteSurLeScore(points, etat);
   const affiche = useTween(points - perte, Math.max(90, pieces * 90));
   return (
@@ -161,7 +168,7 @@ export function ScoreQuiSaigne({ points, etat }: { points: number; etat: EtatDeS
       >
         {affiche}
       </span>{" "}
-      pts
+      {t.commun.pts}
       {pieces > 0 &&
         Array.from({ length: pieces }, (_, i) => (
           <span

@@ -4,7 +4,10 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { tentative } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
 import { CREATIONS_PAR_ADRESSE, CREATIONS_PAR_IDENTITE } from "./limites";
-import { refusDeCreation, TROP_DE_CREATIONS } from "./quota";
+import { refusDeCreation } from "./quota";
+
+/** Le code que les écrans mettent en phrase : jamais une phrase, qui ne saurait être dans la langue de chaque joueur. */
+const TROP_DE_CREATIONS = "trop-de-creations";
 
 /**
  * Le quota de créations d'un compte de démonstration.

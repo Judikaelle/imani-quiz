@@ -1,3 +1,10 @@
+import { pluriel } from "./pluriel";
+import { multi as multiFr } from "./fr/multi";
+import { royale as royaleFr } from "./fr/royale";
+import { options as optionsFr } from "./fr/options";
+import { pages as pagesFr } from "./fr/pages";
+import { collection as collectionFr } from "./fr/collection";
+
 /**
  * Le dictionnaire de référence : tout le texte de l'interface, rangé par écran.
  * Les chaînes restent ordinaires (pas de `as const`) pour que `Dictionnaire`
@@ -8,6 +15,17 @@ export const fr = {
     chargement: "Chargement",
     fermer: "Fermer",
     retourAuMenu: "Retour au menu",
+    valider: "Valider",
+    tempsRestant: "Temps restant",
+    pts: "pts",
+    /** Les cinq niveaux de certitude (lib/quiz/confidence.ts), par valeur. */
+    certitudes: {
+      low: "Au hasard",
+      unsure: "Pas trop",
+      medium: "Moyen",
+      high: "J'y crois",
+      certain: "Les yeux fermés",
+    },
   },
   /** Rangée par slug (`cg-histoire`) ; vide en français, qui vient de la base. */
   matieres: {} as Record<string, string>,
@@ -175,6 +193,234 @@ export const fr = {
     recharger: "Recharger",
     introuvable: "Cette adresse ne mène nulle part. Elle a peut-être existé, ou t'est fermée.",
   },
+  /** Ce que lisent l'Entraînement, le tour de question et leurs pièces communes. */
+  quiz: {
+    question: "Question",
+    lectureDeLaQuestion: "Lecture de la question…",
+    reponsesArrivent: "Les réponses arrivent…",
+    taReponse: "Ta réponse…",
+    horsJeu: "Tu es hors jeu : tu regardes la suite, sans y répondre.",
+    chaqueSecondeCoute: (pertes: number) =>
+      `Chaque seconde coûte maintenant : −${pluriel("fr", pertes, { one: "# pt", other: "# pts" })} pour l'instant.`,
+    tempsEcouleOuverte: (pertes: number) =>
+      `Temps écoulé, mais la question reste ouverte — chaque seconde coûte : −${pluriel("fr", pertes, { one: "# pt", other: "# pts" })} pour l’instant.`,
+    verdict: { juste: "Juste", tropTard: "Trop tard", rate: "Raté" },
+    laBonneReponse: "La bonne réponse :",
+    source: "Source :",
+    porteEnCours: "On prépare…",
+    choixDeMatieres: {
+      titre: "Matières",
+      toutes: "Toutes les matières",
+      toutesCourt: "Toutes",
+      nomAccessible: (etiquette: string, libelle: string) => `${etiquette} : ${libelle}`,
+      et: (a: string, b: string) => `${a} et ${b}`,
+      nombre: (n: number) => pluriel("fr", n, { one: "# matière", other: "# matières" }),
+    },
+    rythme: {
+      titre: "Rythme du reveal",
+      aide: "Le projecteur du duel, au Banc d'essai et dans cet aperçu.",
+      tempos: { pose: "Posé", normal: "Normal", rapide: "Rapide" },
+    },
+    saignee: {
+      ouverte: "Question ouverte",
+      fermee: "question fermée",
+      plusRienAPerdre: "plus rien à perdre",
+      prochain: (n: number) => `prochain : −${n}`,
+      pointsPerdus: (n: number) => pluriel("fr", n, { one: "# point perdu", other: "# points perdus" }),
+    },
+    /** La carte du code du salon (components/quiz/duel-menu.tsx). */
+    codeDuSalon: {
+      partage: "Partage ce code\u00a0:",
+      lienCopie: "Lien copié",
+      copierLeLien: "Copier le lien d'invitation",
+      afficher: "Afficher le code",
+      masquer: "Masquer le code pour le stream",
+      lienCopieFait: "Lien d'invitation copié !",
+      masqueConseil: "Masqué pour le stream — le lien se copie toujours.",
+      streamConseil: "En stream ? Masque-le avec l'œil.",
+    },
+  },
+  /** Ce que disent à voix haute les régions vivantes et la barre de temps. */
+  annonces: {
+    secondes: (n: number) => pluriel("fr", n, { one: "# seconde.", other: "# secondes." }),
+    tempsEcoule: "Temps écoulé.",
+    finAvecSaignee: "Temps écoulé, mais la question reste ouverte : chaque seconde coûte des points.",
+    chronoEngage: "Réponse engagée",
+    chronoSecondes: (n: number) => pluriel("fr", n, { one: "# seconde", other: "# secondes" }),
+    chronoEcouleOuvert: "Temps écoulé, la question reste ouverte",
+    chronoEcoule: "Temps écoulé",
+    question: (numero: number, enonce: string) => `Question ${numero}. ${enonce}`,
+    questionSurTotal: (numero: number, total: number, enonce: string) => `Question ${numero} sur ${total}. ${enonce}`,
+    ecrisTaReponse: "Le chrono part : écris ta réponse.",
+    propositions: (liste: string) => `Le chrono part. Propositions : ${liste}.`,
+    gagne: (n: number) => `plus ${pluriel("fr", n, { one: "# point", other: "# points" })}`,
+    perdu: (n: number) => `moins ${pluriel("fr", n, { one: "# point", other: "# points" })}`,
+    laBonneReponse: (reponse: string) => `La bonne réponse : ${reponse}.`,
+  },
+  solo: {
+    seances: {
+      titre: "Tes dernières séances",
+      vide: "Rien encore. La première séance ouvre cette liste.",
+      questions: (n: number) => pluriel("fr", n, { one: "# question", other: "# questions" }),
+      resultat: (justes: number, repondues: number) => `${justes} sur ${repondues}`,
+      aReprendre: "à reprendre",
+    },
+    creer: {
+      titre: "Entraînement",
+      accroche: "En solo, à ton rythme, avec la correction après chaque question.",
+      commencer: "Commencer une séance",
+      note: (secondes: number) =>
+        `Chaque question te laisse ${secondes} secondes, une fois l’énoncé lu. La pause arrête le chrono.`,
+      resume: (n: number, secondes: number, lecture: string, matieres: string) =>
+        `${pluriel("fr", n, { one: "# question", other: "# questions" })} · ${secondes} s · lecture ${lecture} · ${matieres}`,
+      ajuster: "Ajuster la séance",
+      questions: "Questions",
+      dansLaSeance: "dans la séance",
+      tempsDeReponse: "Temps de réponse",
+      parQuestion: "par question, après la lecture",
+      secondes: (s: number) => `${s} s`,
+      lecture: "Lecture",
+      vitesse: "la vitesse à laquelle l’énoncé s’écrit",
+      lectures: { 100: "Normale", 150: "Posée", 200: "Lente" },
+      sujets: "Matières",
+      /** Pourquoi une séance ne s'ouvre pas, par code (lib/solo/echec-de-creation.ts). */
+      refus: {
+        "seance-vide": "Aucune question disponible pour ces matières — essaie un autre réglage.",
+        "session-expiree": "Ta session a expiré — reconnecte-toi pour lancer une séance.",
+        "trop-de-creations": "Beaucoup de parties ont été créées d'ici en peu de temps — réessaie dans une heure.",
+        panne: "La séance n'a pas pu démarrer : la connexion ou le serveur a lâché. Réessaie dans un instant.",
+      },
+    },
+    retenu: {
+      titre: "Ce que tu retiens",
+      vide: "Rien à dire encore. Ce bloc compare chaque question à la fois d'avant : il lui faut une seconde rencontre pour avoir un avis.",
+      rencontrees: (n: number) =>
+        `Sur ${pluriel("fr", n, { one: "# question rencontrée", other: "# questions rencontrées" })}, en duel comme à l'entraînement.`,
+      familles: {
+        acquises: { nom: "acquises", quoi: "Ratées un jour, justes la dernière fois." },
+        resistent: { nom: "résistent", quoi: "Fausses à la dernière rencontre." },
+        sues: { nom: "sues", quoi: "Justes à chaque fois — tu les savais." },
+      },
+      aucuneRevue:
+        "Aucune question n'a encore été revue : tant qu'une question n'est pas retombée une seconde fois, personne ne peut dire si elle tient.",
+      revues: (n: number) =>
+        `${pluriel("fr", n, { one: "# question est retombée", other: "# questions sont retombées" })} au moins deux fois — c'est là-dessus que « retenir » veut dire quelque chose.`,
+      rattrape: (n: number) => `Tu en as rattrapé ${n}.`,
+      reprendre: (n: number) => `Reprendre les ${n} qui résistent →`,
+    },
+    bilan: {
+      termine: "Séance terminée",
+      enMoyenne: (secondes: string) => `${secondes} s en moyenne`,
+      points: "points",
+      surTotal: (n: number) => `sur ${n}`,
+      meilleureSerie: "meilleure série",
+      parQuestion: "Question par question",
+      taReponse: (choix: string) => `Ta réponse : « ${choix} » — `,
+      sansReponse: "Sans réponse — ",
+      laBonne: "la bonne :",
+      autreSeance: "Une autre séance",
+      revoirErreurs: "Revoir mes erreurs",
+    },
+    jeu: {
+      question: (numero: number, total: number) => `Question ${numero}/${total}`,
+      justes: (n: number) => pluriel("fr", n, { one: "juste", other: "justes" }),
+      tempsPasse: "Le temps imparti est passé.",
+      changerDAvis: "Tu peux encore changer d'avis.",
+      confiance:
+        "Quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide — et qui déclenche la correction.",
+      referme: "Temps écoulé — la question se referme.",
+      astuce: "Pour t'en souvenir",
+      pourquoiFaux: "Pourquoi c'était faux : ",
+      voirLeBilan: "Voir le bilan",
+      suivante: "Question suivante ›",
+      pause: "Pause",
+      pauseTitre: "La séance t'attend dans l'Entraînement, « à reprendre » à la question suivante.",
+    },
+    /** Ce que dit la confirmation « Quitter la partie ? » pendant une séance. */
+    depart: {
+      enQuestion:
+        "Ta séance reste ouverte : tu la reprendras depuis l'Entraînement, mais la question en cours comptera sans réponse.",
+      entreQuestions: "Ta séance reste ouverte : tu la reprendras depuis l'Entraînement, à la question suivante.",
+    },
+  },
+  signalement: {
+    signaler: "Signaler",
+    signalee: "Signalée",
+    ariaSignalee: "Question signalée — cliquer pour retirer",
+    ariaSignaler: "Signaler cette question",
+    titreSignalee: "Signalée : tu pourras dire pourquoi à la fin de la partie.",
+    titreSignaler: "Signaler cette question — une erreur, une ambiguïté, une faute",
+    annonces: {
+      retire: "Signalement retiré.",
+      partie: "🚩 Question signalée — tu diras pourquoi à la fin de la partie.",
+      recap: "🚩 Question signalée — dis pourquoi dans la fenêtre des signalements.",
+    },
+    titreDeLaListe: (n: number) => `🚩 Tes signalements (${n})`,
+    merci: "Merci ! C'est transmis à l'équipe.",
+    invite: "Dis-nous ce qui ne va pas : on relit chaque question signalée.",
+    inviteLongue:
+      "Dis-nous ce qui ne va pas : on relit chaque question signalée. Laisser vide reste permis — on saura au moins laquelle a gêné.",
+    motifsAria: "Motifs",
+    /** Les motifs en un clic, par code (lib/signalements/regles.ts) ; le texte choisi entre dans la raison. */
+    motifs: {
+      fausse: "La réponse est fausse",
+      ambigue: "La question est ambiguë",
+      faute: "Il y a une faute",
+      plusieurs: "Plusieurs réponses conviennent",
+      blessant: "Le contenu est blessant ou stéréotypé",
+    },
+    pourquoiAria: (enonce: string) => `Pourquoi signaler : ${enonce}`,
+    pourquoi: "Pourquoi ? Si la réponse est fausse, laquelle est juste ?",
+    envoyer: "Envoyer",
+    envoi: "Envoi…",
+    plusTard: "Plus tard",
+  },
+  /** Les panneaux du bilan des statistiques (components/quiz/bilan-panels.tsx). */
+  bilan: {
+    toutesMatieres: "Toutes matières",
+    plusieursMatieres: "Plusieurs matières",
+    pointsParQuestion: "Points par question",
+    surQuestions: (n: number) =>
+      `sur ${pluriel("fr", n, { one: "# question jouée", other: "# questions jouées" })}`,
+    tendance: "sur tes dix dernières parties",
+    tendanceContre: "contre les dix précédentes",
+    ventilation: {
+      titre: "D'où viennent tes points",
+      intro:
+        "Toutes parties confondues. C'est le barème vu de loin : ce que tes annonces te rapportent vraiment, et ce que l'hésitation te reprend.",
+      base: "base",
+      bonnesReponses: "bonnes réponses",
+      annonces: "annonces",
+      vitesse: "vitesse",
+      series: "séries",
+      tempsPerdu: "temps perdu",
+      total: "total",
+    },
+    parMatiere: {
+      titre: "Ce que chaque matière rapporte",
+      intro:
+        "Par question, et non par partie : c'est la seule façon de comparer une matière jouée deux fois à une jouée trente fois.",
+      laPlusCouteuse: "La plus coûteuse :",
+      /** `n` : la valeur telle qu'affichée, à une décimale. */
+      aLaQuestion: (valeur: string, n: number) =>
+        `, à ${valeur} ${pluriel("fr", n, { one: "point", other: "points" }, { minimumFractionDigits: 1 })} la question`,
+      annoncesPerdent: (n: number) =>
+        ` — et tes annonces y perdent ${pluriel("fr", n, { one: "# point", other: "# points" })}.`,
+    },
+    calibration: {
+      titre: "Ce que tu annonces, matière par matière",
+      intro:
+        "La part de bonnes réponses derrière chaque niveau de certitude. C'est le croisement que la calibration globale ne montre pas : on peut être juste en moyenne et s'avancer bien trop sur un seul sujet.",
+      matiere: "matière",
+      surTotal: (justes: number, total: number) => `${justes} sur ${total}`,
+      pourcent: (n: number) => `${n} %`,
+    },
+  },
+  multi: multiFr,
+  royale: royaleFr,
+  options: optionsFr,
+  pages: pagesFr,
+  collection: collectionFr,
 };
 
 export type Dictionnaire = typeof fr;

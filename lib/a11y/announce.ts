@@ -6,6 +6,8 @@
  * question, les propositions — sous un décompte continu ; on ne parle donc
  * qu'aux moments qui changent une décision.
  */
+import { type Dictionnaire, fr } from "@/lib/i18n/fr";
+
 export const SEUILS = [10, 5] as const;
 
 /**
@@ -22,7 +24,7 @@ export const SEUILS = [10, 5] as const;
  * Elle se dit UNE fois. Chiffrer chaque prélèvement couvrirait les
  * propositions qu'on est peut-être encore en train d'écouter.
  */
-export const FIN_AVEC_SAIGNEE = "Temps écoulé, mais la question reste ouverte : chaque seconde coûte des points.";
+// Le texte lui-même vit dans le dictionnaire (annonces.finAvecSaignee).
 
 /**
  * L'annonce due pour ce nombre de secondes restantes, ou null s'il n'y a rien
@@ -33,10 +35,14 @@ export const FIN_AVEC_SAIGNEE = "Temps écoulé, mais la question reste ouverte 
  * cette distinction qui faisait mentir l'annonce. La Battle Royale n'a pas de
  * saignée, et là, « Temps écoulé. » est vrai — la question est finie.
  */
-export function timeAnnouncement(secondsLeft: number, { saignee }: { saignee: boolean }): string | null {
-  if (secondsLeft <= 0) return saignee ? FIN_AVEC_SAIGNEE : "Temps écoulé.";
+export function timeAnnouncement(
+  secondsLeft: number,
+  { saignee }: { saignee: boolean },
+  t: Dictionnaire = fr,
+): string | null {
+  if (secondsLeft <= 0) return saignee ? t.annonces.finAvecSaignee : t.annonces.tempsEcoule;
   for (const seuil of SEUILS) {
-    if (secondsLeft === seuil) return `${seuil} secondes.`;
+    if (secondsLeft === seuil) return t.annonces.secondes(seuil);
   }
   return null;
 }
@@ -54,8 +60,12 @@ export function timeAnnouncement(secondsLeft: number, { saignee }: { saignee: bo
  * Contrairement à l'annonce, ce texte n'est pas dit tout seul : on l'entend
  * quand on va sur la barre. Il peut donc dire l'état à chaque instant.
  */
-export function texteDuChrono(secondes: number, { saignee, engage }: { saignee: boolean; engage: boolean }): string {
-  if (engage) return "Réponse engagée";
-  if (secondes > 0) return `${secondes} seconde${secondes > 1 ? "s" : ""}`;
-  return saignee ? "Temps écoulé, la question reste ouverte" : "Temps écoulé";
+export function texteDuChrono(
+  secondes: number,
+  { saignee, engage }: { saignee: boolean; engage: boolean },
+  t: Dictionnaire = fr,
+): string {
+  if (engage) return t.annonces.chronoEngage;
+  if (secondes > 0) return t.annonces.chronoSecondes(secondes);
+  return saignee ? t.annonces.chronoEcouleOuvert : t.annonces.chronoEcoule;
 }

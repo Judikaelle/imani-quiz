@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
+
 /**
  * La grande porte qui lance une partie.
  *
@@ -45,6 +47,7 @@ export function PorteDeJeu({
   enCours: boolean;
   onClick: () => void;
 }) {
+  const t = useT();
   return (
     <div className="flex w-full flex-col items-center gap-3">
       <button
@@ -56,7 +59,7 @@ export function PorteDeJeu({
         style={{ background: teinte, borderColor: bordure, color: encre, borderWidth: 5 }}
       >
         <span className="text-[2rem] leading-none" style={{ fontFamily: "var(--font-display)" }}>
-          {enCours ? "On prépare…" : titre}
+          {enCours ? t.quiz.porteEnCours : titre}
         </span>
         <span className="text-sm font-bold opacity-80">{resume}</span>
       </button>

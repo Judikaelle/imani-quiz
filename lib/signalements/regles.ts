@@ -40,20 +40,24 @@ export function normaliserRaison(brute: unknown): string | null {
 }
 
 /**
- * Les motifs qu'on propose en un clic, au-dessus du champ libre.
+ * Les motifs qu'on propose en un clic, au-dessus du champ libre — des codes,
+ * que l'écran met en phrase (`signalement.motifs`). C'est la phrase choisie,
+ * dans la langue de qui joue, qui entre dans la raison : ce qui se range en
+ * base reste le texte tapé, comme avant.
  *
  * Ils ne remplacent pas la phrase — « la réponse est fausse » n'aide personne
  * sans dire laquelle est juste — mais ils la commencent, et c'est souvent ce
  * qui manque pour l'écrire.
  */
 export const MOTIFS = [
-  "La réponse est fausse",
-  "La question est ambiguë",
-  "Il y a une faute",
-  "Plusieurs réponses conviennent",
+  "fausse",
+  "ambigue",
+  "faute",
+  "plusieurs",
   // Une question peut être juste et blesser quand même : ça se signale aussi.
-  "Le contenu est blessant ou stéréotypé",
+  "blessant",
 ] as const;
+export type Motif = (typeof MOTIFS)[number];
 
 /** Ajoute un motif en tête de la raison, sans le doubler s'il y est déjà. */
 export function avecMotif(raison: string, motif: string): string {

@@ -7,7 +7,7 @@ import { adresseDe } from "@/lib/securite/limites";
 import { refusDeCreation } from "@/lib/securite/quota";
 import { listQuestionsRencontrees } from "@/lib/duel/history";
 import type { Confidence } from "@/lib/quiz/confidence";
-import { SEANCE_VIDE, SeanceVide, SESSION_EXPIREE } from "@/lib/solo/echec-de-creation";
+import { type RefusDeCreation, SEANCE_VIDE, SeanceVide, SESSION_EXPIREE, TROP_DE_CREATIONS } from "@/lib/solo/echec-de-creation";
 import { type Rythme, rythmeRecevable } from "@/lib/solo/rythme";
 import {
   abandonnerSolo,
@@ -46,12 +46,12 @@ export async function creerSeanceAction(options: {
   count: number;
   theme: string | null;
   rythme?: Rythme;
-}): Promise<{ refus: string } | undefined> {
+}): Promise<{ refus: RefusDeCreation } | undefined> {
   const username = await getSessionUsername();
   if (!username) return { refus: SESSION_EXPIREE };
-  // Voir lib/securite/quota.ts : un refus que l'écran affiche tel quel.
+  // Voir lib/securite/quota.ts : le quota ne dit pas pourquoi, l'écran le met en phrase.
   const refus = await refusDeCreation(username, adresseDe(await headers()));
-  if (refus) return { refus };
+  if (refus) return { refus: TROP_DE_CREATIONS };
   let id: string;
   try {
     // Le rythme vient du navigateur : rythmeRecevable le ramène aux crans proposés.

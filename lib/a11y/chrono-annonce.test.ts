@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { createElement } from "react";
+import { type ComponentProps, createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
 import { TimeAnnouncer } from "@/components/quiz/time-announcer";
 
 /**
@@ -17,7 +18,9 @@ import { TimeAnnouncer } from "@/components/quiz/time-announcer";
  */
 describe("la région vivante du chrono", () => {
   const rendu = (actif: boolean, secondsLeft: number) =>
-    renderToStaticMarkup(createElement(TimeAnnouncer, { actif, secondsLeft, saignee: true }));
+    renderToStaticMarkup(
+      createElement(FournisseurDeLangue, { langue: "fr" } as ComponentProps<typeof FournisseurDeLangue>, createElement(TimeAnnouncer, { actif, secondsLeft, saignee: true })),
+    );
 
   it("est montée, vide, tant que le chrono ne court pas", () => {
     assert.equal(rendu(false, 10), '<div aria-live="polite" aria-atomic="true" class="sr-only"></div>');

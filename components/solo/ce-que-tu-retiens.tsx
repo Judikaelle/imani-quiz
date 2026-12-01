@@ -1,6 +1,10 @@
+"use client";
+
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { NAV_FORWARD } from "@/lib/nav/transition";
+import type { Dictionnaire } from "@/lib/i18n/fr";
 import type { Retenues } from "@/lib/solo/retenues";
 
 /**
@@ -21,50 +25,30 @@ import type { Retenues } from "@/lib/solo/retenues";
  * de bord de plus.
  */
 
-/** Une famille, sa teinte et ce qu'elle veut dire. */
+/** Une famille et sa teinte ; son nom et ce qu'elle veut dire sont dans le dictionnaire. */
 const FAMILLES = [
-  {
-    cle: "acquises",
-    nom: "acquises",
-    quoi: "Ratées un jour, justes la dernière fois.",
-    teinte: "var(--candy-win)",
-  },
-  {
-    cle: "resistent",
-    nom: "résistent",
-    quoi: "Fausses à la dernière rencontre.",
-    teinte: "var(--candy-lose)",
-  },
-  {
-    cle: "sues",
-    nom: "sues",
-    quoi: "Justes à chaque fois — tu les savais.",
-    teinte: "var(--candy-p1)",
-  },
-] as const satisfies readonly { cle: keyof Retenues; nom: string; quoi: string; teinte: string }[];
+  { cle: "acquises", teinte: "var(--candy-win)" },
+  { cle: "resistent", teinte: "var(--candy-lose)" },
+  { cle: "sues", teinte: "var(--candy-p1)" },
+] as const satisfies readonly { cle: keyof Retenues & keyof Dictionnaire["solo"]["retenu"]["familles"]; teinte: string }[];
 
 export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
+  const t = useT().solo.retenu;
   const { vues, revues, acquises, resistent } = retenues;
 
   if (vues === 0) {
     return (
       <div className="candy-card p-5">
-        <h2 className="mb-2 font-black">Ce que tu retiens</h2>
-        <p className="text-sm text-muted-foreground">
-          Rien à dire encore. Ce bloc compare chaque question à la fois d&apos;avant : il lui faut une
-          seconde rencontre pour avoir un avis.
-        </p>
+        <h2 className="mb-2 font-black">{t.titre}</h2>
+        <p className="text-sm text-muted-foreground">{t.vide}</p>
       </div>
     );
   }
 
   return (
     <div className="candy-card p-5">
-      <h2 className="mb-1 font-black">Ce que tu retiens</h2>
-      <p className="mb-4 text-xs text-muted-foreground">
-        Sur {vues} question{vues > 1 ? "s" : ""} rencontrée{vues > 1 ? "s" : ""}, en duel comme à
-        l&apos;entraînement.
-      </p>
+      <h2 className="mb-1 font-black">{t.titre}</h2>
+      <p className="mb-4 text-xs text-muted-foreground">{t.rencontrees(vues)}</p>
 
       {/* Une seule barre plutôt que trois jauges : ce sont des parts d'un même
           tout, et c'est leur rapport qu'on lit d'un coup d'œil. */}
@@ -81,14 +65,14 @@ export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
       </div>
 
       <dl className="flex flex-col gap-2.5">
-        {FAMILLES.map(({ cle, nom, quoi, teinte }) => (
+        {FAMILLES.map(({ cle, teinte }) => (
           <div key={cle} className="flex items-baseline gap-3">
             <dd className="w-10 shrink-0 text-right text-xl font-black tabular-nums" style={{ color: enTexte(teinte) }}>
               {retenues[cle]}
             </dd>
             <dt className="flex min-w-0 flex-col">
-              <span className="text-sm font-bold">{nom}</span>
-              <span className="text-[calc(0.7rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">{quoi}</span>
+              <span className="text-sm font-bold">{t.familles[cle].nom}</span>
+              <span className="text-[calc(0.7rem*var(--echelle-texte,1))] leading-snug text-muted-foreground">{t.familles[cle].quoi}</span>
             </dt>
           </div>
         ))}
@@ -99,15 +83,11 @@ export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
           prouve rien, et c'est `revues` qui dit sur quoi l'avis repose. */}
       <p className="mt-4 border-t-2 border-accent pt-3 text-[calc(0.7rem*var(--echelle-texte,1))] leading-relaxed text-muted-foreground">
         {revues === 0 ? (
-          <>
-            Aucune question n&apos;a encore été revue : tant qu&apos;une question n&apos;est pas retombée une
-            seconde fois, personne ne peut dire si elle tient.
-          </>
+          t.aucuneRevue
         ) : (
           <>
-            {revues} question{revues > 1 ? "s" : ""} {revues > 1 ? "sont retombées" : "est retombée"} au moins
-            deux fois — c&apos;est là-dessus que « retenir » veut dire quelque chose.
-            {acquises > 0 && ` Tu en as rattrapé ${acquises}.`}
+            {t.revues(revues)}
+            {acquises > 0 && ` ${t.rattrape(acquises)}`}
           </>
         )}
       </p>
@@ -119,7 +99,7 @@ export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
           className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold transition hover:opacity-80"
           style={{ color: "var(--candy-lose-texte)" }}
         >
-          Reprendre les {resistent} qui résistent →
+          {t.reprendre(resistent)}
         </Link>
       )}
     </div>

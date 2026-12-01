@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { retirerSignalementAction, signalerQuestionAction } from "@/app/signalements/actions";
 import { EVENEMENT_SIGNALEMENTS } from "@/components/signalement/use-mes-signalements";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
@@ -35,6 +36,7 @@ export function BoutonSignaler({
    */
   ou?: Lieu;
 }) {
+  const t = useT().signalement;
   // Tenu par question : le même bouton reste monté d'une question à l'autre.
   const [signalees, setSignalees] = useState<ReadonlySet<string>>(() => new Set(initialement ? [questionId] : []));
   const signalee = signalees.has(questionId);
@@ -71,14 +73,14 @@ export function BoutonSignaler({
       });
   };
 
-  const libelle = signalee ? "Signalée" : "Signaler";
+  const libelle = signalee ? t.signalee : t.signaler;
   return (
     <button
       type="button"
       onClick={basculer}
       aria-pressed={signalee}
-      aria-label={signalee ? "Question signalée — cliquer pour retirer" : "Signaler cette question"}
-      title={signalee ? "Signalée : tu pourras dire pourquoi à la fin de la partie." : "Signaler cette question — une erreur, une ambiguïté, une faute"}
+      aria-label={signalee ? t.ariaSignalee : t.ariaSignaler}
+      title={signalee ? t.titreSignalee : t.titreSignaler}
       data-signaler=""
       // Jamais le point d'entrée de la manette : seul élément de l'écran
       // pendant la lecture, il recevait le curseur d'office, et A signalait la

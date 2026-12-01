@@ -21,11 +21,11 @@ const TEXTES: readonly { fichier: string; repere: string }[] = [
   // « Ce que coûte le retard », « Si juste », « Si faux » vivaient dans le tuto
   // en pages ; le tuto animé (24 novembre 2026) les écrit dans sa scène, en
   // 12 px au moins (`.tt-pot-nom`, `.tt-chrono-lib`).
-  { fichier: "components/quiz/tuto-des-points.tsx", repere: "Comment on marque des points" },
-  { fichier: "components/quiz/saignee.tsx", repere: "Question ouverte" },
+  { fichier: "components/quiz/tuto-des-points.tsx", repere: "{m.ouvrir}" },
+  { fichier: "components/quiz/saignee.tsx", repere: "{t.quiz.saignee.ouverte}" },
   { fichier: "components/multi/salon-de-partie.tsx", repere: "{playerName(j.username)}</span>" },
-  { fichier: "components/multi/salon-de-partie.tsx", repere: "{caractereDe(j.username)?.role}" },
-  { fichier: "components/multi/salon-de-partie.tsx", repere: "Hôte" },
+  { fichier: "components/multi/salon-de-partie.tsx", repere: "{roleDe(m, j.username)}" },
+  { fichier: "components/multi/salon-de-partie.tsx", repere: "{m.hote}" },
 ];
 
 /** La balise qui porte le texte : sur sa ligne, ou la dernière `className` au-dessus. */
