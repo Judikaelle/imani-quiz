@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { AtelierDeFigure } from "@/components/figure/atelier";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { garderMaFigure } from "@/components/figure/ma-figure";
@@ -81,6 +82,8 @@ export interface TuileDuSalon {
   valeur: string | number;
   libelle?: (valeur: string | number) => string;
   note?: string;
+  /** Pour les bots : à la table, ou à remplir l'arène — la note se dit dans la langue de l'écran. */
+  mode?: "multi" | "royale";
   regler: (valeur: string | number) => Promise<unknown>;
 }
 
@@ -90,6 +93,12 @@ export interface MatieresDuSalon {
   /** Absent pour les invités, et pour un compte de démonstration, qui n'a pas de matières. */
   editeur?: ReactNode;
 }
+
+/** Ce que fait un bot, dans la langue de l'écran (le nom du bot, lui, ne change pas). */
+const roleDe = (m: { rolesDesBots: Record<string, string> }, username: string) => {
+  const c = caractereDe(username);
+  return c ? (m.rolesDesBots[c.id] ?? c.role) : "";
+};
 
 const BOUTON_DE_LANCEMENT = {
   victoire: { background: "var(--candy-win)", borderColor: "var(--candy-win-deep)", color: "#fff" },
@@ -152,6 +161,7 @@ export function SalonDePartie({
   /** Le tuto des points — le seul temps mort du jeu, juste avant que ça compte. */
   tuto?: boolean;
 }) {
+  const m = useT().multi.salon;
   const hote = hostUsername === username;
   const moi = joueurs.find((j) => j.username === username);
   const assez = joueurs.length >= MULTI_MIN_JOUEURS;
@@ -194,7 +204,7 @@ export function SalonDePartie({
 
       {!hote && (
         <p className="text-xs font-bold text-muted-foreground">
-          Réglée par {playerName(hostUsername)} — elle peut encore changer.
+          {m.reglePar(playerName(hostUsername))}
         </p>
       )}
       <div className={`grid gap-3 ${grille}`}>
@@ -202,7 +212,7 @@ export function SalonDePartie({
           <TuileReglable key={t.cle} tuile={t} hote={hote} />
         ))}
         {matieres && (
-          <Tuile nom="Matières" large>
+          <Tuile nom={m.matieres} large>
             {hote && matieres.editeur ? matieres.editeur : <p className="font-black">{matieres.resume}</p>}
           </Tuile>
         )}
@@ -213,9 +223,9 @@ export function SalonDePartie({
         </p>
       )}
 
-      <section aria-label="À table" className="flex flex-col gap-2">
+      <section aria-label={m.aTable} className="flex flex-col gap-2">
         <h2 className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
-          À table · {joueurs.length}/{plafond} joueurs
+          {m.aTableCompte(joueurs.length, plafond)}
         </h2>
         {tablee ? (
           <Tablee
@@ -258,11 +268,11 @@ export function SalonDePartie({
             className="ui-arrivee candy-btn px-12 py-4 text-2xl disabled:opacity-50"
             style={BOUTON_DE_LANCEMENT[lancement.teinte]}
           >
-            {assez ? lancement.libelle : "En attente d'une deuxième personne…"}
+            {assez ? lancement.libelle : m.attente}
           </button>
         ) : (
           <p className="duel-pulse text-lg font-black">
-            {playerName(hostUsername)} lance {lancement.quoi} quand tout le monde est là…
+            {m.lance(playerName(hostUsername), lancement.quoi)}
           </p>
         )}
 
@@ -287,18 +297,40 @@ export function SalonDePartie({
  * s'asseoir). Un refus, lui, laisse la valeur d'avant ; le choix s'efface.
  */
 function TuileReglable({ tuile: t, hote }: { tuile: TuileDuSalon; hote: boolean }) {
+  const tt = useT().multi.tuiles;
+  // Les trois tuiles communes se disent dans la langue de l'écran ; celles
+  // d'un mode (les vies de la royale) arrivent déjà traduites.
+  const nom = t.cle === "format" ? tt.format.nom : t.cle === "temps" ? tt.temps.nom : t.cle === "bots" ? tt.bots.nom : t.nom;
+  const etiquette = t.cle === "format" ? tt.format.etiquette : t.cle === "temps" ? tt.temps.etiquette : t.cle === "bots" ? tt.bots.etiquette : t.etiquette;
+  const note =
+    t.cle === "format"
+      ? t.valeur === "rapide"
+        ? tt.noteRapide
+        : tt.manchesGagnantes(Math.ceil(Number(t.valeur) / 2))
+      : t.cle === "temps"
+        ? (t.note ?? tt.temps.note)
+        : t.cle === "bots"
+          ? t.mode === "royale"
+            ? tt.bots.noteArene
+            : tt.bots.noteTable
+          : t.note;
   const [choix, setChoix] = useState<{ valeur: string | number; avant: string | number } | null>(null);
-  const libelle = t.libelle ?? ((v: string | number) => String(v));
+  const libelle =
+    t.cle === "format"
+      ? (v: string | number) => (v === "rapide" ? tt.rapide : `BO${v}`)
+      : t.cle === "temps"
+        ? tt.secondes
+        : (t.libelle ?? ((v: string | number) => String(v)));
   const montree = choix && choix.avant === t.valeur ? choix.valeur : t.valeur;
   const options = cransAvec(t.options, t.valeur);
   return (
-    <Tuile nom={t.nom} valeur={libelle(montree)} note={t.note}>
+    <Tuile nom={nom} valeur={libelle(montree)} note={note}>
       {hote && (
         <Crans
           value={montree}
           options={options}
           label={libelle}
-          etiquette={t.etiquette}
+          etiquette={etiquette}
           onChange={(v) => {
             setChoix({ valeur: v, avant: t.valeur });
             void t
@@ -340,6 +372,7 @@ function Places({
   retirerBot: (bot: string) => void;
   modifierMaFigure: () => void;
 }) {
+  const m = useT().multi.salon;
   const places = Array.from({ length: plafond }, (_, i) => joueurs[i] ?? null);
   const restantes = plafond - joueurs.length;
   const bots = joueurs.filter((j) => estBot(j.username)).length;
@@ -354,12 +387,12 @@ function Places({
         ?
       </span>
       <span className="w-full truncate text-sm font-black" style={{ color: "var(--muted-foreground)" }}>
-        Libre
+        {m.libre}
       </span>
     </>
   );
   return (
-    <ul className="grid grid-cols-4 gap-3 lg:grid-cols-8" aria-label="Places du salon">
+    <ul className="grid grid-cols-4 gap-3 lg:grid-cols-8" aria-label={m.placesDuSalon}>
       {places.map((j, i) => (
         <li
           key={j?.username ?? `libre-${i}`}
@@ -380,8 +413,8 @@ function Places({
               onClick={(e) => setMenu({ place: i, ancre: e.currentTarget })}
               aria-haspopup="dialog"
               aria-expanded={menu?.place === i}
-              aria-label="Place libre"
-              title={hote ? "Inviter quelqu'un, ou asseoir un bot" : "Inviter quelqu'un"}
+              aria-label={m.placeLibre}
+              title={hote ? m.inviterOuBot : m.inviter}
               className="flex w-full flex-1 flex-col items-center gap-1 rounded-[1.25rem] px-2 py-3 transition-colors hover:bg-foreground/5"
             >
               {libre}
@@ -390,11 +423,11 @@ function Places({
           {j && <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-10" label vivante />}
           {j && <span className="w-full truncate text-sm font-black">{playerName(j.username)}</span>}
           {j && estBot(j.username) && (
-            <span className="w-full truncate text-xs leading-tight text-muted-foreground">{caractereDe(j.username)?.role}</span>
+            <span className="w-full truncate text-xs leading-tight text-muted-foreground">{roleDe(m, j.username)}</span>
           )}
           {j?.username === hostUsername && (
             <span className="text-xs font-black" style={{ color: "var(--candy-gold)" }}>
-              Hôte
+              {m.hote}
             </span>
           )}
           {/* Les gestes en coin, comme à la tablée de la royale : en libellés,
@@ -405,8 +438,8 @@ function Places({
             <button
               type="button"
               onClick={() => retirerBot(j.username)}
-              aria-label={`Retirer ${playerName(j.username)}`}
-              title={`Retirer ${playerName(j.username)}`}
+              aria-label={m.retirer(playerName(j.username))}
+              title={m.retirer(playerName(j.username))}
               className="absolute -right-2 -top-2 flex size-7 items-center justify-center rounded-full border-2 border-border bg-card text-xs font-black"
             >
               ✕
@@ -417,8 +450,8 @@ function Places({
             <button
               type="button"
               onClick={modifierMaFigure}
-              aria-label="Modifier ma figure"
-              title="Modifier ma figure"
+              aria-label={m.modifierFigure}
+              title={m.modifierFigure}
               className="absolute -right-2 -top-2 flex size-7 items-center justify-center rounded-full border-2 bg-card text-xs"
               style={{ borderColor: "var(--candy-gold)" }}
             >
@@ -457,14 +490,15 @@ function Tablee({
   retirerBot: (bot: string) => void;
   modifierMaFigure: () => void;
 }) {
+  const m = useT().multi.salon;
   return (
     <div className="flex flex-col gap-3">
-      <ul className="grid grid-cols-5 gap-2 sm:grid-cols-8 lg:grid-cols-10" aria-label="À table">
+      <ul className="grid grid-cols-5 gap-2 sm:grid-cols-8 lg:grid-cols-10" aria-label={m.aTable}>
         {joueurs.map((j, i) => (
           <li
             key={j.username}
             data-joueur={j.username}
-            title={`${playerName(j.username)}${estBot(j.username) ? ` — ${caractereDe(j.username)?.role ?? "bot"}` : ""}`}
+            title={`${playerName(j.username)}${estBot(j.username) ? ` — ${roleDe(m, j.username) || m.bot}` : ""}`}
             className="ui-arrivee relative flex flex-col items-center gap-1 rounded-2xl border-[3px] px-1 py-2 text-center"
             style={{
               // Plafonné : à cinquante, cinquante fois cinquante
@@ -479,7 +513,7 @@ function Tablee({
             <span className="w-full truncate text-xs font-black leading-tight">{playerName(j.username)}</span>
             {j.username === hostUsername && (
               <span className="text-xs font-black" style={{ color: "var(--candy-gold)" }}>
-                Hôte
+                {m.hote}
               </span>
             )}
             {estBot(j.username) && hote && (
@@ -491,7 +525,7 @@ function Tablee({
               <button
                 type="button"
                 onClick={() => retirerBot(j.username)}
-                aria-label={`Retirer ${playerName(j.username)}`}
+                aria-label={m.retirer(playerName(j.username))}
                 className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full border-2 border-border bg-card text-[calc(0.6rem*var(--echelle-texte,1))] font-black"
               >
                 ✕
@@ -504,8 +538,8 @@ function Tablee({
               <button
                 type="button"
                 onClick={modifierMaFigure}
-                aria-label="Modifier ma figure"
-                title="Modifier ma figure"
+                aria-label={m.modifierFigure}
+                title={m.modifierFigure}
                 className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full border-2 bg-card text-[calc(0.6rem*var(--echelle-texte,1))]"
                 style={{ borderColor: "var(--candy-gold)" }}
               >
@@ -516,7 +550,7 @@ function Tablee({
         ))}
       </ul>
       <p className="text-xs font-bold text-muted-foreground">
-        {restantes > 0 ? `Encore ${restantes} place${restantes > 1 ? "s" : ""} — le code les ouvre à qui tu veux.` : "La table est pleine."}
+        {restantes > 0 ? m.encore(restantes) : m.pleine}
       </p>
     </div>
   );

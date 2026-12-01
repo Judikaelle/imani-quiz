@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { creerPartieAction } from "@/app/multi/actions";
 import { creerPartieMatchAction } from "@/app/multi/match/actions";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { lireReglagesDeLaRoyale, lireReglagesDuMultijoueur } from "@/lib/multi/derniers-reglages";
 import { NAV_BACK } from "@/lib/nav/transition";
@@ -53,6 +54,7 @@ async function ouvrir(quoi: SalonAOuvrir, sansMatiere = false): Promise<Ouvert> 
 
 export function OuvertureDuSalon({ quoi }: { quoi: SalonAOuvrir }) {
   const router = useRouter();
+  const m = useT().multi.ouverture;
   const [refus, setRefus] = useState<string | null>(null);
   // Une seule fois, même quand React monte l'effet deux fois en développement.
   const parti = useRef(false);
@@ -65,18 +67,18 @@ export function OuvertureDuSalon({ quoi }: { quoi: SalonAOuvrir }) {
     ouvrir(quoi)
       .catch(() => ouvrir(quoi, true))
       .then((o) => ("refus" in o ? setRefus(o.refus) : router.replace(o.ou)))
-      .catch(() => setRefus("Le salon n'a pas pu s'ouvrir — réessaie dans un instant."));
-  }, [quoi, router]);
+      .catch(() => setRefus(m.echec));
+  }, [quoi, router, m]);
 
   if (refus) {
     return (
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-5 px-6 text-center">
-        <p className="text-lg font-black">{refus}</p>
+        <p className="text-lg font-black">{m.refus[refus] ?? refus}</p>
         <Link href="/jouer" transitionTypes={[NAV_BACK]} className="candy-btn bg-card px-5 py-2.5 text-sm">
-          Revenir à Jouer
+          {m.retour}
         </Link>
       </div>
     );
   }
-  return <LoadingScreen label="Ouverture du salon" />;
+  return <LoadingScreen label={m.chargement} />;
 }

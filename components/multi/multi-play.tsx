@@ -1,5 +1,6 @@
 "use client";
 
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
@@ -15,7 +16,6 @@ import {
   retirerBotAction,
 } from "@/app/multi/actions";
 import { RevealMulti } from "@/components/multi/reveal-multi";
-import { useLangue } from "@/components/i18n/fournisseur-de-langue";
 import { BandeauDeLAlbum } from "@/components/album/bandeau-de-l-album";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
 import { tuileDesBots, tuileDuFormat, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
@@ -89,6 +89,8 @@ export function MultiPlay({
   const [etat, setEtat] = useState<EtatDePartie | null>(null);
   const router = useRouter();
   const langue = useLangue();
+  const t = useT();
+  const m = t.multi.partie;
   const nomDeLaMatiere = (slug: string) => {
     const t = themes.find((x) => x.slug === slug);
     return t && nomDeMatiere(t.slug, t.name, langue);
@@ -140,7 +142,7 @@ export function MultiPlay({
   const autonome = abandonAction === undefined;
   const hote = etat?.hostUsername === username;
   const restantsSiJePars = (etat?.joueurs ?? []).filter((j) => !j.abandonne && j.username !== username).map((j) => j.username);
-  const depart = etat ? consequenceDuDepart(etat.status, hote, restantsSiJePars) : null;
+  const depart = etat ? consequenceDuDepart(etat.status, hote, restantsSiJePars, "classique", t.multi.depart) : null;
   useEffect(() => {
     if (!autonome) return;
     setPartieEnCours(statutEnJeu(etat?.status), depart);
@@ -197,10 +199,10 @@ export function MultiPlay({
     return enveloppe(
       <div className="mx-auto max-w-md px-6 py-16 text-center">
         <p className="mb-4 text-sm text-muted-foreground">
-          {moi?.abandonne ? "Tu as quitté cette partie." : "Cette partie s'est arrêtée."}
+          {moi?.abandonne ? m.aQuitte : m.arretee}
         </p>
         <Link href={lienNouvellePartie} transitionTypes={[NAV_BACK]} className="text-sm underline">
-          Nouvelle partie
+          {m.nouvelle}
         </Link>
       </div>,
     );
@@ -210,9 +212,9 @@ export function MultiPlay({
     const nomDe = nomDeLaMatiere;
     return enveloppe(
       <SalonDePartie
-        surtitre="Salon"
-        titre="Partie rapide"
-        accroche="De deux à huit, les mêmes questions en même temps."
+        surtitre={m.salon}
+        titre={m.rapide}
+        accroche={m.accroche}
         teinte={COULEURS_DES_MODES.multi.teinte}
         tuiles={[
           tuileDuFormat("rapide", async (f) => {
@@ -220,16 +222,16 @@ export function MultiPlay({
             garderReglagesDuMultijoueur({ format: Number(f) });
             setRefusDuSalon(null);
             const change = await changerDeFormatAction({ genre: "partie", id: partieId }, Number(f));
-            if ("refus" in change) setRefusDuSalon(change.refus);
+            if ("refus" in change) setRefusDuSalon(m.refusDeFormat[change.refus] ?? change.refus);
             else router.replace(change.ou);
           }),
           {
             cle: "questions",
-            nom: "Questions",
-            etiquette: "Questions",
+            nom: m.questions,
+            etiquette: m.questions,
             options: CRANS.questions,
             valeur: etat.totalQuestions,
-            note: "dans la partie",
+            note: m.dansLaPartie,
             regler: (v) => {
               garderReglagesDuMultijoueur({ questions: Number(v) });
               return modifierReglagesAction(partieId, { count: Number(v) }).then(poll);
@@ -247,12 +249,12 @@ export function MultiPlay({
         matieres={
           themes.length > 0
             ? {
-                resume: libelleDesMatieres(etat.theme, nomDe),
+                resume: libelleDesMatieres(etat.theme, nomDe, t),
                 editeur: (
                   <MatieresPicker
                     themes={themes}
                     value={etat.theme}
-                    etiquette="Matières"
+                    etiquette={m.matieres}
                     onChange={(theme) => {
                       garderReglagesDuMultijoueur({ theme });
                       void modifierReglagesAction(partieId, { theme }).then(poll);
@@ -272,8 +274,8 @@ export function MultiPlay({
         choisirFigure={(id) => envoyer(choisirAvatarMultiAction(partieId, id), "choisir sa figure")}
         playFx={playFx}
         lancement={{
-          libelle: "Lancer la partie",
-          quoi: "la partie",
+          libelle: m.lancer,
+          quoi: m.laPartie,
           teinte: "victoire",
           onLancer: () => envoyer(lancerPartieAction(partieId), "lancer la partie"),
         }}
@@ -331,10 +333,10 @@ export function MultiPlay({
       signalement={{ mode: "multi", partieId }}
       attente={
         attendus.length === 0
-          ? "Tout le monde a terminé…"
+          ? m.tousTermine
           : attendus.length === 1
-            ? `En attente de ${attendus[0]}…`
-            : `En attente des ${attendus.length} autres…`
+            ? m.attenteDe(attendus[0])
+            : m.attenteDesAutres(attendus.length)
       }
       statut={<BandeauDesJoueurs joueurs={etat.joueurs} username={username} />}
       sansAnnonce
@@ -351,10 +353,11 @@ export function MultiPlay({
  * choisi, verte quand il s'est engagé.
  */
 function BandeauDesJoueurs({ joueurs, username }: { joueurs: JoueurVu[]; username: string }) {
+  const m = useT().multi.partie;
   return (
-    <ul className="flex flex-wrap items-center justify-center gap-2" aria-label="La table">
+    <ul className="flex flex-wrap items-center justify-center gap-2" aria-label={m.laTable}>
       {joueurs.map((j) => {
-        const etatDuJoueur = j.abandonne ? "a quitté" : j.aMise ? "a terminé" : j.aRepondu ? "s'évalue" : "réfléchit";
+        const etatDuJoueur = j.abandonne ? m.etat.quitte : j.aMise ? m.etat.termine : j.aRepondu ? m.etat.evalue : m.etat.reflechit;
         return (
           <li
             key={j.username}
@@ -404,6 +407,8 @@ function Classement({
   badge?: ReactNode;
   footer?: ReactNode;
 }) {
+  const m = useT().multi.partie;
+  const langue = useLangue();
   const classement = etat.classement ?? [];
   const avatarDe = (u: string) => etat.joueurs.find((j) => j.username === u)?.avatar ?? null;
   const partis = new Set(etat.joueurs.filter((j) => j.abandonne).map((j) => j.username));
@@ -413,11 +418,11 @@ function Classement({
   return (
     <div className="mx-auto w-full max-w-4xl px-10 pb-16 pt-[max(5vh,4.5rem)]">
       <h1 className="ui-arrivee candy-title mb-2 text-center text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
-        {monRang === 1 ? "Victoire !" : "Classement"}
+        {monRang === 1 ? m.victoire : m.classement}
       </h1>
       {monRang !== undefined && (
         <p className={`text-center text-sm font-bold text-muted-foreground ${badge ? "mb-4" : "mb-8"}`}>
-          {monRang === 1 ? "En tête" : `${monRang}ᵉ place`} sur {classement.length}.
+          {monRang === 1 ? m.enTeteSur(classement.length) : m.placeSur(monRang, classement.length)}
         </p>
       )}
       {badge && <div className="mb-8 flex justify-center">{badge}</div>}
@@ -445,14 +450,14 @@ function Classement({
         })}
       </div>
 
-      <table className="candy-card w-full overflow-hidden text-sm" aria-label="Classement complet">
+      <table className="candy-card w-full overflow-hidden text-sm" aria-label={m.classementComplet}>
         <thead>
           <tr className="text-left text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
-            <th className="px-4 py-3">Rang</th>
-            <th className="px-4 py-3">Pseudo</th>
-            <th className="px-4 py-3 text-right">Points</th>
-            <th className="px-4 py-3 text-right">Justes</th>
-            <th className="px-4 py-3 text-right">Temps moyen</th>
+            <th className="px-4 py-3">{m.rang}</th>
+            <th className="px-4 py-3">{m.pseudo}</th>
+            <th className="px-4 py-3 text-right">{m.points}</th>
+            <th className="px-4 py-3 text-right">{m.justes}</th>
+            <th className="px-4 py-3 text-right">{m.tempsMoyen}</th>
           </tr>
         </thead>
         <tbody>
@@ -469,14 +474,14 @@ function Classement({
                   <FigureDuJoueur avatar={avatarDe(l.username)} joueur={l.username} className="inline-block size-[1.2em] align-[-0.25em]" />
                 </span>
                 {playerName(l.username)}
-                {partis.has(l.username) && <span className="ml-2 text-xs text-muted-foreground">(a quitté)</span>}
+                {partis.has(l.username) && <span className="ml-2 text-xs text-muted-foreground">{m.parti}</span>}
               </td>
               <td className="px-4 py-2.5 text-right font-mono font-black">{l.points}</td>
               <td className="px-4 py-2.5 text-right font-mono">
                 {l.correct}/{etat.totalQuestions}
               </td>
               <td className="px-4 py-2.5 text-right font-mono text-muted-foreground">
-                {l.averageMs === null ? "—" : `${(l.averageMs / 1000).toFixed(1)} s`}
+                {l.averageMs === null ? "—" : m.secondes((l.averageMs / 1000).toFixed(1).replace(".", langue === "fr" ? "," : "."))}
               </td>
             </tr>
           ))}
@@ -504,7 +509,7 @@ function Classement({
                 style={lu.moi && !lu.moi.correct ? { borderColor: "var(--candy-lose)" } : undefined}
               >
                 <div className="mb-1 flex items-center justify-between gap-3">
-                  <p className="text-xs font-black text-muted-foreground">Question {i + 1}</p>
+                  <p className="text-xs font-black text-muted-foreground">{m.question(i + 1)}</p>
                   {/* C'est ici qu'on voit la bonne réponse — donc ici qu'on
                       s'aperçoit qu'elle est fausse. La clé suit l'état lu au
                       serveur : une relecture remonte le bouton à jour. */}
@@ -519,27 +524,27 @@ function Classement({
                 <p className="mb-2 font-bold">{q.question}</p>
                 <div className="mb-2 flex flex-wrap gap-x-8 gap-y-1 text-sm">
                   <span>
-                    Réponse&nbsp;: <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>{q.answer}</span>
+                    {m.reponse} <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>{q.answer}</span>
                   </span>
                   {lu.moi ? (
                     <span data-ma-reponse="">
-                      Ta réponse&nbsp;:{" "}
+                      {m.taReponse}{" "}
                       <span className="font-black" style={{ color: lu.moi.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
                         {lu.moi.choice ?? "—"} {lu.moi.correct ? "✓" : "✗"}
                       </span>
                     </span>
                   ) : (
-                    <span className="text-muted-foreground">Tu n&apos;as pas répondu.</span>
+                    <span className="text-muted-foreground">{m.pasRepondu}</span>
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground">
                   {lu.trouvee.length === 0
-                    ? "Personne ne l'a trouvée."
-                    : `Trouvée par ${lu.trouvee.map((u) => (u === username ? "toi" : playerName(u))).join(", ")}.`}
+                    ? m.personneTrouve
+                    : m.trouveePar(lu.trouvee.map((u) => (u === username ? m.toi : playerName(u))).join(", "))}
                 </p>
                 {lu.ratee.length > 0 && (
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Raté par{" "}
+                    {m.rate}{" "}
                     {lu.ratee.map((x, k) => (
                       <span key={x.username}>
                         {k > 0 ? ", " : ""}
@@ -581,7 +586,7 @@ function Classement({
             className="candy-btn px-8 py-4 text-lg text-[var(--candy-ink)]"
             style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
           >
-            Nouvelle partie
+            {m.nouvelle}
           </Link>
         )}
       </div>
@@ -603,16 +608,17 @@ function CahierDeClasse({
   classement: NonNullable<EtatDePartie["classement"]>;
   avatarDe: (u: string) => string | null;
 }) {
+  const m = useT().multi.partie;
   return (
     <div className="candy-card mt-10 overflow-x-auto p-5">
-      <h2 className="mb-3 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">Le cahier de classe</h2>
-      <table className="border-separate border-spacing-1.5" aria-label="Qui a eu quoi, question par question">
+      <h2 className="mb-3 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">{m.cahier}</h2>
+      <table className="border-separate border-spacing-1.5" aria-label={m.cahierAria}>
         <thead>
           <tr>
             <th />
             {recap.map((l, i) => (
               <th key={l.question.id} scope="col" className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black text-muted-foreground">
-                Q{i + 1}
+                {m.q(i + 1)}
               </th>
             ))}
           </tr>
@@ -632,7 +638,7 @@ function CahierDeClasse({
                   <td
                     key={l.question.id}
                     data-case={r ? (r.correct ? "juste" : "faux") : "vide"}
-                    title={r ? `${r.choice ?? ""} — ${r.correct ? "juste" : "faux"}` : "Sans réponse"}
+                    title={r ? `${r.choice ?? ""} — ${r.correct ? m.juste : m.faux}` : m.sansReponse}
                     className="multi-gommette size-9 rounded-lg text-center text-sm font-black"
                     style={{
                       animationDelay: `${colonne * 120 + ligne * 30}ms`,

@@ -1,3 +1,4 @@
+import { fr } from "@/lib/i18n/fr";
 import { playerName } from "@/lib/duel/display";
 import type { LigneDeClassement } from "@/lib/multi/scoring";
 
@@ -61,21 +62,18 @@ export function podiumDe(classement: Ligne[]): Podium {
   };
 }
 
-const rangEcrit = (r: number) => (r === 1 ? "1ʳᵉ" : `${r}ᵉ`);
-const points = (n: number) => `${n} ${Math.abs(n) > 1 ? "pts" : "pt"}`;
-
 /** Ce que le podium dit à `moi`, une fois la première marche montée. */
-export function phraseDuPodium(classement: Ligne[], moi: string): string {
+export function phraseDuPodium(classement: Ligne[], moi: string, m: (typeof fr)["multi"]["podium"] = fr.multi.podium): string {
   const vainqueurs = classement.filter((l) => l.rang === 1);
   const mien = classement.find((l) => l.username === moi);
-  const noms = (ls: Ligne[]) => ls.map((l) => playerName(l.username)).join(" et ");
+  const noms = (ls: Ligne[]) => ls.map((l) => playerName(l.username)).join(m.et);
   if (!mien) {
-    if (vainqueurs.length > 1) return `Victoire partagée : ${noms(vainqueurs)}, ${points(vainqueurs[0].points)}.`;
-    return vainqueurs[0] ? `Victoire de ${noms(vainqueurs)}, avec ${points(vainqueurs[0].points)}.` : "";
+    if (vainqueurs.length > 1) return m.partagee(noms(vainqueurs), m.points(vainqueurs[0].points));
+    return vainqueurs[0] ? m.victoireDe(noms(vainqueurs), m.points(vainqueurs[0].points)) : "";
   }
   if (mien.rang === 1) {
     const autres = vainqueurs.filter((l) => l.username !== moi);
-    return autres.length ? `Victoire partagée avec ${noms(autres)}, ${points(mien.points)}.` : `Victoire : 1ʳᵉ place, ${points(mien.points)}.`;
+    return autres.length ? m.partageeAvec(noms(autres), m.points(mien.points)) : m.victoirePremiere(m.points(mien.points));
   }
-  return `Tu finis ${rangEcrit(mien.rang)}, avec ${points(mien.points)}.`;
+  return m.tuFinis(m.rang(mien.rang), m.points(mien.points));
 }

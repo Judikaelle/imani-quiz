@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { enTexte } from "@/lib/apparence";
 import { EnTeteDeLaCourse, etatDeLaCourse, fondDuTotal, MonAddition, Piece, pieceDe } from "@/components/multi/course-au-classement";
 import { Autocollant, Figure, signe } from "@/components/multi/reveal-pieces";
@@ -67,6 +68,7 @@ export function ClassementEnDirect({
    */
   colonnes?: number;
 }) {
+  const tr = useT().multi.classement;
   const apres = elapsed >= reclassement;
   const t = elapsed - vagues;
   const joueurs = mouvements.lignes.map((l) => l.username);
@@ -98,12 +100,12 @@ export function ClassementEnDirect({
   };
 
   return (
-    <section aria-label="Classement" className="flex min-w-0 flex-col" data-classement-en-direct="">
-      <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">Classement</p>
+    <section aria-label={tr.titre} className="flex min-w-0 flex-col" data-classement-en-direct="">
+      <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">{tr.titre}</p>
       <EnTeteDeLaCourse course={course} t={t} username={username} />
       <ol
         className="relative rounded-3xl transition-shadow"
-        aria-label="Classement provisoire"
+        aria-label={tr.provisoire}
         style={{
           height: `${rangees * pas}rem`,
           boxShadow: c.lent ? "0 0 0 4px var(--candy-gold), 0 0 34px color-mix(in srgb, var(--candy-gold) 45%, transparent)" : undefined,

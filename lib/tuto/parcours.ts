@@ -1,3 +1,4 @@
+import { fr } from "@/lib/i18n/fr";
 import {
   DUEL_COMBO_MAX_BONUS,
   DUEL_POINTS_BASE,
@@ -102,13 +103,13 @@ export function scenePrecedente(id: IdDeScene): IdDeScene | null {
 }
 
 /** Ce que dit le bouton qui mène à la suite : il annonce ce qui vient. */
-export function libelleDeSuivant(id: IdDeScene): string {
+export function libelleDeSuivant(id: IdDeScene, m: Pick<(typeof fr)["multi"]["tuto"], "suivant" | "comprendre" | "lesBonus" | "compris"> = fr.multi.tuto): string {
   const p = parcoursDe(id);
   const dernier = p.scenes[p.scenes.length - 1].id === id;
-  if (!dernier) return "Suivant ›";
-  if (p.id === "accueil") return "Comprendre les points ›";
-  if (p.id === "essentiel") return "Les bonus ›";
-  return "J'ai compris";
+  if (!dernier) return m.suivant;
+  if (p.id === "accueil") return m.comprendre;
+  if (p.id === "essentiel") return m.lesBonus;
+  return m.compris;
 }
 
 /** Où l'on en est, dans le détail qui suit le principe : « 3/9 ». Rien au principe. */
@@ -141,6 +142,8 @@ export function doitSOuvrirSeul(stockage: Pick<Storage, "getItem"> | null): bool
 /* ---------- Le barème, tel que les scènes le lisent ---------- */
 
 export interface NiveauDuTuto {
+  /** La valeur de la certitude, pour retrouver son nom dans la langue de qui joue. */
+  value: string;
   emoji: string;
   label: string;
   /** Ce que la confiance ajoute ou retire quand c'est juste… */
@@ -172,7 +175,7 @@ export function baremeDuTuto(): BaremeDuTuto {
     serieMax: DUEL_COMBO_MAX_BONUS,
     tic: SAIGNEE_INTERVAL_MS / 1000,
     grace: DUEL_STAKE_GRACE_SECONDS,
-    niveaux: echelleDeCertitude().map((c) => ({ emoji: c.emoji, label: c.label, juste: c.juste, faux: c.faux })),
+    niveaux: echelleDeCertitude().map((c) => ({ value: c.value, emoji: c.emoji, label: c.label, juste: c.juste, faux: c.faux })),
     saignee: (s) => saigneePour(s * 1000),
     bonusDeSerie: comboBonus,
   };

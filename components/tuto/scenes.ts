@@ -37,7 +37,8 @@ export const SCENES: Record<IdDeScene, Jouer> = {
   /* - l'accent sur le cœur du jeu : avoir confiance en sa réponse.      */
   /* ------------------------------------------------------------------ */
   principe: async (m, appel) => {
-    const { guide: g, bareme: B, h, attendre, son } = m;
+    const { guide: g, bareme: B, h, attendre, son, t: T } = m;
+    const P = T.principe;
     m.scene.style.paddingTop = "48px";
     const estrade = h("div", "tt-diapos");
     m.scene.append(estrade);
@@ -104,16 +105,16 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     // cyan, `tt-v` vert, `tt-r` rouge) comme dans les bulles (`o`, `v`,
     // `r`, et le gras violet).
     await etape(
-      carte("", `<b>Ce que tu sais compte. <span class="tt-o">Ce que tu crois savoir</span> aussi.</b>`),
+      carte("", P.carteSavoir),
       "gauche",
-      `Salut ! Tricky Quiz, c'est un quiz de culture générale, <b>en temps réel, contre les autres</b>. Mais il a <span class="o">un twist</span>.`,
+      P.salut,
       "emote-salue",
     );
 
     await etape(
-      carte("", `<b>Quatre propositions. <span class="tt-o">Une seule</span> est la bonne.</b>`),
+      carte("", P.cartePropositions),
       "sous-gauche",
-      "D'abord, comme dans tout quiz : tu lis la question, et tu choisis <b>ta réponse</b> parmi les propositions.",
+      P.propositions,
     );
 
     // Le cœur du jeu : le niveau de confiance, une jauge qui se remplit cran
@@ -121,7 +122,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     // retrouvera sous chaque question.
     const jauge = carte(
       "tt-diapo--or",
-      `<b>Et toi, <span class="tt-m">tu y crois à combien</span>&nbsp;?</b>
+      `${P.carteConfiance}
        <div class="tt-jauge" aria-hidden="true">${B.niveaux
          .map((n) => `<span class="tt-cran"><span class="tt-cran-emoji">${n.emoji}</span><i></i><em>${n.label}</em></span>`)
          .join("")}</div>`,
@@ -129,7 +130,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     await etape(
       jauge,
       "droite",
-      `Ensuite vient <span class="o">le twist</span> : tu donnes ton <b>niveau de confiance</b>. À quel point crois-tu en ta réponse ?`,
+      P.twist,
       "emote-pense",
     );
     g.fermer();
@@ -140,40 +141,31 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     }
     await bouger(jauge, "sous-droite");
     await parler(
-      `De « ${B.niveaux[0].label} » à « ${B.niveaux[B.niveaux.length - 1].label} » : <b>c'est toi qui juges</b>, à chaque question.`,
+      P.deA(B.niveaux[0].label, B.niveaux[B.niveaux.length - 1].label),
     );
 
     await etape(
-      carte(
-        "tt-diapo--gain",
-        `<b>Tu y croyais dur comme fer… et tu avais <span class="tt-v">raison</span></b><span class="tt-diapo-effet">Jackpot&nbsp;!</span>`,
-      ),
+      carte("tt-diapo--gain", P.carteGain),
       "dessous",
-      `Ton niveau de confiance était élevé, et ta réponse est <span class="v">juste</span> ? Bien vu : <span class="v">tu gagnes beaucoup de points</span>.`,
+      P.gain,
       "emote-fete",
     );
 
-    const perte = carte(
-      "tt-diapo--perte",
-      `<b>Tu y croyais dur comme fer… et tu avais <span class="tt-r">tort</span></b><span class="tt-diapo-effet">Aïe&nbsp;!</span>`,
-    );
+    const perte = carte("tt-diapo--perte", P.cartePerte);
     await montrer(perte);
     perte.classList.add("tt-secoue");
     son.flop();
     await attendre(1100, true);
     await bouger(perte, "gauche");
     await parler(
-      `Mais si ta réponse est <span class="r">fausse</span>, ce même niveau de confiance <span class="r">te fait perdre des points</span>.`,
+      P.perte,
       "emote-panique",
     );
 
     await etape(
-      carte(
-        "tt-diapo--or",
-        `<b>Sois honnête avec <span class="tt-o">ton niveau de confiance</span>.</b><span class="tt-diapo-sous">Pas avec ton ego.</span>`,
-      ),
+      carte("tt-diapo--or", P.carteHonnete),
       "droite",
-      `Ton ego te soufflera « Les yeux fermés ! ». Le bon niveau de confiance, c'est celui qui correspond à <span class="o">ce que tu sais vraiment</span>.`,
+      P.honnete,
       "emote-frime",
     );
 
@@ -223,19 +215,20 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     bouton?.classList.add("tt-montre");
     g.regarder(m.scene.lastElementChild!);
     g.geste("emote-haut");
-    await parler(`Tu veux comprendre <b>en détail le calcul des points</b> ? <span class="o">Ça se passe par ici !</span>`, undefined, 1.3);
+    await parler(P.suite, undefined, 1.3);
   },
 
   /* ------------------------------ L'ESSENTIEL ------------------------------ */
   repondre: async (m) => {
-    const { guide: g, bareme: B, h, attendre, son } = m;
+    const { guide: g, bareme: B, h, attendre, son, t: T } = m;
+    const S = T.repondre;
     const col = h("div", "tt-colonne");
     m.scene.append(col);
-    const q = m.carteQuestion(col, "Quelle est la capitale de l'Australie ?", ["Sydney", "Canberra", "Melbourne", "Perth"]);
+    const q = m.carteQuestion(col, S.enonce, S.choix);
     // Posé d'avance, invisible : il s'affiche quand le bloc de base tombe.
-    const cle = h("div", "tt-morale tt-cle tt-attend", `<b>Répondre = ${B.base} points.</b><span>Juste ou faux. C'est ton capital de départ pour la question.</span>`);
+    const cle = h("div", "tt-morale tt-cle tt-attend", S.morale(B.base));
     col.append(cle);
-    const p = m.pot(m.scene, { nom: "Tes points" });
+    const p = m.pot(m.scene, { nom: S.tesPoints });
     await attendre(150);
     await g.aller(g.pres(q.el, "gauche", -10));
     g.regarder(q.el);
@@ -243,19 +236,19 @@ export const SCENES: Record<IdDeScene, Jouer> = {
       q.tuiles[1].classList.add("tt-choisie");
       son.clic();
     });
-    await g.dire("Je réponds Canberra. Juste ou faux ? Je ne sais pas encore.", { lire: 1 });
+    await g.dire(S.jeReponds, { lire: 1 });
     await g.aller(g.pres(p.el, "droite", 6));
     g.regarder(p.verre);
-    p.puce(`${B.base} base`, "base");
+    p.puce(S.puceBase(B.base), "base");
     await p.ajouter(B.base, "base", 260);
     cle.classList.remove("tt-attend");
     son.fanfare();
     g.grains("var(--candy-gold)", 20, milieu(m, p.verre, 30));
     g.reagir("🤩", "emote-fete");
-    await g.dire(`Rien qu'en répondant : <b>${B.base} points</b>. Juste ou faux, peu importe !`, { lire: 1.3 });
+    await g.dire(S.rienQuEnRepondant(B.base), { lire: 1.3 });
     g.regarder(cle);
     await g.dire(
-      `C'est mon <b>capital</b>. Ma confiance va le faire <span class="v">grossir</span>… ou <span class="r">fondre</span>. Au pire, je perds ces ${B.base}, <b>jamais plus</b>.`,
+      S.capital(B.base),
       { lire: 1.3 },
     );
     g.regarder(q.tuiles[1]);
@@ -264,29 +257,26 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     g.reagir("🎉", "emote-fete");
     g.grains("var(--candy-win)");
     g.regarder(p.verre);
-    p.puce(`+${B.juste} juste`, "juste");
+    p.puce(S.puceJuste(B.juste), "juste");
     const encore = p.ajouter(B.juste, "juste", 200);
-    await g.dire(`Et c'est juste ! La bonne réponse ajoute <span class="v">+${B.juste}</span>. Ça fait ${B.base + B.juste}.`, { lire: 1.1 });
+    await g.dire(S.cEstJuste(B.juste, B.base + B.juste), { lire: 1.1 });
     await encore;
   },
 
   confiance: async (m) => {
-    const { guide: g, bareme: B, h, attendre, son } = m;
+    const { guide: g, bareme: B, h, attendre, son, t: T } = m;
+    const S = T.confiance;
     const col = h("div", "tt-colonne");
     m.scene.append(col);
-    col.append(h("div", "tt-enonce", "Ton niveau de confiance"));
+    col.append(h("div", "tt-enonce", S.titre));
     const r = m.rangeeDeNiveaux(col, { actifs: true });
-    const regle = h(
-      "div",
-      "tt-morale tt-attend",
-      `<b>Juste : ta confiance <span class="v">ajoute</span> des points.<br>Faux : elle en <span class="r">retire</span>.</b><span>Et plus elle était haute, plus l'erreur coûte cher.</span>`,
-    );
+    const regle = h("div", "tt-morale tt-attend", S.regle);
     col.append(regle);
     const duo = h("div", "tt-rangee");
     m.scene.append(duo);
     m.scene.style.columnGap = "110px"; // le guide se tient entre les niveaux et les pots
-    const pj = m.pot(duo, { nom: "Si c'est juste" });
-    const pf = m.pot(duo, { nom: "Si c'est faux" });
+    const pj = m.pot(duo, { nom: S.siJuste });
+    const pf = m.pot(duo, { nom: S.siFaux });
     const remettre = () => {
       pj.vider();
       pf.vider();
@@ -329,21 +319,21 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     await g.aller(g.pres(duo, "gauche", -4));
     g.regarder(duo);
     await g.dire(
-      `Le cœur du jeu : ta <b>confiance</b>. À gauche si ta réponse est juste (${B.base + B.juste}), à droite si elle est fausse (${B.base}).`,
+      S.coeur(B.base + B.juste, B.base),
       { vers: "gauche", lire: 1.3 },
     );
 
     await g.sur(r.boutons[2]);
     await montrer(2);
     await g.aller(g.pres(duo, "gauche", -4));
-    await g.dire(`${moyen.emoji} <b>${moyen.label}</b> : la confiance ne change rien.`, { vers: "gauche", lire: 1.2 });
+    await g.dire(S.moyen(moyen.emoji, moyen.label), { vers: "gauche", lire: 1.2 });
 
     await g.sur(r.boutons[3]);
     await g.aller(g.pres(duo, "gauche", -4));
     g.regarder(pj.el);
     await montrer(3, {
       entre: async () => {
-        await g.dire(`${crois.emoji} <b>${crois.label}</b> : si c'est juste, elle <span class="v">ajoute ${crois.juste}</span>.`, {
+        await g.dire(S.croisJuste(crois.emoji, crois.label, crois.juste), {
           vers: "gauche",
           lire: 1.1,
         });
@@ -351,25 +341,25 @@ export const SCENES: Record<IdDeScene, Jouer> = {
         g.regarder(pf.el);
       },
     });
-    await g.dire(`…mais si c'est faux, elle <span class="r">retire ${-crois.faux}</span>.`, { vers: "gauche", lire: 1.1 });
+    await g.dire(S.croisFaux(-crois.faux), { vers: "gauche", lire: 1.1 });
 
     await g.sur(r.boutons[4]);
     await g.aller(g.pres(duo, "gauche", -4));
     g.regarder(pj.el);
     await montrer(4, {
       entre: async () => {
-        await g.dire(`${yeux.emoji} <b>${yeux.label}</b> : juste, <span class="v">${m.signe(yeux.juste)}</span>…`, { vers: "gauche", lire: 0.9 });
+        await g.dire(S.yeuxJuste(yeux.emoji, yeux.label, m.signe(yeux.juste)), { vers: "gauche", lire: 0.9 });
         g.fermer();
         g.regarder(pf.el);
       },
     });
     g.reagir("😱", "emote-panique");
-    await g.dire(`…faux, <span class="r">${m.signe(yeux.faux)}</span> ! Toute la base y passe.`, { vers: "gauche", lire: 1.1 });
+    await g.dire(S.yeuxFaux(m.signe(yeux.faux)), { vers: "gauche", lire: 1.1 });
 
     regle.classList.remove("tt-attend");
     son.tampon();
     g.regarder(regle);
-    await g.dire(`Retiens : <b>juste, ta confiance ajoute ; faux, elle retire</b>. Et plus elle était haute, <b>plus l'erreur coûte</b>.`, {
+    await g.dire(S.retiens, {
       vers: "gauche",
       lire: 1.3,
     });
@@ -377,7 +367,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     await g.aller(g.pres(r.el, "gauche", -6));
     g.regarder(r.el);
     g.reagir("🤔", "emote-pense");
-    await g.dire(`<b>À toi !</b> Choisis un niveau, je te montre. Essaie ${B.niveaux[0].emoji} : c'est l'inverse.`);
+    await g.dire(S.aToi(B.niveaux[0].emoji));
     let vagues = 0;
     r.boutons.forEach((bt, i) =>
       bt.addEventListener("click", async () => {
@@ -388,7 +378,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
           const n = B.niveaux[i];
           const fin = montrer(i, { lent: false });
           await g.dire(
-            `${n.emoji} ${n.label} : <span class="v">${B.base + B.juste + n.juste}</span> si c'est juste, <span class="${n.faux < 0 ? "r" : "v"}">${B.base + n.faux}</span> si c'est faux.`,
+            S.niveau(n.emoji, n.label, B.base + B.juste + n.juste, n.faux < 0 ? "r" : "v", B.base + n.faux),
             { lire: 0.5 },
           );
           await fin;
@@ -403,25 +393,22 @@ export const SCENES: Record<IdDeScene, Jouer> = {
   },
 
   "yeux-fermes": async (m) => {
-    const { guide: g, bareme: B, h, attendre, son } = m;
+    const { guide: g, bareme: B, h, attendre, son, t: T } = m;
+    const S = T.yeuxFermes;
     const moyen = B.niveaux[2];
     const yeux = B.niveaux[4];
     const col = h("div", "tt-colonne");
     m.scene.append(col);
-    const q = m.carteQuestion(col, "Combien de cœurs a une pieuvre ?", ["1", "2", "3", "8"]);
+    const q = m.carteQuestion(col, S.enonce, S.choix);
     const duel = h("div", "tt-rangee tt-duel");
     col.append(duel);
     const cote = h("div", "tt-duo-perso");
     duel.append(cote);
-    const lea = m.perso("Léa");
+    const lea = m.perso(S.lea);
     cote.append(lea);
-    const pl = m.pot(cote, { nom: "Léa", court: true });
-    const pm = m.pot(duel, { nom: "Moi", court: true });
-    const morale = h(
-      "div",
-      "tt-morale tt-attend",
-      `<b>Le jeu récompense qui juge bien sa confiance.</b><span>Faux en ${moyen.emoji} ${moyen.label} : on garde <span class="v">${B.base + moyen.faux}</span>. Faux les yeux fermés ${yeux.emoji} : <span class="r">on perd tout</span>.</span>`,
-    );
+    const pl = m.pot(cote, { nom: S.lea, court: true });
+    const pm = m.pot(duel, { nom: T.moi, court: true });
+    const morale = h("div", "tt-morale tt-attend", S.morale(moyen.emoji, moyen.label, B.base + moyen.faux, yeux.emoji));
     col.append(morale);
 
     await g.aller(g.pres(q.el, "gauche", -10));
@@ -430,18 +417,18 @@ export const SCENES: Record<IdDeScene, Jouer> = {
       q.tuiles[0].classList.add("tt-choisie");
       son.clic();
     });
-    await g.dire("Léa et moi, on répond « 1 ». Une pieuvre, un cœur… non ?", { lire: 0.8 });
+    await g.dire(S.reponse, { lire: 0.8 });
     await g.aller(g.pres(pm.el, "droite", 6));
     g.regarder(pm.el);
-    pl.puce(`${B.base} base`, "base");
-    pm.puce(`${B.base} base`, "base");
+    pl.puce(S.puceBase(B.base), "base");
+    pm.puce(S.puceBase(B.base), "base");
     await Promise.all([pl.ajouter(B.base, "base"), pm.ajouter(B.base, "base")]);
-    pl.lib.textContent = `Léa · ${moyen.emoji} ${moyen.label}`;
+    pl.lib.textContent = S.etiquette(S.lea, moyen.emoji, moyen.label);
     m.reactionA(lea, moyen.emoji);
     g.regarder(lea);
-    pm.lib.textContent = `Moi · ${yeux.emoji} ${yeux.label}`;
+    pm.lib.textContent = S.etiquette(T.moi, yeux.emoji, yeux.label);
     g.reagir("😎", "emote-frime");
-    await g.dire(`Léa n'est pas sûre : <b>${moyen.emoji} ${moyen.label}</b>. Moi ? <b>${yeux.emoji} ${yeux.label}</b>. Facile !`, { lire: 0.9 });
+    await g.dire(S.leaPasSure(moyen.emoji, moyen.label, yeux.emoji, yeux.label), { lire: 0.9 });
     g.fermer();
     await attendre(500);
     q.verdict(0, false);
@@ -461,15 +448,16 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     // Il se relève AVANT de parler : couché, sa bulle visait une tête qui n'était plus là.
     await g.debout();
     g.reagir("😵", "emote-bas");
-    await g.dire(`Trois cœurs ! Même erreur que Léa. Elle garde <b>${B.base}</b>, moi <span class="r">zéro</span>.`);
+    await g.dire(S.troisCoeurs(B.base));
     morale.classList.remove("tt-attend");
     g.regarder(morale);
     g.reagir("🙈", "emote-bas");
-    await g.dire(`C'est voulu : se planter les yeux fermés, ça se paie. <b>Garde ${yeux.emoji} pour quand tu sais vraiment.</b>`);
+    await g.dire(S.voulu(yeux.emoji));
   },
 
   resume: async (m, appel) => {
-    const { guide: g, bareme: B, h, son } = m;
+    const { guide: g, bareme: B, h, son, t: T } = m;
+    const S = T.resume;
     const yeux = B.niveaux[4];
     const col = h("div", "tt-colonne");
     m.scene.append(col);
@@ -485,12 +473,12 @@ export const SCENES: Record<IdDeScene, Jouer> = {
       return b;
     };
     const lignes = [
-      { illus: [mini(B.base, "base")], texte: `<b>Répondre = ${B.base} points</b>, juste ou faux. C'est ton capital : ta confiance le fait grossir ou fondre, jamais sous zéro.` },
-      { illus: [mini(B.juste, "juste")], texte: `<b>Tu as juste ?</b> <span class="v">+${B.juste}</span> de plus.` },
-      { illus: [mini(yeux.juste, "mise"), mini(B.base, "base", true)], texte: `<b>Ta confiance</b> ajoute des points quand tu as juste… et en retire quand tu as faux.` },
+      { illus: [mini(B.base, "base")], texte: S.base(B.base) },
+      { illus: [mini(B.juste, "juste")], texte: S.juste(B.juste) },
+      { illus: [mini(yeux.juste, "mise"), mini(B.base, "base", true)], texte: S.confiance },
       {
         illus: [mini(yeux.juste, "mise"), mini(B.base, "base", true)],
-        texte: `<b>Confiance haute et juste :</b> tu gagnes plus. <b>Confiance haute et faux :</b> <span class="r">tu perds gros</span>.`,
+        texte: S.haute,
       },
     ].map((l) => {
       const elt = h("div", "tt-ligne-resume tt-attend");
@@ -500,13 +488,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
       res.append(elt);
       return elt;
     });
-    const allie = h(
-      "div",
-      "tt-allie tt-attend",
-      `<div class="tt-allie-titre"><b>Ta confiance, c'est crucial.</b></div>
-       <div class="tt-bien"><span class="tt-icone" aria-hidden="true">🤝</span><strong>Ta meilleure alliée</strong><span>bien jugée : ${yeux.emoji} et juste, <span class="v">${m.signe(yeux.juste)}</span></span></div>
-       <div class="tt-mal"><span class="tt-icone" aria-hidden="true">😈</span><strong>Ta pire ennemie</strong><span>mal jugée : ${yeux.emoji} et faux, <span class="r">${m.signe(yeux.faux)}</span></span></div>`,
-    );
+    const allie = h("div", "tt-allie tt-attend", S.allie(yeux.emoji, m.signe(yeux.juste), m.signe(yeux.faux)));
     col.append(allie);
     const montrer = (el: HTMLElement) => {
       el.classList.remove("tt-attend");
@@ -516,41 +498,38 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     await g.aller(g.pres(res, "gauche", -10));
     montrer(lignes[0]);
     g.regarder(lignes[0]);
-    await g.dire(`En résumé : <b>répondre te donne ${B.base} points</b>, et une bonne réponse <span class="v">${B.juste} de plus</span>.`, { lire: 1.2 });
+    await g.dire(S.enResume(B.base, B.juste), { lire: 1.2 });
     montrer(lignes[1]);
     await m.attendre(500);
     montrer(lignes[2]);
     g.regarder(lignes[2]);
-    await g.dire(`Puis <b>ta confiance</b> : juste, elle <span class="v">ajoute</span> ; faux, elle <span class="r">retire</span>.`, { lire: 1.3 });
+    await g.dire(S.puis, { lire: 1.3 });
     montrer(lignes[3]);
     g.regarder(lignes[3]);
     g.reagir("😬", "emote-panique");
-    await g.dire(`Plus elle est haute, plus ça compte : <b>beaucoup gagné</b>, ou <span class="r">beaucoup perdu</span>.`, { lire: 1.3 });
+    await g.dire(S.plusHaute, { lire: 1.3 });
     montrer(allie);
     const a = m.centre(allie);
     g.grains("var(--candy-gold)", 18, { x: a.x, y: m.boite(allie).t + 10 });
     g.regarder(allie);
-    await g.dire(`Ta confiance peut être <span class="v">ta meilleure alliée</span>… ou <span class="r">ta pire ennemie</span>.`, { lire: 1.3 });
+    await g.dire(S.alliee, { lire: 1.3 });
     g.reagir("GG", "emote-haut");
     // Les bonus ne sont pas dans l'essentiel : le guide les annonce, et le bouton y mène.
     appel.plusLoin();
-    await g.dire(`C'est l'essentiel : à toi de jouer ! Il reste des <b>bonus</b> (séries, rapidité, temps) : c'est la suite, si tu veux.`, { lire: 1.2 });
+    await g.dire(S.essentiel, { lire: 1.2 });
   },
 
   /* ------------------------------- LES FICHES ------------------------------- */
   choisir: async (m) => {
-    const { guide: g, bareme: B, h, attendre } = m;
+    const { guide: g, bareme: B, h, attendre, t: T } = m;
+    const S = T.choisir;
     const col = h("div", "tt-colonne");
     m.scene.append(col);
-    const leg = h(
-      "div",
-      "tt-legende-pots",
-      `<span><i class="tt-j-base"></i>la base</span><span><i class="tt-j-juste"></i>la bonne réponse</span><span><i class="tt-j-mise"></i>ce que la confiance ajoute</span><span><i class="tt-cout"></i>ce qu'elle coûte</span>`,
-    );
+    const leg = h("div", "tt-legende-pots", S.legende);
     const cis = h("div", "tt-ciseaux");
     col.append(cis, leg);
     const c = h("div", "tt-curseur tt-attend");
-    c.innerHTML = `<label for="tt-proba">Tu y crois à <b class="tt-pv">70 %</b></label><input id="tt-proba" type="range" min="0" max="100" step="5" value="70">`;
+    c.innerHTML = `<label for="tt-proba">${S.curseur(70)}</label><input id="tt-proba" type="range" min="0" max="100" step="5" value="70">`;
     col.append(c);
     const paires = B.niveaux.map((n) => {
       const p = h("div", "tt-paire");
@@ -566,7 +545,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
       return { p, n, j, f, ecart, moy };
     });
     await g.aller(g.pres(cis, "gauche", -4));
-    await g.dire("Les cinq niveaux de confiance côte à côte : à gauche si c'est juste, à droite si c'est faux.");
+    await g.dire(S.cinqNiveaux);
     for (const x of paires) {
       const { n, j, f } = x;
       g.aller(g.pres(x.p, "haut", 0, -6), { haut: 0.6 }).catch(sansArret);
@@ -577,17 +556,17 @@ export const SCENES: Record<IdDeScene, Jouer> = {
       await f.ajouter(B.base, "base", 25);
       if (n.faux > 0) await f.ajouter(n.faux, "mise", 60);
       if (n.faux < 0) await f.retirer(-n.faux, 60);
-      x.ecart.textContent = `écart ${B.base + B.juste + n.juste - (B.base + n.faux)}`;
+      x.ecart.textContent = S.ecart(B.base + B.juste + n.juste - (B.base + n.faux));
       await attendre(200);
     }
     g.regarder(paires[4].p);
     g.reagir("😬", "emote-panique");
     await g.dire(
-      `Ça descend <b>bien plus vite que ça ne monte</b> : +1 par cran quand c'est juste, jusqu'à <span class="r">${m.signe(B.niveaux[4].faux)}</span> quand c'est faux.`,
+      S.descend(m.signe(B.niveaux[4].faux)),
     );
     await g.aller(g.pres(paires[0].p, "haut", 0, -6));
     g.regarder(paires[4].p);
-    await g.dire(`Alors, quel niveau choisir ? <b>Ça dépend de combien tu y crois.</b> Le chiffre en bas : ce qu'il rapporte en moyenne.`);
+    await g.dire(S.quelNiveau);
 
     c.classList.remove("tt-attend");
     const entree = c.querySelector("input")!;
@@ -597,12 +576,12 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     let vagues = 0;
     const maj = (bouger: boolean) => {
       const p = Number(entree.value) / 100;
-      pv.textContent = `${Math.round(p * 100)} %`;
+      pv.textContent = S.pourcent(Math.round(p * 100));
       let meilleur = 0;
       let best = -1;
       paires.forEach((x, i) => {
         const ev = p * (B.base + B.juste + x.n.juste) + (1 - p) * (B.base + x.n.faux);
-        x.moy.textContent = `≈ ${ev.toFixed(1).replace(".", ",")}`;
+        x.moy.textContent = `≈ ${T.decimal(ev)}`;
         if (ev > best + 1e-9) {
           best = ev;
           meilleur = i;
@@ -620,7 +599,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
           meilleurAvant = meilleur;
           if (meilleur === 4) g.reagir("🎯", "emote-fete");
           else if (meilleur === 0) g.reagir("🎲", "emote-pense");
-          await g.dire(`À ${Math.round(p * 100)} %, le bon niveau : <b>${n.emoji} ${n.label}</b>. Environ ${best.toFixed(1).replace(".", ",")} points.`, {
+          await g.dire(S.bonNiveau(Math.round(p * 100), n.emoji, n.label, T.decimal(best)), {
             lire: 0.5,
           });
         } catch (ev) {
@@ -636,12 +615,13 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     g.regarder(c);
     g.reagir("🤔", "emote-pense");
     await g.dire(
-      `<b>À toi :</b> dis à quel point tu y crois. Je te montre le niveau qui rapporte le plus. Sous une chance sur deux : ${B.niveaux[0].emoji}. Au-delà de trois sur quatre : ${B.niveaux[4].emoji}.`,
+      S.aToi(B.niveaux[0].emoji, B.niveaux[4].emoji),
     );
   },
 
   series: async (m) => {
-    const { guide: g, bareme: B, h, attendre, son } = m;
+    const { guide: g, bareme: B, h, attendre, son, t: T } = m;
+    const S = T.series;
     const col = h("div", "tt-colonne");
     m.scene.append(col);
     const s = h("div", "tt-serie");
@@ -651,7 +631,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     const issues = [true, true, true, true, true, true, false];
     const manches = issues.map((_, i) => {
       const mc = h("div", "tt-manche");
-      const carte = h("div", "tt-carte", `<span>Q${i + 1}</span>`);
+      const carte = h("div", "tt-carte", `<span>${S.carte(i + 1)}</span>`);
       const fl = h("div", "tt-flamme", "");
       const pile = h("div", "tt-mini-pile tt-pot-verre");
       mc.append(fl, carte, pile);
@@ -659,7 +639,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
       return { carte, fl, pile };
     });
     await g.aller(g.pres(s, "gauche", -4, -40));
-    await g.dire("Enchaîne les bonnes réponses : <b>la série paie à partir de la deuxième</b>. Regarde !");
+    await g.dire(S.intro);
     let combo = 0;
     for (let i = 0; i < issues.length; i++) {
       const { carte, fl, pile } = manches[i];
@@ -670,7 +650,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
         carte.classList.add("tt-ok");
         carte.innerHTML = "<span>✓</span>";
         const b = B.bonusDeSerie(combo);
-        fl.textContent = b ? `🔥 +${b}` : "🔥 ×1";
+        fl.textContent = S.flamme(b);
         fl.classList.add("tt-vit");
         if (b) son.flamme();
         else son.tampon();
@@ -678,18 +658,18 @@ export const SCENES: Record<IdDeScene, Jouer> = {
           pile.append(m.bloc(b, "serie"));
           son.jeton();
         }
-        if (combo === 1) await g.dire("Une : rien encore.", { lire: 0.5 });
-        if (combo === 2) await g.dire(`Deux d'affilée : <span class="v">+${B.bonusDeSerie(2)}</span> !`, { lire: 0.5 });
+        if (combo === 1) await g.dire(S.une, { lire: 0.5 });
+        if (combo === 2) await g.dire(S.deux(B.bonusDeSerie(2)), { lire: 0.5 });
         if (combo === 3) {
           g.reagir("🔥", "emote-fete");
-          await g.dire(`Trois : +${B.bonusDeSerie(3)}. Ça chauffe !`, { lire: 0.5 });
+          await g.dire(S.trois(B.bonusDeSerie(3)), { lire: 0.5 });
         }
         if (B.bonusDeSerie(combo) === B.serieMax && B.bonusDeSerie(combo - 1) < B.serieMax) {
-          plaf.textContent = `Plafond : +${B.serieMax}`;
+          plaf.textContent = S.plafond(B.serieMax);
           g.reagir("😎", "emote-frime");
-          await g.dire(`+${B.serieMax}, et <b>ça s'arrête là</b> : c'est le plafond.`, { lire: 0.7 });
+          await g.dire(S.plafondAtteint(B.serieMax), { lire: 0.7 });
         } else if (B.bonusDeSerie(combo - 1) === B.serieMax)
-          await g.dire(`Toujours +${B.serieMax}. Une longue série ne décide pas seule de la partie.`, { lire: 0.8 });
+          await g.dire(S.toujours(B.serieMax), { lire: 0.8 });
       } else {
         combo = 0;
         carte.classList.add("tt-ko");
@@ -699,21 +679,22 @@ export const SCENES: Record<IdDeScene, Jouer> = {
         son.perte();
         manches.forEach((x) => x.fl.classList.add("tt-eteinte"));
         g.reagir("😭", "emote-bas");
-        await g.dire(`Raté ! Une erreur, ou un silence, et <span class="r">la série repart de zéro</span>.`);
+        await g.dire(S.rate);
       }
     }
   },
 
   rapide: async (m) => {
-    const { guide: g, bareme: B, h, attendre, son } = m;
+    const { guide: g, bareme: B, h, attendre, son, t: T } = m;
+    const S = T.rapide;
     const piste = h("div", "tt-piste");
     m.scene.append(piste);
     piste.append(h("div", "tt-ligne"));
     const coureurs = [
-      { nom: "Léa", t: 0.9, ok: false, guide: false },
-      { nom: "Inès", t: 1.4, ok: true, guide: false },
-      { nom: "Tom", t: 2.1, ok: true, guide: false },
-      { nom: "Toi", t: 3.0, ok: true, guide: true },
+      { nom: S.lea, t: 0.9, ok: false, guide: false },
+      { nom: S.ines, t: 1.4, ok: true, guide: false },
+      { nom: S.tom, t: 2.1, ok: true, guide: false },
+      { nom: T.toi, t: 3.0, ok: true, guide: true },
     ];
     const lignes = coureurs.map((x) => {
       const co = h("div", "tt-couloir");
@@ -731,14 +712,14 @@ export const SCENES: Record<IdDeScene, Jouer> = {
       return { ...x, co, fig, tps };
     });
     const moi = lignes[3];
-    const secondes = (t: number) => `${t.toFixed(1).replace(".", ",")} s`;
+    const secondes = (t: number) => `${T.decimal(t)} s`;
     await g.aller(g.pres(piste, "gauche", -8, -150));
-    await g.dire("Tout le monde répond en même temps. Ce qui compte : <b>le moment où tu valides ta confiance</b>, pas ton premier clic.");
+    await g.dire(S.intro);
     g.taille(0.62);
     g.couloir = moi.co;
     const rc = m.boite(moi.co);
     await g.aller({ x: rc.l + 32, y: rc.b - 3 }, { libre: false });
-    await g.dire("Je cours avec les autres. C'est parti ?", { lire: 0.5 });
+    await g.dire(S.jeCours, { lire: 0.5 });
     g.fermer();
     const arrivee = (co: HTMLElement) => co.clientWidth - 70 - 30;
     lignes.forEach((x) => {
@@ -758,41 +739,42 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     moi.tps.textContent = secondes(moi.t);
     son.pas();
     await attendre(400);
-    await g.dire("Dernier… Puis la bonne réponse tombe :", { lire: 0.5 });
+    await g.dire(S.dernier, { lire: 0.5 });
     for (const x of lignes) {
-      x.co.append(h("span", x.ok ? "tt-verdict tt-ok" : "tt-verdict tt-ko", x.ok ? "✓ juste" : "✗ faux"));
+      x.co.append(h("span", x.ok ? "tt-verdict tt-ok" : "tt-verdict tt-ko", x.ok ? S.juste : S.faux));
       if (!x.ok) x.fig?.classList.add("tt-terne");
       son.tampon();
       await attendre(300);
     }
     g.regarder(lignes[0].co);
-    await g.dire(`Léa a validé la première… mais c'est faux. Rien.`, { lire: 0.7 });
+    await g.dire(S.leaFaux, { lire: 0.7 });
     const ines = lignes[1];
     ines.co.querySelector(".tt-verdict")?.remove();
-    ines.co.append(h("span", "tt-verdict tt-vif", `⚡ la plus vive · +${B.vite}`));
+    ines.co.append(h("span", "tt-verdict tt-vif", S.plusVive(B.vite)));
     ines.fig?.classList.add("tt-gagne");
     son.vif();
     g.regarder(ines.co);
     g.reagir("👏", "emote-salue");
-    await g.dire(`<b>Parmi les bonnes réponses, la plus vive gagne +${B.vite}</b>. Bravo Inès !`);
+    await g.dire(S.bravo(B.vite));
     g.taille(1);
     g.couloir = null;
     await g.aller(g.pres(piste, "droite", 30, -60));
-    await g.dire(`Il faut <b>au moins deux bonnes réponses</b>, et une seule plus vive. À égalité parfaite, personne ne l'a.`);
+    await g.dire(S.regle);
   },
 
   temps: async (m) => {
-    const { guide: g, bareme: B, h, attendre, son } = m;
+    const { guide: g, bareme: B, h, attendre, son, t: T } = m;
+    const S = T.temps;
     const col = h("div", "tt-colonne");
     m.scene.append(col);
     const chrono = h("div", "tt-chrono", "<i></i>");
-    const clib = h("div", "tt-chrono-lib", "10 s");
+    const clib = h("div", "tt-chrono-lib", T.secondes(10));
     const zone = h("div", "tt-question");
     zone.append(chrono, clib);
     col.append(zone);
-    const q = m.carteQuestion(zone, "Combien de pattes a une araignée ?", ["6", "8", "10", "12"]);
+    const q = m.carteQuestion(zone, S.enonce, S.choix);
     const r = m.rangeeDeNiveaux(zone);
-    const sc = h("div", "tt-score", `<div class="tt-score-lib">Ton score</div><div class="tt-score-n">30</div><div class="tt-dents"></div>`);
+    const sc = h("div", "tt-score", `<div class="tt-score-lib">${S.tonScore}</div><div class="tt-score-n">30</div><div class="tt-dents"></div>`);
     m.scene.append(sc);
     const $n = sc.querySelector<HTMLElement>(".tt-score-n")!;
     const $dents = sc.querySelector<HTMLElement>(".tt-dents")!;
@@ -817,7 +799,7 @@ export const SCENES: Record<IdDeScene, Jouer> = {
 
     await g.aller(g.pres(zone, "gauche", -8));
     g.regarder(chrono);
-    await g.dire("Le chrono tourne. Il court <b>jusqu'à ce que tu donnes ta confiance</b>.", { lire: 0.7 });
+    await g.dire(S.chrono, { lire: 0.7 });
     const bar = chrono.querySelector("i")!;
     bar.style.transitionDuration = `${3.2 * m.VITESSE}s`;
     bar.style.width = "0%";
@@ -828,45 +810,45 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     g.reagir("🤔", "emote-pense");
     for (let s = 9; s >= 0; s--) {
       await attendre(250);
-      clib.textContent = `${s} s`;
+      clib.textContent = T.secondes(s);
     }
     chrono.classList.add("tt-fini");
     clib.classList.add("tt-alerte");
-    clib.textContent = "Temps écoulé !";
+    clib.textContent = S.ecoule;
     g.reagir("😱", "emote-panique");
     await g.aller(g.pres(sc, "droite", 0, -60));
     g.regarder($n);
-    await g.dire(`J'ai choisi « 8 », mais pas encore donné ma confiance ! La question reste ouverte… et <span class="r">le temps mord mon score</span>.`, {
+    await g.dire(S.pasEncore, {
       lire: 0.8,
     });
     let ecoule = 0;
     let deja = 0;
     for (let k = 1; k <= 6; k++) {
       ecoule = k * B.tic;
-      clib.textContent = `+${ecoule} s de retard`;
+      clib.textContent = S.retard(ecoule);
       const cout = B.saignee(ecoule) - deja;
       deja = B.saignee(ecoule);
-      mordre(cout, `${ecoule} s`);
-      if (k === 3) await g.dire(`Toutes les ${B.tic} secondes, une morsure…`, { lire: 0.5 });
-      else if (k === 4) await g.dire(`…de plus en plus fort !`, { lire: 0.4 });
+      mordre(cout, T.secondes(ecoule));
+      if (k === 3) await g.dire(S.morsure(B.tic), { lire: 0.5 });
+      else if (k === 4) await g.dire(S.plusFort, { lire: 0.4 });
       else await attendre(850);
     }
     await g.sur(r.boutons[3], () => r.choisir(3));
-    clib.textContent = "Confiance donnée ✓";
+    clib.textContent = S.donnee;
     clib.classList.remove("tt-alerte");
     g.reagir("😮‍💨", "emote-bas");
-    await g.dire(`Ouf, je donne ma confiance : ça s'arrête. ${ecoule} s de retard m'ont coûté <span class="r">${deja} points</span>.`);
+    await g.dire(S.ouf(ecoule, deja));
     await g.aller(g.pres(sc, "droite", 0, -60));
 
     zone.classList.add("tt-silence");
     q.tuiles[1].classList.remove("tt-choisie");
     r.choisir(-1);
-    zone.querySelector(".tt-enonce")!.textContent = "… tu ne réponds pas.";
+    zone.querySelector(".tt-enonce")!.textContent = S.pasDeReponse;
     $dents.replaceChildren();
-    clib.textContent = "Pas de réponse";
+    clib.textContent = S.silence;
     clib.classList.add("tt-alerte");
     g.regarder(zone);
-    await g.dire(`Et si tu ne réponds pas du tout ? <span class="r">0 point</span>, pas même la base…`);
+    await g.dire(S.zero);
     deja = 0;
     g.reagir("🙈", "emote-bas");
     for (let k = 1; score > 0 && k * B.tic <= B.grace; k++) {
@@ -877,41 +859,33 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     }
     g.regarder($n);
     await g.dire(
-      `…et le temps mord jusqu'à <b>${B.saignee(B.grace)} points</b>. Jamais sous zéro, mais quand même : <b>répondre faux vaut mieux que se taire</b>.`,
+      S.jusqua(B.saignee(B.grace)),
     );
   },
 
   addition: async (m) => {
-    const { guide: g, bareme: B, h, attendre, son } = m;
+    const { guide: g, bareme: B, h, attendre, son, t: T } = m;
+    const S = T.addition;
     const yeux = B.niveaux[4];
     const col = h("div", "tt-colonne");
     m.scene.append(col);
     const add = h("div", "tt-addition");
     col.append(add);
-    const p = m.pot(m.scene, { nom: "Mes points", ticket: false });
+    const p = m.pot(m.scene, { nom: S.mesPoints, ticket: false });
     const maxi = B.base + B.juste + yeux.juste + B.serieMax + B.vite;
     const regles = h("div", "tt-regles tt-attend");
-    (
-      [
-        ["Répondre", `+${B.base}, juste ou faux`],
-        ["Avoir juste", `+${B.juste}`],
-        ["Ta confiance", `de ${m.signe(yeux.faux)} à ${m.signe(yeux.juste)} : se tromper les yeux fermés coûte cher`],
-        ["La série", `+1 dès la 2ᵉ, jusqu'à +${B.serieMax}`],
-        ["La plus vive", `+${B.vite}, parmi les bonnes réponses`],
-        ["Le temps", `après le chrono, il mord ton score`],
-      ] as const
-    ).forEach(([b, s], i) => {
+    S.regles(B.base, B.juste, m.signe(yeux.faux), m.signe(yeux.juste), B.serieMax, B.vite).forEach(([b, s], i) => {
       const elt = h("div", "tt-regle", `<b>${b}</b><span>${s}</span>`);
       elt.style.animationDelay = `${i * 0.08}s`;
       regles.append(elt);
     });
     m.scene.append(regles);
     const termes = [
-      { n: B.base, l: "la base", s: "base" },
-      { n: B.juste, l: "juste", s: "juste" },
+      { n: B.base, l: S.termes.base, s: "base" },
+      { n: B.juste, l: S.termes.juste, s: "juste" },
       { n: yeux.juste, l: `${yeux.emoji} ${yeux.label.toLowerCase()}`, s: "mise" },
-      { n: B.bonusDeSerie(3), l: "🔥 3ᵉ d'affilée", s: "serie" },
-      { n: B.vite, l: "⚡ la plus vive", s: "vite" },
+      { n: B.bonusDeSerie(3), l: S.termes.serie, s: "serie" },
+      { n: B.vite, l: S.termes.vite, s: "vite" },
     ] as const;
     g.regarder(p.verre);
     const morceaux: [HTMLElement | null, HTMLElement, (typeof termes)[number]][] = [];
@@ -924,10 +898,10 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     });
     const total = termes.reduce((a, t) => a + t.n, 0);
     const egal = h("span", "tt-signe tt-attend", "=");
-    const tot = h("div", "tt-terme tt-total tt-attend", `<b>${total}</b><small>points</small>`);
+    const tot = h("div", "tt-terme tt-total tt-attend", `<b>${total}</b><small>${S.termes.points}</small>`);
     add.append(egal, tot);
     await g.aller(g.pres(add, "gauche", -10, 40));
-    await g.dire(`On met tout ensemble ! Ma question : juste, avec ${yeux.emoji} en confiance, troisième d'affilée, et la plus vive.`);
+    await g.dire(S.tout(yeux.emoji));
     for (const [sg, terme, t] of morceaux) {
       sg?.classList.remove("tt-attend");
       terme.classList.remove("tt-attend");
@@ -941,9 +915,9 @@ export const SCENES: Record<IdDeScene, Jouer> = {
     son.fanfare();
     g.grains("var(--candy-gold)", 22);
     g.reagir("🎉", "emote-fete");
-    await g.dire(`<b>${total} points</b> sur une seule question ! Au projecteur, chaque question rejoue son addition.`);
+    await g.dire(S.total(total));
     regles.classList.remove("tt-attend");
     await g.aller(g.pres(p.el, "droite", 6));
-    await g.dire(`Le plus qu'une question puisse rapporter : <b>${maxi}</b>. Le moins : <span class="r">0</span>, avec ${yeux.emoji} sur une fausse réponse.`);
+    await g.dire(S.maxi(maxi, yeux.emoji));
   },
 };

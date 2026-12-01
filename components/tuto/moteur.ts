@@ -6,6 +6,7 @@ import { decalageDeVie, figureTiree, type Figure } from "@/lib/figure/figure";
 import { svgDeFigure } from "@/lib/figure/dessin";
 import { readFxEnabled, readFxVolume } from "@/lib/settings";
 import { creerHorloge } from "@/lib/tuto/horloge";
+import type { Dictionnaire } from "@/lib/i18n/fr";
 import type { BaremeDuTuto } from "@/lib/tuto/parcours";
 
 /**
@@ -164,6 +165,9 @@ export const son = {
 
 /* ---------- Le moteur ---------- */
 
+/** Les phrases du tuto, telles que le dictionnaire les donne. */
+export type Histoire = Dictionnaire["multi"]["tuto"]["histoire"];
+
 export interface OptionsDuMoteur {
   scene: HTMLElement;
   /** La région `aria-live` où chaque bulle est recopiée pour les lecteurs d'écran. */
@@ -172,13 +176,15 @@ export interface OptionsDuMoteur {
   /** Le nom de qui lit, pour le décalage de sa figure vivante. */
   nom: string;
   bareme: BaremeDuTuto;
+  /** Le récit, dans la langue de qui lit (`multi.tuto.histoire`). */
+  textes: Histoire;
   /** L'échelle à laquelle la scène est montrée (1 : telle quelle). Lue à chaque mesure : la fenêtre peut changer. */
   echelle?: () => number;
 }
 
 export type Moteur = ReturnType<typeof creerMoteur>;
 
-export function creerMoteur({ scene, lu, figure, nom, bareme, echelle = () => 1 }: OptionsDuMoteur) {
+export function creerMoteur({ scene, lu, figure, nom, bareme, textes: t, echelle = () => 1 }: OptionsDuMoteur) {
   const VITESSE = mouvementReduit() ? 0.02 : 1;
   let tour = 0;
   let nFig = 0;
@@ -248,7 +254,7 @@ export function creerMoteur({ scene, lu, figure, nom, bareme, echelle = () => 1 
   el.innerHTML = `<div class="tt-ombre-sol"></div><div class="tt-corps"><div class="tt-fig-guide"></div></div>`;
   const corps = el.querySelector<HTMLElement>(".tt-corps")!;
   const figEl = el.querySelector<HTMLElement>(".tt-fig-guide")!;
-  figEl.innerHTML = svgFigure(figure, "Ton avatar");
+  figEl.innerHTML = svgFigure(figure, t.tonAvatar);
   el.style.setProperty("--vie-decalage", vie(nom));
   const bulle = h("div", "tt-bulle");
   bulle.setAttribute("aria-hidden", "true");
@@ -927,6 +933,8 @@ export function creerMoteur({ scene, lu, figure, nom, bareme, echelle = () => 1 
     scene,
     guide: g,
     bareme,
+    /** Le récit : voir `Histoire`. */
+    t,
     attendre,
     h,
     son,

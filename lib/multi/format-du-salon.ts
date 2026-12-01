@@ -21,7 +21,8 @@ export type FormatDuSalon = "rapide" | number;
 
 export type Changement = { ou: string } | { refus: string };
 
-const REFUS_ASSIS = "Quelqu'un a déjà rejoint : le format ne change plus, il ferait fermer son salon.";
+/** Les refus sont des codes : l'écran les met en phrase, dans sa langue (components/multi/multi-play.tsx). */
+const REFUS_ASSIS = "deja-rejoint";
 
 /** Personne d'autre que l'hôte et ses bots : le salon peut encore changer de table. */
 export function seulAvecSesBots(joueurs: readonly { username: string }[], hote: string): boolean {
@@ -43,7 +44,7 @@ export async function changerDeFormat(
 
   if (depuis.genre === "match") {
     const lu = await matchPourJoueur(db, depuis.id, username);
-    if (!lu || lu.match.status !== "waiting" || lu.match.hostUsername !== username) return { refus: "Ce salon n'attend plus." };
+    if (!lu || lu.match.status !== "waiting" || lu.match.hostUsername !== username) return { refus: "salon-ferme" };
     if (format !== "rapide") {
       await modifierReglagesMatch(depuis.id, username, { maxRounds: format });
       return { ou: `/multi/match/${depuis.id}` };
@@ -60,7 +61,7 @@ export async function changerDeFormat(
   }
 
   const lue = await partiePourJoueur(db, depuis.id, username);
-  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return { refus: "Ce salon n'attend plus." };
+  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return { refus: "salon-ferme" };
   if (format === "rapide") return { ou: `/multi/${depuis.id}` };
   if (!seulAvecSesBots(lue.joueurs, username)) return { refus: REFUS_ASSIS };
   const theme = lue.partie.theme;

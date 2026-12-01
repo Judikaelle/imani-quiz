@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { useEffect, useRef } from "react";
 import { Figure } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
@@ -8,7 +9,6 @@ import { LA_SUITE_MS, MONTEE_DE_LA_PREMIERE_MS, type Podium, VICTOIRE_MS } from 
 /** Or, argent, bronze : la couleur de chaque marche, selon sa hauteur. */
 const TEINTES = { 1: "var(--candy-gold)", 2: "#d5d0e6", 3: "#d9a066" } as const;
 const HAUTEURS = { 1: "h-44", 2: "h-32", 3: "h-24" } as const;
-const rangEcrit = (r: number) => (r === 1 ? "1ʳᵉ" : `${r}ᵉ`);
 
 /**
  * Le podium de la finale, à la place des tuiles et du classement, une fois la
@@ -34,6 +34,7 @@ export function PodiumDeLaFinale({
 }) {
   // Les confettis, une fois, quand la première marche monte — et pas pour une
   // page rechargée longtemps après.
+  const pd = useT().multi.podium;
   const tire = useRef(false);
   const premiere = t >= MONTEE_DE_LA_PREMIERE_MS;
   useEffect(() => {
@@ -55,16 +56,16 @@ export function PodiumDeLaFinale({
   return (
     <div className="flex flex-col gap-4">
     <section
-      aria-label="Classement final"
+      aria-label={pd.titre}
       data-podium=""
       className="duel-rise candy-card relative flex flex-col items-center overflow-hidden px-6 pt-8"
       style={{ background: "radial-gradient(90% 80% at 50% 30%, color-mix(in srgb, var(--candy-magic) 30%, var(--card)) 0%, var(--card) 75%)" }}
     >
       <p className="text-center text-5xl leading-none" style={{ fontFamily: "var(--font-display)" }}>
-        Classement final
+        {pd.titre}
       </p>
       <ol
-        aria-label="Les places suivantes"
+        aria-label={pd.suivantes}
         className="mt-4 flex min-h-7 flex-wrap justify-center gap-2 transition-opacity duration-300"
         style={{ opacity: t >= LA_SUITE_MS ? 1 : 0 }}
       >
@@ -77,14 +78,14 @@ export function PodiumDeLaFinale({
               opacity: partis.includes(l.username) ? 0.55 : undefined,
             }}
           >
-            <span className="font-mono text-xs text-muted-foreground">{rangEcrit(l.rang)}</span>
+            <span className="font-mono text-xs text-muted-foreground">{pd.rang(l.rang)}</span>
             {playerName(l.username)}
             <span className="font-mono text-xs font-black">{l.points}</span>
           </li>
         ))}
       </ol>
 
-      <ol className="mt-10 flex w-full items-end justify-center gap-3 sm:gap-5" aria-label="Le podium">
+      <ol className="mt-10 flex w-full items-end justify-center gap-3 sm:gap-5" aria-label={pd.podium}>
         {podium.marches.map((m) => {
           const montee = t >= m.monte;
           const victoire = podium.vainqueurs.includes(m.username) && t >= VICTOIRE_MS;
@@ -107,7 +108,7 @@ export function PodiumDeLaFinale({
                     className="multi-gommette whitespace-nowrap rounded-full px-4 py-1 text-sm font-black uppercase tracking-[0.14em]"
                     style={{ background: "var(--candy-gold)", color: "var(--candy-ink)", transform: "rotate(-4deg)" }}
                   >
-                    👑 Victoire
+                    {pd.victoire}
                   </span>
                 )}
               </span>
@@ -122,7 +123,7 @@ export function PodiumDeLaFinale({
                 <span className="text-5xl leading-none" style={{ fontFamily: "var(--font-display)" }}>
                   {m.rang}
                 </span>
-                <span className="font-mono text-sm font-black">{m.points} pts</span>
+                <span className="font-mono text-sm font-black">{pd.pts(m.points)}</span>
               </span>
             </li>
           );

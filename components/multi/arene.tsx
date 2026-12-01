@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, memo, useEffect, useMemo, useRef } from "react";
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { Autocollant, Creneau, emojiDe, libelleDe, tuilesDe } from "@/components/multi/reveal-pieces";
 import { BulleSi, etatDeLaTuile } from "@/components/multi/trappes";
@@ -36,6 +37,7 @@ import type { LigneDeRecap } from "@/lib/multi/etat";
 import type { Frise, Histoire, Vedette } from "@/lib/multi/reveal";
 import { CHUTE_PAR_FIGURE_MS, VEDETTE_EN_PLACE_MS } from "@/lib/multi/reveal";
 import type { Trappes } from "@/lib/multi/trappes";
+import type { Langue } from "@/lib/i18n/langues";
 import { mouvementReduit } from "@/lib/a11y/mouvement";
 
 /**
@@ -111,6 +113,10 @@ export function SceneArene({
    */
   course?: { bataille: Bataille; debut: number; eclair: Vedette | null; fete: Fete } | null;
 }) {
+  const tr = useT();
+  const tm = tr.multi;
+  const m = tm.arene;
+  const langue = useLangue();
   const tuiles = useMemo(() => tuilesDe(ligne), [ligne]);
   const bataille = course?.bataille ?? null;
   const debutDeLaCourse = course?.debut ?? null;
@@ -143,7 +149,7 @@ export function SceneArene({
   useEffect(() => {
     const el = racine.current;
     if (!el) return;
-    const peintre = peintreDe(el, plan);
+    const peintre = peintreDe(el, plan, langue);
     if (mouvementReduit()) {
       // Sous mouvement réduit, pas d'interpolation : la salle suit le battement de l'horloge.
       let dernier = -1;
@@ -162,7 +168,7 @@ export function SceneArene({
     };
     image = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(image);
-  }, [plan]);
+  }, [plan, langue]);
 
   return (
     <div
@@ -195,7 +201,7 @@ export function SceneArene({
                     <path d={`M${a.x.toFixed(1)},${a.y.toFixed(1)} L${b.x.toFixed(1)},${b.y.toFixed(1)}`} className="arene-graduation" />
                     {g.chiffre && (
                       <text x={c.x.toFixed(1)} y={(c.y + 8).toFixed(1)} className="arene-graduation__chiffre">
-                        {g.s} s
+                        {m.secondes(g.s)}
                       </text>
                     )}
                   </Fragment>
@@ -233,7 +239,7 @@ export function SceneArene({
                 <div className="trappe-trou" />
                 <div className="trappe-vantail trappe-vantail--g" />
                 <div className="trappe-vantail trappe-vantail--d" />
-                <span className="trappe-clac candy-title">Clac !</span>
+                <span className="trappe-clac candy-title">{m.clac}</span>
               </div>
               <span className="arene-tuile__texte" title={t.texte}>
                 {t.texte}
@@ -294,7 +300,7 @@ export function SceneArene({
                 {moi && <span className="arene-halo" aria-hidden="true" />}
                 <FigureDeLArene avatar={avatarDe(f.username)} joueur={f.username} />
                 <span className="arene-zz" data-arene-zz="" aria-hidden="true">
-                  zZ
+                  {m.zz}
                 </span>
               </div>
               <div
@@ -304,10 +310,10 @@ export function SceneArene({
               >
                 <span>
                   {playerName(f.username)}
-                  {moi && " (toi)"}
-                  {f.parti && " (a quitté)"}
+                  {moi && m.toi}
+                  {f.parti && m.aQuitte}
                 </span>
-                {r && <span title={libelleDe(r.confidence)}>{emojiDe(r.confidence)}</span>}
+                {r && <span title={libelleDe(r.confidence, tr.commun.certitudes, tm.reveal.sansCertitude)}>{emojiDe(r.confidence)}</span>}
               </div>
             </Fragment>
           );
@@ -337,20 +343,20 @@ export function SceneArene({
               data-arene-horloge=""
               style={{ left: U(horlogeIci.x), top: U(horlogeIci.y), transform: `translate(-50%, -50%) scale(${horlogeIci.s})` }}
             >
-              <span data-arene-chrono="">0,00 s</span>
-              <small data-arene-ralenti="">Photo-finish</small>
+              <span data-arene-chrono="">{m.chronoZero}</span>
+              <small data-arene-ralenti="">{m.photoFinish}</small>
             </div>
             {C.b.couloirs.map((u) => (
               <Fragment key={u}>
                 <span className="arene-drapeau" data-arene-drapeau={u} title={playerName(u)}>
-                  {auCentieme(C.b.temps[u])}
+                  {auCentieme(C.b.temps[u], langue)}
                 </span>
                 <span
                   className={`arene-medaille ${C.rangs[u] < 3 ? METAUX[C.rangs[u]] : "arene-medaille--simple"}`}
                   data-arene-medaille={u}
                   aria-hidden="true"
                 >
-                  <b>{C.rangs[u] < 3 ? C.rangs[u] + 1 : `${C.rangs[u] + 1}ᵉ`}</b>
+                  <b>{C.rangs[u] < 3 ? C.rangs[u] + 1 : m.rangOrdinal(C.rangs[u] + 1)}</b>
                 </span>
               </Fragment>
             ))}
@@ -369,7 +375,7 @@ export function SceneArene({
               </span>
             )}
             <p className="sr-only" aria-live="polite" data-bataille-verdict="">
-              {jouee ? verdictDe(C.b, username) : ""}
+              {jouee ? verdictDe(C.b, username, tm.bataille.verdict, langue) : ""}
             </p>
           </>
         )}
@@ -394,7 +400,7 @@ export function SceneArene({
  * puis seuls changent leurs styles. Pur côté calcul — tout vient de
  * lib/multi/arene.ts.
  */
-function peintreDe(racine: HTMLElement, plan: PlanDArene): (t: number) => void {
+function peintreDe(racine: HTMLElement, plan: PlanDArene, langue: Langue): (t: number) => void {
   const un = (sel: string) => racine.querySelector<HTMLElement>(sel);
   const tous = (sel: string) => Array.from(racine.querySelectorAll<HTMLElement>(sel));
   const monde = un("[data-arene-monde]");
@@ -442,7 +448,7 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene): (t: number) => void {
     const course = courseA(plan, t);
     if (anneaux) anneaux.style.opacity = String(course.visible);
     if (horlogeDeCourse) horlogeDeCourse.style.opacity = String(course.visible);
-    const texte = auCentieme(course.horloge);
+    const texte = auCentieme(course.horloge, langue);
     if (chrono && texte !== dernierChrono) chrono.textContent = dernierChrono = texte;
     if (ralenti) ralenti.style.opacity = course.ralenti ? "1" : "0";
     if (podium) {

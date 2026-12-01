@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -26,7 +27,6 @@ import { LoadingScreen } from "@/components/ui/loading-screen";
 import { useFinDeChargement } from "@/components/ui/attente";
 import { playerName } from "@/lib/duel/display";
 import type { PartieMatchRoundInfo, PartieMatchState } from "@/lib/multi/match";
-import { playoffLabel } from "@/lib/multi/match-format";
 import { MATCH_ROUND_QUESTION_COUNTS } from "@/lib/duel/match-format";
 import { estBot } from "@/lib/multi/bots";
 import { garderReglagesDuMultijoueur, lireReglagesDuMultijoueur } from "@/lib/multi/derniers-reglages";
@@ -72,14 +72,16 @@ function MatchTracker({
   themeNames: Map<string, string>;
   revealedRounds: Set<number>;
 }) {
+  const t = useT();
+  const m = t.multi.match;
   const connues = manchesConnues(state.rounds, round, revealedRounds);
   const mesVictoires = connues.filter((r) => r.winner === username).length;
   const courante = state.rounds.find((r) => r.round === round);
-  const themeLabel = courante?.theme ? libelleDesMatieres(courante.theme, (s) => themeNames.get(s)) : "Culture générale";
+  const themeLabel = courante?.theme ? libelleDesMatieres(courante.theme, (s) => themeNames.get(s), t) : m.cultureGenerale;
 
   return (
     <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-center gap-3 px-10 pt-6 text-xs">
-      <span className="candy-panel px-3 py-1 font-black uppercase tracking-wide">{playoffLabel(state.maxRounds)}</span>
+      <span className="candy-panel px-3 py-1 font-black uppercase tracking-wide">{m.playoffs(state.maxRounds)}</span>
       <div className="flex items-center gap-1.5">
         {state.rounds.map((r) => {
           const connue = connues.includes(r);
@@ -100,19 +102,20 @@ function MatchTracker({
           );
         })}
       </div>
-      <span className="font-black">Tes manches&nbsp;: {mesVictoires}</span>
-      <span className="text-muted-foreground">· Manche {round} · {themeLabel}</span>
+      <span className="font-black">{m.tesManches(mesVictoires)}</span>
+      <span className="text-muted-foreground">{m.mancheTheme(round, themeLabel)}</span>
     </div>
   );
 }
 
 function RoundBadge({ outcome, mesVictoires }: { outcome: "win" | "loss" | "draw"; mesVictoires: number }) {
+  const m = useT().multi.match;
   const tone = outcome === "win" ? "var(--candy-win)" : outcome === "loss" ? "var(--candy-lose)" : "var(--candy-gold)";
-  const label = outcome === "win" ? "🏆 Manche gagnée" : outcome === "loss" ? "😔 Manche perdue" : "🙌 Manche partagée";
+  const label = outcome === "win" ? m.gagnee : outcome === "loss" ? m.perdue : m.partagee;
   return (
     <span className="candy-panel inline-flex items-center gap-2 px-4 py-2 text-sm font-black" style={{ borderColor: tone, color: enTexte(tone) }}>
       {label}
-      <span className="text-muted-foreground">· Tes manches : {mesVictoires}</span>
+      <span className="text-muted-foreground">{m.tesMancheBadge(mesVictoires)}</span>
     </span>
   );
 }
@@ -129,11 +132,12 @@ function RoundIntro({
   playFx: (name: DuelSound, gain?: number) => void;
   onDone: () => void;
 }) {
+  const m = useT().multi.match;
   return (
     <div className="relative z-10 grid min-h-[60vh] place-items-center px-6 pb-16">
-      <Stinger title={`Manche ${round}`} subtitle={themeLabel} tone="var(--candy-magic)" joker={false} playFx={playFx} onTear={onDone} autoTearMs={1400} />
+      <Stinger title={m.manche(round)} subtitle={themeLabel} tone="var(--candy-magic)" joker={false} playFx={playFx} onTear={onDone} autoTearMs={1400} />
       <p className="absolute bottom-6 text-xs font-bold text-muted-foreground">
-        Clique la carte pour enchaîner — sinon elle part toute seule.
+        {m.cliqueLaCarte}
       </p>
     </div>
   );
@@ -157,6 +161,7 @@ function RoundIntro({
  * suivant.
  */
 function LancerLaSuite({ meneur, username, lancer }: { meneur: string | null; username: string; lancer: () => void }) {
+  const m = useT().multi.match;
   const [envoye, setEnvoye] = useState(false);
   const [repli, setRepli] = useState(false);
   useEffect(() => {
@@ -183,13 +188,13 @@ function LancerLaSuite({ meneur, username, lancer }: { meneur: string | null; us
     </button>
   );
 
-  if (meneur === username) return bouton("Manche suivante ▶");
+  if (meneur === username) return bouton(m.mancheSuivante);
   return (
     <div className="flex flex-col items-center">
       <p className="mt-8 text-sm text-muted-foreground">
-        {meneur ? `${playerName(meneur)} lance la manche suivante…` : "Préparation de la manche suivante…"}
+        {meneur ? m.lanceLaSuivante(playerName(meneur)) : m.preparationSuivante}
       </p>
-      {repli && bouton("Lancer sans attendre ▶")}
+      {repli && bouton(m.lancerSansAttendre)}
     </div>
   );
 }
@@ -207,6 +212,8 @@ export function MultiMatchPlay({
   themes?: ThemeWithCount[];
 }) {
   const router = useRouter();
+  const t = useT();
+  const m = t.multi.match;
   /** Un refus du salon à dire — un format qui ne peut plus changer. */
   const [refusDuSalon, setRefusDuSalon] = useState<string | null>(null);
   // Le programme tel que l'hôte l'avait réglé : le match ne garde que les
@@ -256,7 +263,7 @@ export function MultiMatchPlay({
 
   // Le match entier : c'est lui qu'on quitte, pas la manche à l'écran.
   const restantsSiJePars = (state?.joueurs ?? []).filter((j) => !j.abandonne && j.username !== username).map((j) => j.username);
-  const depart = state ? consequenceDuDepart(state.status, state.hostUsername === username, restantsSiJePars) : null;
+  const depart = state ? consequenceDuDepart(state.status, state.hostUsername === username, restantsSiJePars, "classique", t.multi.depart) : null;
   useEffect(() => {
     setPartieEnCours(statutEnJeu(state?.status), depart);
     return () => setPartieEnCours(false);
@@ -278,9 +285,9 @@ export function MultiMatchPlay({
   if (state.status === "abandoned") {
     return enveloppe(
       <div className="mx-auto max-w-md px-6 py-16 text-center">
-        <p className="mb-4 text-sm text-muted-foreground">Ces Playoffs se sont arrêtés.</p>
+        <p className="mb-4 text-sm text-muted-foreground">{m.arretes}</p>
         <Link href="/multi/match" transitionTypes={[NAV_BACK]} className="text-sm underline">
-          Nouveaux Playoffs
+          {m.nouveaux}
         </Link>
       </div>,
     );
@@ -289,9 +296,9 @@ export function MultiMatchPlay({
   if (state.status === "waiting") {
     return enveloppe(
       <SalonDePartie
-        surtitre="Salon des Playoffs"
-        titre={playoffLabel(state.maxRounds)}
-        accroche="Plusieurs manches, de deux à huit — la même table du début à la fin."
+        surtitre={m.salon}
+        titre={m.playoffs(state.maxRounds)}
+        accroche={m.accroche}
         teinte={COULEURS_DES_MODES.multi.teinte}
         teinteDesPlaces="var(--candy-magic)"
         tuiles={[
@@ -299,17 +306,17 @@ export function MultiMatchPlay({
             setRefusDuSalon(null);
             garderReglagesDuMultijoueur({ format: f === "rapide" ? "rapide" : Number(f) });
             const change = await changerDeFormatAction({ genre: "match", id: matchId }, f === "rapide" ? "rapide" : Number(f));
-            if ("refus" in change) setRefusDuSalon(change.refus);
+            if ("refus" in change) setRefusDuSalon(t.multi.partie.refusDeFormat[change.refus] ?? change.refus);
             else if (change.ou.endsWith(matchId)) await poll();
             else router.replace(change.ou);
           }),
           {
             cle: "questions",
-            nom: "Questions",
-            etiquette: "Questions par manche",
+            nom: t.multi.partie.questions,
+            etiquette: m.questionsParManche,
             options: MATCH_ROUND_QUESTION_COUNTS,
             valeur: state.roundQuestions,
-            note: "par manche",
+            note: m.parManche,
             regler: (v) => {
               garderReglagesDuMultijoueur({ questionsParManche: Number(v) });
               return modifierReglagesMatchAction(matchId, { roundQuestions: Number(v) }).then(poll);
@@ -328,8 +335,8 @@ export function MultiMatchPlay({
           themes.length > 0
             ? {
                 resume: state.matieresMelangees
-                  ? "Toutes les matières, mêlées à chaque manche."
-                  : "Une matière par manche, gardée secrète jusqu'à sa manche.",
+                  ? m.toutesMelees
+                  : m.uneParManche,
                 editeur: (
                   <ProgrammeDesMatieres
                     themes={themes}
@@ -354,8 +361,8 @@ export function MultiMatchPlay({
         choisirFigure={(id) => envoyer(choisirAvatarMatchAction(matchId, id), "choisir sa figure")}
         playFx={playFx}
         lancement={{
-          libelle: "Lancer les Playoffs",
-          quoi: "les Playoffs",
+          libelle: m.lancer,
+          quoi: m.lesPlayoffs,
           teinte: "victoire",
           onLancer: () => envoyer(lancerPartieMatchAction(matchId), "lancer les Playoffs"),
         }}
@@ -374,7 +381,7 @@ export function MultiMatchPlay({
     return enveloppe(
       <>
         <MatchTracker state={state} username={username} round={state.activeRound} themeNames={themeNames} revealedRounds={revealedRounds} />
-        <div className="relative z-10 mx-auto max-w-lg px-6 py-10 text-center text-sm text-muted-foreground">Préparation de la manche…</div>
+        <div className="relative z-10 mx-auto max-w-lg px-6 py-10 text-center text-sm text-muted-foreground">{m.preparationManche}</div>
       </>,
     );
   }
@@ -397,7 +404,7 @@ export function MultiMatchPlay({
         className="candy-btn mt-8 px-6 py-3 text-base text-white"
         style={{ background: "var(--candy-gold)", borderColor: "var(--candy-win-deep)" }}
       >
-        Voir le résultat du match 🏆
+        {m.voirLeResultat}
       </button>
     ) : pied === "suite" ? (
       <LancerLaSuite
@@ -407,10 +414,10 @@ export function MultiMatchPlay({
         lancer={() => envoyer(lancerMancheSuivanteAction(matchId), "lancer la manche suivante")}
       />
     ) : (
-      <p className="mt-8 text-sm text-muted-foreground">On compte les points de la manche…</p>
+      <p className="mt-8 text-sm text-muted-foreground">{m.onCompte}</p>
     );
 
-  const roundThemeLabel = round.theme ? libelleDesMatieres(round.theme, (s) => themeNames.get(s)) : "Culture générale";
+  const roundThemeLabel = round.theme ? libelleDesMatieres(round.theme, (s) => themeNames.get(s), t) : m.cultureGenerale;
 
   return enveloppe(
     <>
@@ -451,6 +458,8 @@ function MultiMatchSummary({
   themeNames: Map<string, string>;
   playFx: (name: DuelSound, gain?: number) => void;
 }) {
+  const t = useT();
+  const m = t.multi.match;
   const vainqueurs = state.matchWinner ?? [];
   const jaiGagne = vainqueurs.length === 1 && vainqueurs[0] === username;
   const partage = vainqueurs.length > 1 && vainqueurs.includes(username);
@@ -483,7 +492,7 @@ function MultiMatchSummary({
     };
   }, [jaiGagne]);
 
-  const outcome = jaiGagne ? "Victoire du match !" : partage ? "Match partagé" : perdu ? "Défaite" : "Match nul";
+  const outcome = jaiGagne ? m.victoireDuMatch : partage ? m.matchPartage : perdu ? m.defaite : m.matchNul;
   // Classé par manches gagnées, sur le roster complet — y compris qui est parti en route.
   const classementDuMatch = [...state.joueurs]
     .map((j) => ({ ...j, victoires: state.wins[j.username] ?? 0 }))
@@ -492,20 +501,20 @@ function MultiMatchSummary({
   return (
     <div className="relative z-10 mx-auto w-full max-w-5xl px-10 py-10">
       <p className="duel-rise mb-2 text-center text-xs font-black uppercase tracking-widest text-muted-foreground">
-        {playoffLabel(state.maxRounds)}
+        {m.playoffs(state.maxRounds)}
       </p>
       <h1 className="ui-arrivee candy-title mb-1 text-center text-5xl sm:text-6xl" style={{ color: jaiGagne ? "var(--candy-win-texte)" : "var(--candy-p2)" }}>
         {outcome}
       </h1>
       <p className="duel-rise mb-8 text-center text-xs text-muted-foreground" style={{ animationDelay: "120ms" }}>
-        {manchesJouees} manche{manchesJouees > 1 ? "s" : ""} jouée{manchesJouees > 1 ? "s" : ""}
+        {m.manchesJouees(manchesJouees)}
       </p>
 
-      <table className="candy-card mb-8 w-full overflow-hidden text-sm" aria-label="Classement du match">
+      <table className="candy-card mb-8 w-full overflow-hidden text-sm" aria-label={m.classementDuMatch}>
         <thead>
           <tr className="text-left text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
-            <th className="px-4 py-3">Pseudo</th>
-            <th className="px-4 py-3 text-right">Manches gagnées</th>
+            <th className="px-4 py-3">{m.pseudo}</th>
+            <th className="px-4 py-3 text-right">{m.manchesGagnees}</th>
           </tr>
         </thead>
         <tbody>
@@ -518,7 +527,7 @@ function MultiMatchSummary({
             >
               <td className="px-4 py-2.5 font-bold">
                 {playerName(j.username)}
-                {j.abandonne && <span className="ml-2 text-xs text-muted-foreground">(a quitté)</span>}
+                {j.abandonne && <span className="ml-2 text-xs text-muted-foreground">{m.parti}</span>}
               </td>
               <td className="px-4 py-2.5 text-right font-mono font-black">{j.victoires}</td>
             </tr>
@@ -540,16 +549,16 @@ function MultiMatchSummary({
                   >
                     {r.round}
                   </span>
-                  <span className="truncate text-sm font-black">{r.theme ? libelleDesMatieres(r.theme, (s) => themeNames.get(s)) : "Culture générale"}</span>
+                  <span className="truncate text-sm font-black">{r.theme ? libelleDesMatieres(r.theme, (s) => themeNames.get(s), t) : m.cultureGenerale}</span>
                   <span className="ml-auto shrink-0 text-[calc(0.7rem*var(--echelle-texte,1))] font-black" style={{ color: filet }}>
-                    {r.status === "abandoned" ? "Abandonnée" : r.winner ? playerName(r.winner) : "Partagée"}
+                    {r.status === "abandoned" ? m.abandonnee : r.winner ? playerName(r.winner) : m.partageeCourt}
                   </span>
                 </div>
                 {r.classement && (
                   <ol className="flex flex-col gap-1 text-xs text-muted-foreground">
                     {r.classement.slice(0, 3).map((l) => (
                       <li key={l.username} className={l.username === username ? "font-black text-foreground" : undefined}>
-                        {l.rang}. {playerName(l.username)} — {l.points} pts
+                        {l.rang}. {playerName(l.username)} — {m.pts(l.points)}
                       </li>
                     ))}
                   </ol>
@@ -566,10 +575,10 @@ function MultiMatchSummary({
           className="candy-btn px-6 py-3 text-base text-white"
           style={{ background: "var(--candy-magic)", borderColor: "var(--candy-p1-deep)" }}
         >
-          Rejouer des Playoffs
+          {m.rejouer}
         </Link>
         <Link href="/" transitionTypes={[NAV_BACK]} className="candy-btn bg-card px-6 py-3 text-base">
-          Retour au menu
+          {m.retourMenu}
         </Link>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { fr } from "@/lib/i18n/fr";
 import type { Confidence } from "@/lib/quiz/confidence";
 import type { QuestionAuProjecteur } from "@/lib/multi/reveal";
 
@@ -153,18 +154,18 @@ function situationDeLaTable(coups: Coup[], n: number): Collant | null {
  * vitesse, deux places d'un coup, le meilleur score de la question — et
  * sinon, « Nouveau leader ».
  */
-export function raisonDe(M: Omit<Manche, "bascules">, q: number, h: number, v: number | null, nom: (u: string) => string): Raison {
+export function raisonDe(M: Omit<Manche, "bascules">, q: number, h: number, v: number | null, nom: (u: string) => string, mt: (typeof fr)["multi"]["recap"] = fr.multi.recap): Raison {
   const c = M.coups[q - 1];
   const justes = c.filter((x) => x.juste).length;
   const H = nom(M.joueurs[h]);
   const V = v !== null ? nom(M.joueurs[v]) : "";
-  if (c[h].juste && justes === 1 && M.n >= 3) return { collant: "Envers et contre tous", phrase: `${H} est la seule bonne réponse de la table.` };
-  if (v !== null && !c[v].juste && c[v].grosPari) return { collant: "Pari perdu", phrase: `${V} avait tout misé, et se trompe.` };
-  if (M.eclair[q - 1] === h) return { collant: "Éclair", phrase: `${H} a la plus vive des bonnes réponses.` };
+  if (c[h].juste && justes === 1 && M.n >= 3) return { collant: "Envers et contre tous", phrase: mt.seule(H) };
+  if (v !== null && !c[v].juste && c[v].grosPari) return { collant: "Pari perdu", phrase: mt.pariPerdu(V) };
+  if (M.eclair[q - 1] === h) return { collant: "Éclair", phrase: mt.eclair(H) };
   const gagnees = M.R[h][q - 1] - M.R[h][q];
-  if (gagnees >= 2) return { collant: "Remontada", phrase: `${H} gagne ${gagnees} places d'un coup.` };
-  if (c[h].pts === Math.max(...c.map((x) => x.pts))) return { collant: "Joli coup", phrase: `${H} marque le plus sur cette question (+${c[h].pts}).` };
-  return { collant: "Nouveau leader", phrase: v !== null ? `${H} passe devant ${V}.` : `${H} prend la tête.` };
+  if (gagnees >= 2) return { collant: "Remontada", phrase: mt.remontada(H, gagnees) };
+  if (c[h].pts === Math.max(...c.map((x) => x.pts))) return { collant: "Joli coup", phrase: mt.jolicoup(H, c[h].pts) };
+  return { collant: "Nouveau leader", phrase: v !== null ? mt.passeDevant(H, V) : mt.prendLaTete(H) };
 }
 
 /** Où se croisent deux fils entre q − 1 et q : là où leur écart est le plus petit. */
@@ -195,7 +196,7 @@ export const BASCULES_AU_PLUS = 4;
  * d'abord, puis les autres, hors des premières questions — la partie s'y
  * installe, la tête y change pour un rien.
  */
-function basculesDe(M: Omit<Manche, "bascules">, nom: (u: string) => string): Bascule[] {
+function basculesDe(M: Omit<Manche, "bascules">, nom: (u: string) => string, mt: (typeof fr)["multi"]["recap"]): Bascule[] {
   const { n, S, R, coups, Q } = M;
   const N = (p: number) => nom(M.joueurs[p]);
   const tete = (q: number) => {
@@ -251,19 +252,19 @@ function basculesDe(M: Omit<Manche, "bascules">, nom: (u: string) => string): Ba
       const perte = b.perte ?? 0;
       let raison: Raison =
         b.type === "chute"
-          ? { collant: "Pari perdu", phrase: `${N(b.heros)} mise tout, se trompe, et perd ${perte} places.` }
-          : raisonDe(M, b.q, b.heros, b.victime, nom);
-      if (b.type === "rejoint" && raison.collant === "Nouveau leader") raison = { ...raison, phrase: `${N(b.heros)} rejoint ${N(b.victime!)} en tête.` };
+          ? { collant: "Pari perdu", phrase: mt.chutePhrase(N(b.heros), perte) }
+          : raisonDe(M, b.q, b.heros, b.victime, nom, mt);
+      if (b.type === "rejoint" && raison.collant === "Nouveau leader") raison = { ...raison, phrase: mt.rejointPhrase(N(b.heros), N(b.victime!)) };
       const titre =
         b.type === "rejoint"
-          ? `${N(b.heros)} rejoint ${N(b.victime!)}, sur le fil`
+          ? mt.rejointTitre(N(b.heros), N(b.victime!))
           : b.type === "chute"
-            ? `${N(b.heros)} dégringole`
+            ? mt.chuteTitre(N(b.heros))
             : decisif
               ? b.q === Q
-                ? `${N(b.heros)}, sur le fil`
-                : `${N(b.heros)} : le coup décisif`
-              : `${N(b.heros)} prend la tête`;
+                ? mt.surLeFil(N(b.heros))
+                : mt.decisif(N(b.heros))
+              : mt.prendTitre(N(b.heros));
       // Pour une chute, les figures de qui la double paraissent avec elle — deux au plus.
       const qui =
         b.victime !== null
@@ -287,6 +288,7 @@ export function mancheDe(
   joueurs: string[],
   gagnants: string[],
   nom: (u: string) => string,
+  mt: (typeof fr)["multi"]["recap"] = fr.multi.recap,
 ): Manche {
   const n = joueurs.length;
   const Q = recap.length;
@@ -331,7 +333,7 @@ export function mancheDe(
     sujets: recap.map((l) => l.question.documentTitle),
     gagnants: lesGagnants.slice(0, 3),
   };
-  const bascules = basculesDe({ ...base, premier: null }, nom);
+  const bascules = basculesDe({ ...base, premier: null }, nom, mt);
   let premier: Manche["premier"] = null;
   for (let q = 1; q <= Q && !premier; q++) {
     const m = Math.max(...S.map((s) => s[q]));
@@ -496,7 +498,7 @@ export interface EmoteDuRecap {
  * passe devant chambre, qui est doublé panique ou se cache, qui dégringole
  * pleure et qui la double en rit ; au sacre, la fête puis « GG ».
  */
-export function emotesDe(M: Manche, T: Temps): EmoteDuRecap[] {
+export function emotesDe(M: Manche, T: Temps, mt: (typeof fr)["multi"]["recap"] = fr.multi.recap): EmoteDuRecap[] {
   const L: EmoteDuRecap[] = [];
   const dit = (p: number, texte: string, t0: number, duree = EMOTE_MS, cote: -1 | 0 | 1 = 0) => L.push({ p, texte, t0, duree, cote });
   M.bascules.forEach((b, i) => {
@@ -504,13 +506,13 @@ export function emotesDe(M: Manche, T: Temps): EmoteDuRecap[] {
     const ch = M.coups[b.q - 1];
     const h = ch[b.heros];
     if (b.type === "chute") {
-      dit(b.heros, h.mise === "certain" ? "😭" : "Oups…", c0 + EXPLOIT_MS + 60, EMOTE_MS, -1);
+      dit(b.heros, h.mise === "certain" ? "😭" : mt.oups, c0 + EXPLOIT_MS + 60, EMOTE_MS, -1);
       if (b.qui[1] !== undefined) dit(b.qui[1], "😂", c0 + EXPLOIT_MS + 620, EMOTE_MS, 1);
       return;
     }
     const v = ch[b.victime!];
     dit(b.victime!, b.type === "rejoint" ? "😱" : !v.juste && v.grosPari ? "🙈" : v.juste ? "🤔" : "😱", c0 + EXPLOIT_MS + 60, EMOTE_MS, -1);
-    dit(b.heros, b.decisif ? "🔥" : h.grosPari ? "Je le savais !" : M.eclair[b.q - 1] === b.heros ? "Facile !" : "😎", c0 + EXPLOIT_MS + 620, EMOTE_MS, 1);
+    dit(b.heros, b.decisif ? "🔥" : h.grosPari ? mt.jeLeSavais : M.eclair[b.q - 1] === b.heros ? mt.facile : "😎", c0 + EXPLOIT_MS + 620, EMOTE_MS, 1);
   });
   const pose = T.sacre + COURONNE_DE_MS + COURONNE_MS;
   const cote = (i: number): -1 | 0 | 1 => (M.gagnants.length > 1 ? (i ? 1 : -1) : 0);
@@ -580,7 +582,7 @@ export interface LigneFinale {
 }
 
 /** Le classement final, dans l'ordre du classement de la partie — celui de la page de fin. */
-export function classementFinal(M: Manche, ordre: { username: string; rang: number }[]): LigneFinale[] {
+export function classementFinal(M: Manche, ordre: { username: string; rang: number }[], mt: (typeof fr)["multi"]["recap"] = fr.multi.recap): LigneFinale[] {
   const max = Math.max(...M.S.map((s) => s[M.Q]));
   const exAequo = M.S.filter((s) => s[M.Q] === max).length > 1;
   return ordre
@@ -601,7 +603,7 @@ export function classementFinal(M: Manche, ordre: { username: string; rang: numb
         meilleur: { q: meilleur + 1, pts: cs[meilleur]?.pts ?? 0 },
         parisPerdus: cs.filter((x) => !x.juste && x.grosPari).length,
         moments: M.bascules.filter((b) => b.heros === p).map((b) => (b.type === "chute" ? "Dégringolade" : b.raison.collant)),
-        ecart: d === 0 ? (rang === 1 && exAequo ? "ex æquo" : "en tête") : `à ${d} pt${d > 1 ? "s" : ""}`,
+        ecart: d === 0 ? (rang === 1 && exAequo ? mt.exAequo : mt.enTete) : mt.aPts(d),
       };
     });
 }

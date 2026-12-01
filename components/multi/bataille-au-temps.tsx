@@ -1,5 +1,6 @@
 "use client";
 
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { Autocollant, Figure } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
 import { APRES_LA_LIGNE_MS, auCentieme, avanceeDe, type Bataille, horlogeDe, verdictDe } from "@/lib/multi/bataille-au-temps";
@@ -33,6 +34,8 @@ export function SceneBataille({
   /** Au face-à-face, dans la colonne des propositions, entre les deux panneaux. */
   compacte?: boolean;
 }) {
+  const m = useT().multi.bataille;
+  const langue = useLangue();
   const b = bataille;
   const horloge = horlogeDe(b, t);
   const lent = b.ralenti !== null && t >= b.ralenti.de && t < b.ralenti.a;
@@ -40,7 +43,7 @@ export function SceneBataille({
 
   return (
     <section
-      aria-label="Bataille au temps"
+      aria-label={m.titre}
       data-bataille=""
       className={`duel-rise candy-card flex flex-col gap-4 pb-5 pt-5 transition-shadow ${compacte ? "px-4" : "px-6"}`}
       style={{ boxShadow: lent ? "0 0 0 4px var(--candy-gold), 0 0 34px color-mix(in srgb, var(--candy-gold) 45%, transparent)" : undefined }}
@@ -48,13 +51,13 @@ export function SceneBataille({
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className={`leading-none ${compacte ? "text-xl" : "text-3xl"}`} style={{ fontFamily: "var(--font-display)" }}>
-            Bataille au temps
+            {m.titre}
           </p>
-          <p className="mt-1.5 text-sm font-bold text-muted-foreground">{compacte ? "La plus vive : +1 ⚡" : "La plus vive des bonnes réponses : +1 ⚡"}</p>
+          <p className="mt-1.5 text-sm font-bold text-muted-foreground">{compacte ? m.regleCourte : m.regle}</p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
           <span data-horloge="" className={`font-mono font-black tabular-nums ${compacte ? "text-xl" : "text-3xl"}`} style={{ color: "var(--candy-gold)" }}>
-            {auCentieme(horloge)}
+            {auCentieme(horloge, langue)}
           </span>
           {/* Sa place est tenue hors du ralenti : la pulsation, qui anime
               l'opacité, le rallumerait. */}
@@ -63,13 +66,13 @@ export function SceneBataille({
               className="duel-pulse rounded-full px-3 py-0.5 text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.14em]"
               style={{ background: "var(--candy-gold)", color: "var(--candy-ink)" }}
             >
-              ◀◀ photo-finish
+              {m.photoFinish}
             </span>
           </span>
         </div>
       </div>
 
-      <ol className="flex flex-col gap-1.5" aria-label="Les couloirs">
+      <ol className="flex flex-col gap-1.5" aria-label={m.couloirs}>
         {b.couloirs.map((u) => {
           const arrive = t >= b.arrivees[u];
           const gagne = arrive && jouee && b.eclair === u;
@@ -107,7 +110,7 @@ export function SceneBataille({
                 className="whitespace-nowrap text-right font-mono text-sm font-black tabular-nums transition-opacity"
                 style={{ opacity: arrive ? 1 : 0, color: gagne ? "var(--candy-gold)" : undefined }}
               >
-                {auCentieme(b.temps[u])}
+                {auCentieme(b.temps[u], langue)}
                 {gagne ? " ⚡" : ""}
               </span>
               {/* L'Éclair se pose au milieu du couloir, sans lui prendre de
@@ -123,7 +126,7 @@ export function SceneBataille({
       </ol>
 
       <p data-bataille-verdict="" className="min-h-5 text-sm font-black" aria-live="polite">
-        {jouee ? verdictDe(b, username) : ""}
+        {jouee ? verdictDe(b, username, m.verdict, langue) : ""}
       </p>
     </section>
   );
