@@ -93,11 +93,9 @@ test("la connexion et le menu se lisent en anglais", async ({ browser }, info) =
   await expect(page.getByRole("heading", { name: "Tricky Quiz" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Mute" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Go to the main menu" })).toBeVisible();
-  // Après les animations d'arrivée : une capture prise en route montre deux écrans superposés.
-  const capture = async (nom: string) => {
-    await page.waitForTimeout(1500);
-    await page.screenshot({ path: `test-results/${nom}-en-anglais-${info.project.name}.png` });
-  };
+  // Animations finies : une capture prise en route montre deux écrans superposés.
+  const capture = (nom: string) =>
+    page.screenshot({ path: `test-results/${nom}-en-anglais-${info.project.name}.png`, animations: "disabled" });
   await capture("menu");
 
   await page.goto("/jouer");
@@ -121,15 +119,20 @@ test("la connexion et le menu se lisent en anglais", async ({ browser }, info) =
 });
 
 /**
- * L'Entraînement en anglais, de la configuration au bilan.
+ * Le tour des écrans en anglais : Entraînement de la configuration au bilan,
+ * salon du Multijoueur et tuto des points, Options (Audio), Historique et
+ * Statistiques. Une seule séance d'Entraînement pour tout ça.
  *
  * Les questions restent en français — elles viennent du corpus —, mais tout ce
  * qui les entoure se lit dans la langue : réglages, chrono, certitudes,
- * correction, bilan. Les captures attendent leur titre avant de partir : une
- * image prise en route montrerait deux écrans superposés.
+ * correction, bilan. Chaque capture attend le titre de son écran, puis part
+ * animations finies (`animations: "disabled"`) : une image prise en route
+ * montrerait deux écrans superposés. Elles vont dans test-results/ et se
+ * regardent à l'œil : un débordement ou du français resté ne se lit pas dans
+ * le DOM.
  */
-test("l'Entraînement se joue en anglais, de la configuration au bilan", async ({ browser }, info) => {
-  test.setTimeout(180_000);
+test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Options, Historique", async ({ browser }, info) => {
+  test.setTimeout(330_000);
   const contexte = await browser.newContext({ locale: "en-US" });
   const page = await contexte.newPage();
   await page.addInitScript(() => {
@@ -149,11 +152,10 @@ test("l'Entraînement se joue en anglais, de la configuration au bilan", async (
   await page.getByRole("button", { name: "Log in" }).click();
   await page.waitForURL("/", { timeout: 30_000 });
 
-  const capture = async (nom: string) => {
-    await page.waitForTimeout(1500);
-    await page.screenshot({ path: `test-results/solo-${nom}-en-anglais-${info.project.name}.png` });
-  };
+  const capture = (nom: string) =>
+    page.screenshot({ path: `test-results/tour-${nom}-en-anglais-${info.project.name}.png`, animations: "disabled" });
 
+  // L'Entraînement : une séance de cinq questions, jusqu'au bilan.
   await page.goto("/solo");
   await expect(page.getByRole("heading", { name: "Practice" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Start a session/ })).toBeVisible();
@@ -162,7 +164,7 @@ test("l'Entraînement se joue en anglais, de la configuration au bilan", async (
   await expect(page.getByRole("heading", { name: "What you retain" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Subjects: All subjects/ })).toBeVisible();
   await expect(page.getByText(/Every question gives you 15 seconds/)).toBeVisible();
-  await capture("configuration");
+  await capture("solo-configuration");
 
   await cran(page, "Questions", "5").click();
   await page.getByRole("button", { name: /Start a session/ }).click();
@@ -179,14 +181,14 @@ test("l'Entraînement se joue en anglais, de la configuration au bilan", async (
   for (const nom of ["Guessing", "Not really", "So-so", "Pretty sure", "Eyes closed"]) {
     await expect(page.getByTestId("certitude").filter({ hasText: nom })).toBeVisible();
   }
-  await capture("question");
+  await capture("solo-question");
 
   await page.getByTestId("certitude").first().click();
   const verdict = page.getByText("Right", { exact: true }).or(page.getByText("Wrong", { exact: true }));
   await expect(verdict.first()).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("button", { name: /Next question/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Pause/ })).toBeVisible();
-  await capture("correction");
+  await capture("solo-correction");
 
   const bilan = page.getByRole("heading", { name: "Session over" });
   for (let i = 0; i < 8; i++) {
@@ -199,15 +201,54 @@ test("l'Entraînement se joue en anglais, de la configuration au bilan", async (
   }
 
   await page.waitForURL(/\/solo\/[0-9a-f-]+\/recap$/, { timeout: 30_000 });
-  await expect(page.getByRole("heading", { name: "Session over" })).toBeVisible();
+  await expect(bilan).toBeVisible();
   await expect(page.getByRole("heading", { name: "Question by question" })).toBeVisible();
   await expect(page.getByText("best streak")).toBeVisible();
   await expect(page.getByRole("link", { name: "Another session" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Review my mistakes" })).toBeVisible();
-  await capture("bilan");
+  await capture("solo-bilan");
 
   // Et la liste de l'écran d'accueil de l'Entraînement parle anglais, elle aussi.
   await page.goto("/solo");
   await expect(page.getByText(/Out of \d+ questions? met/)).toBeVisible({ timeout: 20_000 });
+
+  // Le salon du Multijoueur.
+  await page.goto("/multi");
+  await expect(page.getByRole("heading", { name: /Lobby/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Two to eight players, the same questions at the same time.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "How scoring works" })).toBeVisible();
+  // La première visite ouvre seule le tuto des points : son récit parle anglais, lui aussi.
+  const tuto = page.getByRole("dialog");
+  await expect(tuto).toBeVisible({ timeout: 10_000 });
+  await expect(tuto.getByText("What you know counts.")).toBeVisible({ timeout: 15_000 });
+  await capture("tuto");
+  // Jusqu'à la scène « Answering = 30 » : ses propositions fusionnées en
+  // objet l'arrêtaient net, avant que le pot de points ne se pose. Le bouton
+  // n'arrive qu'à la fin du principe, un peu plus d'une minute.
+  await tuto.getByRole("button", { name: "Understand the points ›" }).click({ timeout: 100_000, force: true });
+  await expect(tuto.getByRole("heading", { name: /^Answering = \d+/ })).toBeVisible();
+  await expect(tuto.getByText("Your points", { exact: true })).toBeVisible({ timeout: 15_000 });
+  await capture("tuto-repondre");
+  await page.keyboard.press("Escape");
+  await expect(tuto).toHaveCount(0);
+  await capture("salon");
+
+  // Les Options, rubrique Audio.
+  await page.goto("/options");
+  await expect(page.getByRole("heading", { name: "Options" })).toBeVisible();
+  await page.getByRole("button", { name: "Audio" }).click();
+  await expect(page.getByText("Sound effects", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Music", { exact: true }).first()).toBeVisible();
+  await capture("options-audio");
+
+  // L'Historique, puis les Statistiques.
+  await page.goto("/historique");
+  await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
+  await expect(page.getByText("Everything you've played, and what it says about you.")).toBeVisible();
+  await capture("historique");
+  await page.goto("/historique/statistiques");
+  await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Stats/ })).toBeVisible();
+  await capture("statistiques");
   await contexte.close();
 });
