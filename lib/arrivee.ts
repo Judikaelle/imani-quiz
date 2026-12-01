@@ -15,14 +15,15 @@
  * Pur, sans DOM : l'écran Options, le script d'avant hydratation et les tests
  * lisent la même liste.
  */
+/** Les noms et les descriptions de chaque arrivée sont dans le dictionnaire : `options.arrivees`. */
 export const ARRIVEES = [
-  { id: "pose", nom: "Posé", quoi: "Un peu grand et penché, puis plaqué à sa place, comme un sticker pressé du pouce." },
-  { id: "fondu", nom: "Fondu montant", quoi: "Il apparaît en montant de quelques pixels." },
-  { id: "glisse", nom: "Glissé", quoi: "Il glisse depuis la gauche et s'arrête net." },
-  { id: "zoom", nom: "Zoom doux", quoi: "Il grandit un peu en apparaissant." },
-  { id: "tampon", nom: "Coup de tampon", quoi: "Il tombe de haut, penché, et s'écrase à plat d'un coup." },
-  { id: "bascule", nom: "Bascule", quoi: "Il pivote depuis le côté, comme une carte qu'on pose." },
-  { id: "aucune", nom: "Aucune", quoi: "Tout est là, tout de suite." },
+  { id: "pose" },
+  { id: "fondu" },
+  { id: "glisse" },
+  { id: "zoom" },
+  { id: "tampon" },
+  { id: "bascule" },
+  { id: "aucune" },
 ] as const;
 
 export type Arrivee = (typeof ARRIVEES)[number]["id"];

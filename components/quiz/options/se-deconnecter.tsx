@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { logout } from "@/app/login/actions";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 
@@ -17,6 +18,7 @@ import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
  * et la cible de la manette, Échap et B referment.
  */
 export function BoutonSeDeconnecter() {
+  const t = useT().options.deconnexion;
   const [confirmer, setConfirmer] = useState(false);
   const fenetre = useRef<HTMLDivElement>(null);
   usePiegeAFocus(fenetre, confirmer);
@@ -43,7 +45,7 @@ export function BoutonSeDeconnecter() {
         className="candy-btn self-start px-5 py-2.5 text-sm"
         style={{ background: "transparent", borderColor: "var(--border)", boxShadow: "none", color: "var(--muted-foreground)" }}
       >
-        🚪 Se déconnecter
+        {t.bouton}
       </button>
 
       {confirmer &&
@@ -58,10 +60,10 @@ export function BoutonSeDeconnecter() {
           >
             <div className="candy-card max-w-md p-8 text-center">
               <p id="titre-deconnexion" className="candy-title mb-2 text-3xl">
-                Se déconnecter ?
+                {t.titre}
               </p>
               <p id="note-deconnexion" className="mb-7 text-sm text-muted-foreground">
-                Pour revenir, il faudra taper ton identifiant et ton mot de passe — au clavier.
+                {t.note}
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <button
@@ -71,7 +73,7 @@ export function BoutonSeDeconnecter() {
                   onClick={() => setConfirmer(false)}
                   className="candy-btn bg-card px-6 py-3 text-base"
                 >
-                  Annuler
+                  {t.annuler}
                 </button>
                 <button
                   type="button"
@@ -79,7 +81,7 @@ export function BoutonSeDeconnecter() {
                   className="candy-btn px-6 py-3 text-base text-[var(--candy-ink)]"
                   style={{ background: "var(--candy-lose)", borderColor: "var(--candy-p2-deep)" }}
                 >
-                  Se déconnecter
+                  {t.confirmer}
                 </button>
               </div>
             </div>

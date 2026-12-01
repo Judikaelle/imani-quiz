@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { boutonsEnfonces, lireDirection, type PadLu } from "@/lib/gamepad/lecture";
 
 /**
@@ -22,7 +23,11 @@ interface Vue {
   direction: string;
 }
 
+/** Une commande à copier telle quelle dans un terminal : du code, pas du texte à traduire. */
+const COMMANDE_FLATPAK = "flatpak override --user --filesystem=/run/udev:ro NOM.DU.PAQUET";
+
 export function GamepadDiagnostic() {
+  const t = useT().options.diagnostic;
   const [vues, setVues] = useState<Vue[] | null>(null);
   /** Le focus du document conditionne tout : sans lui, aucun appui n'est transmis à la page. */
   const [focus, setFocus] = useState(true);
@@ -34,7 +39,8 @@ export function GamepadDiagnostic() {
    * cette page.
    */
   const [connexions, setConnexions] = useState(0);
-  const [cherche, setCherche] = useState<string | null>(null);
+  /** Combien de manettes le dernier clic de « Chercher » en a vues ; rien tant qu'on n'a pas cliqué. */
+  const [cherche, setCherche] = useState<number | null>(null);
   /**
    * L'API existe-t-elle seulement ?
    *
@@ -42,7 +48,7 @@ export function GamepadDiagnostic() {
    * deux se voient pareil depuis le jeu — zéro manette — mais ne se corrigent
    * pas au même endroit, d'où cette ligne.
    */
-  const [api, setApi] = useState<string>("…");
+  const [api, setApi] = useState<"presente" | "absente" | null>(null);
 
   useEffect(() => {
     const compter = () => setConnexions((n) => n + 1);
@@ -56,7 +62,7 @@ export function GamepadDiagnostic() {
       const pads = navigator.getGamepads?.() ?? [];
       // Relevé dans la boucle plutôt que dans un effet à part : c'est un
       // rendu déclenché par une image d'animation, pas un état dérivé.
-      setApi(typeof navigator.getGamepads === "function" ? "présente" : "absente");
+      setApi(typeof navigator.getGamepads === "function" ? "presente" : "absente");
       setFocus(document.hasFocus());
       setVues(
         pads
@@ -66,7 +72,7 @@ export function GamepadDiagnostic() {
             return {
               index: g.index,
               id: g.id,
-              mapping: g.mapping || "(non standard)",
+              mapping: g.mapping,
               boutons: g.buttons.length,
               axes: [...g.axes].map((v) => Math.round(v * 100) / 100),
               enfonces: boutonsEnfonces(lu),
@@ -82,10 +88,10 @@ export function GamepadDiagnostic() {
 
   return (
     <div className="mt-5 border-t border-border pt-4">
-      <p className="mb-1 text-xs font-black uppercase tracking-widest text-muted-foreground">Diagnostic</p>
+      <p className="mb-1 text-xs font-black uppercase tracking-widest text-muted-foreground">{t.titre}</p>
       <p className="mb-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">
-        API manette : <span className="font-bold">{api}</span> · fenêtre au premier plan :{" "}
-        <span className="font-bold">{focus ? "oui" : "non"}</span> · connexions annoncées :{" "}
+        {t.api} <span className="font-bold">{api ? t[api] : "…"}</span> · {t.fenetre}{" "}
+        <span className="font-bold">{focus ? t.oui : t.non}</span> · {t.connexions}{" "}
         <span className="font-bold">{connexions}</span>
       </p>
       {/* Une lecture déclenchée par un clic, donc depuis un contexte que le
@@ -97,23 +103,23 @@ export function GamepadDiagnostic() {
         type="button"
         onClick={() => {
           const pads = navigator.getGamepads?.() ?? [];
-          setCherche(`${pads.filter(Boolean).length} manette(s) au moment du clic`);
+          setCherche(pads.filter(Boolean).length);
         }}
         className="candy-btn mb-3 bg-card px-4 py-2 text-xs"
       >
-        Chercher la manette
+        {t.chercher}
       </button>
-      {cherche && <p className="mb-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">{cherche}</p>}
+      {cherche !== null && (
+        <p className="mb-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">{t.trouvees(cherche)}</p>
+      )}
 
       {vues === null || vues.length === 0 ? (
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Aucune manette vue par le navigateur. Clique dans la fenêtre, puis appuie sur un bouton : c&apos;est ce
-          geste qui la révèle. Si rien n&apos;apparaît, le blocage est dans le navigateur et non dans le jeu.
+          {t.aucune}
           <br />
           <span className="mt-2 block">
-            Sous Linux, avec un navigateur dérivé de Firefox installé en Flatpak : il lui faut l&apos;accès à udev,
-            sans quoi il ne trouve aucune manette tant qu&apos;on ne la rebranche pas. En terminal :{" "}
-            <code className="break-all">flatpak override --user --filesystem=/run/udev:ro NOM.DU.PAQUET</code>
+            {t.linux}{" "}
+            <code className="break-all">{COMMANDE_FLATPAK}</code>
           </span>
         </p>
       ) : (
@@ -121,14 +127,14 @@ export function GamepadDiagnostic() {
           {vues.map((v) => (
             <li key={v.index} className="candy-panel px-4 py-3">
               <p className="font-bold">
-                #{v.index} · {v.mapping} · {v.boutons} boutons · {v.axes.length} axes
+                {t.ligne(v.index, v.mapping || t.nonStandard, v.boutons, v.axes.length)}
               </p>
               <p className="truncate text-muted-foreground">{v.id}</p>
               <p>
-                enfoncés : <span className="font-bold">{v.enfonces.length ? v.enfonces.join(" ") : "—"}</span> ·
-                direction lue : <span className="font-bold">{v.direction}</span>
+                {t.enfonces} <span className="font-bold">{v.enfonces.length ? v.enfonces.join(" ") : "—"}</span> ·{" "}
+                {t.direction} <span className="font-bold">{v.direction}</span>
               </p>
-              <p className="text-muted-foreground">axes : {v.axes.join("  ")}</p>
+              <p className="text-muted-foreground">{t.axes} {v.axes.join("  ")}</p>
             </li>
           ))}
         </ul>

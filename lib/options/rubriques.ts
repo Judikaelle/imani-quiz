@@ -13,20 +13,18 @@
  */
 export interface Rubrique {
   id: string;
-  label: string;
   icone: string;
-  /** Ce que la rubrique contient, annoncé sous son nom. */
-  quoi: string;
 }
 
+/** Le nom de chaque rubrique et ce qu'elle contient sont dans le dictionnaire : `options.rubriques`. */
 export const RUBRIQUES = [
-  { id: "audio", label: "Audio", icone: "🔊", quoi: "musique · bruitages" },
-  { id: "apparence", label: "Apparence", icone: "🎨", quoi: "fond · couleurs · décor" },
-  { id: "animations", label: "Animations", icone: "✨", quoi: "mouvement · saignée" },
-  { id: "affichage", label: "Affichage", icone: "🖥️", quoi: "plein écran · taille du texte · langue" },
-  { id: "manette", label: "Manette", icone: "🎮", quoi: "boutons · diagnostic" },
-  { id: "clavier", label: "Clavier", icone: "💻", quoi: "raccourcis" },
-  { id: "profil", label: "Profil", icone: "🙂", quoi: "figure · compte" },
+  { id: "audio", icone: "🔊" },
+  { id: "apparence", icone: "🎨" },
+  { id: "animations", icone: "✨" },
+  { id: "affichage", icone: "🖥️" },
+  { id: "manette", icone: "🎮" },
+  { id: "clavier", icone: "💻" },
+  { id: "profil", icone: "🙂" },
 ] as const satisfies readonly Rubrique[];
 
 export type RubriqueId = (typeof RUBRIQUES)[number]["id"];

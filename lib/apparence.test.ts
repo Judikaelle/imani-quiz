@@ -22,7 +22,9 @@ import {
   teinteDuChrono,
   TOUCHES,
   TEXTE_SUR_FOND_CLAIR,
+  type ToucheId,
 } from "./apparence";
+import { dictionnaire } from "@/lib/i18n/dictionnaire";
 
 /** Luminance relative et contraste, tels que les WCAG les définissent. */
 function luminance(hex: string): number {
@@ -39,7 +41,7 @@ const ENCRE = "#0d0418";
 
 describe("les fonds restent lisibles", () => {
   for (const f of FONDS) {
-    it(`${f.nom} : texte et consignes à 4,5:1, sur le fond comme sur une carte`, () => {
+    it(`${f.id} : texte et consignes à 4,5:1, sur le fond comme sur une carte`, () => {
       for (const [quoi, couleur] of [
         ["texte", f.texte],
         ["texte discret", f.discret],
@@ -59,7 +61,7 @@ describe("les fonds restent lisibles", () => {
 describe("les touches restent visibles sur chaque fond", () => {
   for (const f of FONDS) {
     for (const t of TOUCHES) {
-      it(`${t.nom} sur ${f.nom}`, () => {
+      it(`${t.id} sur ${f.id}`, () => {
         const [principale, seconde] = couleursDeTouche(t.id, f.id);
         // La principale dessine l'anneau de focus : 3:1, le seuil d'un élément
         // d'interface. La seconde colore des titres.
@@ -106,14 +108,15 @@ describe("les fiertés", () => {
     };
     for (const [id, nom] of Object.entries(attendues)) {
       assert.ok(estTouche(id), id);
-      assert.equal(TOUCHES.find((t) => t.id === id)?.nom, nom);
+      assert.ok(TOUCHES.some((t) => t.id === id), id);
+      assert.equal(dictionnaire("fr").options.touches[id as ToucheId], nom);
     }
   });
 
   it("ont leur décor, sous l'arc-en-ciel — le seul de leurs emblèmes que la police sait dessiner", () => {
     assert.ok(estDecor("fierte"));
     const fierte = DECORS.find((d) => d.id === "fierte");
-    assert.equal(fierte?.nom, "Fierté");
+    assert.equal(dictionnaire("fr").options.decors.fierte, "Fierté");
     assert.equal(fierte?.embleme, "🌈");
     assert.equal(fierte?.semis.length, 8);
     // « Aucun » reste le dernier choix.
@@ -288,7 +291,7 @@ describe("le rouge et le vert d'un petit texte", () => {
   // Une erreur de code, « prochain : −3 », « 2 sorties » : en douze pixels, le
   // rouge et le vert vifs tombaient à 2,7:1 et 1,9:1 sur Papier.
   for (const f of FONDS.filter((fond) => fond.clair)) {
-    it(`tiennent 4,5:1 sur ${f.nom}, sur le fond comme sur une carte`, () => {
+    it(`tiennent 4,5:1 sur ${f.id}, sur le fond comme sur une carte`, () => {
       for (const [quoi, couleur] of Object.entries(TEXTE_SUR_FOND_CLAIR)) {
         for (const [sur, fond] of [
           ["le fond", f.fond],
@@ -333,7 +336,7 @@ describe("le rouge et le vert écrits en texte, sur un fond sombre", () => {
   // seules les palettes de fond étaient gardées. Le rouge vif y tombait à
   // 4,27:1 sur une carte Ardoise.
   for (const f of FONDS.filter((fond) => !fond.clair)) {
-    it(`tiennent 4,5:1 sur ${f.nom}, sur le fond, une carte et l'accent`, () => {
+    it(`tiennent 4,5:1 sur ${f.id}, sur le fond, une carte et l'accent`, () => {
       for (const nom of ["--candy-win-texte", "--candy-lose-texte"]) {
         for (const [sur, dessous] of [
           ["le fond", f.fond],
@@ -357,7 +360,7 @@ describe("la barre de temps", () => {
       : { court: fixe("--candy-p1"), fin: fixe("--candy-lose") };
 
   for (const f of FONDS) {
-    it(`se détache de sa piste à 3:1 sur ${f.nom}, sur le fond comme sur une carte`, () => {
+    it(`se détache de sa piste à 3:1 sur ${f.id}, sur le fond comme sur une carte`, () => {
       for (const [quand, teinte] of Object.entries(remplissages(f))) {
         for (const [sur, dessous] of [
           ["le fond", f.fond],

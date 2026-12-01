@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { BadgeDeSaignee, SangDeLaBarre, ScoreQuiSaigne, VignetteDeSaignee } from "@/components/quiz/saignee";
 import { reducedMotion } from "@/components/quiz/use-count-up";
 import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT, SAIGNEES } from "@/lib/animations";
@@ -20,9 +21,10 @@ import { useReglage } from "@/lib/use-reglage";
  * volets jaunes, les mêmes pour tout le monde (lib/multi/passages.ts).
  */
 export function SectionAnimations() {
+  const t = useT().options.animations;
   return (
     <section className="candy-card flex flex-col gap-6 p-6">
-      <h2 className="text-lg font-black">Animations</h2>
+      <h2 className="text-lg font-black">{t.titre}</h2>
       <ReduireLesAnimations />
       <ChoixDeLaSaignee />
     </section>
@@ -73,6 +75,7 @@ const VITESSE_D_APERCU = 3;
 const CHRONO_D_APERCU_MS = 2_400;
 
 function ChoixDeLaSaignee() {
+  const t = useT().options;
   const saignee = useReglage(readSaignee, SAIGNEE_PAR_DEFAUT);
   const choisie = SAIGNEES.find((s) => s.id === saignee) ?? SAIGNEES[0];
   const [immobile] = useState(() => reducedMotion());
@@ -85,43 +88,46 @@ function ChoixDeLaSaignee() {
   // l'Entraînement, où il est à l'écran.
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm font-black">Saignée</p>
+      <p className="text-sm font-black">{t.animations.saignee}</p>
       <p className="-mt-2 text-xs text-muted-foreground">
-        Passé le chrono, la question reste ouverte et le score saigne : un tic toutes les 3 s. Ce qui la montre, en plus
-        de la phrase qui la chiffre.
+        {t.animations.saigneeAide}
       </p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Saignée">
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t.animations.saignee}>
         {SAIGNEES.map((s) => (
           <Pastille key={s.id} actif={saignee === s.id} onClick={() => writeSaignee(s.id)}>
-            {s.nom}
+            {t.saignees[s.id].nom}
           </Pastille>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground">{choisie.quoi}</p>
+      <p className="text-xs text-muted-foreground">{t.saignees[choisie.id].quoi}</p>
       <div className="grid gap-3 sm:grid-cols-2" aria-hidden="true">
-        <ApercuDeSaignee titre="Duel · Multijoueur" scoreVisible={false} etat={etat} dans={dans} />
-        <ApercuDeSaignee titre="Entraînement" scoreVisible etat={etat} dans={dans} />
+        <ApercuDeSaignee quel="duel" titre={t.animations.apercuDuel} scoreVisible={false} etat={etat} dans={dans} />
+        <ApercuDeSaignee quel="entrainement" titre={t.animations.apercuEntrainement} scoreVisible etat={etat} dans={dans} />
       </div>
     </div>
   );
 }
 
 function ApercuDeSaignee({
+  quel,
   titre,
   scoreVisible,
   etat,
   dans,
 }: {
+  /** Ce qu'il montre, pour s'y retrouver sans lire le titre — qui change avec la langue. */
+  quel: "duel" | "entrainement";
   titre: string;
   scoreVisible: boolean;
   etat: ReturnType<typeof etatDeSaignee> | null;
   dans: number;
 }) {
+  const t = useT().options.animations;
   const saignee = useReglage(readSaignee, SAIGNEE_PAR_DEFAUT);
   const couches = couchesDeSaignee(saignee, scoreVisible);
   const reste = Math.max(0, 1 - dans / CHRONO_D_APERCU_MS);
   return (
-    <div className="candy-panel relative flex flex-col gap-2 overflow-hidden p-3" data-apercu-saignee={titre}>
+    <div className="candy-panel relative flex flex-col gap-2 overflow-hidden p-3" data-apercu-saignee={quel}>
       <div className="flex min-h-12 items-center justify-between gap-2 text-xs text-muted-foreground">
         <span className="font-black text-foreground">{titre}</span>
         {scoreVisible && couches.pieces ? (
@@ -133,10 +139,10 @@ function ApercuDeSaignee({
             <span className="font-black" style={{ color: "var(--candy-gold)" }}>
               58
             </span>{" "}
-            pts
+            {t.pts}
           </span>
         ) : (
-          <span>2 sur 3 ont validé</span>
+          <span>{t.ontValide}</span>
         )}
       </div>
       <div className="relative">
@@ -145,10 +151,10 @@ function ApercuDeSaignee({
         </div>
         {etat && couches.barre && <SangDeLaBarre etat={etat} />}
       </div>
-      <p className="text-sm font-extrabold">Combien de cœurs a une pieuvre ?</p>
+      <p className="text-sm font-extrabold">{t.questionDApercu}</p>
       <p className="min-h-8 text-[calc(0.7rem*var(--echelle-texte,1))] font-black" style={{ color: "var(--candy-lose-texte)" }}>
         {etat
-          ? `Temps écoulé, mais la question reste ouverte — −${etat.cumul} pt${etat.cumul > 1 ? "s" : ""} pour l’instant.`
+          ? t.phraseDeSaignee(etat.cumul)
           : " "}
       </p>
       {etat && couches.vignette && <VignetteDeSaignee etat={etat} contenue />}
@@ -163,6 +169,7 @@ function ApercuDeSaignee({
  * `prefers-reduced-motion`, voir lib/a11y/mouvement.ts.
  */
 function ReduireLesAnimations() {
+  const t = useT().options.animations;
   const reduit = useReglage(readMouvementReduit, false);
   const [systeme] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.(MEDIA_MOUVEMENT_REDUIT).matches);
   return (
@@ -172,11 +179,11 @@ function ReduireLesAnimations() {
       onChange={() => writeMouvementReduit(!reduit)}
       icon="🐢"
       tone="var(--candy-gold)"
-      label="Réduire les animations"
+      label={t.reduire}
       hint={
         systeme
-          ? "Ton système le demande déjà : elles sont réduites, que ce soit coché ou non."
-          : "Les transitions, les envols et la frappe lettre à lettre s’arrêtent ; tout s’affiche à sa place."
+          ? t.reduireSysteme
+          : t.reduireAide
       }
     />
   );

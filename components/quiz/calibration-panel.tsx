@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import type { DuelCalibrationBucket as CalibrationBucket } from "@/lib/duel/history";
 import { CONFIDENCE_BY_VALUE as LABELS } from "@/lib/quiz/confidence";
 
@@ -6,6 +9,7 @@ import { CONFIDENCE_BY_VALUE as LABELS } from "@/lib/quiz/confidence";
 const MISCALIBRATION_GAP = 0.15;
 
 export function CalibrationPanel({ buckets }: { buckets: CalibrationBucket[] }) {
+  const t = useT();
   const withData = buckets.filter((b) => b.accuracy !== null);
   if (withData.length < 2) return null; // not enough confidence-rated answers yet to say anything meaningful
 
@@ -16,11 +20,12 @@ export function CalibrationPanel({ buckets }: { buckets: CalibrationBucket[] }) 
 
   return (
     <div className="mb-8 rounded-lg border border-border p-4">
-      <h2 className="mb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">Calibration</h2>
-      <p className="mb-3 text-xs text-muted-foreground">Quand tu annonces « J&apos;y crois », tu as raison combien de fois en vrai ?</p>
+      <h2 className="mb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">{t.options.calibration.titre}</h2>
+      <p className="mb-3 text-xs text-muted-foreground">{t.options.calibration.question}</p>
       <ul className="space-y-2">
         {buckets.map((b) => {
-          const { emoji, label } = LABELS[b.confidence];
+          const { emoji } = LABELS[b.confidence];
+          const label = t.commun.certitudes[b.confidence];
           return (
             <li key={b.confidence} className="flex items-center gap-3">
               <span className="w-28 shrink-0 text-sm">
@@ -30,7 +35,7 @@ export function CalibrationPanel({ buckets }: { buckets: CalibrationBucket[] }) 
                 {b.accuracy !== null && <div className="h-full bg-foreground" style={{ width: `${b.accuracy * 100}%` }} />}
               </div>
               <span className="w-24 shrink-0 text-right text-xs text-muted-foreground">
-                {b.accuracy !== null ? `${Math.round(b.accuracy * 100)}% (${b.total})` : `${b.total} réponse${b.total > 1 ? "s" : ""}`}
+                {b.accuracy !== null ? `${Math.round(b.accuracy * 100)}% (${b.total})` : t.options.calibration.reponses(b.total)}
               </span>
             </li>
           );
@@ -38,8 +43,7 @@ export function CalibrationPanel({ buckets }: { buckets: CalibrationBucket[] }) 
       </ul>
       {miscalibrated && (
         <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">
-          ⚠ Ta confiance ne prédit pas bien ta réussite en ce moment — annoncer « J&apos;y crois » n&apos;améliore presque pas tes
-          chances par rapport à « Pas trop ».
+          {t.options.calibration.alerte}
         </p>
       )}
     </div>

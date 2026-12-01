@@ -1,6 +1,7 @@
 import { ViewTransition } from "react";
 import { JournalFiltrable } from "@/components/menu/journal-filtrable";
 import { CHANGELOG, VERSION } from "@/lib/changelog";
+import { traductions } from "@/lib/i18n/serveur";
 import { navTransition } from "@/lib/nav/transition";
 
 /**
@@ -14,19 +15,20 @@ import { navTransition } from "@/lib/nav/transition";
  * page reste rendue sur le serveur, et seules les pastilles ont besoin d'un
  * état.
  */
-export default function NouveautesPage() {
+export default async function NouveautesPage() {
+  const t = (await traductions()).pages.nouveautes;
   return (
     <ViewTransition {...navTransition}>
       <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
         <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
-            Nouveautés
+            {t.titre}
           </h1>
           {/* La v1 est le repère : elle sera atteinte quand tous les modes de
               jeu prévus seront jouables. Le dire évite de lire « v0.30 » comme
               un jeu inachevé plutôt que comme un jeu en route. */}
           <p className="text-sm text-muted-foreground">
-            Version {VERSION} — la v1 sera là quand tous les modes de jeu le seront.
+            {t.version(VERSION)}
           </p>
         </div>
 

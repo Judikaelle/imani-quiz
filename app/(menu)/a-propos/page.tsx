@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { ANCRE_SOUTIEN, LIEN_DE_SOUTIEN, LIEN_DU_CODE } from "@/lib/a-propos";
 import { VERSION } from "@/lib/changelog";
+import { traductions } from "@/lib/i18n/serveur";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 
 /**
@@ -13,53 +14,34 @@ import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
  * est demandé (voir lib/a-propos.ts).
  */
 const RAISONS = [
-  {
-    icone: "🎉",
-    titre: "Pour s'amuser",
-    texte: "Un quiz où l'on mise sur sa propre certitude : savoir, c'est bien ; savoir ce qu'on sait, c'est tout le jeu. À deux, à huit, ou à cinquante.",
-    ton: "var(--candy-p2)",
-  },
-  {
-    icone: "🔬",
-    titre: "Pour apprendre",
-    texte: "Chaque écran est un prétexte pour apprendre quelque chose : le temps réel, l'animation, l'accessibilité, les tests. Et chaque question, un prétexte pour retenir.",
-    ton: "var(--candy-p1)",
-  },
-  {
-    icone: "🔓",
-    titre: "Open source",
-    texte: "Le code est ouvert : on peut le lire, s'en inspirer, le reprendre, ou proposer une idée. Le jeu est gratuit, et le restera.",
-    ton: "var(--candy-win)",
-  },
-  {
-    icone: "🌈",
-    titre: "Pour tout le monde",
-    texte: "Le jeu ne suppose rien de qui joue : ni son genre, ni son nom. Un pseudo suffit, les figures n'ont pas de genre, et une question qui blesse se signale comme une erreur.",
-    ton: "var(--candy-magic)",
-  },
+  { id: "amuser", icone: "🎉", ton: "var(--candy-p2)" },
+  { id: "apprendre", icone: "🔬", ton: "var(--candy-p1)" },
+  { id: "ouvert", icone: "🔓", ton: "var(--candy-win)" },
+  { id: "tous", icone: "🌈", ton: "var(--candy-magic)" },
 ] as const;
 
-export default function AProposPage() {
+export default async function AProposPage() {
+  const t = (await traductions()).pages.aPropos;
   return (
     <ViewTransition {...navTransition}>
       <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
         <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
-            À propos
+            {t.titre}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Tricky Quiz est un projet open source, fait pour s&apos;amuser et pour apprendre.
+            {t.accroche}
           </p>
         </div>
 
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
           {RAISONS.map((r, i) => (
-            <section key={r.titre} className="ui-arrivee candy-card flex flex-col gap-3 p-6" style={{ animationDelay: `${i * 90}ms` }}>
+            <section key={r.id} className="ui-arrivee candy-card flex flex-col gap-3 p-6" style={{ animationDelay: `${i * 90}ms` }}>
               <span className="text-4xl leading-none">{r.icone}</span>
               <h2 className="text-lg font-black" style={{ color: enTexte(r.ton) }}>
-                {r.titre}
+                {t.raisons[r.id].titre}
               </h2>
-              <p className="text-sm leading-relaxed text-muted-foreground">{r.texte}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{t.raisons[r.id].texte}</p>
             </section>
           ))}
         </div>
@@ -73,11 +55,11 @@ export default function AProposPage() {
             💛
           </span>
           <div className="flex-1">
-            <h2 className="text-lg font-black">Soutenir le projet</h2>
+            <h2 className="text-lg font-black">{t.soutien.titre}</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               {LIEN_DE_SOUTIEN
-                ? "Si le jeu te plaît et que tu veux nous encourager à continuer, c'est par ici."
-                : "Une page de soutien arrive bientôt. En attendant, le meilleur soutien reste de jouer, et de nous dire ce qui cloche."}
+                ? t.soutien.avecLien
+                : t.soutien.sansLien}
             </p>
           </div>
           {LIEN_DE_SOUTIEN ? (
@@ -88,7 +70,7 @@ export default function AProposPage() {
               className="candy-btn self-start px-6 py-3 text-sm sm:self-center"
               style={{ background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }}
             >
-              Soutenir sur Patreon
+              {t.soutien.bouton}
             </a>
           ) : (
             <span
@@ -96,31 +78,31 @@ export default function AProposPage() {
               className="candy-btn self-start px-6 py-3 text-sm opacity-60 sm:self-center"
               style={{ background: "var(--card)", borderColor: "var(--border)", boxShadow: "none" }}
             >
-              Patreon · bientôt
+              {t.soutien.bientot}
             </span>
           )}
         </section>
 
         <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
-          <span>Version {VERSION}</span>
+          <span>{t.version(VERSION)}</span>
           <Link href="/nouveautes" transitionTypes={[NAV_FORWARD]} className="underline">
-            Ce qui a changé
+            {t.ceQuiAChange}
           </Link>
           {LIEN_DU_CODE && (
             <a href={LIEN_DU_CODE} target="_blank" rel="noopener noreferrer" className="underline">
-              Lire le code
+              {t.lireLeCode}
             </a>
           )}
         </p>
         {/* La licence des emojis demande de citer leur auteur (CC BY 4.0). */}
         <p className="mt-2 text-xs text-muted-foreground">
-          Emojis :{" "}
+          {t.emojis.intro}{" "}
           <a href="https://github.com/mozilla/fxemoji" target="_blank" rel="noopener noreferrer" className="underline">
-            Firefox OS Emoji
+            {t.emojis.auteur}
           </a>
-          , © Mozilla,{" "}
-          <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer" className="underline">
-            CC BY 4.0
+          {t.emojis.droits}{" "}
+          <a href={t.emojis.lienDeLicence} target="_blank" rel="noopener noreferrer" className="underline">
+            {t.emojis.licence}
           </a>
           .
         </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import {
   couleursDeTouche,
   DECOR_PAR_DEFAUT,
@@ -23,37 +24,39 @@ import { useReglage } from "@/lib/use-reglage";
  * donnerait : on voit l'accord avant de le choisir.
  */
 export function SectionApparence() {
+  const t = useT().options;
   const fond = useReglage(readFond, FOND_PAR_DEFAUT);
   const touche = useReglage(readTouche, TOUCHE_PAR_DEFAUT);
   const decor = useReglage(readDecor, DECOR_PAR_DEFAUT);
-  const toucheChoisie = TOUCHES.find((t) => t.id === touche) ?? TOUCHES[0];
+  const toucheChoisie = TOUCHES.find((x) => x.id === touche) ?? TOUCHES[0];
 
   return (
     <section className="candy-card flex flex-col gap-6 p-6">
-      <h2 className="text-lg font-black">Apparence</h2>
+      <h2 className="text-lg font-black">{t.apparence.titre}</h2>
 
       <div className="flex flex-col gap-4">
-        <Titre>Fond</Titre>
-        <GroupeDeFonds titre="Sombres" fonds={FONDS.filter((f) => !f.clair)} fond={fond} touche={touche} />
-        <GroupeDeFonds titre="Clairs" fonds={FONDS.filter((f) => f.clair)} fond={fond} touche={touche} />
+        <Titre>{t.apparence.fond}</Titre>
+        <GroupeDeFonds titre={t.apparence.sombres} groupe={t.apparence.fondsSombres} fonds={FONDS.filter((f) => !f.clair)} fond={fond} touche={touche} />
+        <GroupeDeFonds titre={t.apparence.clairs} groupe={t.apparence.fondsClairs} fonds={FONDS.filter((f) => f.clair)} fond={fond} touche={touche} />
       </div>
 
       <hr className="border-t-2 border-border" />
 
       <div className="flex flex-col gap-3">
-        <Titre>Touche de couleur</Titre>
-        <div role="group" aria-label="Touche de couleur" className="flex flex-wrap gap-3">
-          {TOUCHES.map((t) => {
-            const [a, b] = couleursDeTouche(t.id, fond);
-            const actif = t.id === touche;
+        <Titre>{t.apparence.touche}</Titre>
+        <div role="group" aria-label={t.apparence.touche} className="flex flex-wrap gap-3">
+          {TOUCHES.map((x) => {
+            const [a, b] = couleursDeTouche(x.id, fond);
+            const actif = x.id === touche;
+            const nom = t.touches[x.id];
             return (
               <button
-                key={t.id}
+                key={x.id}
                 type="button"
-                onClick={() => writeTouche(t.id)}
+                onClick={() => writeTouche(x.id)}
                 aria-pressed={actif}
-                aria-label={t.nom}
-                title={t.nom}
+                aria-label={nom}
+                title={nom}
                 className="size-12 rounded-full transition-transform hover:-translate-y-0.5"
                 style={{
                   background: `linear-gradient(135deg, ${a} 50%, ${b} 50%)`,
@@ -67,18 +70,17 @@ export function SectionApparence() {
             );
           })}
         </div>
-        <p className="text-xs text-muted-foreground">{toucheChoisie.nom}</p>
+        <p className="text-xs text-muted-foreground">{t.touches[toucheChoisie.id]}</p>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Elle colore les titres, les choix et le décor. Les couleurs de chaque place à table et du verdict, elles, ne changent pas :
-          elles doivent dire la même chose sur tous les écrans.
+          {t.apparence.toucheAide}
         </p>
       </div>
 
       <hr className="border-t-2 border-border" />
 
       <div className="flex flex-col gap-3">
-        <Titre>Décor en arrière-plan</Titre>
-        <div role="group" aria-label="Décor en arrière-plan" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Titre>{t.apparence.decor}</Titre>
+        <div role="group" aria-label={t.apparence.decor} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {DECORS.map((d) => {
             const actif = d.id === decor;
             return (
@@ -96,7 +98,7 @@ export function SectionApparence() {
                 <span className="text-3xl leading-none" aria-hidden="true">
                   {d.embleme ?? "🚫"}
                 </span>
-                <span className="text-sm font-bold">{d.nom}</span>
+                <span className="text-sm font-bold">{t.decors[d.id]}</span>
                 <span className="text-base leading-none tracking-widest opacity-70" aria-hidden="true">
                   {d.semis.slice(0, 3).join("")}
                 </span>
@@ -115,19 +117,23 @@ function Titre({ children }: { children: React.ReactNode }) {
 
 function GroupeDeFonds({
   titre,
+  groupe,
   fonds,
   fond,
   touche,
 }: {
   titre: string;
+  /** Le nom du groupe pour le lecteur d'écran. */
+  groupe: string;
   fonds: readonly (typeof FONDS)[number][];
   fond: FondId;
   touche: ToucheId;
 }) {
+  const t = useT().options.fonds;
   return (
     <div>
       <p className="mb-2 text-xs text-muted-foreground">{titre}</p>
-      <div role="group" aria-label={`Fonds ${titre.toLowerCase()}`} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div role="group" aria-label={groupe} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {fonds.map((f) => {
           const actif = f.id === fond;
           const [a, b] = couleursDeTouche(touche, f.id);
@@ -153,7 +159,7 @@ function GroupeDeFonds({
                 <span className="h-7 w-10 rounded-md" style={{ background: f.carte, boxShadow: `0 3px 0 ${f.bordure}` }} />
                 <span className="size-5 rounded-full" style={{ background: `linear-gradient(135deg, ${a} 50%, ${b} 50%)` }} />
               </span>
-              <span className="text-sm font-bold">{f.nom}</span>
+              <span className="text-sm font-bold">{t[f.id]}</span>
             </button>
           );
         })}
