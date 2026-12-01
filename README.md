@@ -1,4 +1,4 @@
-# Tricky Quiz
+# Imani Quizz
 
 Un quiz à plusieurs, en temps réel : chacun répond à la même question sur son
 écran, mise sur sa propre certitude, et la partie se termine par un
