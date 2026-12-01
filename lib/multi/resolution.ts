@@ -446,7 +446,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       ? {
           quoi: "question",
           index: p.currentIndex,
-          question: withoutSolution(suivante),
+          question: withoutSolution(suivante, p.id),
           elapsedMs: Date.now() - p.questionStartedAt.getTime(),
           timerSeconds: Math.round(questionTimerSeconds(suivante, p)),
         }

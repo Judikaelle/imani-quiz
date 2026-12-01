@@ -1,6 +1,7 @@
 import type { DuelPointsBreakdown, DuelSummaryPayload } from "@/lib/duel/scoring";
 import type { Confidence } from "@/lib/quiz/confidence";
 import type { SessionQuestion } from "@/lib/quiz/queries";
+import { ordreServi } from "@/lib/quiz/ordre-servi";
 
 /**
  * Les formes de l'état d'un duel, et la question telle qu'on la joue.
@@ -78,13 +79,17 @@ export type PlayableQuestion = Omit<
  * une astuce pour retenir « Le lac Tchad » le nomme, et une note qui explique
  * pourquoi une proposition est fausse désigne les autres. Ils n'arrivent
  * qu'au projecteur, avec la réponse.
+ *
+ * Les propositions sont mélangées ici, d'après `graine` — l'identifiant de la
+ * partie ou de la séance —, et non dans l'ordre du corpus, qui met la bonne
+ * en tête (lib/quiz/ordre-servi.ts).
  */
-export function withoutSolution(q: SessionQuestion): PlayableQuestion {
+export function withoutSolution(q: SessionQuestion, graine: string): PlayableQuestion {
   return {
     id: q.id,
     mode: q.mode,
     question: q.question,
-    choices: q.choices,
+    choices: q.choices && ordreServi(q.choices, graine, q.id),
     image: q.image,
     documentId: q.documentId,
     documentTitle: q.documentTitle,
