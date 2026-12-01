@@ -37,6 +37,16 @@ describe("le tuto des points en anglais", () => {
     assert.ok(Array.isArray(histoire.repondre.choix), `choix : ${JSON.stringify(histoire.repondre.choix)}`);
   });
 
+  it("pose ses questions d'illustration en anglais, comme l'aperçu des Options", () => {
+    const fr = dictionnaire("fr");
+    const en = dictionnaire("en");
+    for (const scene of ["repondre", "yeuxFermes", "temps"] as const) {
+      assert.notEqual(en.multi.tuto.histoire[scene].enonce, fr.multi.tuto.histoire[scene].enonce, scene);
+      assert.match(en.multi.tuto.histoire[scene].enonce, /^[A-Z][^«»]*\?$/, scene);
+    }
+    assert.notEqual(en.options.animations.questionDApercu, fr.options.animations.questionDApercu);
+  });
+
   it("pose la carte de question sans lever", () => {
     const avant = (globalThis as { document?: unknown }).document;
     (globalThis as { document?: unknown }).document = { createElement: () => element(), documentElement: element() };
