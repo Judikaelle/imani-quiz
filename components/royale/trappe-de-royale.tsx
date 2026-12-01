@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { finDuChrono, teinteDuChrono } from "@/lib/apparence";
 import { tailleDeLInfo } from "@/lib/multi/bulle-d-info";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -143,6 +144,10 @@ export function TrappeDeRoyale({
   /** Dans combien de temps la scène part ; négatif, elle est déjà en route. */
   departDansMs?: number;
 }) {
+  const dico = useT();
+  const mots = dico.multi.trappe;
+  const t = dico.royale;
+  const tt = t.trappe;
   /** L'information ne tient pas en quatre lignes sur cet écran : elle se tait (`tenirLInfo`). */
   const [infoEnTrop, setInfoEnTrop] = useState(false);
   // La bulle peut se taire ; ce qu'entend le lecteur d'écran, non (`annonceDuTourDeRoyale`).
@@ -203,12 +208,12 @@ export function TrappeDeRoyale({
     return () => rendreLaScene(el);
   }, []);
   const [geometrie, setGeometrie] = useState<GeometrieDeTrappe | null>(null);
-  const plan = useMemo(() => (geometrie ? planDeTrappe(entree, geometrie) : null), [entree, geometrie]);
+  const plan = useMemo(() => (geometrie ? planDeTrappe(entree, geometrie, mots) : null), [entree, geometrie, mots]);
 
   // La jauge de l'en-tête : en lice et mes vies, puis, au vert, qui reste debout et qui sort.
   const enLiceAvant = enScene.length;
   const mesViesAvant = monSort ? monSort.viesAvant : 0;
-  const [jauge, setJauge] = useState({ texte: `${enLiceAvant} en lice`, mesVies: mesViesAvant });
+  const [jauge, setJauge] = useState({ texte: t.jauge.enLice(enLiceAvant), mesVies: mesViesAvant });
 
   const capaciteRef = useRef(capacite);
   /**
@@ -262,7 +267,7 @@ export function TrappeDeRoyale({
     const derniere = { texte: "", mesVies: -1 };
     const peindre = (t: number) => {
       peintre(t);
-      const texte = enteteA(plan, t);
+      const texte = enteteA(plan, t, mots);
       const mesVies = moi ? viesA(moi, t) : mesViesAvant;
       if (texte !== derniere.texte || mesVies !== derniere.mesVies) {
         derniere.texte = texte;
@@ -288,7 +293,7 @@ export function TrappeDeRoyale({
       cancelAnimationFrame(image);
       dessinateur?.fermer();
     };
-  }, [plan, mesViesAvant, scene]);
+  }, [plan, mesViesAvant, scene, mots]);
 
   const solution = resolution.solution;
   const enonce = resolution.enonce;
@@ -303,10 +308,10 @@ export function TrappeDeRoyale({
       <div ref={centre} data-royale-revelation="" className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[max(5vh,4.5rem)]">
         <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
           <span className="flex items-center gap-2.5">
-            <span>Question {resolution.tour + 1}</span>
+            <span>{tt.question(resolution.tour + 1)}</span>
             {/* Là où la question porte son drapeau : l'étape de la scène. */}
             <span className="trappe-etape" data-titre-revelation="suspense" data-etape="rejeu">
-              Qui a choisi quoi ?
+              {tt.quiAChoisi}
             </span>
           </span>
           <JaugeDeRoyale enLice={enLiceAvant} mesVies={jauge.mesVies} texte={jauge.texte} />
@@ -353,14 +358,14 @@ export function TrappeDeRoyale({
                 <div className="trappe-trou" />
                 <div className="trappe-vantail trappe-vantail--g" />
                 <div className="trappe-vantail trappe-vantail--d" />
-                <span className="trappe-clac candy-title">Clac !</span>
+                <span className="trappe-clac candy-title">{tt.clac}</span>
               </div>
             </div>
           ))}
           {/* Le milieu des propositions : là où l'orateur vient parler. */}
           <span className="trappe-tribune" data-trappe-tribune="" data-sous={dessin ? "" : undefined} aria-hidden="true" />
           <span className="trappe-annonce" aria-hidden="true">
-            Et la bonne réponse est…
+            {tt.bonneReponse}
           </span>
         </div>
         {/* La bonne réponse, « Le savais-tu ? » et l'astuce se DISENT dans la
@@ -399,7 +404,7 @@ export function TrappeDeRoyale({
                   <i />
                 </span>
                 {s.username === monUsername ? (
-                  <span className="trappe-boule__toi">toi</span>
+                  <span className="trappe-boule__toi">{tt.toi}</span>
                 ) : (
                   !estBot(s.username) && <span className="trappe-boule__toi">{playerName(s.username)}</span>
                 )}
@@ -408,7 +413,7 @@ export function TrappeDeRoyale({
             {plan?.moments
               .filter((m) => m.genre !== "panne")
               .map((m) => (
-                <MomentDeLaScene key={m.cle} moment={m} slogan={sloganDe(resolution.questionId)} />
+                <MomentDeLaScene key={m.cle} moment={m} slogan={tt.slogan(sloganDe(resolution.questionId))} />
               ))}
             {plan?.bulles.map((b, i) => (
               <span key={i} className="trappe-bulle" data-trappe-bulle={i}>
@@ -450,7 +455,7 @@ export function TrappeDeRoyale({
             {mot && dessin && mot.info && mot.astuce && (
               <>
                 <div className="trappe-mot__chuchote" data-trappe-chuchote="">
-                  <span className="trappe-mot__psst">psst…</span>
+                  <span className="trappe-mot__psst">{tt.psst}</span>
                   {cle && (
                     <span className="trappe-mot__cle">
                       <em>{cle[0]}</em>
@@ -480,7 +485,7 @@ export function TrappeDeRoyale({
             )}
             {!dessin && mot?.astuce && (
               <div className="trappe-mot__bulle" data-trappe-bulle-mot="astuce">
-                <small>Pour s&apos;en souvenir</small>
+                <small>{tt.souvenir}</small>
                 <p>
                   <AstuceEnValeur texte={mot.astuce} />
                 </p>
@@ -508,16 +513,16 @@ function rendreLaScene(scene: HTMLElement): void {
   for (const coeur of scene.querySelectorAll("[data-coeur][data-vide]")) coeur.removeAttribute("data-vide");
 }
 
-const SLOGANS = [
-  "Le soda qui hésite entre deux bulles.",
-  "À boire avec certitude.",
-  "Ne contient aucune bonne réponse.",
-  "Rafraîchit même après la trappe.",
-];
-const sloganDe = (questionId: string) => SLOGANS[[...questionId].reduce((s, c) => s + c.charCodeAt(0), 0) % SLOGANS.length];
+/** Les marques de la scène : des noms propres, qui ne se traduisent pas. */
+const MARQUE_DE_LA_PUB = "Tricky Cola";
+const MARQUE_DU_JEU = "Tricky Quiz";
+
+/** Lequel des slogans de la publicité : le même chez tout le monde, tiré de la question. */
+const sloganDe = (questionId: string) => [...questionId].reduce((s, c) => s + c.charCodeAt(0), 0) % 4;
 
 /** Une étiquette de la scène — une feinte, la ruée, le bilan —, posée une fois et allumée par le peintre. */
 function MomentDeLaScene({ moment: m, slogan }: { moment: Moment; slogan: string }) {
+  const tt = useT().royale.trappe;
   const commun = { "data-moment": m.cle, style: { ["--r" as string]: `${m.rotation}deg` } };
   switch (m.genre) {
     case "sticker":
@@ -536,8 +541,8 @@ function MomentDeLaScene({ moment: m, slogan }: { moment: Moment; slogan: string
     case "pub":
       return (
         <div className="trappe-pub" {...commun}>
-          <small>Publicité</small>
-          <b className="candy-title">Tricky Cola</b>
+          <small>{tt.publicite}</small>
+          <b className="candy-title">{MARQUE_DE_LA_PUB}</b>
           <span>{slogan}</span>
         </div>
       );
@@ -556,8 +561,8 @@ function MomentDeLaScene({ moment: m, slogan }: { moment: Moment; slogan: string
       return (
         <div className="trappe-piece" {...commun}>
           <div className="trappe-piece__dedans">
-            <i className="candy-title">PILE</i>
-            <i className="trappe-piece__face candy-title">FACE</i>
+            <i className="candy-title">{tt.pile}</i>
+            <i className="trappe-piece__face candy-title">{tt.face}</i>
           </div>
         </div>
       );
@@ -565,12 +570,12 @@ function MomentDeLaScene({ moment: m, slogan }: { moment: Moment; slogan: string
       return (
         <div className="trappe-generique" {...commun}>
           <div>
-            <b className="candy-title">Tricky Quiz</b>
-            <span>Une partie de Pierre et Tony</span>
-            <span>Questions : Hyphe</span>
-            <span>Trappes : bois véritable</span>
-            <span>Aucune boule n&apos;a été blessée pendant le tournage</span>
-            <b className="candy-title">Fin</b>
+            <b className="candy-title">{MARQUE_DU_JEU}</b>
+            <span>{tt.generiquePartie}</span>
+            <span>{tt.generiqueQuestions}</span>
+            <span>{tt.generiqueTrappes}</span>
+            <span>{tt.generiqueBoule}</span>
+            <b className="candy-title">{tt.generiqueFin}</b>
           </div>
         </div>
       );
