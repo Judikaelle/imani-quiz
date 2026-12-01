@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.90.2",
+    date: "2026-12-01",
+    heure: "10:55",
+    pousseur: "Pierre",
+    title: "Tout le jeu parle anglais",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Tout le jeu se joue en anglais**&nbsp;: l’Entraînement, le Multijoueur, la Battle Royale, les Options, l’Historique, l’Album, les autocollants et la figure se traduisent avec la langue choisie. Le récit du tuto des points aussi&nbsp;: cartes, bulles de l’avatar et étiquettes, avec les noms des cinq niveaux de confiance. Les questions et le journal des nouveautés restent en français, pour l’instant — et les lecteurs d’écran lisent le journal avec la voix française.",
+      },
+      {
+        kind: "changement",
+        text: "**En français aussi, quelques phrases changent**&nbsp;: le tuto des points ne dit plus «&nbsp;elle&nbsp;» de Léa («&nbsp;Léa hésite&nbsp;», «&nbsp;Léa garde&nbsp;»)&nbsp;; les pluriels sont justes au singulier («&nbsp;1 point perdu&nbsp;», «&nbsp;1 point&nbsp;»)&nbsp;; le temps moyen du classement du Multijoueur s’écrit «&nbsp;2,3 s&nbsp;», à la française&nbsp;; et le motif de signalement choisi en un clic est enregistré dans la langue de qui signale.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le refus de créer trop de parties d’un coup se dit dans la langue de chaque écran**&nbsp;: le serveur n’envoie plus une phrase française mais un code, que l’Entraînement, le Multijoueur et la Battle Royale mettent en mots. Le numéro de version du journal, la commande du diagnostic de la manette et les marques de la scène de pub passent aussi à l’écart du texte à traduire.",
+      },
+      {
+        kind: "changement",
+        text: "**Le décompte de la Battle Royale dit «&nbsp;On compte qui reste…&nbsp;»**&nbsp;: l’ancienne formule supposait un féminin.",
+      },
+      {
+        kind: "changement",
+        text: "**Outillage**&nbsp;: la liste des écrans traduits couvre tous les écrans du jeu, hors debug, et un test les relit pour refuser tout texte en dur qui reviendrait. Un parcours en anglais fait le tour de l’Entraînement, du salon et du tuto des points, des Options, de l’Historique et des Statistiques, avec une capture de chaque écran.",
+      },
+    ],
+  },
+  {
     version: "0.90.1",
     date: "2026-12-01",
     heure: "00:15",
