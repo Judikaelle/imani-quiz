@@ -1,5 +1,5 @@
 import { type Bataille, horlogeDe } from "@/lib/multi/bataille-au-temps";
-import type { QuestionAuProjecteur } from "@/lib/multi/reveal";
+import type { Histoire, QuestionAuProjecteur } from "@/lib/multi/reveal";
 import { CHUTE_DE_LA_MISE, SAUT_DE_LA_MISE, type Trappes, tuileAllumee } from "@/lib/multi/trappes";
 import type { Confidence } from "@/lib/quiz/confidence";
 import { playerName } from "@/lib/duel/display";
@@ -137,6 +137,32 @@ const PAS_DE_LA_OLA_MS = 110;
 const MISE_EN_PLACE_MS = 900;
 /** L'écart entre deux anneaux de la course. */
 const ECART_DES_ANNEAUX = 34;
+/**
+ * LE TEMPO DE L'ARÈNE (Tony, 1er décembre 2026 : « ça va trop vite »). Toute
+ * la scène — vols, trappes, verdict, lumière, classement — se joue sur une
+ * horloge ralentie : celle que partagent les écrans, divisée par ce tempo.
+ * Un seul réglage, appliqué partout de la même façon : les écrans restent
+ * d'accord entre eux, et rien ne se désynchronise d'une pièce à l'autre.
+ *
+ * La course autour de l'arène garde l'allure « posée » choisie le 18/11 : son
+ * étirement est divisé d'autant (`ALLURE_DE_LA_COURSE`).
+ */
+export const TEMPO_DE_L_ARENE = 1.4;
+
+/**
+ * L'histoire d'une question, dans l'Arène : sans ses autocollants — vedettes,
+ * énoncé, troupeau —, retirés pour le moment (Tony, 1er décembre 2026). La
+ * frise ne leur garde donc plus de temps.
+ */
+export function histoireSansAutocollants(h: Histoire): Histoire {
+  return { ...h, vedettes: [], surEnonce: null, troupeau: null };
+}
+
+/** L'heure de l'Arène, depuis l'heure partagée du projecteur. */
+export function horlogeDeLArene(ms: number): number {
+  return ms / TEMPO_DE_L_ARENE;
+}
+
 /** Après la course, les coureurs regagnent leur siège l'un après l'autre. */
 const ETALEMENT_APRES_LA_COURSE_MS = 120;
 /**
@@ -144,13 +170,15 @@ const ETALEMENT_APRES_LA_COURSE_MS = 120;
  * bataille des autres écrans (`etireeDe`) : l'allure « posée » de la maquette
  * « Le Tour de l'arène », après « ça va beaucoup trop vite » (Tony, 17/11).
  */
-export const ALLURE_DE_LA_COURSE = 2.5;
+export const ALLURE_DE_LA_COURSE = 2.5 / TEMPO_DE_L_ARENE;
 /** Du bout de son anneau à sa marche du podium. */
 const SAUT_SUR_LE_PODIUM_MS = 650;
 /** La médaille tombe au cou, avec un rebond. */
 const CHUTE_DE_MEDAILLE_MS = 380;
 /** Le seul bond d'une coureuse : celui de son arrêt. */
 const JOIE_A_L_ARRET_MS = 420;
+/** Où pend la médaille, depuis le centre de la figure, en unités de figure (`D` = 100) : à la hanche. */
+export const MEDAILLE_A_LA_HANCHE = { x: 40, y: 24 };
 /** La couronne de grains de la médaille. */
 export const ECLAT_DE_MEDAILLE_MS = 650;
 
@@ -851,7 +879,7 @@ export function courseA(plan: PlanDArene, t: number): { visible: number; horloge
 
 /** Le voile de l'hécatombe : la salle s'assombrit après le verdict. */
 export function voileA(plan: PlanDArene, t: number): number {
-  return plan.forme === "hecatombe" ? 0.38 * doux(prog(t, plan.verdict, 700)) : 0;
+  return plan.forme === "hecatombe" ? 0.22 * doux(prog(t, plan.verdict, 700)) : 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -871,6 +899,33 @@ export function avanceeAuCadran(C: CourseDArene, u: string, rel: number): number
 export function arretSurLAnneau(plan: PlanDArene, f: FigureDArene): Point {
   const C = plan.course!;
   return pointDeLAnneau(plan, f.anneau!, C.b.temps[f.username] / C.max);
+}
+
+/**
+ * Où se plante le drapeau du temps d'une coureuse : sur son anneau, mais du
+ * côté des gradins, à `DRAPEAU_HORS_DE_L_ANNEAU` — au-dessus d'elle, il lui
+ * tombait sur la tête (mesuré au film du 1er décembre 2026).
+ */
+export const DRAPEAU_HORS_DE_L_ANNEAU = 60;
+export function placeDuDrapeau(plan: PlanDArene, f: FigureDArene): Point {
+  const C = plan.course!;
+  const arc = arcDe(plan.n);
+  const a = C.b.temps[f.username] / C.max;
+  const r = arc.rayon - 150 - f.anneau! * ECART_DES_ANNEAUX + DRAPEAU_HORS_DE_L_ANNEAU;
+  const q = surLArc(plan.n, r, -arc.ouverture / 2 + arc.ouverture * (0.12 + 0.76 * a));
+  return { x: q.x, y: q.y - 20 };
+}
+
+/**
+ * Où claque « Bonne réponse » : au-dessus de la tuile quand rien ne l'y
+ * attend, et SOUS elle quand une autre tuile la surmonte. Elle se posait sur
+ * son bord haut, au milieu des têtes des figures qui avaient bon (film du
+ * 1er décembre 2026).
+ */
+export function placeDeLEtiquette(plan: PlanDArene, texte: string): Point {
+  const b = plan.tuiles.find((x) => x.texte === texte)!.base;
+  const surmontee = plan.tuiles.some((x) => x.texte !== texte && Math.abs(x.base.x - b.x) < b.w && x.base.y < b.y);
+  return surmontee ? { x: b.x, y: b.y + b.h / 2 + 26 } : { x: b.x, y: b.y - b.h / 2 - 52 };
 }
 
 /**
@@ -947,7 +1002,10 @@ export function medailleA(plan: PlanDArene, f: FigureDArene, t: number): (Point 
   const p = prog(t, tombe, CHUTE_DE_MEDAILLE_MS);
   const amorti = p >= 1 ? 1 : 1 - Math.cos(p * Math.PI * 2.5) * (1 - p) ** 2;
   const pose = poseA(plan, f, t);
-  return { rang: C.rangs[f.username], x: pose.x, y: pose.y + 14 * pose.s - (1 - amorti) * 120, s: pose.s };
+  // À la hanche, du côté de la salle, et non sur la poitrine : au cou, grande
+  // comme la figure, elle cachait tout l'avatar (Tony, 1er décembre 2026).
+  const cote = f.sens;
+  return { rang: C.rangs[f.username], x: pose.x + cote * MEDAILLE_A_LA_HANCHE.x * pose.s, y: pose.y + MEDAILLE_A_LA_HANCHE.y * pose.s - (1 - amorti) * 120, s: pose.s };
 }
 
 /** La couronne de grains de son métal, à l'arrêt — à l'atterrissage, au podium : de 0 (le choc) à 1 (plus rien). */
@@ -1034,6 +1092,56 @@ export function lumiereA(plan: PlanDArene, t: number): Lumiere {
     balaie: passage === undefined ? null : -1 + (2 * (d - passage)) / BALAYAGE_MS,
     halo: doux(prog(d, 300, 400)) * reste,
   };
+}
+
+/* ---------------------------------------------------------------------------
+   LA FÊTE DU VERDICT — l'onde et les confettis (Tony, 1er décembre 2026 :
+   « rajoute des effets sympas »)
+   --------------------------------------------------------------------------- */
+
+/** Combien de confettis jaillissent de la bonne tuile. */
+export const CONFETTIS = 30;
+/** Ce que vit un confetti, de son jaillissement à sa disparition. */
+export const VIE_D_UN_CONFETTI_MS = 1_900;
+/** Ce que met l'onde à s'élargir et à s'éteindre. */
+export const ONDE_MS = 700;
+/** La pesanteur des confettis, en unités par seconde au carré. */
+const PESANTEUR = 900;
+
+/** Un tirage de 0 à 1, toujours le même pour le même confetti : les écrans voient la même fête. */
+function tirage(k: number, graine: number): number {
+  const x = Math.sin(k * 127.1 + graine * 311.7) * 43_758.5453;
+  return x - Math.floor(x);
+}
+
+/**
+ * L'onde qui part de la bonne tuile au verdict : son rayon (de 0 à 1, en
+ * largeur de tuile) et sa présence. Rien avant le verdict : rien ne s'y devine.
+ */
+export function ondeA(plan: PlanDArene, t: number): { r: number; a: number } | null {
+  const d = t - plan.verdict;
+  if (d < 0 || d >= ONDE_MS) return null;
+  const p = d / ONDE_MS;
+  return { r: 1 - (1 - p) ** 3, a: 1 - p };
+}
+
+/**
+ * Le confetti `k` à l'instant t, depuis le centre de la bonne tuile : il
+ * jaillit en gerbe vers le haut, retombe sous la pesanteur en tournoyant, et
+ * s'efface en fin de vie. Null avant le verdict, et après.
+ */
+export function confettiA(plan: PlanDArene, k: number, t: number): { dx: number; dy: number; rot: number; a: number; couleur: number } | null {
+  const d = t - plan.verdict - 60 - tirage(k, 1) * 120;
+  if (d < 0 || d >= VIE_D_UN_CONFETTI_MS) return null;
+  const s = d / 1000;
+  // Une gerbe vers le haut, ouverte de ±70° autour de la verticale.
+  const angle = -Math.PI / 2 + (tirage(k, 2) - 0.5) * ((140 * Math.PI) / 180);
+  const vitesse = 420 + tirage(k, 3) * 380;
+  const frein = Math.exp(-s * 1.6);
+  const dx = Math.cos(angle) * vitesse * (1 - frein) / 1.6 + Math.sin(d / 140 + k) * 10;
+  const dy = Math.sin(angle) * vitesse * (1 - frein) / 1.6 + 0.5 * PESANTEUR * s * s * 0.45;
+  const a = 1 - Math.max(0, (d - VIE_D_UN_CONFETTI_MS * 0.7) / (VIE_D_UN_CONFETTI_MS * 0.3));
+  return { dx, dy, rot: d * (0.4 + tirage(k, 4) * 0.8) * (k % 2 ? 1 : -1), a, couleur: k % 4 };
 }
 
 /* ---------------------------------------------------------------------------

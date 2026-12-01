@@ -4364,9 +4364,12 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   overflow: hidden;
   border-radius: 1.5rem;
   border: 3px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  /* Une lumière douce tombe d'en haut, où sont les réponses ; la lueur magique
+     monte du fond du bol. Plus clair qu'avant : la salle virait au noir (Tony, 01/12). */
   background:
-    radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--candy-magic) 20%, transparent), transparent 70%),
-    color-mix(in srgb, var(--card) 45%, var(--background));
+    radial-gradient(ellipse 60% 45% at 50% 0%, color-mix(in srgb, var(--candy-gold) 12%, transparent), transparent 75%),
+    radial-gradient(ellipse 70% 55% at 50% 100%, color-mix(in srgb, var(--candy-magic) 26%, transparent), transparent 70%),
+    color-mix(in srgb, var(--card) 70%, var(--background));
 }
 /* Dans le projecteur, la salle prend la place que la fenêtre lui laisse :
    toute la largeur, ou la hauteur du cadre fois deux (elle est deux fois plus
@@ -4451,16 +4454,20 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 .arene-tuile[data-tremble] {
   animation: trappe-tremble 90ms linear infinite;
 }
+/* Une tuile tombée pâlit dans sa couleur — plus de noir (Tony, 01/12). */
 .arene-tuile[data-ouverte],
 .arene-tuile[data-refermee] {
-  background: radial-gradient(color-mix(in srgb, var(--card) 62%, #000), color-mix(in srgb, var(--card) 76%, #000) 75%);
+  background: color-mix(in srgb, var(--card) 80%, var(--candy-magic));
+  color: color-mix(in srgb, var(--foreground) 60%, transparent);
 }
 .arene-tuile[data-ouverte] .trappe-trou,
 .arene-tuile[data-refermee] .trappe-trou {
   opacity: 1;
+  background: radial-gradient(color-mix(in srgb, var(--card) 70%, var(--candy-ink)), color-mix(in srgb, var(--card) 85%, var(--candy-magic)) 80%);
+  box-shadow: inset 0 0.4cqw 0.6cqw color-mix(in srgb, var(--candy-ink) 50%, transparent);
 }
 .arene-tuile[data-ouverte] .trappe-vantail {
-  filter: brightness(0.45);
+  filter: brightness(0.8);
   animation: trappe-battant 650ms cubic-bezier(0.55, 0, 0.7, 1.3) both;
 }
 .arene-tuile[data-ouverte] .trappe-vantail--g {
@@ -4528,7 +4535,7 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   width: 5cqw;
   height: 1.2cqw;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(0 0 0 / 0.55), transparent 70%);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--candy-ink) 55%, transparent), transparent 70%);
   opacity: 0;
 }
 .arene-chaise {
@@ -4571,10 +4578,6 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 .arene-plaque--faux {
   background: var(--candy-lose);
   color: var(--candy-ink);
-}
-.arene-collant {
-  z-index: 130;
-  transform: translate(-50%, -50%);
 }
 /* La couronne d'une médaille reprend son métal, par rang. */
 .arene-calque--eclats {
@@ -4771,7 +4774,9 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   height: 100%;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(ellipse 17% 16% at var(--trou-x, 50%) var(--trou-y, 25%), transparent 40%, color-mix(in srgb, #0a0414 64%, transparent) 100%);
+  /* Un léger voile violet autour de la bonne tuile, pas une nuit : à 64 % de
+     noir, toute la salle s'éteignait (Tony, 01/12). */
+  background: radial-gradient(ellipse 24% 24% at var(--trou-x, 50%) var(--trou-y, 25%), transparent 45%, color-mix(in srgb, var(--candy-ink) 28%, transparent) 100%);
 }
 .arene-rayons {
   z-index: 4;
@@ -4821,6 +4826,42 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   opacity: 0;
   pointer-events: none;
 }
+/* LA FÊTE DU VERDICT (01/12/2026) : l'onde qui part de la bonne tuile, et les
+   confettis — le peintre pose opacity et transform (`ondeA`, `confettiA`). */
+.arene-onde {
+  z-index: 6;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  border: 0.35cqw solid var(--candy-gold);
+  box-shadow: 0 0 1.6cqw color-mix(in srgb, var(--candy-gold) 60%, transparent), inset 0 0 1.2cqw color-mix(in srgb, var(--candy-gold) 40%, transparent);
+}
+.arene-confetti {
+  z-index: 126;
+  width: 0.7cqw;
+  height: 1.05cqw;
+  border-radius: 0.12cqw;
+  pointer-events: none;
+  opacity: 0;
+}
+.arene-confetti--or {
+  background: var(--candy-gold);
+}
+.arene-confetti--vert {
+  background: var(--candy-win);
+}
+.arene-confetti--magie {
+  background: var(--candy-magic);
+}
+.arene-confetti--blanc {
+  background: #fff6d8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arene-onde,
+  .arene-confetti {
+    display: none;
+  }
+}
 .arene-halo-juste {
   position: absolute;
   inset: -16%;
@@ -4839,20 +4880,20 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   background: radial-gradient(circle, color-mix(in srgb, var(--foreground) 70%, transparent) 1.2px, transparent 1.6px) 0 0 / 0.9cqw 0.9cqw;
   mask-image: radial-gradient(ellipse closest-side, transparent 45%, #000 60%, transparent 100%);
 }
+/* Les mots se posent droits, sans grossir ni pencher : grossis et penchés, ils
+   se lisaient de travers (Tony, 1er décembre 2026). */
 .enonce-mot {
   display: inline-block;
-  animation: enonce-mot-tombe 250ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation: enonce-mot-tombe 320ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 @keyframes enonce-mot-tombe {
   from {
     opacity: 0;
-    translate: 0 -0.9em;
-    scale: 1.35;
+    translate: 0 -0.35em;
   }
   to {
     opacity: 1;
     translate: 0 0;
-    scale: 1;
   }
 }
 .enonce-reflet {
@@ -4874,46 +4915,14 @@ html[data-gamepad="on"] [data-touche="clavier"] {
     translate: 20% 0;
   }
 }
-.enonce-pointille {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 0.7rem;
-  height: 4px;
-  background: radial-gradient(circle, var(--candy-gold) 1.6px, transparent 2px) 0 50% / 10px 4px repeat-x;
-  transform-origin: 0 50%;
-  animation: enonce-pointille 380ms cubic-bezier(0.3, 0, 0.2, 1) both;
-}
-@keyframes enonce-pointille {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 1 1;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .enonce-mot,
-  .enonce-reflet,
-  .enonce-pointille {
+  .enonce-reflet {
     animation-duration: 1ms;
   }
 }
-/* LES SITUATIONS RIGOLOTES (30/11/2026) : le suspense avant le verdict,
-   l'affiche de BD qui claque au verdict, sa pluie d'emoji, le halo de couleur
-   des personnes qu'elle nomme. Le peintre pose opacity et transform. */
-.arene-ton--or {
-  --ton: var(--candy-gold);
-}
-.arene-ton--vert {
-  --ton: var(--candy-win);
-}
-.arene-ton--rouge {
-  --ton: var(--candy-lose);
-}
-.arene-ton--blanc {
-  --ton: #fff6d8;
-}
+/* Le suspense, avant le verdict (30/11/2026). Les affiches des situations, leur
+   pluie d'emoji et leurs halos sont retirés avec les autocollants (Tony, 01/12). */
 .arene-suspense {
   z-index: 130;
   transform: translate(-50%, -50%);
@@ -4931,51 +4940,11 @@ html[data-gamepad="on"] [data-touche="clavier"] {
     animation: none;
   }
 }
-.arene-affiche {
-  z-index: 140;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3cqw;
-  padding: 1.1cqw 2.2cqw 1.2cqw;
-  border-radius: 1.6cqw;
-  background: var(--ton);
-  color: var(--candy-ink);
-  border: 0.3cqw solid var(--candy-ink);
-  box-shadow: 0 0.5cqw 0 var(--candy-ink), 0 0 3.5cqw color-mix(in srgb, var(--ton) 55%, transparent);
-  text-align: center;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-}
-.arene-affiche strong {
-  font-size: 3.4cqw;
-  line-height: 1;
-}
-.arene-affiche small {
-  font-weight: 800;
-  font-size: 1.35cqw;
-}
-.arene-pluie {
-  z-index: 135;
-  font-size: 2.6cqw;
-  opacity: 0;
-  pointer-events: none;
-}
-.arene-halo-situation {
-  position: absolute;
-  inset: -26%;
-  z-index: -1;
-  border-radius: 50%;
-  border: 0.3cqw dashed var(--ton);
-  box-shadow: 0 0 2.2cqw 0.6cqw color-mix(in srgb, var(--ton) 55%, transparent);
-  opacity: 0;
-}
 .arene-voile {
   z-index: 4;
   width: 100%;
   height: 100%;
-  background: #0a0414;
+  background: var(--candy-ink);
   opacity: 0;
   pointer-events: none;
 }
