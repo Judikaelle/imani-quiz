@@ -232,9 +232,16 @@ export function creerMoteur({ scene, lu, figure, nom, bareme, textes: t, echelle
       h: r.height / z,
     };
   }
-  function rectsDuContenu(ignorer: Element | null): Rect[] {
-    return [...scene.querySelectorAll(CONTENU)]
-      .filter((elt) => !(ignorer && ignorer.contains(elt)) && !elt.closest(".tt-attend"))
+  /**
+   * `pourUneBulle` : ce qu'une bulle doit éviter en plus. Elle reste ouverte
+   * pendant que la scène continue : ce qui attend (`tt-attend`) va paraître
+   * SOUS ELLE — les termes de l'addition apparaissaient un à un sous la bulle
+   * qui les annonçait —, et la réaction du guide, posée juste avant qu'il
+   * parle, se retrouvait sur ses mots (Tony, 1er décembre 2026).
+   */
+  function rectsDuContenu(ignorer: Element | null, pourUneBulle = false): Rect[] {
+    return [...scene.querySelectorAll(pourUneBulle ? `${CONTENU},.tt-reaction` : CONTENU)]
+      .filter((elt) => !(ignorer && ignorer.contains(elt)) && (pourUneBulle || !elt.closest(".tt-attend")))
       .map((elt) => {
         const { l, t, r, b } = boite(elt);
         return { e: elt, l, t, r, b };
@@ -694,7 +701,7 @@ export function creerMoteur({ scene, lu, figure, nom, bareme, textes: t, echelle
           left: c === "tt-cote-d" ? this.x + 40 * t + 6 : this.x - 40 * t - 6 - w,
           top: borne(yCote, 6, H - hb - 6),
         });
-      const rects = rectsDuContenu(null);
+      const rects = rectsDuContenu(null, true);
       const occupe = this.corpsA(this.x, this.y);
       let choisie = places[0];
       let cout = Infinity;

@@ -473,6 +473,50 @@ test("le tuto des points passe au-dessus de la barre système", async ({ page })
 });
 
 /**
+ * Une bulle du guide ne cache pas ce qui paraît pendant qu'elle est ouverte.
+ *
+ * Dans « Une addition complète », la bulle « On met tout ensemble ! » se
+ * posait là où les termes de l'addition attendaient, invisibles : ils
+ * apparaissaient un à un SOUS ELLE (Tony, 1er décembre 2026).
+ */
+test("une bulle du tuto ne cache pas les termes de l'addition", async ({ page }) => {
+  test.setTimeout(200_000);
+  await seConnecter(page);
+  await ouvrirUnSalon(page);
+  await page.getByRole("button", { name: /Comment on marque des points/ }).click();
+  const tuto = page.getByRole("dialog");
+  // Jusqu'à la dernière scène : la suite du principe n'arrive qu'à sa fin (un peu plus
+  // d'une minute) ; ensuite, chaque scène a son bouton d'emblée.
+  await tuto.getByRole("button", { name: "Comprendre les points ›" }).click({ timeout: 100_000, force: true });
+  for (let k = 0; k < 8; k++) await page.locator("[data-tt-suite]").click({ force: true });
+  await expect(page.locator("#titre-tuto")).toContainText(/Une addition complète/);
+
+  // Chaque terme, à l'instant où il paraît, et tant que la bulle qui l'annonce est ouverte.
+  const sousLaBulle = page.evaluate(
+    () =>
+      new Promise<string[]>((fini) => {
+        const caches = new Set<string>();
+        const t0 = performance.now();
+        const tic = setInterval(() => {
+          const b = document.querySelector(".tt-bulle.tt-ouverte")?.getBoundingClientRect();
+          const termes = [...document.querySelectorAll(".tt-addition .tt-terme:not(.tt-attend)")];
+          if (b)
+            for (const e of termes) {
+              const r = e.getBoundingClientRect();
+              const ov = Math.max(0, Math.min(r.right, b.right) - Math.max(r.left, b.left)) * Math.max(0, Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top));
+              if (ov > 0.05 * r.width * r.height) caches.add(e.textContent ?? "");
+            }
+          if (termes.length >= 6 || performance.now() - t0 > 40_000) {
+            clearInterval(tic);
+            fini([...caches]);
+          }
+        }, 60);
+      }),
+  );
+  expect(await sousLaBulle).toEqual([]);
+});
+
+/**
  * Le tuto des points s'ouvre seul, une fois, au premier salon.
  *
  * Un nouveau joueur arrive au salon sans savoir que sa confiance vaut des
