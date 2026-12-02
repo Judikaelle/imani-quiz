@@ -153,6 +153,18 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**Marteler «&nbsp;Question suivante&nbsp;» n’avance plus que d’une question**&nbsp;: les clics se mettent en file, et chacun faisait passer une question, répondue ou non — huit clics rapides menaient au bilan, 0 sur 5. Un clic venu d’une question déjà quittée ne fait plus rien. Trouvé par les tests de comportement de l’audit.",
       },
+      {
+        kind: "correctif",
+        text: "**Une séance rechargée garde la proposition touchée**&nbsp;: elle ne vivait que dans l’écran, et après un rechargement la certitude ne s’offrait plus — alors que le choix était bien enregistré.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les propositions ne changent plus de place d’un rechargement à l’autre**&nbsp;: l’écran de l’Entraînement les remélangeait au hasard, après le serveur, et chaque page ouverte en pleine question levait une erreur d’affichage. Il garde maintenant l’ordre que le serveur a tiré.",
+      },
+      {
+        kind: "correctif",
+        text: "**Revenir en arrière depuis le bilan montre la séance qu’on vient de finir**&nbsp;: la page de l’Entraînement revenait de la mémoire du navigateur, d’avant la séance, et «&nbsp;Tes dernières séances&nbsp;» disait «&nbsp;Rien encore&nbsp;».",
+      },
     ],
   },
   {

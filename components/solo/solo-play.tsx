@@ -39,7 +39,6 @@ import { ExplicationSourcee } from "@/components/quiz/explication-sourcee";
 import { departDeSeance } from "@/lib/solo/depart";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { EtatSolo } from "@/lib/solo/queries";
-import { melange } from "@/lib/quiz/melange";
 
 /**
  * Une séance d'entraînement.
@@ -57,7 +56,8 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   const router = useRouter();
   const t = useT();
   const [etat, setEtat] = useState(initial);
-  const [monPick, setMonPick] = useState<string | null>(null);
+  // Le choix déjà fait revient avec la séance : une page rechargée le retrouve.
+  const [monPick, setMonPick] = useState<string | null>(initial.monChoix ?? null);
   const file = useRef<Promise<void>>(Promise.resolve());
 
   const playFx = useEffetsDuJeu();
@@ -89,16 +89,16 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   const [derniereQuestion, setDerniereQuestion] = useState(questionId);
   if (derniereQuestion !== questionId) {
     setDerniereQuestion(questionId);
-    setMonPick(null);
+    setMonPick(etat.monChoix ?? null);
   }
 
-  // Mélangées par question : l'ordre du corpus place souvent la bonne réponse
-  // en tête, et une séance entière la donnerait au premier bouton.
-  const propositions = useMemo(
-    () => (etat.question?.choices ? melange(etat.question.choices) : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- remélanger sur la question, pas sur chaque rendu
-    [questionId],
-  );
+  // Dans l'ordre servi : le serveur les mélange déjà, d'un tirage qu'on ne
+  // refait pas chez soi (lib/quiz/ordre-servi.ts). Les remélanger ici, au
+  // hasard et pendant le rendu, donnait au serveur et au navigateur deux ordres
+  // différents — une erreur d'hydratation à chaque page ouverte en pleine
+  // question, et un autre ordre à chaque rechargement (parcours de
+  // comportement du 2 décembre 2026).
+  const propositions = useMemo(() => etat.question?.choices ?? [], [etat.question?.choices]);
 
   /**
    * Les gestes s'enchaînent, ils ne se bousculent pas.
