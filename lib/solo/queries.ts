@@ -339,10 +339,18 @@ export async function engagerSolo(
 }
 
 /** Passe à la question suivante, ou referme la séance s'il n'y en a plus. */
-export async function suivanteSolo(id: string, username: string): Promise<void> {
+/**
+ * Passe à la question suivante — depuis `depuis`, la question où l'on a
+ * cliqué. Les gestes se mettent en file (components/solo/solo-play.tsx) : huit
+ * clics rapides sur « Question suivante » avançaient de huit questions, et la
+ * séance finissait à 0 sur 5 (parcours de comportement du 2 décembre 2026).
+ * Un clic venu d'une question déjà quittée ne fait plus rien.
+ */
+export async function suivanteSolo(id: string, username: string, depuis?: number): Promise<void> {
   const db = getDuelDb();
   const seance = await seancePour(id, username);
   if (!seance || seance.finishedAt) return;
+  if (depuis !== undefined && depuis !== seance.currentIndex) return;
 
   const suivant = seance.currentIndex + 1;
   if (suivant >= seance.questionIds.length) {
