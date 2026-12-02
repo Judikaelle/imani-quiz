@@ -110,7 +110,7 @@ export async function seConnecter(page: Page, prenom = "Testeuse", identifiant =
   // prénom vient du compte.
   if (identifiant.startsWith("demo")) await page.getByPlaceholder(/Ton pseudo/).fill(prenom);
   await page.getByRole("button", { name: "Se connecter" }).click();
-  // On attend le menu, pas le titre : « Tricky Quiz » s'affiche aussi sur
+  // On attend le menu, pas le titre : « Imani Quizz » s'affiche aussi sur
   // l'écran de connexion, si bien qu'une attente sur lui passait avant même
   // que le cookie ne soit posé — tous les parcours se jouaient alors sur la
   // page de connexion, et leurs assertions négatives y passaient au vert.

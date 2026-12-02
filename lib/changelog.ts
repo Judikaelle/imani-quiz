@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.92.0",
+    date: "2026-12-02",
+    heure: "15:10",
+    pousseur: "Tony",
+    title: "Le jeu s’appelle Imani Quizz",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le jeu a trouvé son nom&nbsp;: Imani Quizz.** Il remplace «&nbsp;Tricky Quiz&nbsp;» partout où il s’affiche — l’onglet du navigateur, l’écran de connexion, le menu et sa carte, l’écran «&nbsp;À propos&nbsp;», le premier mot du tuto, l’écran d’erreur au démarrage — en français comme en anglais. La pub de la Battle Royale suit&nbsp;: «&nbsp;Tricky Cola&nbsp;» devient «&nbsp;Imani Cola&nbsp;». Les noms techniques (dépôt, bases, paquet) ne changent pas.",
+      },
+    ],
+  },
+  {
     version: "0.91.9",
     date: "2026-12-02",
     heure: "15:10",

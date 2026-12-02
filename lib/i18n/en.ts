@@ -47,7 +47,7 @@ export const en: Traduction = {
     aide: "The interface language. Questions are still in French for now.",
   },
   meta: {
-    titre: "Tricky Quiz",
+    titre: "Imani Quizz",
     description: "Real-time multiplayer quiz",
   },
   connexion: {
@@ -80,7 +80,7 @@ export const en: Traduction = {
   },
   menu: {
     bienvenue: (pseudo: string) => `Welcome, ${pseudo}`,
-    nomCourt: "Tricky",
+    nomCourt: "Imani",
     version: (v: string) => `v${v}`,
     etiquette: "Main menu",
     entrees: {
@@ -123,7 +123,7 @@ export const en: Traduction = {
       album: "Album",
       options: "Options",
       debug: "Debug",
-      ailleurs: "Tricky Quiz",
+      ailleurs: "Imani Quizz",
       multi: "Multiplayer",
       matchMulti: "Multiplayer Playoffs",
       historique: "History",
@@ -197,7 +197,7 @@ export const en: Traduction = {
     explication: "Something went wrong on our side. The incident has been reported; nothing you played is lost.",
     reessayer: "Try again",
     reference: "ref.",
-    demarrage: "Tricky Quiz couldn't start",
+    demarrage: "Imani Quizz couldn't start",
     incidentRemonte: "The incident has been reported. Reloading is usually enough.",
     recharger: "Reload",
     introuvable: "This address leads nowhere. It may have existed once, or is closed to you.",

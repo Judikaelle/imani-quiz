@@ -34,7 +34,7 @@ export const fr = {
     aide: "La langue de l'interface. Les questions restent en français pour l'instant.",
   },
   meta: {
-    titre: "Tricky Quiz",
+    titre: "Imani Quizz",
     description: "Quiz à plusieurs, en temps réel",
   },
   connexion: {
@@ -69,7 +69,7 @@ export const fr = {
   },
   menu: {
     bienvenue: (pseudo: string) => `Bienvenue, ${pseudo}`,
-    nomCourt: "Tricky",
+    nomCourt: "Imani",
     version: (v: string) => `v${v}`,
     etiquette: "Menu principal",
     entrees: {
@@ -127,7 +127,7 @@ export const fr = {
       salleRoyale: "Partie de Battle Royale",
       seanceSolo: "Séance d'entraînement",
       bilan: "Bilan de la séance",
-      ailleurs: "Tricky Quiz",
+      ailleurs: "Imani Quizz",
     },
     destinations: {
       menu: "Menu",
@@ -188,7 +188,7 @@ export const fr = {
       "Quelque chose n'a pas tenu de notre côté. L'incident est remonté ; rien de ce que tu as joué n'est perdu.",
     reessayer: "Réessayer",
     reference: "réf.",
-    demarrage: "Tricky Quiz n'a pas pu démarrer",
+    demarrage: "Imani Quizz n'a pas pu démarrer",
     incidentRemonte: "L'incident est remonté. Un rechargement suffit le plus souvent.",
     recharger: "Recharger",
     introuvable: "Cette adresse ne mène nulle part. Elle a peut-être existé, ou t'est fermée.",
