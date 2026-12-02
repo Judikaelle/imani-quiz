@@ -6,6 +6,15 @@ import {
   arretSurLAnneau,
   feteDe,
   medailleA,
+  MEDAILLE_A_LA_HANCHE,
+  placeDeLEtiquette,
+  placeDuDrapeau,
+  CONFETTIS,
+  confettiA,
+  ondeA,
+  VIE_D_UN_CONFETTI_MS,
+  histoireSansAutocollants,
+  horlogeDeLArene,
   numeroDeLaCourse,
   rangsDe,
   surLaMarche,
@@ -30,7 +39,7 @@ import {
   siegeDe,
   tuileA,
 } from "./arene";
-import { CHUTE_PAR_FIGURE_MS, DEBUT_DES_TUILES_MS, type QuestionAuProjecteur } from "./reveal";
+import { CHUTE_PAR_FIGURE_MS, DEBUT_DES_TUILES_MS, friseDe, histoireDe, type QuestionAuProjecteur } from "./reveal";
 import { batailleDe, etireeDe, horlogeDe } from "./bataille-au-temps";
 import { trappesDe } from "./trappes";
 import type { Confidence } from "@/lib/quiz/confidence";
@@ -628,5 +637,77 @@ describe("le suspense et l'affiche", () => {
     assert.equal(pleine.a, 1);
     assert.ok(afficheA(p, p.verdict + 650).s > pleine.s, "elle claque, plus grande en arrivant");
     assert.equal(afficheA(p, p.course!.depart).a, 0, "partie avant la course");
+  });
+});
+
+describe("le reveal de l'Arène, revu le 1er décembre 2026", () => {
+  it("se joue plus lentement que l'horloge partagée, et du même pas du début à la fin", () => {
+    assert.ok(horlogeDeLArene(10_000) < 10_000, "plus lent");
+    assert.ok(horlogeDeLArene(10_000) >= 5_000, "pas au ralenti pour autant");
+    assert.equal(horlogeDeLArene(20_000), 2 * horlogeDeLArene(10_000), "le même tempo partout : les écrans restent d'accord");
+  });
+
+  it("sans autocollants, la frise ne leur garde plus de temps", () => {
+    // Une seule voix juste contre la table : la question a ses vedettes.
+    const q = question(["Canberra", "Sydney", "Sydney", "Perth", "Sydney"]);
+    const joueurs = NOMS.slice(0, 5);
+    const h = histoireDe(q, joueurs, []);
+    assert.ok(h.vedettes.length > 0, "la question a bien des vedettes");
+    const sans = histoireSansAutocollants(h);
+    assert.deepEqual([sans.vedettes, sans.surEnonce, sans.troupeau], [[], null, null]);
+    assert.ok(friseDe(sans, 5, "arene").fin < friseDe(h, 5, "arene").fin, "la frise raccourcit d'autant");
+  });
+
+  it("la médaille pend à la hanche, du côté de la salle : elle ne couvre plus la figure", () => {
+    const p = plan(["Canberra", "Sydney", "Canberra", "Sydney", "Canberra", "Melbourne", "Canberra", "Sydney"], BONNE, [], "q-arene", true, "cou");
+    const C = p.course!;
+    for (const f of p.figures.filter((x) => x.anneau !== null)) {
+      const t = C.debut + C.b.duree + 3_000;
+      const pose = poseA(p, f, t);
+      const m = medailleA(p, f, t)!;
+      // Le haut de la figure — sa tête — reste dégagé : la médaille est plus bas que son centre, et de côté.
+      assert.ok(m.y >= pose.y + 0.2 * 100 * pose.s, `${f.username} : sous le milieu de la figure`);
+      assert.ok(Math.abs(m.x - pose.x) >= 0.35 * 100 * pose.s, `${f.username} : de côté`);
+      assert.equal(Math.sign(m.x - pose.x), f.sens, `${f.username} : du côté de la salle`);
+    }
+    assert.ok(MEDAILLE_A_LA_HANCHE.x > 0);
+  });
+
+  it("la fête du verdict : rien avant lui, puis une onde et des confettis qui jaillissent, retombent et s'en vont", () => {
+    const p = plan(["Canberra", "Sydney", "Canberra", "Perth"]);
+    assert.equal(ondeA(p, p.verdict - 1), null, "pas d'onde avant le verdict : rien ne s'y devine");
+    assert.ok(ondeA(p, p.verdict + 100)!.a > 0);
+    for (let k = 0; k < CONFETTIS; k++) {
+      assert.equal(confettiA(p, k, p.verdict - 1), null, `confetti ${k} avant le verdict`);
+      const haut = confettiA(p, k, p.verdict + 450)!;
+      const bas = confettiA(p, k, p.verdict + 1_600)!;
+      assert.ok(haut.dy < 0, `confetti ${k} : il jaillit vers le haut`);
+      assert.ok(bas.dy > haut.dy, `confetti ${k} : puis il retombe`);
+      assert.equal(confettiA(p, k, p.verdict + 300 + VIE_D_UN_CONFETTI_MS), null, `confetti ${k} : il s'en va`);
+      assert.deepEqual(confettiA(p, k, p.verdict + 700), confettiA(p, k, p.verdict + 700), "le même sur tous les écrans");
+    }
+  });
+
+  it("« Bonne réponse » ne se pose ni sur une autre tuile ni sur les têtes de sa tuile", () => {
+    for (const bonne of TUILES) {
+      const p = plan(["Canberra", "Sydney", "Melbourne", "Perth", "Canberra", "Sydney"], bonne);
+      const b = p.tuiles.find((x) => x.texte === bonne)!.base;
+      const e = placeDeLEtiquette(p, bonne);
+      // Les têtes des figures posées montent jusqu'au bord haut de la tuile : l'étiquette s'en tient loin.
+      assert.ok(e.y <= b.y - b.h / 2 - 40 || e.y >= b.y + b.h / 2 + 20, `${bonne} : loin des têtes`);
+      for (const x of p.tuiles.filter((x) => x.texte !== bonne))
+        assert.ok(Math.abs(e.x - x.base.x) >= x.base.w / 2 + 60 || Math.abs(e.y - x.base.y) >= x.base.h / 2 + 12, `${bonne} : pas sur ${x.texte}`);
+    }
+  });
+
+  it("le drapeau du temps se plante à côté de sa coureuse, pas sur sa tête", () => {
+    const p = plan(["Canberra", "Sydney", "Canberra", "Sydney", "Canberra", "Melbourne", "Canberra", "Sydney"], BONNE, [], "q-arene", true, "cou");
+    const C = p.course!;
+    for (const f of p.figures.filter((x) => x.anneau !== null)) {
+      const pose = poseA(p, f, C.debut + C.b.arrivees[f.username] + 50);
+      const tete = { x: pose.x, y: pose.y - 30 * pose.s };
+      const d = placeDuDrapeau(p, f);
+      assert.ok(Math.hypot(d.x - tete.x, d.y - tete.y) >= 50 * pose.s + 20, `${f.username} : loin de sa tête`);
+    }
   });
 });

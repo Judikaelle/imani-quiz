@@ -98,35 +98,17 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   // défaut : le projecteur enchaînait déjà tout seul, elle sert à le couper.
   await expect(a.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "true");
 
-  // La première question a toujours son sticker : une hécatombe, un carton
-  // plein, la seule bonne réponse — il colle à sa carte, dans la place
-  // qu'elle lui garde —, ou, à deux bonnes réponses, un éclair : celui-là se
-  // gagne dans la bataille au temps, et se colle sur le couloir de la plus
-  // vive (1er novembre 2026).
-  await expect(a.locator("[data-reveal-multi] [data-creneau] [data-sticker], [data-bataille] [data-couloir] [data-sticker]").first()).toBeVisible({
-    timeout: 30_000,
-  });
+  // Plus d'autocollant dans l'Arène pour le moment (Tony, 1er décembre 2026) :
+  // ni sur l'énoncé, ni sur les sièges, ni sur le classement, épuré.
+  // Ils se collaient de 500 ms à 2,3 s après le verdict : on laisse passer ce temps, tempo de l'Arène compris.
+  await expect(a.locator("[data-tuile][data-verdict=juste]").first()).toBeVisible({ timeout: 20_000 });
+  await a.waitForTimeout(4_000);
+  await expect(a.locator("[data-reveal-multi] [data-sticker]")).toHaveCount(0);
 
   // L'hôte avance, et les deux écrans suivent.
   await a.getByRole("button", { name: "Question suivante" }).click();
   await expect(a.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
   await expect(b.getByText("Question 2/5")).toBeVisible({ timeout: 20_000 });
-
-  // Sa carte partie, il reste — sans rien cacher. Il restait à sa place et se
-  // posait sur l'écran suivant (11 octobre 2026). Depuis que le classement
-  // reste à côté des tuiles (1er novembre 2026), le projecteur prend toute la
-  // largeur, marges comprises : le sticker va dans la pile de la barre du
-  // haut, entre ses deux coins, dans les 64 premiers pixels. Les autres écrans
-  // le rangent toujours dans une marge.
-  const dansLaPile = a.locator("[data-planche]:not([data-marges]) [data-dans-la-pile]");
-  await expect(dansLaPile.first()).toBeAttached({ timeout: 10_000 });
-  await expect(a.locator("[data-planche][data-marges]")).toHaveCount(0);
-  await expect(async () => {
-    for (const sticker of await dansLaPile.all()) {
-      const boite = (await sticker.boundingBox())!;
-      expect(boite.y).toBeLessThan(64);
-    }
-  }).toPass({ timeout: 5_000 });
 
   // Passer au classement ne vaut que pour soi : l'hôte reste au projecteur.
   await b.getByRole("button", { name: "Passer au classement" }).click();
@@ -143,14 +125,9 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
     await expect(page.locator("[data-case]")).toHaveCount(15);
   }
 
-  // Ses autocollants l'ont suivi jusqu'au classement — où, le projecteur
-  // parti, ils retrouvent les marges ; ils ne le suivent pas au menu, où ils
-  // couvraient l'accueil de part et d'autre (30 octobre 2026).
-  await expect(a.locator("[data-planche][data-marges] [data-en-marge]").first()).toBeAttached();
   await a.getByRole("button", { name: "Aller au menu principal" }).click();
   await expect(a).toHaveURL(/\/$/, { timeout: 20_000 });
   await expect(a.getByRole("link", { name: "Historique" })).toBeVisible();
-  await expect(a.locator("[data-planche] [data-en-marge], [data-planche] [data-dans-la-pile]")).toHaveCount(0);
 
   await Promise.all(contextes.map((ctx) => ctx.close()));
 });

@@ -40,6 +40,7 @@ export function ClassementEnDirect({
   partis,
   vedettes,
   colonnes = 1,
+  epure = false,
 }: {
   /** Pour nommer l'autocollant de rang — voir Autocollant. */
   questionId: string;
@@ -68,6 +69,14 @@ export function ClassementEnDirect({
    * lit colonne par colonne, du haut à gauche au bas à droite.
    */
   colonnes?: number;
+  /**
+   * ÉPURÉ (l'Arène, Tony, 1er décembre 2026 : « pas besoin de texte ») : ni
+   * titre, ni règle des vagues, ni addition sous le tableau, ni flèches de
+   * rang, ni autocollants. Restent le rang, la figure, le nom, le ✓ ou le ✗,
+   * la pièce qui arrive et le score. Ma place se dit toujours au lecteur
+   * d'écran : l'addition reste, hors de la vue.
+   */
+  epure?: boolean;
 }) {
   const tr = useT().multi.classement;
   const apres = elapsed >= reclassement;
@@ -102,8 +111,14 @@ export function ClassementEnDirect({
 
   return (
     <section aria-label={tr.titre} className="flex min-w-0 flex-col" data-classement-en-direct="">
-      <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">{tr.titre}</p>
-      <EnTeteDeLaCourse course={course} t={t} username={username} />
+      {epure ? (
+        <h2 className="sr-only">{tr.titre}</h2>
+      ) : (
+        <>
+          <p className="mb-2 text-[calc(0.7rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.2em] text-muted-foreground">{tr.titre}</p>
+          <EnTeteDeLaCourse course={course} t={t} username={username} />
+        </>
+      )}
       <ol
         className="relative rounded-3xl transition-shadow"
         aria-label={tr.provisoire}
@@ -122,7 +137,7 @@ export function ClassementEnDirect({
           const m = marque(u);
           const k = vedettes ? vedettes.liste.findIndex((v) => v.username === u) : -1;
           const vedette = vedettes && k >= 0 && elapsed >= vedettes.enPlace + k * VEDETTE_EN_PLACE_MS ? vedettes.liste[k] : null;
-          const sticker = mouvements.sticker?.username === u && elapsed >= stickerDuTableau ? mouvements.sticker : null;
+          const sticker = !epure && mouvements.sticker?.username === u && elapsed >= stickerDuTableau ? mouvements.sticker : null;
           // L'emphase (lib/multi/emphase-du-classement.ts) : l'or de la tête, le vert de qui double, le rouge de
           // qui est doublé, le blanc d'une égalité — puis, au reclassement, les grands bonds.
           const em = t >= 0 && !partis.includes(u) ? emphaseDe(course, t, u) : null;
@@ -190,7 +205,7 @@ export function ClassementEnDirect({
               )}
               <span className="relative font-mono text-sm font-black text-muted-foreground">
                 {rang}
-                {apres && bouge !== 0 && (
+                {apres && bouge !== 0 && !epure && (
                   <span className="absolute -top-2.5 left-0 text-[calc(0.6rem*var(--echelle-texte,1))]" style={{ color: bouge > 0 ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
                     {bouge > 0 ? `▲${bouge}` : `▼${-bouge}`}
                   </span>
@@ -232,7 +247,9 @@ export function ClassementEnDirect({
           );
         })}
       </ol>
-      <MonAddition course={course} t={t} username={username} ligne={ligne} rangAvant={moi?.rangAvant} rangApres={moi?.rangApres} premiere={mouvements.premiere} />
+      <div className={epure ? "sr-only" : undefined}>
+        <MonAddition course={course} t={t} username={username} ligne={ligne} rangAvant={moi?.rangAvant} rangApres={moi?.rangApres} premiere={mouvements.premiere} />
+      </div>
     </section>
   );
 }
