@@ -144,6 +144,39 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.8",
+    date: "2026-12-02",
+    heure: "15:09",
+    pousseur: "Tony",
+    title: "L’Arène prend son temps, et s’épure",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L’Arène se joue moins vite**&nbsp;: toute la scène — figures qui volent, trappes, verdict, lumière, classement — avance à un rythme plus posé, le même sur tous les écrans. La course autour de l’arène garde son allure.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus d’autocollants dans l’Arène, pour le moment**&nbsp;: ni sur l’énoncé, ni au-dessus des sièges, ni sur les tuiles, ni dans le classement — et plus d’affiches de situation ni de pluie d’emoji. Le temps qu’ils prenaient est rendu à la partie.",
+      },
+      {
+        kind: "changement",
+        text: "**Le classement de l’Arène s’épure**&nbsp;: plus de titre, de règle des vagues, d’addition ni de flèches de rang — le rang, la figure, le nom, le ✓ ou le ✗, les points qui arrivent et le score.",
+      },
+      {
+        kind: "correctif",
+        text: "**L’énoncé se lit droit**&nbsp;: ses mots ne penchent plus et ne grossissent plus en arrivant, et le soulignement au pointillé est retiré. **L’arène n’est plus plongée dans le noir**&nbsp;: un voile violet léger autour de la bonne réponse, des tuiles tombées qui pâlissent au lieu de noircir, une salle plus claire.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les médailles ne cachent plus la figure**&nbsp;: petites, elles pendent à la hanche, du côté de la salle. **«&nbsp;Bonne réponse&nbsp;» ne se pose plus sur les têtes** — au-dessus de la tuile, ou dessous quand une autre la surmonte —, et **le drapeau du temps se plante à côté de sa coureuse**, plus sur sa tête&nbsp;: mesuré image par image sur une partie à huit.",
+      },
+      {
+        kind: "ajout",
+        text: "**La fête du verdict**&nbsp;: une onde dorée part de la bonne réponse, et une gerbe de confettis en jaillit, retombe en tournoyant et s’efface.",
+      },
+    ],
+  },
+  {
     version: "0.91.7",
     date: "2026-12-02",
     heure: "15:07",
