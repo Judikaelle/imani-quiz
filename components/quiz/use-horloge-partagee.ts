@@ -21,8 +21,32 @@ import { useEffect, useRef, useState } from "react";
  *
  * `cle` sépare deux tours : question ou carte, un nouveau numéro réancre.
  */
+/** Le progrès retenu entre deux battements : le tour qu'il mesure, et où il en est. */
+export interface ProgresDeLHorloge {
+  cle: number;
+  elapsed: number;
+}
+
+/**
+ * Sans durée servie — au salon, avant le lancement —, l'horloge ne mesure
+ * AUCUN tour (-1), et non le tour courant à zéro. Le lancement garde la
+ * question 1 : un progrès « tour 0, à zéro » restait alors valable, et
+ * l'horloge le rendait jusqu'au battement suivant au lieu des −11 s servies.
+ * L'écran croyait la question ouverte un quart de seconde, sautait le
+ * « 3, 2, 1 » et laissait cliquer une proposition que le serveur refusait
+ * (enquête du 2 décembre 2026).
+ */
+export function etatInitialDeLHorloge(serveurMs: number | null, cle: number): ProgresDeLHorloge {
+  return { cle: serveurMs === null ? -1 : cle, elapsed: serveurMs ?? 0 };
+}
+
+/** Ce que l'horloge rend à ce rendu : le progrès s'il mesure ce tour, sinon la durée servie. */
+export function lectureDeLHorloge(progres: ProgresDeLHorloge, cle: number, serveurMs: number | null): number {
+  return progres.cle === cle ? progres.elapsed : (serveurMs ?? 0);
+}
+
 export function useHorlogePartagee(serveurMs: number | null, cle: number, periodeMs: number | null = 60): number {
-  const [progres, setProgres] = useState(() => ({ cle, elapsed: serveurMs ?? 0 }));
+  const [progres, setProgres] = useState(() => etatInitialDeLHorloge(serveurMs, cle));
   const ancre = useRef({ serveur: 0, local: 0, cle: -1 });
 
   // On réancre au changement de tour, et dès que la lecture du serveur
@@ -51,5 +75,5 @@ export function useHorlogePartagee(serveurMs: number | null, cle: number, period
   // quelle. Zéro était rendu avant, ce qui, dans une partie, veut dire « le
   // chrono a démarré » : les propositions clignotaient un battement à chaque
   // changement de question.
-  return progres.cle === cle ? progres.elapsed : (serveurMs ?? 0);
+  return lectureDeLHorloge(progres, cle, serveurMs);
 }
