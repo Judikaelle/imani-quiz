@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.5",
+    date: "2026-12-02",
+    heure: "13:45",
+    pousseur: "Pierre",
+    title: "Le « 3, 2, 1 » ne se saute plus",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Au lancement d’une partie, les propositions n’apparaissent plus un instant avant le décompte**&nbsp;: l’horloge de l’écran repartait du zéro du salon au lieu du temps servi par le serveur, et pendant un quart de seconde la question semblait ouverte — un clic sur une proposition était alors refusé, et le panneau de certitude apparaissait puis disparaissait, sans rien dire. Trouvé en mesurant un parcours qui échouait une fois sur douze.",
+      },
+    ],
+  },
+  {
     version: "0.91.4",
     date: "2026-12-02",
     heure: "13:00",
