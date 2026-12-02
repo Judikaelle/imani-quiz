@@ -49,7 +49,15 @@ function question(choix: (string | null)[], bonne = BONNE, mises: Confidence[] =
 }
 
 /** Le plan, avec les vraies trappes : `finChute` allongé du vol, comme le fait le projecteur. */
-function plan(choix: (string | null)[], bonne = BONNE, mises: Confidence[] = [], id = "q-arene", avecCourse = false, fete: "cou" | "podium" = "cou") {
+function plan(
+  choix: (string | null)[],
+  bonne = BONNE,
+  mises: Confidence[] = [],
+  id = "q-arene",
+  avecCourse = false,
+  fete: "cou" | "podium" = "cou",
+  partis: string[] = [],
+) {
   const q = question(choix, bonne, mises, id);
   const joueurs = NOMS.slice(0, choix.length);
   const trappes = trappesDe({
@@ -65,7 +73,7 @@ function plan(choix: (string | null)[], bonne = BONNE, mises: Confidence[] = [],
   // La course part bien après le verdict, comme dans la frise : après les vedettes et le début du tableau.
   const bataille = avecCourse ? batailleDe({ reponses: q.reponses, ordre: [...joueurs].reverse(), vitesse: null }) : null;
   const course = bataille ? { bataille, debut: trappes.verdict + 4_000, fete } : null;
-  return planDArene({ ligne: q, tuiles: TUILES, joueurs, partis: [], trappes, debut: DEBUT_DES_TUILES_MS, pasParFigure: CHUTE_PAR_FIGURE_MS, course });
+  return planDArene({ ligne: q, tuiles: TUILES, joueurs, partis, trappes, debut: DEBUT_DES_TUILES_MS, pasParFigure: CHUTE_PAR_FIGURE_MS, course });
 }
 
 describe("la salle de l'Arène", () => {
@@ -539,6 +547,36 @@ describe("les situations rigolotes", () => {
       sit(["Canberra", "Sydney", "Sydney", "Perth"], ["low"]),
       sit(["Canberra", "Canberra", "Canberra", "Sydney"], ["medium", "medium", "medium", "high"]),
     ]) assert.doesNotMatch(`${s!.titre} ${s!.detail}`, /\b(seul|sûr|perdant|gagnant)\b/);
+  });
+});
+
+describe("les situations, quand quelqu'un est parti en route", () => {
+  // Parcours « trois joueurs, un départ en route » : le projecteur tombait sur
+  // « Ça a cassé » — `can't access property "mise", e is undefined`. La forme
+  // de la table comptait la personne partie, la situation ne regardait que
+  // celles restées : seule bonne réponse, celle de la partie, et la situation
+  // « contre toute la table » cherchait en vain qui l'avait trouvée
+  // (enquête du 2 décembre 2026).
+  const NOMS_ICI = ["tony", "pierre", "lea", "sami", "ines"];
+  it("ne plante pas quand la seule bonne réponse est celle d'une personne partie", () => {
+    const p = plan(["Sydney", "Canberra", "Sydney", "Perth"], BONNE, ["medium", "certain"], "q-parti", false, "cou", [NOMS_ICI[1]]);
+    assert.doesNotThrow(() => situationDe(p));
+  });
+
+  it("ne plante pas quand la seule fausse réponse est celle d'une personne partie", () => {
+    const p = plan(["Canberra", "Sydney", "Canberra", "Canberra"], BONNE, ["medium", "high"], "q-parti-2", false, "cou", [NOMS_ICI[1]]);
+    assert.doesNotThrow(() => situationDe(p));
+  });
+
+  it("ne nomme que des personnes restées à la table", () => {
+    for (const choix of [
+      ["Sydney", "Canberra", "Sydney", "Perth"],
+      ["Canberra", "Sydney", "Canberra", "Canberra"],
+      ["Sydney", "Canberra", "Sydney", "Sydney"],
+    ]) {
+      const s = situationDe(plan(choix, BONNE, ["medium", "certain"], `q-${choix.join("")}`, false, "cou", [NOMS_ICI[1]]));
+      if (s) assert.ok(!s.qui.includes(NOMS_ICI[1]), `${JSON.stringify(choix)} : ${JSON.stringify(s)}`);
+    }
   });
 });
 

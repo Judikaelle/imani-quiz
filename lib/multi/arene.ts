@@ -1138,7 +1138,15 @@ function situationBruteDe(plan: PlanDArene, m: TextesDArene): Omit<Situation, "r
   const justes = enJeu.filter((f) => f.juste);
   const faux = enJeu.filter((f) => !f.juste);
   const yeuxFermesFaux = faux.filter((f) => f.mise === "certain");
-  switch (plan.forme) {
+  // La forme des seules personnes restées à la table, et non `plan.forme`, qui
+  // compte aussi celles parties en route : seule bonne réponse, celle d'une
+  // personne partie, et « contre toute la table » cherchait en vain qui
+  // l'avait trouvée — le projecteur tombait sur « Ça a cassé » (enquête du
+  // 2 décembre 2026).
+  const parTuile = new Map<string, number>();
+  for (const f of faux) parTuile.set(f.choix!, (parTuile.get(f.choix!) ?? 0) + 1);
+  const forme = formeDe({ repondants: enJeu.length, justes: justes.length, troupeau: Math.max(0, ...parTuile.values()) });
+  switch (forme) {
     case "contre-tous": {
       const h = justes[0];
       if (h.mise === "low" || h.mise === "unsure")
@@ -1173,9 +1181,9 @@ function situationBruteDe(plan: PlanDArene, m: TextesDArene): Omit<Situation, "r
       ton: "rouge",
       emoji: "💸",
     };
-  if (plan.forme === "mouton-noir")
+  if (forme === "mouton-noir")
     return { cle: "a-cote", titre: m.aCote, detail: m.aCoteDetail(playerName(faux[0].username)), qui: [faux[0].username], ton: "blanc", emoji: "🙈" };
-  if (plan.forme === "troupeau") {
+  if (forme === "troupeau") {
     const parTuile = new Map<string, string[]>();
     for (const f of faux) parTuile.set(f.choix!, [...(parTuile.get(f.choix!) ?? []), f.username]);
     const [tuile, troupe] = [...parTuile].sort((a, b) => b[1].length - a[1].length)[0];
