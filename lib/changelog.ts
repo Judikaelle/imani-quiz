@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.7",
+    date: "2026-12-02",
+    heure: "15:07",
+    pousseur: "Pierre",
+    title: "L’Arène tient quand quelqu’un s’en va",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le projecteur de l’Arène ne tombe plus sur «&nbsp;Ça a cassé&nbsp;» après un départ en route**&nbsp;: la forme de la table comptait la personne partie, l’affiche de la situation ne regardait que celles restées — et quand la seule bonne réponse était celle de la personne partie, l’affiche «&nbsp;contre toute la table&nbsp;» cherchait en vain qui l’avait trouvée. L’affiche ne regarde plus que qui est resté. Trouvé dans le journal des erreurs, en enquêtant sur un parcours qui échouait de loin en loin.",
+      },
+    ],
+  },
+  {
     version: "0.91.6",
     date: "2026-12-02",
     heure: "14:35",
