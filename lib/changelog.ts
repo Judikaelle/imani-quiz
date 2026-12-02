@@ -165,6 +165,10 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**Revenir en arrière depuis le bilan montre la séance qu’on vient de finir**&nbsp;: la page de l’Entraînement revenait de la mémoire du navigateur, d’avant la séance, et «&nbsp;Tes dernières séances&nbsp;» disait «&nbsp;Rien encore&nbsp;».",
       },
+      {
+        kind: "changement",
+        text: "**Outillage**&nbsp;: les six scénarios de l’Entraînement qui ont trouvé ces défauts — marteler, recharger, deux onglets, Échap martelé, retour arrière, «&nbsp;Commencer&nbsp;» martelé — rejoignent les parcours de chaque poussée (`e2e/comportements-solo.spec.ts`), pour environ une minute et demie de plus.",
+      },
     ],
   },
   {
