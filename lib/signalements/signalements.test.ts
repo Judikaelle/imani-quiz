@@ -209,3 +209,36 @@ describe("la liste de l'équipe", () => {
     assert.ok((await listerQuestionsSignalees({ traitees: false })).some((x) => x.questionId === visee));
   });
 });
+
+describe("le plafond par adresse", () => {
+  // Audit du 1er décembre 2026 : le plafond était par identité, et une
+  // identité de démonstration naît à chaque connexion — on noyait la liste de
+  // l'équipe en se reconnectant (décision de Pierre le 2 décembre : plafonner
+  // aussi par adresse).
+  it("borne les signalements d'une adresse, quelle que soit l'identité", async () => {
+    const { signalerQuestion } = await import("./queries");
+    const { SIGNALEMENTS_PAR_ADRESSE } = await import("@/lib/securite/limites");
+    const adresse = "203.0.113.77";
+    let acceptes = 0;
+    for (let k = 0; acceptes + 5 <= SIGNALEMENTS_PAR_ADRESSE.max + 5 && k < 40; k++) {
+      const qui = `demo:Bruit${k}|${String(k).padStart(6, "0")}`;
+      const { id, q } = await seanceDe(qui);
+      for (const question of q) if (await signalerQuestion(qui, question, "solo", id, adresse)) acceptes++;
+    }
+    assert.equal(acceptes, SIGNALEMENTS_PAR_ADRESSE.max);
+  });
+
+  it("compte aussi les signalements retirés : signaler et retirer en boucle s'arrête", async () => {
+    const { signalerQuestion, retirerSignalement } = await import("./queries");
+    const { SIGNALEMENTS_PAR_ADRESSE } = await import("@/lib/securite/limites");
+    const adresse = "203.0.113.78";
+    const qui = "demo:Boucle|ddd444";
+    const { id, q } = await seanceDe(qui);
+    let acceptes = 0;
+    for (let k = 0; k < SIGNALEMENTS_PAR_ADRESSE.max + 10; k++) {
+      if (await signalerQuestion(qui, q[0], "solo", id, adresse)) acceptes++;
+      await retirerSignalement(qui, q[0], id);
+    }
+    assert.equal(acceptes, SIGNALEMENTS_PAR_ADRESSE.max);
+  });
+});

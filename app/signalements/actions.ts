@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { adresseDe } from "@/lib/securite/limites";
 import { getSessionUsername } from "@/lib/auth/session";
 import { peutDebugger } from "@/lib/debug/acces";
 import {
@@ -27,7 +29,7 @@ async function joueur(): Promise<string> {
 }
 
 export async function signalerQuestionAction(questionId: string, mode: string, partieId: string): Promise<boolean> {
-  return signalerQuestion(await joueur(), questionId, mode, partieId);
+  return signalerQuestion(await joueur(), questionId, mode, partieId, adresseDe(await headers()));
 }
 
 export async function retirerSignalementAction(questionId: string, partieId: string): Promise<void> {

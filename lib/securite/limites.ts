@@ -28,15 +28,16 @@ export interface Limite {
 
 /** Dix connexions ratées en un quart d'heure, par adresse. */
 export const CONNEXIONS_PAR_ADRESSE: Limite = { max: 10, fenetreMs: 15 * 60_000 };
-/**
- * Trente par compte nommé, d'où qu'elles viennent : assez pour qu'un essai
- * réparti sur plusieurs adresses bute aussi, pas assez bas pour qu'un
- * inconnu enferme Pierre dehors d'une poignée de requêtes.
- */
-export const CONNEXIONS_PAR_COMPTE: Limite = { max: 30, fenetreMs: 15 * 60_000 };
 /** Les créations d'un compte de démonstration : par adresse, et par identité. */
 export const CREATIONS_PAR_ADRESSE: Limite = { max: 40, fenetreMs: 60 * 60_000 };
 export const CREATIONS_PAR_IDENTITE: Limite = { max: 10, fenetreMs: 60 * 60_000 };
+/**
+ * Les signalements d'une adresse en un jour, toutes identités confondues : le
+ * plafond par identité ne suffisait pas, une identité de démonstration naît à
+ * chaque connexion. Deux fois le plafond d'une personne — une table qui
+ * partage une connexion n'y bute pas.
+ */
+export const SIGNALEMENTS_PAR_ADRESSE: Limite = { max: 100, fenetreMs: 24 * 3600_000 };
 /** Les rapports d'erreur d'un navigateur. */
 export const ERREURS_PAR_ADRESSE: Limite = { max: 60, fenetreMs: 10 * 60_000 };
 
