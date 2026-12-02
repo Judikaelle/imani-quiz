@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.92.1",
+    date: "2026-12-02",
+    heure: "22:01",
+    pousseur: "Pierre",
+    title: "Le serveur déménage à côté des bases",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Outillage — le serveur du jeu tourne à Dublin, à côté des bases**&nbsp;: il tournait à Washington pendant que les deux bases sont en Irlande, et chaque relevé d’une partie — une fois par seconde et par joueur — traversait l’Atlantique pour chaque requête à la base. Et les relevés des parties ne passent plus par le garde de connexion, qui les comptait une seconde fois chez Vercel&nbsp;: ils vérifient la session eux-mêmes. Deux fois moins d’appels comptés pour la même partie.",
+      },
+    ],
+  },
+  {
     version: "0.92.0",
     date: "2026-12-02",
     heure: "15:10",

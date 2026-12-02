@@ -41,6 +41,11 @@ export const config = {
     // La route qui dit de quelle copie de travail vient le serveur des
     // parcours aussi : ils la consultent avant d'ouvrir une session, et elle
     // est muette hors d'eux (app/api/parcours/copie/route.ts).
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|api/parcours/copie).*)",
+    //
+    // Et les relevés des parties, une fois par seconde et par joueur : passés
+    // par ici, chacun comptait deux invocations chez Vercel au lieu d'une
+    // (mesure du 2 décembre 2026). Ces routes vérifient la session elles-mêmes
+    // et répondent 401 sans elle — lib/nav/icones.test.ts y veille.
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|api/parcours/copie|api/multi/|api/royale/).*)",
   ],
 };
