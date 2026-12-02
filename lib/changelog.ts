@@ -144,8 +144,22 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.4",
+    date: "2026-12-02",
+    heure: "13:00",
+    pousseur: "Pierre",
+    title: "Next.js à jour de ses failles",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Outillage — Next.js passe de la 16.3.0 à la 16.4.6**, qui corrige des failles connues&nbsp;: un déni de service par les Server Actions, que le jeu emploie partout, et plusieurs exécutions de code à distance par l’optimisation d’images. Les dépendances servies aux joueurs n’ont plus aucune faille connue&nbsp;; il en reste quatre, modérées, dans l’outil de migration, qui ne tourne jamais sur le site.",
+      },
+    ],
+  },
+  {
     version: "0.91.3",
     date: "2026-12-02",
+    heure: "11:00",
     pousseur: "Pierre",
     title: "Ce qu’un joueur pressé trouvait",
     entries: [
