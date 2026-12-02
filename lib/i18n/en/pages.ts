@@ -4,7 +4,7 @@ import type { Traduction } from "../types";
 export const pages: NonNullable<Traduction["pages"]> = {
   aPropos: {
     titre: "About",
-    accroche: "Tricky Quiz is an open-source project, made for fun and for learning.",
+    accroche: "Imani Quizz is an open-source project, made for fun and for learning.",
     raisons: {
       amuser: {
         titre: "For fun",

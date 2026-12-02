@@ -22,7 +22,7 @@ export const histoireDuTuto = {
   secondes: (s: number) => `${s} s`,
   principe: {
     carteSavoir: `<b>Ce que tu sais compte. <span class="tt-o">Ce que tu crois savoir</span> aussi.</b>`,
-    salut: `Salut ! Tricky Quiz, c'est un quiz de culture générale, <b>en temps réel, contre les autres</b>. Mais il a <span class="o">un twist</span>.`,
+    salut: `Salut ! Imani Quizz, c'est un quiz de culture générale, <b>en temps réel, contre les autres</b>. Mais il a <span class="o">un twist</span>.`,
     cartePropositions: `<b>Quatre propositions. <span class="tt-o">Une seule</span> est la bonne.</b>`,
     propositions: "D'abord, comme dans tout quiz : tu lis la question, et tu choisis <b>ta réponse</b> parmi les propositions.",
     carteConfiance: `<b>Et toi, <span class="tt-m">tu y crois à combien</span>&nbsp;?</b>`,
