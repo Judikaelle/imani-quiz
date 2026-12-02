@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.6",
+    date: "2026-12-02",
+    heure: "14:35",
+    pousseur: "Pierre",
+    title: "Les derniers points de l’audit",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Un inconnu ne peut plus fermer un compte à tout le monde**&nbsp;: trente échecs de connexion, d’où qu’ils viennent, bloquaient le compte pour tous, son titulaire compris. La limite vise désormais l’adresse qui essaie — dix essais par quart d’heure, un réseau IPv6 comptant pour une seule adresse.",
+      },
+      {
+        kind: "correctif",
+        text: "**Un programme de Playoffs inventé ne bloque plus un match**&nbsp;: une manche dont la matière n’existe pas est tirée au sort au lieu d’être écrite telle quelle — elle faisait échouer le lancement de la manche suivante, et le match restait en cours, sans suite, pour toute la table.",
+      },
+      {
+        kind: "correctif",
+        text: "**Outillage — le journal des erreurs garde les pannes du serveur**&nbsp;: les rapports des navigateurs et les pannes du serveur ont chacun leurs trois cents lignes (il en gardait d’ailleurs trois cent une), et un rapport ne peut plus se faire passer pour une panne du serveur. Les signalements ont aussi un plafond par adresse — cent par jour, retirés compris —, plus seulement par identité&nbsp;: une identité de démonstration naît à chaque connexion.",
+      },
+    ],
+  },
+  {
     version: "0.91.5",
     date: "2026-12-02",
     heure: "13:45",

@@ -1,6 +1,6 @@
 import { getSessionUsername } from "@/lib/auth/session";
 import { getDuelDb } from "@/lib/duel/db";
-import { enregistrerErreur } from "@/lib/erreurs/journal";
+import { enregistrerErreur, origineDe } from "@/lib/erreurs/journal";
 import { adresseDe, ERREURS_PAR_ADRESSE, reserverUnEssai } from "@/lib/securite/limites";
 
 /**
@@ -38,6 +38,9 @@ export async function POST(request: Request) {
 
   const { message, ou, pile, digest } = corps as Record<string, unknown>;
   if (typeof message !== "string" || typeof ou !== "string") return new Response(null, { status: 400 });
+  // Un navigateur ne signe pas comme le serveur : ses pannes ont leur propre
+  // part du journal, qu'un rapport déguisé ne doit pas pouvoir remplir.
+  if (origineDe(ou) === "serveur") return new Response(null, { status: 400 });
 
   // Une seule ligne, sur la sortie d'erreur : c'est ce que l'hébergeur
   // remonte, et le JSON se cherche mieux qu'une phrase.

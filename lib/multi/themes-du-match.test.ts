@@ -39,9 +39,9 @@ describe("le tirage des thèmes", () => {
   it("laisse une manche sans thème quand on la veut ouverte à tout", async () => {
     // « Toutes les matières » n'est pas un thème : c'est l'absence de filtre,
     // et la manche pioche alors dans tout le corpus.
-    const themes = await resolveThemes(3, "manual", [ALL_THEMES, "cg-qcm", RANDOM_THEME], "qcm");
+    const themes = await resolveThemes(3, "manual", [ALL_THEMES, "cg-geographie", RANDOM_THEME], "qcm");
     assert.equal(themes[0], null);
-    assert.equal(themes[1], "cg-qcm");
+    assert.equal(themes[1], "cg-geographie");
     assert.equal(typeof themes[2], "string", "la troisième est tirée au sort");
   });
 
@@ -68,6 +68,20 @@ describe("le tirage aléatoire respecte le mode du match", () => {
     for (let essai = 0; essai < 12; essai++) {
       const themes = await resolveThemes(5, "random-per-round", undefined, "qcm");
       assert.equal(themes.includes("cg-solo-libre"), false, `thème sans question QCM tiré : ${JSON.stringify(themes)}`);
+    }
+  });
+});
+
+describe("un programme écrit à la main", () => {
+  // Audit du 1er décembre 2026 : chaque manche reçue s'écrivait telle quelle,
+  // et seule la première était vérifiée. Une manche 2 au slug inventé faisait
+  // échouer chaque lancement de la manche suivante : le match restait en
+  // cours, sans suite, pour toute la table.
+  it("tire au sort une manche dont la matière n'existe pas, au lieu de l'écrire", async () => {
+    const themes = await resolveThemes(3, "manual", ["cg-histoire", "cg-inventee", "<b>n'importe quoi</b>"], "qcm");
+    assert.equal(themes[0], "cg-histoire");
+    for (const t of themes.slice(1)) {
+      assert.ok(t === null || ["cg-histoire", "cg-geographie", "cg-sciences"].includes(t), `manche écrite : ${JSON.stringify(t)}`);
     }
   });
 });

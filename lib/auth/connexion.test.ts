@@ -55,15 +55,16 @@ describe("verifierConnexion", () => {
     assert.deepEqual(await verifierConnexion({ identifiant: "pierre", motDePasse: BON, adresse }), { ok: false, erreur: "trop-d-essais" });
   });
 
-  it("bloque un compte nommé visé depuis beaucoup d'adresses", async () => {
+  it("ne ferme pas un compte nommé à tous parce qu'un inconnu l'a visé de beaucoup d'adresses", async () => {
+    // Ce test gardait l'inverse : trente échecs, d'où qu'ils viennent,
+    // bloquaient le compte pour tout le monde — Pierre compris, de chez lui.
+    // Décision de Pierre (2 décembre 2026, audit) : la limite vise l'adresse
+    // qui essaie ; les dix essais par adresse protègent le mot de passe.
     await viderLesTentatives();
     for (let i = 0; i < 30; i++) {
       await verifierConnexion({ identifiant: "pierre", motDePasse: `essai-${i}`, adresse: `192.0.2.${i}` });
     }
-    assert.deepEqual(await verifierConnexion({ identifiant: "pierre", motDePasse: BON, adresse: "192.0.2.200" }), {
-      ok: false,
-      erreur: "trop-d-essais",
-    });
+    assert.equal((await verifierConnexion({ identifiant: "pierre", motDePasse: BON, adresse: "192.0.2.200" })).ok, true);
   });
 
   it("ne bloque pas le compte de démonstration pour tous à cause d'un seul", async () => {

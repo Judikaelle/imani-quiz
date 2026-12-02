@@ -1,6 +1,7 @@
 import { getDb } from "@/lib/db/client";
 import { ALL_THEMES, type MatchThemeMode, RANDOM_THEME } from "@/lib/duel/match-format";
 import { collectQuestionIdsWithTypes, shuffled } from "@/lib/quiz/queries";
+import { slugsDeMatieres } from "@/lib/quiz/matieres";
 
 /**
  * Le programme des matières d'un Playoffs, décidé une fois, à la création.
@@ -71,10 +72,17 @@ export async function resolveThemes(
     // programme peut donc mêler manches décidées et manches mystère. Et une
     // manche sur « Toutes les matières » n'a pas de thème du tout — elle
     // pioche dans tout ce qui existe.
+    // Une manche dont la matière n'existe pas est tirée au sort, et non
+    // écrite : l'action s'appelle à la main, et une manche au slug inventé
+    // faisait échouer chaque lancement de la manche suivante — le match
+    // restait en cours, sans suite, pour toute la table (audit du
+    // 1er décembre 2026).
+    const connues = new Set(slugs);
     return Array.from({ length: maxRounds }, (_, i) => {
       const pick = chosen?.[i];
       if (pick === ALL_THEMES) return null;
-      return !pick || pick === RANDOM_THEME ? drawOne() : pick;
+      if (typeof pick !== "string" || !pick || pick === RANDOM_THEME) return drawOne();
+      return slugsDeMatieres(pick).every((s) => connues.has(s)) && slugsDeMatieres(pick).length > 0 ? pick : drawOne();
     });
   }
   return spreadRandomly(slugs, maxRounds);

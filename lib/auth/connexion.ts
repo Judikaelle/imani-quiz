@@ -1,7 +1,7 @@
 import { DEMO_LOGIN_USERNAME, prenomDeDemoRefuse } from "@/lib/auth/demo";
 import { type AuthUser, findUser, getAuthUsers, verifyPassword } from "@/lib/auth/session";
 import { getDuelDb } from "@/lib/duel/db";
-import { CONNEXIONS_PAR_ADRESSE, CONNEXIONS_PAR_COMPTE, reserverSousToutes } from "@/lib/securite/limites";
+import { CONNEXIONS_PAR_ADRESSE, reserverSousToutes } from "@/lib/securite/limites";
 
 /**
  * Qui peut se connecter, avant qu'aucun cookie ne soit posé.
@@ -35,16 +35,13 @@ export async function verifierConnexion(
 ): Promise<VerdictDeConnexion> {
   const db = getDuelDb();
   const compte = findUser(saisie.identifiant);
-  // Par adresse toujours ; par compte nommé seulement. Le compte de
-  // démonstration est partagé par tous ceux qui testent : un inconnu qui le
-  // viserait les enfermerait tous dehors, pour un mot de passe qu'on leur a
-  // donné.
-  const cles = [
-    saisie.adresse ? { cle: `connexion:ip:${saisie.adresse}`, limite: CONNEXIONS_PAR_ADRESSE } : null,
-    compte && compte.username !== DEMO_LOGIN_USERNAME
-      ? { cle: `connexion:compte:${compte.username}`, limite: CONNEXIONS_PAR_COMPTE }
-      : null,
-  ].filter((c) => c !== null);
+  // Par adresse seulement. Une limite par compte nommé s'y ajoutait : trente
+  // échecs, d'où qu'ils viennent, fermaient le compte à tout le monde — un
+  // inconnu enfermait Pierre dehors, et le refus trahissait aussi quels
+  // comptes existent. Décision de Pierre (audit, 2 décembre 2026) : la limite
+  // vise l'adresse qui essaie ; dix essais par adresse protègent le mot de
+  // passe, et une adresse IPv6 compte par son /64 (voir adresseDe).
+  const cles = saisie.adresse ? [{ cle: `connexion:ip:${saisie.adresse}`, limite: CONNEXIONS_PAR_ADRESSE }] : [];
 
   // L'essai prend sa place AVANT la vérification, et la rend s'il réussit :
   // lu puis écrit plus loin, une rafale simultanée essayait autant de mots de

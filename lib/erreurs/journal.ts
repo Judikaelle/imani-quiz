@@ -1,4 +1,4 @@
-import { desc, lt, sql } from "drizzle-orm";
+import { and, desc, like, lte, notLike, sql } from "drizzle-orm";
 import { appError } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 
@@ -14,6 +14,14 @@ import { getDuelDb } from "@/lib/duel/db";
 
 /** Au-delà, les plus anciennes s'effacent. Une boucle de rendu chez un joueur remplirait la base en une soirée. */
 export const ERREURS_GARDEES = 300;
+
+/** D'où vient une ligne : du serveur (`serveur · …`, lib/erreurs/serveur.ts) ou d'un navigateur. */
+export function origineDe(ou: string): "serveur" | "navigateur" {
+  return ou.startsWith(PREFIXE_SERVEUR) ? "serveur" : "navigateur";
+}
+
+/** Le début du « où » d'une panne du serveur — voir erreurDuServeur. */
+export const PREFIXE_SERVEUR = "serveur · ";
 
 export interface ErreurAEnregistrer {
   username: string;
@@ -39,14 +47,21 @@ export async function enregistrerErreur(erreur: ErreurAEnregistrer): Promise<voi
   try {
     const db = getDuelDb();
     await db.insert(appError).values(erreur).run();
+    // L'élagage par origine : les rapports des navigateurs et les pannes du
+    // serveur ont chacun leurs trois cents lignes. Partagées, une session qui
+    // envoyait trois cents rapports chassait les vraies pannes, et leur
+    // « réf. » avec (audit du 1er décembre 2026).
+    const memeOrigine =
+      origineDe(erreur.ou) === "serveur" ? like(appError.ou, `${PREFIXE_SERVEUR}%`) : notLike(appError.ou, `${PREFIXE_SERVEUR}%`);
     const seuil = await db
       .select({ id: appError.id })
       .from(appError)
+      .where(memeOrigine)
       .orderBy(desc(appError.id))
       .limit(1)
       .offset(ERREURS_GARDEES)
       .get();
-    if (seuil) await db.delete(appError).where(lt(appError.id, seuil.id)).run();
+    if (seuil) await db.delete(appError).where(and(memeOrigine, lte(appError.id, seuil.id))).run();
   } catch {
     /* le journal de l'hébergeur a déjà la ligne */
   }

@@ -1,5 +1,5 @@
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
-import { enregistrerErreur, type ErreurAEnregistrer } from "@/lib/erreurs/journal";
+import { enregistrerErreur, type ErreurAEnregistrer, PREFIXE_SERVEUR } from "@/lib/erreurs/journal";
 
 /**
  * Les pannes du serveur, consignées dans le journal du jeu.
@@ -110,7 +110,7 @@ export function erreurDuServeur(
     typeof erreur === "object" && erreur !== null && "digest" in erreur ? String(erreur.digest) : undefined;
   return {
     username: quiDeLaRequete(requete),
-    ou: `serveur · ${requete.method} ${requete.path}`.slice(0, 120),
+    ou: `${PREFIXE_SERVEUR}${requete.method} ${requete.path}`.slice(0, 120),
     message,
     digest: digest?.slice(0, 120),
     pile: erreur instanceof Error ? erreur.stack?.slice(0, 2000) : undefined,

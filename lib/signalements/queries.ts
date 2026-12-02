@@ -1,3 +1,4 @@
+import { reserverUnEssai, SIGNALEMENTS_PAR_ADRESSE } from "@/lib/securite/limites";
 import { and, count, desc, eq, gt, isNull } from "drizzle-orm";
 import { questionSignalement, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
@@ -60,6 +61,8 @@ export async function signalerQuestion(
   questionId: unknown,
   mode: unknown,
   partieId: unknown,
+  /** L'adresse de qui signale (adresseDe) : null en local, où rien ne se compte. */
+  adresse: string | null = null,
 ): Promise<boolean> {
   if (!estIdentifiant(questionId) || !estIdentifiant(partieId) || !estModeDeSignalement(mode)) return false;
   if (!(await getQuestionsByIds([questionId])).has(questionId)) return false;
@@ -70,6 +73,11 @@ export async function signalerQuestion(
     .where(and(eq(questionSignalement.username, username), gt(questionSignalement.createdAt, new Date(Date.now() - 24 * 3600_000))))
     .get();
   if ((duJour?.n ?? 0) >= SIGNALEMENTS_PAR_JOUR) return false;
+  // Et par adresse, toutes identités confondues — une identité de
+  // démonstration naît à chaque connexion. Chaque signalement y prend sa
+  // place, même retiré ensuite : signaler et retirer en boucle s'arrête aussi
+  // (audit du 1er décembre 2026).
+  if (adresse && !(await reserverUnEssai(getDuelDb(), `signalement:ip:${adresse}`, SIGNALEMENTS_PAR_ADRESSE)).accepte) return false;
   await getDuelDb()
     .insert(questionSignalement)
     .values({ username, questionId, mode, partieId })
