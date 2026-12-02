@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
+import { revalidatePath } from "next/cache";
 import { getSessionUsername } from "@/lib/auth/session";
 import { adresseDe } from "@/lib/securite/limites";
 import { refusDeCreation } from "@/lib/securite/quota";
@@ -102,11 +103,17 @@ export async function engagerSoloAction(id: string, questionId: string, confiden
 
 export async function suivanteSoloAction(id: string, depuis?: number) {
   await suivanteSolo(id, await joueur(), typeof depuis === "number" ? depuis : undefined);
-  return lireSeance(id, await joueur());
+  const etat = await lireSeance(id, await joueur());
+  // La séance finie doit paraître dans « Tes dernières séances » : sans ça, un
+  // retour arrière rendait la page de configuration gardée en cache, d'avant
+  // la séance (parcours de comportement du 2 décembre 2026).
+  if (etat?.finie) revalidatePath("/solo");
+  return etat;
 }
 
 export async function abandonnerSoloAction(id: string) {
   await abandonnerSolo(id, await joueur());
+  revalidatePath("/solo");
   redirect(`/solo/${id}/recap`);
 }
 

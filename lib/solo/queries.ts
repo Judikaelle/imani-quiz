@@ -70,6 +70,13 @@ export interface EtatSolo {
   enPause: boolean;
   /** Le facteur de lecture de la séance : 1, 1,5 ou 2 — voir lib/solo/rythme.ts. */
   lecture: number;
+  /**
+   * La proposition touchée sur la question à l'écran, tant que la certitude
+   * n'est pas annoncée. Elle ne vivait que dans l'écran : rechargée, la page
+   * l'oubliait (parcours de comportement du 2 décembre 2026). Rien sur sa
+   * justesse.
+   */
+  monChoix: string | null;
   /** Posée dès que la certitude est engagée, ou la grâce écoulée — jamais avant. */
   corrige: CorrigeSolo | null;
   /** Points acquis jusqu'ici, corrigé compris. */
@@ -442,6 +449,7 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
     questionElapsedMs: ecoule,
     enPause: seance.pauseDepuis !== null,
     lecture: facteurDeLecture(seance.lecture),
+    monChoix: !reglee ? (mienne?.choice ?? null) : null,
     corrige:
       reglee && question
         ? // Hors délai, une proposition choisie mais jamais engagée ne compte

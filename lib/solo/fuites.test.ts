@@ -107,3 +107,18 @@ describe("« Question suivante » martelé", () => {
     assert.equal(seance.finishedAt, null);
   });
 });
+
+describe("le choix fait, après un rechargement", () => {
+  // Parcours de comportement du 2 décembre 2026 : la proposition touchée vivait
+  // dans la mémoire de l'écran seule. Rechargée, la page l'oubliait — alors que
+  // le serveur l'a écrite — et la certitude ne s'offrait plus.
+  it("revient avec l'état de la séance, sans dire s'il est juste", async () => {
+    const { lireSeance, repondreSolo } = await import("./queries");
+    const { id, questionIds } = await seanceLancee();
+    const choix = await unChoix(questionIds[0]);
+    await repondreSolo(id, JOUEUR, questionIds[0], choix);
+    const etat = (await lireSeance(id, JOUEUR))!;
+    assert.equal(etat.monChoix, choix);
+    assert.equal(etat.corrige, null);
+  });
+});
