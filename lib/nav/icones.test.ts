@@ -36,3 +36,30 @@ describe("le garde d'authentification", () => {
     }
   });
 });
+
+describe("les relevés des parties", () => {
+  // Chaque requête passée par le proxy compte une invocation de plus chez
+  // Vercel : un relevé par seconde et par joueur en comptait deux. Ces routes
+  // vérifient la session elles-mêmes, et répondent 401 sans elle (mesure du
+  // 2 décembre 2026, décision de Pierre).
+  it("contournent le proxy", () => {
+    for (const chemin of ["/api/multi/abc", "/api/multi/match/abc", "/api/royale/abc"]) {
+      assert.equal(motif.test(chemin), false, `${chemin} passe encore par le proxy`);
+    }
+  });
+
+  it("ne font pas sortir du proxy les pages des parties, ni les autres routes", () => {
+    for (const chemin of ["/multi/abc", "/multi/match/abc", "/royale/abc", "/api/musique", "/api/erreur", "/api/multiple"]) {
+      assert.equal(motif.test(chemin), true, `${chemin} doit rester gardé`);
+    }
+  });
+
+  it("vérifient la session elles-mêmes", async () => {
+    const { readFileSync } = await import("node:fs");
+    for (const f of ["app/api/multi/[id]/route.ts", "app/api/multi/match/[id]/route.ts", "app/api/royale/[id]/route.ts"]) {
+      const source = readFileSync(f, "utf8");
+      assert.match(source, /getSessionUsername\(\)/, f);
+      assert.match(source, /status: 401/, f);
+    }
+  });
+});

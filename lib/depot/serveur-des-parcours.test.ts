@@ -81,6 +81,7 @@ describe("la garde du serveur des parcours", () => {
     assert.ok(existsSync(join(RACINE, "app", ...ROUTE_DE_LA_COPIE.split("/").filter(Boolean), "route.ts")));
     const garde = new RegExp(`^${configDuProxy.matcher[0]}$`);
     assert.equal(garde.test(ROUTE_DE_LA_COPIE), false, "la route est derrière la connexion");
-    assert.equal(garde.test("/api/royale/abc"), true, "l'exception a ouvert les autres routes");
+    // `/api/musique` ne vérifie pas la session elle-même : elle doit rester derrière le proxy.
+    assert.equal(garde.test("/api/musique"), true, "l'exception a ouvert les autres routes");
   });
 });
