@@ -100,8 +100,8 @@ export async function engagerSoloAction(id: string, questionId: string, confiden
   return lireSeance(id, await joueur());
 }
 
-export async function suivanteSoloAction(id: string) {
-  await suivanteSolo(id, await joueur());
+export async function suivanteSoloAction(id: string, depuis?: number) {
+  await suivanteSolo(id, await joueur(), typeof depuis === "number" ? depuis : undefined);
   return lireSeance(id, await joueur());
 }
 

@@ -570,7 +570,7 @@ function Corrige({
           // bouton que le focus venait d'atteindre, et passait le verdict
           // avant qu'on l'ait entendu.
           onKeyDown={ignorerLaRepetition}
-          onClick={() => void agir(() => suivanteSoloAction(etat.id), "next")}
+          onClick={() => void agir(() => suivanteSoloAction(etat.id, etat.currentIndex), "next")}
           className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)]"
           style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
         >

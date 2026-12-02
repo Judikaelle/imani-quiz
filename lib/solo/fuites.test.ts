@@ -93,3 +93,17 @@ describe("l'Historique pendant une séance", () => {
     assert.ok(vues.includes(questionIds[0]));
   });
 });
+
+describe("« Question suivante » martelé", () => {
+  // Parcours de comportement du 2 décembre 2026 : huit clics rapides sur
+  // « Question suivante » menaient au bilan, 0 sur 5. Les gestes se mettent
+  // en file (solo-play.tsx) et chacun avançait d'une question, répondue ou non.
+  it("n'avance que depuis la question où l'on a cliqué", async () => {
+    const { suivanteSolo } = await import("./queries");
+    const { id } = await seanceLancee(5);
+    for (let k = 0; k < 4; k++) await suivanteSolo(id, JOUEUR, 0);
+    const seance = (await db.select().from(soloSession).where(eq(soloSession.id, id)).get())!;
+    assert.equal(seance.currentIndex, 1);
+    assert.equal(seance.finishedAt, null);
+  });
+});

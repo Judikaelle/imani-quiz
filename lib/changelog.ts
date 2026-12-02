@@ -144,6 +144,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.91.3",
+    date: "2026-12-02",
+    pousseur: "Pierre",
+    title: "Ce qu’un joueur pressé trouvait",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Marteler «&nbsp;Question suivante&nbsp;» n’avance plus que d’une question**&nbsp;: les clics se mettent en file, et chacun faisait passer une question, répondue ou non — huit clics rapides menaient au bilan, 0 sur 5. Un clic venu d’une question déjà quittée ne fait plus rien. Trouvé par les tests de comportement de l’audit.",
+      },
+    ],
+  },
+  {
     version: "0.91.2",
     date: "2026-12-01",
     heure: "23:00",
