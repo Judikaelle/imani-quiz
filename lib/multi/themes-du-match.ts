@@ -2,6 +2,7 @@ import { getDb } from "@/lib/db/client";
 import { ALL_THEMES, type MatchThemeMode, RANDOM_THEME } from "@/lib/duel/match-format";
 import { collectQuestionIdsWithTypes, shuffled } from "@/lib/quiz/queries";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
+import type { Langue } from "@/lib/i18n/langues";
 
 /**
  * Le programme des matières d'un Playoffs, décidé une fois, à la création.
@@ -25,11 +26,14 @@ import { slugsDeMatieres } from "@/lib/quiz/matieres";
  * créée par l'arbitre pendant le sondage de la salle — le match aurait gelé
  * sans rien dire.
  */
-async function randomThemeSlugs(mode: "qcm" | "libre"): Promise<string[]> {
+async function randomThemeSlugs(mode: "qcm" | "libre", langue: Langue): Promise<string[]> {
   const questions = await collectQuestionIdsWithTypes(getDb());
   const slugs = new Set<string>();
   for (const question of questions) {
     if (question.mode !== mode) continue;
+    // Même raison que le mode : un thème sans question traduite laisserait
+    // une manche en anglais sans rien à tirer.
+    if (langue !== "fr" && !question.langues.has(langue)) continue;
     for (const type of question.types) if (type.startsWith("cg-")) slugs.add(type);
   }
   return [...slugs];
@@ -61,10 +65,11 @@ export async function resolveThemes(
   themeMode: MatchThemeMode,
   chosen: string[] | undefined,
   mode: "qcm" | "libre",
+  langue: Langue = "fr",
 ): Promise<(string | null)[]> {
   // Toutes les matières : aucune manche n'a de thème, toutes piochent partout.
   if (themeMode === "all") return Array.from({ length: maxRounds }, () => null);
-  const slugs = await randomThemeSlugs(mode);
+  const slugs = await randomThemeSlugs(mode, langue);
   const drawOne = () => (slugs.length ? slugs[Math.floor(Math.random() * slugs.length)] : null);
 
   if (themeMode === "manual") {

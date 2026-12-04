@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { getSessionUsername } from "@/lib/auth/session";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { avancerReveal, miserMulti, repondreMulti } from "@/lib/multi/jeu";
 import {
   choisirAvatarMulti,
@@ -32,7 +33,8 @@ export async function creerPartieAction(options?: CreerPartieOptions): Promise<{
   const username = await requireUsername();
   const refus = await refusDeCreation(username, adresseDe(await headers()));
   if (refus) return { refus };
-  return creerPartie(username, options);
+  // La langue de l'hôte, lue ici et non dans les options : toute la table y jouera.
+  return creerPartie(username, options, await langueDeLaRequete());
 }
 
 /**

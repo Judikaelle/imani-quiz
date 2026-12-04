@@ -3,6 +3,7 @@ import { partie, partieReponse } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { LECTURE_MAX_MS, lectureDe } from "@/lib/duel/lecture";
+import { langueDeLaPartie } from "@/lib/i18n/langues";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, type ReglageDuChrono } from "@/lib/duel/scoring";
 import { emoteVive } from "@/lib/figure/emotes";
@@ -243,8 +244,10 @@ function finDeRoyale(joueurs: { username: string; vies: number; abandonne: boole
 }
 
 /** Le chrono effectif d'une question — celui de la version de la partie, voir questionTimerSeconds. */
-async function limiteDe(questionId: string, partie: ReglageDuChrono): Promise<number> {
-  const q = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+async function limiteDe(questionId: string, partie: ReglageDuChrono & { langue?: string | null }): Promise<number> {
+  // Dans la langue de la partie : le chrono des parties anciennes dépend de la
+  // longueur de l'énoncé, celui qu'ont lu les joueurs.
+  const q = (await getQuestionsByIds([questionId], langueDeLaPartie(partie))).get(questionId) ?? null;
   return questionTimerSeconds(q, partie) * 1000;
 }
 
@@ -381,7 +384,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
 
   const questionId = p.questionIds[tour];
   const idSuivante = p.status === "playing" ? p.questionIds[p.currentIndex] : null;
-  const parId = await getQuestionsByIds([questionId, ...(idSuivante ? [idSuivante] : [])]);
+  const parId = await getQuestionsByIds([questionId, ...(idSuivante ? [idSuivante] : [])], langueDeLaPartie(p));
   const question = parId.get(questionId);
   if (!question) return { quoi: "introuvable" };
 

@@ -46,3 +46,13 @@ export function choisirLangue(cookie: string | undefined, acceptLanguage: string
   }
   return LANGUE_DE_REPLI;
 }
+
+/**
+ * La langue où se joue une partie enregistrée. Le français par défaut — et non
+ * le repli de l'interface : toutes les parties d'avant le 4 décembre 2026 se
+ * sont jouées en français, et une valeur inconnue ne doit pas en changer le
+ * texte.
+ */
+export function langueDeLaPartie(partie: { langue?: string | null }): Langue {
+  return estLangue(partie.langue) ? partie.langue : "fr";
+}

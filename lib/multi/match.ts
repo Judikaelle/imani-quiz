@@ -12,6 +12,7 @@ import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { codeNormalise } from "@/lib/duel/entree";
 import { lectureDe } from "@/lib/duel/lecture";
 import type { MatchThemeMode } from "@/lib/duel/match-format";
+import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
@@ -95,7 +96,8 @@ export interface CreerPartieMatchOptions {
  * manche, et c'est lancerPartieMatch, un geste de l'hôte, qui crée la
  * manche 1.
  */
-export async function creerPartieMatch(hote: string, options: CreerPartieMatchOptions) {
+/** `langueDeLHote` : lue par l'action côté serveur — voir creerPartie. */
+export async function creerPartieMatch(hote: string, options: CreerPartieMatchOptions, langueDeLHote: Langue = "fr") {
   const { themeMode = "all" } = options;
   // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
   const maxRounds = formatDeMatch(options.maxRounds);
@@ -104,10 +106,11 @@ export async function creerPartieMatch(hote: string, options: CreerPartieMatchOp
   const bots = borner(options.bots ?? 0, BORNES.bots);
   const isDemo = isDemoUsername(hote);
   const mode = isDemo ? "qcm" : (options.mode ?? "qcm");
+  const langue: Langue = langueDeLHote;
   // Les comptes de démo jouent sur le pool local, qui n'a pas de thèmes.
   const themes = isDemo
     ? Array.from({ length: maxRounds }, () => null)
-    : await resolveThemes(maxRounds, themeMode, options.themes, mode);
+    : await resolveThemes(maxRounds, themeMode, options.themes, mode, langue);
 
   // Validée ici pour la manche 1 seulement — comme le duel, qui ne crée (et
   // ne peut donc échouer) que sur cette manche à la création. Les suivantes
@@ -115,14 +118,14 @@ export async function creerPartieMatch(hote: string, options: CreerPartieMatchOp
   // rare, et pas pire que ce que le duel accepte déjà.
   const premierTirage = isDemo
     ? pickDemoQuestionIds(roundQuestions)
-    : await pickDuelQuestions(roundQuestions, mode, themes[0] ?? null);
+    : await pickDuelQuestions(roundQuestions, mode, themes[0] ?? null, [], langue);
   if (premierTirage.length === 0) throw new Error("Aucune question disponible pour le thème de la manche 1.");
 
   const db = getDuelDb();
   const code = await uniqueMatchCode(db);
   const ligne = await db
     .insert(partieMatch)
-    .values({ code, hostUsername: hote, maxRounds, roundQuestions, themes, mode, timerSeconds })
+    .values({ code, hostUsername: hote, maxRounds, roundQuestions, themes, mode, timerSeconds, langue })
     .returning()
     .get();
 
@@ -271,7 +274,7 @@ export async function modifierReglagesMatch(matchId: string, username: string, r
     // Les comptes de démo jouent sur le pool local, qui n'a pas de matières.
     themes = isDemoUsername(m.hostUsername)
       ? Array.from({ length: maxRounds }, () => null)
-      : await resolveThemes(maxRounds, reglages.themeMode, reglages.themes, m.mode);
+      : await resolveThemes(maxRounds, reglages.themeMode, reglages.themes, m.mode, langueDeLaPartie(m));
   } else if (maxRounds !== m.maxRounds) {
     const manquantes = Math.max(0, maxRounds - m.themes.length);
     // Les comptes de démo jouent sur le pool local, qui n'a pas de matières.
@@ -280,7 +283,7 @@ export async function modifierReglagesMatch(matchId: string, username: string, r
         ? []
         : isDemoUsername(m.hostUsername)
           ? Array.from({ length: manquantes }, () => null)
-          : await resolveThemes(manquantes, "random-per-round", undefined, m.mode);
+          : await resolveThemes(manquantes, "random-per-round", undefined, m.mode, langueDeLaPartie(m));
     themes = programmeAuFormat(m.themes, maxRounds, () => tirees);
   }
   await db
@@ -380,7 +383,7 @@ async function creerMancheDuMatch(
   );
   const questionIds = isDemo
     ? pickDemoQuestionIds(match.roundQuestions)
-    : await pickDuelQuestions(match.roundQuestions, match.mode, theme, dejaPosees);
+    : await pickDuelQuestions(match.roundQuestions, match.mode, theme, dejaPosees, langueDeLaPartie(match));
   if (questionIds.length === 0) throw new Error(`Aucune question disponible pour le thème de la manche ${round}.`);
 
   // Un code de plus, dans la même colonne que les parties rapides : il ne
@@ -391,7 +394,7 @@ async function creerMancheDuMatch(
     "partie",
   );
   const premiere = questionIds[0];
-  const enonce = (await getQuestionsByIds([premiere])).get(premiere)?.question ?? "";
+  const enonce = (await getQuestionsByIds([premiere], langueDeLaPartie(match))).get(premiere)?.question ?? "";
 
   // D'un seul tenant, la manche et son effectif : en deux écritures, une
   // coupure entre les deux laissait une manche sans joueurs, que tout le monde
@@ -413,6 +416,7 @@ async function creerMancheDuMatch(
         questionStartedAt: nextWholeSecond(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
         matchId: match.id,
         matchRound: round,
+        langue: langueDeLaPartie(match),
       }),
       db
         .insert(partieJoueur)
@@ -564,7 +568,7 @@ async function scoreMatchRounds(
   // la passer à null y renonce silencieusement, et désaccorde le classement de
   // ce qu'a vécu la manche).
   const byId: Map<string, SessionQuestion> = aNoter.length
-    ? await getQuestionsByIds([...new Set(aNoter.flatMap((r) => r.questionIds))])
+    ? await getQuestionsByIds([...new Set(aNoter.flatMap((r) => r.questionIds))], langueDeLaPartie(match))
     : new Map();
   if (aNoter.length) {
     const joueurs = await db

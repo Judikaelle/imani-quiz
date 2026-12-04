@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { getSessionUsername } from "@/lib/auth/session";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { adresseDe } from "@/lib/securite/limites";
 import { refusDeCreation } from "@/lib/securite/quota";
 import {
@@ -28,7 +29,8 @@ export async function creerPartieMatchAction(options: CreerPartieMatchOptions) {
   // Voir lib/securite/quota.ts : un code de refus que l'écran met en phrase.
   const refus = await refusDeCreation(username, adresseDe(await headers()));
   if (refus) return { refus };
-  return creerPartieMatch(username, options);
+  // La langue de l'hôte, lue ici et non dans les options : tout le match y jouera.
+  return creerPartieMatch(username, options, await langueDeLaRequete());
 }
 
 export async function choisirAvatarMatchAction(matchId: string, avatarId: string) {

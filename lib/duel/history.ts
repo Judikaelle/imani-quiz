@@ -3,7 +3,8 @@ import { cache } from "react";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { playerName } from "@/lib/duel/display";
-import { getQuestionsByIds } from "@/lib/duel/question-pool";
+import { getQuestionsByIds, getQuestionsEnLangues } from "@/lib/duel/question-pool";
+import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
 import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { reponsesDe } from "@/lib/stats/reponses";
@@ -182,6 +183,8 @@ export const listDuelMistakes = cache(async (username: string): Promise<DuelMist
     confidence: Confidence | null;
     /** L'issue de la rencontre la plus récente — la première ligne vue, l'ordre étant décroissant. */
     recovered: boolean;
+    /** La langue de la dernière erreur : le choix relevé est un texte de cette langue. */
+    langue: Langue;
     /** La dernière erreur a-t-elle déjà été relevée ? */
     erreurVue: boolean;
   }
@@ -196,6 +199,7 @@ export const listDuelMistakes = cache(async (username: string): Promise<DuelMist
         confidence: null,
         recovered: row.correct,
         erreurVue: false,
+        langue: "fr",
       };
       parQuestion.set(row.questionId, suivi);
     }
@@ -205,6 +209,7 @@ export const listDuelMistakes = cache(async (username: string): Promise<DuelMist
       suivi.lastMissedAt = row.quand;
       suivi.choice = row.choice;
       suivi.confidence = row.confidence;
+      suivi.langue = langueDeLaPartie(row);
       suivi.erreurVue = true;
     }
   }
@@ -212,7 +217,7 @@ export const listDuelMistakes = cache(async (username: string): Promise<DuelMist
   const ratees = [...parQuestion.entries()].filter(([, s]) => s.times > 0);
   if (ratees.length === 0) return [];
 
-  const questions = await getQuestionsByIds(ratees.map(([id]) => id));
+  const questions = await getQuestionsEnLangues(new Map(ratees.map(([id, s]) => [id, s.langue])));
   return ratees
     .flatMap(([id, suivi]) => {
       const q = questions.get(id);
@@ -276,6 +281,8 @@ export const listQuestionsRencontrees = cache(async (username: string): Promise<
     ratees: number;
     derniere: QuestionRencontree["derniere"];
     derniereErreur: { choice: string | null; confidence: Confidence | null } | null;
+    /** La langue de la dernière erreur, sinon de la dernière rencontre — celle des choix montrés. */
+    langue: Langue;
   }
   const parQuestion = new Map<string, Suivi>();
   for (const row of rows) {
@@ -286,17 +293,21 @@ export const listQuestionsRencontrees = cache(async (username: string): Promise<
         ratees: 0,
         derniere: { choice: row.choice, correct: row.correct, confidence: row.confidence, quand: row.quand },
         derniereErreur: null,
+        langue: langueDeLaPartie(row),
       };
       parQuestion.set(row.questionId, suivi);
     }
     suivi.vues += 1;
     if (row.correct) continue;
     suivi.ratees += 1;
-    suivi.derniereErreur ??= { choice: row.choice, confidence: row.confidence };
+    if (!suivi.derniereErreur) {
+      suivi.derniereErreur = { choice: row.choice, confidence: row.confidence };
+      suivi.langue = langueDeLaPartie(row);
+    }
   }
   if (parQuestion.size === 0) return [];
 
-  const questions = await getQuestionsByIds([...parQuestion.keys()]);
+  const questions = await getQuestionsEnLangues(new Map([...parQuestion].map(([id, s]) => [id, s.langue])));
   return [...parQuestion.entries()]
     .flatMap(([id, suivi]) => {
       const q = questions.get(id);

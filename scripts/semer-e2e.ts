@@ -11,12 +11,12 @@
  */
 import { exigerUneBaseLocale } from "@/lib/db/cible";
 import { getDb } from "@/lib/db/client";
-import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
+import { document, documentType, entityType, questionTraduction, quizQuestion } from "@/lib/db/schema";
 
 const THEMES = [
-  { slug: "cg-histoire", nom: "Histoire" },
-  { slug: "cg-geographie", nom: "Géographie" },
-  { slug: "cg-sciences", nom: "Sciences" },
+  { slug: "cg-histoire", nom: "Histoire", en: "History" },
+  { slug: "cg-geographie", nom: "Géographie", en: "Geography" },
+  { slug: "cg-sciences", nom: "Sciences", en: "Science" },
 ];
 
 async function main() {
@@ -81,6 +81,33 @@ async function main() {
         // de jouer l'ancien texte — un piège qui coûte une demi-heure avant
         // qu'on ne soupçonne la graine.
         .onConflictDoUpdate({ target: quizQuestion.id, set: fiche })
+        .run();
+      // Et sa traduction : une partie ouverte en anglais ne tire que les
+      // questions traduites, et le parcours anglais n'aurait rien à jouer.
+      const traduction = {
+        questionId: fiche.id,
+        langue: "en",
+        statut: "traduite" as const,
+        question: longue
+          ? "What is the difference between a homeothermic (endothermic) and a poikilothermic (ectothermic) animal, and why does the distinction matter in comparative physiology?"
+          : `${theme.en} — question ${i + 1}?`,
+        choices: longue
+          ? [
+              "A) A homeotherm keeps a constant body temperature with its own heat; a poikilotherm follows its surroundings",
+              "B) The distinction applies only to plants, never to animals",
+              "C) A homeotherm lives in water, a poikilotherm on dry land",
+              "D) Both terms mean exactly the same thing in modern biology",
+            ]
+          : ["A", "B", "C", "D"],
+        answer: longue ? "A) A homeotherm keeps a constant body temperature with its own heat; a poikilotherm follows its surroundings" : "A",
+        explanation:
+          "A control explanation, long enough to wrap onto two lines in the card, carrying a quantity: 90% of cases fall here.\n\nSource: https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+        lot: "e2e",
+      };
+      await db
+        .insert(questionTraduction)
+        .values(traduction)
+        .onConflictDoUpdate({ target: [questionTraduction.questionId, questionTraduction.langue], set: traduction })
         .run();
     }
   }

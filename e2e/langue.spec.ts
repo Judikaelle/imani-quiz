@@ -123,9 +123,9 @@ test("la connexion et le menu se lisent en anglais", async ({ browser }, info) =
  * salon du Multijoueur et tuto des points, Options (Audio), Historique et
  * Statistiques. Une seule séance d'Entraînement pour tout ça.
  *
- * Les questions restent en français — elles viennent du corpus —, mais tout ce
- * qui les entoure se lit dans la langue : réglages, chrono, certitudes,
- * correction, bilan. Chaque capture attend le titre de son écran, puis part
+ * La séance s'ouvre dans la langue de l'interface : les questions viennent de
+ * leur traduction (lib/corpus/traductions.ts), et tout ce qui les entoure se
+ * lit dans la langue — réglages, chrono, certitudes, correction, bilan. Chaque capture attend le titre de son écran, puis part
  * animations finies (`animations: "disabled"`) : une image prise en route
  * montrerait deux écrans superposés. Elles vont dans test-results/ et se
  * regardent à l'œil : un débordement ou du français resté ne se lit pas dans
@@ -173,6 +173,9 @@ test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Op
   await expect(page.getByText("Reading the question…")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("progressbar", { name: "Time left" })).toBeVisible();
   await expect(page.getByText("Question 1/5")).toBeVisible();
+  // L'énoncé traduit, et non le français : le compte de démonstration joue
+  // le pool écrit dans le code (lib/duel/demo-questions.ts), anglais compris.
+  await expect(page.getByRole("paragraph").filter({ hasText: /^(What|How|Who|Which|In which|Roughly) .*[^ ]\?$/ }).first()).toBeVisible();
   const active = page.locator('[data-testid="proposition"]:enabled').first();
   await expect(active).toBeVisible({ timeout: 40_000 });
   await active.click();

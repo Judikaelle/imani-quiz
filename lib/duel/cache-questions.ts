@@ -31,13 +31,19 @@ interface Entree {
 const cache = new Map<string, Entree>();
 
 /** Ce qu'on a déjà, pour les identifiants demandés — les autres restent à charger. */
-export function questionsEnCache(ids: string[], maintenant = Date.now()): Map<string, SessionQuestion> {
+/**
+ * La clé porte la langue : une même question se lit en français pour une
+ * partie et en anglais pour la partie d'à côté, dans la même minute.
+ */
+const cle = (id: string, langue: string) => `${langue}:${id}`;
+
+export function questionsEnCache(ids: string[], langue = "fr", maintenant = Date.now()): Map<string, SessionQuestion> {
   const trouvees = new Map<string, SessionQuestion>();
   for (const id of ids) {
-    const entree = cache.get(id);
+    const entree = cache.get(cle(id, langue));
     if (!entree) continue;
     if (entree.jusqua <= maintenant) {
-      cache.delete(id);
+      cache.delete(cle(id, langue));
       continue;
     }
     trouvees.set(id, entree.question);
@@ -45,9 +51,9 @@ export function questionsEnCache(ids: string[], maintenant = Date.now()): Map<st
   return trouvees;
 }
 
-export function mettreEnCache(questions: Iterable<SessionQuestion>, maintenant = Date.now()): void {
+export function mettreEnCache(questions: Iterable<SessionQuestion>, langue = "fr", maintenant = Date.now()): void {
   for (const question of questions) {
-    cache.set(question.id, { question, jusqua: maintenant + DUREE_CACHE_MS });
+    cache.set(cle(question.id, langue), { question, jusqua: maintenant + DUREE_CACHE_MS });
   }
 }
 

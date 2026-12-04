@@ -3,6 +3,7 @@ import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { emoteVive } from "@/lib/figure/emotes";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
+import { langueDeLaPartie } from "@/lib/i18n/langues";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, tempsDeReponse } from "@/lib/duel/scoring";
 import { detailDe } from "@/lib/multi/course-au-classement";
@@ -193,7 +194,7 @@ export async function lireEtatDePartie(
 
   const questionId = p.questionIds[p.currentIndex];
   const question: SessionQuestion | null =
-    p.status === "playing" ? ((await getQuestionsByIds([questionId])).get(questionId) ?? null) : null;
+    p.status === "playing" ? ((await getQuestionsByIds([questionId], langueDeLaPartie(p))).get(questionId) ?? null) : null;
   const limitMs = questionTimerSeconds(question, p) * 1000;
   const duTour = p.status === "playing" ? reponses.filter((r) => r.questionId === questionId) : [];
 
@@ -216,7 +217,7 @@ export async function lireEtatDePartie(
   let classement: LigneDeClassement[] | null = null;
   let recap: LigneDeRecap[] | null = null;
   if (p.status === "finished" && options.avecResultats) {
-    const byId = await getQuestionsByIds(p.questionIds);
+    const byId = await getQuestionsByIds(p.questionIds, langueDeLaPartie(p));
     ({ classement, recap } = recapDePartie(
       p,
       joueurs.map((j) => j.username),

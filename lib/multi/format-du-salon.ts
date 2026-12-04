@@ -1,6 +1,7 @@
 import { BORNES, borner } from "@/lib/duel/bornes";
 import { MATCH_ROUND_COUNTS } from "@/lib/duel/match-format";
 import { getDuelDb } from "@/lib/duel/db";
+import { langueDeLaPartie } from "@/lib/i18n/langues";
 import { estBot } from "@/lib/multi/bots";
 import { creerPartieMatch, matchPourJoueur, modifierReglagesMatch, quitterPartieMatch } from "@/lib/multi/match";
 import { creerPartie, partiePourJoueur, quitterPartie } from "@/lib/multi/salle";
@@ -70,7 +71,7 @@ export async function changerDeFormat(
       timerSeconds: lu.match.timerSeconds,
       theme: themeDuProgramme(lu.match.themes),
       bots: lu.joueurs.filter((j) => estBot(j.username)).length,
-    });
+    }, langueDeLaPartie(lu.match));
     await quitterPartieMatch(depuis.id, username);
     return { ou: `/multi/${id}` };
   }
@@ -87,7 +88,7 @@ export async function changerDeFormat(
     themeMode: theme ? "manual" : "all",
     themes: theme ? Array.from({ length: format }, () => theme) : undefined,
     bots: lue.joueurs.filter((j) => estBot(j.username)).length,
-  });
+  }, langueDeLaPartie(lue.partie));
   await quitterPartie(depuis.id, username);
   return { ou: `/multi/match/${id}` };
 }

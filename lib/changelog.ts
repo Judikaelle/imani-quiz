@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.93.0",
+    date: "2026-12-04",
+    heure: "21:46",
+    pousseur: "Pierre",
+    title: "Les questions en anglais",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**On joue en anglais**&nbsp;: une partie ouverte depuis l’interface en anglais pose ses questions en anglais — énoncé, propositions, explication, notes et astuce. Toute la table joue dans la langue de qui ouvre la partie, Entraînement, Multijoueur, Battle Royale et Playoffs compris, et la partie se relit dans cette langue dans l’Historique et «&nbsp;Mes erreurs&nbsp;». Les 134 questions encore à adapter ne sortent qu’en français. Les questions de démonstration sont traduites elles aussi.",
+      },
+    ],
+  },
+  {
     version: "0.92.3",
     date: "2026-12-04",
     heure: "12:06",

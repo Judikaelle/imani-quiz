@@ -1,4 +1,4 @@
-import { and, desc, eq, isNotNull, or } from "drizzle-orm";
+import { and, desc, eq, isNotNull, or, sql } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { duelAnswer, duelSession, partie, partieReponse, soloAnswer, soloSession } from "@/lib/db/schema";
 import type { Confidence } from "@/lib/quiz/confidence";
@@ -33,6 +33,8 @@ export interface ReponseDonnee {
   choice: string | null;
   confidence: Confidence | null;
   quand: Date;
+  /** La langue de la partie où elle a été donnée — `choice` est un texte de cette langue. */
+  langue: string;
 }
 
 export async function reponsesDe(db: DrizzleDb, username: string): Promise<ReponseDonnee[]> {
@@ -44,6 +46,8 @@ export async function reponsesDe(db: DrizzleDb, username: string): Promise<Repon
         choice: duelAnswer.choice,
         confidence: duelAnswer.confidence,
         quand: duelAnswer.createdAt,
+        // Le duel, retiré avant les traductions, ne s'est joué qu'en français.
+        langue: sql<string>`'fr'`,
       })
       .from(duelAnswer)
       .innerJoin(duelSession, eq(duelSession.id, duelAnswer.duelSessionId))
@@ -57,6 +61,7 @@ export async function reponsesDe(db: DrizzleDb, username: string): Promise<Repon
         choice: partieReponse.choice,
         confidence: partieReponse.confidence,
         quand: partieReponse.createdAt,
+        langue: partie.langue,
       })
       .from(partieReponse)
       .innerJoin(partie, eq(partie.id, partieReponse.partieId))
@@ -72,6 +77,7 @@ export async function reponsesDe(db: DrizzleDb, username: string): Promise<Repon
         choice: soloAnswer.choice,
         confidence: soloAnswer.confidence,
         quand: soloAnswer.createdAt,
+        langue: soloSession.langue,
       })
       .from(soloAnswer)
       .innerJoin(soloSession, eq(soloSession.id, soloAnswer.soloSessionId))

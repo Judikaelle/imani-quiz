@@ -68,6 +68,62 @@ export const DEMO_QUESTIONS: SessionQuestion[] = [
   q("demo-30", "Quel pays a inventé le jeu d'échecs, selon l'origine la plus communément admise ?", ["Chine", "Perse", "Inde", "Égypte"], "Inde", undefined, "La légende indienne de Sissa : un grain sur la première case, deux sur la deuxième, et le royaume n'y suffit plus."),
 ];
 
+/**
+ * Le même pool, en anglais : une partie de démonstration se joue dans la
+ * langue de qui l'ouvre, comme les autres. Mêmes identifiants, mêmes
+ * propositions dans le même ordre ; les accroches qui ne tenaient qu'en
+ * français sont réécrites.
+ */
+type Traduite = Pick<SessionQuestion, "question" | "choices" | "answer"> & { explanation?: string; mnemonic?: string };
+
+const EN: Record<string, Traduite> = {
+  "demo-1": { question: "What is the capital of Australia?", choices: ["Sydney", "Melbourne", "Canberra", "Perth"], answer: "Canberra", explanation: "Sydney and Melbourne both wanted the title, so a new city was built between them, founded in 1913.", mnemonic: "The capital is the compromise, never the best-known city." },
+  "demo-2": { question: "How many sides does a hexagon have?", choices: ["5", "6", "7", "8"], answer: "6", explanation: "France is nicknamed \"the Hexagon\" for its six sides: three along the sea, three along land.", mnemonic: "HEXA means six, like the six legs of a hexapod." },
+  "demo-3": { question: "Who painted the Mona Lisa?", choices: ["Michelangelo", "Leonardo da Vinci", "Raphael", "Botticelli"], answer: "Leonardo da Vinci" },
+  "demo-4": { question: "What is the largest ocean in the world?", choices: ["Atlantic", "Indian", "Arctic", "Pacific"], answer: "Pacific", mnemonic: "All the land on Earth would fit inside the Pacific, with room to spare." },
+  "demo-5": { question: "In what year did the French Revolution begin?", choices: ["1769", "1789", "1799", "1804"], answer: "1789", explanation: "On 14 July 1789, the storming of the Bastille set off the French Revolution.", mnemonic: "1789: the last three digits climb, 7-8-9. No other date in the list does." },
+  "demo-6": { question: "What is the chemical symbol for gold?", choices: ["Ag", "Au", "Fe", "Or"], answer: "Au", explanation: "Chemical symbols often keep the Latin: Au for aurum, gold, as Ag for argentum, silver.", mnemonic: "AU for AUrum: gold glows like the AUrora at sunrise." },
+  "demo-7": { question: "How many players does a football (soccer) team have on the pitch?", choices: ["9", "10", "11", "12"], answer: "11", mnemonic: "A goalkeeper, then 4, 4 and 2: the classic formation makes 11." },
+  "demo-8": { question: "Which writer wrote \"Les Misérables\"?", choices: ["Émile Zola", "Victor Hugo", "Gustave Flaubert", "Honoré de Balzac"], answer: "Victor Hugo" },
+  "demo-9": { question: "Which planet is nicknamed the \"Red Planet\"?", choices: ["Venus", "Jupiter", "Mars", "Saturn"], answer: "Mars", mnemonic: "Mars is red like the rusty iron of its soil, and like the god of war it is named after." },
+  "demo-10": { question: "How many continents are usually counted?", choices: ["4", "5", "6", "7"], answer: "7", mnemonic: "Seven continents, seven days of the week, seven colours of the rainbow." },
+  "demo-11": { question: "What is the longest river in the world?", choices: ["Amazon", "Nile", "Yangtze", "Mississippi"], answer: "Nile", explanation: "The Amazon and the Nile compete for the title depending on how they are measured; the Nile remains the most widely accepted answer." },
+  "demo-12": { question: "Who composed \"The Magic Flute\"?", choices: ["Beethoven", "Bach", "Mozart", "Haydn"], answer: "Mozart" },
+  "demo-13": { question: "Which country is shaped like a boot?", choices: ["Spain", "Greece", "Italy", "Portugal"], answer: "Italy", mnemonic: "The boot is about to kick the Sicilian football." },
+  "demo-14": { question: "How many teeth does an adult human usually have?", choices: ["28", "30", "32", "34"], answer: "32", explanation: "An adult has 32 teeth, wisdom teeth included.", mnemonic: "32 is 4 × 8: eight teeth in each quarter of the jaw." },
+  "demo-15": { question: "What is the smallest country in the world?", choices: ["Monaco", "Vatican City", "San Marino", "Liechtenstein"], answer: "Vatican City", mnemonic: "The smallest country fits inside a city: the Vatican is within Rome." },
+  "demo-16": { question: "Who formulated the theory of general relativity?", choices: ["Isaac Newton", "Niels Bohr", "Albert Einstein", "Max Planck"], answer: "Albert Einstein" },
+  "demo-17": { question: "What is the official currency of Japan?", choices: ["Yuan", "Won", "Yen", "Ringgit"], answer: "Yen", explanation: "Yen, yuan and won come from the same Chinese character, 圓, meaning \"round\".", mnemonic: "Three round coins, one word: yen, yuan and won all mean \"round\"." },
+  "demo-18": { question: "How many bones are in the adult human body?", choices: ["186", "206", "226", "246"], answer: "206", explanation: "A baby is born with nearly 300 bones, which fuse as it grows, down to 206.", mnemonic: "More than half of our bones are in the hands and feet: 106 of 206." },
+  "demo-19": { question: "Which French king is nicknamed the \"Sun King\"?", choices: ["Louis XIV", "Louis XV", "Louis XVI", "Francis I"], answer: "Louis XIV", mnemonic: "Louis XIV reigned seventy-two years, the longest reign in France: a sun that never set." },
+  "demo-20": { question: "What is the highest mountain in the world?", choices: ["K2", "Kangchenjunga", "Everest", "Makalu"], answer: "Everest" },
+  "demo-21": { question: "Which gas do plants mainly absorb during photosynthesis?", choices: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], answer: "Carbon dioxide", mnemonic: "Plants take in what we breathe out, and give back what we breathe in." },
+  "demo-22": { question: "In which city is the Colosseum?", choices: ["Athens", "Rome", "Naples", "Venice"], answer: "Rome" },
+  "demo-23": { question: "What is the name of the dog in \"Tintin\"?", choices: ["Dogmatix", "Rin Tin Can", "Snowy", "Pif"], answer: "Snowy" },
+  "demo-24": { question: "How long does Earth take to go once around the Sun?", choices: ["24 hours", "1 month", "1 year", "10 years"], answer: "1 year" },
+  "demo-25": { question: "Which instrument measures atmospheric pressure?", choices: ["Thermometer", "Barometer", "Hygrometer", "Anemometer"], answer: "Barometer", explanation: "At sea level, the weight of the air is enough to push mercury 76 cm up a tube.", mnemonic: "BARO-, from the Greek baros, \"weight\": the barometer weighs the air." },
+  "demo-26": { question: "Which language has the most native speakers in the world?", choices: ["English", "Spanish", "Mandarin", "Hindi"], answer: "Mandarin" },
+  "demo-27": { question: "Who painted \"The Starry Night\"?", choices: ["Claude Monet", "Vincent van Gogh", "Paul Cézanne", "Edgar Degas"], answer: "Vincent van Gogh" },
+  "demo-28": { question: "What is the largest hot desert in the world?", choices: ["Kalahari", "Gobi", "Sahara", "Atacama"], answer: "Sahara", mnemonic: "The trap is the word \"hot\": without it, the answer would be Antarctica." },
+  "demo-29": { question: "Roughly how long does sunlight take to reach Earth?", choices: ["8 seconds", "8 minutes", "8 hours", "8 days"], answer: "8 minutes" },
+  "demo-30": { question: "Which country invented chess, according to the most widely accepted origin?", choices: ["China", "Persia", "India", "Egypt"], answer: "India", mnemonic: "The Indian legend of Sissa: one grain on the first square, two on the second, and the kingdom runs out." },
+};
+
+/** Une question de démonstration dans une langue — le français à défaut. */
+export function questionDeDemo(question: SessionQuestion, langue: string): SessionQuestion {
+  const t = langue === "en" ? EN[question.id] : undefined;
+  if (!t) return question;
+  return {
+    ...question,
+    question: t.question,
+    choices: t.choices,
+    answer: t.answer,
+    explanation: t.explanation ?? null,
+    mnemonic: t.mnemonic ?? null,
+    documentTitle: "Demo questions",
+  };
+}
+
 /** Fisher-Yates, duplicated rather than imported from lib/quiz/queries.ts — same reason as elsewhere in this codebase: that module pulls in the db layer, which has no business in a client bundle. */
 function shuffle<T>(items: T[]): T[] {
   const arr = [...items];

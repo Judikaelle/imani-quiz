@@ -24,7 +24,7 @@ describe("le corpus en cache", () => {
 
   it("rend ce qu'on vient d'y poser", () => {
     viderLeCorpus();
-    const corpus = [{ id: "q1", mode: "qcm" as const, types: new Set(["cg-silex"]) }];
+    const corpus = [{ id: "q1", mode: "qcm" as const, types: new Set(["cg-silex"]), langues: new Set<string>() }];
     mettreLeCorpusEnCache(corpus, 1_000);
     assert.deepEqual(corpusEnCache(1_500), corpus);
   });

@@ -10,6 +10,7 @@ import { getDuelDb } from "@/lib/duel/db";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { codeNormalise } from "@/lib/duel/entree";
 import { lectureDe } from "@/lib/duel/lecture";
+import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { figureDuCompte } from "@/lib/figure/compte";
 import { estFigure, figureDe, paireDe } from "@/lib/figure/figure";
@@ -95,7 +96,11 @@ export async function joueursDe(db: DrizzleDb, partieId: string) {
     .all();
 }
 
-export async function creerPartie(hote: string, options: CreerPartieOptions = {}) {
+/**
+ * `langue` est celle de l'hôte, lue par l'action côté serveur — jamais dans les
+ * options, qui viennent du navigateur : toute la table jouera dans celle-là.
+ */
+export async function creerPartie(hote: string, options: CreerPartieOptions = {}, langueDeLHote: Langue = "fr") {
   // La matière vient du navigateur : voir themeRecevable.
   const theme = themeRecevable(options.theme);
   // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
@@ -114,7 +119,8 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   // Les comptes de démonstration jouent sur leur petit lot de questions,
   // jamais sur le contenu — voir lib/duel/demo-questions.ts.
   const demo = isDemoUsername(hote);
-  const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme);
+  const langue: Langue = langueDeLHote;
+  const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme, [], langue);
   if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce thème.");
   const db = getDuelDb();
   const code = await codeUnique(
@@ -141,6 +147,7 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
       theme: demo ? null : theme,
       modeDeJeu,
       viesInitiales: modeDeJeu === "royale" ? vies : null,
+      langue,
     }),
     db.insert(partieJoueur).values([
       { partieId: id, username: hote, avatar: figureDeLHote, joinedAtMs: maintenant, vies },
@@ -411,7 +418,7 @@ export async function modifierReglagesPartie(partieId: string, username: string,
   const theme = reglages.theme === undefined || demo ? p.theme : themeRecevable(reglages.theme);
   const count = royale ? p.questionIds.length : borner(reglages.count ?? p.questionIds.length, BORNES.questions);
   if (count !== p.questionIds.length || theme !== p.theme) {
-    const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, p.mode, theme);
+    const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, p.mode, theme, [], langueDeLaPartie(p));
     if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce réglage.");
     maj.questionIds = questionIds;
     maj.theme = theme;
@@ -442,7 +449,7 @@ export async function lancerPartie(partieId: string, username: string) {
   if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
   if (joueursActifs(lue.joueurs).length < MULTI_MIN_JOUEURS) return;
   const premiere = lue.partie.questionIds[0];
-  const enonce = (await getQuestionsByIds([premiere])).get(premiere)?.question ?? "";
+  const enonce = (await getQuestionsByIds([premiere], langueDeLaPartie(lue.partie))).get(premiere)?.question ?? "";
   await db
     .update(partie)
     .set({
