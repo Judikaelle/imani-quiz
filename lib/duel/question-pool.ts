@@ -1,10 +1,11 @@
-import { desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getDb } from "@/lib/db/client";
-import { document, partie, quizQuestion } from "@/lib/db/schema";
-import { DEMO_QUESTIONS, isDemoQuestionId } from "@/lib/duel/demo-questions";
+import { document, partie, questionTraduction, quizQuestion } from "@/lib/db/schema";
+import { DEMO_QUESTIONS, isDemoQuestionId, questionDeDemo } from "@/lib/duel/demo-questions";
 import { getDuelDb } from "@/lib/duel/db";
 import { mettreEnCache, questionsEnCache } from "@/lib/duel/cache-questions";
+import type { Langue } from "@/lib/i18n/langues";
 import { collectQuestionIdsWithTypes, matchesTheme, shuffled, type QuestionDuTirage, type SessionQuestion } from "@/lib/quiz/queries";
 
 /**
@@ -31,9 +32,16 @@ const DUEL_NO_REPEAT_LOOKBACK = DUEL_NO_REPEAT_SESSIONS * 8;
  * un thème renommé — n'aurait été appliquée qu'à l'un des deux, et l'écart ne
  * se serait vu qu'en pleine partie, pas au build.
  */
-async function corpusPourLeTirage(mode: "qcm" | "libre", theme: string | null): Promise<QuestionDuTirage[]> {
+async function corpusPourLeTirage(mode: "qcm" | "libre", theme: string | null, langue: Langue): Promise<QuestionDuTirage[]> {
   const tout = await collectQuestionIdsWithTypes(getDb());
-  return tout.filter((q) => q.mode === mode && matchesTheme(q.types, theme ?? "culture-generale"));
+  return tout.filter(
+    (q) =>
+      q.mode === mode &&
+      matchesTheme(q.types, theme ?? "culture-generale") &&
+      // Une partie dans une autre langue que le français ne tire que les
+      // questions traduites — pas celles « à adapter », pas les autres.
+      (langue === "fr" || q.langues.has(langue)),
+  );
 }
 
 /**
@@ -69,11 +77,12 @@ export async function pickDuelQuestions(
   mode: "qcm" | "libre",
   theme: string | null,
   exclure: string[] = [],
+  langue: Langue = "fr",
 ): Promise<string[]> {
   // Deux bases : le pool de questions appartient au contenu, la fenêtre de
   // non-répétition regarde les parties récentes.
   const db = getDuelDb();
-  const tout = await corpusPourLeTirage(mode, theme);
+  const tout = await corpusPourLeTirage(mode, theme, langue);
   const exclues = new Set(exclure);
   const horsMatch = tout.filter((q) => !exclues.has(q.id));
   const pool = horsMatch.length >= count ? horsMatch : tout;
@@ -130,6 +139,7 @@ export async function lotHorsPartie(
   mode: "qcm" | "libre",
   theme: string | null,
   dejaPosees: readonly string[],
+  langue: Langue = "fr",
 ): Promise<string[]> {
   const posees = new Set(dejaPosees);
   // Une partie de démonstration reste dans son pool : c'est la même règle
@@ -140,7 +150,7 @@ export async function lotHorsPartie(
       .slice(0, taille)
       .map((q) => q.id);
   }
-  const tout = await corpusPourLeTirage(mode, theme);
+  const tout = await corpusPourLeTirage(mode, theme, langue);
   return shuffled(tout.filter((q) => !posees.has(q.id)))
     .slice(0, taille)
     .map((q) => q.id);
@@ -156,18 +166,18 @@ export async function lotHorsPartie(
  * the game states, the history readers, the Playoffs scoring — inherits demo
  * support for free from this one function.
  */
-export async function getQuestionsByIds(ids: string[]): Promise<Map<string, SessionQuestion>> {
+export async function getQuestionsByIds(ids: string[], langue: Langue = "fr"): Promise<Map<string, SessionQuestion>> {
   if (ids.length === 0) return new Map();
   const demoIds = new Set(ids.filter(isDemoQuestionId));
 
   const result = new Map<string, SessionQuestion>();
   for (const question of DEMO_QUESTIONS) {
-    if (demoIds.has(question.id)) result.set(question.id, question);
+    if (demoIds.has(question.id)) result.set(question.id, questionDeDemo(question, langue));
   }
 
   // Ce qu'on a déjà lu récemment. Le sondage repasse ici une fois par seconde
   // et par joueur pour un contenu qui ne bouge pas — voir cache-questions.ts.
-  const dejaLues = questionsEnCache(ids.filter((id) => !demoIds.has(id)));
+  const dejaLues = questionsEnCache(ids.filter((id) => !demoIds.has(id)), langue);
   for (const [id, question] of dejaLues) result.set(id, question);
   const realIds = ids.filter((id) => !demoIds.has(id) && !dejaLues.has(id));
 
@@ -195,9 +205,54 @@ export async function getQuestionsByIds(ids: string[]): Promise<Map<string, Sess
       .innerJoin(document, eq(document.id, quizQuestion.documentId))
       .where(inArray(quizQuestion.id, realIds))
       .all();
-    for (const row of rows) result.set(row.id, row);
-    mettreEnCache(rows);
+    const lues = langue === "fr" ? rows : await traduire(rows, langue);
+    for (const row of lues) result.set(row.id, row);
+    mettreEnCache(lues, langue);
   }
 
   return result;
+}
+
+/**
+ * Des questions venues de parties de langues différentes — l'historique, les
+ * erreurs —, chacune dans la sienne : une lecture par langue, recollées.
+ */
+export async function getQuestionsEnLangues(langueParId: ReadonlyMap<string, Langue>): Promise<Map<string, SessionQuestion>> {
+  const parLangue = new Map<Langue, string[]>();
+  for (const [id, langue] of langueParId) parLangue.set(langue, [...(parLangue.get(langue) ?? []), id]);
+  const lues = await Promise.all([...parLangue].map(([langue, ids]) => getQuestionsByIds(ids, langue)));
+  return new Map(lues.flatMap((m) => [...m]));
+}
+
+/**
+ * Les questions, dans la langue d'une partie : ce que la traduction porte
+ * remplace le texte français ; le reste — mode, illustration, document — ne
+ * change pas.
+ *
+ * Une question sans traduction reste en français : une partie en anglais ne
+ * la tire pas, mais une partie relue — l'historique, une question retirée de
+ * la traduction depuis — doit encore s'afficher. L'astuce, elle, ne retombe
+ * pas sur la française : une phrase en français sous une question anglaise
+ * serait pire que rien.
+ */
+async function traduire(rows: SessionQuestion[], langue: Langue): Promise<SessionQuestion[]> {
+  const traductions = await getDb()
+    .select()
+    .from(questionTraduction)
+    .where(and(eq(questionTraduction.langue, langue), inArray(questionTraduction.questionId, rows.map((r) => r.id))))
+    .all();
+  const parId = new Map(traductions.map((t) => [t.questionId, t]));
+  return rows.map((row) => {
+    const t = parId.get(row.id);
+    if (!t) return row;
+    return {
+      ...row,
+      question: t.question,
+      choices: t.choices ?? row.choices,
+      answer: t.answer,
+      choiceNotes: t.choiceNotes,
+      explanation: t.explanation,
+      mnemonic: t.mnemonic,
+    };
+  });
 }

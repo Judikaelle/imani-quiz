@@ -1,7 +1,7 @@
 import { desc, eq, sql } from "drizzle-orm";
 import { cache } from "react";
 import { getDb, type DrizzleDb } from "@/lib/db/client";
-import { document, documentType, entityType, quizQuestion } from "@/lib/db/schema";
+import { document, documentType, entityType, questionTraduction, quizQuestion } from "@/lib/db/schema";
 import { corpusEnCache, mettreLeCorpusEnCache, mettreLesThemesEnCache, themesEnCache } from "@/lib/quiz/cache-corpus";
 import { melange } from "@/lib/quiz/melange";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
@@ -37,6 +37,12 @@ export interface QuestionDuTirage {
   id: string;
   mode: "qcm" | "libre";
   types: Set<string>;
+  /**
+   * Les langues où elle est traduite et jouable (statut « traduite »). Le
+   * français n'y figure pas : toute question l'est en français. Une question
+   * « à adapter » n'y est pas — elle reste hors des parties dans cette langue.
+   */
+  langues: Set<string>;
 }
 
 const lireLeCorpus = cache(async (db: DrizzleDb): Promise<QuestionDuTirage[]> => {
@@ -58,9 +64,17 @@ const lireLeCorpus = cache(async (db: DrizzleDb): Promise<QuestionDuTirage[]> =>
     if (existing) {
       if (r.typeSlug) existing.types.add(r.typeSlug);
     } else {
-      byId.set(r.id, { id: r.id, mode: r.mode, types: new Set(r.typeSlug ? [r.typeSlug] : []) });
+      byId.set(r.id, { id: r.id, mode: r.mode, types: new Set(r.typeSlug ? [r.typeSlug] : []), langues: new Set() });
     }
   }
+  // Une requête à part plutôt qu'une jointure de plus : la jointure des types
+  // répète déjà les lignes, une seconde les multiplierait.
+  const traduites = await db
+    .select({ id: questionTraduction.questionId, langue: questionTraduction.langue })
+    .from(questionTraduction)
+    .where(eq(questionTraduction.statut, "traduite"))
+    .all();
+  for (const t of traduites) byId.get(t.id)?.langues.add(t.langue);
   return [...byId.values()];
 });
 

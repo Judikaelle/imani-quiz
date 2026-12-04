@@ -12,6 +12,7 @@ import { viderErreurs } from "@/lib/erreurs/journal";
 import { VERSION } from "@/lib/changelog";
 import { envoyerSurDiscord } from "@/lib/surveillance/alerte";
 import { creerSeanceSurQuestions } from "@/lib/solo/queries";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 
 /**
  * Jouer une question précise, seule, en Entraînement.
@@ -28,7 +29,7 @@ import { creerSeanceSurQuestions } from "@/lib/solo/queries";
 export async function jouerCetteQuestion(questionId: string) {
   const username = await getSessionUsername();
   if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
-  const { id } = await creerSeanceSurQuestions(username!, [questionId], { debug: true });
+  const { id } = await creerSeanceSurQuestions(username!, [questionId], { debug: true, langue: await langueDeLaRequete() });
   redirect(`/solo/${id}`);
 }
 

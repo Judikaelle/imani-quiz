@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { getSessionUsername } from "@/lib/auth/session";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { adresseDe } from "@/lib/securite/limites";
 import { refusDeCreation } from "@/lib/securite/quota";
 import { listQuestionsRencontrees } from "@/lib/duel/history";
@@ -57,7 +58,15 @@ export async function creerSeanceAction(options: {
   try {
     // Le rythme vient du navigateur : rythmeRecevable le ramène aux crans proposés.
     const { tempsDeReponse, lecture } = rythmeRecevable(options.rythme);
-    ({ id } = await creerSeance(username, { count: options.count, theme: options.theme, timerSeconds: tempsDeReponse, lecture }));
+    ({ id } = await creerSeance(username, {
+      count: options.count,
+      theme: options.theme,
+      timerSeconds: tempsDeReponse,
+      lecture,
+      // La langue de l'interface au moment d'ouvrir la séance : toute la
+      // séance s'y joue, et s'y relit.
+      langue: await langueDeLaRequete(),
+    }));
   } catch (e) {
     if (e instanceof SeanceVide) return { refus: SEANCE_VIDE };
     throw e;
@@ -88,7 +97,7 @@ export async function rejouerQuestionsAction(
   const retenues = questionIds.filter((id) => siennes.has(id));
   if (retenues.length === 0) throw new Error("Aucune question à rejouer.");
   const { tempsDeReponse, lecture } = rythmeRecevable(rythme);
-  return creerSeanceSurQuestions(username, retenues, { timerSeconds: tempsDeReponse, lecture });
+  return creerSeanceSurQuestions(username, retenues, { timerSeconds: tempsDeReponse, lecture, langue: await langueDeLaRequete() });
 }
 
 export async function repondreSoloAction(id: string, questionId: string, choice: string, annonceMs?: number) {

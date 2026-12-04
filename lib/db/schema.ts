@@ -531,6 +531,13 @@ export const soloSession = sqliteTable(
      * debug qu'elle remplace (duelSession.debug).
      */
     debug: integer("debug", { mode: "boolean" }).notNull().default(false),
+    /**
+     * La langue des questions de cette partie — celle de qui l'a ouverte, à
+     * l'ouverture. Toute la table joue dans cette langue, et la partie se
+     * relit dedans : les choix enregistrés sont des textes de cette langue.
+     * « fr » pour toutes celles d'avant le 4 décembre 2026.
+     */
+    langue: text("langue").notNull().default("fr"),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),
@@ -627,6 +634,13 @@ export const partie = sqliteTable(
   // lib/db/purge.test.ts, qui le vérifie. Ne pas compter sur la cascade.
   matchId: text("match_id").references(() => partieMatch.id, { onDelete: "cascade" }),
   matchRound: integer("match_round"),
+  /**
+   * La langue des questions de la partie — celle de qui l'a ouverte. Toute la
+   * table joue dans cette langue : les choix circulent en texte (les tuiles de
+   * la révélation, l'historique), et deux langues à une même table ne se
+   * regrouperaient plus. « fr » pour toutes celles d'avant le 4 décembre 2026.
+   */
+  langue: text("langue").notNull().default("fr"),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),
@@ -762,6 +776,8 @@ export const partieMatch = sqliteTable("partie_match", {
   status: text("status", { enum: ["waiting", "playing", "finished", "abandoned"] })
     .notNull()
     .default("waiting"),
+  /** La langue des questions de toutes ses manches — voir partie.langue. */
+  langue: text("langue").notNull().default("fr"),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),

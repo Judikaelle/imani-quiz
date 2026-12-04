@@ -3,6 +3,7 @@ import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond, propositionRecevable, tempsRetenu } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { lectureDe } from "@/lib/duel/lecture";
+import { langueDeLaPartie } from "@/lib/i18n/langues";
 import { getQuestionsByIds, lotHorsPartie } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { botsQuiRepondent, caractereDe, choixDuBot, estBot, planDuBot } from "@/lib/multi/bots";
@@ -77,7 +78,7 @@ export async function repondreMulti(
   if (!moi || moi.abandonne) return false;
   if (p.modeDeJeu === "royale" && estElimine(moi)) return false;
 
-  const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+  const question = (await getQuestionsByIds([questionId], langueDeLaPartie(p))).get(questionId) ?? null;
   if (!question) return false;
   // Le choix revient aux autres — une tuile par choix distinct à la révélation
   // d'une royale, au projecteur du Multijoueur : n'importe quel texte envoyé à
@@ -162,7 +163,7 @@ export async function miserMulti(
   // Et, au classique, rien après la grâce : la question est close, et une
   // certitude posée alors ne se mesure plus à rien (audit du 1er décembre 2026).
   if (elapsedMs !== null && p.modeDeJeu !== "royale") {
-    const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+    const question = (await getQuestionsByIds([questionId], langueDeLaPartie(p))).get(questionId) ?? null;
     if (!question || !propositionRecevable(elapsedMs, questionTimerSeconds(question, p) * 1000)) return;
   }
   const stakedAtMs = elapsedMs === null ? null : tempsRetenu(annonceMs, elapsedMs);
@@ -203,7 +204,7 @@ export async function arbitrerPartie(
   if (!p || p.status !== "playing" || !p.questionStartedAt) return false;
   const joueurs = deja?.joueurs ?? (await joueursDe(db, partieId));
   const questionId = p.questionIds[p.currentIndex];
-  const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+  const question = (await getQuestionsByIds([questionId], langueDeLaPartie(p))).get(questionId) ?? null;
   // Le chrono EFFECTIF de cette question, lu avant la garde parce qu'elle en
   // a besoin. Une lecture de plus pour qui n'arbitrera pas, mais elle passe
   // par le cache de lib/duel/cache-questions.ts : le contenu ne bouge pas.
@@ -383,7 +384,7 @@ export async function arbitrerPartie(
   // aussitôt serait un tirage payé pour rien.
   const lot =
     royale && !finParElimination && fautRallonger(p.questionIds.length, suivante)
-      ? await lotHorsPartie(LOT_ROYALE, p.mode, p.theme, p.questionIds)
+      ? await lotHorsPartie(LOT_ROYALE, p.mode, p.theme, p.questionIds, langueDeLaPartie(p))
       : [];
   const questionIds = lot.length > 0 ? [...p.questionIds, ...lot] : p.questionIds;
   // En royale, la fin ne vient pas de l'épuisement des questions — il n'y en a
@@ -393,7 +394,7 @@ export async function arbitrerPartie(
   const derniere = finParElimination || suivante >= questionIds.length;
   const enonce = derniere
     ? ""
-    : ((await getQuestionsByIds([questionIds[suivante]])).get(questionIds[suivante])?.question ?? "");
+    : ((await getQuestionsByIds([questionIds[suivante]], langueDeLaPartie(p))).get(questionIds[suivante])?.question ?? "");
   await db
     .update(partie)
     .set(

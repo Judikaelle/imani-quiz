@@ -2,7 +2,8 @@ import { and, eq, inArray, isNull, ne } from "drizzle-orm";
 import { cache } from "react";
 import { albumPartie, autocollantGagne, partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { type DrizzleDb, getDuelDb } from "@/lib/duel/db";
-import { getQuestionsByIds } from "@/lib/duel/question-pool";
+import { getQuestionsEnLangues } from "@/lib/duel/question-pool";
+import { langueDeLaPartie } from "@/lib/i18n/langues";
 import { type AutocollantGagne, autocollantsDeLaPartie } from "@/lib/album/catalogue";
 import { recapDePartie } from "@/lib/multi/etat";
 
@@ -70,7 +71,8 @@ async function compterLesPartiesNouvelles(db: DrizzleDb, username: string): Prom
     // L'ordre de la table, celui de joueursDe : le projecteur départage dans cet ordre.
     db.select().from(partieJoueur).where(inArray(partieJoueur.partieId, ids)).orderBy(partieJoueur.joinedAtMs, partieJoueur.id).all(),
     db.select().from(partieReponse).where(inArray(partieReponse.partieId, ids)).all(),
-    getQuestionsByIds([...new Set(parties.flatMap((p) => p.questionIds))]),
+    // Chaque partie dans sa langue : le barème relit les énoncés.
+    getQuestionsEnLangues(new Map(parties.flatMap((p) => p.questionIds.map((id) => [id, langueDeLaPartie(p)] as const)))),
   ]);
 
   const gagnes = parties.flatMap((p) => {

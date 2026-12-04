@@ -8,6 +8,7 @@ import { lectureDe } from "@/lib/duel/lecture";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
+import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { type BilanSeance, scoreSeance } from "@/lib/solo/scoring";
 import { SeanceVide } from "@/lib/solo/echec-de-creation";
@@ -106,7 +107,7 @@ export const SOLO_RATTRAPAGE_MAX = 20;
 export async function creerSeanceSurQuestions(
   username: string,
   questionIds: string[],
-  options: { timerSeconds?: number; lecture?: number; debug?: boolean } = {},
+  options: { timerSeconds?: number; lecture?: number; debug?: boolean; langue?: Langue } = {},
 ): Promise<{ id: string }> {
   const retenues = questionIds.slice(0, SOLO_RATTRAPAGE_MAX);
   if (retenues.length === 0) throw new Error("Aucune erreur à rejouer.");
@@ -120,8 +121,9 @@ export async function creerSeanceSurQuestions(
       theme: null,
       timerSeconds: options.timerSeconds ?? DUEL_TIMER_SECONDS,
       lecture: options.lecture ?? null,
-      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(retenues[0], options.lecture))),
+      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(retenues[0], options.lecture, options.langue))),
       debug: options.debug ?? false,
+      langue: options.langue ?? "fr",
     })
     .returning()
     .get();
@@ -134,15 +136,15 @@ export async function creerSeanceSurQuestions(
  * Même règle qu'en duel, et la même fonction : la longueur de l'énoncé décide.
  * Le navigateur l'applique au même texte et tombe sur le même instant.
  */
-async function lectureDeLaQuestion(questionId: string | undefined, lecture?: number | null): Promise<number> {
+async function lectureDeLaQuestion(questionId: string | undefined, lecture?: number | null, langue: Langue = "fr"): Promise<number> {
   const facteur = facteurDeLecture(lecture);
   if (!questionId) return lectureDe("", facteur);
-  return lectureDe((await getQuestionsByIds([questionId])).get(questionId)?.question ?? "", facteur);
+  return lectureDe((await getQuestionsByIds([questionId], langue)).get(questionId)?.question ?? "", facteur);
 }
 
 export async function creerSeance(
   username: string,
-  options: { count: number; theme: string | null; timerSeconds?: number; lecture?: number },
+  options: { count: number; theme: string | null; timerSeconds?: number; lecture?: number; langue?: Langue },
 ): Promise<{ id: string }> {
   const count = Math.min(50, Math.max(1, Math.floor(options.count)));
   // Comme en duel : un compte de démonstration ne touche jamais
@@ -152,7 +154,8 @@ export async function creerSeance(
   // thématisé, la matière est laissée tomber plutôt que refusée.
   const demo = isDemoUsername(username);
   const theme = demo ? null : themeRecevable(options.theme);
-  const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme);
+  const langue: Langue = options.langue ?? "fr";
+  const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme, [], langue);
   // Une erreur à elle : l'action la reconnaît et la rend en refus, que
   // l'écran peut dire (lib/solo/echec-de-creation.ts).
   if (questionIds.length === 0) throw new SeanceVide();
@@ -168,7 +171,8 @@ export async function creerSeance(
       lecture: options.lecture ?? null,
       // Le départ est daté en avance, comme en duel : l'énoncé s'écrit
       // pendant ce temps, les propositions arrivent à zéro avec le chrono.
-      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(questionIds[0], options.lecture))),
+      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(questionIds[0], options.lecture, langue))),
+      langue,
     })
     .returning()
     .get();
@@ -185,6 +189,7 @@ async function seancePour(id: string, username: string) {
 }
 
 type Seance = NonNullable<Awaited<ReturnType<typeof seancePour>>>;
+
 
 /**
  * Depuis combien de temps la question court, vu du serveur — arrêté à
@@ -208,7 +213,7 @@ export async function pauseSolo(id: string, username: string): Promise<void> {
   const ecoule = ecouleDe(seance);
   if (ecoule === null) return;
   const questionId = seance.questionIds[seance.currentIndex];
-  const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+  const question = (await getQuestionsByIds([questionId], langueDeLaPartie(seance))).get(questionId) ?? null;
   if (!propositionRecevable(ecoule, questionTimerSeconds(question, seance) * 1000)) return;
   const db = getDuelDb();
   const engagee = await db
@@ -262,7 +267,7 @@ export async function repondreSolo(
 
   // Le menu de pause couvre l'écran : rien ne s'y joue.
   if (seance.pauseDepuis) return;
-  const question = (await getQuestionsByIds([questionId])).get(questionId);
+  const question = (await getQuestionsByIds([questionId], langueDeLaPartie(seance))).get(questionId);
   if (!question || !seance.questionStartedAt) return;
   // Personne en face ici, mais la ligne part en base et dans chaque
   // sauvegarde : voir choixRecevable.
@@ -327,7 +332,7 @@ export async function engagerSolo(
   // lireSeance) : une annonce arrivée après serait posée en connaissant le
   // verdict.
   if (serveurMs !== null) {
-    const question = (await getQuestionsByIds([questionId])).get(questionId) ?? null;
+    const question = (await getQuestionsByIds([questionId], langueDeLaPartie(seance))).get(questionId) ?? null;
     if (!propositionRecevable(serveurMs, questionTimerSeconds(question, seance) * 1000)) return;
   }
   const stakedAtMs = serveurMs !== null ? borne(annonceMs, serveurMs) : null;
@@ -369,7 +374,7 @@ export async function suivanteSolo(id: string, username: string, depuis?: number
     .set({
       currentIndex: suivant,
       pauseDepuis: null,
-      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(seance.questionIds[suivant], seance.lecture))),
+      questionStartedAt: nextWholeSecond(Date.now() + (await lectureDeLaQuestion(seance.questionIds[suivant], seance.lecture, langueDeLaPartie(seance)))),
     })
     .where(and(eq(soloSession.id, id), eq(soloSession.currentIndex, seance.currentIndex)))
     .run();
@@ -415,7 +420,7 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
   if (!seance) return null;
 
   const reponses = await getDuelDb().select().from(soloAnswer).where(eq(soloAnswer.soloSessionId, id)).all();
-  const questions = await getQuestionsByIds(seance.questionIds);
+  const questions = await getQuestionsByIds(seance.questionIds, langueDeLaPartie(seance));
   const limitMsDe = (qid: string) => questionTimerSeconds(questions.get(qid) ?? null, seance) * 1000;
 
   const questionId = seance.questionIds[seance.currentIndex];
@@ -474,7 +479,7 @@ export async function recapSeance(id: string, username: string): Promise<RecapSo
   if (!seance) return null;
 
   const reponses = await getDuelDb().select().from(soloAnswer).where(eq(soloAnswer.soloSessionId, id)).all();
-  const questions = await getQuestionsByIds(seance.questionIds);
+  const questions = await getQuestionsByIds(seance.questionIds, langueDeLaPartie(seance));
   const bilan = scoreSeance(
     seance.questionIds,
     reponses.filter((r) => r.confidence !== null),
