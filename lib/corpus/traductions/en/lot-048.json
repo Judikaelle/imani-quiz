@@ -16,7 +16,7 @@
       "Karen Uhlenbeck": "American mathematician, the first woman to win the Abel Prize, in 2019 — not the Fields Medal."
     },
     "explication": "Born in Tehran, she died of cancer in 2017, at 40. She remained the only woman Fields medalist until Ukraine's Maryna Viazovska in 2022; China's Hong Wang followed in 2026.\n\nSource: https://fr.wikipedia.org/wiki/Maryam_Mirzakhani",
-    "astuce": null
+    "astuce": "Uhlenbeck, first woman to win the Abel Prize in 2019; Mirzakhani, first to win the Fields Medal."
   },
   {
     "id": "96c9b1c0-9132-4725-929f-dedc8afa39d0",
@@ -35,7 +35,7 @@
       "A proof by infinitesimal calculus": "Invented in the 17th century, more than two thousand years after this proof."
     },
     "explication": "Assume the square root of 2 equals a fraction in lowest terms p/q: then p² = 2q², so p is even, and then q is too, which contradicts the fraction being in lowest terms. Aristotle already cites this reasoning, which ends with a number that is both even and odd.\n\nSource: https://fr.wikipedia.org/wiki/Racine_carr%C3%A9e_de_2",
-    "astuce": null
+    "astuce": "'Cannot' calls for assuming the opposite until it breaks: CONTRADICTION. Induction is for 'all n'."
   },
   {
     "id": "0b7bd4cd-4b89-43ca-9912-121c1604ac74",
@@ -54,7 +54,7 @@
       "The fundamental theorem of algebra": "This theorem only guarantees the existence of at least one complex root, without counting signs."
     },
     "explication": "For example, the polynomial x³ + x² − x − 1 has a single sign change, so exactly one positive root.\n\nSource: https://fr.wikipedia.org/wiki/Règle_des_signes_de_Descartes",
-    "astuce": null
+    "astuce": "Descartes just reads the signs of the coefficients; Sturm builds a whole sequence."
   },
   {
     "id": "868e2d27-b2e5-4864-8cc3-5066d6bd689c",
@@ -111,7 +111,7 @@
       "Abel's theorem": "Also called the Abel–Ruffini theorem, it concerns the unsolvability by radicals of equations of degree 5 and higher; Abel, also Norwegian, had died in 1829."
     },
     "explication": "These three theorems (existence, conjugacy, and counting of p-subgroups) provide a partial converse to Lagrange's theorem.\n\nSource: https://fr.wikipedia.org/wiki/Théorèmes_de_Sylow",
-    "astuce": null
+    "astuce": "Sylow, a high-school teacher, edited the works of fellow Norwegian Abel with Sophus Lie."
   },
   {
     "id": "89a497a3-ee63-4e7c-8c51-91be88d35f78",
@@ -131,7 +131,7 @@
       "Carl Friedrich Gauss": "Born in 1777, fifty years after Newton's death: too late to be his rival."
     },
     "explication": "Newton laid the foundations of differential and integral calculus as early as the 1660s but did not publish; Leibniz got there on his own around 1675 and published first, in 1684. A bitter priority dispute between England and continental Europe followed.\n\nSource: https://fr.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz",
-    "astuce": null
+    "astuce": "The notation we still write, dx and the integral sign, comes from Leibniz, not Newton."
   },
   {
     "id": "f27fe6f0-cc8e-4380-83d7-142412723cc0",
@@ -150,7 +150,7 @@
       "Maryam Mirzakhani": "An Olympiad gold medalist too, but in 1994 and 1995, at 17 and 18."
     },
     "explication": "Australian Terence Tao had competed in the Olympiad from age 10 in 1986 (bronze), then won silver in 1987, before gold in 1988 — a feat never matched since.\n\nSource: https://fr.wikipedia.org/wiki/Terence_Tao",
-    "astuce": null
+    "astuce": "Tao received the Fields Medal in 2006, the very year Perelman turned it down."
   },
   {
     "id": "98e57f93-8702-478b-b545-c72708f45557",
@@ -169,7 +169,7 @@
       "Proving the Goldbach conjecture": "An open question in number theory, unrelated to RSA cryptography."
     },
     "explication": "An RSA user publishes the product n of two large secret primes; anyone who recovered those two factors from n alone would break the encryption, a computation considered infeasible in a reasonable time for large enough numbers.\n\nSource: https://fr.wikipedia.org/wiki/Chiffrement_RSA",
-    "astuce": null
+    "astuce": "61 × 53 = 3,233 is quick; getting 61 and 53 back from 3,233 is much harder. RSA bets on that."
   },
   {
     "id": "96069e51-50fd-4b66-afe0-c72db672a526",
@@ -222,7 +222,7 @@
     ],
     "notesParChoix": null,
     "explication": "Despite their enmity with the Æsir, several Norse gods, Odin himself among them — his mother, Bestla, is a giantess — count jötnar among their ancestors. Their realm, Jötunheim, gave its name to Norway's Jotunheimen mountains.\n\nSource: https://fr.wikipedia.org/wiki/J%C3%B6tunn",
-    "astuce": null
+    "astuce": "The Vanir are gods, the dwarves are smiths: the Æsir's sworn enemies are the jötnar."
   },
   {
     "id": "326cd9a7-5c20-4fa1-91bf-3d9cde20139e",
@@ -298,7 +298,7 @@
       "Alecto and Tisiphone": "Two of the three Erinyes, goddesses of vengeance."
     },
     "explication": "Stheno and Euryale, unlike their sister Medusa, were immortal; the three Gorgons, daughters of Phorcys and Ceto, had snakes for hair and a gaze that turned people to stone.\n\nSource: https://fr.wikipedia.org/wiki/Gorgones",
-    "astuce": null
+    "astuce": "Stheno, from sthenos, strength, as in calisthenics; Euryale, from eurys, wide."
   },
   {
     "id": "7f1d81e6-5452-41ae-9025-c3f9268ccf05",
@@ -317,7 +317,7 @@
       "Víðópnir and Fjalar": "Two roosters of Norse mythology: Víðópnir gleams atop the tree Mímameiðr, Fjalar crows to wake the giants before Ragnarök."
     },
     "explication": "According to Snorri's Edda, Odin sends them out at dawn to fly over the world; on their return, perched on his shoulders, they whisper into his ears what they have seen and heard, hence his byname Hrafnaguð, “raven god.”\n\nSource: https://fr.wikipedia.org/wiki/Hugin_et_Munin",
-    "astuce": null
+    "astuce": "MUNINN, M for Memory; Geri and Freki are Odin's two wolves."
   },
   {
     "id": "ff6b7f89-28d3-421a-934c-d98066d28f25",
@@ -332,7 +332,7 @@
     ],
     "notesParChoix": null,
     "explication": "God of embalming and master of the necropolises, Anubis owes his canine form to the jackals that prowled around tombs at night; his black color evokes the resins of mummification and the fertile silt left by the Nile flood, a symbol of regeneration.\n\nSource: https://fr.wikipedia.org/wiki/Anubis",
-    "astuce": null
+    "astuce": "Jackal-headed Anubis holds the scales; ibis-headed Thoth writes down the result."
   },
   {
     "id": "908bba9c-b8d2-4c44-9906-ea4aa493a653",
@@ -351,7 +351,7 @@
       "Eris": "Goddess of discord, the source of the apple but not a contestant in the judgment."
     },
     "explication": "Faced with Hera, who offered sovereignty over all men, and Athena, who promised victory in war, Paris chose Aphrodite, who promised him the love of Helen, setting off her abduction and the Trojan War.\n\nSource: https://fr.wikipedia.org/wiki/Jugement_de_Pâris",
-    "astuce": null
+    "astuce": "Aphrodite, 'born of the foam' (aphros in Greek): Botticelli's Venus rises from the waves."
   },
   {
     "id": "5dd84d06-34e8-415c-b856-a395c979fb59",
@@ -404,7 +404,7 @@
       "Parashurama": "The warrior avatar of Vishnu, a Brahmin who exterminated the Kshatriyas."
     },
     "explication": "An avatar of Vishnu, Krishna guides Arjuna as his charioteer at the Battle of Kurukshetra in the Mahabharata, delivering to him on the battlefield the spiritual teaching of the Bhagavad Gita on duty (dharma) and detachment.\n\nSource: https://fr.wikipedia.org/wiki/Krishna",
-    "astuce": null
+    "astuce": "Rama is the hero of the Ramayana; in the Mahabharata, the divine charioteer is Krishna."
   },
   {
     "id": "5e802c62-8aa8-4a7e-a17b-bd0a075a583b",
@@ -461,7 +461,7 @@
       "Melampus": "A Greek seer who also understood the language of animals, thanks to snakes, but had no part in the debate between Zeus and Hera."
     },
     "explication": "Having lived as both a man and a woman, Tiresias was asked by Zeus and Hera to settle which of the two sexes felt more pleasure in love. His answer, siding with Zeus, got him blinded by Hera; in compensation, Zeus gave him the gift of prophecy and a life of seven generations. His understanding of birds comes from another version, in which Athena, caught bathing, blinds him and then cleanses his ears.\n\nSource: https://fr.wikipedia.org/wiki/Tirésias",
-    "astuce": null
+    "astuce": "Calchas reads omens for the army at Troy; Tiresias, the blind one, for Thebes and Oedipus."
   },
   {
     "id": "90fe7e9c-a0fe-4159-bb5a-0d3342c40f60",
@@ -480,7 +480,7 @@
       "Bragi": "God of poetry, husband of Idunn."
     },
     "explication": "Njord, one of the Vanir, ruled over the sea, the wind and fishing; his marriage to Skadi failed because she could not sleep at Nóatún, by the sea, for the cries of the gulls, and he could not stand the howling of the wolves in the mountains of Thrymheim.\n\nSource: https://en.wikipedia.org/wiki/Nj%C3%B6r%C3%B0r",
-    "astuce": null
+    "astuce": "Skadi picked a husband by the feet alone, hoping for Baldr: the finest feet were Njord's."
   },
   {
     "id": "70675868-b973-48ad-a0e1-9021fa9fa811",
@@ -499,7 +499,7 @@
       "The Dagda": "Druid god with a cauldron of never-ending plenty."
     },
     "explication": "Turned away at the door of King Nuada's feast, Lugh presented himself in turn as a carpenter, smith, harpist, poet and historian, and was let in because no one else combined all these arts: hence his byname Samildánach. His maternal grandfather was the Fomorian Balor.\n\nSource: https://fr.wikipedia.org/wiki/Lug_(dieu)",
-    "astuce": null
+    "astuce": "LUGdunum, old Lyon, is said to mean 'fort of Lugh': the god of all the arts."
   },
   {
     "id": "ccaa5dbb-9c09-44e8-9832-11212d3f601e",
@@ -514,7 +514,7 @@
     ],
     "notesParChoix": null,
     "explication": "Poseidon ruled the seas, stirred up storms and earthquakes, and the Greeks called on him for protection from the perils of sea voyages; the Romans identified him with their Neptune.\n\nSource: https://fr.wikipedia.org/wiki/Pos%C3%A9idon",
-    "astuce": null
+    "astuce": "Three brothers, three realms: the sky to Zeus, the sea to Poseidon, the dead to Hades."
   },
   {
     "id": "88e7b2e0-36ff-4409-9a2e-4388c7fbf915",
@@ -533,7 +533,7 @@
       "Luchta": "Divine carpenter of the Tuatha Dé Danann."
     },
     "explication": "Dian Cécht, god of medicine, had fitted King Nuada, with the help of the bronze-worker Credne, with a silver arm that moved like a real one. But his son Miach grafted the severed arm back on, “joint to joint, sinew to sinew,” and healed it in three times three days. On his grave grew 365 healing herbs, as many as his joints and sinews.\n\nSource: https://celt.ucc.ie/published/T300011.html",
-    "astuce": null
+    "astuce": "Goibniu forges, Luchta carves, Credne casts bronze: the jealous healer is Dian Cécht."
   },
   {
     "id": "174e506d-c7a3-4abc-b334-a6494f68a350",
@@ -563,7 +563,7 @@
     ],
     "notesParChoix": null,
     "explication": "According to the most widespread myth, his father, not recognizing the boy posted at his mother's door, cut off his head in a fit of rage before replacing it with that of the first animal he came across, an elephant.\n\nSource: https://fr.wikipedia.org/wiki/Ganesh",
-    "astuce": null
+    "astuce": "Hanuman has a monkey's head, Ganesha an elephant's, and Ganesha's mount is a rat."
   },
   {
     "id": "31dcce0e-e2d2-484d-8159-604e497248cc",
@@ -582,7 +582,7 @@
       "Fujin": "God of the wind, shown carrying a bag full of wind on his shoulders; he is not the one heaven banished."
     },
     "explication": "According to the myth, Susanoo was born from the nose of Izanagi, whose eyes had given birth to Amaterasu, the Sun, and Tsukuyomi, the Moon. After his banishment, he is said to have slain Yamata no Orochi, an eight-headed dragon, and found in one of its tails the sword Kusanagi, which became one of the three sacred treasures of the imperial family.\n\nSource: https://fr.wikipedia.org/wiki/Susanoo",
-    "astuce": null
+    "astuce": "Susanoo flung a flayed horse into Amaterasu's hall; outraged, Amaterasu hid in a cave."
   },
   {
     "id": "204f205a-00b5-4a00-a3f7-6c5f747e2124",
@@ -616,7 +616,7 @@
       "Ullr": "God of skiing and winter hunting."
     },
     "explication": "In love with the giantess Gerd, glimpsed from Odin's throne, Freyr sent his servant Skírnir to win her over in exchange for his magic sword, which he would fatally lack at Ragnarök. His name means “the Lord.”\n\nSource: https://fr.wikipedia.org/wiki/Freyr",
-    "astuce": null
+    "astuce": "Freyr, brother of Freyja and son of Njord: among the Vanir, fertility runs in the family."
   },
   {
     "id": "fb3bce8d-49a0-4884-8cd5-bcc9a8a27a97",
@@ -631,7 +631,7 @@
     ],
     "notesParChoix": null,
     "explication": "Son of the giant Farbauti, he is nonetheless welcomed among the Æsir. Punished by the gods, he is bound beneath a serpent whose venom drips onto his face; when his wife Sigyn empties the bowl that shields him, he writhes in pain and the earth shakes.\n\nSource: https://fr.wikipedia.org/wiki/Loki",
-    "astuce": null
+    "astuce": "LOKI, turned into a mare, gave birth to Sleipnir, Odin's eight-legged horse."
   },
   {
     "id": "6086f1f4-4358-4ce5-862e-b6b0dd80a49f",
@@ -650,7 +650,7 @@
       "Ōkuninushi": "God who built Japan and god of the bonds of marriage, unconnected to the Yomi episode."
     },
     "explication": "Having gone in search of his wife Izanami, who died in childbirth, Izanagi found her in the underworld of Yomi but broke his promise not to look at her: discovering her rotting body, he fled and sealed the entrance to the land of the dead with a boulder. Izanagi and Izanami were the creator couple of Japan.\n\nSource: https://fr.wikipedia.org/wiki/Izanagi",
-    "astuce": null
+    "astuce": "Washing off Yomi, Izanagi brought forth Amaterasu from the left eye and Susanoo from the nose."
   },
   {
     "id": "1493f3d3-ac49-40b1-a8a4-9b61c231c045",
@@ -684,7 +684,7 @@
       "Thoth": "Ibis-headed god of writing, scribe of the gods: at Osiris's tribunal, he records the result of the weighing of the heart."
     },
     "explication": "Murdered and then dismembered by his jealous brother Set, Osiris was brought back to life by his wife Isis — this myth of death and resurrection became the model for every Egyptian's passage into the afterlife. His name is written with the hieroglyph of the throne.\n\nSource: https://fr.wikipedia.org/wiki/Osiris",
-    "astuce": null
+    "astuce": "Anubis weighs the heart, Thoth records the verdict, Osiris presides from the throne."
   },
   {
     "id": "c2f81825-b137-48ec-9261-eb18f440e2ac",
@@ -699,7 +699,7 @@
     ],
     "notesParChoix": null,
     "explication": "Regarded as the scribe of the gods, he was said in ancient Egyptian tradition to have invented hieroglyphic writing.\n\nSource: https://fr.wikipedia.org/wiki/Thot",
-    "astuce": null
+    "astuce": "Anubis the jackal, Horus the falcon, Khnum the ram: Thoth gets the ibis's long beak."
   },
   {
     "id": "e3254b1f-3b0f-4dce-955a-7a2f83779060",
@@ -718,7 +718,7 @@
       "Ptah": "No ram's head, and nothing linking him to Elephantine."
     },
     "explication": "He shaped his creatures out of Nile silt. He was worshiped above all at Elephantine and Esna, where he formed a triad with the goddesses Satis and Anuket.\n\nSource: https://fr.wikipedia.org/wiki/Khnoum",
-    "astuce": null
+    "astuce": "Khufu's full name was Khnum-Khufu: 'Khnum protects me'."
   },
   {
     "id": "4bb0a6e0-53e6-4260-b229-2f49fdab271b",
@@ -756,7 +756,7 @@
       "Hrym": "A giant who leads the forces of chaos by sea, according to some sources."
     },
     "explication": "His name derives from Old Norse svartr, “black.” Facing him, Freyr falls for lack of his magic sword; Surtr then sets the whole earth on fire.\n\nSource: https://fr.wikipedia.org/wiki/Surt",
-    "astuce": null
+    "astuce": "The volcanic island born off Iceland in 1963 is called Surtsey: Surtr's island."
   },
   {
     "id": "80a99f49-a93b-42ca-89aa-76ff811a1f94",
@@ -794,7 +794,7 @@
       "Jason": "Leader of the Argonauts, who set out to win the Golden Fleece."
     },
     "explication": "He carries the head away in a bag: it keeps its power to turn people to stone, and Perseus later uses it to petrify Phineus, Andromeda's rival suitor, and then King Polydectes.\n\nSource: https://fr.wikipedia.org/wiki/Pers%C3%A9e",
-    "astuce": null
+    "astuce": "Pegasus sprang from Medusa's severed neck: Perseus struck the blow, Bellerophon only rode it."
   },
   {
     "id": "4de62f95-d7e2-4ab1-9efb-f42b5174e704",
@@ -832,7 +832,7 @@
       "Cephalus": "Missing from Apollodorus's list of the Calydonian hunters, and unconnected to the story of the firebrand."
     },
     "explication": "At his birth, the Moirai had foretold that Meleager would live as long as a firebrand was not burned up; after he killed his uncles in a quarrel following the Calydonian Boar hunt, his mother Althaea threw the firebrand into the fire, causing his death.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9l%C3%A9agre_(mythologie)",
-    "astuce": null
+    "astuce": "Artemis turned Meleager's mourning sisters into guinea fowl; turkeys now bear the genus Meleagris."
   },
   {
     "id": "a08aa369-5622-4eeb-9d9c-c51897b059e2",
@@ -851,7 +851,7 @@
       "Erichthonius": "Legendary king of Athens, born from the earth."
     },
     "explication": "Cadmus, son of the Phoenician king Agenor, founded Thebes after defeating a dragon sacred to Ares; the sown teeth gave rise to the Spartoi, warriors of whom five survived to build the city with him.\n\nSource: https://fr.wikipedia.org/wiki/Cadmos",
-    "astuce": null
+    "astuce": "According to Herodotus, Cadmus and the Phoenicians brought the Greeks their alphabet."
   },
   {
     "id": "7358da9a-7849-447d-b8d4-32691ba0720f",
@@ -885,7 +885,7 @@
     ],
     "notesParChoix": null,
     "explication": "Fearing his growing strength, the gods had bound him with a magic fetter made from impossible things, such as the sound of a cat's footsteps or a woman's beard.\n\nSource: https://fr.wikipedia.org/wiki/Fenrir",
-    "astuce": null
+    "astuce": "Harry Potter's werewolf, Fenrir Greyback, is named after this wolf who swallows Odin."
   },
   {
     "id": "6eca9808-0ef5-426e-bc90-3e95ac67fb63",

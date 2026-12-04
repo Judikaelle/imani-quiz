@@ -130,3 +130,16 @@ Les astuces de **Bissau** (lot 003) et de **« la Norvège hors de l'UE »**
 - **Astuces qui deviennent évidentes en anglais**, parce qu'elles
   expliquaient un titre anglais : d6584596, 13d1de8b, df4c84f4, f6a811a7,
   f8169700 (lot 037).
+
+## Astuces des lots 1 à 8, appliquées le 4 décembre 2026
+
+Relevées en les traduisant ; l'anglais s'en tient au fait sûr.
+
+| Question | Ce que dit l'astuce française | Ce qu'il en est |
+|---|---|---|
+| 43ae5cfc Suger | saint Denis au Ier siècle | martyrisé vers 250 ; le Ier siècle est celui de Denys l'Aréopagite |
+| Fizeau (roue dentée) | Foucault, 1850 : une mesure de la lumière | l'expérience de 1850 compare air et eau ; sa mesure absolue de c est de 1862 |
+| ddbd41b3 Switch 2 | « 2 avril 2025, l'annonce » | annoncée le 16 janvier 2025 ; le 2 avril est le Nintendo Direct |
+| 256700b6 M-Two | « son remake ne faisait que répéter l'original » | rien ne l'atteste : Capcom a repris le projet en interne |
+| 57d8b377 Canada | côtes = cinq fois le tour de la Terre | plutôt six |
+| Klæbo | « 11 ors » | repris tel quel, à confirmer |

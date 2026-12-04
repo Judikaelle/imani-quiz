@@ -35,7 +35,7 @@
       "1921": "Sixteen years too late: by then the theory had long been established."
     },
     "explication": "Submitted in June to the German journal Annalen der Physik, the paper appeared there in September. The qualifier “special” came only later, to distinguish this theory from general relativity.\n\nSource: https://fr.wikipedia.org/wiki/Sur_l%27%C3%A9lectrodynamique_des_corps_en_mouvement",
-    "astuce": null
+    "astuce": "Special in 1905, general in 1915: ten years to go from uniform motion to gravity."
   },
   {
     "id": "884ba7f5-48d7-404a-b19b-72885fd76ca1",
@@ -111,7 +111,7 @@
       "Peace": "Frédéric Joliot-Curie would chair the World Peace Council after the war, but neither of them received the Peace Prize: their 1935 prize is the one in chemistry."
     },
     "explication": "Irène and Frédéric Joliot-Curie discovered artificial radioactivity in 1934 and, as early as 1935, received the Nobel Prize in Chemistry for their synthesis of new radioactive elements. The 1935 Nobel Prize in Physics went to James Chadwick, for the discovery of the neutron.\n\nSource: https://fr.wikipedia.org/wiki/Irène_Joliot-Curie",
-    "astuce": null
+    "astuce": "Mother and daughter, same Nobel in chemistry: Marie in 1911, Irène in 1935."
   },
   {
     "id": "817fec26-3efc-4bdb-842a-02c8ac20b7ae",
@@ -168,7 +168,7 @@
       "1 degree per century": "One degree equals 3,600 arcseconds, far more than the measured anomaly."
     },
     "explication": "Urbain Le Verrier had spotted the anomaly as early as 1859 and saw in it the trace of an unknown planet closer to the Sun, dubbed Vulcan, which was never found. General relativity, in 1915, accounts for it to within measurement precision.\n\nSource: https://fr.wikipedia.org/wiki/Tests_expérimentaux_de_la_relativité_générale",
-    "astuce": null
+    "astuce": "43″ per century: it would take over 8,000 years for the gap to reach a single degree."
   },
   {
     "id": "6cc9d97c-00de-490b-b78d-8cf90ced28c5",
@@ -187,7 +187,7 @@
       "It loses all apparent mass below a critical temperature": "A superconductor's mass stays unchanged; only its response to the magnetic field and its electrical resistance change."
     },
     "explication": "Cooled below its critical temperature in a magnetic field, a superconductor expels the field at the moment of transition, whereas a material with merely zero resistance would keep the field frozen inside it. Currents flowing at the surface cancel the field inside: this is called perfect diamagnetism.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Meissner",
-    "astuce": null
+    "astuce": "It's what makes a magnet levitate above a superconductor: the expelled field holds it up."
   },
   {
     "id": "941aff95-0047-48e5-9cc2-4612e7d2e1d2",
@@ -206,7 +206,7 @@
       "1/300,000": "This figure rather evokes the speed of light in km/s, unrelated to this dimensionless constant."
     },
     "explication": "The fine-structure constant is about 1/137.036 (α⁻¹ ≈ 137.036); it measures the strength of the electromagnetic interaction between charged particles.\n\nSource: https://fr.wikipedia.org/wiki/Constante_de_structure_fine",
-    "astuce": null
+    "astuce": "Haunted by this number, Pauli died in 1958 in room 137 of a Zurich hospital."
   },
   {
     "id": "f64635e5-91c7-4eba-9eda-3fdad917be02",
@@ -263,7 +263,7 @@
       "Lisbon (Portugal) and Rio de Janeiro (Brazil)": "A made-up route across the South Atlantic, not Marconi's."
     },
     "explication": "Marconi said he picked up, at Signal Hill in St. John's, Newfoundland (now part of Canada), the letter S in Morse code sent from Poldhu, in Cornwall. He and his assistant heard it through a telephone earpiece, and this reception is still debated. He would share the 1909 Nobel Prize in Physics with Ferdinand Braun.\n\nSource: https://fr.wikipedia.org/wiki/Guglielmo_Marconi",
-    "astuce": null
+    "astuce": "No big cities: two headlands facing each other, England's far west and Canada's far east."
   },
   {
     "id": "53ea28f0-64be-4f93-af83-f2f3c4def8c7",
@@ -340,7 +340,7 @@
       "A comet passing near the Sun": "A Solar System phenomenon unrelated to the production of gravitational waves."
     },
     "explication": "The event GW150914, announced on February 11, 2016, is the merger of two black holes of about 36 and 29 solar masses: the final black hole weighs only 62, the equivalent of 3 solar masses having gone off as gravitational waves.\n\nSource: https://fr.wikipedia.org/wiki/GW150914",
-    "astuce": null
+    "astuce": "Black holes in 2015, neutron stars in 2017: the first detection came with no light at all."
   },
   {
     "id": "6cb58d64-7d25-4cf3-b0b5-bd0e3ba28b80",
@@ -359,7 +359,7 @@
       "Superconductivity at room temperature": "This feat has never been demonstrated reproducibly and belongs to a different field."
     },
     "explication": "The affair made the phrase “cold fusion” famous. Their setup, an electrolysis of heavy water with a palladium electrode, never gave a reproducible result; Nature had asked them to revise their paper, which was never sent back.\n\nSource: https://fr.wikipedia.org/wiki/Fusion_froide",
-    "astuce": null
+    "astuce": "The Sun fuses at 15 million degrees; they announced it at 20 °C, in a beaker."
   },
   {
     "id": "22642312-ad87-4833-a3f4-9e0f000b519b",
@@ -378,7 +378,7 @@
       "ALICE and LHCb": "Two other very real LHC experiments, but specialized in quark-gluon plasma and b-quark physics, not in the Higgs discovery."
     },
     "explication": "These two independent LHC experiments — its two general-purpose detectors, with the same goals but different techniques — each observed, at a 5-sigma confidence level, a new boson with a mass of about 125–126 GeV, jointly confirming the discovery.\n\nSource: https://fr.wikipedia.org/wiki/Boson_de_Higgs",
-    "astuce": null
+    "astuce": "ALICE targets heavy ions, LHCb the b quark: that leaves the two all-rounders, ATLAS and CMS."
   },
   {
     "id": "91d161b1-dab1-45cb-8311-390cc03bc646",
@@ -435,7 +435,7 @@
       "Niels Bohr": "Bohr received the 1922 Nobel Prize in Physics for his atomic model, not in 1927."
     },
     "explication": "In 1927, the Nobel Prize in Physics was shared between Arthur Compton (Compton effect) and C.T.R. Wilson (invention of the cloud chamber, which makes the tracks of charged particles visible).\n\nSource: https://fr.wikipedia.org/wiki/Prix_Nobel_de_physique",
-    "astuce": null
+    "astuce": "Wilson got the idea for the cloud chamber from the clouds on Ben Nevis, in Scotland."
   },
   {
     "id": "e3ed05a6-8070-428a-a6fb-7e165c845747",
@@ -454,7 +454,7 @@
       "Makoto Kobayashi": "Kobayashi received the 2008 Nobel Prize in Physics for CP violation."
     },
     "explication": "Tomonaga signed his name “Sin-Itiro,” following the official Japanese romanization, including for the Nobel; Hepburn romanization, closer to the pronunciation, writes Shin'ichirō.\n\nSource: https://fr.wikipedia.org/wiki/Sin-Itiro_Tomonaga",
-    "astuce": null
+    "astuce": "Yukawa, Japan's first Nobel laureate in 1949, was a Kyoto classmate; Tomonaga followed in 1965."
   },
   {
     "id": "7e307850-458b-4fee-a461-7296bdb5fd04",
@@ -549,7 +549,7 @@
       "Beta-plus radiation": "The emission of a positron along with a neutrino, so a positively charged particle."
     },
     "explication": "Unlike alpha radiation (helium nuclei) and beta radiation (electrons or positrons), gamma radiation is purely electromagnetic: it is also the most penetrating of the three, stopped only by several centimeters of lead.\n\nSource: https://fr.wikipedia.org/wiki/Radioactivité",
-    "astuce": null
+    "astuce": "Down the Greek alphabet, mass melts away: heavy alpha, light beta, and gamma weighs nothing."
   },
   {
     "id": "bd0a98ec-03c2-4d68-aa47-46008ccc272b",
@@ -587,7 +587,7 @@
       "A light wave splits into colors as it passes through a prism": "That's dispersion, linked to refraction, not to total reflection."
     },
     "explication": "It only happens when light travels toward a medium with a lower refractive index, from glass to air for example: beyond the critical angle, there is no longer any refracted ray. In an optical fiber, light thus reflects off the walls almost without loss, and travels long distances.\n\nSource: https://fr.wikipedia.org/wiki/Réflexion_totale",
-    "astuce": null
+    "astuce": "Underwater, look up at the surface at a slant: a mirror. Past an angle, ALL the light comes back."
   },
   {
     "id": "9245e06e-4801-44c7-9ff4-5c573da32a7f",
@@ -606,7 +606,7 @@
       "Ocean currents alone": "The great currents move water horizontally; they don't make the sea rise and fall in step with the Moon."
     },
     "explication": "The Moon, much closer than the Sun, has the dominant effect. When the Moon and the Sun are aligned (new and full moon), their effects add up and produce spring tides.\n\nSource: https://fr.wikipedia.org/wiki/Mar%C3%A9e",
-    "astuce": null
+    "astuce": "Two bulges of water, one under the Moon, one opposite: hence two high tides a day."
   },
   {
     "id": "0b1bbc73-ee87-472d-8c35-0e930daf51e1",
@@ -644,7 +644,7 @@
       "The interference fringes obtained with two slits": "That's the result of Young's experiment, unrelated to the Fraunhofer lines."
     },
     "explication": "Wollaston had glimpsed these dark bands as early as 1802; Fraunhofer cataloged 574 of them, which he published in 1817. Their meaning only emerged in 1859: Kirchhoff recognized in them the trace of chemical elements present in the Sun's upper layers, then he and Bunsen identified about thirty.\n\nSource: https://fr.wikipedia.org/wiki/Raies_de_Fraunhofer",
-    "astuce": null
+    "astuce": "Each element in the Sun steals its own colors: what's missing shows up as a dark line."
   },
   {
     "id": "a3090144-374b-407c-a96e-d16b57d2bf50",
@@ -663,7 +663,7 @@
       "It depends on the rate of field change, never its direction": "False: the direction in which the field changes is precisely what determines the direction of the induced current, according to Lenz."
     },
     "explication": "Formulated by Heinrich Lenz in 1834, this law complements Faraday's law by specifying the direction of the induced current — expressed by the minus sign in the formula e = −dΦ/dt.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Lenz-Faraday",
-    "astuce": null
+    "astuce": "Drop a magnet down a copper pipe and it falls in slow motion: the current it induces brakes it."
   },
   {
     "id": "f1982925-29f8-489d-99a3-2f5f6a9bf031",
@@ -693,7 +693,7 @@
     ],
     "notesParChoix": null,
     "explication": "In the early 17th century, Kepler relied on Tycho Brahe's precise observational records to show that the planets trace ellipses, not the perfect circles believed in since antiquity.\n\nSource: https://fr.wikipedia.org/wiki/Johannes_Kepler",
-    "astuce": null
+    "astuce": "Copernicus put the Sun at the center; Kepler then squashed the circles into ellipses."
   },
   {
     "id": "9b8f3bd8-255c-4605-b8f4-7fd20c35e73d",
@@ -746,7 +746,7 @@
     ],
     "notesParChoix": null,
     "explication": "Ganymede is even larger than the planet Mercury. It is also the only moon known to have its own magnetic field.\n\nSource: https://fr.wikipedia.org/wiki/Ganym%C3%A8de_(lune)",
-    "astuce": null
+    "astuce": "Ganymede, fairest of mortals, carried off by Zeus as an eagle, gets the biggest moon."
   },
   {
     "id": "0f90224a-591e-4066-bb36-bcba0269f8e7",
@@ -814,7 +814,7 @@
     ],
     "notesParChoix": null,
     "explication": "Set out in the “Philosophiæ Naturalis Principia Mathematica,” these laws describe inertia, the relationship between force and acceleration, and the principle of action and reaction. They remained unchanged for more than two centuries, until relativity.\n\nSource: https://fr.wikipedia.org/wiki/Isaac_Newton",
-    "astuce": null
+    "astuce": "Kepler described the orbits, Newton the force that holds them, and force is counted in newtons."
   },
   {
     "id": "5188c57d-dec5-44ab-82d9-976dc88f0557",
@@ -833,7 +833,7 @@
       "Louis de Broglie": "French physicist who extended wave–particle duality to all matter (1924 thesis, Nobel 1929); complementarity is Bohr's."
     },
     "explication": "This principle was at the heart of the famous Bohr–Einstein debates on the interpretation of quantum physics in the 1920s and 1930s. Bohr made it his emblem: a yin-yang on his coat of arms, with the motto “Contraria sunt complementa,” opposites are complementary.\n\nSource: https://fr.wikipedia.org/wiki/Niels_Bohr",
-    "astuce": null
+    "astuce": "Wave or particle depending on the experiment: the Copenhagen interpretation, Bohr's city."
   },
   {
     "id": "20846f67-1ee6-4b90-a672-58ccab8cae86",
@@ -890,7 +890,7 @@
       "Isaac Newton": "English physicist of universal gravitation (“Principia,” 1687), long before electromagnetism."
     },
     "explication": "Self-taught and from a modest background, he also originated the concept of the electromagnetic field.\n\nSource: https://fr.wikipedia.org/wiki/Michael_Faraday",
-    "astuce": null
+    "astuce": "Induction is Faraday's law; Maxwell put it into equations a generation later."
   },
   {
     "id": "05a3195c-4a81-46fd-88e9-2c734bf88bef",
@@ -924,6 +924,6 @@
       "Alexander Friedmann": "Died in 1925, six years before this hypothesis."
     },
     "explication": "In a short letter published by Nature on May 9, 1931, Lemaître had the Universe start from a single quantum of energy, an unstable atom whose decay would have launched the expansion. When Lemaître told him about it, Einstein stopped him: in his view, the idea was too reminiscent of creation.\n\nSource: https://fr.wikipedia.org/wiki/Georges_Lema%C3%AEtre",
-    "astuce": null
+    "astuce": "'Big Bang' was coined by Fred Hoyle, who didn't believe it (1949); the idea was Father Lemaître's."
   }
 ]

@@ -35,7 +35,7 @@
       "Eugénie": "Beaumarchais's first drama (1767), unrelated to Figaro."
     },
     "explication": "Louis XVI is said to have ruled: “This is detestable; it will never be performed.” Yet he gave in, and the play became the great theatrical hit of the century.\n\nSource: https://www.universalis.fr/encyclopedie/le-mariage-de-figaro/",
-    "astuce": null
+    "astuce": "Two years after its premiere, Mozart turned it into an opera of the same name, in 1786."
   },
   {
     "id": "d5cca70b-a427-4c83-b6cb-40444e0fd17e",
@@ -145,7 +145,7 @@
     ],
     "notesParChoix": null,
     "explication": "The eighth woman and the first African American woman to receive it, she was honored for novels “characterized by visionary force and poetic import.”\n\nSource: https://fr.wikipedia.org/wiki/Toni_Morrison",
-    "astuce": null
+    "astuce": "Walker has The Color Purple, Angelou the caged bird: Beloved and the 1993 Nobel are Morrison's."
   },
   {
     "id": "4148cda9-6768-47cd-b2d1-8c64daba6986",
@@ -202,7 +202,7 @@
       "Elizabeth Gaskell": "A contemporary English novelist, Charlotte Brontë's biographer."
     },
     "explication": "Anne, the youngest of the three Brontë sisters, published this novel in June 1848 under the pseudonym Acton Bell; it denounces alcoholism and the ruin of a marriage.\n\nSource: https://fr.wikipedia.org/wiki/Anne_Brontë",
-    "astuce": null
+    "astuce": "The pen names kept the initials: Currer for Charlotte, Ellis for Emily, Acton for Anne."
   },
   {
     "id": "d48ed91d-eb3f-4e5b-a09b-2e0cd9c085eb",
@@ -221,7 +221,7 @@
       "Dorothy Richardson": "Also a British novelist, but these two novels are not hers."
     },
     "explication": "Virginia Woolf explores the stream of consciousness in these novels, landmarks of British literary modernism.\n\nSource: https://fr.wikipedia.org/wiki/Virginia_Woolf",
-    "astuce": null
+    "astuce": "Who's Afraid of Virginia Woolf? plays on the Big Bad Wolf song: Woolf, the wolf."
   },
   {
     "id": "2a6cb0f5-5992-458f-a975-af2520bd72c4",
@@ -259,7 +259,7 @@
       "A. S. Byatt": "English novelist, born in Sheffield, never a Nobel laureate."
     },
     "explication": "Born in Kermanshah in 1919, Doris Lessing then became the oldest winner of the Nobel Prize in Literature.\n\nSource: https://fr.wikipedia.org/wiki/Doris_Lessing",
-    "astuce": null
+    "astuce": "Doris Lessing heard of the Nobel stepping out of a taxi, from waiting reporters: 'Oh, Christ!'"
   },
   {
     "id": "7708bc7e-e3d1-4aa0-9b66-2418745f4f37",
@@ -332,7 +332,7 @@
     ],
     "notesParChoix": null,
     "explication": "An anti-apartheid activist, she saw several of her books banned in South Africa; her Nobel came in 1991, the year the last apartheid laws were abolished.\n\nSource: https://fr.wikipedia.org/wiki/Nadine_Gordimer",
-    "astuce": null
+    "astuce": "Two South African Nobels in Literature: Gordimer in 1991, then Coetzee in 2003."
   },
   {
     "id": "7173937b-8788-46b1-beb6-c3ddb549ada1",
@@ -419,7 +419,7 @@
       "The Aethiopica": "A Greek adventure novel attributed to Heliodorus, a different world."
     },
     "explication": "Its hero, Lucius, is accidentally turned into a donkey; the title “Asinus aureus” appears in Saint Augustine, whereas the manuscripts read “Metamorphoseon libri XI.”\n\nSource: https://fr.wikipedia.org/wiki/Métamorphoses_(Apulée)",
-    "astuce": null
+    "astuce": "Two Metamorphoses: Ovid's in verse, for gods; Apuleius's in prose, for a donkey."
   },
   {
     "id": "a76d17ec-7497-4e52-b6d9-9bf390d7921e",
@@ -439,7 +439,7 @@
       "Sally Mara": "A fictitious writer invented by Raymond Queneau, also supposedly translated, for “We Always Treat Women Too Well” (1947)."
     },
     "explication": "Boris Vian claimed to have merely translated this noir novel by a fictitious American author, Vernon Sullivan.\n\nSource: https://fr.wikipedia.org/wiki/J'irai_cracher_sur_vos_tombes",
-    "astuce": null
+    "astuce": "Bison Ravi, the anagram; Sally Mara, the fake Irishwoman; Vernon Sullivan, the fake American."
   },
   {
     "id": "a3058b26-1f07-410f-af76-7e19c99be1ce",
@@ -477,7 +477,7 @@
       "About 100 million": "No known prime reaches 100 million digits: the record has 41 million."
     },
     "explication": "It is 2^136,279,841 − 1, a Mersenne number with 41,024,320 digits. Luke Durant found it in October 2024 for the GIMPS project, on graphics processors rented in the cloud: for the first time in 28 years, the record did not come from a personal computer.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Mersenne_premier",
-    "astuce": null
+    "astuce": "2^p has about 0.3 × p digits: 136 million × 0.3 does give 41 million."
   },
   {
     "id": "95b78719-5516-425a-8e9c-e429881eb81a",
@@ -541,7 +541,7 @@
       "Graph theory": "Studies networks of vertices joined by edges, with no notion of continuous deformation."
     },
     "explication": "In this discipline, a coffee mug and a donut are considered equivalent because one can be continuously deformed into the other without ever piercing or cutting it: each has just one hole.\n\nSource: https://fr.wikipedia.org/wiki/Topologie",
-    "astuce": null
+    "astuce": "Topos means place: it keeps the places and throws out distances — rubber-sheet geometry."
   },
   {
     "id": "0611625b-a1bc-4089-975b-9adb293f98ac",
@@ -560,7 +560,7 @@
       "Bertrand's postulate": "Guarantees there is a prime between n and 2n, and has already been proved."
     },
     "explication": "Verified by computer for a huge number of starting values, this conjecture, also known as the Syracuse problem, still lacks a general proof despite its deceptively simple statement. That other name comes from Syracuse University in the United States, where the puzzle circulated; its values rise and fall like a hailstone before dropping back to 1.\n\nSource: https://fr.wikipedia.org/wiki/Conjecture_de_Syracuse",
-    "astuce": null
+    "astuce": "The other three are about primes; only Collatz starts from any whole number at all."
   },
   {
     "id": "44565160-c340-4712-b2c1-872861a37a53",
@@ -579,7 +579,7 @@
       "Apéry's constant": "Is the value of the Riemann zeta function at 3, proved irrational by Roger Apéry in 1978."
     },
     "explication": "Introduced in 1933 by D. G. Champernowne, this constant is also “normal” in base 10: all digit strings of the same length appear in it with the same asymptotic frequency.\n\nSource: https://fr.wikipedia.org/wiki/Constante_de_Champernowne",
-    "astuce": null
+    "astuce": "Liouville spaces out a few 1s; Champernowne writes every integer in a row: 1, 2, 3, 4…"
   },
   {
     "id": "274ceea8-f399-45ee-9a9b-f160ca1f7d8e",
@@ -625,7 +625,7 @@
     ],
     "notesParChoix": null,
     "explication": "Formulated by Bernhard Riemann in 1859, it states that the “nontrivial” zeros of the zeta function all have a real part equal to 1/2; proving it would shed light on the distribution of prime numbers.\n\nSource: https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_de_Riemann",
-    "astuce": null
+    "astuce": "The only puzzle on both Hilbert's list (1900) and the Clay list (2000): Riemann."
   },
   {
     "id": "18bf0bcf-c31d-4b38-b743-f3be358c3eda",
@@ -659,7 +659,7 @@
       "Braess's paradox": "Describes how adding a road to a network can paradoxically increase overall travel time."
     },
     "explication": "A classic example concerns two medical treatments for kidney stones: one treatment can be better for small stones and for large stones taken separately, yet worse once the data are pooled, because of a hidden variable (here the size of the stones: it had mostly been given for large ones, which are harder to treat).\n\nSource: https://fr.wikipedia.org/wiki/Paradoxe_de_Simpson",
-    "astuce": null
+    "astuce": "Berkeley, 1973: men seem favored overall, but not department by department: Simpson."
   },
   {
     "id": "850db970-03ae-4857-8999-073f1fda3ed1",
@@ -678,7 +678,7 @@
       "A Liouville number": "A transcendental real number very closely approximated by rationals (Liouville, 1844): a type of number, not a construction of the reals."
     },
     "explication": "For example, the cut representing √2 separates the positive rationals whose square exceeds 2 from all the others — thus filling the “gaps” left by the rational numbers alone.\n\nSource: https://fr.wikipedia.org/wiki/Coupure_de_Dedekind",
-    "astuce": null
+    "astuce": "1872, two recipes for the reals: Cantor via Cauchy sequences, Dedekind by CUTTING the rationals."
   },
   {
     "id": "c902f34d-cecd-4f49-9996-a9674a45ea47",
@@ -693,7 +693,7 @@
     ],
     "notesParChoix": null,
     "explication": "This result is surprising because it isn't about the probability that one specific date is shared, but about any coincidence among all the possible pairs in the group, which are far more numerous than intuition suggests.\n\nSource: https://fr.wikipedia.org/wiki/Paradoxe_des_anniversaires",
-    "astuce": null
+    "astuce": "Eleven a side plus the referee: 23, and already even odds of a shared birthday."
   },
   {
     "id": "b2eb0cd0-fe26-4248-b956-94f91e3a54dc",

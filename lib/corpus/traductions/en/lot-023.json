@@ -17,7 +17,7 @@
       "Es": "That's the symbol for einsteinium, not tin."
     },
     "explication": "Tin, the element with atomic number 50, has the symbol Sn, from the Latin stannum. In Old French it was spelled “estain”: the S left the word, not the symbol.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89tain",
-    "astuce": null
+    "astuce": "Sn for stannum: bend a tin bar and it crackles, the famous \"tin cry.\""
   },
   {
     "id": "86d3ca36-e3db-41b3-ab9b-c671e31042dc",
@@ -36,7 +36,7 @@
       "Ozone": "Tropospheric ozone, the low-altitude kind, is indeed a greenhouse gas, but a secondary one."
     },
     "explication": "CO2 traps the infrared radiation re-emitted by the Earth and accounts for nearly two-thirds of the enhanced greenhouse effect, far ahead of methane. Its atmospheric concentration has risen from about 280 ppm before the industrial era to more than 420 ppm today.\n\nSource: https://fr.wikipedia.org/wiki/Gaz_%C3%A0_effet_de_serre",
-    "astuce": null
+    "astuce": "Burning carbon makes CO2: cars, boilers, power plants; sheer volume does the rest."
   },
   {
     "id": "592449ea-397c-43d5-8d8c-9ecbd5a2a997",
@@ -55,7 +55,7 @@
       "Hydrogen": "Hydrogen gas is present in air only in trace amounts, about 0.5 ppm."
     },
     "explication": "Molecular oxygen (O₂), commonly just called oxygen, makes up 20.95% of dry air, far behind nitrogen (about 78%). It is produced by the photosynthesis of plants and algae, and consumed by the respiration of nearly all complex living things.\n\nSource: https://fr.wikipedia.org/wiki/Dioxyg%C3%A8ne",
-    "astuce": null
+    "astuce": "Air is mostly nitrogen (78%), then about a fifth oxygen (21%)."
   },
   {
     "id": "d1f2008a-7f70-4e59-8f14-338879b6fbd8",
@@ -70,7 +70,7 @@
     ],
     "notesParChoix": null,
     "explication": "This CO2 is a byproduct of alcoholic fermentation by yeasts, which turn sugar into alcohol and carbon dioxide.\n\nSource: https://fr.wikipedia.org/wiki/Fermentation_alcoolique",
-    "astuce": null
+    "astuce": "The bubbles hold the same gas you breathe out: CO2."
   },
   {
     "id": "fd292562-73e7-4714-8163-f2102ccc11c6",
@@ -89,7 +89,7 @@
       "Hydrogen": "It was already present, in small amounts, in the young Earth's atmosphere."
     },
     "explication": "Cyanobacteria had been releasing it for a long time, but the dissolved iron of the oceans and methane captured it. Once these “sinks” were saturated, it spread through the air: this was the Great Oxidation Event, a crisis for anaerobic organisms, for which this gas was probably a poison.\n\nSource: https://fr.wikipedia.org/wiki/Grande_Oxydation",
-    "astuce": null
+    "astuce": "Oxygen first rusted the iron in the oceans: banded iron formations keep its red stripes."
   },
   {
     "id": "63d8645b-0adc-4f0f-9b60-d0a7010232d7",
@@ -108,7 +108,7 @@
       "Johan Gahn": "Swedish chemist who discovered manganese in 1774: a different element from titanium."
     },
     "explication": "William Gregor, a British mineralogist and clergyman, discovered titanium in 1791 (1790 according to some sources) by analyzing ilmenite; Martin Heinrich Klaproth identified it independently in 1795 and named it, after the Titans of Greek mythology.\n\nSource: https://fr.wikipedia.org/wiki/Titane",
-    "astuce": null
+    "astuce": "Gregor called it menachanite, after the village of Manaccan; the name titanium is Klaproth's."
   },
   {
     "id": "eddeac1f-ff8d-428f-8f8d-6d2f0397e03d",
@@ -127,7 +127,7 @@
       "Cesium": "It doesn't burn with a lilac flame: it explodes on contact with water."
     },
     "explication": "Like every alkali metal, it gives up its single valence electron very easily: the reaction with water releases enough heat to ignite the hydrogen produced, and potassium compounds tint that flame lilac.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9tal_alcalin",
-    "astuce": null
+    "astuce": "Red flame for lithium, yellow for sodium, blue for cesium: lilac belongs to potassium."
   },
   {
     "id": "b4ee3dda-2b7f-4c5e-ac4c-74391691fe87",
@@ -142,7 +142,7 @@
     ],
     "notesParChoix": null,
     "explication": "The curie equals 37 billion decays per second (37 GBq), roughly the activity of one gram of radium-226. It has been superseded by the becquerel, the International System (SI) unit.\n\nSource: https://fr.wikipedia.org/wiki/Curie_(unit%C3%A9)",
-    "astuce": null
+    "astuce": "The curie is pegged to RADIum, like RADIOactivity: both come from Latin radius, a ray."
   },
   {
     "id": "b35ec2c2-9dfe-411a-a4e4-c00ae9d55ed7",
@@ -157,7 +157,7 @@
     ],
     "notesParChoix": null,
     "explication": "Gallium melts at 29.76 °C, below human body temperature: magicians make spoons out of it that they “bend” with nothing but the warmth of their fingers.\n\nSource: https://www.lanl.gov/science-engineering/periodic-table/element/gallium",
-    "astuce": null
+    "astuce": "GALLium for Gaul... or for its discoverer Lecoq (gallus, rooster), suspected of a sly wink."
   },
   {
     "id": "80d43362-4523-4c37-9860-aa35b5abefd8",
@@ -176,7 +176,7 @@
       "James Chadwick": "A British physicist, but the discoverer of the neutron, in 1932."
     },
     "explication": "Thomson spoke of “corpuscles” coming from inside atoms: so the atom was not indivisible. His research on the conduction of electricity in gases earned him the 1906 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Joseph_John_Thomson",
-    "astuce": null
+    "astuce": "J.J. Thomson showed the electron is a particle; the son, G.P., Nobel 1937, showed it is a wave."
   },
   {
     "id": "5f7e9830-5310-4fba-9cb6-cbb6aaca29e1",
@@ -195,7 +195,7 @@
       "James Chadwick": "He received the 1935 Nobel Prize in Physics, for the discovery of the neutron."
     },
     "explication": "Rutherford received the 1908 Nobel Prize in Chemistry “for his investigations into the disintegration of the elements, and the chemistry of radioactive substances”: a chemistry prize for a physicist. He joked about it at the Nobel banquet: of all the transformations he had seen, the fastest was his own, from physicist to chemist.\n\nSource: https://fr.wikipedia.org/wiki/Ernest_Rutherford",
-    "astuce": null
+    "astuce": "Thomson the teacher won physics in 1906; Rutherford the student, chemistry in 1908."
   },
   {
     "id": "6167dcc3-5055-4cdb-aac6-520c8b6190a7",
@@ -229,7 +229,7 @@
     ],
     "notesParChoix": null,
     "explication": "In his Manchester laboratory, Hans Geiger and Ernest Marsden bombarded a thin sheet of gold with alpha particles: most passed through, but a tiny fraction bounced back — proof, for Rutherford, that the atom's mass is concentrated in a minuscule nucleus. The New Zealander appears on his country's 100-dollar bill.\n\nSource: https://fr.wikipedia.org/wiki/Ernest_Rutherford",
-    "astuce": null
+    "astuce": "Thomson the electron, Rutherford the nucleus, Bohr the orbits, Chadwick the neutron."
   },
   {
     "id": "6c7dd773-69d6-4a1e-97f8-f8f34b974b27",
@@ -263,7 +263,7 @@
       "The Bessemer process": "This 19th-century process is used to make steel from pig iron, not aluminum."
     },
     "explication": "In 1886, the Frenchman Paul Héroult and the American Charles Martin Hall independently developed the same process for the electrolysis of dissolved alumina, making it possible to produce aluminum on a large scale. Both born in 1863 and both dead in 1914, they are nicknamed the “aluminum twins.”\n\nSource: https://fr.wikipedia.org/wiki/Aluminium",
-    "astuce": null
+    "astuce": "Al, aluminum's symbol, hides in HALl: Hall-Héroult. Haber-Bosch is for fertilizer."
   },
   {
     "id": "9b27e318-035a-4f75-a29a-0295020b7f7b",
@@ -282,7 +282,7 @@
       "Johann Wolfgang Döbereiner": "German chemist of the “triads” of elements with similar properties, who died in 1849, twenty years before Mendeleev's table."
     },
     "explication": "He had sketched a classification as early as 1864, but published his complete version a few months after Mendeleev's, whose priority he acknowledged.\n\nSource: https://en.wikipedia.org/wiki/Lothar_Meyer",
-    "astuce": null
+    "astuce": "Döbereiner triads, Newlands octaves, Chancourtois the screw; the volume curve, Meyer."
   },
   {
     "id": "7c6d5098-7cfa-4e84-a730-bb5858fc9c8b",
@@ -301,7 +301,7 @@
       "Svante Arrhenius": "Swedish chemist, 1903 Nobel Prize in Chemistry, author of a theory of acids that Brønsted extended, but not of pH."
     },
     "explication": "A Danish chemist, Sørensen headed the chemistry department of the Carlsberg Laboratory, funded by the brewery of the same name; there he studied proteins and defined pH as the cologarithm of the hydrogen ion concentration.\n\nSource: https://fr.wikipedia.org/wiki/S%C3%B8ren_S%C3%B8rensen",
-    "astuce": null
+    "astuce": "Arrhenius and Brønsted defined acids; Sørensen measured them, with the 1909 pH scale."
   },
   {
     "id": "595a519a-d198-44f2-998c-c49af02c82ee",
@@ -320,7 +320,7 @@
       "J. J. Thomson": "Discoverer of the electron (Nobel 1906); in his model, which Rutherford replaced, the positive charge is spread throughout the atom, with no nucleus."
     },
     "explication": "In his laboratory, Geiger and Marsden fired alpha particles at a thin sheet of gold, and a few bounced back. By interpreting these shots, Rutherford understood that the atom is almost entirely empty, with a tiny but very dense nucleus at its center.\n\nSource: https://fr.wikipedia.org/wiki/Ernest_Rutherford",
-    "astuce": null
+    "astuce": "Thomson saw a plum pudding; Rutherford found a Sun in it, the nucleus; Bohr came in 1913."
   },
   {
     "id": "c43af009-6b5f-48e8-a058-dd28a063268b",
@@ -339,7 +339,7 @@
       "Robert Boyle": "17th-century Irish chemist, author of “The Sceptical Chymist” (1661), who died in 1691."
     },
     "explication": "Its list of 33 simple substances still includes light and “caloric,” heat conceived as a weightless principle; the plates are by Marie-Anne Paulze, his wife and collaborator.\n\nSource: https://fr.wikipedia.org/wiki/Traité_élémentaire_de_chimie",
-    "astuce": null
+    "astuce": "The Treatise came out in 1789, the author's head fell in 1794: the Revolution's chemist."
   },
   {
     "id": "408d1a1c-29a7-4610-a66d-d14ecf2d4df9",
@@ -358,7 +358,7 @@
       "Edmond Halley": "English astronomer, known for predicting the return of the comet that bears his name; unconnected to this law."
     },
     "explication": "Due to the Anglo-Irish scientist Robert Boyle, Boyle's law, also known as the Boyle-Mariotte law (the French physicist Edme Mariotte having formulated it independently), states that the product of pressure × volume stays constant at a fixed temperature.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Boyle",
-    "astuce": null
+    "astuce": "Hooke the spring, Halley the comet, Newton the apple: squeezed gas belongs to Boyle."
   },
   {
     "id": "d698b4d8-f992-4a85-a92e-f9b47aca2835",
@@ -377,7 +377,7 @@
       "A metallic bond": "It joins metal atoms to one another; chlorine is not a metal."
     },
     "explication": "Sodium becomes a positive ion, chlorine a negative ion, and it is the attraction between these opposite charges that holds the salt crystal together.\n\nSource: https://fr.wikipedia.org/wiki/Liaison_ionique",
-    "astuce": null
+    "astuce": "COvalent: electrons shared, CO- as in cooperate; ionic: one atom gives, the other takes."
   },
   {
     "id": "adf46f16-fe98-45ab-8859-b2ea2397ee04",
@@ -392,7 +392,7 @@
     ],
     "notesParChoix": null,
     "explication": "It is the lightest and most abundant element in the universe: hydrogen fusion powers the Sun and most stars.\n\nSource: https://fr.wikipedia.org/wiki/Hydrog%C3%A8ne",
-    "astuce": null
+    "astuce": "In H2O, H comes before O: a single proton, number 1 on the periodic table."
   },
   {
     "id": "b0041394-70cd-418b-a3c2-80730a6f409d",
@@ -411,7 +411,7 @@
       "Uranium": "A radioactive element, but unconnected to the case."
     },
     "explication": "It was polonium-210, highly radioactive, served in a cup of tea at the Millennium Hotel; his symptoms had at first raised suspicions of thallium, an ingredient of rat poison.\n\nSource: https://fr.wikipedia.org/wiki/Alexandre_Litvinenko",
-    "astuce": null
+    "astuce": "The poison is named for Poland, which Marie Curie wanted to honor in 1898: polonium."
   },
   {
     "id": "46f9b961-4122-480d-a1da-05d0e3db2931",
@@ -430,7 +430,7 @@
       "Nitrogen": "Nitrogen has an electronegativity of 3.04 on the Pauling scale, well below fluorine's."
     },
     "explication": "Fluorine, at the top right of the periodic table, is the most electronegative element, with a value of 3.98 on the Pauling scale.\n\nSource: https://fr.wikipedia.org/wiki/Électronégativité",
-    "astuce": null
+    "astuce": "So greedy for electrons it even pulls them from xenon, a noble gas: fluorine."
   },
   {
     "id": "56cdd73a-cfce-43c6-a824-f6dd087ca063",
@@ -449,7 +449,7 @@
       "Nobelium": "It is named after Alfred Nobel."
     },
     "explication": "Mendelevium was synthesized in 1955 at Berkeley by a team that included Glenn Seaborg, and named in honor of Dmitri Mendeleev for his contribution to the periodic table.\n\nSource: https://fr.wikipedia.org/wiki/Mend%C3%A9l%C3%A9vium",
-    "astuce": null
+    "astuce": "Box 101 for Mendeleev, 102 for Nobel: the table first, the prize second."
   },
   {
     "id": "bf6536f8-3c79-4bb7-ac89-ecd74333be43",
@@ -466,7 +466,7 @@
       "Bromine": "Also used to disinfect pools and spas, but as an alternative to chlorine, which most public pools in France use."
     },
     "explication": "Chlorine destroys bacteria and microorganisms by oxidizing their cell membranes. The characteristic smell of swimming pools actually comes from chloramines, which it forms by reacting with swimmers' sweat and urine.\n\nSource: https://fr.wikipedia.org/wiki/Chlore",
-    "astuce": null
+    "astuce": "Chlorine comes from Greek khloros, pale green: the gas's color, as in chlorophyll."
   },
   {
     "id": "c3c6ad5f-c64c-455b-8846-ad07a8ef6d8b",
@@ -485,7 +485,7 @@
       "Gold": "Its density (about 19.3 g/cm³) is well below osmium's."
     },
     "explication": "Osmium (22.59 g/cm³) beats iridium (22.56 g/cm³) by a hair: depending on the measurement method, one or the other long passed for the densest, until X-ray measurements settled it in favor of osmium in the 1990s.\n\nSource: https://fr.wikipedia.org/wiki/Osmium",
-    "astuce": null
+    "astuce": "Iridium comes from iris, rainbow; osmium from osme, smell: on the scales, the nose wins."
   },
   {
     "id": "c4c3f761-ca45-40b8-bd9b-2fc6693e3aa9",
@@ -504,7 +504,7 @@
       "The muffler": "It dampens the noise of the exhaust gases, without cleaning them."
     },
     "explication": "Lead “poisons” its precious metals: that's one of the reasons it was removed from gasoline. The converter is also effective only once it's hot, hence its weakness on short trips.\n\nSource: https://fr.wikipedia.org/wiki/Pot_catalytique",
-    "astuce": null
+    "astuce": "CATALYSIS: the metals make the gases react without wearing out, hence the converter's name."
   },
   {
     "id": "bc2a3a3c-b346-4ec5-9210-7db454e52157",
@@ -523,7 +523,7 @@
       "5,730 years": "That's the half-life of carbon-14, used in archaeological dating, unrelated to polonium-210."
     },
     "explication": "Precisely 138 days and 9 hours: an alpha emitter, polonium-210 loses half of its atoms in about four and a half months, hence its intense radioactivity.\n\nSource: https://fr.wikipedia.org/wiki/Polonium",
-    "astuce": null
+    "astuce": "138 days, the digits of Boltzmann's constant (1.38 × 10⁻²³): not minutes, not years."
   },
   {
     "id": "80a1a79c-7b37-473f-891c-05b5deaa9e2e",
@@ -561,7 +561,7 @@
       "Iron carbonate": "It isn't the main compound in rust formed by corrosion in moist air."
     },
     "explication": "Rust is a mixture of iron(III) oxides and hydroxides, more or less hydrated and poorly crystallized: water is involved at every step of its formation, hence the need for moisture. Crumbly and porous, it takes up more volume than the iron it comes from.\n\nSource: https://fr.wikipedia.org/wiki/Rouille_(oxyde)",
-    "astuce": null
+    "astuce": "AN-hydrous means without water: impossible for a rust born of moist air."
   },
   {
     "id": "4c4a17cc-33ee-4599-b715-6c64b0e02216",
@@ -633,7 +633,7 @@
       "Methane": "A gas on Earth; it's on Titan, Saturn's moon, that it rains methane."
     },
     "explication": "This coexistence of the three states at ordinary temperatures (ice, liquid water, vapor) is in fact an uncommon feature among chemical substances.\n\nSource: https://fr.wikipedia.org/wiki/Eau",
-    "astuce": null
+    "astuce": "Ice cube, glass of water, kettle steam: water alone naturally shows up in all three states."
   },
   {
     "id": "ab311d95-5e67-40dd-9a89-a64628130574",
@@ -653,7 +653,7 @@
       "The mass spectrometer": "This instrument is used to measure the mass-to-charge ratio of ions, a technique distinct from Millikan's experiment."
     },
     "explication": "Millikan and his student Harvey Fletcher sprayed electrically charged oil droplets between the two plates of a capacitor: their charges were all whole-number multiples of the same value, the elementary charge. This work, along with his work on the photoelectric effect, counted toward his 1923 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Expérience_de_la_goutte_d%27huile_de_Millikan",
-    "astuce": null
+    "astuce": "Water drops evaporated too fast, so Millikan switched to oil, the kind used in clocks."
   },
   {
     "id": "5d6e2dfa-f047-436d-8066-c629f75ae4d7",
@@ -672,7 +672,7 @@
       "Graphite": "Graphite is an allotrope of carbon known since antiquity, unrelated to the 1985 discovery."
     },
     "explication": "Harold Kroto, Robert Curl and Richard Smalley discovered fullerene C60 in 1985, a spherical molecule of 60 carbon atoms, which earned them the 1996 Nobel Prize in Chemistry. Its 12 pentagons and 20 hexagons reproduce the pattern of a soccer ball and the geodesic domes of the architect Richard Buckminster Fuller, hence its name.\n\nSource: https://fr.wikipedia.org/wiki/Fullerène",
-    "astuce": null
+    "astuce": "Flat sheet: graphene; rolled up: nanotube; closed into a ball: fullerene."
   },
   {
     "id": "86f97e24-069d-4bb7-8ba2-6433b93356c9",
@@ -691,7 +691,7 @@
       "Avogadro's law": "Stated in 1811: at equal temperature and pressure, equal volumes of gas contain the same number of molecules."
     },
     "explication": "Stated by John Dalton in 1803, it makes sense if each element enters a compound as whole atoms: the mass of oxygen bound to a given mass of nitrogen doubles from NO to NO2. Dalton drew his atomic hypothesis from it.\n\nSource: https://fr.wikipedia.org/wiki/Loi_des_proportions_multiples",
-    "astuce": null
+    "astuce": "Proust: one compound, DEFINITE proportions; Dalton: several compounds, MULTIPLE ones."
   },
   {
     "id": "62b5b541-d64a-4f13-9e48-f982f7d11c3e",
@@ -748,7 +748,7 @@
       "Carbon monoxide and ammonia": "They aren't the main identified culprits behind acid rain."
     },
     "explication": "Sulfur dioxide (SO2) and nitrogen oxides (NOx), once oxidized in the atmosphere, form sulfuric acid and nitric acid respectively, which fall back to the ground with precipitation.\n\nSource: https://fr.wikipedia.org/wiki/Pluie_acide",
-    "astuce": null
+    "astuce": "SOx and NOx, the rhyming pair: acid rain. CO2 and methane do the warming."
   },
   {
     "id": "650f6129-ab44-4b2c-85ad-be42b8f3cc1a",
@@ -805,7 +805,7 @@
       "Victor Grignard": "Also a French chemist, but his name isn't linked to fluorine."
     },
     "explication": "He achieved it by electrolysis of a mixture of potassium fluoride and hydrofluoric acid; the Nobel committee also hailed the electric furnace that bears his name.\n\nSource: https://fr.wikipedia.org/wiki/Henri_Moissan",
-    "astuce": null
+    "astuce": "Moissanite, a diamond lookalike, is named for Moissan, who found it in an Arizona meteorite."
   },
   {
     "id": "20a354f5-4ce5-4927-bcd0-5e2d2c33800c",
@@ -881,7 +881,7 @@
       "The insert": "A brief shot inserted to show a detail (an object, a document) within a scene."
     },
     "explication": "Off-screen space refers to everything that belongs to the film's world without being visible on screen, often used to suggest a threat or an event without showing it directly.\n\nSource: https://fr.wikipedia.org/wiki/Hors-champ",
-    "astuce": null
+    "astuce": "The Jaws shark kept breaking down, so it stayed off-screen, and was scarier for it."
   },
   {
     "id": "11af4395-9ee3-4128-bc47-0bc30029ca42",

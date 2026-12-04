@@ -36,7 +36,7 @@
       "Augustin Fresnel": "A physicist of wave optics, he died in 1827, long before any measurement of the speed of light on Earth."
     },
     "explication": "His setup sent a beam of light between the teeth of a fast-spinning wheel over a path several kilometers long, so the speed could be calculated from the rotation rate needed to block the returning beam.\n\nSource: https://fr.wikipedia.org/wiki/Hippolyte_Fizeau",
-    "astuce": null
+    "astuce": "Fizeau the toothed wheel in 1849, Foucault the rotating mirror in 1850: two ways to clock light."
   },
   {
     "id": "b4cfd42f-3ea1-471f-9675-804d726ea5a0",
@@ -81,7 +81,7 @@
     ],
     "notesParChoix": null,
     "explication": "He received the 1913 Nobel Prize in Physics for his work on the properties of matter at very low temperatures.\n\nSource: https://fr.wikipedia.org/wiki/Heike_Kamerlingh_Onnes",
-    "astuce": null
+    "astuce": "Lorentz and Zeeman, Nobel 1902 for light; extreme cold, Nobel 1913: Kamerlingh Onnes."
   },
   {
     "id": "626562be-4117-4de9-a7d3-aa43c03ed48d",
@@ -101,7 +101,7 @@
       "Andrei Sakharov": "Also a physicist, Sakharov received the 1975 Nobel Peace Prize for his fight for human rights in the Soviet Union."
     },
     "explication": "Held back in the USSR in 1934 after eleven years at the Cavendish Laboratory, alongside Rutherford, Kapitsa discovered there in 1937 that at very low temperatures liquid helium flows without resistance. The Nobel came to him only forty-one years later.\n\nSource: https://fr.wikipedia.org/wiki/Piotr_Kapitsa",
-    "astuce": null
+    "astuce": "Kapitsa discovered superfluidity, Landau explained it; and Kapitsa got Landau out of NKVD prison."
   },
   {
     "id": "0f25b401-e99a-4c47-8559-17e0d3de074c",
@@ -131,7 +131,7 @@
     ],
     "notesParChoix": null,
     "explication": "Back in Göttingen, he handed his paper to Max Born, who recognized in it the language of matrices; with Pascual Jordan, the three of them worked out the complete formulation before the end of 1925. He would receive the 1932 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Mécanique_matricielle",
-    "astuce": null
+    "astuce": "Schrödinger the waves, Heisenberg the matrices: two ways of writing the same mechanics."
   },
   {
     "id": "6b5c411d-2eb9-49d0-8085-d75baace8d1c",
@@ -207,7 +207,7 @@
       "Stokes' law": "Gives the drag force a fluid exerts on a moving sphere."
     },
     "explication": "This principle explains why a steel ship, far denser than water, still manages to float.\n\nSource: https://fr.wikipedia.org/wiki/Pouss%C3%A9e_d%27Archim%C3%A8de",
-    "astuce": null
+    "astuce": "The bath legend: Archimedes shouts 'Eureka!' at the water just pushed out of the tub."
   },
   {
     "id": "a884c41d-82f5-4c26-8402-dc8190211830",
@@ -226,7 +226,7 @@
       "Cosmic microwave background": "Radiation emitted about 380,000 years after the Big Bang, which fills the entire observable universe."
     },
     "explication": "By combining quantum mechanics and general relativity, the British physicist Stephen Hawking showed in 1974 that black holes are not entirely black: they emit thermal radiation that, in the very long run, causes them to evaporate. Too faint for the known black holes, it has never yet been detected.\n\nSource: https://fr.wikipedia.org/wiki/Évaporation_des_trous_noirs",
-    "astuce": null
+    "astuce": "Hawking's stone in Westminster Abbey bears the formula for a black hole's temperature."
   },
   {
     "id": "e914c455-b419-418f-9f0a-1f989de7c182",
@@ -241,7 +241,7 @@
     ],
     "notesParChoix": null,
     "explication": "His observations of Jupiter's moons and the phases of Venus, in 1610, gave strong arguments for Copernicus's heliocentric model, which he defended to the point of being condemned by the Inquisition in 1633.\n\nSource: https://fr.wikipedia.org/wiki/Galil%C3%A9e_(savant)",
-    "astuce": "The design still bears his name: the “Galilean telescope,” the one inside theater opera glasses."
+    "astuce": "Opera glasses still use the Galilean design: the same layout as Galileo's telescope."
   },
   {
     "id": "96c48298-e978-4098-aaff-98b4d82fb52a",
@@ -279,7 +279,7 @@
       "André-Marie Ampère": "Gave his name to the ampere, the unit of electric current, not to the tesla."
     },
     "explication": "The tesla (symbol T) honors the Serbian-American physicist and engineer Nikola Tesla, a pioneer of alternating current. A standard MRI scanner produces a field of 1.5 to 3 teslas.\n\nSource: https://fr.wikipedia.org/wiki/Tesla_(unité)",
-    "astuce": null
+    "astuce": "Tesla invented the rotating-field motor: the magnetic field's unit bears the name."
   },
   {
     "id": "bea5bbed-7296-4d6c-96dc-9665c1d6e6b0",
@@ -396,7 +396,7 @@
       "The Planck constant": "It links energy and frequency, not a charge and an amount of substance."
     },
     "explication": "It equals the Avogadro number multiplied by the elementary charge. It is used mostly in electrochemistry, to link a quantity of electricity to an amount of substance.\n\nSource: https://fr.wikipedia.org/wiki/Constante_de_Faraday",
-    "astuce": null
+    "astuce": "Faraday brought ion, anode and cathode into the language: the constant rules electrolysis."
   },
   {
     "id": "cf160224-d635-4ad8-a45e-51575b19669c",
@@ -411,7 +411,7 @@
     ],
     "notesParChoix": null,
     "explication": "Joseph Henry discovered induction at roughly the same time as Faraday, on the other side of the Atlantic, but Faraday published first; self-induction, on the other hand, is most often credited to Henry.\n\nSource: https://fr.wikipedia.org/wiki/Henry_(unité)",
-    "astuce": null
+    "astuce": "Farad for the capacitor, henry for the coil: each component gets its electricity pioneer."
   },
   {
     "id": "7190d294-7259-49b6-bced-56d19acb1fa9",
@@ -445,7 +445,7 @@
     ],
     "notesParChoix": null,
     "explication": "One newton is the force needed to accelerate a mass of one kilogram by one meter per second squared. The unit is named after Isaac Newton.\n\nSource: https://fr.wikipedia.org/wiki/Newton_(unit%C3%A9)",
-    "astuce": null
+    "astuce": "The apple falls: newton for force. Joule for energy, watt for power, pascal for pressure."
   },
   {
     "id": "0d3671cc-4ce2-40fa-a4d4-f293268c823b",
@@ -479,7 +479,7 @@
       "The ohm": "The unit of electrical resistance."
     },
     "explication": "The watt, named after the Scottish engineer James Watt, who helped develop the steam engine, measures energy transferred per second — a 60 W bulb uses 60 joules every second.\n\nSource: https://fr.wikipedia.org/wiki/Watt",
-    "astuce": null
+    "astuce": "Volts times amps equals watts: power is voltage multiplied by current."
   },
   {
     "id": "ccf11bb8-78a6-4e15-bcf0-d637656a76fe",
@@ -509,7 +509,7 @@
     ],
     "notesParChoix": null,
     "explication": "Named after the French physicist André-Marie Ampère, it measures the flow of electric charge through a conductor each second; the volt, by contrast, measures voltage, the pressure that pushes those charges.\n\nSource: https://fr.wikipedia.org/wiki/Amp%C3%A8re_(unit%C3%A9)",
-    "astuce": null
+    "astuce": "Amperes for current, volts for voltage: the flow and the pressure in a water pipe."
   },
   {
     "id": "af530155-3c6d-4347-be59-414f8262b171",
@@ -543,7 +543,7 @@
     ],
     "notesParChoix": null,
     "explication": "About 4.2 light-years away, this red dwarf is part of the Alpha Centauri triple system. An exoplanet, Proxima b, discovered in 2016, orbits in its habitable zone.\n\nSource: https://fr.wikipedia.org/wiki/Proxima_du_Centaure",
-    "astuce": "PROXIMA = proximity — its very name says it's the closest (after the Sun)."
+    "astuce": "PROXIMA is Latin for 'nearest', as in proximity; Sirius is merely the brightest."
   },
   {
     "id": "0baa2062-f00f-4b56-a659-c575d71e6cb6",
@@ -562,7 +562,7 @@
       "Weight is measured in kilograms, mass in newtons": "It's the reverse: mass is measured in kilograms, and weight, a force, is measured in newtons."
     },
     "explication": "Mass (in kg) is an intrinsic, invariant property of an object, while weight (W = m×g, in newtons) is the gravitational force acting on it, which varies with location (Earth, Moon...).\n\nSource: https://fr.wikipedia.org/wiki/Poids",
-    "astuce": null
+    "astuce": "On the Moon your mass doesn't change, but you weigh about six times less."
   },
   {
     "id": "5745ab9b-1e22-4d53-b15b-44a85b5be347",
@@ -596,7 +596,7 @@
     ],
     "notesParChoix": null,
     "explication": "Mercury orbits so close to the Sun that it completes a year in just 88 Earth days, but its solar day (the time between two sunrises) lasts about 176 Earth days.\n\nSource: https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)",
-    "astuce": "Mercury, swift winged messenger of the gods, races first around the Sun: hence the closest."
+    "astuce": "Mercury, the gods' winged messenger: the fastest runner hugs the Sun."
   },
   {
     "id": "db52d899-2390-48fa-a351-4800cd445274",
@@ -611,7 +611,7 @@
     ],
     "notesParChoix": null,
     "explication": "Jupiter is larger in volume than all the other planets combined, and two and a half times as massive as all of them together. Its Great Red Spot, a giant storm, has been observed since at least 1831, perhaps as early as 1665.\n\nSource: https://fr.wikipedia.org/wiki/Jupiter_(plan%C3%A8te)",
-    "astuce": null
+    "astuce": "Jupiter is named for the king of the gods: the biggest planet has the biggest patron."
   },
   {
     "id": "954a2511-8c15-48d5-b6c4-496ee52bc105",
@@ -668,7 +668,7 @@
       "298,792,458 m/s": "A made-up value, one million off the real value."
     },
     "explication": "Since 1983, the meter has been defined from this exact value of the speed of light in a vacuum, fixed by convention and no longer measured.\n\nSource: https://fr.wikipedia.org/wiki/Système_international_d'unités",
-    "astuce": null
+    "astuce": "Count the letters: 'We guarantee certainty, clearly referring to this light mnemonic.'"
   },
   {
     "id": "c14b291e-9cf0-4ade-8198-41024a723721",
@@ -687,7 +687,7 @@
       "9.83219 m/s²": "That's roughly normal gravity at the poles, where it is strongest; the standard value uses the one at 45° latitude."
     },
     "explication": "The General Conference on Weights and Measures set this standard value of g in 1901, corresponding to gravity at sea level at 45° latitude; it also served as the reference for the kilogram-force, a unit now obsolete.\n\nSource: https://fr.wikipedia.org/wiki/Pesanteur",
-    "astuce": null
+    "astuce": "Equator 9.78, poles 9.83: the standard value, 9.80665, sits in between, at 45° latitude."
   },
   {
     "id": "718b8a5c-abaf-48a0-8b50-1d2ba5b39b41",
@@ -721,7 +721,7 @@
     ],
     "notesParChoix": null,
     "explication": "It is written c, from the Latin celeritas, “swiftness”; at this speed, sunlight reaches us in about 8 minutes and 19 seconds.\n\nSource: https://fr.wikipedia.org/wiki/Vitesse_de_la_lumi%C3%A8re",
-    "astuce": "In one second, light circles the Earth seven and a half times: 7.5 × 40,000 km = 300,000 km."
+    "astuce": "In one second, light circles the Earth seven and a half times: 7.5 × 40,000 = 300,000 km."
   },
   {
     "id": "be317fb2-e83c-4310-9a28-fdb4509b7b3d",
@@ -759,7 +759,7 @@
       "100 m/s": "Three times too slow: 360 km/h, when sound exceeds 1,200 km/h in air."
     },
     "explication": "These 340 m/s, or 1,224 km/h, apply to air at 15 °C: in a gas, the speed of sound depends mainly on temperature. In water, sound travels more than four times faster, and faster still in solids such as steel.\n\nSource: https://fr.wikipedia.org/wiki/Vitesse_du_son",
-    "astuce": "Count 3 seconds between lightning and thunder per kilometer: sound covers about 340 m a second."
+    "astuce": "Between lightning and thunder, 3 seconds per kilometer: sound covers 340 m every second."
   },
   {
     "id": "3e2f0474-f84f-4313-8c0c-82a229059076",
@@ -797,7 +797,7 @@
       "Millikan's oil drop experiment": "In the early 20th century, his electrically charged oil drops measured the elementary charge, that of the electron."
     },
     "explication": "Using an interferometer, Michelson and Morley looked for a difference in the speed of light between two perpendicular directions, caused by Earth's motion through the aether: they found none. Einstein's special relativity, which does away with the aether, would explain this null result in 1905.\n\nSource: https://fr.wikipedia.org/wiki/Exp%C3%A9rience_de_Michelson-Morley",
-    "astuce": null
+    "astuce": "Michelson, the first American science Nobel laureate (1907), is famous for a null result."
   },
   {
     "id": "096aecd4-7476-4081-ae0e-66f73b7c46f4",
@@ -827,7 +827,7 @@
     ],
     "notesParChoix": null,
     "explication": "Gravity is one of the four fundamental forces of physics, yet paradoxically the weakest at the scale of particles — it is only thanks to Earth's enormous mass that it becomes noticeable in everyday life.\n\nSource: https://fr.wikipedia.org/wiki/Gravitation",
-    "astuce": "GRAVITY comes from the Latin gravitas, from gravis, “heavy”: it's what gives objects their weight."
+    "astuce": "GRAVITY comes from Latin gravis, 'heavy': the force that gives objects their weight."
   },
   {
     "id": "42cfcbf4-bfbd-4f6a-b9a2-cac13564b177",
@@ -846,7 +846,7 @@
       "Pressure": "Force exerted per unit area, in pascals; in a gas, it arises from particles striking the walls and also depends on their number."
     },
     "explication": "Unlike heat, which is a transfer of energy, temperature measures the state of thermal motion at a given moment; in the International System, it is measured in kelvins.\n\nSource: https://fr.wikipedia.org/wiki/Temp%C3%A9rature",
-    "astuce": null
+    "astuce": "The more things jiggle, the hotter they are: temperature measures particle agitation."
   },
   {
     "id": "77711691-2b32-4256-93ef-7317da75aede",

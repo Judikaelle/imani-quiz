@@ -16,7 +16,7 @@
       "Polarization": "It describes the preferred orientation of a wave's vibrations, not a change in its direction of propagation."
     },
     "explication": "It is what lets sound pass through a door left ajar: a wave bends around an obstacle all the more easily when its wavelength is large compared with the obstacle.\n\nSource: https://fr.wikipedia.org/wiki/Diffraction",
-    "astuce": null
+    "astuce": "REfraction: the wave changes medium. DIFFraction: it spreads, DIFFusing past the edge."
   },
   {
     "id": "0a582f52-04ac-4b40-8206-4384c663cf86",
@@ -84,7 +84,7 @@
       "Chaotic motion": "Chaotic motion never repeats itself exactly: the very opposite of a pendulum's regular swing."
     },
     "explication": "The duration of one complete cycle is called the period, and its inverse the frequency of the motion.\n\nSource: https://fr.wikipedia.org/wiki/Mouvement_p%C3%A9riodique",
-    "astuce": null
+    "astuce": "Periodic, like a PERIOD that keeps coming round: the pendulum swings back to the same spot."
   },
   {
     "id": "2fd33480-8912-4a64-8af1-21d08381ee36",
@@ -118,7 +118,7 @@
       "Time between two successive decays of the same nucleus": "The decay of an individual nucleus is a single, instantaneous event, not a repeated one."
     },
     "explication": "After each half-life, the remaining amount of radioactive material is halved — an exponential decay that, in theory, never quite reaches zero.\n\nSource: https://fr.wikipedia.org/wiki/Décroissance_radioactive",
-    "astuce": null
+    "astuce": "Carbon-14: 5,730 years for half the nuclei to go, whether you start with a gram or a ton."
   },
   {
     "id": "f228371e-8413-419d-a607-edb07559371c",
@@ -156,7 +156,7 @@
       "The Triangulum Galaxy": "A spiral galaxy of the Local Group, also known as M33."
     },
     "explication": "The Milky Way is a spiral galaxy containing between 100 and 400 billion stars — the Solar System takes about 230 million years to complete one full orbit around it.\n\nSource: https://fr.wikipedia.org/wiki/Voie_lact%C3%A9e",
-    "astuce": "MILKY Way: our galaxy looks like a trail of spilled MILK across the night sky, hence its name."
+    "astuce": "'Galaxy' comes from Greek gala, 'milk': the word was born from our own Milky Way."
   },
   {
     "id": "96fa620c-2cab-4829-a18c-3b3426cec39d",
@@ -175,7 +175,7 @@
       "Galaxy clusters are moving apart at an accelerating rate": "That is the evidence for dark energy, discovered in 1998, a phenomenon distinct from dark matter."
     },
     "explication": "Rubin measured galactic rotation curves that stay “flat” instead of falling off with distance from the center, a sign of invisible mass surrounding the galaxies.\n\nSource: https://fr.wikipedia.org/wiki/Vera_Rubin",
-    "astuce": null
+    "astuce": "Neptune orbits far slower than Mercury; at a galaxy's edge, stars don't slow down."
   },
   {
     "id": "87bbc086-30e3-4fe9-bd18-b3c0ea7b274c",
@@ -194,7 +194,7 @@
       "1/300,000,000 of a second": "Close to the true value but imprecise; the official definition uses 299,792,458, not the rounded 300,000,000."
     },
     "explication": "Adopted by the 17th General Conference on Weights and Measures, this definition replaced the 1960 one, based on a spectral line of krypton-86, and fixed the speed of light at exactly 299,792,458 m/s. Since 2019, the meter has been defined directly by this value of c, without its length changing.\n\nSource: https://fr.wikipedia.org/wiki/Mètre",
-    "astuce": null
+    "astuce": "The denominator is c in m/s: almost 300 million, not round. 9,192,631,770 is the second."
   },
   {
     "id": "c76a74d2-f7c6-4499-baea-7f15f6d0b98c",
@@ -213,7 +213,7 @@
       "9.109 383 × 10⁻³¹ J·s": "This value corresponds to the mass of the electron in kilograms, not to a Planck constant."
     },
     "explication": "Fixing its exact value made it possible to define the kilogram from it, rather than by the mass of the metal standard kept at the Pavillon de Breteuil.\n\nSource: https://fr.wikipedia.org/wiki/Constante_de_Planck",
-    "astuce": null
+    "astuce": "6.67 for G, 1.38 for Boltzmann, 9.11 for the electron; h is 6.626 × 10⁻³⁴."
   },
   {
     "id": "6e303023-99e4-416b-9cd9-babe8876cd11",
@@ -232,7 +232,7 @@
       "The Paris Observatory": "Foucault did present his pendulum there on February 3, 1851, but to invited scientists, in the meridian room: the general public discovered it at the Panthéon."
     },
     "explication": "Foucault had first tried his pendulum in his cellar, then shown it to invited scientists at the Paris Observatory in February 1851. Beneath the dome of the Panthéon, a 28 kg sphere hung from a 67-meter wire made the slow drift of the plane of oscillation visible to all.\n\nSource: https://fr.wikipedia.org/wiki/Pendule_de_Foucault",
-    "astuce": null
+    "astuce": "PENdulum, PANtheon: one vowel apart, the object and the dome it needed."
   },
   {
     "id": "78f10aa2-bfa1-4942-89e5-e9ff1c607c96",
@@ -308,7 +308,7 @@
       "James Chadwick": "Discovered the neutron in 1932, long after this atomic model."
     },
     "explication": "Thomson pictured an atom in which electrons are scattered like plums in a “dough” of positive charge. This model was disproved in 1911 by Rutherford, who discovered the atomic nucleus.\n\nSource: https://fr.wikipedia.org/wiki/Mod%C3%A8le_atomique_de_Thomson",
-    "astuce": null
+    "astuce": "Thomson found the electron in 1897, then sprinkled electrons all over, like plums in a pudding."
   },
   {
     "id": "2237c6ad-555a-4f7d-97f7-baf5b07aad83",
@@ -346,7 +346,7 @@
       "The correspondence principle": "Links quantum mechanics and classical mechanics at large scales, with no connection to this inequality."
     },
     "explication": "It is written Δx·Δp ≥ ℏ/2. It is sometimes called the “indeterminacy principle”: the limit is not due to imperfect measurements but to a fundamental impossibility, since the particle has no precise position and velocity before it is measured.\n\nSource: https://fr.wikipedia.org/wiki/Principe_d'incertitude",
-    "astuce": null
+    "astuce": "Heisenberg, pulled over, knows exactly where the car is, but not how fast: never both."
   },
   {
     "id": "bc55b39d-848c-4f10-a1d6-c01fa7e5f323",
@@ -365,7 +365,7 @@
       "Quarks": "A concept proposed in 1964 by Gell-Mann, with no connection to Dirac's 1928 equation."
     },
     "explication": "His equation admits negative-energy solutions. After first taking them for the proton, Dirac recognized in them in 1931 a new particle, with the same mass as the electron and the opposite charge, which he called the “anti-electron.” Carl Anderson observed it in 1932: it is the positron.\n\nSource: https://fr.wikipedia.org/wiki/Paul_Dirac",
-    "astuce": null
+    "astuce": "Dirac's anti-electron works in hospitals: it's the P in PET scan, for positron."
   },
   {
     "id": "0ce8a641-ab2d-461b-835f-09f6453f100b",
@@ -384,7 +384,7 @@
       "The equation governing the wave function": "That is the 1926 Schrödinger equation, not de Broglie's discovery."
     },
     "explication": "As early as 1923, de Broglie proposed that every particle of matter has an associated wave, extending wave-particle duality to matter — a hypothesis confirmed experimentally in 1927, which earned him the 1929 Nobel.\n\nSource: https://fr.wikipedia.org/wiki/Louis_de_Broglie",
-    "astuce": null
+    "astuce": "De Broglie gives the matter wave, Schrödinger its equation, Heisenberg its blur."
   },
   {
     "id": "2d3df025-8f90-444a-a704-36ce5ef15d57",
@@ -441,7 +441,7 @@
       "Robert Millikan": "Anderson carried out his cosmic-ray research under his direction at Caltech, but the discovery belongs to Anderson."
     },
     "explication": "On his photographs, Anderson spotted tracks similar to those of electrons, but left by particles of opposite charge; the discovery earned him half of the 1936 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Carl_David_Anderson",
-    "astuce": null
+    "astuce": "Dirac predicted it in 1931; Anderson, a student of Millikan, photographed it in 1932."
   },
   {
     "id": "ba488624-ee40-48f6-a4c6-93a4d87e4495",
@@ -461,7 +461,7 @@
       "Jan Oort": "A Dutch astronomer who also suspected missing mass, but he is not the one who coined the term “dark matter.”"
     },
     "explication": "The Swiss astronomer found that the cluster's dynamical mass, deduced from the speed of its galaxies, appeared 400 times greater than its luminous mass, and postulated invisible matter; the astronomical community would ignore him for decades.\n\nSource: https://fr.wikipedia.org/wiki/Matière_noire",
-    "astuce": null
+    "astuce": "Zwicky called colleagues 'spherical bastards': bastards whichever way you looked at them."
   },
   {
     "id": "82c0877e-f24d-4729-8288-cb38f140ffd2",
@@ -480,7 +480,7 @@
       "Luis Alvarez and Donald Glaser": "Real physicists of the same era (known notably for the bubble chamber), but not honored for the antiproton."
     },
     "explication": "Ernest Lawrence had the Bevatron built to reach the energy needed to create proton-antiproton pairs. Two teams were hunting for the antiproton there: Edward Lofgren's gave up its beam time to Segrè and Chamberlain's, which made the decisive observation.\n\nSource: https://www.aps.org/apsnews/2016/10/discovery-antiproton-announced-1955",
-    "astuce": null
+    "astuce": "The anti-electron went to Anderson in 1932; the antiproton to Segrè and Chamberlain in 1955."
   },
   {
     "id": "3731a5ea-b37f-4c89-a5ff-37586b53f297",
@@ -499,7 +499,7 @@
       "Ernest Rutherford and James Chadwick": "Rutherford and Chadwick worked on the atomic nucleus and the neutron, not on detecting the neutrino."
     },
     "explication": "The Americans Cowan and Reines detected the electron antineutrino in 1956 near a nuclear reactor, confirming the existence of the particle Pauli had postulated as early as 1930.\n\nSource: https://fr.wikipedia.org/wiki/Neutrino",
-    "astuce": null
+    "astuce": "Pauli predicted it, Fermi named it; Cowan and Reines trapped it near Savannah River."
   },
   {
     "id": "67efa0b6-bdb2-4f41-91ff-6a66547b15fe",
@@ -537,7 +537,7 @@
       "Laser interferometry": "A later technique, used notably to detect gravitational waves, with no connection to Kastler's Nobel."
     },
     "explication": "Proposed by Kastler in 1950 and developed with Jean Brossel, this technique uses light to change the population of atoms' energy levels; it made atomic clocks possible and played a major part in developing the laser.\n\nSource: https://fr.wikipedia.org/wiki/Alfred_Kastler",
-    "astuce": "Light PUMPS the atoms upward, the way a pump lifts water into a water tower: optical pumping."
+    "astuce": "Light PUMPS atoms up to higher levels, the way a pump lifts water into a water tower."
   },
   {
     "id": "b6d92f71-a33d-4973-87f4-ac994a72e1fb",
@@ -594,7 +594,7 @@
       "Murray Gell-Mann and Richard Feynman": "Together, they proposed a description of the weak interaction that foreshadowed these bosons, but they never shared a Nobel: Feynman received his in 1965, Gell-Mann in 1969, for other work."
     },
     "explication": "Rubbia proposed converting CERN's Super Proton Synchrotron into a proton-antiproton collider, and van der Meer developed the beam-cooling technique that made it possible to observe the W and Z bosons in 1983.\n\nSource: https://fr.wikipedia.org/wiki/Carlo_Rubbia",
-    "astuce": null
+    "astuce": "Glashow and Weinberg predicted W and Z (Nobel 1979); Rubbia and van der Meer found them."
   },
   {
     "id": "96a4d4e0-ae83-4cfc-87b3-f4310af88fff",
@@ -613,7 +613,7 @@
       "Plasmas and nuclear fusion": "A distinct field of research, with no connection to de Gennes's prize-winning work."
     },
     "explication": "His work explained the transitions of liquid crystals, destined for a bright future in display screens, and then the dynamics of polymer chains: the physics of “soft matter” was born with him.\n\nSource: https://fr.wikipedia.org/wiki/Pierre-Gilles_de_Gennes",
-    "astuce": null
+    "astuce": "LCD screens and plastic bags: the liquid crystals and polymers of de Gennes."
   },
   {
     "id": "0cab1073-a072-40ad-b9ee-a138d30966f1",
@@ -689,7 +689,7 @@
       "The first gravitational waves": "Detected only in 2015 by LIGO, seventeen years later."
     },
     "explication": "By observing distant type Ia supernovae, these teams discovered in 1998 that the expansion of the Universe is speeding up, contrary to the assumption that gravity was slowing it down. This acceleration is attributed to a dark energy whose nature remains unknown.\n\nSource: https://fr.wikipedia.org/wiki/Accélération_de_l'expansion_de_l'Univers",
-    "astuce": null
+    "astuce": "The supernovae looked too faint: so farther than expected, in an expansion that's speeding up."
   },
   {
     "id": "1e750194-4529-4f5f-8e6f-e474c817738e",
@@ -727,7 +727,7 @@
       "Andrea Ghez, Roger Penrose and Reinhard Genzel": "The 2020 laureates, for black holes: Penrose for showing that general relativity predicts their formation, Genzel and Ghez for the supermassive object at the center of our galaxy."
     },
     "explication": "LIGO detected gravitational waves on September 14, 2015; the 2017 Nobel Prize in Physics honored Weiss, Barish and Thorne for this detection. Kip Thorne was also the scientific adviser for the film “Interstellar.”\n\nSource: https://fr.wikipedia.org/wiki/Prix_Nobel_de_physique",
-    "astuce": null
+    "astuce": "Three names for LIGO: Weiss designed it, Barish built it, Thorne did the theory."
   },
   {
     "id": "fa137025-c5e1-41bf-af69-e6226c3b31c1",
@@ -746,7 +746,7 @@
       "Optical fiber": "Not a laser technique: it was the subject of the 2009 Nobel awarded to Charles Kao."
     },
     "explication": "Developed in 1985 with Donna Strickland, then his doctoral student, CPA (chirped pulse amplification) stretches the laser pulse in time, amplifies it, then compresses it again: this yields ultrashort, very high-power pulses without destroying the amplifier. It is used even in eye surgery.\n\nSource: https://fr.wikipedia.org/wiki/Gérard_Mourou",
-    "astuce": null
+    "astuce": "A chirp is a bird's call: the pulse's frequency slides up like birdsong."
   },
   {
     "id": "3e8337d7-bdb1-4293-aaeb-33ca34416c12",
@@ -765,7 +765,7 @@
       "Two charges interact as the inverse square of distance": "That is Coulomb's law, stated in 1785, before Ørsted's discovery."
     },
     "explication": "Ørsted published the experiment on July 21, 1820; by September, the news had reached the Academy of Sciences in Paris, where Ampère derived his own theory from it. An Italian scholar, Romagnosi, had noticed it as early as 1802, but it was Ørsted who made the phenomenon known.\n\nSource: https://fr.wikipedia.org/wiki/Hans_Christian_Ørsted",
-    "astuce": null
+    "astuce": "Ørsted: current moves the needle. Faraday, eleven years later: a magnet makes current."
   },
   {
     "id": "4028deab-136d-4af1-bccd-904e84c85c09",
@@ -803,7 +803,7 @@
       "J. Robert Oppenheimer and Edward Teller": "Associated with the Manhattan Project a few years later, not with the theoretical interpretation of fission."
     },
     "explication": "A refugee in Sweden after fleeing Nazi Germany, Meitner realized with her nephew Frisch that the uranium nucleus had split in two, releasing considerable energy — although she was not credited in the publication by her former Berlin colleagues.\n\nSource: https://fr.wikipedia.org/wiki/Fission_nucléaire",
-    "astuce": null
+    "astuce": "Christmas 1938, Frisch on skis, aunt Meitner on foot: in the snow, they figured out fission."
   },
   {
     "id": "7e511a9c-ff2d-4f57-8264-2f90c571a475",
@@ -822,7 +822,7 @@
       "Claude Shannon, Harry Nyquist and Hendrik Bode": "Also Bell Labs researchers, but known for information theory (Shannon), thermal noise (Nyquist) and Bode plots, not for the transistor."
     },
     "explication": "Bardeen and Brattain got this first transistor working — a germanium crystal and two gold contacts — under the direction of Shockley, who soon after designed the junction transistor. The transistor would gradually replace vacuum tubes.\n\nSource: https://fr.wikipedia.org/wiki/Transistor_bipolaire",
-    "astuce": null
+    "astuce": "At Bell, two B's and an S: Bardeen, Brattain, Shockley; Kilby and Noyce made the chip later."
   },
   {
     "id": "f7cd3dd2-9639-4d5c-8117-d088e72581f6",
@@ -856,7 +856,7 @@
       "1935": "The year Schrödinger published his famous cat thought experiment, not his equation."
     },
     "explication": "Schrödinger published his fundamental equation of wave mechanics in 1926, a year after Heisenberg's work on matrix mechanics.\n\nSource: https://fr.wikipedia.org/wiki/Équation_de_Schrödinger",
-    "astuce": null
+    "astuce": "Planck 1900, Bohr 1913, Schrödinger's equation 1926; the cat only shows up in 1935."
   },
   {
     "id": "cacfb9f2-df46-4cdf-a9da-c11c085c7ca3",
@@ -875,7 +875,7 @@
       "1687": "The year Newton's Principia was published, with no connection to Torricelli."
     },
     "explication": "Torricelli described his mercury tube in two letters to Michelangelo Ricci, in June 1644 (1643 is also given); a unit of pressure, the torr, bears his name.\n\nSource: https://fr.wikipedia.org/wiki/Evangelista_Torricelli",
-    "astuce": null
+    "astuce": "Galileo died in 1642; two years later, disciple Torricelli made a vacuum in the tube."
   },
   {
     "id": "eee08629-80fe-4670-afd3-24e81a410de3",
@@ -894,7 +894,7 @@
       "1938": "Too late: Chadwick had already received the Nobel Prize for this discovery in 1935."
     },
     "explication": "He showed that the radiation he was studying was made of particles with no electric charge and a mass close to that of the proton. This discovery earned him the Nobel Prize in Physics in 1935.\n\nSource: https://fr.wikipedia.org/wiki/James_Chadwick",
-    "astuce": null
+    "astuce": "Electron 1897, nucleus 1911, neutron 1932, fission 1938: the atom opens up step by step."
   },
   {
     "id": "6eaf5796-2f5d-42eb-a073-a1a4147fb5fc",
@@ -913,7 +913,7 @@
       "1850": "The year Clausius formulated the second law of thermodynamics, not the year of Carnot's publication."
     },
     "explication": "Sadi Carnot published this foundational work in 1824, at the age of 27; in it he described the ideal theoretical cycle operating between two heat reservoirs.\n\nSource: https://fr.wikipedia.org/wiki/Sadi_Carnot_(physicien)",
-    "astuce": null
+    "astuce": "1824 for Carnot; in 1850, Clausius reread it and drew the second law from it."
   },
   {
     "id": "cd2d3618-f39c-4330-b71b-1f9d5ab4c10d",

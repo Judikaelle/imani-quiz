@@ -46,7 +46,7 @@
     ],
     "notesParChoix": null,
     "explication": "Held by the Bolsheviks in Yekaterinburg, the imperial family was executed there in July 1918; their remains were buried in Saint Petersburg in 1998, eighty years to the day after their deaths.\n\nSource: https://fr.wikipedia.org/wiki/R%C3%A9volution_russe",
-    "astuce": null
+    "astuce": "1789 the French, 1917 the Russian, 1959 the Cuban; the Chinese, 1911 or 1949."
   },
   {
     "id": "662289b4-a256-494a-9ae1-7a54a87fd99d",
@@ -80,7 +80,7 @@
     ],
     "notesParChoix": null,
     "explication": "In all, there were eight major crusades spread over nearly two centuries, with very uneven results — the first was the only one to take Jerusalem by force of arms; the sixth recovered it by treaty, in 1229, before its final loss in 1244.\n\nSource: https://fr.wikipedia.org/wiki/Croisades",
-    "astuce": "CRUSADE comes from the Latin crux, “cross”: crusaders were “signed with the cross” for Jerusalem."
+    "astuce": "CRUSADE comes from the Latin crux, CROSS: a cross sewn on the shoulder, and off to Jerusalem."
   },
   {
     "id": "f7317cc5-74e5-4a55-99c9-13a0ef8e074b",
@@ -95,7 +95,7 @@
     ],
     "notesParChoix": null,
     "explication": "The image of a lone man blocking a column of tanks the day after the crackdown became a worldwide symbol of peaceful resistance.\n\nSource: https://fr.wikipedia.org/wiki/Manifestations_de_la_place_Tian%27anmen",
-    "astuce": null
+    "astuce": "TIANANMEN, 'Gate of Heavenly Peace': the red gate opens onto Beijing's great square."
   },
   {
     "id": "ef5d5918-0680-42a9-abc1-b12351190e17",
@@ -110,7 +110,7 @@
     ],
     "notesParChoix": null,
     "explication": "Negotiated in secret in the Norwegian capital before their official signing, they provided for the creation of a self-governing Palestinian Authority.\n\nSource: https://fr.wikipedia.org/wiki/Accords_d%27Oslo",
-    "astuce": null
+    "astuce": "Camp David for Egypt (1978), Taif for Lebanon (1989), Oslo for the PLO (1993)."
   },
   {
     "id": "09661e3e-4472-4955-af32-027f125077a0",
@@ -225,7 +225,7 @@
       "The Twenty-fifth Dynasty": "Nubian pharaohs (743–656 BC) who took up the pyramid again for their tombs, but in Nubia, at El-Kurru and Nuri."
     },
     "explication": "This dynasty, around 2600–2500 BC, marks the peak of the construction of the great smooth-sided pyramids.\n\nSource: https://fr.wikipedia.org/wiki/IVe_dynastie_%C3%A9gyptienne",
-    "astuce": null
+    "astuce": "Four smooth faces, Fourth Dynasty: the Giza pyramids wear their number."
   },
   {
     "id": "ce8eb299-175a-474b-ade2-c1f67d9d2b20",
@@ -282,7 +282,7 @@
       "The House of Bonaparte": "An imperial house: Napoleon I and then Napoleon III ruled France as emperors, not as kings."
     },
     "explication": "This cadet branch of the Bourbons descends from Philippe, Duke of Orléans and brother of Louis XIV. Louis Philippe reigned with the title “King of the French,” not “King of France.”\n\nSource: https://fr.wikipedia.org/wiki/Quatri%C3%A8me_maison_d%27Orl%C3%A9ans",
-    "astuce": null
+    "astuce": "Louis Philippe's father, Duke of Orléans, called Philippe Égalité, voted for Louis XVI's death."
   },
   {
     "id": "2be48283-95ef-43dd-9d4f-7546e157a676",
@@ -331,7 +331,7 @@
     ],
     "notesParChoix": null,
     "explication": "The word comes from the cloud that sometimes stands for the Internet on network diagrams; it is also called cloud computing. Instead of a local server or a personal computer, a provider's machines are used remotely.\n\nSource: https://fr.wikipedia.org/wiki/Cloud_computing",
-    "astuce": "As the slogan goes: “There is no cloud, just someone else's computer,” a server reached online."
+    "astuce": "'There is no cloud, just someone else's computer': servers you reach over the Internet."
   },
   {
     "id": "0089abf1-2116-4381-a648-ad71c5b3c951",
@@ -346,7 +346,7 @@
     ],
     "notesParChoix": null,
     "explication": "This encryption ensures that no one can read the data in transit, including someone spying on an undersea cable carrying Internet traffic.\n\nSource: https://fr.wikipedia.org/wiki/Hypertext_Transfer_Protocol_Secure",
-    "astuce": null
+    "astuce": "The S in HTTPS is the padlock: Secure, meaning encrypted exchanges."
   },
   {
     "id": "45e2016c-a426-4ea7-833e-e07a6f5c8ba9",
@@ -385,7 +385,7 @@
       "Client languages are always newer than server ones": "Age has nothing to do with it: the distinction lies in where the code runs."
     },
     "explication": "The browser interprets the HTML, CSS, and JavaScript it receives; server code runs before the page is sent: it can query a database, or show a menu only to logged-in users. JavaScript can also run on the server side, with Node.js.\n\nSource: https://fr.wikipedia.org/wiki/Programmation_web",
-    "astuce": null
+    "astuce": "What 'View source' shows you is client side; of PHP, you'll never see a single line."
   },
   {
     "id": "b0ffe062-75c7-46a0-8692-ebbb72f21b0d",
@@ -404,7 +404,7 @@
       "Responsive is built for iOS, native for Android": "A responsive site opens on any system; a native app targets one specific system, iOS and Android alike."
     },
     "explication": "A responsive site keeps a single codebase for every device and opens in the browser; a native app installs from the system's store and can make use of the device (camera, GPS) or work offline.\n\nSource: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/What_is_a_progressive_web_app",
-    "astuce": "A native app is BORN (Latin nativus) for one system; a responsive site RESPONDS to every screen."
+    "astuce": "NATIVE, 'born' for a single system; RESPONSIVE responds to the screen's SIZE, not your finger."
   },
   {
     "id": "f0c35818-5308-40f1-86a6-93383143ef8a",
@@ -419,7 +419,7 @@
     ],
     "notesParChoix": null,
     "explication": "He designed both the HTML language and the foundations of the HTTP protocol, made the project public in August 1991, then founded the W3C in 1994 to develop web technologies.\n\nSource: https://fr.wikipedia.org/wiki/Tim_Berners-Lee",
-    "astuce": null
+    "astuce": "Cerf made the Internet (TCP/IP), Andreessen the Mosaic browser: the Web is Berners-Lee."
   },
   {
     "id": "3defb594-78b4-4097-969f-055b076879c1",
@@ -457,7 +457,7 @@
       "The client pays for Internet; the server is its provider": "Here, client and server are roles played by programs or machines in an exchange of requests, not a subscriber and their Internet provider."
     },
     "explication": "The client, most often a web browser, sends requests; the server, which hosts the site, answers them by sending back the requested pages. Server machines are generally more powerful than personal computers, so as to answer many clients at once.\n\nSource: https://fr.wikipedia.org/wiki/Client-serveur",
-    "astuce": "As at a restaurant: the client orders, the server brings it; on the Web, the server serves the page."
+    "astuce": "Like in a restaurant: the client orders, the SERVER SERVES the page."
   },
   {
     "id": "29b6fa3b-4f1d-4542-9862-0b4a46b1bee6",
@@ -533,7 +533,7 @@
       "Denmark": "Another Nordic country, but Colossal Order isn't based there."
     },
     "explication": "The game was developed by the Finnish studio Colossal Order and published by the Swedish Paradox Interactive.\n\nSource: https://fr.wikipedia.org/wiki/Cities:_Skylines",
-    "astuce": null
+    "astuce": "Home of Angry Birds and Max Payne, Finland also built Cities: Skylines."
   },
   {
     "id": "87fcdbb3-1143-4439-b701-9ad2e39aeec6",
@@ -552,7 +552,7 @@
       "$25 million": "That was the prize pool of The International 2018 (Dota 2), usually the richest tournament; the Fortnite World Cup finals alone offered 30."
     },
     "explication": "Promised as early as May 2018, this $100 million covered all of the year's tournaments; the World Cup finals, in New York in July 2019, handed out 30 million on their own.\n\nSource: https://en.wikipedia.org/wiki/Fortnite_Battle_Royale",
-    "astuce": null
+    "astuce": "A hundred players per Battle Royale match, a hundred million dollars in prizes."
   },
   {
     "id": "4b7da5b4-e8d9-4525-b668-b5d599097072",
@@ -571,7 +571,7 @@
       "About $500 million": "Far below: the game had passed a billion on mobile in under six months."
     },
     "explication": "According to Sensor Tower, the game passed $3 billion in spending on the App Store and Google Play 551 days after its release, in spring 2022: one billion in under six months, two in the first year, so one billion per half-year. The PC and PlayStation versions, not measured, come on top.\n\nSource: https://sensortower.com/blog/genshin-impact-three-billion-revenue",
-    "astuce": null
+    "astuce": "$3 billion in 18 months: Avatar, the box-office record, made $2.9 billion in theaters."
   },
   {
     "id": "9d52922f-6d02-4176-a566-27de5246d2ae",
@@ -659,7 +659,7 @@
       "The Battle of FWST-8": "Fought in October 2020, two months earlier, and far less costly."
     },
     "explication": "Nearly 7,000 players took part, and the losses, counted in ISK, the in-game currency, reached nearly three times those of the bloodbath of B-R5RB, the previous record, in 2014.\n\nSource: https://fr.wikipedia.org/wiki/Eve_Online",
-    "astuce": null
+    "astuce": "M for the Massacre at M2-XFE, the record; B for the Bloodbath of B-R5RB, the old one."
   },
   {
     "id": "60b1f581-f8db-41b7-89e1-5a23254dbc20",
@@ -678,7 +678,7 @@
       "Impa": "Princess Zelda's nursemaid, a Sheikah who protects her."
     },
     "explication": "“Zelda” is actually the princess he must rescue, and she gives her name to the whole series. As for Link, the name reflects Miyamoto's wish to make him the link between past and future.\n\nSource: https://fr.wikipedia.org/wiki/Link_(The_Legend_of_Zelda)",
-    "astuce": null
+    "astuce": "Zelda is the princess: the hero in green is called Link."
   },
   {
     "id": "3d67747b-c474-43e7-98c3-213fcbaf0a77",
@@ -754,7 +754,7 @@
       "45 minutes": "Far longer than the actual 22-minute loop."
     },
     "explication": "In Outer Wilds, each loop lasts 22 minutes before the sun explodes, forcing the player to start over with nothing but the knowledge gained.\n\nSource: https://fr.wikipedia.org/wiki/Outer_Wilds",
-    "astuce": "Outer Wilds is a true Catch-22: on every loop, the sun explodes after 22 minutes."
+    "astuce": "22 minutes, a half-hour sitcom minus the ads — then the sun explodes and it all starts over."
   },
   {
     "id": "9f642002-7f13-4456-a595-e797510976bb",

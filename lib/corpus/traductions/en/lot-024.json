@@ -35,7 +35,7 @@
       "Compositing": "Overlaying an image on a different background, notably with a green screen."
     },
     "explication": "Motion capture records the movements of an actor fitted with sensors and transfers them onto a digital character, a technique used notably for Gollum, played by Andy Serkis.\n\nSource: https://fr.wikipedia.org/wiki/Capture_de_mouvement",
-    "astuce": null
+    "astuce": "Rotoscoping traces the image; capture records the MOTION, marker by marker."
   },
   {
     "id": "d982b217-2399-4e66-9ef3-6406f0d303e4",
@@ -73,7 +73,7 @@
       "The rankings": "A ranking in the general sense: the word doesn't refer to theater revenue."
     },
     "explication": "It can be counted in revenue or in admissions: France mostly follows admissions; the United States, dollars, which favors recent films because of inflation.\n\nSource: https://fr.wikipedia.org/wiki/Box-office",
-    "astuce": "The BOX office is the ticket booth where tickets are bought: hence the ranking of receipts."
+    "astuce": "The box office is the ticket booth: the ranking counts the money that passed through it."
   },
   {
     "id": "1663d0ba-a51f-485d-b250-74a96b5f6142",
@@ -126,7 +126,7 @@
       "Dialogue adaptation": "The writing of the translated dialogue, entrusted to the adapter: a step in dubbing, not the process itself."
     },
     "explication": "France is one of the countries where this practice remains most widespread for foreign films, unlike other European countries that favor subtitling.\n\nSource: https://fr.wikipedia.org/wiki/Doublage",
-    "astuce": null
+    "astuce": "Dub is short for double: another language's voice track doubles the original one."
   },
   {
     "id": "9fa42288-a642-4f9c-8c9f-e802abc5e299",
@@ -183,7 +183,7 @@
       "The historical epic": "A large-scale story about a historical period, without focusing on one particular individual."
     },
     "explication": "The biopic (short for “biographical picture”) retraces the life of a real person, with varying degrees of historical accuracy.\n\nSource: https://fr.wikipedia.org/wiki/Film_biographique",
-    "astuce": null
+    "astuce": "BIOpic = BIOgraphical PICture: a life story on film, from Lincoln to Rocketman."
   },
   {
     "id": "4009eab5-4653-42ec-bbec-f3673ea45f5c",
@@ -240,7 +240,7 @@
       "The crime film": "A catch-all term for any crime story, with no particular era or style."
     },
     "explication": "The term was applied to these films in 1946 by the French critic Nino Frank, who at the Liberation was discovering American films that had gone unreleased in France during the Occupation.\n\nSource: https://fr.wikipedia.org/wiki/Film_noir",
-    "astuce": "NEO- means “new”: neo-noir came later; the 1940s–1950s original is FILM NOIR."
+    "astuce": "NEO- means new: neo-noir came later. The original is film NOIR, French for black."
   },
   {
     "id": "545358b2-40e2-4f76-b497-1b57faed8d95",
@@ -457,7 +457,7 @@
       "1981": "Too late: by then the ceremony had already existed for five years."
     },
     "explication": "The first “Nuit des César” was held on April 3, 1976, at the Palais des Congrès in Paris, a few months before Gabin's death; the Césars took over from the Étoiles de cristal, awarded from 1955 to 1975.\n\nSource: https://fr.wikipedia.org/wiki/César_du_cinéma",
-    "astuce": null
+    "astuce": "The 50th César ceremony was held in 2025: the first, 49 years earlier, in 1976."
   },
   {
     "id": "139db853-652f-4311-be12-2c7f9ae86a38",
@@ -525,7 +525,7 @@
     ],
     "notesParChoix": null,
     "explication": "He drew inspiration from Keith Richards, guitarist of the Rolling Stones, who went on to play Jack Sparrow's father in two films of the saga.\n\nSource: https://fr.wikipedia.org/wiki/Jack_Sparrow",
-    "astuce": null
+    "astuce": "In the saga, Bloom is Will Turner and Rush is Barbossa: Sparrow is Johnny Depp."
   },
   {
     "id": "ba106adb-3b40-473f-aeaa-579335fb4743",
@@ -559,7 +559,7 @@
       "Mark Ruffalo": "Nominated the same year for Poor Things."
     },
     "explication": "He won it thirty-one years after his first nomination, for his performance as Charlie Chaplin (1993), and fifteen years after his nomination for Tropic Thunder.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Downey_Jr.",
-    "astuce": null
+    "astuce": "In Nolan's film, Iron Man plays Oppenheimer's enemy: Robert Downey Jr. as Lewis Strauss."
   },
   {
     "id": "7ac56fb4-f77d-4d17-a925-431a063eb74b",
@@ -578,7 +578,7 @@
       "Sebastian Stan": "American actor nominated in 2025 for The Apprentice, who did not win."
     },
     "explication": "Twenty-two years separate his two statuettes: in The Pianist, he played the Polish Jewish musician Władysław Szpilman; in The Brutalist, a Hungarian Jewish architect, a fictional character, who flees postwar Europe for the United States.\n\nSource: https://fr.wikipedia.org/wiki/Adrien_Brody",
-    "astuce": null
+    "astuce": "In 2003, Adrien Brody celebrated that first Oscar by kissing a surprised Halle Berry on stage."
   },
   {
     "id": "2bbf2cab-6569-4b9e-890d-1bec47d21c1a",
@@ -646,7 +646,7 @@
     ],
     "notesParChoix": null,
     "explication": "For his makeup test, he had stuffed cotton in his cheeks; during the shoot, a dental appliance made by makeup artist Dick Smith gave him his jowls.\n\nSource: https://fr.wikipedia.org/wiki/Marlon_Brando",
-    "astuce": null
+    "astuce": "De Niro plays young Vito in Part II; BRANDO is the old Godfather, and refused the Oscar for it."
   },
   {
     "id": "faf5bc93-a6b9-400d-b4bd-8f72c5304e19",
@@ -733,7 +733,7 @@
     ],
     "notesParChoix": null,
     "explication": "A Shakespearean actor by training, he was nominated for the Oscar for Best Supporting Actor for his first Gandalf; in the X-Men films, his friend Patrick Stewart played opposite him.\n\nSource: https://fr.wikipedia.org/wiki/Ian_McKellen",
-    "astuce": null
+    "astuce": "Patrick Stewart is Professor X; Magneto, the chess rival, is Ian McKellen."
   },
   {
     "id": "7461d937-2292-48e1-b5d9-ca181f728545",
@@ -805,7 +805,7 @@
       "Selton Mello": "Brazilian actor and director, never nominated for the Oscar for Best Actor."
     },
     "explication": "Kleber Mendonça Filho's film (O Agente Secreto) received four nominations in all, including Best Picture; the Oscar for Best Actor ultimately went to Michael B. Jordan, for Sinners.\n\nSource: https://fr.wikipedia.org/wiki/98e_c%C3%A9r%C3%A9monie_des_Oscars",
-    "astuce": null
+    "astuce": "Narcos fans know the face: Brazilian actor Wagner Moura played Pablo Escobar."
   },
   {
     "id": "c3157d93-a5ab-4962-b6a4-1a9f3d944685",
@@ -879,7 +879,7 @@
       "Jean Gabin": "He played opposite Louis de Funès in La Traversée de Paris and Le Tatoué (1968), not in the Fantômas films."
     },
     "explication": "Released in 1964, two months after Le Gendarme de Saint-Tropez, Fantômas extended Louis de Funès's triumph: as Commissioner Juve, he upstaged Jean Marais, who played both Fantômas and Fandor, and he reprised the role in both sequels, up to 1967.\n\nSource: https://fr.wikipedia.org/wiki/Louis_de_Fun%C3%A8s",
-    "astuce": null
+    "astuce": "Bourvil the naive, Gabin the patriarch, Fernandel the South: authority losing it is de Funès."
   },
   {
     "id": "880a8c2a-57fe-4b6f-ab81-001cd0c2c73a",
@@ -898,6 +898,6 @@
       "Jean-Hugues Anglade": "Marco, the heroine's lover in Luc Besson's La Femme Nikita (1990)."
     },
     "explication": "Jean Reno is one of the few French actors to have built a significant Hollywood career while keeping up an active parallel career in French cinema, notably with Luc Besson.\n\nSource: https://fr.wikipedia.org/wiki/Jean_Reno",
-    "astuce": null
+    "astuce": "The Big Blue, La Femme Nikita, then Léon: Reno is Besson's go-to actor."
   }
 ]

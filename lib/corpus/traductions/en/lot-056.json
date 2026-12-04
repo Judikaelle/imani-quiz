@@ -69,7 +69,7 @@
       "Fluid intelligence": "A notion of Raymond Cattell's (1943), which he contrasts with crystallized intelligence."
     },
     "explication": "Practical, or contextual, intelligence makes it possible to adapt to one's environment, or to change it: a resourcefulness that IQ tests, centered on analytical intelligence, don't measure.\n\nSource: https://fr.wikipedia.org/wiki/Théorie_triarchique_de_l'intelligence",
-    "astuce": null
+    "astuce": "Emotional is Goleman's, fluid is Cattell's; Sternberg's third kind is the down-to-earth one."
   },
   {
     "id": "14deb24e-83cb-4aec-ba73-9521199c1aa1",
@@ -99,7 +99,7 @@
     ],
     "notesParChoix": null,
     "explication": "A correlation can come from causation, reverse causation, a third common cause, or mere chance — on its own, it is never enough to prove a cause-and-effect link.\n\nSource: https://fr.wikipedia.org/wiki/Corrélation_n'implique_pas_causalité",
-    "astuce": "Stork effect: nests and births go together, yet neither causes the other — no stork brings babies."
+    "astuce": "The stork effect: more nests, more births, and yet the storks have nothing to do with it."
   },
   {
     "id": "f1deef01-3129-4baf-93b3-36af9cdb7062",
@@ -171,7 +171,7 @@
       "Strategy, Objective, Capacity": "Decoy with the right initials: the S is selecting one's priorities, not a strategy."
     },
     "explication": "This model describes how people keep adapting in old age despite shrinking resources: they choose their priorities, focus their strengths on them, and compensate by other means for what declines.\n\nSource: https://en.wikipedia.org/wiki/Paul_Baltes",
-    "astuce": null
+    "astuce": "Old Rubinstein played fewer pieces, practiced them more, slowed before fast runs: S, O, C."
   },
   {
     "id": "288f1bf5-6407-4551-ab9d-a06e87c8570a",
@@ -205,7 +205,7 @@
     ],
     "notesParChoix": null,
     "explication": "This bias, widely studied in cognitive psychology, partly explains why it is so hard to change someone's mind with facts that contradict their established opinions.\n\nSource: https://fr.wikipedia.org/wiki/Biais_de_confirmation",
-    "astuce": null
+    "astuce": "You go looking for whatever CONFIRMS what you already believe, and file the rest away."
   },
   {
     "id": "d1cbf21f-1ee8-455b-999e-100649c49dee",
@@ -224,7 +224,7 @@
       "Anchoring bias": "Nothing to do with repeating a statement."
     },
     "explication": "Repetition makes a statement easier to process, and that ease passes for a sign of truth: the effect works even on people who know the right answer.\n\nSource: https://fr.wikipedia.org/wiki/Effet_de_v%C3%A9rit%C3%A9_illusoire",
-    "astuce": null
+    "astuce": "Mere exposure: you LIKE what you see again. Illusory truth: you BELIEVE what you hear again."
   },
   {
     "id": "a4bf0be3-c95a-4046-8d8e-a0747def2ee2",
@@ -282,7 +282,7 @@
       "Transference": "The redirection onto another person — the analyst, in treatment — of feelings once felt toward the first loved figures, most often the parents."
     },
     "explication": "Coined by Jacques Lacan from Freud's Verwerfung (“rejection”), foreclosure is opposed to neurotic repression: a signifier — the Name-of-the-Father — never took effect for the subject, rather than being set aside after the fact.\n\nSource: https://fr.wikipedia.org/wiki/Forclusion_(psychanalyse)",
-    "astuce": "Foreclosure, from Old French forclore, “to shut out”: psychosis shuts out the Name-of-the-Father."
+    "astuce": "FORECLOSURE comes from Old French forclore, \"to shut out\": the signifier is never let in."
   },
   {
     "id": "1f64d3c5-28b6-472f-99bd-9bddd637d8ef",
@@ -335,7 +335,7 @@
       "Edward Sapir": "American linguist and anthropologist behind the Sapir–Whorf hypothesis, according to which language shapes how we perceive the world: a relativism, not an innate universal grammar."
     },
     "explication": "With Syntactic Structures (1957), he founded generative grammar; in his view, children are born with a “universal grammar” common to all languages. He also became known as an engaged intellectual, a critic of American foreign policy.\n\nSource: https://fr.wikipedia.org/wiki/Noam_Chomsky",
-    "astuce": null
+    "astuce": "\"Colorless green ideas sleep furiously\": grammatical yet absurd, a sentence by Chomsky."
   },
   {
     "id": "872a0009-8fc2-48f2-a4ec-132b7008e197",
@@ -354,7 +354,7 @@
       "Jacques Lacan": "French psychiatrist and psychoanalyst born in 1901, who called for a “return to Freud” long after psychoanalysis was born."
     },
     "explication": "A neurologist by training, Freud developed psychoanalysis in Vienna in the late 19th century, relying notably on the interpretation of dreams and the method of free association to explore his patients' unconscious.\n\nSource: https://fr.wikipedia.org/wiki/Sigmund_Freud",
-    "astuce": null
+    "astuce": "Jung and Adler were the disciples, Lacan the French rereader: Freud came first of the four."
   },
   {
     "id": "b22f1c7b-add8-47c0-93c1-eeff19f94440",
@@ -441,7 +441,7 @@
     ],
     "notesParChoix": null,
     "explication": "Starting from injections of ovarian extracts in rats, Hans Selye found that the most diverse insults (cold, injuries, poisonings) caused the same lesions; in 1936, in the journal Nature, he described this “general adaptation syndrome” in three phases (alarm, resistance, exhaustion), founding modern stress research. The “fight-or-flight” response, for its part, was described by Walter Cannon.\n\nSource: https://fr.wikipedia.org/wiki/Hans_Selye",
-    "astuce": null
+    "astuce": "Selye borrowed \"stress\", the strain on a material, from physics and applied it to the body."
   },
   {
     "id": "e91b31ac-0434-493d-af36-33a56dc21c41",
@@ -458,7 +458,7 @@
       "The Paris Métro map": "Beck did draw at least two versions of it, but uncommissioned, and they went nowhere."
     },
     "explication": "Beck drew it in his spare time, without a commission. Skeptical at first, London Transport trialed it in a small leaflet: the public took to it at once, and its principle is still in use.\n\nSource: https://fr.wikipedia.org/wiki/Plan_du_m%C3%A9tro_de_Londres",
-    "astuce": null
+    "astuce": "Mind the gap... between map and city: Beck's Tube is nothing but straight lines and 45° angles."
   },
   {
     "id": "244a9de4-99bf-4c0c-b639-dd2768dcf661",
@@ -477,7 +477,7 @@
       "The Yerkes–Dodson law": "Published in 1908, it links performance to level of arousal, not to reinforcement."
     },
     "explication": "Formulated by psychologist David Premack in the late 1950s, it makes reinforcement a relative notion: an activity can only reinforce another that is less probable than itself. It's also called “Grandma's rule”: finish your vegetables, and you'll get ice cream.\n\nSource: https://en.wikipedia.org/wiki/Premack's_principle",
-    "astuce": null
+    "astuce": "PREmack: the PREferred activity rewards the one you keep putting off."
   },
   {
     "id": "2dc27d3a-a010-4ea6-bec6-59e6b582e10a",
@@ -534,7 +534,7 @@
       "Carl Rogers": "Founder of the person-centered, nondirective approach, which doesn't target automatic thoughts."
     },
     "explication": "Aaron Beck (1921–2021), an American psychiatrist first trained in psychoanalysis, founded cognitive therapy after observing that depressed patients suffered from biased automatic thoughts, which targeted therapeutic work could change.\n\nSource: https://fr.wikipedia.org/wiki/Aaron_Beck",
-    "astuce": null
+    "astuce": "The BDI, the depression scale filled in everywhere, is the Beck Depression Inventory."
   },
   {
     "id": "bbb6bbe0-ee3d-40ef-be92-927868f7dc78",
@@ -553,7 +553,7 @@
       "Erich Fromm": "German-American humanist psychoanalyst, author of Escape from Freedom."
     },
     "explication": "Viktor Frankl (1905–1997), a Viennese psychiatrist, developed logotherapy before the war. Deported in 1942 to Theresienstadt, then to Auschwitz and the Kaufering camp, he was liberated on April 27, 1945, and recounted those years in Man's Search for Meaning.\n\nSource: https://fr.wikipedia.org/wiki/Viktor_Frankl",
-    "astuce": null
+    "astuce": "Freud founded Vienna's first school, Adler the second; the third, of meaning, is Frankl's."
   },
   {
     "id": "3d9a88af-e382-4566-8a5f-63a021161ab2",
@@ -621,7 +621,7 @@
     ],
     "notesParChoix": null,
     "explication": "The test consists of discreetly marking the face of a sleeping subject, then watching whether it touches the mark on seeing itself in a mirror. Only a few species pass it, including great apes, dolphins and magpies; human children manage it at around 18 months.\n\nSource: https://fr.wikipedia.org/wiki/Test_du_miroir",
-    "astuce": null
+    "astuce": "Not George Gallup of the opinion polls: Gordon Gallup polled chimpanzees with a mirror."
   },
   {
     "id": "88beffba-f11c-46ee-a665-3190efe69985",
@@ -640,7 +640,7 @@
       "Muzafer Sherif": "Studied conflict between groups (the “Robbers Cave” experiment), not leadership styles."
     },
     "explication": "With his students Ronald Lippitt and Ralph White, Lewin in 1939 assigned groups of children building model airplanes to directive, participative or laissez-faire leaders: the style influenced both the work produced and satisfaction. He is also credited with the formula B = f(P, E): behavior depends on the person and their environment.\n\nSource: https://fr.wikipedia.org/wiki/Kurt_Lewin",
-    "astuce": null
+    "astuce": "The very phrase \"group dynamics\" comes from Lewin, its founding father."
   },
   {
     "id": "c1d22259-50ae-4491-b87d-a2aafb834c4d",
@@ -674,7 +674,7 @@
       "Julian Rotter": "American psychologist behind the concept of locus of control, unrelated to the PEN model."
     },
     "explication": "Born in Berlin in 1916 and exiled to England in the 1930s, Eysenck formalized this three-dimensional model at the Institute of Psychiatry in London.\n\nSource: https://fr.wikipedia.org/wiki/Hans_Eysenck",
-    "astuce": null
+    "astuce": "Cattell counted 16 factors, Eysenck just three: the letters P, E and N."
   },
   {
     "id": "8007ab6d-44d5-41d6-a4b1-0109c588dd68",
@@ -712,7 +712,7 @@
       "Wolfgang Köhler": "Theorized, on the contrary, sudden learning through insight in chimpanzees, as opposed to trial and error."
     },
     "explication": "Thorndike drew from them the material for his 1898 thesis, Animal Intelligence: trial after trial, his cats got out of the cage faster and faster. He formulated the law in 1911.\n\nSource: https://fr.wikipedia.org/wiki/Edward_Thorndike",
-    "astuce": null
+    "astuce": "Cats in Thorndike's box; rats and pigeons in Skinner's."
   },
   {
     "id": "a59b0923-2947-49db-bd25-86c9dc14bcee",
@@ -731,7 +731,7 @@
       "Solomon Asch": "Warsaw-born American psychologist, known for his conformity experiment in the early 1950s."
     },
     "explication": "Briton Peter Wason would present, for example, the cards D, K, 5 and 7, with the rule “if a card has a D on one side, it has a 5 on the other.” The D and the 7 must be turned over: a D behind the 7 would contradict the rule. Most people turn over the D and the 5, which cannot contradict it.\n\nSource: https://fr.wikipedia.org/wiki/T%C3%A2che_de_s%C3%A9lection_de_Wason",
-    "astuce": null
+    "astuce": "The 2-4-6 number game (1960) is Wason's too: both puzzles hunt down confirmation bias."
   },
   {
     "id": "870c2af0-744c-44fa-baad-2bd7bc8fc1f9",
@@ -750,7 +750,7 @@
       "Jean Piaget": "Theorist of the stages of cognitive development, unrelated to delayed self-control."
     },
     "explication": "Walter Mischel (1930–2018), born in Vienna, ran his delay-of-gratification experiments at Stanford from the late 1960s; the 1972 one gave the test its name: left alone with a treat, children could eat it right away or wait to receive two. Follow-ups published in 1988 and 1990 showed a correlation between childhood patience and later success, which larger replications have since considerably qualified.\n\nSource: https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment",
-    "astuce": null
+    "astuce": "Two child studies at Stanford: the Bobo doll for Bandura, the marshmallow for Mischel."
   },
   {
     "id": "967e6982-3d3b-4678-a213-315c0c832df8",
@@ -788,7 +788,7 @@
       "Henri Wallon": "French psychologist, Vygotsky's contemporary, who stressed the role of emotions in development."
     },
     "explication": "Lev Vygotsky (1896–1934), a Soviet psychologist, theorized the zone of proximal development: the space between the tasks a child carries out alone and those the child manages with help from someone more competent — the foundation of social constructivist teaching.\n\nSource: https://fr.wikipedia.org/wiki/Lev_Vygotski",
-    "astuce": null
+    "astuce": "Piaget sees the child exploring alone, Vygotsky the child being helped: the zone is Vygotsky's."
   },
   {
     "id": "feea1091-b7e9-411c-9afe-796494d347d0",
@@ -819,7 +819,7 @@
     ],
     "notesParChoix": null,
     "explication": "In his first experiments, the best known, 62.5% of participants went all the way to the maximum 450-volt shock despite the victim's simulated complaints; other variants yielded much lower rates.\n\nSource: https://fr.wikipedia.org/wiki/Stanley_Milgram",
-    "astuce": null
+    "astuce": "Asch had the lines, Zimbardo the prison: the electric shocks are Milgram's."
   },
   {
     "id": "efa36114-0d8b-4e26-b3a8-d7e32e8621fe",
@@ -853,7 +853,7 @@
       "John B. Watson": "Historical founder of behaviorism, behind the Little Albert experiment, predating cognitive therapies."
     },
     "explication": "Albert Ellis (1913–2007) abandoned psychoanalysis around 1955 and formalized his “rational therapy” in 1957, later renamed rational emotive therapy, then REBT (Rational Emotive Behavior Therapy). It rests on the idea that it is not events but irrational beliefs about them that generate psychological suffering. This is the ABC model: the event (A) causes suffering only through the belief (B), which determines the consequence (C).\n\nSource: https://fr.wikipedia.org/wiki/Albert_Ellis",
-    "astuce": null
+    "astuce": "Ellis targets irrational beliefs, Beck automatic thoughts: two founders of CBT."
   },
   {
     "id": "ca1a27a5-3b05-41a7-964f-a2a65dfc7eea",

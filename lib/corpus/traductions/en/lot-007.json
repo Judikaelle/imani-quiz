@@ -393,7 +393,7 @@
     "choix": ["The autonomic nervous system", "The central nervous system", "The somatic nervous system", "The sensory peripheral nervous system"],
     "notesParChoix": null,
     "explication": "Also called the vegetative nervous system, it controls the smooth muscles of the organs and blood vessels, the heart muscle and most exocrine glands, digestive and sweat glands alike.\n\nSource: https://fr.wikipedia.org/wiki/Syst%C3%A8me_nerveux_autonome",
-    "astuce": "AUTONOMIC, as in autonomous: it runs on its own — heart rate, digestion, on autopilot."
+    "astuce": "AUTOnomic: it runs on its own without you thinking about it, heart and gut on autopilot."
   },
   {
     "id": "48819235-0d2e-483c-b81f-9085e6dbdec0",
@@ -571,7 +571,7 @@
       "Synovial membrane": "A serous membrane lining the inside of the joint capsule: it connects nothing."
     },
     "explication": "Unlike the ligament, which links one bone to another, the tendon transmits the muscle's pulling force to the bone it moves.\n\nSource: https://fr.wikipedia.org/wiki/Tendon",
-    "astuce": "LIGaments (Latin ligare, “to bind”) bind bone to bone; taut TENDONS tie muscle to bone."
+    "astuce": "A LIGAMENT ties bone to bone (Latin ligare, to tie); a TENDON ties muscle to bone."
   },
   {
     "id": "3b9b134a-9bde-402c-9991-b5e740ee0121",
@@ -637,6 +637,6 @@
       "Lichenology": "The branch of mycology devoted to lichens, partnerships between a fungus and an alga or a cyanobacterium: it studies only some fungi."
     },
     "explication": "Long attached to botany, fungi actually form a kingdom of their own, genetically closer to animals than to plants.\n\nSource: https://fr.wikipedia.org/wiki/Mycologie",
-    "astuce": "MYCOlogy, like MYCOsis, a fungal infection: both come from Greek mukês, “fungus.”"
+    "astuce": "MYCOlogy, like MYCOsis, a fungal infection: from Greek mykes, \"fungus.\""
   }
 ]
