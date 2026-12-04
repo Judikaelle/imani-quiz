@@ -6,8 +6,8 @@
  * les doigts. Un journal en base annoncerait des nouveautés pas encore
  * livrées, ou tairait celles qui le sont.
  *
- * Tout y figure, outillage compris — le Banc d'essai, l'intégration continue,
- * une requête allégée. Ce n'était pas le cas : les refontes internes en étaient
+ * Tout y figure, outillage compris — un garde du hook d'avant poussée, un
+ * script de déploiement, une requête allégée. Ce n'était pas le cas : les refontes internes en étaient
  * exclues, au motif qu'elles comptent pour le projet et rien pour la partie en
  * cours. C'est vrai pour un joueur ; ça ne l'est pas pour les deux personnes
  * qui poussent ici, à deux fuseaux d'écart, et qui lisent ce journal pour
@@ -153,6 +153,10 @@ export const CHANGELOG: Release[] = [
       {
         kind: "ajout",
         text: "**On joue en anglais**&nbsp;: une partie ouverte depuis l’interface en anglais pose ses questions en anglais — énoncé, propositions, explication, notes et astuce. Toute la table joue dans la langue de qui ouvre la partie, Entraînement, Multijoueur, Battle Royale et Playoffs compris, et la partie se relit dans cette langue dans l’Historique et «&nbsp;Mes erreurs&nbsp;». Les 134 questions encore à adapter ne sortent qu’en français. Les questions de démonstration sont traduites elles aussi.",
+      },
+      {
+        kind: "changement",
+        text: "**Outillage — les usages du dépôt remis à jour**&nbsp;: AGENTS.md ne se contredit plus sur les parcours qui figent en Firefox (un jeu ouvert à côté, mesuré le 22 novembre, et non la charge), renvoie aux deux commandes de migration qui marchent plutôt qu’à `npm run db:migrate` seul, dit que Hyphe lira la base de questions — il ne la lit pas encore —, et perd les récits d’outils retirés.",
       },
     ],
   },
