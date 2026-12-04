@@ -33,8 +33,8 @@ le jeu. `npm run journal` donne la date du jour et le numéro à ouvrir — le
 dernier chiffre pour une journée de corrections, le deuxième pour un écran ou
 une mécanique. Reporter la même version dans `package.json`.
 
-**Tout y figure, outillage compris** — le Banc d'essai, l'intégration
-continue, une requête allégée. Ce n'était pas le cas : les refontes internes en
+**Tout y figure, outillage compris** — un garde du hook d'avant poussée, un
+script de déploiement, une requête allégée. Ce n'était pas le cas : les refontes internes en
 étaient exclues, au motif qu'elles comptent pour le projet et rien pour la
 partie en cours. C'est vrai pour un joueur ; ça ne l'est pas pour nous deux,
 qui travaillons à deux fuseaux d'écart et qui lisons ce journal pour savoir ce
@@ -47,9 +47,9 @@ mieux vaut y mettre trop que d'avoir à reconstituer une semaine de mémoire.
 ## Les migrations sont manuelles
 
 **Rien ne migre au déploiement.** Modifier [`lib/db/schema.ts`](lib/db/schema.ts),
-`npm run db:generate`, committer la migration produite, puis `npm run db:migrate`
-sur la base visée **avant** de pousser — sinon le code déployé lit des colonnes
-qui n'existent pas.
+`npm run db:generate`, committer la migration produite, puis migrer la base visée
+avec l'une des deux commandes ci-dessous **avant** de pousser — sinon le code
+déployé lit des colonnes qui n'existent pas.
 
 **« La base visée » se choisit par le fichier d'environnement, et rien ne le
 dit sur la ligne de commande.** `npm run db:migrate` n'en charge aucun : sans
@@ -82,7 +82,7 @@ rien d'autre ne l'avait dit.
 
 Ajouter une table ou une colonne facultative est sans danger. **Supprimer,
 renommer ou réécrire une colonne demande l'accord explicite de Pierre** : la
-base de jeu porte l'historique des parties, et la base de questions est lue
+base de jeu porte l'historique des parties, et la base de questions sera lue
 par Hyphe, qui tomberait sur la colonne disparue (`npm run sauvegarde` avant
 toute opération risquée — il sauvegarde les deux bases).
 
@@ -143,7 +143,7 @@ npm run questions:ajouter -- lib/corpus/nouvelles/<lot>.json --ecrire
 Une question entre « vérifiée », dans la fiche de son thème, et une question
 déjà là — même identifiant ou même énoncé — est laissée.
 
-**La base des parcours se migre toute seule, et c'est récent.** Elle est
+**La base des parcours se migre toute seule.** Elle est
 jetable, donc personne ne pense à elle : on change le schéma, on lance les
 parcours, et un serveur fraîchement construit interroge une colonne qui
 n'existe pas. Rien ne le dit — chaque parcours attend son écran deux minutes
@@ -276,12 +276,8 @@ Statistiques lisent encore —, son code et ses écrans sont partis. Ce qui
 passait par un duel pour vérifier autre chose joue désormais une partie
 contre un bot (`partieContreUnBot`, `e2e/parcours.ts`).
 
-**Le Banc d'essai est retiré, lui aussi.** Il n'était plus éprouvé depuis le
-4 octobre 2026, et ne servait plus guère ; le 27 novembre 2026, Pierre a
-retiré l'onglet « Régler » du debug, et avec lui le Banc et le projecteur du
-duel, qui ne vivait plus que pour lui. Les réglages du reveal enregistrés
-restent, et le jeu les lit toujours ; c'est l'outil pour les changer qui est
-parti.
+**Le Banc d'essai est retiré, lui aussi** (27 novembre 2026). Les réglages du
+reveal enregistrés restent, et le jeu les lit toujours.
 
 **Mesurer avant de couper.** Le journal d'une poussée porte la durée de chaque
 parcours : c'est en les additionnant par fichier qu'on a vu que le duel pesait
@@ -310,23 +306,15 @@ travailleurs ; monter plus haut la rend capricieuse. Le son se coupe aux
 trois niveaux (argument Chromium, préférence Firefox en **chaîne**, réglage
 de l'application) : aucun ne suffit seul.
 
-**Compter vingt minutes, et non les cinq et demie qu'on lisait ici.** Ce
-chiffre datait d'une suite plus courte, et il a tenu dans le document bien
-après avoir cessé d'être vrai — on prévoyait donc cinq minutes et on en
-attendait vingt, ce qui pousse à `--no-verify`. Quatre poussées du 10 novembre
-2026, 130 parcours sur deux moteurs : **15,1 — 20,5 — 17,9 — 18,6 minutes.**
+**Compter vingt minutes** — prévoir moins pousse à `--no-verify`. Quatre
+poussées du 10 novembre 2026, sur deux moteurs : **15,1 — 20,5 — 17,9 —
+18,6 minutes.**
 Le gros morceau est `royale.spec.ts`, 8,4 à 8,9 min en Chromium et 7,0 à
 7,1 min en Firefox à lui seul.
 
-**Et sous cette charge, deux parcours demandent régulièrement une reprise** —
-`solo.spec.ts` et `navigation.spec.ts`, en Firefox seulement. L'un d'eux a
-fait refuser une poussée le 10 novembre, en échouant deux fois de suite sur
-`page.goto("/solo")` après le récapitulatif, pendant qu'un déploiement d'un
-autre dépôt tournait sur la même machine. Joué seul, ce même parcours passe
-trois fois sur trois en soixante secondes, là où l'expiration est à deux
-minutes : ce n'est pas le jeu qui est en cause, c'est ce que trois
-travailleurs et deux moteurs se disputent. Relancer marche, et ne règle
-rien.
+**En Firefox, `solo.spec.ts` et `navigation.spec.ts` figent parfois** : la
+page ne finit pas de charger, et le parcours expire. Relancer marche, et ne
+règle rien.
 
 **Le coupable le plus net, mesuré les 21 et 22 novembre 2026 : un jeu
 ouvert à côté.** Douze passages des parcours Solo et debug en Firefox à
