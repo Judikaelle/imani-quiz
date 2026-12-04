@@ -115,5 +115,5 @@ export async function testerLAlerteAction(): Promise<boolean> {
   if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
   const webhook = process.env.ALERTE_DISCORD_WEBHOOK;
   if (!webhook) return false;
-  return envoyerSurDiscord(webhook, `✅ **Imani Quizz ${VERSION}** — essai de l'alerte depuis Debug › Surveillance. Les pannes du serveur arriveront ici.`);
+  return envoyerSurDiscord(webhook, `✅ **Imani Quiz ${VERSION}** — essai de l'alerte depuis Debug › Surveillance. Les pannes du serveur arriveront ici.`);
 }

@@ -34,7 +34,7 @@ export const fr = {
     aide: "La langue de l'interface. Les questions restent en français pour l'instant.",
   },
   meta: {
-    titre: "Imani Quizz",
+    titre: "Imani Quiz",
     description: "Quiz à plusieurs, en temps réel",
   },
   connexion: {
@@ -127,7 +127,7 @@ export const fr = {
       salleRoyale: "Partie de Battle Royale",
       seanceSolo: "Séance d'entraînement",
       bilan: "Bilan de la séance",
-      ailleurs: "Imani Quizz",
+      ailleurs: "Imani Quiz",
     },
     destinations: {
       menu: "Menu",
@@ -188,7 +188,7 @@ export const fr = {
       "Quelque chose n'a pas tenu de notre côté. L'incident est remonté ; rien de ce que tu as joué n'est perdu.",
     reessayer: "Réessayer",
     reference: "réf.",
-    demarrage: "Imani Quizz n'a pas pu démarrer",
+    demarrage: "Imani Quiz n'a pas pu démarrer",
     incidentRemonte: "L'incident est remonté. Un rechargement suffit le plus souvent.",
     recharger: "Recharger",
     introuvable: "Cette adresse ne mène nulle part. Elle a peut-être existé, ou t'est fermée.",

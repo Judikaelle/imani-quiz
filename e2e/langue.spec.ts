@@ -90,7 +90,7 @@ test("la connexion et le menu se lisent en anglais", async ({ browser }, info) =
     await expect(menu.getByRole("link", { name: new RegExp(nom) })).toBeVisible();
   }
   await expect(page.getByText("Welcome, Testeuse")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Imani Quizz" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Imani Quiz" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Mute" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Go to the main menu" })).toBeVisible();
   // Animations finies : une capture prise en route montre deux écrans superposés.

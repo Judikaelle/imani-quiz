@@ -515,7 +515,7 @@ function rendreLaScene(scene: HTMLElement): void {
 
 /** Les marques de la scène : des noms propres, qui ne se traduisent pas. */
 const MARQUE_DE_LA_PUB = "Imani Cola";
-const MARQUE_DU_JEU = "Imani Quizz";
+const MARQUE_DU_JEU = "Imani Quiz";
 
 /** Lequel des slogans de la publicité : le même chez tout le monde, tiré de la question. */
 const sloganDe = (questionId: string) => [...questionId].reduce((s, c) => s + c.charCodeAt(0), 0) % 4;

@@ -30,7 +30,7 @@ export function doitAlerter(cle: string, maintenant: number, vues: Map<string, n
 
 export function contenuDeLAlerte(erreur: ErreurAEnregistrer, version: string): string {
   const lignes = [
-    `🚨 **Imani Quizz ${version}** — panne du serveur`,
+    `🚨 **Imani Quiz ${version}** — panne du serveur`,
     `**Où :** ${erreur.ou.slice(0, 200)}`,
     `**Quoi :** ${erreur.message.slice(0, 1_200)}`,
     erreur.digest ? `**Réf. :** ${erreur.digest.slice(0, 60)}` : null,
