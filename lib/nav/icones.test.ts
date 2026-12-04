@@ -63,3 +63,10 @@ describe("les relevés des parties", () => {
     }
   });
 });
+
+describe("la route de santé", () => {
+  it("se laisse interroger sans session, et elle seule", () => {
+    assert.equal(motif.test("/api/sante"), false, "/api/sante passe par le proxy");
+    assert.equal(motif.test("/api/musique"), true, "l'exception a ouvert les autres routes");
+  });
+});

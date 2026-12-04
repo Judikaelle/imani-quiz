@@ -9,6 +9,8 @@ import { peutDebugger } from "@/lib/debug/acces";
 import { leverSignalement, retoucherQuestion, verifierALaMain } from "@/lib/debug/retouche";
 import { lireSaisie, type ResultatRetouche } from "@/lib/debug/retouche-regles";
 import { viderErreurs } from "@/lib/erreurs/journal";
+import { VERSION } from "@/lib/changelog";
+import { envoyerSurDiscord } from "@/lib/surveillance/alerte";
 import { creerSeanceSurQuestions } from "@/lib/solo/queries";
 
 /**
@@ -105,4 +107,13 @@ export async function trancherAstuceAction(
   const resultat = await trancher(username!, lot, questionId, decision, correction);
   if (resultat.ok) revalidatePath("/debug");
   return resultat;
+}
+
+/** Debug › Surveillance : envoie un message d'essai sur le salon Discord des alertes. Rend vrai si Discord l'a accepté. */
+export async function testerLAlerteAction(): Promise<boolean> {
+  const username = await getSessionUsername();
+  if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
+  const webhook = process.env.ALERTE_DISCORD_WEBHOOK;
+  if (!webhook) return false;
+  return envoyerSurDiscord(webhook, `✅ **Imani Quizz ${VERSION}** — essai de l'alerte depuis Debug › Surveillance. Les pannes du serveur arriveront ici.`);
 }

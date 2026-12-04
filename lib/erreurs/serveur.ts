@@ -1,5 +1,7 @@
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
 import { enregistrerErreur, type ErreurAEnregistrer, PREFIXE_SERVEUR } from "@/lib/erreurs/journal";
+import { VERSION } from "@/lib/changelog";
+import { alerterDiscord } from "@/lib/surveillance/alerte";
 
 /**
  * Les pannes du serveur, consignées dans le journal du jeu.
@@ -130,5 +132,7 @@ export async function consignerErreurDuServeur(
   const ligne = erreurDuServeur(erreur, requete, contexte, dejaVues, Date.now());
   // enregistrerErreur ne lève pas : si c'est la base qui a lâché, le journal
   // de l'hébergeur garde la ligne que Next y a déjà écrite.
-  if (ligne) await enregistrerErreur(ligne);
+  if (!ligne) return;
+  // L'alerte part même si la base ne répond plus — c'est souvent elle, la panne.
+  await Promise.all([enregistrerErreur(ligne), alerterDiscord(ligne, `${ligne.ou}|${ligne.message.slice(0, 200)}`, VERSION)]);
 }

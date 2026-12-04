@@ -46,6 +46,9 @@ export const config = {
     // par ici, chacun comptait deux invocations chez Vercel au lieu d'une
     // (mesure du 2 décembre 2026). Ces routes vérifient la session elles-mêmes
     // et répondent 401 sans elle — lib/nav/icones.test.ts y veille.
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|api/parcours/copie|api/multi/|api/royale/).*)",
+    //
+    // Et /api/sante, qu'un service de surveillance externe interroge sans
+    // session : elle ne dit que la version et si les bases répondent.
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|api/parcours/copie|api/multi/|api/royale/|api/sante).*)",
   ],
 };
