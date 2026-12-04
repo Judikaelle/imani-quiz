@@ -1,0 +1,817 @@
+[
+ {
+  "id": "a8bebff2-3bd0-46cb-934d-8b351c899a30",
+  "statut": "traduite",
+  "enonce": "Monaco is the capital of which country?",
+  "reponse": "Monaco",
+  "choix": [
+   "Monaco",
+   "Andorra",
+   "Liechtenstein",
+   "San Marino"
+  ],
+  "notesParChoix": null,
+  "explication": "Monaco is the capital of Monaco (Europe).\n\nSource: https://www.wikidata.org/wiki/Q235#inverse",
+  "astuce": "Monaco is a city-state: the city is the country, there's nothing else to name."
+ },
+ {
+  "id": "4091f84c-1ddd-418f-81de-299c8578e3f4",
+  "statut": "traduite",
+  "enonce": "Montevideo is the capital of which country?",
+  "reponse": "Uruguay",
+  "choix": [
+   "Uruguay",
+   "Argentina",
+   "Chile",
+   "Paraguay"
+  ],
+  "notesParChoix": null,
+  "explication": "Montevideo, the capital of Uruguay, spreads along the northern shore of the Río de la Plata, the estuary whose other shore is home to Buenos Aires. Founded by the Spanish in the 1720s, it is home to more than a third of the country's population. Its name supposedly comes, legend has it, from the cry of a Portuguese sailor spotting the hill overlooking the bay: “Monte vide eu,” “I saw a mountain.”\n\nSource: https://www.wikidata.org/wiki/Q77#inverse",
+  "astuce": "The first World Cup, in 1930, was played in Montevideo: Uruguay hosted it and won it."
+ },
+ {
+  "id": "bdc695a9-f04a-4b81-a5ac-60868b509bf3",
+  "statut": "traduite",
+  "enonce": "Moscow is the capital of which country?",
+  "reponse": "Russia",
+  "choix": [
+   "Russia",
+   "Belarus",
+   "Kazakhstan",
+   "Ukraine"
+  ],
+  "notesParChoix": null,
+  "explication": "Moscow is the capital of Russia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q159#inverse",
+  "astuce": "Moscow, on the Moskva, the river that gives the city its name: Russia."
+ },
+ {
+  "id": "b971bcaf-ec17-482c-9db5-65dff51cac29",
+  "statut": "traduite",
+  "enonce": "N'Djamena is the capital of which country?",
+  "reponse": "Chad",
+  "choix": [
+   "Chad",
+   "Cameroon",
+   "Niger",
+   "Sudan"
+  ],
+  "notesParChoix": null,
+  "explication": "Founded in 1900 by the French under the name Fort-Lamy, in honor of Commandant Lamy, killed that same year at the Battle of Kousséri, the city took the name N'Djamena in 1973. It lies at the confluence of the Chari and the Logone, facing the Cameroonian town of Kousséri on the opposite bank.\n\nSource: https://www.wikidata.org/wiki/Q657#inverse",
+  "astuce": "N'Djamena lies on the Chari, the river that feeds Lake CHAD, the lake that named the country."
+ },
+ {
+  "id": "70abe643-1cf7-475c-ad06-22b0f2eb7576",
+  "statut": "traduite",
+  "enonce": "Nairobi is the capital of which country?",
+  "reponse": "Kenya",
+  "choix": [
+   "Kenya",
+   "Uganda",
+   "Tanzania",
+   "Ethiopia"
+  ],
+  "notesParChoix": null,
+  "explication": "Nairobi is the capital of Kenya (Africa).\n\nSource: https://www.wikidata.org/wiki/Q114#inverse",
+  "astuce": "Nairobi: Kenya, which straddles the equator and takes its name from its mountain, Mount Kenya."
+ },
+ {
+  "id": "f5e8af91-1b71-45d2-98a8-b70baf8736eb",
+  "statut": "traduite",
+  "enonce": "Naypyidaw is the capital of which country?",
+  "reponse": "Myanmar",
+  "choix": [
+   "Myanmar",
+   "Bangladesh",
+   "Laos",
+   "Thailand"
+  ],
+  "notesParChoix": null,
+  "explication": "Naypyidaw is the capital of Myanmar (Asia).\n\nSource: https://www.wikidata.org/wiki/Q836#inverse",
+  "astuce": "Naypyidaw was built from scratch and proclaimed capital in 2005, replacing Yangon: Myanmar."
+ },
+ {
+  "id": "b4d86659-b752-4f30-8cc4-058cda8e5a43",
+  "statut": "traduite",
+  "enonce": "New Delhi is the capital of which country?",
+  "reponse": "India",
+  "choix": [
+   "India",
+   "Bangladesh",
+   "Nepal",
+   "Pakistan"
+  ],
+  "notesParChoix": null,
+  "explication": "New Delhi is the capital of India (Asia).\n\nSource: https://www.wikidata.org/wiki/Q668#inverse",
+  "astuce": "New Delhi is the district the British built inside Delhi: India's capital is the new city."
+ },
+ {
+  "id": "7a3d283d-b4a8-4d38-9b5e-1acc5bb2890f",
+  "statut": "traduite",
+  "enonce": "Niamey is the capital of which country?",
+  "reponse": "Niger",
+  "choix": [
+   "Niger",
+   "Burkina Faso",
+   "Benin",
+   "Mali"
+  ],
+  "notesParChoix": null,
+  "explication": "Niamey was little more than a large village on the river when France moved the capital of its Niger colony there in 1926 from Zinder: too close to British Nigeria, and too far from French ports. The town then had some 3,000 inhabitants; today it has more than a million, and it is by far the largest city in a country largely covered by the Sahara.\n\nSource: https://www.wikidata.org/wiki/Q1032#inverse",
+  "astuce": "Niamey lies on the NIGER River, which named two countries: Niger and, downstream, Nigeria."
+ },
+ {
+  "id": "d9e3d30f-5b46-43e3-84c6-c4b93136883a",
+  "statut": "traduite",
+  "enonce": "Nicosia is the capital of which country?",
+  "reponse": "Cyprus",
+  "choix": [
+   "Cyprus",
+   "Greece",
+   "Lebanon",
+   "Malta"
+  ],
+  "notesParChoix": null,
+  "explication": "In the middle of the island, Nicosia still has its Venetian walls, built from 1567 on: a circle bristling with eleven bastions that forms a star when seen from the sky. Cyprus, a British colony until its independence in 1960, joined the European Union in 2004.\n\nSource: https://www.wikidata.org/wiki/Q229#inverse",
+  "astuce": "Nicosia, Europe's last divided capital: Cyprus has been split in two since 1974."
+ },
+ {
+  "id": "23ec6696-4f19-4681-9845-2450271d4a2b",
+  "statut": "traduite",
+  "enonce": "Nouakchott is the capital of which country?",
+  "reponse": "Mauritania",
+  "choix": [
+   "Mauritania",
+   "Algeria",
+   "Mali",
+   "Senegal"
+  ],
+  "notesParChoix": null,
+  "explication": "Nouakchott was just a small ksar, a fortified village of a few hundred people on the Atlantic coast, when it was chosen as the capital on the eve of independence, proclaimed in 1960; construction of the city began in 1958. Planned for fifteen thousand inhabitants, it now has more than a million: the droughts of the 1970s and 1980s drove many nomadic families there. Sand from the Sahara still creeps into its streets.\n\nSource: https://www.wikidata.org/wiki/Q1025#inverse",
+  "astuce": "Before Nouakchott, built in 1958, Mauritania was governed from Saint-Louis, in Senegal."
+ },
+ {
+  "id": "61f05864-18b3-4c91-9b83-fb70dd7847b6",
+  "statut": "traduite",
+  "enonce": "Oslo is the capital of which country?",
+  "reponse": "Norway",
+  "choix": [
+   "Norway",
+   "Denmark",
+   "Finland",
+   "Sweden"
+  ],
+  "notesParChoix": null,
+  "explication": "Oslo is the capital of Norway (Europe).\n\nSource: https://www.wikidata.org/wiki/Q20#inverse",
+  "astuce": "Oslo was called Christiania for three centuries before taking back its own name in 1925: Norway."
+ },
+ {
+  "id": "25e9bc18-6586-4c8c-aa16-9ea7d3135d67",
+  "statut": "traduite",
+  "enonce": "Ottawa is the capital of which country?",
+  "reponse": "Canada",
+  "choix": [
+   "Canada",
+   "Australia",
+   "United Kingdom",
+   "United States"
+  ],
+  "notesParChoix": null,
+  "explication": "Ottawa is the capital of Canada (North America).\n\nSource: https://www.wikidata.org/wiki/Q16#inverse",
+  "astuce": "Ottawa was picked for being neither Toronto nor Montreal: an English-French compromise. Canada."
+ },
+ {
+  "id": "2f7ed6a2-dd0a-428f-99e8-4315d48a58c4",
+  "statut": "traduite",
+  "enonce": "Ouagadougou is the capital of which country?",
+  "reponse": "Burkina Faso",
+  "choix": [
+   "Burkina Faso",
+   "Benin",
+   "Ivory Coast",
+   "Mali"
+  ],
+  "notesParChoix": null,
+  "explication": "Before becoming the capital of the colony of Upper Volta, Ouagadougou was the capital of the Mossi kingdom, seat of the Mogho Naba, whose court still exists. The country's name, formed from Mooré and Dioula words, means “land of upright people.” Every two years, the city hosts FESPACO, Africa's largest film festival.\n\nSource: https://www.wikidata.org/wiki/Q965#inverse",
+  "astuce": "Ouagadougou's Upper Volta became Burkina Faso in 1984, under Thomas Sankara."
+ },
+ {
+  "id": "98cfe8bc-7fc1-4c9b-9f82-c04a6d8c5464",
+  "statut": "traduite",
+  "enonce": "Ulaanbaatar is the capital of which country?",
+  "reponse": "Mongolia",
+  "choix": [
+   "Mongolia",
+   "Bhutan",
+   "Kazakhstan",
+   "Kyrgyzstan"
+  ],
+  "notesParChoix": null,
+  "explication": "Ulaanbaatar is the capital of Mongolia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q711#inverse",
+  "astuce": "Ulaanbaatar, “the red hero”: Mongolia, home to the coldest capital in the world."
+ },
+ {
+  "id": "75d068f2-0a2f-4467-9b64-d1fe5fc98ce0",
+  "statut": "traduite",
+  "enonce": "Panama City is the capital of which country?",
+  "reponse": "Panama",
+  "choix": [
+   "Panama",
+   "Colombia",
+   "Costa Rica",
+   "United States"
+  ],
+  "notesParChoix": null,
+  "explication": "Panama City is the capital of Panama (North America).\n\nSource: https://www.wikidata.org/wiki/Q804#inverse",
+  "astuce": "Panama: the city and the country share the same name, like Kuwait, Djibouti or Singapore."
+ },
+ {
+  "id": "54d1c983-d686-4593-bdc5-bb3cf47cd4d0",
+  "statut": "traduite",
+  "enonce": "Through which strait, located between Iran and Oman, did more than a quarter of the world's seaborne oil trade pass in 2024?",
+  "reponse": "The Strait of Hormuz",
+  "choix": [
+   "The Strait of Hormuz",
+   "The Bab-el-Mandeb Strait",
+   "The Strait of Malacca",
+   "The Bosporus"
+  ],
+  "notesParChoix": {
+   "The Bab-el-Mandeb Strait": "Another strategic oil chokepoint, between the Red Sea and the Gulf of Aden.",
+   "The Strait of Malacca": "A strategic strait in Southeast Asia, not the one in the Gulf.",
+   "The Bosporus": "Links the Black Sea to the Sea of Marmara, with no connection to the Gulf."
+  },
+  "explication": "The only sea passage between the Persian Gulf and the Gulf of Oman, the Strait of Hormuz is the only way out by sea for the oil of several Gulf countries. In 2026, the war between Iran on one side and the United States and Israel on the other nearly closed it to traffic.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9troit_d%27Ormuz",
+  "astuce": "HOrmuz, Oman, Oil: three O's for the oil strait."
+ },
+ {
+  "id": "371feb30-d032-40dc-8c25-6ad399768f49",
+  "statut": "traduite",
+  "enonce": "Paris is the capital of which country?",
+  "reponse": "France",
+  "choix": [
+   "France",
+   "Belgium",
+   "Italy",
+   "Switzerland"
+  ],
+  "notesParChoix": null,
+  "explication": "Paris is the capital of France (Europe).\n\nSource: https://www.wikidata.org/wiki/Q142#inverse",
+  "astuce": "Paris is named for the Parisii, the Gaulish tribe that settled on the Île de la Cité: France."
+ },
+ {
+  "id": "4050cd0f-3a41-41ef-89eb-076fcc80c580",
+  "statut": "traduite",
+  "enonce": "Phnom Penh is the capital of which country?",
+  "reponse": "Cambodia",
+  "choix": [
+   "Cambodia",
+   "Laos",
+   "Thailand",
+   "Vietnam"
+  ],
+  "notesParChoix": null,
+  "explication": "Phnom Penh is the capital of Cambodia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q424#inverse",
+  "astuce": "Phnom Penh, “Penh's hill,” named for the lady who had a shrine built there: Cambodia."
+ },
+ {
+  "id": "9d37f86b-9c0a-40b4-9ad0-ad3252d712b5",
+  "statut": "traduite",
+  "enonce": "Podgorica is the capital of which country?",
+  "reponse": "Montenegro",
+  "choix": [
+   "Montenegro",
+   "Albania",
+   "Bosnia and Herzegovina",
+   "Serbia"
+  ],
+  "notesParChoix": null,
+  "explication": "Podgorica was called Titograd from 1946 to 1992, in honor of Tito. Almost razed by bombing in World War II, it was rebuilt as a modern city and took the place of Cetinje, the old royal capital, which keeps the title of historic capital. Montenegro split from Serbia by referendum in 2006; it uses the euro without being a member of the European Union.\n\nSource: https://www.wikidata.org/wiki/Q236#inverse",
+  "astuce": "PodGORica and Crna GORa, MONTENEGRO's local name: same root, gora, the mountain."
+ },
+ {
+  "id": "51ea12a7-4bd7-4847-8dff-808bde54d73a",
+  "statut": "traduite",
+  "enonce": "Porto-Novo is the capital of which country?",
+  "reponse": "Benin",
+  "choix": [
+   "Benin",
+   "Burkina Faso",
+   "Niger",
+   "Togo"
+  ],
+  "notesParChoix": null,
+  "explication": "Porto-Novo is the official capital of Benin, in West Africa, on a lagoon near the border with Nigeria. Once the capital of a kingdom, then of the French colony of Dahomey, renamed Benin in 1975, it owes its name, “new port,” to Portuguese traders.\n\nSource: https://www.wikidata.org/wiki/Q962#inverse",
+  "astuce": "Everyone cites Cotonou, the seat of government; Benin's official capital is Porto-Novo."
+ },
+ {
+  "id": "1d565c78-4a2d-4096-bb1d-4146dd5e4c9e",
+  "statut": "traduite",
+  "enonce": "Prague is the capital of which country?",
+  "reponse": "Czech Republic",
+  "choix": [
+   "Czech Republic",
+   "Austria",
+   "Poland",
+   "Slovakia"
+  ],
+  "notesParChoix": null,
+  "explication": "Prague is the capital of the Czech Republic (Europe).\n\nSource: https://www.wikidata.org/wiki/Q213#inverse",
+  "astuce": "Prague, Praha, “the threshold”: the ford on the Vltava, in the Czech Republic, old Bohemia."
+ },
+ {
+  "id": "7fbef5d7-ea08-40fd-803d-36bd9c0b1a58",
+  "statut": "traduite",
+  "enonce": "Pyongyang is the capital of which country?",
+  "reponse": "North Korea",
+  "choix": [
+   "North Korea",
+   "South Korea",
+   "Russia",
+   "China"
+  ],
+  "notesParChoix": null,
+  "explication": "Pyongyang is the capital of North Korea (Asia).\n\nSource: https://www.wikidata.org/wiki/Q423#inverse",
+  "astuce": "Pyongyang, “the flat land,” is in North Korea; Seoul is in the south."
+ },
+ {
+  "id": "335adc8c-85c3-4dad-874e-d37deb5af27f",
+  "statut": "traduite",
+  "enonce": "Beijing is the capital of which country?",
+  "reponse": "China",
+  "choix": [
+   "China",
+   "South Korea",
+   "Mongolia",
+   "Taiwan"
+  ],
+  "notesParChoix": null,
+  "explication": "Beijing is the capital of the People's Republic of China (Asia).\n\nSource: https://www.wikidata.org/wiki/Q148#inverse",
+  "astuce": "Beijing, “the northern capital”: Nanjing was the southern one."
+ },
+ {
+  "id": "b65493d6-a18b-4d79-ba38-f73f91763a59",
+  "statut": "traduite",
+  "enonce": "Which cape is the westernmost point of mainland Europe?",
+  "reponse": "Cabo da Roca",
+  "choix": [
+   "Cabo da Roca",
+   "Cape Finisterre",
+   "Land's End",
+   "North Cape"
+  ],
+  "notesParChoix": {
+   "Cape Finisterre": "A headland in Galicia, Spain, long held to be the “end of the known world”; yet it lies farther east than Cabo da Roca.",
+   "Land's End": "The southwestern tip of England, also farther east.",
+   "North Cape": "Roughly marks the northern end of Europe, not the western one."
+  },
+  "explication": "Its cliffs rise about 140 meters above the Atlantic, in Portugal, some forty kilometers west of Lisbon.\n\nSource: https://fr.wikipedia.org/wiki/Cabo_da_Roca",
+  "astuce": "English sailors called it the “Rock of Lisbon”: the ROCK at Europe's end is Cabo da ROCA."
+ },
+ {
+  "id": "aa5bddf7-63b2-49e1-b5f0-471cb3c858cf",
+  "statut": "traduite",
+  "enonce": "Which desert covers most of Africa's southwestern coastline and is known for some of the tallest sand dunes in the world?",
+  "reponse": "The Namib Desert",
+  "choix": [
+   "The Namib Desert",
+   "The Kalahari Desert",
+   "The Sahara Desert",
+   "The Karoo Desert"
+  ],
+  "notesParChoix": {
+   "The Kalahari Desert": "An inland desert in Botswana, extending into Namibia and South Africa, with no Atlantic coastline.",
+   "The Sahara Desert": "North Africa's great hot desert, from the Atlantic to the Red Sea: at the other end of the continent.",
+   "The Karoo Desert": "A semi-desert in South Africa that borders the Namib to the south; it is not the one running along the Namibian coast."
+  },
+  "explication": "Considered the oldest desert in the world, it has been arid for at least 55 million years; at Sossusvlei, its red dunes reach 300 meters high.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9sert_du_Namib",
+  "astuce": "The country took its name from the desert: NAMIBia is the land of the NAMIB."
+ },
+ {
+  "id": "b0e875c7-362a-4b64-8df0-b27887b35d1d",
+  "statut": "traduite",
+  "enonce": "Which sand desert, shared by Saudi Arabia, Oman, Yemen and the United Arab Emirates, is considered the largest continuous sand desert in the world?",
+  "reponse": "The Rub' al Khali",
+  "choix": [
+   "The Rub' al Khali",
+   "The Negev Desert",
+   "The Syrian Desert",
+   "The Sinai Desert"
+  ],
+  "notesParChoix": null,
+  "explication": "It covers about 650,000 km², with dunes up to 250 meters high, under a climate so arid (0 to 50 mm of rain a year) that it ranks among the most inhospitable places on the planet.\n\nSource: https://fr.wikipedia.org/wiki/Rub_al-Khali",
+  "astuce": "Rub' al Khali, Arabic for “the Empty Quarter”: empty of everything but sand."
+ },
+ {
+  "id": "2a03532e-216a-49c1-ab56-0a367537e014",
+  "statut": "traduite",
+  "enonce": "Which cold, windy desert covers nearly all of the planet's southernmost continent?",
+  "reponse": "The Antarctic Desert",
+  "choix": [
+   "The Antarctic Desert",
+   "The Gobi Desert",
+   "The Arctic Desert",
+   "The Atacama Desert"
+  ],
+  "notesParChoix": {
+   "The Gobi Desert": "A cold desert in Asia, between Mongolia and China: very far from the Antarctic continent.",
+   "The Arctic Desert": "The second-largest desert in the world, but around the North Pole: the Arctic is an ocean ringed by land, not the southernmost continent.",
+   "The Atacama Desert": "A coastal desert in Chile, one of the driest in the world, but in South America."
+  },
+  "explication": "With extremely low precipitation — less than 5 cm of water a year on the plateau — Antarctica is in fact the largest desert in the world, ahead of the Arctic and the Sahara, the largest of the hot deserts; its ice sheet holds nearly 90% of the planet's ice and more than 60% of its fresh water.\n\nSource: https://fr.wikipedia.org/wiki/Antarctique",
+  "astuce": "ANTarctica is the ANTI-Arctic: opposite the North Pole, the southernmost continent."
+ },
+ {
+  "id": "f8fd7be6-5b93-425d-8bbc-198c4fadd38b",
+  "statut": "traduite",
+  "enonce": "Which Southeast Asian strait, between the Malay Peninsula and the island of Sumatra, sees more than 80,000 ships a year, making it one of the most strategic chokepoints on the planet?",
+  "reponse": "The Strait of Malacca",
+  "choix": [
+   "The Strait of Malacca",
+   "The Sunda Strait",
+   "The Singapore Strait",
+   "The Taiwan Strait"
+  ],
+  "notesParChoix": {
+   "The Sunda Strait": "An Indonesian strait between Java and Sumatra, with less traffic.",
+   "The Singapore Strait": "The southern extension of the Strait of Malacca, but a separate name.",
+   "The Taiwan Strait": "Separates mainland China from Taiwan: another major route, but a different one."
+  },
+  "explication": "Linking the Indian Ocean to the South China Sea, it is the main route for the oil imported by Japan and China.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9troit_de_Malacca",
+  "astuce": "MALAcca, the strait that runs along the MALAy Peninsula."
+ },
+ {
+  "id": "39a5cccd-8a8a-4490-a55a-bc0637a2caa5",
+  "statut": "traduite",
+  "enonce": "Which strait separates Europe from Africa, between Spain and Morocco?",
+  "reponse": "The Strait of Gibraltar",
+  "choix": [
+   "The Strait of Gibraltar",
+   "The Strait of Messina",
+   "The Bosporus",
+   "The Strait of Hormuz"
+  ],
+  "notesParChoix": {
+   "The Strait of Messina": "Barely 3.3 km wide, it separates Sicily from the Italian peninsula: two European shores.",
+   "The Bosporus": "Istanbul's strait links the Black Sea to the Sea of Marmara: it separates Europe from Asia, not from Africa.",
+   "The Strait of Hormuz": "It links the Persian Gulf to the Gulf of Oman, between Iran to the north and the Arabian Peninsula (UAE, Oman) to the south."
+  },
+  "explication": "This strait is only 14 km wide at its narrowest point — on a clear day, you can see the other continent's coast from either shore.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9troit_de_Gibraltar",
+  "astuce": "Gibraltar, Arabic “Jabal Tariq”: the mountain of Tariq, who crossed from Africa into Europe in 711."
+ },
+ {
+  "id": "ff0726d1-1853-4268-b1c8-19b526cbdc80",
+  "statut": "traduite",
+  "enonce": "What is Germany's internet domain?",
+  "reponse": ".de",
+  "choix": [
+   ".de",
+   ".be",
+   ".deu",
+   ".ge"
+  ],
+  "notesParChoix": null,
+  "explication": "Germany's internet domain is .de.\n\nSource: https://www.wikidata.org/wiki/Q183",
+  "astuce": ".de for Germany, from Deutschland: the domain follows the country's own name, not the English one."
+ },
+ {
+  "id": "95e8866e-dd6e-41f4-83d9-cdb2478f59a3",
+  "statut": "traduite",
+  "enonce": "What is France's internet domain?",
+  "reponse": ".fr",
+  "choix": [
+   ".fr",
+   ".be",
+   ".de",
+   ".es"
+  ],
+  "notesParChoix": null,
+  "explication": "France's internet domain is .fr.\n\nSource: https://www.wikidata.org/wiki/Q142",
+  "astuce": ".fr for France: two letters, like every country domain — .com and .org belong to no country."
+ },
+ {
+  "id": "34d0132f-dbe1-4c08-bd1f-635f35a41ae5",
+  "statut": "traduite",
+  "enonce": "What is the internet domain of the United States?",
+  "reponse": ".us",
+  "choix": [
+   ".us",
+   ".am",
+   ".uoa",
+   ".usa"
+  ],
+  "notesParChoix": null,
+  "explication": "The internet domain of the United States is .us.\n\nSource: https://www.wikidata.org/wiki/Q30",
+  "astuce": ".us does exist, but Americans prefer .com: the generic domain has served as their national one."
+ },
+ {
+  "id": "b661287a-2420-4912-8804-5da536575f38",
+  "statut": "traduite",
+  "enonce": "What is the least populous country in the world?",
+  "reponse": "Vatican City",
+  "choix": [
+   "Vatican City",
+   "Nauru",
+   "Palau",
+   "Tuvalu"
+  ],
+  "notesParChoix": null,
+  "explication": "Vatican City — 882 inhabitants — comes before Tuvalu (10,643 inhabitants), Nauru (13,650 inhabitants) and Palau (21,729 inhabitants).\n\nSource: https://www.wikidata.org/wiki/Q237",
+  "astuce": "In the Vatican, citizenship comes with the job, not with birth: fewer than a thousand souls."
+ },
+ {
+  "id": "1c82045a-a41a-4f76-86f7-9ad684a6fb9e",
+  "statut": "a-adapter",
+  "raison": "fait douteux : la superficie de l'Australie (8 148 250 km², lue dans Wikidata) ne correspond pas au chiffre courant, environ 7 690 000 km² (7 688 287 km² pour Geoscience Australia) ; à vérifier avant publication, la réponse reste juste.",
+  "enonce": "What is the largest country in Oceania?",
+  "reponse": "Australia",
+  "choix": [
+   "Australia",
+   "New Zealand",
+   "Papua New Guinea",
+   "Solomon Islands"
+  ],
+  "notesParChoix": null,
+  "explication": "Australia — 8,148,250 km² — is ahead of Papua New Guinea (462,840 km²), New Zealand (268,021 km²) and the Solomon Islands (28,400 km²).\n\nSource: https://www.wikidata.org/wiki/Q408",
+  "astuce": "Oceania fits almost entirely in a single country: the continent is Australia."
+ },
+ {
+  "id": "cf9f3d54-05e0-4b54-9a6d-603143e5d09f",
+  "statut": "traduite",
+  "enonce": "What is the largest hot desert in the world?",
+  "reponse": "The Sahara",
+  "choix": [
+   "The Sahara",
+   "The Gobi Desert",
+   "The Kalahari",
+   "The Atacama Desert"
+  ],
+  "notesParChoix": null,
+  "explication": "The Sahara covers about 9 million km², almost the size of the United States. Despite the daytime heat, its winter nights can be very cold, especially in the mountain ranges.\n\nSource: https://fr.wikipedia.org/wiki/Sahara",
+  "astuce": "In Arabic, the Sahara is aṣ-Ṣaḥrāʾ al-Kubrā: simply “the GREAT desert.”"
+ },
+ {
+  "id": "0980035d-ff98-4e1d-a9ad-f710e3347765",
+  "statut": "traduite",
+  "enonce": "What is the largest lake in Africa, shared by Kenya, Uganda and Tanzania, and the source of the White Nile?",
+  "reponse": "Lake Victoria",
+  "choix": [
+   "Lake Victoria",
+   "Lake Tanganyika",
+   "Lake Malawi",
+   "Lake Turkana"
+  ],
+  "notesParChoix": {
+   "Lake Tanganyika": "The longest freshwater lake in the world, very deep, in the East African Rift.",
+   "Lake Malawi": "Africa's third-largest lake, shared by three countries.",
+   "Lake Turkana": "The largest permanent desert lake in the world, mostly in Kenya (its northern tip touches Ethiopia)."
+  },
+  "explication": "At about 69,000 km², Lake Victoria is the largest lake in Africa and the third-largest in the world, after the Caspian Sea and Lake Superior. It is relatively shallow compared with the East African Rift lakes that flank it. The explorer Speke, who reached it in 1858 and saw in it the source of the Nile, named it after his queen.\n\nSource: https://fr.wikipedia.org/wiki/Lac_Victoria",
+  "astuce": "Victoria is Latin for VICTORY: Lake Victoria beats every other lake in Africa."
+ },
+ {
+  "id": "7bc96636-6cb0-4277-979e-bd55b6a2c626",
+  "statut": "traduite",
+  "enonce": "What is the largest freshwater lake in the world by surface area?",
+  "reponse": "Lake Superior",
+  "choix": [
+   "Lake Superior",
+   "Lake Victoria",
+   "Lake Baikal",
+   "Lake Michigan"
+  ],
+  "notesParChoix": {
+   "Lake Victoria": "Africa's largest lake (68,100 km²), far smaller in area than Lake Superior.",
+   "Lake Baikal": "The largest by volume of fresh water (23,600 km³), not by surface area (31,722 km²).",
+   "Lake Michigan": "Third of the Great Lakes by area, behind Lake Superior and Lake Huron."
+  },
+  "explication": "Shared by Ontario and three US states, it covers about 82,100 km², roughly the area of Austria, and holds about 10% of the Earth's surface fresh water.\n\nSource: https://fr.wikipedia.org/wiki/Lac_Sup%C3%A9rieur",
+  "astuce": "Superior for surface, Baikal for volume: two freshwater records not to mix up."
+ },
+ {
+  "id": "dc3791cc-7f9d-4e63-94d2-1c33458d8cab",
+  "statut": "traduite",
+  "enonce": "What is the largest country in South America by area, after Brazil?",
+  "reponse": "Argentina",
+  "choix": [
+   "Argentina",
+   "Colombia",
+   "Peru",
+   "Bolivia"
+  ],
+  "notesParChoix": null,
+  "explication": "Stretching more than 3,600 km from north to south, the country spans a remarkable variety of climates, from the tropics to the subantarctic climate of Patagonia.\n\nSource: https://fr.wikipedia.org/wiki/Argentine",
+  "astuce": "ARGENTina, from Latin argentum, SILVER: the second-place medal, right behind Brazil."
+ },
+ {
+  "id": "f6758c05-511c-4f1b-8201-b5baf5156472",
+  "statut": "traduite",
+  "enonce": "What is the highest peak in North America, rising to 6,190 meters?",
+  "reponse": "Denali",
+  "choix": [
+   "Denali",
+   "Mount Logan",
+   "Popocatépetl",
+   "Pico de Orizaba"
+  ],
+  "notesParChoix": {
+   "Mount Logan": "Canada's highest peak (5,959 m), second-highest in North America.",
+   "Popocatépetl": "An active volcano in Mexico (5,426 m), much lower.",
+   "Pico de Orizaba": "Mexico's highest peak (over 5,600 m), a volcano whose last eruption dates back to 1846."
+  },
+  "explication": "Called Mount McKinley from 1917 to 2015, then Denali, its Indigenous name, it became Mount McKinley again for the US federal government in 2025, while Alaska keeps Denali. Its elevation was remeasured by GPS in 2015.\n\nSource: https://fr.wikipedia.org/wiki/Mont_McKinley",
+  "astuce": "DENALI, “the high one” in Koyukon: the continent's HIGHEST peak lives up to its name."
+ },
+ {
+  "id": "52b272ab-d1b7-4531-becd-a4fad2bf4378",
+  "statut": "traduite",
+  "enonce": "What is the highest peak in Oceania, rising to 4,884 meters?",
+  "reponse": "Puncak Jaya",
+  "choix": [
+   "Puncak Jaya",
+   "Mount Wilhelm",
+   "Mount Kosciuszko",
+   "Puncak Trikora"
+  ],
+  "notesParChoix": {
+   "Mount Wilhelm": "The highest peak in Papua New Guinea (4,509 m), on the same island as Puncak Jaya, but 375 m lower.",
+   "Mount Kosciuszko": "The highest point on mainland Australia, only 2,228 m; Bass's Seven Summits list uses it for Australia.",
+   "Puncak Trikora": "Formerly Wilhelmina Peak (4,750 m), in Indonesia: sometimes ranked the second-highest peak in New Guinea, and therefore in Oceania."
+  },
+  "explication": "Also called Carstensz Pyramid, Puncak Jaya rises in Indonesia, in the western part of the island of New Guinea. Its slopes hold the island's last glaciers, which Indonesia's meteorological agency said in 2026 would disappear by 2027; Puncak Trikora's glacier melted away as early as the 1960s.\n\nSource: https://fr.wikipedia.org/wiki/Puncak_Jaya",
+  "astuce": "Puncak JAYA, “Victory Peak”: it wins the title of Oceania's rooftop."
+ },
+ {
+  "id": "5cfff49d-e2e6-4519-9929-c0a3fa8c2684",
+  "statut": "traduite",
+  "enonce": "What is the highest mountain in the world?",
+  "reponse": "Everest",
+  "choix": [
+   "Everest",
+   "K2",
+   "Kilimanjaro",
+   "Mont Blanc"
+  ],
+  "notesParChoix": {
+   "K2": "The world's second-highest peak at 8,611 m, in the Karakoram, on the border between China and Pakistan.",
+   "Kilimanjaro": "Africa's highest point, at nearly 5,900 m.",
+   "Mont Blanc": "The highest point in the Alps, at about 4,800 m."
+  },
+  "explication": "Everest rises to 8,849 meters (8,848.86 m according to the joint China–Nepal measurement of 2020), on the border between Nepal and Tibet. Tectonic movements are still pushing it up by about 4 millimeters a year.\n\nSource: https://fr.wikipedia.org/wiki/Everest",
+  "astuce": "K2 has a 2 in its name, like its rank: the roof of the world is Everest."
+ },
+ {
+  "id": "2527cf83-c725-48e2-80ca-2c1d1d64607d",
+  "statut": "traduite",
+  "enonce": "What is the longest river in Europe?",
+  "reponse": "The Volga",
+  "choix": [
+   "The Volga",
+   "The Danube",
+   "The Rhine",
+   "The Loire"
+  ],
+  "notesParChoix": null,
+  "explication": "Lying entirely in Russia, the Volga stretches about 3,530 km — 3,690 km before its great dams were built — and flows into the Caspian Sea; Russian folklore calls it “Mother Volga.”\n\nSource: https://fr.wikipedia.org/wiki/Volga",
+  "astuce": "“Mother Volga” is Europe's matriarch: longer than the Danube, it's the continent's longest river."
+ },
+ {
+  "id": "00180561-bf38-48d7-9405-55a135dbb6db",
+  "statut": "traduite",
+  "enonce": "What is the smallest of the world's five oceans?",
+  "reponse": "The Arctic Ocean",
+  "choix": [
+   "The Arctic Ocean",
+   "The Indian Ocean",
+   "The Southern Ocean",
+   "The Atlantic Ocean"
+  ],
+  "notesParChoix": null,
+  "explication": "Largely covered by sea ice, it is also the shallowest of the oceans, and its ice cover is shrinking fast because of global warming.\n\nSource: https://fr.wikipedia.org/wiki/Oc%C3%A9an_Arctique",
+  "astuce": "So hemmed in by land that some oceanographers class it as an “Arctic Mediterranean.”"
+ },
+ {
+  "id": "ccdbe117-e4fa-46b6-ab61-d5b886acd4ce",
+  "statut": "traduite",
+  "enonce": "What is the lowest point on Earth's land surface, located between Jordan, Israel and the West Bank?",
+  "reponse": "The Dead Sea",
+  "choix": [
+   "The Dead Sea",
+   "The Qattara Depression",
+   "Lake Assal",
+   "Death Valley"
+  ],
+  "notesParChoix": null,
+  "explication": "Its surface lies about 440 meters below sea level in 2026 and is dropping by about a meter a year — its extreme salinity, about ten times that of the oceans, lets you float effortlessly on its surface.\n\nSource: https://fr.wikipedia.org/wiki/Mer_Morte",
+  "astuce": "Like the dead we bury, the DEAD Sea lies lower than any other land on Earth."
+ },
+ {
+  "id": "e19e3583-5e66-4be6-b648-462d0e203e3f",
+  "statut": "traduite",
+  "enonce": "Which fjord in eastern Greenland, with its branches, forms the largest fjord system in the world?",
+  "reponse": "Scoresby Sound",
+  "choix": [
+   "Scoresby Sound",
+   "Sognefjord",
+   "Milford Sound",
+   "Nuup Kangerlua"
+  ],
+  "notesParChoix": {
+   "Sognefjord": "A fjord in Norway, not Greenland.",
+   "Milford Sound": "A fjord in New Zealand, not Greenland.",
+   "Nuup Kangerlua": "A fjord on Greenland's west coast, not the east coast."
+  },
+  "explication": "Its arms reach more than 300 km inland toward the ice sheet and branch around Milne Land, the largest island in the system. Its area varies by source, from about 10,000 to 38,000 km².\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9troit_de_Scoresby",
+  "astuce": "SCOREsby Sound, like a record SCORE: the largest fjord system in the world."
+ },
+ {
+  "id": "7958d2af-d847-4b60-a0fa-e6d0647d8bf1",
+  "statut": "traduite",
+  "enonce": "Which river has the most powerful discharge in the world, pouring nearly a fifth of all the fresh water that rivers release into the oceans?",
+  "reponse": "The Amazon",
+  "choix": [
+   "The Amazon",
+   "The Congo",
+   "The Yangtze",
+   "The Orinoco"
+  ],
+  "notesParChoix": {
+   "The Congo": "The world's second-largest discharge, about 40,000 m³/s on average, in Central Africa.",
+   "The Yangtze": "Asia's longest river, but its discharge is far lower than the Amazon's.",
+   "The Orinoco": "A great river of Venezuela, but nowhere near the Amazon's scale."
+  },
+  "explication": "The Amazon's discharge at its mouth is close to 200,000 m³/s, about five times that of the Congo, the world's second most powerful river: it equals the combined discharge of the next six rivers.\n\nSource: https://fr.wikipedia.org/wiki/Amazone_(fleuve)",
+  "astuce": "Powerful as the AMAZONS, the warrior women of legend: the river with the mightiest flow on Earth."
+ },
+ {
+  "id": "9c7f69f6-c951-4a01-89e4-076256b07d06",
+  "statut": "traduite",
+  "enonce": "Which river, the longest in Asia, rises on the Tibetan Plateau and crosses China for more than 6,300 km?",
+  "reponse": "The Yangtze",
+  "choix": [
+   "The Yangtze",
+   "The Yellow River",
+   "The Mekong",
+   "The Amur"
+  ],
+  "notesParChoix": {
+   "The Yellow River": "China's second-longest river, 5,464 km long: it also rises on the Tibetan Plateau, but it is shorter than the Yangtze.",
+   "The Mekong": "A river of Southeast Asia, 4,350 to 4,909 km long depending on the measurement.",
+   "The Amur": "A 4,354 km river that marks the border between Russia and China for nearly 1,600 km, far from Tibet."
+  },
+  "explication": "This river is home to the Three Gorges Dam, the world's largest hydroelectric plant by installed capacity, completed in 2012 after several towns were submerged and more than a million people displaced.\n\nSource: https://fr.wikipedia.org/wiki/Yangzi_Jiang",
+  "astuce": "The Chinese call it Chang Jiang, literally the “long river”: the Yangtze."
+ },
+ {
+  "id": "3aba721d-7e32-4d9e-8e14-aa16aab30883",
+  "statut": "traduite",
+  "enonce": "Which body of water, covering more than 2 million km², is bordered by India, Bangladesh, Myanmar and Sri Lanka?",
+  "reponse": "The Bay of Bengal",
+  "choix": [
+   "The Bay of Bengal",
+   "The Persian Gulf",
+   "The Gulf of Mexico",
+   "The Gulf of Guinea"
+  ],
+  "notesParChoix": {
+   "The Persian Gulf": "A strategic gulf in the Middle East, much smaller (~251,000 km²).",
+   "The Gulf of Mexico": "A North American gulf, about 1.5 million km².",
+   "The Gulf of Guinea": "A gulf of the Atlantic bordering West and Central Africa (Ghana, Nigeria, Cameroon…); depending on its definition, it covers 475,000 to 2,350,000 km²."
+  },
+  "explication": "The northeastern arm of the Indian Ocean, the Bay of Bengal receives the waters of great rivers such as the Ganges and the Brahmaputra, which form the largest delta in the world at their mouth.\n\nSource: https://fr.wikipedia.org/wiki/Golfe_du_Bengale",
+  "astuce": "Bangladesh means “land of Bengal”: the bay washing its shores bears that region's name."
+ },
+ {
+  "id": "49b68194-0ced-463c-8d22-32f758b3910f",
+  "statut": "traduite",
+  "enonce": "Which great Siberian river, more than 5,000 km long if you count the Selenga and the Angara, flows into the Arctic Ocean after crossing Mongolia and Russia?",
+  "reponse": "The Yenisei",
+  "choix": [
+   "The Yenisei",
+   "The Ob",
+   "The Lena",
+   "The Kolyma"
+  ],
+  "notesParChoix": {
+   "The Ob": "Another great Siberian river flowing into the Arctic (5,410 km with the Irtysh), but it rises in the Russian Altai, and the Irtysh, its main tributary, comes from China through Kazakhstan.",
+   "The Lena": "A 4,400 km Siberian river, east of the Yenisei: the longest river whose entire basin lies in Russia.",
+   "The Kolyma": "A river of Siberia's far northeast (2,129 km) that also flows into the Arctic, but runs entirely within Russia."
+  },
+  "explication": "The Yenisei is one of Siberia's greatest rivers: 4,093 km, and more than 5,000 km if you take as its source that of the Selenga, which comes from Mongolia and flows through Lake Baikal before joining the river via the Angara. Like the other great Siberian rivers, it is frozen for much of the year.\n\nSource: https://fr.wikipedia.org/wiki/Ienisse%C3%AF",
+  "astuce": "The Yenisei drinks from Lake Baikal through the Angara, the lake's only outflow."
+ },
+ {
+  "id": "fd593748-2056-466c-8038-a516d6e0cdaf",
+  "statut": "traduite",
+  "enonce": "Which East African lake, the deepest on the continent, is also one of the oldest in the world?",
+  "reponse": "Lake Tanganyika",
+  "choix": [
+   "Lake Tanganyika",
+   "Lake Victoria",
+   "Lake Malawi",
+   "Lake Turkana"
+  ],
+  "notesParChoix": null,
+  "explication": "Its floor drops to about 1,470 meters, and it stretches some 675 km: it is the longest freshwater lake in the world. It is home to some 250 species of cichlid fish on its own.\n\nSource: https://fr.wikipedia.org/wiki/Lac_Tanganyika",
+  "astuce": "TANganyika borders TANzania, born in 1964 from TANganyika and ZANzibar."
+ }
+]
