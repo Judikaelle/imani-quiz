@@ -11,6 +11,9 @@ import { QuestionsTable } from "@/components/debug/questions-table";
 import { RevueDesDessins } from "@/components/debug/revue-des-dessins";
 import { ScoreSimulator } from "@/components/debug/score-simulator";
 import { Signalements } from "@/components/debug/signalements";
+import { SurveillancePanel } from "@/components/debug/surveillance";
+import { chargerLaSurveillance } from "@/lib/surveillance/donnees";
+import { headers } from "next/headers";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
@@ -145,6 +148,11 @@ export default async function DebugPage({
 
   // Debug › Astuces : un lot, une vue, une page — et le bilan de chaque lot.
   const relecture = onglet === "astuces" ? await chargerLaRelecture(params.lot, params.vue, page) : null;
+
+  // Debug › Surveillance : la santé des bases, la fréquentation, les erreurs, l'estimation des appels.
+  const surveillance = onglet === "surveillance" ? await chargerLaSurveillance() : null;
+  const hote = (await headers()).get("host") ?? "tricky-quiz.vercel.app";
+  const urlDeSante = `${hote.startsWith("localhost") || hote.startsWith("127.") ? "http" : "https"}://${hote}/api/sante`;
 
   // Debug › Dessins : une requête, toutes les questions dessinées d'un coup.
   const revue = onglet === "dessins" ? await chargerLaRevueDesDessins() : null;
@@ -290,6 +298,8 @@ export default async function DebugPage({
               page={page}
             />
           )}
+
+          {surveillance && <SurveillancePanel donnees={surveillance} url={urlDeSante} />}
 
           {onglet === "systeme" && (
             <div className="flex flex-col gap-8">

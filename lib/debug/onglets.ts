@@ -18,6 +18,8 @@ export const ONGLETS = [
   { id: "dessins", label: "Dessins" },
   /** Les lots d'astuces écrits hors du jeu, relus avant d'être appliqués (lib/corpus/application.ts). */
   { id: "astuces", label: "Astuces" },
+  /** Le site tient-il, qui joue, ce qui casse, ce que ça coûte (lib/surveillance/donnees.ts). */
+  { id: "surveillance", label: "Surveillance" },
   { id: "systeme", label: "Système" },
   /** Les questions que les joueurs ont signalées — la liste que l'équipe relit. */
   { id: "signalements", label: "Signalements" },

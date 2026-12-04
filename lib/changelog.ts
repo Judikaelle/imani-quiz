@@ -144,6 +144,26 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.92.2",
+    date: "2026-12-04",
+    pousseur: "Pierre",
+    title: "La surveillance",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Outillage — Debug › Surveillance**&nbsp;: le site tient-il (version servie, chaque base sondée avec son aller-retour, pannes du jour), qui joue (personnes distinctes par jour, bots exclus, et parties par mode sur quatorze jours), ce qui casse (pannes du serveur et rapports des navigateurs, par jour), et ce que ça coûte (les appels Vercel du mois, estimés d’après les parties, face au quota de l’offre gratuite, avec la projection de fin de mois). Tout vient de nos propres tables&nbsp;: aucune mesure d’audience, donc aucun bandeau de cookies.",
+      },
+      {
+        kind: "ajout",
+        text: "**Outillage — être prévenu**&nbsp;: une adresse publique, `/api/sante`, dit si le site et ses deux bases répondent, pour un service de surveillance externe qui l’interroge toutes les cinq minutes. Et chaque panne du serveur peut sonner sur un salon Discord — une fois par heure au plus pour la même, sans le nom de qui jouait —, dès que le webhook est posé chez Vercel. Un bouton l’essaie depuis l’onglet.",
+      },
+      {
+        kind: "ajout",
+        text: "**Outillage — un premier lot de questions en anglais**, en pilote&nbsp;: quarante questions vérifiées, dans un fichier du dépôt et pas encore dans le jeu. Trente-huit traduites, deux à adapter&nbsp;; les astuces bâties sur un mot français sont réécrites, pas traduites.",
+      },
+    ],
+  },
+  {
     version: "0.92.1",
     date: "2026-12-02",
     heure: "22:01",
