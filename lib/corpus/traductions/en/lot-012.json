@@ -1,0 +1,895 @@
+[
+ {
+  "id": "94188094-a6af-4920-a4ab-8351ee734bbb",
+  "statut": "traduite",
+  "enonce": "Which legendary maiden, fleeing with her brother Phrixus on the back of a winged ram with a golden fleece, fell into the strait that has borne her name ever since?",
+  "reponse": "Helle",
+  "choix": [
+   "Helle",
+   "Europa",
+   "Io",
+   "Atalanta"
+  ],
+  "notesParChoix": {
+   "Europa": "A Phoenician princess abducted by Zeus in the form of a bull, unrelated to the winged ram.",
+   "Io": "A priestess turned into a heifer and chased by a gadfly sent by Hera.",
+   "Atalanta": "A Greek huntress famed as unbeatable in a footrace, with no part in the winged-ram episode."
+  },
+  "explication": "To escape their stepmother Ino, Helle and her brother Phrixus fled on the winged ram Chrysomallos. Overcome by dizziness, Helle fell into the sea, which was ever after called the Hellespont (today's Dardanelles strait) in her memory.\n\nSource: https://fr.wikipedia.org/wiki/Hellé",
+  "astuce": "The HELLESpont is the “sea of HELLE”: pontos is Greek for “sea.”"
+ },
+ {
+  "id": "c035a935-a634-4e05-915e-34433d084ec0",
+  "statut": "traduite",
+  "enonce": "Which sorceress, daughter of King Aeetes of Colchis, helped Jason seize the Golden Fleece before marrying him and following him to Greece?",
+  "reponse": "Medea",
+  "choix": [
+   "Medea",
+   "Circe",
+   "Ariadne",
+   "Hecate"
+  ],
+  "notesParChoix": {
+   "Circe": "The sorceress who turns Odysseus's companions into swine; a sister of Aeetes, she is Medea's aunt and meets the Argonauts only on their way home, to purify them of a murder.",
+   "Ariadne": "A Cretan princess who helps Theseus against the Minotaur with a thread, not Jason.",
+   "Hecate": "Greek goddess of magic, sometimes invoked by Medea, but not a player in the myth."
+  },
+  "explication": "Having fallen in love with Jason, Medea put her magic powers at his service to help him complete the trials set by her father, then seize the Golden Fleece, before fleeing with him to Greece.\n\nSource: https://fr.wikipedia.org/wiki/Médée_(mythologie)",
+  "astuce": "MEDea sounds like MEDicine: her magic ointment makes Jason invincible."
+ },
+ {
+  "id": "6ccd0e64-25cf-4e5a-911e-0c60e153df09",
+  "statut": "traduite",
+  "enonce": "Which nymph of springs, counselor to King Numa Pompilius during nighttime meetings in a sacred grove, is said to have inspired the religious laws of ancient Rome?",
+  "reponse": "Egeria",
+  "choix": [
+   "Egeria",
+   "Camilla",
+   "Carmenta",
+   "Pomona"
+  ],
+  "notesParChoix": {
+   "Camilla": "A legendary warrior who sides with Turnus against Aeneas in the Aeneid, unrelated to Numa.",
+   "Carmenta": "Roman goddess of prophecy and childbirth, mother of Evander, with no part in this episode.",
+   "Pomona": "Roman goddess of fruit and gardens, courted by Vertumnus, unrelated to Numa."
+  },
+  "explication": "According to Ovid, inconsolable at Numa's death, she withdrew to the grove of Aricia, where Diana turned her into a spring. For Lactantius, these meetings were the king's own invention, lending his reforms the authority of religion.\n\nSource: https://fr.wikipedia.org/wiki/Égérie",
+  "astuce": "In English, an “egeria” is still a woman who advises and inspires: the word comes from Numa's nymph."
+ },
+ {
+  "id": "f7587398-6912-48a3-b033-8b44ad4f7bbd",
+  "statut": "traduite",
+  "enonce": "Which Greek nymph was turned into a laurel tree to escape the advances of the god Apollo?",
+  "reponse": "Daphne",
+  "choix": [
+   "Daphne",
+   "Echo",
+   "Callisto",
+   "Io"
+  ],
+  "notesParChoix": null,
+  "explication": "The laurel became Apollo's tree: at the Pythian Games in Delphi, held in his honor, winners received a laurel wreath.\n\nSource: https://fr.wikipedia.org/wiki/Daphn%C3%A9_(nymphe)",
+  "astuce": "In Greek, daphnē means “laurel”: DAPHNE bears the name of the tree she became."
+ },
+ {
+  "id": "01b46c01-3b79-4934-824c-0fe5b7026355",
+  "statut": "traduite",
+  "enonce": "Which Greek nymph, condemned to repeat only the last words of others, wasted away from unrequited love for Narcissus?",
+  "reponse": "Echo",
+  "choix": [
+   "Echo",
+   "Daphne",
+   "Calypso",
+   "Syrinx"
+  ],
+  "notesParChoix": null,
+  "explication": "Hera had punished her for distracting her with chatter while Zeus seduced other nymphs — her love for Narcissus, who rejected her with contempt, left her to waste away until she was nothing but a voice.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89cho_(mythologie)",
+  "astuce": "Narcissus loves his reflected image, Echo is only a reflected sound: a couple made of reflections."
+ },
+ {
+  "id": "4d58fa74-f87b-4e67-a7ba-a5b2278988b8",
+  "statut": "traduite",
+  "enonce": "Which Mahabharata princess, the shared wife of the five Pandava brothers, saw her garment miraculously prove endless when Dushasana tried to strip her before the assembly?",
+  "reponse": "Draupadi",
+  "choix": [
+   "Draupadi",
+   "Kunti",
+   "Sita",
+   "Gandhari"
+  ],
+  "notesParChoix": {
+   "Kunti": "Mother of Karna and of the three eldest Pandavas, she also raised Madri's twins: Draupadi's mother-in-law, not the wife of all five.",
+   "Sita": "Rama's wife in the Ramayana, an epic distinct from the Mahabharata.",
+   "Gandhari": "Wife of the blind king Dhritarashtra and mother of the hundred Kauravas, the opposing camp."
+  },
+  "explication": "Daughter of King Drupada and shared wife of the five Pandavas, Draupadi was dragged before the assembly after her husband Yudhishthira had lost her at dice. When Dushasana tried to strip her, one garment endlessly replaced another. Popular tradition credits this miracle to Krishna, whom she implores; the vulgate attributes it to the god Dharma, unseen, and the critical edition does not explain it.\n\nSource: https://fr.wikipedia.org/wiki/Draupadi",
+  "astuce": "Draupadi sounds a bit like “drape”: an endless drape that Dushasana keeps on pulling."
+ },
+ {
+  "id": "2ee59349-3fcd-4712-bf66-f72931909636",
+  "statut": "traduite",
+  "enonce": "Which Phoenician princess was abducted by Zeus in the form of a white bull, who carried her to Crete, where she became the mother of Minos?",
+  "reponse": "Europa",
+  "choix": [
+   "Europa",
+   "Io",
+   "Callisto",
+   "Semele"
+  ],
+  "notesParChoix": {
+   "Io": "Turned into a heifer by Zeus, a separate myth.",
+   "Callisto": "Turned into a bear, a companion of Artemis.",
+   "Semele": "Mother of Dionysus, a mortal struck down by lightning."
+  },
+  "explication": "Seduced by Zeus in the form of a white bull, Europa was carried off from Phoenicia to Crete, where she gave birth to Minos, Rhadamanthus and Sarpedon; according to tradition, her name was given to the continent of Europe.\n\nSource: https://fr.wikipedia.org/wiki/Europe_(fille_d%27Ag%C3%A9nor)",
+  "astuce": "Greece's 2-euro coin shows Europa on Zeus the bull: the princess circulates across the eurozone."
+ },
+ {
+  "id": "98590f29-54f2-41f9-a4ee-1b07dac7a502",
+  "statut": "traduite",
+  "enonce": "Which legendary prophetess of Troy, doomed always to tell the truth but never be believed, had foretold the fall of her own city?",
+  "reponse": "Cassandra",
+  "choix": [
+   "Cassandra",
+   "The Pythia",
+   "The Sibyl",
+   "Helen"
+  ],
+  "notesParChoix": {
+   "The Pythia": "The oracle of Apollo's temple at Delphi: a role, not a Trojan.",
+   "The Sibyl": "The name of Apollo's prophetesses, such as the Cumaean Sibyl; the curse of never being believed is Cassandra's.",
+   "Helen": "Abducted by Paris, she is the cause of the Trojan War, not its prophetess."
+  },
+  "explication": "Apollo had given her the gift of prophecy to win her over, then, rejected, cursed her so that no one would ever believe her predictions, however accurate.\n\nSource: https://fr.wikipedia.org/wiki/Cassandre",
+  "astuce": "A “Cassandra” predicts the worst, at the risk that no one believes it."
+ },
+ {
+  "id": "bf051232-b6da-4272-ac5b-03dd66d442e6",
+  "statut": "traduite",
+  "enonce": "Which queen of Sparta, seduced by Zeus in the form of a swan, gave birth to Helen and the Dioscuri, hatched from an egg according to the myth?",
+  "reponse": "Leda",
+  "choix": [
+   "Leda",
+   "Alcmene",
+   "Danae",
+   "Semele"
+  ],
+  "notesParChoix": {
+   "Alcmene": "Seduced by Zeus disguised as her husband, mother of Heracles.",
+   "Danae": "Seduced by Zeus as a shower of gold, mother of Perseus.",
+   "Semele": "Seduced by Zeus, mother of Dionysus."
+  },
+  "explication": "Zeus lay with Leda, wife of King Tyndareus of Sparta, in the form of a swan. Versions vary: in one, Helen and Pollux, Zeus's immortal children, come out of one egg, and Clytemnestra and Castor, Tyndareus's mortal children, out of a second.\n\nSource: https://fr.wikipedia.org/wiki/L%C3%A9da_(mythologie)",
+  "astuce": "“Leda and the Swan”: a painting title for Leonardo da Vinci and Michelangelo alike."
+ },
+ {
+  "id": "f1a13c36-3a93-42a2-803e-2f7cb10d58ff",
+  "statut": "traduite",
+  "enonce": "Which primeval cow of Norse mythology, born from the melting of the original ice, fed the giant Ymir with her milk?",
+  "reponse": "Audhumla",
+  "choix": [
+   "Audhumla",
+   "Heidrun",
+   "Sif",
+   "Gullinbursti"
+  ],
+  "notesParChoix": null,
+  "explication": "By licking the salty blocks of ice for food, she is also said to have brought forth the first god, Búri, ancestor of Odin.\n\nSource: https://fr.wikipedia.org/wiki/Audhumla",
+  "astuce": "Audhumla, Old Norse for “the hornless cow rich (in milk)”: enough to feed a giant."
+ },
+ {
+  "id": "43f9fe70-c5d4-4fa0-afb7-091be306086d",
+  "statut": "traduite",
+  "enonce": "Which creatures of Greek mythology, bird-women with a spellbinding song, lured sailors to deadly shipwrecks?",
+  "reponse": "The Sirens",
+  "choix": [
+   "The Sirens",
+   "The Harpies",
+   "The Gorgons",
+   "The Amazons"
+  ],
+  "notesParChoix": {
+   "The Harpies": "Also half-woman, half-bird, but with no spellbinding song: these “snatchers,” swift as the wind, swooped down on their prey, as on King Phineus's meals.",
+   "The Gorgons": "Three sisters, Medusa among them, whose gaze turned people to stone: none lured sailors with song.",
+   "The Amazons": "A mythical people of warrior women, entirely human: no wings, no song."
+  },
+  "explication": "Forewarned by the sorceress Circe, Odysseus had himself tied to his ship's mast while plugging his crew's ears with wax, so he could hear their song without succumbing.\n\nSource: https://fr.wikipedia.org/wiki/Sir%C3%A8ne_(mythologie_grecque)",
+  "astuce": "Like a fire engine's siren, the Sirens are first of all a sound: their song led sailors to wreck."
+ },
+ {
+  "id": "dbcb764e-9aad-4189-a0d6-454dcb89f29a",
+  "statut": "traduite",
+  "enonce": "Which creatures of Greek mythology, with a hundred arms and fifty heads, helped Zeus defeat the Titans?",
+  "reponse": "The Hecatoncheires",
+  "choix": [
+   "The Hecatoncheires",
+   "The Cyclopes",
+   "The Giants",
+   "The Curetes"
+  ],
+  "notesParChoix": null,
+  "explication": "Freed from Tartarus by Zeus to fight at his side in the Titanomachy, these three monstrous brothers then served as guards over the defeated Titans, now chained in the depths of the underworld.\n\nSource: https://fr.wikipedia.org/wiki/H%C3%A9catonchires",
+  "astuce": "HECATONcheires, like HECTOliter: hekaton means “hundred,” and their name means “hundred hands.”"
+ },
+ {
+  "id": "9efa7b4e-bb47-4012-9f74-596c2d9f362f",
+  "statut": "traduite",
+  "enonce": "Which sisters take revenge on Tereus, who had raped and mutilated one of them, by serving him his own son Itys to eat, before being turned into birds?",
+  "reponse": "Procne and Philomela",
+  "choix": [
+   "Procne and Philomela",
+   "Antigone and Ismene",
+   "Ariadne and Phaedra",
+   "Ino and Autonoe"
+  ],
+  "notesParChoix": {
+   "Antigone and Ismene": "Daughters of Oedipus and Jocasta: Ismene dares not follow Antigone, who buries Polynices despite Creon's ban.",
+   "Ariadne and Phaedra": "Daughters of King Minos of Crete: Theseus abandons Ariadne, then marries Phaedra.",
+   "Ino and Autonoe": "Sisters of Semele and aunts of Dionysus, caught up in other tragic Theban episodes."
+  },
+  "explication": "Left mute, Philomela had revealed the crime by weaving her story into a cloth carried to her sister. After the feast, Tereus pursues the two daughters of King Pandion of Athens: Procne becomes a nightingale and Philomela a swallow (or the reverse, depending on the author), and Tereus himself is turned into a hoopoe.\n\nSource: https://fr.wikipedia.org/wiki/Philomèle_et_Procné",
+  "astuce": "English poets still call the nightingale “Philomel,” after one of the two sisters."
+ },
+ {
+  "id": "b7980c7d-cfb0-4530-9bcf-1301e515d11e",
+  "statut": "traduite",
+  "enonce": "Which twins, sons of the god Mars and the Vestal Virgin Rhea Silvia, were nursed by a she-wolf before one of them founded Rome after killing his brother?",
+  "reponse": "Romulus and Remus",
+  "choix": [
+   "Romulus and Remus",
+   "Castor and Pollux",
+   "Amphion and Zethus",
+   "Peleus and Telamon"
+  ],
+  "notesParChoix": {
+   "Castor and Pollux": "Twin sons of Zeus/Tyndareus and Leda: the Dioscuri.",
+   "Amphion and Zethus": "Twins, the legendary founders of the walls of Thebes.",
+   "Peleus and Telamon": "Brothers, but not twins: fathers of Achilles and Ajax."
+  },
+  "explication": "Abandoned on the orders of their great-uncle Amulius, Romulus and Remus were suckled by a she-wolf, then raised by a shepherd; as adults they founded Rome, but Romulus killed Remus in a quarrel and became the city's first king.\n\nSource: https://fr.wikipedia.org/wiki/Romulus_et_Rémus",
+  "astuce": "According to legend, ROMe takes its name from ROMulus, its founder."
+ },
+ {
+  "id": "4e11d33f-c290-4d90-9fea-d66928bfbf01",
+  "statut": "traduite",
+  "enonce": "Who is the king of the gods in Greek mythology?",
+  "reponse": "Zeus",
+  "choix": [
+   "Zeus",
+   "Poseidon",
+   "Hades",
+   "Apollo"
+  ],
+  "notesParChoix": {
+   "Poseidon": "Zeus's brother, he received the sea when the world was divided up after the victory over the Titans.",
+   "Hades": "Zeus's brother, he rules the Underworld, the realm of the dead.",
+   "Apollo": "Son of Zeus and Leto, god of the arts and of light, not king of Olympus."
+  },
+  "explication": "Zeus rules over Mount Olympus and the other gods after overthrowing his father Cronus, who had himself dethroned his own father Uranus — a cycle of violent succession typical of Greek founding myths.\n\nSource: https://fr.wikipedia.org/wiki/Zeus",
+  "astuce": "ZEUS and DEUS, Latin for “god”: one letter apart and a shared root, for the king of the gods."
+ },
+ {
+  "id": "b9d6c226-d887-49ea-9ced-33bb013805bf",
+  "statut": "traduite",
+  "enonce": "In Greek mythology, who stole fire from the gods to give it to humans?",
+  "reponse": "Prometheus",
+  "choix": [
+   "Prometheus",
+   "Hephaestus",
+   "Icarus",
+   "Atlas"
+  ],
+  "notesParChoix": null,
+  "explication": "Prometheus was punished by Zeus for this theft: chained to a rock in the Caucasus, he has his liver devoured every day by an eagle, and it grows back at night, until Heracles frees him.\n\nSource: https://fr.wikipedia.org/wiki/Prom%C3%A9th%C3%A9e",
+  "astuce": "As if PROMetheus had PROMised fire to humans, and kept his word by stealing it."
+ },
+ {
+  "id": "db6c12ff-24dd-4c9e-b7c1-49536bd1a78b",
+  "statut": "traduite",
+  "enonce": "According to Greek mythology, which woman, fashioned by Hephaestus on Zeus's orders, opened a jar out of curiosity and released every evil upon humankind?",
+  "reponse": "Pandora",
+  "choix": [
+   "Pandora",
+   "Persephone",
+   "Psyche",
+   "Semele"
+  ],
+  "notesParChoix": {
+   "Persephone": "A goddess born of gods, not a woman fashioned by Hephaestus; there is no jar in her myth.",
+   "Psyche": "A mortal princess, fashioned by no god; the box she opens in Apuleius releases only a sleep that strikes her alone.",
+   "Semele": "A mortal princess, not a woman fashioned by Hephaestus; there is no jar in her story."
+  },
+  "explication": "In Hesiod, it is a large jar (pithos); the “box” is attributed to Erasmus, who in the 16th century wrote pyxis, “box,” in Latin. Only Hope (Elpis) remained at the bottom.\n\nSource: https://fr.wikipedia.org/wiki/Bo%C3%AEte_de_Pandore",
+  "astuce": "PANdora, Greek for “ALL (PAN) gifts,” let loose ALL the evils from her jar."
+ },
+ {
+  "id": "3f963bf3-d009-42cd-915f-796b2b83132a",
+  "statut": "traduite",
+  "enonce": "According to the Maya Popol Vuh, which hero twins triumphed over the lords of Xibalba, the underworld, notably in a ritual ballgame, before becoming the Sun and the Moon?",
+  "reponse": "Hunahpu and Xbalanque",
+  "choix": [
+   "Hunahpu and Xbalanque",
+   "Hun Hunahpu and Vucub Hunahpu",
+   "Hun Batz and Hun Chuen",
+   "Xmucane and Xquic"
+  ],
+  "notesParChoix": {
+   "Hun Hunahpu and Vucub Hunahpu": "Father and uncle of the hero twins, defeated and sacrificed by Xibalba a generation earlier.",
+   "Hun Batz and Hun Chuen": "The twins' jealous elder half-brothers, sons of Hun Hunahpu: Hunahpu and Xbalanque turn them into monkeys before descending to Xibalba.",
+   "Xmucane and Xquic": "Grandmother and mother of the hero twins, not themselves part of the descent into Xibalba."
+  },
+  "explication": "Sons of Hun Hunahpu, the twins Hunahpu and Xbalanque descended into Xibalba to avenge their father and outwitted the traps of the lords of death, notably in a ritual ballgame, before triumphing over them and rising into the sky as the Sun and the Moon.\n\nSource: https://fr.wikipedia.org/wiki/Xibalba",
+  "astuce": "XBALanque echoes XIBALba, the underworld he defeated with his twin Hunahpu."
+ },
+ {
+  "id": "c6e37e66-2929-4d81-bb51-3ff87fdb2a5c",
+  "statut": "traduite",
+  "enonce": "According to the Latin poet Lucan, which Gaulish god of thunder and lightning formed, with Esus and Toutatis, a major divine triad among the Celts?",
+  "reponse": "Taranis",
+  "choix": [
+   "Taranis",
+   "Belenus",
+   "Sucellus",
+   "Cernunnos"
+  ],
+  "notesParChoix": {
+   "Belenus": "Gaulish god of light and healing, identified with Apollo, outside this triad.",
+   "Sucellus": "The god with the mallet, associated with agriculture.",
+   "Cernunnos": "The horned god of nature, absent from the triad cited by Lucan."
+  },
+  "explication": "In the Pharsalia, his epic on the war between Caesar and Pompey, Lucan mentions these three gods, whom the Gauls appease with bloody sacrifices.\n\nSource: https://fr.wikipedia.org/wiki/Taranis_(mythologie)",
+  "astuce": "TARANis still rumbles in Welsh, where “taran” means thunder."
+ },
+ {
+  "id": "9865de33-f385-4b1b-9066-ec2122b24abe",
+  "statut": "traduite",
+  "enonce": "According to the Greek author Plutarch, into how many pieces did Seth cut the body of his brother Osiris before scattering them across Egypt, forcing Isis to gather them one by one?",
+  "reponse": "Fourteen",
+  "choix": [
+   "Fourteen",
+   "Twelve",
+   "Sixteen",
+   "Forty-two"
+  ],
+  "notesParChoix": {
+   "Twelve": "A number tied to other Egyptian structures, such as the twelve hours of the night.",
+   "Sixteen": "The number of pieces in another Egyptian version, linked to the sixteen cubits of the Nile's ideal flood — not in Plutarch.",
+   "Forty-two": "The number of judges at the weighing of the heart, and the highest count in Egyptian traditions — not in Plutarch."
+  },
+  "explication": "In Plutarch, Isis finds every piece except the phallus, eaten by fish; outside his account, Egyptian traditions count anywhere from fourteen to forty-two.\n\nSource: https://fr.wikipedia.org/wiki/Osiris",
+  "astuce": "FOURTEEN pieces, one per day of the waning moon, from full to new: Plutarch says so himself."
+ },
+ {
+  "id": "d5fc8475-a232-44b4-a56e-1b8d9d7f8183",
+  "statut": "traduite",
+  "enonce": "According to a classic Egyptian myth, how many years did the conflict between Horus and Seth last before the tribunal of the gods, until it ruled in Horus's favor for the throne of Egypt?",
+  "reponse": "Eighty years",
+  "choix": [
+   "Eighty years",
+   "Ten years",
+   "A hundred years",
+   "Seven years"
+  ],
+  "notesParChoix": {
+   "Ten years": "Far too short: the story speaks of eight times as long.",
+   "A hundred years": "Too long: the story counts twenty years fewer.",
+   "Seven years": "Far too short: the trial drags on for decades."
+  },
+  "explication": "The story, known as The Contendings of Horus and Seth, is preserved on a papyrus in the Chester Beatty collection in Dublin. Even the opinion of the goddess Neith, favorable to Horus, is not enough: it takes Osiris threatening, from the afterlife, to starve Egypt for the tribunal to rule.\n\nSource: https://fr.wikipedia.org/wiki/Horus",
+  "astuce": "Horus, the OCTOGENARIAN child: still a boy in the story, yet in court against Seth for eighty years."
+ },
+ {
+  "id": "afbc4582-7ee7-445f-b59e-7153e41e3174",
+  "statut": "traduite",
+  "enonce": "In scale-degree notation (I, ii, iii, IV, V, vi, vii°), what does using a lowercase numeral instead of an uppercase one mean?",
+  "reponse": "The chord on that degree is minor",
+  "choix": [
+   "The chord on that degree is minor",
+   "The chord on that degree is major",
+   "The chord on that degree is diminished",
+   "The chord on that degree isn't in the scale"
+  ],
+  "notesParChoix": {
+   "The chord on that degree is major": "It's the uppercase numeral (I, IV, V) that marks a major chord.",
+   "The chord on that degree is diminished": "Diminished is also written in lowercase, but it's the small circle (vii°) that signals it.",
+   "The chord on that degree isn't in the scale": "Each of the seven degrees carries a chord; the case tells only its quality."
+  },
+  "explication": "In a major scale, degrees I, IV and V are always major, degrees ii, iii and vi always minor, and degree vii always diminished, as the small circle shows (vii°).\n\nSource: https://en.wikipedia.org/wiki/Roman_numeral_analysis",
+  "astuce": "Small letters for minor, Latin for “smaller”; capitals for major, Latin for “greater.”"
+ },
+ {
+  "id": "e7c66189-f995-4b74-a542-f500de9da5ae",
+  "statut": "a-adapter",
+  "raison": "Question sur le jargon du jazz français : « anatole » est inconnu en anglais, où l'on dit turnaround ou « I–vi–ii–V » ; l'explication cite en outre les tubes yéyé, référence française.",
+  "enonce": "In the slang of French jazz musicians, what is the I–VI–II–V chord progression called?",
+  "reponse": "The anatole",
+  "choix": [
+   "The anatole",
+   "The blues progression",
+   "The plagal cadence",
+   "The deceptive cadence"
+  ],
+  "notesParChoix": null,
+  "explication": "In C major, it runs C, A minor, D minor and G7; it turns up in many jazz standards, but also in the yé-yé hits of the early 1960s.\n\nSource: https://fr.wikipedia.org/wiki/Cellule-anatole",
+  "astuce": "ANATole as in ANATomy: Panassié says it meant “skeleton,” and the chords are a tune's skeleton."
+ },
+ {
+  "id": "f30a32d3-70d5-48d7-941c-5d6500668624",
+  "statut": "traduite",
+  "enonce": "In the First Book of Samuel, which opponent does the young shepherd David bring down with a stone from his sling?",
+  "reponse": "Goliath the giant",
+  "choix": [
+   "Goliath the giant",
+   "King Saul",
+   "Samson",
+   "The pharaoh of Egypt"
+  ],
+  "notesParChoix": null,
+  "explication": "A Philistine champion from Gath, Goliath was challenging Israel's army in the Valley of Elah; struck on the forehead, he collapses, and David finishes him off with Goliath's own sword, cutting off his head.\n\nSource: https://fr.wikipedia.org/wiki/Goliath_(Bible)",
+  "astuce": "“David versus Goliath”: the phrase still means the little guy taking on a giant."
+ },
+ {
+  "id": "1303ac10-beb3-43be-ab43-9df07f579374",
+  "statut": "traduite",
+  "enonce": "In 4/4 time, how many beats does a quarter note get?",
+  "reponse": "1 beat",
+  "choix": [
+   "1 beat",
+   "2 beats",
+   "4 beats",
+   "1/2 beat"
+  ],
+  "notesParChoix": null,
+  "explication": "A whole note gets 4 beats, a half note 2 beats, a quarter note 1 beat, an eighth note half a beat.\n\nSource: https://fr.wikipedia.org/wiki/Noire_(musique)",
+  "astuce": "A QUARTER note is a quarter of a whole note: in 4/4, each one gets 1 of the 4 beats."
+ },
+ {
+  "id": "0f6ce595-2ad2-4392-9824-54c139828937",
+  "statut": "traduite",
+  "enonce": "In a drum part, what is the basic rhythmic pattern that forms the backbone of the song called?",
+  "reponse": "The groove",
+  "choix": [
+   "The groove",
+   "The fill",
+   "The break",
+   "The roll"
+  ],
+  "notesParChoix": null,
+  "explication": "The groove is the basic pattern the drums repeat to carry the song; the fill is a short filler that interrupts it at the end of a phrase, the break a cut in the rhythmic flow. Every musical genre has its own characteristic basic grooves: a heavy hard-rock groove wouldn't fit a jazz tune, for example.\n\nSource: https://fr.wikipedia.org/wiki/Groove",
+  "astuce": "A groove is a furrow, like a record's: the basic pattern the drums settle into and keep turning in."
+ },
+ {
+  "id": "7f1a40ee-44d6-4541-a8f7-93ab0717496c",
+  "statut": "traduite",
+  "enonce": "In audio compression, what does the “ratio” setting control?",
+  "reponse": "How much the signal is reduced above the threshold",
+  "choix": [
+   "How much the signal is reduced above the threshold",
+   "The level at which the compressor kicks in",
+   "How long the compressor takes to return to zero",
+   "The width of the frequency band processed"
+  ],
+  "notesParChoix": {
+   "The level at which the compressor kicks in": "That's the threshold: the ratio then says how much whatever exceeds it gets reduced.",
+   "How long the compressor takes to return to zero": "That's the release time, which brings the compressor back to neutral once the signal drops below the threshold.",
+   "The width of the frequency band processed": "That concerns the multiband compressor, which acts differently on several frequency bands; the ratio, for its part, sets the amount of reduction."
+  },
+  "explication": "A 2:1 ratio halves the amount by which the signal exceeds the threshold, a 4:1 ratio cuts it to a quarter; from about 10:1, most sound engineers speak of a limiter.\n\nSource: https://fr.wikipedia.org/wiki/Compresseur_(audio)",
+  "astuce": "A RATIO is a proportion: it sets HOW MUCH the compressor reduces; the threshold says from where."
+ },
+ {
+  "id": "a7992c8e-be35-412b-a742-923b59ae9df6",
+  "statut": "traduite",
+  "enonce": "In harmony, what does a “modulation” change during a piece of music?",
+  "reponse": "The key",
+  "choix": [
+   "The key",
+   "The tempo",
+   "The instrumentation",
+   "The overall volume"
+  ],
+  "notesParChoix": {
+   "The tempo": "That's the speed of performance: modulation shifts the tonal center, not the pulse.",
+   "The instrumentation": "That's the choice of instruments: you can modulate without changing a single section.",
+   "The overall volume": "A matter of dynamics (piano, forte). In electronics, amplitude modulation varies the volume, but that's not the harmonic sense."
+  },
+  "explication": "It's a lasting move into a new key, without interrupting the musical flow: a single foreign chord is merely a borrowing. Rare in the 16th century, modulation became common in the 18th with equal temperament.\n\nSource: https://fr.wikipedia.org/wiki/Modulation_(musique)",
+  "astuce": "Think of the KEY change that lifts a pop song's last chorus: that's a modulation."
+ },
+ {
+  "id": "06655f77-c624-4a80-a740-b6c0703c2138",
+  "statut": "traduite",
+  "enonce": "In music, what is the motion called in which one voice moves while another stays put?",
+  "reponse": "Oblique motion",
+  "choix": [
+   "Oblique motion",
+   "Parallel motion",
+   "Contrary motion",
+   "Similar motion"
+  ],
+  "notesParChoix": null,
+  "explication": "Oblique motion is one of the four types of motion in counterpoint, along with parallel, similar and contrary motion.\n\nSource: https://fr.wikipedia.org/wiki/Conduite_des_voix",
+  "astuce": "On the staff, one voice draws a horizontal line, the other heads off at a slant: OBLIQUE motion."
+ },
+ {
+  "id": "f94a0944-3c15-4e4d-bd14-a1aca830eef0",
+  "statut": "traduite",
+  "enonce": "In music, what is the first degree of a scale, the one it is built on, called?",
+  "reponse": "The tonic",
+  "choix": [
+   "The tonic",
+   "The dominant",
+   "The mediant",
+   "The subdominant"
+  ],
+  "notesParChoix": {
+   "The dominant": "The most important degree after the first, but not the first.",
+   "The mediant": "Its very name puts it in the middle, not at the head of the scale.",
+   "The subdominant": "Its name places it relative to the dominant: it doesn't open the scale."
+  },
+  "explication": "The other degrees are defined in relation to it, and most pieces written from the 16th to the 19th century end on it.\n\nSource: https://fr.wikipedia.org/wiki/Tonique_(musique)",
+  "astuce": "The TONIC gives the key its name: in C major, the tonic is C."
+ },
+ {
+  "id": "e8a78de4-53c8-42bf-92df-d90c4808d671",
+  "statut": "traduite",
+  "enonce": "In music theory, which beat of a 4/4 measure is the strongest?",
+  "reponse": "The first beat",
+  "choix": [
+   "The first beat",
+   "The second beat",
+   "The third beat",
+   "The fourth beat"
+  ],
+  "notesParChoix": {
+   "The second beat": "A weak beat in theory, even though rock hits the snare on it, as on the fourth.",
+   "The third beat": "A secondary accent, “medium-strong”: less strong than the first.",
+   "The fourth beat": "A weak beat, which sets up the return of the first."
+  },
+  "explication": "The strong beat opens each measure, right after the bar line; in 4/4, the third beat acts as a secondary accent, “medium-strong.”\n\nSource: https://fr.wikipedia.org/wiki/Mesure_(musique)",
+  "astuce": "The first beat is the DOWNbeat: the conductor's baton comes down to mark the strong beat."
+ },
+ {
+  "id": "f93609aa-3caf-4766-8d37-b04320c04a5e",
+  "statut": "traduite",
+  "enonce": "Giovanni Bellini is a central figure in the Renaissance school of painting of which city?",
+  "reponse": "Venice",
+  "choix": [
+   "Venice",
+   "Florence",
+   "Rome",
+   "Milan"
+  ],
+  "notesParChoix": null,
+  "explication": "Son of the painter Jacopo Bellini, born in Venice and died there in 1516, he is regarded as the forerunner of the Venetian school.\n\nSource: https://fr.wikipedia.org/wiki/Giovanni_Bellini",
+  "astuce": "The BELLINI cocktail, named after the painter, was born at Harry's Bar in VENICE."
+ },
+ {
+  "id": "23bae06c-80c9-41ef-bd92-2579b285c9e7",
+  "statut": "traduite",
+  "enonce": "Where is Michelangelo's David on display today?",
+  "reponse": "The Accademia Gallery, Florence",
+  "choix": [
+   "The Accademia Gallery, Florence",
+   "The Vatican Museums, Vatican City",
+   "The Louvre, Paris",
+   "The Uffizi Gallery, Florence"
+  ],
+  "notesParChoix": null,
+  "explication": "The David, completed in 1504, has been kept since 1873 at the Accademia Gallery (Galleria dell'Accademia) in Florence; the one standing in front of the Palazzo Vecchio, in Piazza della Signoria, is a copy. Its true, colossal size (5.17 m) often surprises visitors used to seeing it in photos.\n\nSource: https://fr.wikipedia.org/wiki/David_(Michel-Ange)",
+  "astuce": "In art, an “academy” is a nude study: the marble nude David stands in the ACCADEMIA Gallery."
+ },
+ {
+  "id": "43eb139a-9d3a-41dd-b3a2-8108b1f43e5f",
+  "statut": "traduite",
+  "enonce": "When harmonizing a melody, which notes are generally the best choice for a sense of stability?",
+  "reponse": "Chord tones",
+  "choix": [
+   "Chord tones",
+   "Passing tones",
+   "Appoggiaturas",
+   "Neighbor tones"
+  ],
+  "notesParChoix": {
+   "Passing tones": "Non-chord tones that link two chord tones by step: a dissonance in transit, not a stable foothold.",
+   "Appoggiaturas": "Non-chord tones that briefly take the place of a chord tone, often on the strong beat: a tension that then resolves onto the chord tone.",
+   "Neighbor tones": "Non-chord tones that step away from a chord tone to its neighbor and immediately return: an ornament, not a resting point."
+  },
+  "explication": "These notes, drawn straight from the chord being played at the same moment, naturally sound “right” with the accompaniment. Non-chord tones (passing tones, neighbor tones, appoggiaturas) instead create a passing tension, which resolves onto a chord tone.\n\nSource: https://fr.wikipedia.org/wiki/Note_%C3%A9trang%C3%A8re",
+  "astuce": "CHORD tones are in aCCORD with the accompaniment: that's where the melody comes to rest."
+ },
+ {
+  "id": "ce6d90b2-dc66-46c6-b08a-2ab6b67617ae",
+  "statut": "traduite",
+  "enonce": "What do so-called “linear phase” equalizers avoid, unlike classic “minimum phase” equalizers?",
+  "reponse": "Phase shift between frequencies",
+  "choix": [
+   "Phase shift between frequencies",
+   "Processing latency",
+   "Changing the volume of frequencies",
+   "Adjusting the bandwidth"
+  ],
+  "notesParChoix": {
+   "Processing latency": "Quite the reverse: a linear-phase equalizer delays the whole signal, all the more so the finer its resolution.",
+   "Changing the volume of frequencies": "That's the job of every equalizer: a linear-phase one changes the volume of frequencies but leaves their phase intact.",
+   "Adjusting the bandwidth": "A linear-phase equalizer keeps this setting (the Q factor), just like a classic one."
+  },
+  "explication": "A classic equalizer, analog or digital, shifts the phase differently depending on frequency; a linear-phase equalizer delays them all by the same amount and changes only their volume, at the cost of latency.\n\nSource: https://en.wikipedia.org/wiki/Linear_phase",
+  "astuce": "LINEAR phase, as in a straight LINE: every frequency moves in step, with no PHASE SHIFT."
+ },
+ {
+  "id": "b92b72fb-e40c-461b-b028-2e011ffa902c",
+  "statut": "traduite",
+  "enonce": "Which American architect, one of the most influential of the 20th century, designed the house “Fallingwater,” built directly over a waterfall?",
+  "reponse": "Frank Lloyd Wright",
+  "choix": [
+   "Frank Lloyd Wright",
+   "Mies van der Rohe",
+   "Louis Sullivan",
+   "Philip Johnson"
+  ],
+  "notesParChoix": null,
+  "explication": "He developed the concept of “organic architecture,” seeking to integrate buildings harmoniously into their natural surroundings.\n\nSource: https://fr.wikipedia.org/wiki/Frank_Lloyd_Wright",
+  "astuce": "Its terraces soar over the waterfall: a flight signed WRIGHT, like the aviator brothers."
+ },
+ {
+  "id": "71bfa5b7-4f91-450c-9453-167a3e5e385f",
+  "statut": "traduite",
+  "enonce": "Which German-American architect, a major figure of the modernist movement, remains famous for the phrase “Less is more”?",
+  "reponse": "Ludwig Mies van der Rohe",
+  "choix": [
+   "Ludwig Mies van der Rohe",
+   "Le Corbusier",
+   "Walter Gropius",
+   "Frank Lloyd Wright"
+  ],
+  "notesParChoix": {
+   "Le Corbusier": "A Swiss architect naturalized French in 1930, inventor of the “unité d'habitation”: neither German nor American.",
+   "Walter Gropius": "Founder of the Bauhaus, naturalized American in 1944: German-American as well, but “Less is more” is Mies's motto.",
+   "Frank Lloyd Wright": "An American architect, a figure of the Prairie style and of Usonian houses."
+  },
+  "explication": "He notably directed the Bauhaus school in Germany before emigrating to the United States in the 1930s.\n\nSource: https://fr.wikipedia.org/wiki/Ludwig_Mies_van_der_Rohe",
+  "astuce": "M for MIES, M for MORE: “less is more” is the motto of Mies van der Rohe."
+ },
+ {
+  "id": "03289d99-caad-4f81-ba67-ed27f30d6e4f",
+  "statut": "traduite",
+  "enonce": "Which Italian architect designed, with the Briton Richard Rogers, the Centre Pompidou in Paris, opened in 1977?",
+  "reponse": "Renzo Piano",
+  "choix": [
+   "Renzo Piano",
+   "Richard Meier",
+   "Aldo Rossi",
+   "Massimiliano Fuksas"
+  ],
+  "notesParChoix": {
+   "Richard Meier": "A contemporary American architect with a white modernist style, not this Parisian building.",
+   "Aldo Rossi": "An Italian architect, urban theorist and figure of the Tendenza, not the Centre Pompidou.",
+   "Massimiliano Fuksas": "A later Italian architect, not this 1970s project."
+  },
+  "explication": "Renzo Piano (born 1937) won the Centre Pompidou competition at 33, with Richard Rogers and another Genoese, Gianfranco Franchini; the building was completed in 1977.\n\nSource: https://fr.wikipedia.org/wiki/Renzo_Piano",
+  "astuce": "The Pompidou bares its pipes like an open piano bares its strings: Renzo PIANO, with Rogers."
+ },
+ {
+  "id": "59fb1c65-8b49-47ca-a0da-81215feb4601",
+  "statut": "traduite",
+  "enonce": "Which architect, a figure of deconstructivism, designed the Guggenheim Museum Bilbao, opened in 1997?",
+  "reponse": "Frank Gehry",
+  "choix": [
+   "Frank Gehry",
+   "Zaha Hadid",
+   "Daniel Libeskind",
+   "Rem Koolhaas"
+  ],
+  "notesParChoix": {
+   "Zaha Hadid": "An Iraqi-British architect, also a deconstructivist, but not this particular museum.",
+   "Daniel Libeskind": "A Polish-born American architect, also a deconstructivist, known for the Jewish Museum Berlin.",
+   "Rem Koolhaas": "A Dutch architect, also shown among the deconstructivists at MoMA in 1988; he designed the Casa da Música in Porto, not this museum."
+  },
+  "explication": "Frank Gehry (1929–2025), a figure of deconstructivism, designed the Guggenheim Museum Bilbao, a shell of titanium scales completed in 1997 that gave rise to the “Bilbao effect.” He also designed the Fondation Louis Vuitton in Paris.\n\nSource: https://fr.wikipedia.org/wiki/Frank_Gehry",
+  "astuce": "The Guggenheim Bilbao: G for GEHRY."
+ },
+ {
+  "id": "3e7c426c-e501-4f6e-bf29-4284aa872a22",
+  "statut": "traduite",
+  "enonce": "Which architect, a pioneer of the modern movement, theorized the house as a “machine for living in”?",
+  "reponse": "Le Corbusier",
+  "choix": [
+   "Le Corbusier",
+   "Frank Lloyd Wright",
+   "Walter Gropius",
+   "Ludwig Mies van der Rohe"
+  ],
+  "notesParChoix": {
+   "Frank Lloyd Wright": "An American architect (1867–1959), master of the Prairie style and of Usonian houses, designed in harmony with their surroundings.",
+   "Walter Gropius": "A German architect, founder of the Bauhaus in 1919: a pioneer of the modern movement too, but the “machine for living in” isn't his phrase.",
+   "Ludwig Mies van der Rohe": "A German architect naturalized American, the last director of the Bauhaus (1930–1933), master of glass and steel."
+  },
+  "explication": "Born in Switzerland and naturalized French in 1930, he conceived his Cité Radieuse in Marseille, completed in 1952, as a self-sufficient housing unit with shops, a school and a roof terrace — an influential, if controversial, model of 20th-century urban planning.\n\nSource: https://fr.wikipedia.org/wiki/Le_Corbusier",
+  "astuce": "There's a BUS in Le CorBUSier: to him, a house is a machine — “a machine for living in.”"
+ },
+ {
+  "id": "1cbf7082-8782-44cc-bfd6-f969c52d53ed",
+  "statut": "traduite",
+  "enonce": "Which British street artist, whose identity remains officially unconfirmed, created “Girl with Balloon,” a work that partially self-destructed at an auction in 2018?",
+  "reponse": "Banksy",
+  "choix": [
+   "Banksy",
+   "Keith Haring",
+   "Shepard Fairey",
+   "JR"
+  ],
+  "notesParChoix": {
+   "Keith Haring": "An American street artist known for stylized figures, with a known, public identity.",
+   "Shepard Fairey": "An American street artist, famous for the Obama “Hope” poster, with a public identity.",
+   "JR": "A French photographer and street artist known for monumental portraits; he keeps some anonymity behind his initials, but he isn't British."
+  },
+  "explication": "Banksy, an anonymous British artist, painted “Girl with Balloon” on a London wall in 2002; in 2018, a framed version of the work partially self-destructed via a shredder hidden in the frame, just after being sold at auction at Sotheby's.\n\nSource: https://fr.wikipedia.org/wiki/Banksy",
+  "astuce": "You can hear BANK in BANKsy: his work shredded itself the moment it sold at auction."
+ },
+ {
+  "id": "5bedb0a2-fba9-43eb-8243-999dc54e84ef",
+  "statut": "traduite",
+  "enonce": "Which Land Art artist created “Spiral Jetty” (1970), a huge spiral of rocks built in Utah's Great Salt Lake?",
+  "reponse": "Robert Smithson",
+  "choix": [
+   "Robert Smithson",
+   "Michael Heizer",
+   "Walter De Maria",
+   "Richard Long"
+  ],
+  "notesParChoix": {
+   "Michael Heizer": "Another American Land Art artist, creator of Double Negative, not Spiral Jetty.",
+   "Walter De Maria": "An American Land Art artist, creator of The Lightning Field, not this spiral.",
+   "Richard Long": "A British Land Art artist, with lighter, more ephemeral interventions."
+  },
+  "explication": "Robert Smithson (1938–1973), one of the founders of Land Art, built Spiral Jetty in April 1970 in Utah's Great Salt Lake, a work that appears and disappears with the water level.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Smithson",
+  "astuce": "Robert SMITHson, the Land Art “smith,” forged a spiral of rocks in the Great Salt Lake."
+ },
+ {
+  "id": "9c3c52c8-a523-4351-a35b-9535576675d2",
+  "statut": "traduite",
+  "enonce": "Which French artist registered in 1960 the formula for an intense ultramarine blue known by the initials IKB?",
+  "reponse": "Yves Klein",
+  "choix": [
+   "Yves Klein",
+   "Pierre Soulages",
+   "Jean Dubuffet",
+   "Arman"
+  ],
+  "notesParChoix": {
+   "Pierre Soulages": "A contemporary French painter, specialist in black (“outrenoir”), not blue.",
+   "Jean Dubuffet": "A French painter, founder of Art Brut, unrelated to this blue.",
+   "Arman": "A French artist of Nouveau Réalisme, close to Klein, but unrelated to this blue."
+  },
+  "explication": "Yves Klein (1928–1962) developed this blue in 1956 with Édouard Adam, a Parisian paint dealer. On May 19, 1960, he filed the process with France's INPI in a Soleau envelope: proof of date, not a patent.\n\nSource: https://fr.wikipedia.org/wiki/Yves_Klein",
+  "astuce": "IKB stands for International Klein Blue: the K is for Klein."
+ },
+ {
+  "id": "908a13a9-93f1-4e8e-80dc-100fce039fa7",
+  "statut": "a-adapter",
+  "raison": "Fait douteux, traduit tel quel : la note de Chuck Berry prête au Rock & Roll Hall of Fame un classement (« seul Elvis l'a devancé en influence ») que la note de vérification ne confirme pas ; le Hall of Fame dit plutôt que Berry est celui qui s'approche le plus d'avoir inventé le rock'n'roll.",
+  "enonce": "Which American singer, nicknamed “The King,” revolutionized 1950s popular music?",
+  "reponse": "Elvis Presley",
+  "choix": [
+   "Elvis Presley",
+   "Chuck Berry",
+   "Little Richard",
+   "Buddy Holly"
+  ],
+  "notesParChoix": {
+   "Chuck Berry": "Another major 1950s pioneer: for the Rock & Roll Hall of Fame, only Elvis surpassed him in influence.",
+   "Little Richard": "Another flamboyant 1950s pioneer, inducted into the Rock & Roll Hall of Fame the same year as Elvis, in 1986.",
+   "Buddy Holly": "Another 1950s pioneer, also inducted into the Rock & Roll Hall of Fame in 1986."
+  },
+  "explication": "His onstage hip-shaking caused real controversy at the time in a still very conservative America.\n\nSource: https://fr.wikipedia.org/wiki/Elvis_Presley",
+  "astuce": "ELVIS rhymes with PELVIS: his hip-shaking earned the King the nickname “Elvis the Pelvis.”"
+ },
+ {
+  "id": "dbadb430-6912-4746-af13-8909c115109c",
+  "statut": "traduite",
+  "enonce": "Which composer set the “Ode to Joy” in the final movement of his Ninth Symphony, a melody that became the official anthem of the European Union?",
+  "reponse": "Ludwig van Beethoven",
+  "choix": [
+   "Ludwig van Beethoven",
+   "Friedrich Schiller",
+   "Johannes Brahms",
+   "Franz Schubert"
+  ],
+  "notesParChoix": null,
+  "explication": "This melody closes Beethoven's Ninth Symphony, first performed in 1824, on a poem by Friedrich Schiller. The Council of Europe made it its anthem in 1972, then the leaders of the European Communities, which became the European Union, adopted it in 1985 — an anthem without words, music only.\n\nSource: https://fr.wikipedia.org/wiki/Ode_%C3%A0_la_joie",
+  "astuce": "BEETHOVEN has 9 letters, like the number of the symphony that carries the Ode to Joy."
+ },
+ {
+  "id": "15c308c4-424a-4c55-9baa-d834c0d553fa",
+  "statut": "traduite",
+  "enonce": "Which 19th-century German composer, often seen as Beethoven's direct heir, wrote a famous “Lullaby”?",
+  "reponse": "Johannes Brahms",
+  "choix": [
+   "Johannes Brahms",
+   "Franz Liszt",
+   "Richard Wagner",
+   "Robert Schumann"
+  ],
+  "notesParChoix": null,
+  "explication": "He took more than twenty years to finish his first symphony, intimidated by Beethoven's legacy.\n\nSource: https://fr.wikipedia.org/wiki/Johannes_Brahms",
+  "astuce": "The “three Bs” of music: Bach, Beethoven and their heir, Brahms."
+ },
+ {
+  "id": "103cd3d3-0734-4481-bd0c-1b8d4f8dffc7",
+  "statut": "traduite",
+  "enonce": "Which Austrian composer, nicknamed the “father of the symphony” and of the string quartet, spent more than thirty years in the service of the princely Esterházy family?",
+  "reponse": "Joseph Haydn",
+  "choix": [
+   "Joseph Haydn",
+   "Wolfgang Amadeus Mozart",
+   "Christoph Willibald Gluck",
+   "Antonio Salieri"
+  ],
+  "notesParChoix": {
+   "Wolfgang Amadeus Mozart": "An Austrian contemporary and friend of Haydn, but not in the Esterházys' service.",
+   "Christoph Willibald Gluck": "A German composer who reformed opera, not this nickname.",
+   "Antonio Salieri": "An Italian composer at the Viennese court, not the Esterházy family."
+  },
+  "explication": "Joseph Haydn (1732–1809) served the Esterházy family from 1761, becoming Kapellmeister in 1766; his musical isolation, in his own words, “forced [him] to become original.”\n\nSource: https://fr.wikipedia.org/wiki/Joseph_Haydn",
+  "astuce": "He was nicknamed “Papa Haydn”: the father of the symphony is him."
+ },
+ {
+  "id": "a2e01011-d476-44bb-b57d-1f95b2244da6",
+  "statut": "traduite",
+  "enonce": "Which Baroque composer, father of some twenty children, several of whom became composers themselves, wrote the “Brandenburg Concertos”?",
+  "reponse": "Johann Sebastian Bach",
+  "choix": [
+   "Johann Sebastian Bach",
+   "George Frideric Handel",
+   "Antonio Vivaldi",
+   "Georg Philipp Telemann"
+  ],
+  "notesParChoix": {
+   "George Frideric Handel": "Born the same year as Bach, 1685, he spent most of his career in London, where he died.",
+   "Antonio Vivaldi": "A Venetian priest nicknamed “the Red Priest,” composer of “The Four Seasons.”",
+   "Georg Philipp Telemann": "A German contemporary of Bach, one of the most prolific composers in history (about 3,700 surviving scores)."
+  },
+  "explication": "He dedicated them in 1721 to Margrave Christian Ludwig of Brandenburg, hence their name. Out of fashion after his death, Bach was rediscovered in the 19th century, notably thanks to Mendelssohn.\n\nSource: https://fr.wikipedia.org/wiki/Jean-S%C3%A9bastien_Bach",
+  "astuce": "B for Bach, B for Brandenburg."
+ },
+ {
+  "id": "31e47f46-f645-4baf-a943-aaaa09cb10c3",
+  "statut": "traduite",
+  "enonce": "Which composer wrote the tone poem “Also sprach Zarathustra” (1896), inspired by Nietzsche and made famous by its use in a Stanley Kubrick film?",
+  "reponse": "Richard Strauss",
+  "choix": [
+   "Richard Strauss",
+   "Gustav Mahler",
+   "Richard Wagner",
+   "Max Reger"
+  ],
+  "notesParChoix": {
+   "Gustav Mahler": "A contemporary Austrian composer and symphonist, not the author of this work.",
+   "Richard Wagner": "An earlier German composer, author of The Ring of the Nibelung.",
+   "Max Reger": "A contemporary German composer, focused rather on organ and chamber music."
+  },
+  "explication": "The German Richard Strauss (1864–1949) composed Also sprach Zarathustra in 1896; its opening theme was popularized by Stanley Kubrick's film 2001: A Space Odyssey (1968).\n\nSource: https://fr.wikipedia.org/wiki/Richard_Strauss",
+  "astuce": "ZarathuSTRA ends with the letters that open STRAuss: the title leads straight to Richard Strauss."
+ },
+ {
+  "id": "2297971f-a97e-41ce-a3f8-ac87ac081b08",
+  "statut": "a-adapter",
+  "raison": "Astuce à réécrire : jeu de mots français (« ramer » dans RAMEau), traduit avec sa glose faute d'équivalent anglais.",
+  "enonce": "Which French Baroque composer, also a theorist of harmony with his “Treatise on Harmony” (1722), wrote the operas “Les Indes galantes” and “Hippolyte et Aricie”?",
+  "reponse": "Jean-Philippe Rameau",
+  "choix": [
+   "Jean-Philippe Rameau",
+   "Jean-Baptiste Lully",
+   "François Couperin",
+   "Marc-Antoine Charpentier"
+  ],
+  "notesParChoix": {
+   "Jean-Baptiste Lully": "An earlier Italian-French composer, founder of French tragédie lyrique.",
+   "François Couperin": "A contemporary French composer, chiefly a harpsichordist.",
+   "Marc-Antoine Charpentier": "An earlier French composer, mainly of sacred music."
+  },
+  "explication": "Jean-Philippe Rameau (1683–1764), theorist of classical harmony with his 1722 Treatise, composed Hippolyte et Aricie (1733) and Les Indes galantes (1735).\n\nSource: https://fr.wikipedia.org/wiki/Jean-Philippe_Rameau",
+  "astuce": "French “ramer” means to row: all the way to Les Indes galantes, RAMEau holds the oar."
+ }
+]

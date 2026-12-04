@@ -1,0 +1,897 @@
+[
+ {
+  "id": "845e7514-2c17-4d2e-a812-e90b1803168e",
+  "statut": "traduite",
+  "enonce": "Which 19th-century Italian composer, creator of the operas “Nabucco,” “La Traviata” and “Aida,” remains one of the most performed in the world?",
+  "reponse": "Giuseppe Verdi",
+  "choix": [
+   "Giuseppe Verdi",
+   "Giacomo Puccini",
+   "Gioachino Rossini",
+   "Vincenzo Bellini"
+  ],
+  "notesParChoix": {
+   "Giacomo Puccini": "Composer of “La Bohème,” “Tosca” and “Madama Butterfly,” born in 1858.",
+   "Gioachino Rossini": "Composer of “The Barber of Seville” and “William Tell,” died in 1868.",
+   "Vincenzo Bellini": "Composer of “Norma” and “La Sonnambula,” died in 1835."
+  },
+  "explication": "In 19th-century Italy, his name also became a political symbol of national unity.\n\nSource: https://fr.wikipedia.org/wiki/Giuseppe_Verdi",
+  "astuce": "“Viva VERDI!” shouted Italian patriots: Vittorio Emanuele Re D'Italia."
+ },
+ {
+  "id": "1fa7d068-6d36-47e3-8de1-30e93b7b2c5a",
+  "statut": "traduite",
+  "enonce": "Which 20th-century Russian composer wrote the musical tale “Peter and the Wolf,” meant to introduce children to the instruments of the orchestra?",
+  "reponse": "Sergei Prokofiev",
+  "choix": [
+   "Sergei Prokofiev",
+   "Dmitri Shostakovich",
+   "Igor Stravinsky",
+   "Aram Khachaturian"
+  ],
+  "notesParChoix": null,
+  "explication": "Each character in the story is paired with its own instrument and musical theme: the flute for the bird, the oboe for the duck, the horns for the wolf.\n\nSource: https://fr.wikipedia.org/wiki/Sergue%C3%AF_Prokofiev",
+  "astuce": "Prokofiev, the orchestra's PROF: with “Peter and the Wolf,” he teaches children its instruments."
+ },
+ {
+  "id": "5f34823e-5a64-4338-82f3-43486aa8c681",
+  "statut": "traduite",
+  "enonce": "Which composer, who led a reform of opera calling for more naturalness and dramatic truth, wrote “Orfeo ed Euridice” (1762)?",
+  "reponse": "Christoph Willibald Gluck",
+  "choix": [
+   "Christoph Willibald Gluck",
+   "Jean-Philippe Rameau",
+   "Joseph Haydn",
+   "Antonio Salieri"
+  ],
+  "notesParChoix": {
+   "Jean-Philippe Rameau": "French composer of the previous generation (1683-1764), a major figure of French opera; the reform launched in Vienna in 1762 was not his.",
+   "Joseph Haydn": "A younger Austrian composer (1732-1809): his own Orfeo ed Euridice (L'anima del filosofo) dates from 1791, unrelated to this reform.",
+   "Antonio Salieri": "Venetian composer (1750-1825), a friend of Gluck and influenced by him, but he was only twelve in 1762."
+  },
+  "explication": "Christoph Willibald Gluck (1714-1787) launched a reform of opera seeking fluidity and dramatic truth; Orfeo ed Euridice (1762) marks its starting point.\n\nSource: https://fr.wikipedia.org/wiki/Christoph_Willibald_Gluck",
+  "astuce": "GLUCK, almost Glück, German for “happiness”: his Orfeo ends happily, as Love revives Eurydice."
+ },
+ {
+  "id": "07b0adaa-c82a-4fae-8d67-d0de08cce833",
+  "statut": "traduite",
+  "enonce": "Which critic, writing in Le Charivari, mocked “Impression, Sunrise” in 1874, unwittingly giving the Impressionist movement its name?",
+  "reponse": "Louis Leroy",
+  "choix": [
+   "Louis Leroy",
+   "Théodore Duret",
+   "Émile Zola",
+   "Charles Baudelaire"
+  ],
+  "notesParChoix": null,
+  "explication": "On April 25, 1874, in the satirical paper Le Charivari, Louis Leroy titled his review of the group's first exhibition “The Exhibition of the Impressionists,” a mocking pun on the title of Monet's painting. A few days later, the critic Jules Castagnary took up the term in a positive sense; it would end up naming the whole movement.\n\nSource: https://fr.wikipedia.org/wiki/Impression,_soleil_levant",
+  "astuce": "LEROY means “the king”: the king of mockery, who named Impressionism by jeering at Monet."
+ },
+ {
+  "id": "438fb3b2-aaf5-4dee-acd8-f4a8987e1dc3",
+  "statut": "traduite",
+  "enonce": "What painting is this?",
+  "reponse": "Water Lilies",
+  "choix": [
+   "Water Lilies",
+   "The Starry Night",
+   "Impression, Sunrise",
+   "Le Déjeuner sur l'herbe"
+  ],
+  "notesParChoix": {
+   "The Starry Night": "Painting by Vincent van Gogh, made in Saint-Rémy-de-Provence in 1889.",
+   "Impression, Sunrise": "Also by Monet, but it shows the port of Le Havre at sunrise, shown at the first Impressionist exhibition in 1874.",
+   "Le Déjeuner sur l'herbe": "Painting by Édouard Manet, completed in 1863 and shown at the Salon des Refusés."
+  },
+  "explication": "Claude Monet painted nearly 250 canvases of water lilies in his garden at Giverny during the last thirty years of his life. This detail comes from a canvas painted around 1915, held at the Neue Pinakothek in Munich.\n\nSource: https://fr.wikipedia.org/wiki/Les_Nymphéas",
+  "astuce": "Their Latin name, NYMPHAEA, comes from NYMPH: the flower of naiads, the nymphs of lakes and springs."
+ },
+ {
+  "id": "8dba156d-38af-4528-98e0-440a359398cc",
+  "statut": "traduite",
+  "enonce": "What painting is this?",
+  "reponse": "Las Meninas",
+  "choix": [
+   "Las Meninas",
+   "The Raft of the Medusa",
+   "La Grande Odalisque",
+   "The Night Watch"
+  ],
+  "notesParChoix": {
+   "The Raft of the Medusa": "Géricault's canvas (1818-1819): castaways crowded onto a raft, not a court scene.",
+   "La Grande Odalisque": "Painting by Ingres (1814): a reclining nude woman, seen from behind.",
+   "The Night Watch": "Another great 17th-century group portrait, but by Rembrandt (1642): a company of the Amsterdam militia."
+  },
+  "explication": "Diego Velázquez portrays himself at work on a canvas, alongside the Infanta Margarita Teresa of Spain and her entourage — a famous play of mirrors and perspectives.\n\nSource: https://fr.wikipedia.org/wiki/Les_M%C3%A9nines",
+  "astuce": "The MENINAS are the maids of honor surrounding the little Infanta, at the center of the canvas."
+ },
+ {
+  "id": "772dc496-6032-46d5-92a8-d910618817e0",
+  "statut": "traduite",
+  "enonce": "What painting is this?",
+  "reponse": "The Night Watch",
+  "choix": [
+   "The Night Watch",
+   "Las Meninas",
+   "The Anatomy Lesson of Dr. Tulp",
+   "The Syndics of the Drapers' Guild"
+  ],
+  "notesParChoix": {
+   "Las Meninas": "Velázquez, 1656, at the Prado: the family of Philip IV, a court scene and not a militia.",
+   "The Anatomy Lesson of Dr. Tulp": "Another group portrait by Rembrandt (1632): an anatomy demonstration, not an armed company.",
+   "The Syndics of the Drapers' Guild": "Rembrandt's last great group portrait (1662): notables of the drapers' guild, unarmed."
+  },
+  "explication": "Rembrandt paints a company of Amsterdam's civic guard in full action rather than in a stiff pose — a radical break with the group portraits of the time.\n\nSource: https://fr.wikipedia.org/wiki/La_Ronde_de_nuit",
+  "astuce": "A painting so dark it was thought to show a NIGHT scene: hence The Night Watch."
+ },
+ {
+  "id": "0e1b5458-c4e3-4f83-aa87-dbcffb0c518a",
+  "statut": "traduite",
+  "enonce": "What painting is this?",
+  "reponse": "The Garden of Earthly Delights",
+  "choix": [
+   "The Garden of Earthly Delights",
+   "Landscape with the Fall of Icarus",
+   "Composition VIII",
+   "The Night Watch"
+  ],
+  "notesParChoix": null,
+  "explication": "This triptych by Hieronymus Bosch, teeming with fantastic creatures, reads from left to right: Paradise, earthly pleasures, then Hell.\n\nSource: https://fr.wikipedia.org/wiki/Le_Jardin_des_d%C3%A9lices",
+  "astuce": "Giant fruit and naked bodies everywhere: it's Hieronymus Bosch's Garden of Earthly DELIGHTS."
+ },
+ {
+  "id": "7794489b-be27-48f8-bb7a-f9cb99919ea0",
+  "statut": "traduite",
+  "enonce": "What painting is this?",
+  "reponse": "The Oath of the Horatii",
+  "choix": [
+   "The Oath of the Horatii",
+   "The Tennis Court Oath",
+   "The Death of Socrates",
+   "The Raft of the Medusa"
+  ],
+  "notesParChoix": {
+   "The Tennis Court Oath": "David's unfinished painting (1791-1792): the deputies' oath at Versailles, with no Romans or swords.",
+   "The Death of Socrates": "Painting by David (1787): the condemned Greek philosopher is about to drink the hemlock.",
+   "The Raft of the Medusa": "Painting by Théodore Géricault (1818-1819): castaways crowded onto a raft."
+  },
+  "explication": "Jacques-Louis David paints three Roman brothers swearing to their father to conquer or die for Rome — a work that became a manifesto of the Neoclassical style.\n\nSource: https://fr.wikipedia.org/wiki/Le_Serment_des_Horaces",
+  "astuce": "All in threes — three arches, three brothers, three swords: the oath of the three HORATII."
+ },
+ {
+  "id": "7659ff71-9d89-40c0-a1b2-5dadca4b1d6a",
+  "statut": "traduite",
+  "enonce": "What painting is this?",
+  "reponse": "Composition VIII",
+  "choix": [
+   "Composition VIII",
+   "Broadway Boogie Woogie",
+   "Black Square",
+   "Electric Prisms"
+  ],
+  "notesParChoix": {
+   "Broadway Boogie Woogie": "Piet Mondrian's last completed painting (1942-1943): a grid of yellow lines dotted with colored squares, at MoMA.",
+   "Black Square": "Kazimir Malevich, 1915: a single black square on the canvas.",
+   "Electric Prisms": "Sonia Delaunay, 1914: the colored halos of Paris's electric streetlights, a work of Simultanism."
+  },
+  "explication": "Wassily Kandinsky, a pioneer of abstract art, arranges circles, lines and triangles without any reference to a recognizable subject.\n\nSource: https://fr.wikipedia.org/wiki/Composition_VIII",
+  "astuce": "An 8 is two circles stacked: Kandinsky's Composition VIII is strewn with them."
+ },
+ {
+  "id": "666737e4-6581-478e-84a5-c9081b8ad81a",
+  "statut": "traduite",
+  "enonce": "What painting is this?",
+  "reponse": "La Grande Odalisque",
+  "choix": [
+   "La Grande Odalisque",
+   "Olympia",
+   "The Nude Maja",
+   "Venus of Urbino"
+  ],
+  "notesParChoix": {
+   "Olympia": "Reclining nude by Édouard Manet, painted in 1863 and held at the Musée d'Orsay, which caused a scandal at the Salon of 1865.",
+   "The Nude Maja": "Reclining nude by Goya, painted before 1800, the woman looking straight at the viewer.",
+   "Venus of Urbino": "Reclining nude by Titian, painted in 1538 and held at the Uffizi in Florence."
+  },
+  "explication": "Jean-Auguste-Dominique Ingres deliberately lengthened this figure's spine by several vertebrae to accentuate the sinuous pose — a deliberate anatomical distortion that was long criticized.\n\nSource: https://fr.wikipedia.org/wiki/La_Grande_Odalisque",
+  "astuce": "La GRANDE Odalisque: grand indeed, with a back a few vertebrae too long."
+ },
+ {
+  "id": "6473190f-5384-4c40-bdf9-578c9d1ee73f",
+  "statut": "traduite",
+  "enonce": "What is the architectural style, marked by decorative exuberance and curving forms, that spread across Europe from the 17th to the mid-18th century and is exemplified in Rome by Borromini's churches?",
+  "reponse": "Baroque",
+  "choix": [
+   "Baroque",
+   "Gothic",
+   "Romanesque",
+   "Neoclassical"
+  ],
+  "notesParChoix": {
+   "Gothic": "Medieval style born in the Île-de-France in the 12th century, the style of the great cathedrals.",
+   "Romanesque": "The first great style of the Middle Ages, established around 1060, long before the Baroque.",
+   "Neoclassical": "It followed the Baroque and Rococo in the second half of the 18th century, returning to Greco-Roman forms."
+  },
+  "explication": "Born in Italy in the context of the Catholic Counter-Reformation, the Baroque style sought to impress and move the viewer through theatricality, movement and contrasts of light; it later ran its course in the Rococo before giving way to Neoclassicism. In France, the architecture of Versailles is usually called “classical” instead.\n\nSource: https://fr.wikipedia.org/wiki/Architecture_baroque",
+  "astuce": "A BAROQUE pearl is an irregular one: the BAROQUE style, too, shuns regularity."
+ },
+ {
+  "id": "82c7c01a-0770-458f-a982-505e3d6bd8bf",
+  "statut": "traduite",
+  "enonce": "Which 19th-century artistic movement favors the expression of feelings, imagination and untamed nature?",
+  "reponse": "Romanticism",
+  "choix": [
+   "Romanticism",
+   "Classicism",
+   "Realism",
+   "Naturalism"
+  ],
+  "notesParChoix": {
+   "Classicism": "Dominant in France in the 17th century, it favors reason, order and restraint: Romanticism was built against it.",
+   "Realism": "Emerging in the mid-19th century as a reaction to Romanticism, it seeks a raw depiction of reality and everyday life.",
+   "Naturalism": "A mainly literary movement, led by Émile Zola, that depicts reality based on meticulous documentation."
+  },
+  "explication": "The painter Eugène Delacroix is one of its most illustrious representatives in France, notably with “Liberty Leading the People.”\n\nSource: https://fr.wikipedia.org/wiki/Romantisme",
+  "astuce": "ROMANTIC first meant “like a romance,” a tale that speaks to the imagination."
+ },
+ {
+  "id": "38803573-46a8-48ec-9178-8c19fda5427c",
+  "statut": "traduite",
+  "enonce": "Which early 20th-century artistic movement, associated with the urinal Marcel Duchamp presented as a work of art, challenged the very definition of art?",
+  "reponse": "Dada",
+  "choix": [
+   "Dada",
+   "Futurism",
+   "Constructivism",
+   "Expressionism"
+  ],
+  "notesParChoix": {
+   "Futurism": "It broke with tradition, not with the very idea of the work of art.",
+   "Constructivism": "A movement born in Russia in the early 20th century, based on rigorous geometric compositions and unrelated to Duchamp's urinal.",
+   "Expressionism": "A figurative movement of the early 20th century, condemned by the Nazis as “degenerate art”; it distorted reality without challenging the idea of the work of art."
+  },
+  "explication": "Born in Zurich in 1916, at the Cabaret Voltaire, as a reaction to the absurdity of World War I, the Dada movement rejected logic and conventional aesthetics. In New York, Duchamp's urinal, titled Fountain (1917) and rejected by the Society of Independent Artists' show, remains one of the most provocative and influential artistic gestures of the 20th century.\n\nSource: https://fr.wikipedia.org/wiki/Dada",
+  "astuce": "Dada, French baby talk for “horsey,” picked at random, they say: an absurd name to taunt art."
+ },
+ {
+  "id": "05ee184d-a5c6-4774-bb67-670b445db8d4",
+  "statut": "traduite",
+  "enonce": "Which artistic and architectural movement, dominant in France under Louis XIV, favors order, restraint and the imitation of ancient models?",
+  "reponse": "Classicism",
+  "choix": [
+   "Classicism",
+   "Baroque",
+   "Romanticism",
+   "Rococo"
+  ],
+  "notesParChoix": null,
+  "explication": "The Palace of Versailles, in its overall architecture, is one of its most accomplished expressions.\n\nSource: https://fr.wikipedia.org/wiki/Classicisme_fran%C3%A7ais",
+  "astuce": "From Latin classicus, “first-class”: a model to follow, like the Ancients CLASSICISM imitates."
+ },
+ {
+  "id": "b6370f1b-4a58-4485-8379-bd7f8c8772be",
+  "statut": "traduite",
+  "enonce": "Which artistic and decorative movement, which appeared in the late 19th century and is marked by curving lines inspired by nature, is also called “Jugendstil” in Germany?",
+  "reponse": "Art Nouveau",
+  "choix": [
+   "Art Nouveau",
+   "Art Deco",
+   "Symbolism",
+   "Bauhaus"
+  ],
+  "notesParChoix": null,
+  "explication": "The Paris Métro entrances designed by Hector Guimard are among its best-known examples.\n\nSource: https://fr.wikipedia.org/wiki/Art_nouveau",
+  "astuce": "Jugendstil, the “youth style”: a YOUNG art, and so a NEW art."
+ },
+ {
+  "id": "dd589117-8d57-4d27-a60b-b93aeefbd75d",
+  "statut": "traduite",
+  "enonce": "Which artistic and literary movement, launched in 1909 by a manifesto by Marinetti published in Le Figaro, glorifies machines, speed and modern life?",
+  "reponse": "Futurism",
+  "choix": [
+   "Futurism",
+   "Cubism",
+   "Fauvism",
+   "Suprematism"
+  ],
+  "notesParChoix": {
+   "Cubism": "The Futurists borrowed some of its techniques, but it owes nothing to Marinetti's manifesto.",
+   "Fauvism": "A movement born in France that owes nothing to Marinetti's manifesto.",
+   "Suprematism": "A movement born in Russia that owes nothing to Marinetti's manifesto."
+  },
+  "explication": "Its first painters, including Umberto Boccioni and Giacomo Balla, sought to paint movement itself, a “universal dynamism”; Futurism also spread to sculpture, music and theater.\n\nSource: https://fr.wikipedia.org/wiki/Futurisme",
+  "astuce": "FUTURISM looks to the FUTURE: machines and speed against the past."
+ },
+ {
+  "id": "74966868-2e5b-4728-8734-21f7ebc8a0e8",
+  "statut": "traduite",
+  "enonce": "Which artistic and literary movement, launched in 1924 by a manifesto, explores the unconscious, dreams and the irrational in creation?",
+  "reponse": "Surrealism",
+  "choix": [
+   "Surrealism",
+   "Dadaism",
+   "Symbolism",
+   "Expressionism"
+  ],
+  "notesParChoix": null,
+  "explication": "The manifesto is André Breton's, but the word comes from Apollinaire, who in 1917 subtitled his play The Breasts of Tiresias “a surrealist drama.” The movement draws notably on Freud's theories of the unconscious and the interpretation of dreams.\n\nSource: https://fr.wikipedia.org/wiki/Surr%C3%A9alisme",
+  "astuce": "SURrealism: SUR-, “above” the real — the “superior reality” of dreams and the unconscious."
+ },
+ {
+  "id": "8f97dc59-e7ba-4b48-af48-4e5da970cd6d",
+  "statut": "traduite",
+  "enonce": "Which French art movement, founded in 1960 by the critic Pierre Restany with Yves Klein, Arman and Jean Tinguely among others, turns everyday objects into art?",
+  "reponse": "Nouveau Réalisme",
+  "choix": [
+   "Nouveau Réalisme",
+   "Pop Art",
+   "Fluxus",
+   "Supports/Surfaces"
+  ],
+  "notesParChoix": {
+   "Pop Art": "A contemporary movement born in the United States and the United Kingdom, not founded by Restany.",
+   "Fluxus": "An international movement launched by George Maciunas in the 1960s, unrelated to Restany.",
+   "Supports/Surfaces": "A later French movement (late 1960s), focused on the materiality of painting."
+  },
+  "explication": "The term was coined by the critic Pierre Restany in May 1960; on October 27, 1960, Klein, Arman, Tinguely, Spoerri, Hains, Villeglé, Dufrêne and Raysse signed the group's founding declaration with him. César and Mimmo Rotella, who were invited, could not come; Niki de Saint Phalle joined the group in 1961.\n\nSource: https://fr.wikipedia.org/wiki/Nouveau_r%C3%A9alisme",
+  "astuce": "Restany spoke of a “poetic recycling of the REAL”: hence Nouveau RÉALisme, New Realism."
+ },
+ {
+  "id": "05a4d3bb-da87-4887-b45d-14349a14da64",
+  "statut": "traduite",
+  "enonce": "Which artistic movement, especially developed in Germany in the early 20th century, puts the artist's inner emotions ahead of a faithful depiction of reality?",
+  "reponse": "Expressionism",
+  "choix": [
+   "Expressionism",
+   "Fauvism",
+   "Cubism",
+   "Futurism"
+  ],
+  "notesParChoix": null,
+  "explication": "The Norwegian painter Edvard Munch is often cited as a major forerunner of the movement.\n\nSource: https://fr.wikipedia.org/wiki/Expressionnisme",
+  "astuce": "EXPRESSIONISM: EXPRESSING what you feel inside, rather than copying what you see outside."
+ },
+ {
+  "id": "b9db2987-7acc-4241-87fb-92b2985a6260",
+  "statut": "traduite",
+  "enonce": "Which early 20th-century painting movement, led notably by Henri Matisse, is characterized by bright, non-naturalistic colors applied in flat areas?",
+  "reponse": "Fauvism",
+  "choix": [
+   "Fauvism",
+   "Cubism",
+   "Expressionism",
+   "Pointillism"
+  ],
+  "notesParChoix": null,
+  "explication": "The name comes from an art critic who, shocked by the violent colors on show at the 1905 Salon d'Automne, called the artists “fauves” (“wild beasts”).\n\nSource: https://fr.wikipedia.org/wiki/Fauvisme",
+  "astuce": "Colors that roar on the canvas like wild beasts — fauves, in French: that's FAUVISM."
+ },
+ {
+  "id": "10f9e5d8-8f10-45b9-bfd5-8714edc3c3ba",
+  "statut": "traduite",
+  "enonce": "Which Florence museum, housed in a former administrative building designed by Vasari, holds one of the richest collections of Italian Renaissance painting?",
+  "reponse": "The Uffizi Gallery",
+  "choix": [
+   "The Uffizi Gallery",
+   "The Accademia Gallery",
+   "The Pitti Palace",
+   "The Bargello Museum"
+  ],
+  "notesParChoix": {
+   "The Accademia Gallery": "Another Florentine museum, famous above all for Michelangelo's David.",
+   "The Pitti Palace": "Former Medici residence in Florence, home to other collections.",
+   "The Bargello Museum": "Florentine museum devoted to Renaissance sculpture."
+  },
+  "explication": "The Uffizi Gallery, housed in the palace designed by Giorgio Vasari and opened to the public in 1769, holds a major collection of Italian Renaissance painting, including works by Botticelli.\n\nSource: https://www.uffizi.it/en/pages/about-us",
+  "astuce": "UFFIZI means “offices”: the administrative building designed by Vasari."
+ },
+ {
+  "id": "009a7961-e9bb-4d9e-88ce-d2ad83d3788b",
+  "statut": "traduite",
+  "enonce": "Which Madrid museum, opened in 1819, holds the world's largest collection of Spanish painting, notably by Velázquez and Goya?",
+  "reponse": "The Prado Museum",
+  "choix": [
+   "The Prado Museum",
+   "The Reina Sofía Museum",
+   "The Thyssen-Bornemisza Museum",
+   "The National Art Museum of Catalonia"
+  ],
+  "notesParChoix": {
+   "The Reina Sofía Museum": "Madrid museum of modern and contemporary art (Picasso's Guernica), not of old masters.",
+   "The Thyssen-Bornemisza Museum": "Madrid museum built on a private collection, complementing the Prado.",
+   "The National Art Museum of Catalonia": "A museum in Barcelona, not Madrid."
+  },
+  "explication": "The Prado Museum, opened in 1819 in Madrid, holds the world's largest collection of Spanish painting, notably Velázquez and Goya.\n\nSource: https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Prado",
+  "astuce": "“Prado” means “meadow”: the museum is named after the Madrid promenade where it stands."
+ },
+ {
+  "id": "85ee515a-112d-4b9c-ab16-2599ec28436a",
+  "statut": "traduite",
+  "enonce": "Which Paris museum of modern and contemporary art, opened in 1977, is recognizable by an architecture that puts its pipes and escalators on the outside of the building?",
+  "reponse": "The Centre Pompidou",
+  "choix": [
+   "The Centre Pompidou",
+   "The Musée d'Orsay",
+   "The Palais de Tokyo",
+   "The Fondation Louis Vuitton"
+  ],
+  "notesParChoix": {
+   "The Musée d'Orsay": "Housed in the former Gare d'Orsay railway station, it opened in 1986 and covers Western art from 1848 to 1914.",
+   "The Palais de Tokyo": "Built for the 1937 International Exposition, it is entirely clad in marble.",
+   "The Fondation Louis Vuitton": "A Frank Gehry building in the Bois de Boulogne, opened in 2014."
+  },
+  "explication": "This architectural choice, heavily criticized at the time, frees up as much interior space as possible for exhibitions.\n\nSource: https://fr.wikipedia.org/wiki/Centre_Pompidou",
+  "astuce": "Pipes everywhere, like a giant PUMP room: it's the Centre POMPidou."
+ },
+ {
+  "id": "d752de3b-644c-476e-ab38-7cf1cf38138c",
+  "statut": "traduite",
+  "enonce": "Which Mozart opera features a seducer punished by the vengeful statue of a man he killed?",
+  "reponse": "Don Giovanni",
+  "choix": [
+   "Don Giovanni",
+   "The Marriage of Figaro",
+   "The Magic Flute",
+   "Così fan tutte"
+  ],
+  "notesParChoix": null,
+  "explication": "First performed in Prague in 1787, this opera blends comedy and tragedy; the statue is that of the Commendatore, Donna Anna's father, whom the seducer killed in a duel in the first act.\n\nSource: https://fr.wikipedia.org/wiki/Don_Giovanni",
+  "astuce": "GIOVANNI is Italian for JUAN: Don Giovanni is none other than Don Juan."
+ },
+ {
+  "id": "55b5a68d-12a6-44ad-b70a-b3bbfbe9bba9",
+  "statut": "a-adapter",
+  "raison": "astuce à réécrire : jeu sur le français « rigoler », traduit avec sa glose faute de mieux.",
+  "enonce": "Which Italian opera features a court jester whose daughter, Gilda, is seduced by the Duke of Mantua disguised as a poor student?",
+  "reponse": "Rigoletto",
+  "choix": [
+   "Rigoletto",
+   "La Traviata",
+   "Aida",
+   "Nabucco"
+  ],
+  "notesParChoix": {
+   "La Traviata": "Verdi opera premiered in 1853, based on Alexandre Dumas fils's “The Lady of the Camellias”: Violetta, a Parisian courtesan.",
+   "Aida": "Verdi opera premiered in Cairo in 1871: the love of an Ethiopian slave and the Egyptian captain Radamès.",
+   "Nabucco": "Verdi opera premiered at La Scala in 1842, about the Babylonian king Nebuchadnezzar, famous for the chorus “Va, pensiero.”"
+  },
+  "explication": "Premiered in 1851 at La Fenice in Venice, based on Victor Hugo's “Le roi s'amuse,” this Verdi opera contains the aria “La donna è mobile,” one of the most famous in the repertoire. Fearing copies, Verdi handed the score to the tenor only a few days before the premiere, making him swear not to sing or whistle it in public.\n\nSource: https://fr.wikipedia.org/wiki/Rigoletto",
+  "astuce": "RIGOletto echoes the French rigoler, “to laugh”: he's the jester who makes the court laugh."
+ },
+ {
+  "id": "9c53185d-62c9-4281-aac3-fbdfd1d78a42",
+  "statut": "traduite",
+  "enonce": "Which German Renaissance painter, famous for his engravings and his Christ-like self-portrait, made “Melencolia I”?",
+  "reponse": "Albrecht Dürer",
+  "choix": [
+   "Albrecht Dürer",
+   "Lucas Cranach the Elder",
+   "Hans Holbein the Younger",
+   "Matthias Grünewald"
+  ],
+  "notesParChoix": {
+   "Lucas Cranach the Elder": "Painter and engraver of the German Renaissance, he reused the motifs of Melencolia I in several painted Melancholias between 1528 and 1533; the 1514 engraving is by Dürer.",
+   "Hans Holbein the Younger": "Portraitist of the Northern Renaissance, painter of The Ambassadors (1533) and of Henry VIII.",
+   "Matthias Grünewald": "German painter contemporary with Dürer, known for the Isenheim Altarpiece."
+  },
+  "explication": "Considered one of the greatest engravers in the history of art, Dürer brought the ideas of the Italian Renaissance to Northern Europe, notably the mathematical mastery of perspective.\n\nSource: https://fr.wikipedia.org/wiki/Albrecht_D%C3%BCrer",
+  "astuce": "Melancholy enDURES: it was DÜRER who engraved it."
+ },
+ {
+  "id": "0104a496-c80b-4d9e-8564-3bc9a5c6fce5",
+  "statut": "traduite",
+  "enonce": "Which German painter, a close friend of Martin Luther and godfather to one of his children, illustrated the Protestant Reformation and ran a prolific workshop in Wittenberg?",
+  "reponse": "Lucas Cranach the Elder",
+  "choix": [
+   "Lucas Cranach the Elder",
+   "Albrecht Dürer",
+   "Hans Holbein the Younger",
+   "Matthias Grünewald"
+  ],
+  "notesParChoix": {
+   "Albrecht Dürer": "A contemporary German painter-engraver, not especially close to Luther.",
+   "Hans Holbein the Younger": "A German painter, but active mostly in England at the court of Henry VIII.",
+   "Matthias Grünewald": "German painter of the Isenheim Altarpiece, without such ties to Luther."
+  },
+  "explication": "Lucas Cranach the Elder (1472-1553), settled in Wittenberg from 1505, was a close friend of Luther and illustrated the Reformation, notably through 21 prints on the Apocalypse in 1522.\n\nSource: https://fr.wikipedia.org/wiki/Lucas_Cranach_l%27Ancien",
+  "astuce": "Godfather to a child of Luther's: CRANACH was the Reformer's close friend, not just his illustrator."
+ },
+ {
+  "id": "e100db33-cc49-4536-8aba-40ed3a7f211b",
+  "statut": "traduite",
+  "enonce": "Which German painter, official portraitist to King Henry VIII of England, painted “The Ambassadors,” a picture hiding an anamorphic skull?",
+  "reponse": "Hans Holbein the Younger",
+  "choix": [
+   "Hans Holbein the Younger",
+   "Albrecht Dürer",
+   "Lucas Cranach the Elder",
+   "Hans Memling"
+  ],
+  "notesParChoix": {
+   "Albrecht Dürer": "German painter of the same period, but never in Henry VIII's service.",
+   "Lucas Cranach the Elder": "German painter of the same period, but never at the English court.",
+   "Hans Memling": "Also German-born, but he died in Bruges in 1494, before Henry VIII's reign."
+  },
+  "explication": "Hans Holbein the Younger (c. 1497-1543) became Henry VIII's painter and groom of the chamber in 1536. “The Ambassadors” (1533) contains an anamorphic skull, a memento mori visible from one precise angle.\n\nSource: https://fr.wikipedia.org/wiki/Hans_Holbein_le_Jeune",
+  "astuce": "The skull, a signature? Some see a pun: HOLBEIN, like the German hohl Bein, roughly “hollow bone.”"
+ },
+ {
+  "id": "687865f5-8fc2-4010-9bf6-2df1640b1c14",
+  "statut": "traduite",
+  "enonce": "Which 20th-century American painter is associated with Abstract Expressionism and the “drip painting” technique?",
+  "reponse": "Jackson Pollock",
+  "choix": [
+   "Jackson Pollock",
+   "Mark Rothko",
+   "Willem de Kooning",
+   "Franz Kline"
+  ],
+  "notesParChoix": {
+   "Mark Rothko": "Also an Abstract Expressionist, but a painter of large fields of color, not of drips.",
+   "Willem de Kooning": "A leader of action painting alongside Pollock, but with a brush, in broad gestures.",
+   "Franz Kline": "Abstract Expressionist known for his large black-and-white canvases, not for drip painting."
+  },
+  "explication": "Pollock laid his canvases directly on his studio floor to fling and drip paint onto them from every side, a gestural method that broke with traditional easel painting.\n\nSource: https://fr.wikipedia.org/wiki/Jackson_Pollock",
+  "astuce": "“Jack the Dripper,” as Time dubbed him in 1956: JACKSON Pollock, the one who drips."
+ },
+ {
+  "id": "1c292ea9-4a6c-498c-bc53-2df2cdf43118",
+  "statut": "traduite",
+  "enonce": "Which Austrian painter, a leading figure of Viennese Art Nouveau, painted “The Kiss,” covered in gold leaf?",
+  "reponse": "Gustav Klimt",
+  "choix": [
+   "Gustav Klimt",
+   "Egon Schiele",
+   "Oskar Kokoschka",
+   "Koloman Moser"
+  ],
+  "notesParChoix": null,
+  "explication": "The son of a goldsmith, Klimt used real gold leaf in his paintings — this “Golden Period” peaked with The Kiss, painted around 1908-1909.\n\nSource: https://fr.wikipedia.org/wiki/Gustav_Klimt",
+  "astuce": "KLIMT, like GLINT: his “Kiss” glitters with real gold leaf."
+ },
+ {
+  "id": "cde93684-154e-4e41-bd70-a04a0ddd51c1",
+  "statut": "traduite",
+  "enonce": "Which British painter, nicknamed the “painter of light” and seen as a forerunner of Impressionism, bequeathed much of his work to the British nation?",
+  "reponse": "J. M. W. Turner",
+  "choix": [
+   "J. M. W. Turner",
+   "John Constable",
+   "Thomas Gainsborough",
+   "John Everett Millais"
+  ],
+  "notesParChoix": {
+   "John Constable": "A British painter of the same generation, but not the one.",
+   "Thomas Gainsborough": "18th-century British portrait and landscape painter, earlier than Turner.",
+   "John Everett Millais": "19th-century British Pre-Raphaelite painter, with a very different style."
+  },
+  "explication": "The Turner Bequest comprised about a hundred finished paintings, 182 unfinished ones and more than 19,000 drawings and sketches; most of it is now held at Tate Britain.\n\nSource: https://www.nationalgallery.org.uk/artists/joseph-mallord-william-turner",
+  "astuce": "Like a sunflower, TURNER TURNS toward the light."
+ },
+ {
+  "id": "ff6af376-023f-4b7e-a45a-1b4515606799",
+  "statut": "traduite",
+  "enonce": "Which Renaissance painter, an undisputed master of color, is considered the greatest representative of the 16th-century Venetian school?",
+  "reponse": "Titian",
+  "choix": [
+   "Titian",
+   "Raphael",
+   "Caravaggio",
+   "Botticelli"
+  ],
+  "notesParChoix": null,
+  "explication": "He was notably official painter to several European sovereigns, including Emperor Charles V.\n\nSource: https://fr.wikipedia.org/wiki/Titien",
+  "astuce": "A VeneTIAN painter? TITIAN: the rhyme is already in his name."
+ },
+ {
+  "id": "d99f8205-aa2f-4c70-b0ed-4d9dbe53e4c9",
+  "statut": "traduite",
+  "enonce": "Which painter became the official portraitist of King Charles I of England in 1632, painting some forty portraits of him?",
+  "reponse": "Anthony van Dyck",
+  "choix": [
+   "Anthony van Dyck",
+   "Peter Paul Rubens",
+   "Hans Holbein the Younger",
+   "Frans Hals"
+  ],
+  "notesParChoix": {
+   "Peter Paul Rubens": "Also knighted by Charles I, yet he did not stay at his court.",
+   "Hans Holbein the Younger": "German, died in 1543: he never knew Charles I.",
+   "Frans Hals": "Dutch painter, never attached to the English court."
+  },
+  "explication": "This Fleming had been Rubens's chief assistant, and Rubens saw in him “the best of [his] pupils.” In London, the king knighted him and created for him the title of “principal painter in ordinary.”\n\nSource: https://fr.wikipedia.org/wiki/Antoine_van_Dyck",
+  "astuce": "Goatee and mustache, as on his portraits of Charles I: that beard is still called a “Van Dyke.”"
+ },
+ {
+  "id": "37a63642-474f-4cb9-a98d-99ec6166a229",
+  "statut": "traduite",
+  "enonce": "Which 15th–16th-century painter is famous for his fantastic, nightmarish compositions, notably the triptych “The Haywain”?",
+  "reponse": "Hieronymus Bosch",
+  "choix": [
+   "Hieronymus Bosch",
+   "Pieter Bruegel the Elder",
+   "Jan van Eyck",
+   "Albrecht Dürer"
+  ],
+  "notesParChoix": {
+   "Pieter Bruegel the Elder": "Brabantine painter born around 1525, the great heir to Bosch's devilish inspiration; but The Haywain is by Bosch, who died before he was born.",
+   "Jan van Eyck": "Early Netherlandish painter who died in 1441, famous for meticulous portraits like the Arnolfini Portrait, not for fantastic scenes.",
+   "Albrecht Dürer": "German Renaissance draftsman, engraver and painter (1471-1528), renowned for his engravings; The Haywain is not his."
+  },
+  "explication": "His hybrid creatures and dreamlike imagery have long fascinated the 20th-century Surrealists.\n\nSource: https://fr.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Bosch",
+  "astuce": "BOSCH is the “wood” of his hometown, 's-Hertogenbosch: fill it with devils and monsters."
+ },
+ {
+  "id": "2aa293f9-e69c-499b-8e32-0be617d26c80",
+  "statut": "a-adapter",
+  "raison": "astuce à réécrire : jeu sur le français « casse », traduit avec sa glose faute de mieux.",
+  "enonce": "Which Spanish painter founded Cubism together with Georges Braque?",
+  "reponse": "Pablo Picasso",
+  "choix": [
+   "Pablo Picasso",
+   "Salvador Dalí",
+   "Joan Miró",
+   "Francisco de Goya"
+  ],
+  "notesParChoix": null,
+  "explication": "Cubism breaks objects down into geometric forms seen from several angles at once — a radical break with the classical perspective inherited from the Renaissance.\n\nSource: https://fr.wikipedia.org/wiki/Pablo_Picasso",
+  "astuce": "PiCASSO CASSE (“breaks,” in French) objects into geometric facets: that's Cubism."
+ },
+ {
+  "id": "2f1c79ae-8061-4a46-b8d5-8419c3391342",
+  "statut": "traduite",
+  "enonce": "Which French Impressionist painter and sculptor is famous for his depictions of ballet dancers at the Paris Opera?",
+  "reponse": "Edgar Degas",
+  "choix": [
+   "Edgar Degas",
+   "Claude Monet",
+   "Pierre-Auguste Renoir",
+   "Paul Cézanne"
+  ],
+  "notesParChoix": null,
+  "explication": "He actually preferred to be called a “realist” rather than an “Impressionist.”\n\nSource: https://fr.wikipedia.org/wiki/Edgar_Degas",
+  "astuce": "Degas and his dancers: D for Degas, D for dance."
+ },
+ {
+  "id": "678ec638-7222-4697-8651-f3cd2689453e",
+  "statut": "traduite",
+  "enonce": "Which 15th-century Flemish painter, a pioneer of oil painting, created the double portrait known as “The Arnolfini Portrait”?",
+  "reponse": "Jan van Eyck",
+  "choix": [
+   "Jan van Eyck",
+   "Hieronymus Bosch",
+   "Rogier van der Weyden",
+   "Pieter Bruegel the Elder"
+  ],
+  "notesParChoix": {
+   "Hieronymus Bosch": "Born around 1450 in 's-Hertogenbosch, the painter of The Garden of Earthly Delights came a generation after Van Eyck.",
+   "Rogier van der Weyden": "Another 15th-century Early Netherlandish painter, trained under Robert Campin in Tournai, but not the painter of the Arnolfini.",
+   "Pieter Bruegel the Elder": "16th-century painter (c. 1525-1569), a century after Van Eyck."
+  },
+  "explication": "His personal motto, “Als ich kan” (“As best I can”), appeared on the frames of several of his works.\n\nSource: https://fr.wikipedia.org/wiki/Jan_van_Eyck",
+  "astuce": "On the Arnolfini wall he signed “Johannes de eyck fuit hic”: Jan van Eyck was here."
+ },
+ {
+  "id": "c9926765-4966-4094-bf2b-a668cf6531fb",
+  "statut": "traduite",
+  "enonce": "Which Flemish painter is famous for his scenes of peasant life, such as “The Hunters in the Snow”?",
+  "reponse": "Pieter Bruegel the Elder",
+  "choix": [
+   "Pieter Bruegel the Elder",
+   "Jan van Eyck",
+   "Hans Memling",
+   "Hieronymus Bosch"
+  ],
+  "notesParChoix": null,
+  "explication": "Unlike most of his contemporaries, focused on religious or aristocratic subjects, Bruegel devoted much of his work to depicting the daily life of Flemish peasants, with a realism rare for the time.\n\nSource: https://fr.wikipedia.org/wiki/Pieter_Brueghel_l%27Ancien",
+  "astuce": "He was nicknamed “Boeren-Bruegel”: Peasant BRUEGEL."
+ },
+ {
+  "id": "8c5f822c-6fe6-4050-ad6e-790c6186b08d",
+  "statut": "traduite",
+  "enonce": "Which 19th-century French painter, associated with the Barbizon school, painted “The Gleaners” and “The Angelus”?",
+  "reponse": "Jean-François Millet",
+  "choix": [
+   "Jean-François Millet",
+   "Gustave Courbet",
+   "Camille Corot",
+   "Théodore Rousseau"
+  ],
+  "notesParChoix": {
+   "Gustave Courbet": "Leader of the Realist movement, he painted neither of these two canvases.",
+   "Camille Corot": "Also a cofounder of the Barbizon school, but “The Gleaners” and “The Angelus” are by Millet.",
+   "Théodore Rousseau": "Cofounder of the Barbizon school, a landscape painter attentive to nature in every season."
+  },
+  "explication": "His works, centered on peasant life, notably inspired Vincent van Gogh, who made several copies of them.\n\nSource: https://fr.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Millet",
+  "astuce": "MILLET, like the grain: the painter of fields and of gleaned ears of wheat."
+ },
+ {
+  "id": "99f32c84-0726-49a1-814f-9175e3169847",
+  "statut": "a-adapter",
+  "raison": "Fait douteux, traduit tel quel : en 1855, c'est le jury de l'Exposition universelle (pas du Salon) qui écarte « Un enterrement à Ornans », déjà exposé au Salon de 1850-1851. Et astuce à réécrire : jeu sur « courbettes ».",
+  "enonce": "Which 19th-century French painter, leader of the Realist movement, painted “A Burial at Ornans”?",
+  "reponse": "Gustave Courbet",
+  "choix": [
+   "Gustave Courbet",
+   "Jean-François Millet",
+   "Honoré Daumier",
+   "Édouard Manet"
+  ],
+  "notesParChoix": {
+   "Jean-François Millet": "Realist painter of peasant scenes, one of the founders of the Barbizon school.",
+   "Honoré Daumier": "Lithographer and caricaturist, known for his political satires.",
+   "Édouard Manet": "A forerunner of modern painting, often wrongly taken for a father of Impressionism."
+  },
+  "explication": "In 1855, the Salon jury rejected “A Burial at Ornans”: Courbet then built his own “Pavilion of Realism” on Avenue Montaigne, where he showed forty of his works.\n\nSource: https://fr.wikipedia.org/wiki/Gustave_Courbet",
+  "astuce": "COURBET makes no courbettes (French for “bowing and scraping”): he paints reality, unflattered."
+ },
+ {
+  "id": "770bcc05-7ad0-48f6-a342-89e7895723ad",
+  "statut": "traduite",
+  "enonce": "Which French painter is known for the colorful paper cut-outs he made late in life?",
+  "reponse": "Henri Matisse",
+  "choix": [
+   "Henri Matisse",
+   "Georges Braque",
+   "André Derain",
+   "Raoul Dufy"
+  ],
+  "notesParChoix": {
+   "Georges Braque": "He invented papier collé during his Cubist period (1911-1914), not the paper cut-outs of a late career.",
+   "André Derain": "One of the founders of Fauvism, who returned after 1918 to a classical realism; no paper cut-outs.",
+   "Raoul Dufy": "Once a Fauve, creator of “La Fée Électricité” (1937), an immense painting, not a cut-out."
+  },
+  "explication": "Weakened and often bedridden in his last years, he turned to this technique, which he called “drawing with scissors.”\n\nSource: https://fr.wikipedia.org/wiki/Henri_Matisse",
+  "astuce": "MATISSE, as in TISSUE paper cut with scissors: his paper cut-outs."
+ },
+ {
+  "id": "8f6f177a-2f7b-4472-98dc-16b7f543c4e3",
+  "statut": "traduite",
+  "enonce": "Which French painter, creator of the poster “Moulin Rouge – La Goulue” (1891), remains famous for his scenes of Montmartre cabarets?",
+  "reponse": "Henri de Toulouse-Lautrec",
+  "choix": [
+   "Henri de Toulouse-Lautrec",
+   "Edgar Degas",
+   "Théophile Steinlen",
+   "Jules Chéret"
+  ],
+  "notesParChoix": {
+   "Edgar Degas": "Impressionist painter also fascinated by the world of entertainment, but without these posters.",
+   "Théophile Steinlen": "Contemporary Swiss-French poster artist, famous for Le Chat Noir.",
+   "Jules Chéret": "French poster artist, pioneer of the color advertising poster; the 1891 “La Goulue” is not his."
+  },
+  "explication": "Henri de Toulouse-Lautrec (1864-1901) suffered from a genetic bone disease — possibly pycnodysostosis, a diagnosis made in hindsight — and his legs stopped growing after two fractures. His poster “Moulin Rouge – La Goulue” dates from 1891.\n\nSource: https://fr.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec",
+  "astuce": "La GOUlue rhymes with TOUlouse: it was Toulouse-Lautrec who put her on a poster."
+ },
+ {
+  "id": "016eced8-c472-4cc4-9fad-0ad6f61b767a",
+  "statut": "a-adapter",
+  "raison": "astuce à réécrire : jeu sur « mon étang », traduit avec sa glose faute de mieux.",
+  "enonce": "Which French painter, leader of the Impressionist movement, painted the “Water Lilies” series in his garden at Giverny?",
+  "reponse": "Claude Monet",
+  "choix": [
+   "Claude Monet",
+   "Pierre-Auguste Renoir",
+   "Edgar Degas",
+   "Camille Pissarro"
+  ],
+  "notesParChoix": null,
+  "explication": "The term “Impressionism” actually comes from a mocking critic commenting on his painting “Impression, Sunrise” (1872).\n\nSource: https://fr.wikipedia.org/wiki/Claude_Monet",
+  "astuce": "MONET sounds like mon étang, French for “my pond”: the one at Giverny, covered in water lilies."
+ },
+ {
+  "id": "6a65301e-2d84-406e-88eb-b6887e92e803",
+  "statut": "traduite",
+  "enonce": "Which French painter, creator of the “fête galante” genre, painted “Pilgrimage to Cythera”?",
+  "reponse": "Antoine Watteau",
+  "choix": [
+   "Antoine Watteau",
+   "Jean-Honoré Fragonard",
+   "François Boucher",
+   "Nicolas Lancret"
+  ],
+  "notesParChoix": {
+   "Jean-Honoré Fragonard": "A later Rococo painter, creator of The Swing.",
+   "François Boucher": "Rococo painter, protégé of Madame de Pompadour, with a more sensual style.",
+   "Nicolas Lancret": "Also a painter of fêtes galantes, but in the wake of Watteau, his elder, and less famous."
+  },
+  "explication": "Antoine Watteau (1684-1721) created the genre of the fête galante; Pilgrimage to Cythera (1717) was his reception piece for the Academy.\n\nSource: https://fr.wikipedia.org/wiki/Antoine_Watteau",
+  "astuce": "WATteau by the WATer: in his Pilgrimage to Cythera, couples are about to set sail."
+ },
+ {
+  "id": "722c9e96-3b51-40c6-a974-018a4d06b9cc",
+  "statut": "a-adapter",
+  "raison": "astuce à réécrire : jeu sur « poussin », traduit avec sa glose faute de mieux.",
+  "enonce": "Which French painter, who spent most of his career in Rome, painted “The Arcadian Shepherds”?",
+  "reponse": "Nicolas Poussin",
+  "choix": [
+   "Nicolas Poussin",
+   "Claude Lorrain",
+   "Georges de La Tour",
+   "Charles Le Brun"
+  ],
+  "notesParChoix": {
+   "Claude Lorrain": "A contemporary French painter, also settled in Rome, but a landscape painter.",
+   "Georges de La Tour": "French painter who stayed in Lorraine, known for his candlelit night scenes.",
+   "Charles Le Brun": "Louis XIV's official painter, decorator of the Palace of Versailles."
+  },
+  "explication": "Nicolas Poussin (1594-1665), a major figure of French Classicism, lived mainly in Rome. The Arcadian Shepherds (c. 1638) is held at the Louvre.\n\nSource: https://fr.wikipedia.org/wiki/Nicolas_Poussin",
+  "astuce": "Shepherds painted by a POUSSIN (French for “chick”): you'd think you were on a farm."
+ },
+ {
+  "id": "8d013d97-e3a4-4026-bcc7-fccfd7b9ed5f",
+  "statut": "traduite",
+  "enonce": "Which Dutch Golden Age painter is famous for his self-portraits and his dramatic use of light, notably in “The Anatomy Lesson of Dr. Nicolaes Tulp”?",
+  "reponse": "Rembrandt",
+  "choix": [
+   "Rembrandt",
+   "Johannes Vermeer",
+   "Frans Hals",
+   "Jan Steen"
+  ],
+  "notesParChoix": {
+   "Johannes Vermeer": "The “Sphinx of Delft” left a small body of work, forty-five paintings at most, mostly genre scenes.",
+   "Frans Hals": "Haarlem portraitist, the other great master of the Golden Age with Rembrandt and Vermeer.",
+   "Jan Steen": "Genre painter from Leiden, known for the humor of his everyday scenes."
+  },
+  "explication": "Rembrandt painted more self-portraits than any other major artist of his time, visually documenting his own aging over nearly forty years, from prosperity to financial ruin.\n\nSource: https://fr.wikipedia.org/wiki/Rembrandt",
+  "astuce": "REMBRANDT carries fire in his name — brand, Dutch for “blaze”: his light bursts from the shadow."
+ },
+ {
+  "id": "513a1ad5-71ae-42ac-beca-de06f4b6ea46",
+  "statut": "traduite",
+  "enonce": "Which Impressionist painter is known for “Dance at Le Moulin de la Galette” and his joyful, colorful scenes of Parisian life?",
+  "reponse": "Pierre-Auguste Renoir",
+  "choix": [
+   "Pierre-Auguste Renoir",
+   "Claude Monet",
+   "Édouard Manet",
+   "Alfred Sisley"
+  ],
+  "notesParChoix": {
+   "Claude Monet": "A major figure of Impressionism, painter of “Impression, Sunrise” and the “Water Lilies”: landscapes and gardens rather than dances.",
+   "Édouard Manet": "Also a painter of Parisian life, with “A Bar at the Folies-Bergère” (1881-1882), but the “Moulin de la Galette” is by Renoir.",
+   "Alfred Sisley": "Born in Paris to English parents and still British, he painted mostly landscapes of the Seine and the Loing, not the dance halls of Montmartre."
+  },
+  "explication": "Painted in 1876 in Montmartre, “Dance at Le Moulin de la Galette” is held at the Musée d'Orsay. Renoir kept painting until the end of his life despite arthritis that deformed his hands.\n\nSource: https://fr.wikipedia.org/wiki/Pierre-Auguste_Renoir",
+  "astuce": "Despite the NOIR (black) hidden in his name, ReNOIR paints joyful, colorful scenes."
+ },
+ {
+  "id": "b7480c01-3bd9-4231-9a8d-20051f55c996",
+  "statut": "traduite",
+  "enonce": "Which Italian Renaissance painter created “The Birth of Venus,” showing the goddess emerging from a seashell?",
+  "reponse": "Sandro Botticelli",
+  "choix": [
+   "Sandro Botticelli",
+   "Leonardo da Vinci",
+   "Raphael",
+   "Titian"
+  ],
+  "notesParChoix": {
+   "Leonardo da Vinci": "The painter of the “Mona Lisa,” not of this Venus.",
+   "Raphael": "The painter of the fresco “The School of Athens,” in the Vatican.",
+   "Titian": "The painter of the “Venus of Urbino” (1538), a reclining Venus, also at the Uffizi."
+  },
+  "explication": "Painted around 1485, most likely for a member of the Medici family, this work is one of the first of the Renaissance to depict a large female nude on a mythological rather than religious subject.\n\nSource: https://fr.wikipedia.org/wiki/La_Naissance_de_V%C3%A9nus_(Botticelli)",
+  "astuce": "Venus drifts ashore like a message in a BOTTLE: it's BOTTIcelli."
+ },
+ {
+  "id": "2223391f-5745-4676-aa9b-471a17eea201",
+  "statut": "traduite",
+  "enonce": "Which Italian Renaissance painter, active at the Gonzaga court in Mantua, created the “Camera degli Sposi” and the “Dead Christ” seen foreshortened from the feet?",
+  "reponse": "Andrea Mantegna",
+  "choix": [
+   "Andrea Mantegna",
+   "Piero della Francesca",
+   "Paolo Uccello",
+   "Giotto"
+  ],
+  "notesParChoix": {
+   "Piero della Francesca": "Painter of Urbino and Sansepolcro, not active at the Gonzaga court.",
+   "Paolo Uccello": "Florentine painter of The Battle of San Romano, not of the Camera degli Sposi.",
+   "Giotto": "14th-century painter, a century before Mantegna."
+  },
+  "explication": "Andrea Mantegna (c. 1431-1506) painted the Camera degli Sposi (1465-1474) in the Castello di San Giorgio in Mantua and is famous for his bold foreshortening in the Dead Christ.\n\nSource: https://fr.wikipedia.org/wiki/Andrea_Mantegna",
+  "astuce": "MANTegna in MANTua: the painter's name starts like that of the Gonzagas' city."
+ }
+]

@@ -1,0 +1,922 @@
+[
+  {
+    "id": "41851314-fb27-4f2d-b6fa-565aa81b8333",
+    "statut": "traduite",
+    "enonce": "Which monster of Greek mythology, half man and half bull, was shut away in a Cretan labyrinth?",
+    "reponse": "The Minotaur",
+    "choix": [
+      "The Minotaur",
+      "The Sphinx",
+      "The Chimera",
+      "Cerberus"
+    ],
+    "notesParChoix": {
+      "The Sphinx": "A monster with a lion's body, a woman's face and a bird's wings, which terrorized Thebes until Oedipus solved its riddle.",
+      "The Chimera": "A fire-breathing monster, part lion and part goat with a serpent's tail, killed in Lycia by Bellerophon riding Pegasus.",
+      "Cerberus": "The three-headed dog guarding the entrance to the underworld; Heracles captured it during his labors."
+    },
+    "explication": "Born of the unnatural union between Queen Pasiphaë and a bull, the Minotaur was finally killed by the Athenian hero Theseus, who found his way out of the labyrinth thanks to the thread Ariadne gave him.\n\nSource: https://fr.wikipedia.org/wiki/Minotaure",
+    "astuce": "Minotaur means “bull of Minos,” the king of Crete."
+  },
+  {
+    "id": "371ff692-a59e-41ec-a02c-6e76727afac6",
+    "statut": "traduite",
+    "enonce": "Which gigantic monster, son of Gaia and Tartarus, nearly overthrew Zeus before being struck down by lightning and buried under Mount Etna?",
+    "reponse": "Typhon",
+    "choix": [
+      "Typhon",
+      "Briareus",
+      "Enceladus",
+      "Orion"
+    ],
+    "notesParChoix": {
+      "Briareus": "One of the Hecatoncheires, Zeus's allies against the Titans.",
+      "Enceladus": "A Giant of the Gigantomachy, crushed under Sicily by Athena; Virgil also shows him blasted by lightning under Etna, but it was Typhon who nearly overthrew Zeus.",
+      "Orion": "A giant hunter turned into a constellation."
+    },
+    "explication": "Typhon, the last offspring of Gaia, conceived with Tartarus to avenge the Titans according to Hesiod (after the defeat of the Giants, in Apollodorus), fought Zeus in a titanic battle before being felled by lightning and buried under Mount Etna.\n\nSource: https://fr.wikipedia.org/wiki/Typhon_(mythologie)",
+    "astuce": "Typhon, like a typhoon: a storm giant, father of violent winds, who nearly overthrew Zeus."
+  },
+  {
+    "id": "7702e028-f0d1-47aa-92c9-bb2eea7fd522",
+    "statut": "traduite",
+    "enonce": "Which figure of Greek mythology, condemned for eternity to see food and water move away whenever he reaches for them, gave his name to a form of psychological torment?",
+    "reponse": "Tantalus",
+    "choix": [
+      "Tantalus",
+      "Sisyphus",
+      "Ixion",
+      "Tityos"
+    ],
+    "notesParChoix": {
+      "Sisyphus": "Mythical founder of Corinth, condemned to push forever a boulder that rolls back down before reaching the top.",
+      "Ixion": "A Lapith bound by Zeus to a flaming wheel in Tartarus for having lusted after Hera.",
+      "Tityos": "A giant condemned to have his liver eternally gnawed by two vultures in Tartarus."
+    },
+    "explication": "According to one version of the myth, reported by Ovid, his crime was serving his own son, Pelops, as a meal to the gods to test their omniscience. By antonomasia, in French a “tantale” is someone who ardently desires what is out of reach — and English gets the verb “tantalize” from his name.\n\nSource: https://fr.wikipedia.org/wiki/Tantale_fils_de_Zeus",
+    "astuce": "TANTALUM metal, dipped in acid, absorbs none of it: like the king standing in water, never drinking."
+  },
+  {
+    "id": "dc194be5-1804-4cc2-a4e9-3e110c3ccfa5",
+    "statut": "traduite",
+    "enonce": "Which Egyptian pharaoh briefly established, in the 14th century BC, a near-monotheistic cult centered on the sun disk?",
+    "reponse": "Akhenaten",
+    "choix": [
+      "Akhenaten",
+      "Tutankhamun",
+      "Ramesses II",
+      "Thutmose III"
+    ],
+    "notesParChoix": null,
+    "explication": "This cult of the Aten, the deified sun disk, upended centuries of Egyptian polytheism; it was abandoned shortly after the pharaoh's death by his successors, including Tutankhamun.\n\nSource: https://fr.wikipedia.org/wiki/Akhenaton",
+    "astuce": "AkhenATEN carries the ATEN in his name; TutankhATEN, for his part, swapped it for AMUN."
+  },
+  {
+    "id": "c3eb6760-8d1f-4136-93be-eef2b1bed994",
+    "statut": "traduite",
+    "enonce": "Which first avatar of Vishnu, taking the form of a fish, warns Manu of an impending flood and guides him to safety?",
+    "reponse": "Matsya",
+    "choix": [
+      "Matsya",
+      "Kurma",
+      "Varaha",
+      "Narasimha"
+    ],
+    "notesParChoix": {
+      "Kurma": "Vishnu's second avatar, a tortoise supporting Mount Mandara.",
+      "Varaha": "The third avatar, a boar, rescues the submerged Earth.",
+      "Narasimha": "The fourth avatar, half man and half lion, kills the demon Hiranyakashipu."
+    },
+    "explication": "In the Shatapatha Brahmana, Manu finds a small fish in a river; once grown, it has him build a boat and leads him to the Himalayas, a flood often compared to Noah's.\n\nSource: https://fr.wikipedia.org/wiki/Matsya",
+    "astuce": "MATSYA as in Matsyasana, the FISH pose in yoga: matsya means “fish” in Sanskrit."
+  },
+  {
+    "id": "9ab9572d-74ed-41fc-ac16-9b6361198a81",
+    "statut": "traduite",
+    "enonce": "Which king of Mycenae, to avenge his brother Thyestes's adultery, killed Thyestes's sons and served them to him at a banquet?",
+    "reponse": "Atreus",
+    "choix": [
+      "Atreus",
+      "Tantalus",
+      "Aegisthus",
+      "Agamemnon"
+    ],
+    "notesParChoix": {
+      "Tantalus": "King of Lydia or Phrygia and Atreus's grandfather, he served the flesh of his own son, Pelops, to the gods.",
+      "Aegisthus": "Son of Thyestes, he will avenge his father by killing Atreus.",
+      "Agamemnon": "Son of Atreus, king of Mycenae during the Trojan War."
+    },
+    "explication": "His wife Aerope was Thyestes's lover; at the end of the feast, Atreus showed his brother the hands and feet of his sons, unleashing a family curse that would haunt the Atreidae.\n\nSource: https://fr.wikipedia.org/wiki/Atrée",
+    "astuce": "Agamemnon and Menelaus are the ATREIDAE, sons of ATREUS: the cursed line is named after him."
+  },
+  {
+    "id": "0ee56322-9c2c-4d92-9594-f9c7ec02383b",
+    "statut": "traduite",
+    "enonce": "Which king of the Tuatha Dé Danann, in Irish Celtic mythology, is associated with abundance and wisdom and owns a cauldron that never runs empty?",
+    "reponse": "The Dagda",
+    "choix": [
+      "The Dagda",
+      "Lugh",
+      "Nuada",
+      "Ogma"
+    ],
+    "notesParChoix": null,
+    "explication": "His name literally means “the good god” in Old Irish, a reference to his mastery of many fields rather than to any moral virtue.\n\nSource: https://fr.wikipedia.org/wiki/Dagda",
+    "astuce": "A club-wielding glutton: the Fomorians served him a pit full of porridge, and the Dagda emptied it."
+  },
+  {
+    "id": "8767ab69-490c-4e14-b65e-e962cecab47f",
+    "statut": "traduite",
+    "enonce": "Which Greek king, invited to Olympus by Zeus after a first crime, tried to seduce Hera and was condemned to spin forever bound to a flaming wheel?",
+    "reponse": "Ixion",
+    "choix": [
+      "Ixion",
+      "Tantalus",
+      "Sisyphus",
+      "Salmoneus"
+    ],
+    "notesParChoix": {
+      "Tantalus": "Punished for serving his son to the gods, with a different torment.",
+      "Sisyphus": "Pushes a boulder, punished for cheating death.",
+      "Salmoneus": "A king struck by lightning for imitating Zeus's thunderbolts."
+    },
+    "explication": "To expose him, Zeus shaped a cloud in Hera's likeness, Nephele: Ixion lay with her, and from that union came the line of the Centaurs. He was then bound for eternity to a flaming wheel in Tartarus.\n\nSource: https://fr.wikipedia.org/wiki/Ixion",
+    "astuce": "IXION looks like his wheel: an X for four spokes inside an O."
+  },
+  {
+    "id": "650c5283-83f0-462d-987a-91ff23539180",
+    "statut": "traduite",
+    "enonce": "Which king of Greek mythology is condemned to push a boulder up a mountain for all eternity?",
+    "reponse": "Sisyphus",
+    "choix": [
+      "Sisyphus",
+      "Tantalus",
+      "Prometheus",
+      "Atlas"
+    ],
+    "notesParChoix": {
+      "Tantalus": "His torment: eternal hunger and thirst, the water and fruit slipping away whenever he reaches for them.",
+      "Prometheus": "Chained in the Caucasus for stealing fire, he watched an eagle devour his liver every day.",
+      "Atlas": "A Titan who carries the sky on his shoulders."
+    },
+    "explication": "According to the stories, Sisyphus had revealed an abduction by Zeus, then cheated death twice. For defying the gods, he pushes a boulder that rolls back down each time just before the top, and everything starts over.\n\nSource: https://fr.wikipedia.org/wiki/Sisyphe",
+    "astuce": "A “Sisyphean task” never ends, like that boulder forever to be pushed back up."
+  },
+  {
+    "id": "ecb00fc7-0828-4361-af02-e3bab84a7a2d",
+    "statut": "traduite",
+    "enonce": "Which giant serpent, the Egyptian personification of chaos, attacks Ra's solar barque every night as it crosses the underworld, before being driven back, notably by Set?",
+    "reponse": "Apophis",
+    "choix": [
+      "Apophis",
+      "Wadjet",
+      "Nekhbet",
+      "Mehen"
+    ],
+    "notesParChoix": {
+      "Wadjet": "Cobra goddess protecting Lower Egypt, an ally of the pharaoh, not a force of chaos.",
+      "Nekhbet": "Vulture goddess protecting Upper Egypt.",
+      "Mehen": "Also a serpent, but one that protects Ra's barque instead of attacking it."
+    },
+    "explication": "Apophis (or Apep), a gigantic serpent embodying chaos, assails Ra's barque every night during its journey through the underworld; Set, Isis and Bastet are among the deities who drive it back so the sun can be reborn each morning.\n\nSource: https://fr.wikipedia.org/wiki/Apophis",
+    "astuce": "The asteroid APOPHIS, which will skim past Earth in 2029, is named after this enemy of the Sun."
+  },
+  {
+    "id": "f8adff3d-a0b3-48f7-80da-1f09943c1716",
+    "statut": "traduite",
+    "enonce": "Which Greek Titan, father of Zeus, was overthrown by his own son after having himself overthrown his father, Uranus?",
+    "reponse": "Cronus",
+    "choix": [
+      "Cronus",
+      "Oceanus",
+      "Hyperion",
+      "Iapetus"
+    ],
+    "notesParChoix": null,
+    "explication": "Fearing he would be overthrown in turn, Cronus devoured each of his children at birth, until his wife Rhea hid Zeus and gave him a swaddled stone instead — Zeus later came back to force his father to disgorge his brothers and sisters.\n\nSource: https://fr.wikipedia.org/wiki/Cronos",
+    "astuce": "It sounds like CHRONOS, Time: some ancients already saw CRONUS as time devouring its children."
+  },
+  {
+    "id": "5c2469fd-9942-4252-a70b-bc8c8b42379d",
+    "statut": "traduite",
+    "enonce": "Which half-man, half-eagle being, the mount (vahana) of Vishnu and sworn enemy of the Naga serpents, has also become the national emblem of Indonesia and Thailand?",
+    "reponse": "Garuda",
+    "choix": [
+      "Garuda",
+      "Hanuman",
+      "Nandi",
+      "Airavata"
+    ],
+    "notesParChoix": {
+      "Hanuman": "The monkey god, distinct from Garuda though just as devoted.",
+      "Nandi": "A bull, Shiva's mount.",
+      "Airavata": "A white elephant, Indra's mount."
+    },
+    "explication": "Son of Kashyapa and Vinata, Garuda serves as Vishnu's mount and embodies an age-old enmity with the Nagas; his figure is now used as a national emblem by Indonesia and Thailand.\n\nSource: https://fr.wikipedia.org/wiki/Garuda",
+    "astuce": "The airline Garuda Indonesia bears his name: to fly, what better than the eagle-man?"
+  },
+  {
+    "id": "a8d13408-ba55-4e34-a048-ffc988883bda",
+    "statut": "traduite",
+    "enonce": "Which being, born from the mingled spit of the Aesir and the Vanir and so wise that no question ever caught him off guard, was killed by dwarves who made his blood into the mead of poetry?",
+    "reponse": "Kvasir",
+    "choix": [
+      "Kvasir",
+      "Mimir",
+      "Bragi",
+      "Heimdall"
+    ],
+    "notesParChoix": {
+      "Mimir": "Guardian of the well of wisdom, beheaded by the Vanir.",
+      "Bragi": "God of poetry, distinct from Kvasir.",
+      "Heimdall": "Guardian of Bifröst, with superhuman senses."
+    },
+    "explication": "Born from the mingled spit of the gods sealing their peace, Kvasir embodied absolute wisdom; killed by the dwarves Fjalar and Galar, his blood mixed with honey became the mead of poetry coveted by Odin.\n\nSource: https://fr.wikipedia.org/wiki/Kvasir",
+    "astuce": "KVASir sounds like KVASS, a fermented drink: his blood indeed ends up as a brew, mead."
+  },
+  {
+    "id": "26399284-32aa-4019-b9d1-813a466f8a9e",
+    "statut": "traduite",
+    "enonce": "Which wild being, fashioned by the gods to match the strength of the king of Uruk and curb his tyranny, became his closest friend before dying, which drove the hero into his quest for immortality?",
+    "reponse": "Enkidu",
+    "choix": [
+      "Enkidu",
+      "Humbaba",
+      "Utnapishtim",
+      "Shamhat"
+    ],
+    "notesParChoix": {
+      "Humbaba": "Monstrous guardian of the Cedar Forest, killed by Gilgamesh and Enkidu together.",
+      "Utnapishtim": "Flood survivor made immortal, consulted by Gilgamesh at the end of his quest.",
+      "Shamhat": "Sacred courtesan who civilizes Enkidu and leads him to Uruk, without being his friend."
+    },
+    "explication": "Shaped from clay by the goddess Aruru to restrain Gilgamesh's tyranny, Enkidu, at first a wild man living among the beasts, became the steadfast friend of the king of Uruk after a fight. His death plunged Gilgamesh into dread of his own mortality and launched his quest for immortality.\n\nSource: https://fr.wikipedia.org/wiki/Enkidu",
+    "astuce": "ENKIDU, a friend built to order: the gods molded him from clay as a perfect match for Gilgamesh."
+  },
+  {
+    "id": "24834e96-1542-40a5-9eaa-1ad182ce4380",
+    "statut": "traduite",
+    "enonce": "Which Nereid tried to make her son invulnerable by dipping him, according to the most widespread tradition, in the waters of the Styx while holding him by the heel?",
+    "reponse": "Thetis",
+    "choix": [
+      "Thetis",
+      "Amphitrite",
+      "Doris",
+      "Galatea"
+    ],
+    "notesParChoix": {
+      "Amphitrite": "Nereid, wife of Poseidon and queen of the seas: as Thetis's sister, she is Achilles's aunt, not his mother.",
+      "Doris": "An Oceanid, mother of the fifty Nereids including Thetis, but not herself Achilles's mother.",
+      "Galatea": "A Nereid loved by the Cyclops Polyphemus, unconnected with the myth of Achilles and the Styx."
+    },
+    "explication": "Wife of King Peleus, a mortal, the Nereid Thetis is said to have dipped her son Achilles in the Styx, the river of the underworld, holding him by the heel, which thus remained his only vulnerable spot — a tradition popularized late but which became dominant.\n\nSource: https://fr.wikipedia.org/wiki/Achille",
+    "astuce": "THETIS held baby Achilles by the heel: the one spot the Styx never touched, his “Achilles' heel.”"
+  },
+  {
+    "id": "0f19b5a9-3c83-447e-9fa2-38c5fd102733",
+    "statut": "traduite",
+    "enonce": "Which sacred Maya city, now a famous archaeological site in the Yucatán, is associated with a play of shadow depicting the serpent god Kukulkan at the equinoxes?",
+    "reponse": "Chichén Itzá",
+    "choix": [
+      "Chichén Itzá",
+      "Tikal",
+      "Palenque",
+      "Copán"
+    ],
+    "notesParChoix": null,
+    "explication": "At the equinoxes, the play of light and shadow on the staircase of the main pyramid reveals the silhouette of a serpent slithering down toward the ground.\n\nSource: https://fr.wikipedia.org/wiki/Chich%C3%A9n_Itz%C3%A1",
+    "astuce": "Chichén Itzá hisses like a snake: it's there that the serpent god's shadow slides down the pyramid."
+  },
+  {
+    "id": "507e3435-72ce-4c45-9880-ed881261ba05",
+    "statut": "traduite",
+    "enonce": "Which creature of Greek mythology, a dog with several heads, guards the entrance to the underworld?",
+    "reponse": "Cerberus",
+    "choix": [
+      "Cerberus",
+      "The Lernaean Hydra",
+      "The Sphinx",
+      "Orthrus"
+    ],
+    "notesParChoix": {
+      "The Lernaean Hydra": "A many-headed water serpent from the marshes of Lerna, killed by Heracles in his second labor: a sister of Cerberus, not a dog.",
+      "The Sphinx": "A monster with a lion's body and a woman's head, defeated by Oedipus, who solved its riddle: it does not guard the underworld.",
+      "Orthrus": "A two-headed dog and brother of Cerberus, he guarded the cattle of Geryon; Heracles killed him when seizing the herd."
+    },
+    "explication": "Usually depicted with three heads, Cerberus keeps the living from entering the realm of the dead and the souls of the departed from leaving it — one of the twelve labors of Heracles was to capture him alive.\n\nSource: https://fr.wikipedia.org/wiki/Cerb%C3%A8re",
+    "astuce": "A fierce, unbending gatekeeper is called “a Cerberus”: the name of the dog guarding the underworld."
+  },
+  {
+    "id": "c15724d0-86af-41c3-a2d0-c5ea4d2826af",
+    "statut": "traduite",
+    "enonce": "Which Greek creature, half man and half horse, stands out for its wisdom and kindness, unlike the rest of its kind, and trained several heroes, including Achilles?",
+    "reponse": "Chiron",
+    "choix": [
+      "Chiron",
+      "Nessus",
+      "Pholus",
+      "Eurytion"
+    ],
+    "notesParChoix": {
+      "Nessus": "Centaur ferryman of the river Evenus, best known for his clash with Heracles.",
+      "Pholus": "A hospitable centaur, Heracles's host during the hunt for the Erymanthian boar.",
+      "Eurytion": "The centaur who started the war against the Lapiths."
+    },
+    "explication": "Unlike other centaurs, often depicted as wild and impulsive, he was renowned for his mastery of medicine, music and the art of war.\n\nSource: https://fr.wikipedia.org/wiki/Chiron_(mythologie)",
+    "astuce": "CHIRon and CHIRopractor come from Greek kheír, “hand”: the centaur who heals."
+  },
+  {
+    "id": "4d9afbf0-84cc-4cc9-a1e8-1d76302fc24f",
+    "statut": "traduite",
+    "enonce": "Which hybrid creature of Greek mythology, lion in front, goat in the middle and serpent behind, breathed fire before being killed by a hero riding a winged horse?",
+    "reponse": "The Chimera",
+    "choix": [
+      "The Chimera",
+      "The Lernaean Hydra",
+      "The Sphinx",
+      "Medusa"
+    ],
+    "notesParChoix": {
+      "The Lernaean Hydra": "A water serpent whose heads grow back, killed by Heracles, helped by Iolaus, in his second labor: no winged horse.",
+      "The Sphinx": "A winged lion with a woman's head, which throws itself from its rock when Oedipus solves its riddle: defeated by wit, not by weapons.",
+      "Medusa": "A Gorgon beheaded by Perseus, who flew thanks to Hermes's winged sandals: the winged horse Pegasus is born from her blood."
+    },
+    "explication": "Bellerophon defeated her flying on the back of the winged horse Pegasus — in everyday French, as in English, the word “chimera” now refers to an unrealizable plan or idea.\n\nSource: https://fr.wikipedia.org/wiki/Chim%C3%A8re_(mythologie)",
+    "astuce": "CHIMERA comes from Greek khímaira, “young she-goat”: the one the monster carries mid-body."
+  },
+  {
+    "id": "a5de9605-523c-448c-8457-a74614b89faa",
+    "statut": "traduite",
+    "enonce": "Which Egyptian hybrid creature, part lioness, part hippopotamus and part crocodile, devours the heart of the dead when it is judged too heavy at the weighing against the feather of Maat?",
+    "reponse": "Ammit",
+    "choix": [
+      "Ammit",
+      "Taweret",
+      "Sekhmet",
+      "Sobek"
+    ],
+    "notesParChoix": {
+      "Taweret": "A hippopotamus goddess with lion's legs, sometimes with a crocodile's tail, but a benevolent protector of pregnancy and childbirth.",
+      "Sekhmet": "A warrior goddess with a lioness's head, with no direct link to the weighing of the heart.",
+      "Sobek": "The crocodile god, with no role in the judgment of the dead."
+    },
+    "explication": "Ammit, with a crocodile's head, a lioness's body and forelegs and a hippopotamus's hindquarters, stood beside the scales during the psychostasia to devour the heart of any deceased person judged unworthy, barring them from the afterlife.\n\nSource: https://fr.wikipedia.org/wiki/Ammout",
+    "astuce": "Ammit, or Ammut: her Egyptian name means “devourer of the dead.”"
+  },
+  {
+    "id": "a801fb67-6280-44a2-9325-f961cc092f65",
+    "statut": "traduite",
+    "enonce": "Which creature, half woman and half serpent, wife of Typhon, is considered the mother of most of the monsters of Greek mythology?",
+    "reponse": "Echidna",
+    "choix": [
+      "Echidna",
+      "Ceto",
+      "Scylla",
+      "Lamia"
+    ],
+    "notesParChoix": {
+      "Ceto": "A primordial sea deity, mother of the Gorgons and the Graeae — and, in Hesiod, of Echidna herself.",
+      "Scylla": "A six-headed sea monster, sometimes said to be her descendant.",
+      "Lamia": "A demonic child-devouring figure, a queen of Libya."
+    },
+    "explication": "Wife of Typhon, Echidna bore him Cerberus, the Lernaean Hydra, the Chimera, the Sphinx and many other creatures, earning her the title of “mother of all monsters.”\n\nSource: https://fr.wikipedia.org/wiki/Échidna",
+    "astuce": "ECHIDNA means “viper” in Greek: the serpent-woman, mother of monsters."
+  },
+  {
+    "id": "90a755e8-39c0-4f16-a3b9-cb395211a9b7",
+    "statut": "traduite",
+    "enonce": "Which deity of Japanese Shinto, the sun goddess, is considered by tradition the direct ancestor of the Japanese imperial line?",
+    "reponse": "Amaterasu",
+    "choix": [
+      "Amaterasu",
+      "Susanoo",
+      "Tsukuyomi",
+      "Izanami"
+    ],
+    "notesParChoix": {
+      "Susanoo": "God of storms and Amaterasu's unruly brother: his antics drive her to hide in the cave.",
+      "Tsukuyomi": "God of the Moon and the night, Amaterasu's brother; his name contains tsuki, the moon.",
+      "Izanami": "Goddess of creation and death, wife of the god Izanagi."
+    },
+    "explication": "According to the myth, she once hid in a cave, plunging the world into darkness, until the other deities coaxed her out by piquing her curiosity.\n\nSource: https://fr.wikipedia.org/wiki/Amaterasu",
+    "astuce": "AMATERASU comes from ama-teru, “to shine in the heavens”: her very name radiates."
+  },
+  {
+    "id": "dfa6e2f1-26ec-4ff1-8fd3-3ab764500bd5",
+    "statut": "traduite",
+    "enonce": "Which Celtic goddess, protector of horses, was so widely adopted by the Roman army that she entered the Roman calendar, with a festival on December 18?",
+    "reponse": "Epona",
+    "choix": [
+      "Epona",
+      "Rhiannon",
+      "Macha",
+      "Andarta"
+    ],
+    "notesParChoix": {
+      "Rhiannon": "Heroine of medieval Welsh tales, sometimes compared to Epona, but distinct from her.",
+      "Macha": "An Irish goddess associated with horses and kingship, in a different context.",
+      "Andarta": "A Gaulish war goddess, honored among the Vocontii, not a goddess of horses."
+    },
+    "explication": "Her cult, spread by Gaulish horsemen enlisted in the Roman army, reached Rome itself, and the emperors linked her to the imperial cult under the name Epona Augusta. Her December 18 festival is known from a rustic calendar found at Guidizzolo, in Italy: perhaps only a local celebration.\n\nSource: https://fr.wikipedia.org/wiki/Épona",
+    "astuce": "EPOna comes from Gaulish EPOS, “horse”: the goddess of horses carries the horse in her name."
+  },
+  {
+    "id": "d7bfa8ae-b4e9-41b6-8f5f-2777035819f6",
+    "statut": "traduite",
+    "enonce": "Which Irish Celtic goddess of sovereignty and war is often associated with ravens that herald death in battle?",
+    "reponse": "The Morrígan",
+    "choix": [
+      "The Morrígan",
+      "Brigid",
+      "Étaín",
+      "Boann"
+    ],
+    "notesParChoix": null,
+    "explication": "A shapeshifter, she often appears to warriors just before they die in battle, in the form of a crow flying over the battlefield.\n\nSource: https://fr.wikipedia.org/wiki/Morrigan",
+    "astuce": "The MORrígan starts like MORtal: her ravens tell warriors their death is near."
+  },
+  {
+    "id": "6aac9cc9-a8c5-4e06-bba7-adeaf1d6f164",
+    "statut": "traduite",
+    "enonce": "Which Greek goddess of the hunt and the moon, twin sister of Apollo, had vowed to remain a virgin forever?",
+    "reponse": "Artemis",
+    "choix": [
+      "Artemis",
+      "Hera",
+      "Demeter",
+      "Persephone"
+    ],
+    "notesParChoix": {
+      "Hera": "Zeus's wife and goddess of marriage: the very opposite of a vow of virginity.",
+      "Demeter": "Goddess of agriculture and harvests, mother of Persephone: neither a huntress nor a virgin.",
+      "Persephone": "Daughter of Demeter, abducted by Hades, who makes her his wife and queen of the underworld."
+    },
+    "explication": "A fierce protector of wild animals and young girls, Artemis harshly punished anyone who offended her, like the hunter Actaeon, turned into a stag and devoured by his own dogs for having seen her bathing.\n\nSource: https://fr.wikipedia.org/wiki/Art%C3%A9mis",
+    "astuce": "Plato derived ARTEMis from ARTEMês, “unharmed”: a name made for the virgin goddess."
+  },
+  {
+    "id": "924a0863-452a-4da1-9ef8-dc9790a34496",
+    "statut": "traduite",
+    "enonce": "Which Greek goddess of wisdom and strategic warfare is said to have sprung straight from the skull of her father Zeus, fully armed?",
+    "reponse": "Athena",
+    "choix": [
+      "Athena",
+      "Hera",
+      "Artemis",
+      "Hestia"
+    ],
+    "notesParChoix": {
+      "Hera": "Daughter of Cronus and Rhea, sister and wife of Zeus: the goddess of marriage.",
+      "Artemis": "Daughter of Zeus and Leto, Apollo's twin: the goddess of the hunt.",
+      "Hestia": "Eldest daughter of Cronus and Rhea: the goddess of the hearth."
+    },
+    "explication": "Zeus, having swallowed the pregnant goddess Metis for fear of a prophecy, is said to have then suffered terrible headaches until Hephaestus split his skull open with an axe, letting Athena burst out, adult and armed.\n\nSource: https://fr.wikipedia.org/wiki/Ath%C3%A9na",
+    "astuce": "ATHENA protects ATHENS, the city of Socrates and Plato: she's the goddess of wisdom."
+  },
+  {
+    "id": "29038c03-f2ba-4e83-a0d9-699eea41aa4b",
+    "statut": "traduite",
+    "enonce": "Which Greek goddess of vengeance and retributive justice specifically punished hubris, the arrogant excess of mortals?",
+    "reponse": "Nemesis",
+    "choix": [
+      "Nemesis",
+      "Themis",
+      "Dike",
+      "Eris"
+    ],
+    "notesParChoix": {
+      "Themis": "Titaness of divine law and fairness, often shown with scales: she embodies just order, not vengeance.",
+      "Dike": "Daughter of Themis, she personifies human justice; punishing excess falls to Nemesis.",
+      "Eris": "Goddess of Discord, the one with the golden apple that set off the Trojan War."
+    },
+    "explication": "Her name has passed into the language: a “nemesis” is divine vengeance and, by extension, a sworn enemy.\n\nSource: https://fr.wikipedia.org/wiki/N%C3%A9m%C3%A9sis_(mythologie)",
+    "astuce": "NEMESIS comes from Greek nemein, “to deal out”: she deals the proud the fall they're due."
+  },
+  {
+    "id": "41ca7036-73cd-49bb-915a-c18d42406963",
+    "statut": "traduite",
+    "enonce": "Which Greek goddess of harvests and agriculture, mourning her daughter Persephone, abducted by the god of the underworld, is said to have caused the seasons?",
+    "reponse": "Demeter",
+    "choix": [
+      "Demeter",
+      "Hestia",
+      "Gaia",
+      "Rhea"
+    ],
+    "notesParChoix": {
+      "Hestia": "Demeter's elder sister, virgin goddess of the hearth: she has no daughter to mourn.",
+      "Gaia": "The primordial Earth, Demeter's grandmother: mother of all things, not goddess of harvests.",
+      "Rhea": "A Titaness, Demeter's mother, and so Persephone's grandmother."
+    },
+    "explication": "As long as her daughter remains in the underworld each year (having eaten pomegranate seeds that bind her there), Demeter refuses to make the crops grow — a myth symbolically explaining the cycle of the seasons, with fall and winter matching her mourning.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9m%C3%A9ter",
+    "astuce": "DeMETER likely holds Greek mḗtēr, “mother”: the grieving mother whose sorrow makes winter."
+  },
+  {
+    "id": "31d0d398-8cc8-46bd-b43e-d0fbf5547d44",
+    "statut": "traduite",
+    "enonce": "Which Greek goddess of the hearth and domestic fire is replaced by Dionysus in some ancient lists of the twelve Olympians?",
+    "reponse": "Hestia",
+    "choix": [
+      "Hestia",
+      "Demeter",
+      "Hera",
+      "Persephone"
+    ],
+    "notesParChoix": null,
+    "explication": "The ancient lists of the twelve great gods vary: Hestia is often among them, but on the Parthenon frieze, Dionysus appears in her place. That she willingly gave up her seat to him to escape quarrels is stated in no ancient text: the anecdote comes from the poet Robert Graves (The Greek Myths, 1955).\n\nSource: https://fr.wikipedia.org/wiki/Divinit%C3%A9s_olympiennes",
+    "astuce": "HESTIA means “hearth” in Greek: the homebody tends the fire; party-loving Dionysus takes her seat."
+  },
+  {
+    "id": "473140ed-610a-4dc0-b3ae-f9ff4d0fe64f",
+    "statut": "traduite",
+    "enonce": "Which Greek goddess was born, according to Hesiod, from the foam of the sea?",
+    "reponse": "Aphrodite",
+    "choix": [
+      "Aphrodite",
+      "Hera",
+      "Athena",
+      "Artemis"
+    ],
+    "notesParChoix": {
+      "Hera": "Daughter of Cronus and Rhea, sister and wife of Zeus, goddess of marriage: no foam at her birth.",
+      "Athena": "Another famous birth, but not at sea: Athena springs from Zeus's skull.",
+      "Artemis": "Daughter of Zeus and Leto, Apollo's twin sister and goddess of the hunt: nothing to do with foam."
+    },
+    "explication": "According to Hesiod, Aphrodite was born from the foam that formed around the genitals of Uranus, thrown into the sea by his son Cronus — the Romans identified her with their goddess Venus.\n\nSource: https://fr.wikipedia.org/wiki/Aphrodite",
+    "astuce": "Hesiod read aphros, “foam,” in Aphrodite's name: a poet's etymology that fits her myth."
+  },
+  {
+    "id": "141c4f8f-4b75-482d-9b5b-d1960e68f18c",
+    "statut": "traduite",
+    "enonce": "Which warrior goddess, born from the combined energy of the gods, led by Brahma, Vishnu and Shiva, and armed by each of them, defeated the buffalo demon Mahishasura?",
+    "reponse": "Durga",
+    "choix": [
+      "Durga",
+      "Kali",
+      "Saraswati",
+      "Lakshmi"
+    ],
+    "notesParChoix": {
+      "Kali": "A dark, destructive form linked to Durga, but with a different birth myth.",
+      "Saraswati": "Goddess of knowledge and the arts, unconnected with this battle.",
+      "Lakshmi": "Goddess of prosperity, Vishnu's wife."
+    },
+    "explication": "Facing the demon Mahishasura, whom no god could defeat, Brahma, Vishnu, Shiva and the other gods united their energy (shakti) to create Durga, then handed her their weapons: Shiva's trident, Vishnu's discus, Indra's thunderbolt (vajra)… She struck down the demon, a victory celebrated by Navratri and Durga Puja.\n\nSource: https://fr.wikipedia.org/wiki/Dourga",
+    "astuce": "DURGA means “the inaccessible”: no demon could get past the warrior of the gods."
+  },
+  {
+    "id": "36ac6b02-c161-4a77-847d-d83a2cbf8891",
+    "statut": "traduite",
+    "enonce": "Which Mesopotamian goddess of love, fertility and war descends to the underworld to try to dethrone her sister Ereshkigal?",
+    "reponse": "Ishtar",
+    "choix": [
+      "Ishtar",
+      "Ninhursag",
+      "Ninlil",
+      "Gula"
+    ],
+    "notesParChoix": {
+      "Ninhursag": "Sumerian mother goddess, “Lady of the Mountain,” linked to childbirth and fertility, but neither to love nor to war.",
+      "Ninlil": "“Lady of the Wind,” wife of the great god Enlil and queen of the gods, not a goddess of love or war.",
+      "Gula": "The chief goddess of healing in Mesopotamia, patron of physicians."
+    },
+    "explication": "Known as Inanna in the older Sumerian mythology, she has to strip off her garments one by one at each of the seven gates of the underworld before she can enter.\n\nSource: https://fr.wikipedia.org/wiki/Ishtar",
+    "astuce": "Her blue gate opened onto Babylon; in the underworld, Ishtar passes through seven."
+  },
+  {
+    "id": "1b270761-d48b-4941-8f62-11c84d422991",
+    "statut": "traduite",
+    "enonce": "Which Norse goddess had her golden hair cut off by Loki as a cruel prank, hair later replaced by golden locks forged by dwarves?",
+    "reponse": "Sif",
+    "choix": [
+      "Sif",
+      "Gerd",
+      "Skadi",
+      "Nanna"
+    ],
+    "notesParChoix": {
+      "Gerd": "A giantess married by Freyr.",
+      "Skadi": "A giantess, Njord's former wife, linked to the mountains.",
+      "Nanna": "Baldr's wife."
+    },
+    "explication": "Threatened by Thor for having spitefully cut off Sif's hair, Loki got dwarves, the sons of Ivaldi, to make new golden hair, an episode tied to the making of other treasures such as Mjölnir. Among the skalds, gold is even called “Sif's hair.”\n\nSource: https://fr.wikipedia.org/wiki/Mjöllnir",
+    "astuce": "Skalds called gold “Sif's hair”: Loki sheared it off, and dwarves forged it back in gold."
+  },
+  {
+    "id": "a1c46259-59b4-411a-be3d-c8f0da40e35c",
+    "statut": "traduite",
+    "enonce": "Which Norse goddess, keeper of the apples that preserve the gods' youth, was abducted by the giant Thjazi before being rescued by Loki in the form of a falcon?",
+    "reponse": "Idunn",
+    "choix": [
+      "Idunn",
+      "Freyja",
+      "Frigg",
+      "Nanna"
+    ],
+    "notesParChoix": {
+      "Freyja": "Goddess of love and magic: she lends Loki her falcon plumage, but the apples are in Idunn's keeping.",
+      "Frigg": "Odin's wife, goddess of the home.",
+      "Nanna": "Baldr's wife, who died of grief after him."
+    },
+    "explication": "Without the youth-giving apples of Idunn, abducted by the giant Thjazi with Loki's forced complicity, the gods began to age; Loki brought her back by turning her into a nut and flying off as a falcon.\n\nSource: https://fr.wikipedia.org/wiki/Idunn",
+    "astuce": "IDUNN is said to mean “the rejuvenating one” in Old Norse: her name promises her apples' youth."
+  },
+  {
+    "id": "cd346155-c329-4e81-bbf8-f4226a3c14e6",
+    "statut": "traduite",
+    "enonce": "Which Roman goddess of the hearth and sacred fire was served by virgin priestesses tasked with tending a perpetual fire?",
+    "reponse": "Vesta",
+    "choix": [
+      "Vesta",
+      "Juno",
+      "Ceres",
+      "Minerva"
+    ],
+    "notesParChoix": null,
+    "explication": "The Vestals had to keep Rome's sacred fire burning perpetually and honor a vow of chastity for 30 years: breaking it condemned them to be buried alive, and letting the fire go out earned a flogging.\n\nSource: https://fr.wikipedia.org/wiki/Vesta_(mythologie)",
+    "astuce": "The VESTAl Virgins bear the name of the goddess they served: VESTA."
+  },
+  {
+    "id": "9bd0cfe6-8423-47da-919f-568fb5550ee6",
+    "statut": "traduite",
+    "enonce": "Which Roman goddess of marriage and queen of the gods is the equivalent of the Greek Hera?",
+    "reponse": "Juno",
+    "choix": [
+      "Juno",
+      "Diana",
+      "Vesta",
+      "Ceres"
+    ],
+    "notesParChoix": {
+      "Diana": "Goddess of the hunt and the moon, the Roman equivalent of Artemis.",
+      "Vesta": "Goddess of the hearth, the Roman equivalent of Hestia.",
+      "Ceres": "Goddess of harvests and agriculture, the Roman equivalent of Demeter."
+    },
+    "explication": "Sister and wife of Jupiter, she forms the Capitoline Triad with him and Minerva. Under the names Juga or Pronuba, she watched over marriages.\n\nSource: https://fr.wikipedia.org/wiki/Junon",
+    "astuce": "The month of JUNE is said to be named after JUNO."
+  },
+  {
+    "id": "7c83ff44-3e80-4fdd-b973-157eea5a62c1",
+    "statut": "traduite",
+    "enonce": "Which Roman goddess rules over both the hunt and the moon?",
+    "reponse": "Diana",
+    "choix": [
+      "Diana",
+      "Ceres",
+      "Minerva",
+      "Vesta"
+    ],
+    "notesParChoix": {
+      "Ceres": "Roman goddess of agriculture and harvests, the equivalent of the Greek Demeter.",
+      "Minerva": "Roman goddess of wisdom and intelligence, the equivalent of the Greek Athena.",
+      "Vesta": "Roman goddess of the hearth, served by the Vestals who tended her sacred fire."
+    },
+    "explication": "Assimilated to the Greek Artemis as early as 399 BC, Diana also watched over women in childbirth, and she was dear to slaves: in Rome, her birthday was also the “day of slaves.”\n\nSource: https://fr.wikipedia.org/wiki/Diane_(mythologie)",
+    "astuce": "“Diana the Huntress”: the time-honored epithet keeps the hunt attached to her name."
+  },
+  {
+    "id": "c1bd54fe-97f3-456e-837c-c3cadfd15fa4",
+    "statut": "traduite",
+    "enonce": "Which Egyptian sky goddess is depicted as a celestial cow or as an arched woman covered in stars, shielding the Earth with her body?",
+    "reponse": "Nut",
+    "choix": [
+      "Nut",
+      "Hathor",
+      "Maat",
+      "Sekhmet"
+    ],
+    "notesParChoix": {
+      "Hathor": "She too takes the form of a cow and brings the sun back to life every day, but she is shown as a woman crowned with cow horns and a sun disk, not as a woman arched and starry above the Earth."
+    },
+    "explication": "According to the myth, she swallows the sun every evening to give birth to it again every morning, thus explaining the cycle of day and night.\n\nSource: https://fr.wikipedia.org/wiki/Nout",
+    "astuce": "Picture NUT as a nutshell: her starry body arches over the Earth like a dome."
+  },
+  {
+    "id": "3306ddf2-7216-468f-a57b-0de078e523b5",
+    "statut": "traduite",
+    "enonce": "Which cat-headed Egyptian goddess, originally a fierce lioness goddess before becoming a gentler protector of home and motherhood, was celebrated at Bubastis with festivals drawing huge crowds?",
+    "reponse": "Bastet",
+    "choix": [
+      "Bastet",
+      "Sekhmet",
+      "Nut",
+      "Nephthys"
+    ],
+    "notesParChoix": {
+      "Sekhmet": "A lioness warrior goddess, and a healer too, shown with a lioness's head, not a cat's: Bastet merges with her only in her lion form.",
+      "Nut": "Goddess of the starry sky, with no feline link.",
+      "Nephthys": "A funerary goddess, sister of Isis."
+    },
+    "explication": "Bastet evolved from a warrior lioness goddess into a gentler protector of the home, while keeping a link with Sekhmet when she took a lion form; her cult at Bubastis drew considerable crowds, according to Herodotus.\n\nSource: https://fr.wikipedia.org/wiki/Bastet",
+    "astuce": "BuBASTis bears her name: Per-Bastet, “the house of Bastet.”"
+  },
+  {
+    "id": "f0d79063-a258-4de6-b950-c5368cae1a64",
+    "statut": "traduite",
+    "enonce": "Which lioness-headed Egyptian goddess, sent by Ra to punish rebellious humankind, was stopped in her slaughter only by drinking red-tinted beer she mistook for blood?",
+    "reponse": "Sekhmet",
+    "choix": [
+      "Sekhmet",
+      "Bastet",
+      "Nephthys",
+      "Taweret"
+    ],
+    "notesParChoix": {
+      "Bastet": "An Egyptian goddess too, but not the one this story unleashes on humankind.",
+      "Nephthys": "Usually shown as a woman, without a lioness's head, and absent from this story.",
+      "Taweret": "Hippopotamus goddess, protector of childbirth."
+    },
+    "explication": "The story comes from the Book of the Heavenly Cow, carved in several royal tombs: Sekhmet, “the powerful one,” is the instrument of Ra's vengeance, and only drunkenness finally quenches her thirst for blood.\n\nSource: https://fr.wikipedia.org/wiki/Sekhmet",
+    "astuce": "Bastet the cat, Sekhmet the lioness: Ra's vengeance couldn't wear a cat's face."
+  },
+  {
+    "id": "4214b9e7-b01e-4018-8afb-df3aa4d8133a",
+    "statut": "traduite",
+    "enonce": "Which Egyptian goddess, who gathered the dismembered body of her husband to bring him back to life, is a major figure of magic and motherhood?",
+    "reponse": "Isis",
+    "choix": [
+      "Isis",
+      "Hathor",
+      "Bastet",
+      "Sekhmet"
+    ],
+    "notesParChoix": {
+      "Hathor": "Goddess of love, music and joy, shown as a cow or wearing cow horns; sometimes called Horus's mother or wife, she plays no part in the search for Osiris's body.",
+      "Bastet": "Cat-headed goddess, protector of the home, pregnant women and children; she has no place in the myth of Osiris.",
+      "Sekhmet": "Lioness-headed warrior goddess, the “Eye of Ra” and instrument of his vengeance; wife of Ptah at Memphis."
+    },
+    "explication": "Isis gathered the pieces of her husband Osiris's dismembered body to magically revive him long enough to conceive their son Horus — her cult spread far beyond Egypt, as far as the Roman Empire.\n\nSource: https://fr.wikipedia.org/wiki/Isis",
+    "astuce": "IsIS and OsirIS, a couple that rhymes: she's the one who gathers her husband's scattered body."
+  },
+  {
+    "id": "3f7fed3f-b7c8-4a75-8dd1-df6f80269829",
+    "statut": "traduite",
+    "enonce": "What is the emblematic weapon of the Greek god Zeus, the symbol of his supreme authority over the other gods of Olympus?",
+    "reponse": "The thunderbolt",
+    "choix": [
+      "The thunderbolt",
+      "The trident",
+      "The sword",
+      "The bow"
+    ],
+    "notesParChoix": {
+      "The trident": "The weapon of Poseidon, Zeus's brother and god of the seas: according to Apollodorus, the Cyclopes gave it to him at the same time as the thunderbolt to Zeus.",
+      "The sword": "A weapon of warriors and heroes, absent from the attributes of Zeus, whom Greek art shows with the thunderbolt, the scepter and the eagle.",
+      "The bow": "The weapon of Apollo and his twin sister Artemis, children of Zeus and Leto, not their father's attribute."
+    },
+    "explication": "Forged by the Cyclopes in gratitude for being freed by Zeus during the war against the Titans, it has become the god's most recognizable visual attribute.\n\nSource: https://fr.wikipedia.org/wiki/Zeus",
+    "astuce": "The Z of ZEUS is shaped like a lightning bolt: his weapon is already in his initial."
+  },
+  {
+    "id": "51d81950-e17a-4356-9c5e-9529053d1139",
+    "statut": "traduite",
+    "enonce": "Who is the Greek goddess of luck and fate, often shown with a ship's rudder or a cornucopia?",
+    "reponse": "Tyche",
+    "choix": [
+      "Tyche",
+      "Nike",
+      "Themis",
+      "Dike"
+    ],
+    "notesParChoix": {
+      "Nike": "The deity of victory and triumph, not of chance.",
+      "Themis": "Titaness of justice and divine law, often shown holding scales.",
+      "Dike": "One of the Horae, daughter of Zeus and Themis: she personifies human justice."
+    },
+    "explication": "Her Roman equivalent, Fortuna, gave her name to the modern concept of fortune, both financial and in the sense of chance.\n\nSource: https://fr.wikipedia.org/wiki/Tych%C3%A9",
+    "astuce": "TYCHE means “luck” in Greek: the goddess carries her domain in her name."
+  },
+  {
+    "id": "18d21fde-a0e9-4b3f-8353-8e44d6f5c2e5",
+    "statut": "traduite",
+    "enonce": "Which woman was created from the flowers of broom, oak and meadowsweet by the magicians Math and Gwydion to marry Lleu Llaw Gyffes, before betraying him and being turned into an owl?",
+    "reponse": "Blodeuwedd",
+    "choix": [
+      "Blodeuwedd",
+      "Arianrhod",
+      "Rhiannon",
+      "Olwen"
+    ],
+    "notesParChoix": {
+      "Arianrhod": "Mother of Lleu Llaw Gyffes, refuses to give him a name, but is not created from flowers.",
+      "Rhiannon": "Wife of Pwyll and later of Manawydan, mother of Pryderi: a separate figure of the Mabinogion cycle.",
+      "Olwen": "Daughter of the giant Ysbaddaden in the tale Culhwch and Olwen, unconnected with Lleu Llaw Gyffes."
+    },
+    "explication": "Since no human wife was possible for Lleu Llaw Gyffes, Math and Gwydion shaped Blodeuwedd from flowers. Falling in love with Gronw Pebyr, she plotted her husband's death before being turned into an owl by Gwydion as punishment.\n\nSource: https://fr.wikipedia.org/wiki/Blodeuwedd",
+    "astuce": "Blodeuwedd means “flower face” in Welsh: the woman made of flowers."
+  },
+  {
+    "id": "317c7075-2a66-48d9-bca2-b8e01aae969d",
+    "statut": "traduite",
+    "enonce": "Which figure of Greek mythology, able to turn to stone anyone who looks at her, has snakes instead of hair?",
+    "reponse": "Medusa",
+    "choix": [
+      "Medusa",
+      "The Siren",
+      "The Sphinx",
+      "The Fury"
+    ],
+    "notesParChoix": {
+      "The Siren": "Half woman, half bird for the Greeks, she lures sailors with her song: no snakes and no petrifying gaze.",
+      "The Sphinx": "A winged lioness with a woman's face, she puts her riddle to the Thebans until Oedipus solves it: she kills, but does not petrify.",
+      "The Fury": "The Roman name for the Erinyes, who also have snakes in their hair; but their gaze does not petrify: they pursue criminals."
+    },
+    "explication": "The only mortal one of the three Gorgons, Medusa was beheaded by the hero Perseus, who used a polished shield as a mirror to avoid her petrifying gaze — her severed head still kept that power after her death.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9duse_(mythologie)",
+    "astuce": "Bell-shaped jellyfish are called medusae, after the Gorgon: their tentacles writhe like snakes."
+  },
+  {
+    "id": "a3b5bd54-6107-41e7-949a-25a8fb7a7882",
+    "statut": "traduite",
+    "enonce": "Which daughter of Agamemnon, about to be sacrificed at Aulis to appease Artemis, was, according to the myth, replaced at the last moment by a deer and carried off to Tauris?",
+    "reponse": "Iphigenia",
+    "choix": [
+      "Iphigenia",
+      "Electra",
+      "Chryseis",
+      "Polyxena"
+    ],
+    "notesParChoix": {
+      "Electra": "Another daughter of Agamemnon, involved in Orestes's revenge.",
+      "Chryseis": "A Trojan captive at the heart of the conflict between Agamemnon and Achilles in the Iliad.",
+      "Polyxena": "A Trojan princess sacrificed after the fall of Troy."
+    },
+    "explication": "To appease Artemis's anger and obtain favorable winds for Troy, Agamemnon had to sacrifice his daughter Iphigenia; according to Euripides, the goddess replaced her at the last moment with a deer and took her to Tauris as a priestess.\n\nSource: https://fr.wikipedia.org/wiki/Iphigénie",
+    "astuce": "“Iphigenia in TAURIS”: a title by Euripides, by Goethe and by Gluck."
+  },
+  {
+    "id": "2241b0c4-1df7-4ec8-952d-f17cb736a1f4",
+    "statut": "traduite",
+    "enonce": "Which daughter of Loki, half living and half corpse, rules over the underground realm of the dead that bears her name?",
+    "reponse": "Hel",
+    "choix": [
+      "Hel",
+      "Freyja",
+      "Rán",
+      "Nótt"
+    ],
+    "notesParChoix": {
+      "Freyja": "Norse goddess of love, daughter of Njord and not of Loki: she receives half of those who die in battle in her domain, Fólkvangr.",
+      "Rán": "Norse goddess of the sea, wife of the giant Ægir: she gathers the drowned in her net, but is not Loki's daughter.",
+      "Nótt": "The Norse personification of Night."
+    },
+    "explication": "Sister of the wolf Fenrir and the serpent Jörmungandr, Hel was sent by Odin to rule the underground world of the dead, welcoming those who die of sickness or old age.\n\nSource: https://fr.wikipedia.org/wiki/Hel_(d%C3%A9esse)",
+    "astuce": "HEL rules the dead: the English word HELL comes from the same Germanic word."
+  },
+  {
+    "id": "5661cf3d-25d4-448e-8008-cea1e9d3223b",
+    "statut": "traduite",
+    "enonce": "Which legendary war, one episode of which is told in the Iliad, is said to have lasted ten years following the abduction of Helen?",
+    "reponse": "The Trojan War",
+    "choix": [
+      "The Trojan War",
+      "The War of the Titans",
+      "The Peloponnesian War",
+      "The Gigantomachy"
+    ],
+    "notesParChoix": {
+      "The War of the Titans": "The Titanomachy pitted Zeus and the other children of Cronus against the Titans; according to Hesiod it also lasted ten years, but without Helen.",
+      "The Peloponnesian War": "A historical conflict between Athens and Sparta (431–404 BC), told by Thucydides.",
+      "The Gigantomachy": "The battle of the Olympian gods against the Giants, fought after their victory over the Titans."
+    },
+    "explication": "Homer's Iliad covers only a few weeks of this war, in its tenth year. The conflict is said to have ended thanks to the ruse of the wooden horse, attributed to Odysseus, which let the Greeks slip into the fortified city — archaeological excavations in Turkey have since identified a site that may correspond to Troy.\n\nSource: https://fr.wikipedia.org/wiki/Guerre_de_Troie",
+    "astuce": "The ILIAD takes its name from ILION, another name for Troy."
+  },
+  {
+    "id": "dc37498e-89ed-484e-9bcb-52b8ae8726ca",
+    "statut": "traduite",
+    "enonce": "Which giantess of Norse mythology, daughter of Thjazi, lives in the mountains, where she hunts with a bow, getting around on skis?",
+    "reponse": "Skadi",
+    "choix": [
+      "Skadi",
+      "Gerd",
+      "Angrboda",
+      "Ullr"
+    ],
+    "notesParChoix": {
+      "Gerd": "A giantess too, but a daughter of Gymir, not of Thjazi.",
+      "Angrboda": "A giantess too, but not Thjazi's daughter.",
+      "Ullr": "An Æsir god of hunting and winter: a god, not a giantess who is Thjazi's daughter."
+    },
+    "explication": "Snorri's Edda has her living in Thrymheim, her father's former home, and calls her Öndurguð, the “ski deity.”\n\nSource: https://fr.wikipedia.org/wiki/Skadi",
+    "astuce": "One theory makes SCA(n)DInavia the “island of SKADI.”"
+  },
+  {
+    "id": "7a64b136-1deb-43fd-aefc-d4af8e6565a5",
+    "statut": "traduite",
+    "enonce": "Which giantess of Jötunheim, joined with Loki, is the mother of his three monstrous children: a wolf, a giant serpent and the ruler of the realm of the dead?",
+    "reponse": "Angrboda",
+    "choix": [
+      "Angrboda",
+      "Skadi",
+      "Gerd",
+      "Sigyn"
+    ],
+    "notesParChoix": {
+      "Skadi": "A huntress giantess who marries Njord after her father's death, with no link to Fenrir.",
+      "Gerd": "A giantess married by Freyr after a courtship conducted by his servant Skirnir.",
+      "Sigyn": "Loki's faithful wife, who catches a serpent's venom above him."
+    },
+    "explication": "Angrboda, a giantess of Jötunheim, had three monstrous children from her union with Loki: the wolf Fenrir, the world serpent Jörmungandr and Hel, ruler of the realm of the dead. She is sometimes identified with the old giantess who lives east of Midgard, in the Iron Wood, Járnviðr.\n\nSource: https://fr.wikipedia.org/wiki/Angrboda",
+    "astuce": "ANGRboda, from Old Norse angr, “grief,” akin to English ANGER: the monsters' mother bears woe."
+  }
+]

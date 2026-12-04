@@ -1,0 +1,934 @@
+[
+  {
+    "id": "1b2dfe8e-9d6b-45be-a184-a607b2ba84d1",
+    "statut": "traduite",
+    "enonce": "In the Yoruba religion, which orisha of thunder and justice has a double axe as his emblem?",
+    "reponse": "Shango",
+    "choix": [
+      "Shango",
+      "Ogun",
+      "Eshu",
+      "Obatala"
+    ],
+    "notesParChoix": {
+      "Ogun": "Yoruba orisha of iron, the forge and war, distinct from Shango.",
+      "Eshu": "Messenger orisha and guardian of crossroads, associated with trickery rather than thunder.",
+      "Obatala": "Creator orisha, associated with wisdom and purity, with no link to lightning."
+    },
+    "explication": "Shango (Shangó) is the Yoruba orisha of lightning, thunder and justice; his characteristic emblem is a double axe, a symbol of his power and authority.\n\nSource: https://fr.wikipedia.org/wiki/Shangô",
+    "astuce": "In Cuba, Changó hides behind the features of Saint Barbara, patron saint of lightning."
+  },
+  {
+    "id": "803a3c20-263d-46d1-bc59-2721689910be",
+    "statut": "traduite",
+    "enonce": "In the Welsh Mabinogion, which woman, wrongly accused of killing her newborn son, was sentenced to carry visitors to the palace on her back like a beast of burden until the truth came out?",
+    "reponse": "Rhiannon",
+    "choix": [
+      "Rhiannon",
+      "Branwen",
+      "Arianrhod",
+      "Olwen"
+    ],
+    "notesParChoix": {
+      "Branwen": "A Welsh princess married to the king of Ireland, whose mistreatment sparks a war.",
+      "Arianrhod": "Mother of Lleu Llaw Gyffes, whom she rejects and curses; no part in this episode.",
+      "Olwen": "Daughter of the giant Ysbaddaden, whose hand Culhwch wins through impossible tasks; no link to Rhiannon."
+    },
+    "explication": "Wrongly accused of killing her son Pryderi, who had in fact been abducted, Rhiannon was sentenced to sit at the palace gates and carry visitors on her back while telling her story — a punishment lifted once the truth came out, four years later.\n\nSource: https://fr.wikipedia.org/wiki/Rhiannon",
+    "astuce": "Rhiannon, the rider no one could ever catch, sentenced to serve as a mount herself."
+  },
+  {
+    "id": "e9526801-3e2e-41bc-9764-9c239d00cdf3",
+    "statut": "traduite",
+    "enonce": "In the Ramayana, which ten-headed king of the rakshasas rules over Lanka and abducts the hero's wife?",
+    "reponse": "Ravana",
+    "choix": [
+      "Ravana",
+      "Kumbhakarna",
+      "Vibhishana",
+      "Indrajit"
+    ],
+    "notesParChoix": {
+      "Kumbhakarna": "Ravana's giant brother, famous for his long sleeps.",
+      "Vibhishana": "Ravana's brother, who goes over to the other side and becomes king of Lanka only after the war.",
+      "Indrajit": "Ravana's son, a mighty warrior killed in battle by Lakshmana."
+    },
+    "explication": "Through his austerities, he had obtained from Brahma that he could be killed neither by gods nor by demons; but, out of pride, he had neglected to protect himself from humans, and it is a god come in human form who will kill him.\n\nSource: https://en.wikipedia.org/wiki/Ravana",
+    "astuce": "RAVana RAVished — that is, carried off by force — the hero's wife."
+  },
+  {
+    "id": "c8f9b7ef-1842-45c7-9d95-c9ad79f339be",
+    "statut": "traduite",
+    "enonce": "In the Babylonian creation myth (the Enuma Elish), which god killed the primordial goddess Tiamat and fashioned heaven and earth from the two halves of her body?",
+    "reponse": "Marduk",
+    "choix": [
+      "Marduk",
+      "Enlil",
+      "Anu",
+      "Ea"
+    ],
+    "notesParChoix": {
+      "Enlil": "Mesopotamian god of wind and authority, but not the one who defeated Tiamat.",
+      "Anu": "Sky god: sent against Tiamat, he turns back, terrified by her army of monsters.",
+      "Ea": "God of wisdom and fresh water, Marduk's father, but not Tiamat's vanquisher himself."
+    },
+    "explication": "Faced with the threat of Tiamat, goddess of the primordial waters, and her army of monsters, Marduk agreed to fight her in exchange for kingship over the gods. After defeating her, he split her body in two to create heaven and earth, then set the cosmos in order.\n\nSource: https://fr.wikipedia.org/wiki/Marduk",
+    "astuce": "A poem of Babylon, a hero of Babylon: the Enuma Elish crowns Marduk, the city's god."
+  },
+  {
+    "id": "2787efba-8847-4c86-96af-e7e4fda776a9",
+    "statut": "traduite",
+    "enonce": "During the Churning of the Ocean of Milk, in which the devas and asuras use Mount Mandara as a churning rod and the serpent Vasuki as a rope, what precious nectar finally emerges?",
+    "reponse": "Amrita",
+    "choix": [
+      "Amrita",
+      "Halahala",
+      "Water of the Ganges",
+      "The primordial milk itself"
+    ],
+    "notesParChoix": {
+      "Halahala": "A deadly poison that also came out of the churning, which Shiva drank to save the world: his throat is still blue from it.",
+      "Water of the Ganges": "Tied to a different myth, the descent of the heavenly river.",
+      "The primordial milk itself": "It is the substance being churned, not the final treasure obtained."
+    },
+    "explication": "This colossal churning, carried out with Mount Mandara and the serpent Vasuki, brought forth amrita, the nectar of immortality, along with other treasures such as the goddess Lakshmi and the elephant Airavata, and a poison, halahala, which Shiva drank to save the world.\n\nSource: https://fr.wikipedia.org/wiki/Barattage_de_la_Mer_de_lait",
+    "astuce": "AMRITA and AMBROSIA share one root, “not dead”: the nectar of immortality."
+  },
+  {
+    "id": "6ac5c7ea-31b5-4a90-9f91-be11606d2c45",
+    "statut": "traduite",
+    "enonce": "Which Titan of Greek mythology is condemned to hold up the sky on his shoulders for all eternity?",
+    "reponse": "Atlas",
+    "choix": [
+      "Atlas",
+      "Prometheus",
+      "Cronus",
+      "Typhon"
+    ],
+    "notesParChoix": {
+      "Prometheus": "Also a Titan, and Atlas's brother, but punished for stealing fire: chained in the Caucasus, his liver devoured by an eagle.",
+      "Cronus": "King of the Titans and father of Zeus, armed with his sickle: he does not hold up the sky.",
+      "Typhon": "A serpentine monster born of Gaia and Tartarus, who challenged Zeus and was struck down by his thunderbolt: he does not hold up the sky."
+    },
+    "explication": "Zeus inflicted this punishment on him after the Titans were defeated in their war against the gods of Olympus. Perseus later turned him to stone with Medusa's head: he became the Atlas Mountains, in North Africa.\n\nSource: https://fr.wikipedia.org/wiki/Atlas_(mythologie)",
+    "astuce": "Your first vertebra is called the atlas: it holds up your head as the Titan Atlas holds up the sky."
+  },
+  {
+    "id": "561de78e-9271-4f36-980e-acd8a66e03e3",
+    "statut": "traduite",
+    "enonce": "Which animal, brought out of the sea by Poseidon's will, did Heracles have to capture alive in the seventh of his twelve labors?",
+    "reponse": "The Cretan Bull",
+    "choix": [
+      "The Cretan Bull",
+      "The Erymanthian Boar",
+      "The Mares of Diomedes",
+      "The Nemean Lion"
+    ],
+    "notesParChoix": {
+      "The Erymanthian Boar": "Also brought back alive, but in the fourth labor according to Apollodorus (the third according to Diodorus).",
+      "The Mares of Diomedes": "Man-eating mares, the object of the eighth labor, right after the bull.",
+      "The Nemean Lion": "The first of the labors: Heracles brings back its impenetrable skin; he does not bring it back alive."
+    },
+    "explication": "Sent by Poseidon to King Minos, this bull mated with Queen Pasiphaë to father the Minotaur, before finally being tamed by Heracles and then released on the Greek mainland.\n\nSource: https://fr.wikipedia.org/wiki/Taureau_de_Cr%C3%A8te",
+    "astuce": "MINO-TAUR, “bull of Minos”: the son of the Cretan Bull, the one Heracles captures."
+  },
+  {
+    "id": "a23a94b0-9544-4aeb-842d-ff613c40a5a2",
+    "statut": "traduite",
+    "enonce": "Which avatar of the Hindu god Vishnu, a prince of Ayodhya, is revered as a model of virtue and duty?",
+    "reponse": "Rama",
+    "choix": [
+      "Rama",
+      "Krishna",
+      "Narasimha",
+      "Parashurama"
+    ],
+    "notesParChoix": {
+      "Krishna": "The eighth avatar of Vishnu, born in Mathura; he teaches dharma to Arjuna in the Bhagavad Gita.",
+      "Narasimha": "The fourth avatar of Vishnu, half man, half lion, who came to kill the demon Hiranyakashipu.",
+      "Parashurama": "The sixth avatar of Vishnu, “Rama with the axe,” a Brahmin who fights the warrior caste."
+    },
+    "explication": "His epic, one of the longest in world literature, tells in particular of the abduction of his wife Sita by a demon king.\n\nSource: https://fr.wikipedia.org/wiki/R%C4%81ma",
+    "astuce": "His epic bears his name: the RAMAyana, “the deeds of RAMA.”"
+  },
+  {
+    "id": "1a97bee0-c516-4800-bf9d-8af4bf7f4f75",
+    "statut": "traduite",
+    "enonce": "Which chief of the Fomorians, endowed with a single eye that could strike down entire armies, died, as prophesied, at the hand of his own grandson?",
+    "reponse": "Balor",
+    "choix": [
+      "Balor",
+      "Bres",
+      "Elatha",
+      "Indech"
+    ],
+    "notesParChoix": {
+      "Bres": "Half-Fomorian, half-Tuatha Dé Danann king, deposed for tyranny, but not killed in this way by Lugh.",
+      "Elatha": "A Fomorian king, father of Bres.",
+      "Indech": "Another Fomorian chief killed in the same battle."
+    },
+    "explication": "Fearing a prophecy that he would die at the hand of his grandson, Balor tried in vain to keep his daughter Ethniu shut away; at the Second Battle of Mag Tuired, Lugh put out his destructive eye with a sling stone, causing his death and the rout of the Fomorians.\n\nSource: https://fr.wikipedia.org/wiki/Balor",
+    "astuce": "A sling BALL right in the eye: that's how BALOR falls, the Fomorian whose gaze strikes armies down."
+  },
+  {
+    "id": "b0cad667-4b08-4e23-ade4-6dbb42a76c87",
+    "statut": "traduite",
+    "enonce": "Which Egyptian divine couple, a god of the earth and a goddess of the sky, fathered and bore the last four gods of the Ennead of Heliopolis?",
+    "reponse": "Geb and Nut",
+    "choix": [
+      "Geb and Nut",
+      "Shu and Tefnut",
+      "Atum and Iusaaset",
+      "Ra and Hathor"
+    ],
+    "notesParChoix": {
+      "Shu and Tefnut": "Parents of Geb and Nut, the previous generation of the Ennead.",
+      "Atum and Iusaaset": "A different primordial creator couple, associated with Heliopolis.",
+      "Ra and Hathor": "The sun god and the goddess of love, with no direct link to these siblings."
+    },
+    "explication": "Children of Shu and Tefnut, Geb (the earth) and Nut (the sky) formed the third generation of the Heliopolitan Ennead and fathered and bore Osiris, Isis, Set and Nephthys, completing the nine founding deities.\n\nSource: https://fr.wikipedia.org/wiki/Ennéade",
+    "astuce": "G for GEB, G for Ground: the earth god lies beneath NUT, the sky arched over him."
+  },
+  {
+    "id": "f930fe99-d39f-439b-9be4-7c46b703c99c",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : Ovide écrit « magnae parentis », « la grande mère » (la Terre), et non « leur grand-mère » ; en anglais, on lit « the bones of your great mother ». Astuce réécrite sur le jeu grec laas / laos.",
+    "enonce": "Which couple, survivors of the flood sent by Zeus, repopulated the earth by throwing stones behind them, which turned into men and women?",
+    "reponse": "Deucalion and Pyrrha",
+    "choix": [
+      "Deucalion and Pyrrha",
+      "Uranus and Gaia",
+      "Cadmus and Harmonia",
+      "Perseus and Andromeda"
+    ],
+    "notesParChoix": {
+      "Uranus and Gaia": "The primordial couple, parents of the Titans, with no link to the flood.",
+      "Cadmus and Harmonia": "A mythical couple, but unconnected with the flood.",
+      "Perseus and Andromeda": "A heroic couple, but unconnected with the flood."
+    },
+    "explication": "Warned by his father Prometheus, Deucalion escaped the flood with his wife Pyrrha. In Ovid, the oracle of Themis orders them to throw behind them “the bones of their grandmother”: the stones of the Earth, Gaia.\n\nSource: https://fr.wikipedia.org/wiki/Déluge_de_Deucalion",
+    "astuce": "In Greek, stone is LAAS and people LAOS: Deucalion and Pyrrha turn the one into the other."
+  },
+  {
+    "id": "c8d7b908-b57f-45a0-a2fa-a35457f2d6fc",
+    "statut": "traduite",
+    "enonce": "Which Aztec god of the sun and war was believed to require regular human sacrifices to keep moving across the sky each day?",
+    "reponse": "Huitzilopochtli",
+    "choix": [
+      "Huitzilopochtli",
+      "Tlaloc",
+      "Tezcatlipoca",
+      "Xipe Totec"
+    ],
+    "notesParChoix": null,
+    "explication": "According to the myth, this god had told his people the sign that would mark the site of their future capital: an eagle perched on a cactus, devouring a snake.\n\nSource: https://fr.wikipedia.org/wiki/Huitzilopochtli",
+    "astuce": "HUITZILOpochtli, “hummingbird of the left”: his fallen warriors were reborn as hummingbirds."
+  },
+  {
+    "id": "9f7b4962-8de9-48a5-a00d-9a6b36b8ec93",
+    "statut": "traduite",
+    "enonce": "Which Aztec and Mesoamerican god, depicted as a feathered serpent, is associated with wind, knowledge and the planet Venus?",
+    "reponse": "Quetzalcoatl",
+    "choix": [
+      "Quetzalcoatl",
+      "Huitzilopochtli",
+      "Tlaloc",
+      "Mictlantecuhtli"
+    ],
+    "notesParChoix": {
+      "Huitzilopochtli": "Aztec god of war and the Sun; his name means “hummingbird of the left.”",
+      "Tlaloc": "Aztec god of water, rain and lightning.",
+      "Mictlantecuhtli": "Aztec god of death, “lord of Mictlan,” the lowest level of the underworld."
+    },
+    "explication": "His figure played a murky role during the Spanish conquest, with some accounts (whose historical reliability is now debated) suggesting a confusion between this awaited god and the arrival of Hernán Cortés.\n\nSource: https://en.wikipedia.org/wiki/Quetzalcoatl",
+    "astuce": "QUETZAL, the bird with long green feathers, and COATL, the serpent: the feathered serpent."
+  },
+  {
+    "id": "314bee63-bf62-433e-9693-b6b506a5ecfc",
+    "statut": "traduite",
+    "enonce": "Which creator god of Memphis, patron of craftsmen and builders, is said to have conceived the world through the thought of his heart and brought it to life through the magic of his word?",
+    "reponse": "Ptah",
+    "choix": [
+      "Ptah",
+      "Khnum",
+      "Atum",
+      "Amun"
+    ],
+    "notesParChoix": {
+      "Khnum": "Shapes human bodies on a potter's wheel, a different creation myth.",
+      "Atum": "The creator god of Heliopolis, who creates himself.",
+      "Amun": "The hidden god who became king of the gods at Thebes."
+    },
+    "explication": "Worshiped in Memphis as supreme demiurge and patron of Egyptian craftsmen, sculptors and builders, Ptah is said to have created the universe through thought and word, according to the “Memphite Theology” that Pharaoh Shabaka had engraved on a stela.\n\nSource: https://fr.wikipedia.org/wiki/Ptah",
+    "astuce": "“Egypt” comes from Hut-ka-Ptah, “temple of Ptah's ka,” a name of Memphis: its god named the land."
+  },
+  {
+    "id": "0b90ecfa-7505-4769-9412-25712775183a",
+    "statut": "traduite",
+    "enonce": "Which primordial creator god of Heliopolis, self-created out of the waters of Nun, produced the first divine couple, Shu and Tefnut, from his seed or his saliva?",
+    "reponse": "Atum",
+    "choix": [
+      "Atum",
+      "Khepri",
+      "Geb",
+      "Ptah"
+    ],
+    "notesParChoix": {
+      "Khepri": "A form of the rising sun god, symbolized by the scarab beetle, associated with Atum but distinct.",
+      "Geb": "God of the earth, Atum's grandson.",
+      "Ptah": "The demiurge of Memphis, who creates the world through thought and speech, not through seed or saliva."
+    },
+    "explication": "Having emerged alone from the primordial waters of Nun, Atum created himself, then fathered Shu (air) and Tefnut (moisture), the first divine couple of the Heliopolitan Ennead, from whom Osiris, Isis and Set descend. He is also the old evening sun: Khepri in the morning, Ra at noon, Atum at sunset.\n\nSource: https://fr.wikipedia.org/wiki/Atoum",
+    "astuce": "Think ATOM: ATUM, “the Complete One,” is the single seed from which all creation sprang."
+  },
+  {
+    "id": "0efe2260-3988-47d9-9236-2f6dc301ef72",
+    "statut": "traduite",
+    "enonce": "Which Gaulish god, depicted with stag's antlers and sitting cross-legged, notably on the Gundestrup cauldron, is associated with the cycle of nature and fertility?",
+    "reponse": "Cernunnos",
+    "choix": [
+      "Cernunnos",
+      "Taranis",
+      "Sucellus",
+      "Esus"
+    ],
+    "notesParChoix": {
+      "Taranis": "God of thunder and lightning, with no link to stag's antlers.",
+      "Sucellus": "Gaulish god with a mallet, associated with agriculture and the forest.",
+      "Esus": "Gaulish god depicted as a woodcutter felling a tree on the Pillar of the Boatmen, one of Lucan's triad."
+    },
+    "explication": "Cernunnos, “the Horned One,” is depicted with stag's antlers, often sitting cross-legged and surrounded by animals. Only the Pillar of the Boatmen, in Paris, pairs his name with his image; the horned figure on the Gundestrup cauldron, probably made between 150 BC and the start of the Common Era, is attributed to him by convention and remains his most famous depiction.\n\nSource: https://fr.wikipedia.org/wiki/Cernunnos",
+    "astuce": "CERNunnos, “the Horned One”: his name shares an ancient root with the CORN of uniCORN."
+  },
+  {
+    "id": "5679371a-ec3d-4aa1-94e2-c0df7617abe7",
+    "statut": "traduite",
+    "enonce": "Which Greek god of war, less revered than his Roman counterpart Mars, was mainly feared for his brutality and love of carnage?",
+    "reponse": "Ares",
+    "choix": [
+      "Ares",
+      "Hephaestus",
+      "Apollo",
+      "Hermes"
+    ],
+    "notesParChoix": {
+      "Hephaestus": "God of fire and the forge. In the Odyssey, he traps his wife Aphrodite and her lover, Ares, in a net.",
+      "Apollo": "God of light, the arts and prophecy, not of war.",
+      "Hermes": "Messenger of the gods, protector of travelers, merchants and thieves."
+    },
+    "explication": "Unlike Athena, goddess of strategic, thoughtful warfare, Ares embodied the raw, chaotic violence of combat, which made him an unpopular god even among the other Olympians: in the Iliad, his own father Zeus tells him, “I hate you more than any of the gods who live on Olympus.”\n\nSource: https://fr.wikipedia.org/wiki/Ar%C3%A8s",
+    "astuce": "Take the M off MARS and you're left with ARS: almost ARES, his Greek double."
+  },
+  {
+    "id": "c717a77b-dc9d-4b97-b242-60b9c3b0f0fe",
+    "statut": "traduite",
+    "enonce": "Which Greek god of the underworld, often wrongly confused with the Christian devil, rules the realm of the dead without being considered evil?",
+    "reponse": "Hades",
+    "choix": [
+      "Hades",
+      "Cronus",
+      "Thanatos",
+      "Charon"
+    ],
+    "notesParChoix": null,
+    "explication": "Contrary to a common belief, Hades is not a god of evil in Greek mythology, but simply the impartial keeper of the realm of the dead — Charon, for his part, is the ferryman who takes departed souls across the Acheron (the Styx, in Latin authors).\n\nSource: https://fr.wikipedia.org/wiki/Had%C3%A8s",
+    "astuce": "Charon ROWS, Hades RULES: the ferryman is not the king of the dead."
+  },
+  {
+    "id": "7c4d1f99-61a1-4749-9c8f-1049f3099497",
+    "statut": "traduite",
+    "enonce": "Which Greek god of sleep, twin brother of Thanatos (Death), lives, according to Ovid, in a silent, dark cave?",
+    "reponse": "Hypnos",
+    "choix": [
+      "Hypnos",
+      "Morpheus",
+      "Phobetor",
+      "Oneiros"
+    ],
+    "notesParChoix": {
+      "Morpheus": "Son of Hypnos in Ovid, he takes on the appearance of humans in dreams: a god of dreams.",
+      "Phobetor": "Another son of Hypnos in Ovid, also called Icelus: he appears in dreams in animal form.",
+      "Oneiros": "Personifies the dream, like the Oneiroi, not sleep."
+    },
+    "explication": "His son Morpheus, god of dreams, gave his name to morphine, a substance used to induce a state close to deep sleep and to relieve pain.\n\nSource: https://fr.wikipedia.org/wiki/Hypnos",
+    "astuce": "HYPNOSIS and HYPNOTIC sleeping pills take their name from HYPNOS, the god who puts you to sleep."
+  },
+  {
+    "id": "9f39e2be-5933-4813-9c78-0167e48549c4",
+    "statut": "traduite",
+    "enonce": "Which Hindu god of war, a son of Shiva who rides a peacock, is also worshiped as Murugan in southern India?",
+    "reponse": "Kartikeya",
+    "choix": [
+      "Kartikeya",
+      "Ganesha",
+      "Indra",
+      "Varuna"
+    ],
+    "notesParChoix": {
+      "Ganesha": "Kartikeya's brother, the elephant-headed god, linked to wisdom and beginnings.",
+      "Indra": "King of the devas, god of thunder, not Shiva's son.",
+      "Varuna": "Vedic god of cosmic order and the waters."
+    },
+    "explication": "Also called Skanda, Kartikeya commands the army of the gods; he is sometimes depicted with six heads. Murugan, his Tamil name, means “the boy.”\n\nSource: https://fr.wikipedia.org/wiki/K%C3%A2rttikeya",
+    "astuce": "KARTIKeya, “son of the KRITTIKAS”: the Pleiades personified, his nursemaids."
+  },
+  {
+    "id": "477f24cc-2511-4274-ba7d-a38f68f01cd8",
+    "statut": "traduite",
+    "enonce": "Which Irish sea god has a veil of mist that makes him invisible (the féth fíada) and a boat that steers itself without oars?",
+    "reponse": "Manannán mac Lir",
+    "choix": [
+      "Manannán mac Lir",
+      "Nuada",
+      "Lir",
+      "The Dagda"
+    ],
+    "notesParChoix": {
+      "Nuada": "The god-king of the Tuatha Dé Danann, nicknamed “of the Silver Arm” after losing an arm in battle: a ruler, not a sea god.",
+      "Lir": "Also a sea god, but he is the father: “mac Lir” means “son of Lir.” A King Lir is also the father of the Children of Lir, turned into swans.",
+      "The Dagda": "The druid god with the cauldron of plenty."
+    },
+    "explication": "Manannán mac Lir, “son of the sea,” rules over the sea and part of the Otherworld; his boat steers itself, and he hides from view under the féth fíada, a veil of mist that makes him invisible. Manx tradition makes him the island's first king: the Isle of Man is said to be named after him, unless it is the other way around.\n\nSource: https://fr.wikipedia.org/wiki/Manannan_Mac_Lir",
+    "astuce": "MANannán carries the Isle of MAN in his name: Manx lore says he hid it under his mists."
+  },
+  {
+    "id": "86477cac-6323-46cc-b1ce-918fc6e86767",
+    "statut": "traduite",
+    "enonce": "Which Maya god of rain and lightning was especially worshiped in the farming regions of the Yucatán Peninsula?",
+    "reponse": "Chaac",
+    "choix": [
+      "Chaac",
+      "Kukulkan",
+      "Ah Puch",
+      "Itzamna"
+    ],
+    "notesParChoix": {
+      "Kukulkan": "The feathered serpent of the Maya, the counterpart of the Aztecs' Quetzalcoatl.",
+      "Ah Puch": "Maya god of death, often shown as a skeleton.",
+      "Itzamna": "Sky god, inventor of writing and books."
+    },
+    "explication": "Depicted with a long, curved nose suggesting a trunk, he was invoked in ceremonies to ensure bountiful maize harvests.\n\nSource: https://fr.wikipedia.org/wiki/Chaac",
+    "astuce": "CHAAC! cracks his lightning axe against the clouds, and down comes the rain."
+  },
+  {
+    "id": "415809f5-ad50-404d-b93e-2ab0ea5f972b",
+    "statut": "traduite",
+    "enonce": "Which blind Norse god, manipulated by Loki, unwittingly killed his brother with a sprig of mistletoe, the only thing that had not sworn never to harm him?",
+    "reponse": "Höd",
+    "choix": [
+      "Höd",
+      "Vidar",
+      "Vali",
+      "Heimdall"
+    ],
+    "notesParChoix": {
+      "Vidar": "Son of Odin destined to avenge him at Ragnarök, with no link to Baldr's death.",
+      "Vali": "Son of Odin fathered to avenge Baldr by killing Höd, but not the killer himself.",
+      "Heimdall": "Guardian of the Bifröst bridge with exceptional sight and hearing; no part in this episode."
+    },
+    "explication": "Since every being had sworn never to harm Baldr, except mistletoe, deemed too insignificant to be asked, Loki fashioned a mistletoe dart and guided the arm of the blind god Höd so that he pierced and killed his brother Baldr.\n\nSource: https://fr.wikipedia.org/wiki/Höd",
+    "astuce": "Heimdall sees everything, Höd sees nothing: Loki slips the mistletoe into the blind god's hand."
+  },
+  {
+    "id": "9ec3171d-cdea-4af0-8e46-0d1a0525e9e9",
+    "statut": "traduite",
+    "enonce": "Which Norse god of war and justice sacrificed his hand in the jaws of a monstrous wolf so the other gods could chain it up?",
+    "reponse": "Tyr",
+    "choix": [
+      "Tyr",
+      "Heimdall",
+      "Vidar",
+      "Ullr"
+    ],
+    "notesParChoix": {
+      "Heimdall": "Guardian of the Bifröst bridge, tasked with sounding the Gjallarhorn at Ragnarök; he left nothing to the wolf.",
+      "Vidar": "The silent god, son of Odin: he is the one who kills the wolf at Ragnarök to avenge his father.",
+      "Ullr": "God of hunting and winter, an archer and skier, with no part in the binding of the wolf."
+    },
+    "explication": "This sacrifice, made as a pledge of good faith to the suspicious wolf, is for the Edda proof of his boldness; Scandinavian poets call him the “one-handed god.”\n\nSource: https://fr.wikipedia.org/wiki/Týr",
+    "astuce": "TUESday is TYR's day, as mardi in French is Mars's: two gods of war."
+  },
+  {
+    "id": "77c7b75a-69e9-48ca-adfa-6613618f8f47",
+    "statut": "traduite",
+    "enonce": "Which one-eyed, self-sacrificing Norse god is the father of Thor and the chief of the Aesir gods?",
+    "reponse": "Odin",
+    "choix": [
+      "Odin",
+      "Loki",
+      "Baldr",
+      "Freyr"
+    ],
+    "notesParChoix": {
+      "Loki": "God of mischief and discord, son of the giant Farbauti, welcomed among the Aesir by Odin: he is not Thor's father.",
+      "Baldr": "Son of Odin and Frigg, god of beauty and light: a half-brother of Thor.",
+      "Freyr": "God of prosperity and fertility, from the Vanir group, not the Aesir."
+    },
+    "explication": "Odin is said to have sacrificed an eye to drink from Mímir's well, which grants wisdom, and to have hanged himself for nine days on the world tree to gain knowledge of the runes.\n\nSource: https://fr.wikipedia.org/wiki/Odin",
+    "astuce": "Father before son: WEDNESday, Woden's (Odin's) day, comes before THURSday, Thor's day."
+  },
+  {
+    "id": "d4c66d8b-4ae6-4a1d-b595-deef07c9a1da",
+    "statut": "traduite",
+    "enonce": "Which Norse god, the watchman of the gods, is said to be able to hear grass grow and see for hundreds of kilometers?",
+    "reponse": "Heimdall",
+    "choix": [
+      "Heimdall",
+      "Tyr",
+      "Vidar",
+      "Bragi"
+    ],
+    "notesParChoix": null,
+    "explication": "According to the prophecy, he is the one who will sound the horn Gjallarhorn to announce the start of Ragnarök to the gods.\n\nSource: https://fr.wikipedia.org/wiki/Heimdall",
+    "astuce": "HeimdALL hears it ALL, right down to the grass growing."
+  },
+  {
+    "id": "3c55c823-1ce1-4bf3-8aa2-7780661d55ea",
+    "statut": "traduite",
+    "enonce": "Which Roman god corresponds to the Greek god Ares?",
+    "reponse": "Mars",
+    "choix": [
+      "Mars",
+      "Jupiter",
+      "Neptune",
+      "Vulcan"
+    ],
+    "notesParChoix": {
+      "Jupiter": "King of the Roman gods, the equivalent of the Greek Zeus.",
+      "Neptune": "Roman god of the seas, the equivalent of the Greek Poseidon.",
+      "Vulcan": "Roman god of fire and the forge, the equivalent of the Greek Hephaestus."
+    },
+    "explication": "Both gods of war, they did not enjoy the same prestige: Ares was often scorned by the Greeks as a brutal, unloved deity, while Mars held a far more honorable place in Rome, as legend made him the father of Romulus and Remus, the city's founders.\n\nSource: https://fr.wikipedia.org/wiki/Mars_(mythologie)",
+    "astuce": "Mars, the planet red as spilled blood — the Roman counterpart of Ares, god of war."
+  },
+  {
+    "id": "0321db49-dcce-4589-9972-c06c8afcdfab",
+    "statut": "traduite",
+    "enonce": "Which Roman god of travel, trade and thieves, messenger of the gods, is the equivalent of the Greek Hermes?",
+    "reponse": "Mercury",
+    "choix": [
+      "Mercury",
+      "Vulcan",
+      "Neptune",
+      "Janus"
+    ],
+    "notesParChoix": null,
+    "explication": "A messenger with winged sandals, inherited from Greek mythology, he gave his name to the planet that orbits the Sun fastest, named for the speed of its course across the sky.\n\nSource: https://fr.wikipedia.org/wiki/Mercure_(mythologie)",
+    "astuce": "MERCury, like MERCantile and MERChant: he is the Roman god of trade."
+  },
+  {
+    "id": "7d94fc41-a04a-4b7f-bfd8-a637915e6328",
+    "statut": "traduite",
+    "enonce": "Which Roman god of fire and the forge, the equivalent of the Greeks' Hephaestus, forged the weapons of the gods?",
+    "reponse": "Vulcan",
+    "choix": [
+      "Vulcan",
+      "Mars",
+      "Mercury",
+      "Neptune"
+    ],
+    "notesParChoix": {
+      "Mars": "Roman god of war, identified with the Greeks' Ares.",
+      "Mercury": "Roman god of trade and messenger of the gods, identified with the Greek Hermes.",
+      "Neptune": "Roman god of the waters, identified with the Greek Poseidon."
+    },
+    "explication": "The Romans placed his forge under Etna or in the Aeolian Islands, where he worked with the Cyclopes: there he forged Jupiter's thunderbolts and the arms of Aeneas. He was said to be lame, a flaw that ancient artists generally played down in their depictions.\n\nSource: https://fr.wikipedia.org/wiki/Vulcain_(mythologie)",
+    "astuce": "Vulcan gave his name to VOLCANOES — fitting for a god of the forge and fire."
+  },
+  {
+    "id": "887b09e9-5cee-4a1a-85c0-da470cdfdcce",
+    "statut": "traduite",
+    "enonce": "Which Roman god of wine and festivities is the equivalent of the Greek Dionysus?",
+    "reponse": "Bacchus",
+    "choix": [
+      "Bacchus",
+      "Vulcan",
+      "Mars",
+      "Faunus"
+    ],
+    "notesParChoix": {
+      "Vulcan": "Roman god of fire and the forge, identified with the Greek Hephaestus.",
+      "Mars": "Roman god of war, identified with the Greek Ares.",
+      "Faunus": "Roman god of forests and fields, identified with the Greek Pan."
+    },
+    "explication": "The “Bacchanalia” held in his honor caused a scandal in Rome in 186 BC: without banning the cult, the Senate placed it under its control, with every gathering requiring its authorization.\n\nSource: https://fr.wikipedia.org/wiki/Bacchus",
+    "astuce": "A BACCHANAL, a noisy debauch, still bears the name of BACCHUS."
+  },
+  {
+    "id": "5b58125d-2c1f-471f-96c0-f5ef02fa4b2b",
+    "statut": "traduite",
+    "enonce": "Which Roman god, king of the gods, is the equivalent of the Greek Zeus?",
+    "reponse": "Jupiter",
+    "choix": [
+      "Jupiter",
+      "Neptune",
+      "Pluto",
+      "Saturn"
+    ],
+    "notesParChoix": {
+      "Neptune": "Roman god of the sea, the equivalent of the Greek Poseidon, Zeus's brother.",
+      "Pluto": "Roman god of the underworld, the equivalent of the Greek Hades, another brother of Zeus.",
+      "Saturn": "Roman equivalent of Cronus, the Titan father of Zeus: he is Jupiter's father, not his double."
+    },
+    "explication": "The largest planet in the Solar System bears his name, in keeping with his position as supreme head of the Roman pantheon.\n\nSource: https://fr.wikipedia.org/wiki/Jupiter_(mythologie)",
+    "astuce": "JUPITER is “Zeus father”: the same Indo-European compound, “Sky father,” as the Greek Zeus patēr."
+  },
+  {
+    "id": "03b5da06-9adf-47c6-839c-79e0f8dd2b73",
+    "statut": "traduite",
+    "enonce": "Which Slavic god of storms and thunder, armed with an axe and arrows of lightning, became the main deity worshiped by the East Slavs before the Christianization of Kievan Rus'?",
+    "reponse": "Perun",
+    "choix": [
+      "Perun",
+      "Veles",
+      "Svarog",
+      "Dazhbog"
+    ],
+    "notesParChoix": {
+      "Veles": "Slavic god of cattle, wealth and the underworld, not of storms.",
+      "Svarog": "Slavic god of heavenly fire and the forge, sometimes seen as the father of the other gods.",
+      "Dazhbog": "Slavic sun god, sometimes seen as a son of Svarog, unrelated to thunder."
+    },
+    "explication": "God of storms, thunder and warriors, Perun rose to become the preeminent deity of the East Slavic pantheon at the end of the 10th century, before Prince Vladimir had his statue destroyed during the Christianization of Kievan Rus' in 988–989.\n\nSource: https://fr.wikipedia.org/wiki/Péroun",
+    "astuce": "In Polish, “piorun” means “lightning”: Perun is lightning made god, the Thor of the Slavs."
+  },
+  {
+    "id": "2cd4eb92-58dc-4626-9644-fd46c08413a6",
+    "statut": "traduite",
+    "enonce": "Which Egyptian sun god, often depicted with a falcon's head topped by a sun disk, crosses the sky each day in a boat?",
+    "reponse": "Ra",
+    "choix": [
+      "Ra",
+      "Horus",
+      "Amun",
+      "Aten"
+    ],
+    "notesParChoix": {
+      "Horus": "Also a falcon, usually wearing the double crown; in his form Horakhty, crowned with the disk, he merges with Ra as Ra-Horakhty. But the boat that crosses the sky is Ra's.",
+      "Amun": "God of Thebes, “the Hidden One,” shown as a man wearing two tall plumes; he becomes a sun god only by merging with Ra, as Amun-Ra.",
+      "Aten": "The sun disk itself, whose cult Akhenaten imposed: shown as a disk whose rays end in hands (before Akhenaten, sometimes as a falcon-headed man, like Ra)."
+    },
+    "explication": "Each night, according to the myth, Ra had to face the serpent of chaos Apophis while crossing the underworld, before being triumphantly reborn at the next day's dawn.\n\nSource: https://fr.wikipedia.org/wiki/R%C3%A2",
+    "astuce": "Ra is the Egyptian word for “sun”: the god bears the name of the star itself."
+  },
+  {
+    "id": "445943d0-397f-47d9-85ac-1cd1fc48c21f",
+    "statut": "traduite",
+    "enonce": "Which falcon-headed Egyptian god is associated with the sky and royal power?",
+    "reponse": "Horus",
+    "choix": [
+      "Horus",
+      "Anubis",
+      "Set",
+      "Osiris"
+    ],
+    "notesParChoix": {
+      "Anubis": "God of embalming and master of the necropolises, shown as a jackal-headed man: no falcon.",
+      "Set": "Horus's rival for the throne of Egypt, god of the desert and chaos; he has the head of the “Set animal,” with a slender snout and upright ears, not a falcon's.",
+      "Osiris": "Mythical king of Egypt who became ruler of the afterlife, shown as a mummified man; he is Horus's father."
+    },
+    "explication": "Horus is the protective god of the pharaohs, whose royal power was believed to flow directly from him — his eye (the wedjat) remains a very popular symbol of protection.\n\nSource: https://fr.wikipedia.org/wiki/Horus",
+    "astuce": "Horus comes from the Egyptian Hor, “the one above,” “the distant one”: the falcon soaring over all."
+  },
+  {
+    "id": "41f9d689-30d8-4fc5-99e7-502b845f6288",
+    "statut": "traduite",
+    "enonce": "Which Egyptian god, depicted as a bearded dwarf with a grimacing face, protected pregnant women, newborns and households in particular from evil spirits and nightmares?",
+    "reponse": "Bes",
+    "choix": [
+      "Bes",
+      "Min",
+      "Khonsu",
+      "Heka"
+    ],
+    "notesParChoix": {
+      "Min": "Egyptian god of male fertility and harvests, shown ithyphallic, distinct from Bes.",
+      "Khonsu": "Egyptian moon god, son of Amun and Mut, associated with time rather than the household.",
+      "Heka": "The Egyptian personification of magic itself, a divine force rather than a protector of the household."
+    },
+    "explication": "Depicted as a bearded dwarf with a lion-like face, often dancing or playing music, Bes watched over pregnant women and childbirth, protected sleep and kept evil spirits away from Egyptian homes.\n\nSource: https://fr.wikipedia.org/wiki/Bès",
+    "astuce": "BES stood BESide every cradle: the grimacing dwarf watched over newborns and mothers-to-be."
+  },
+  {
+    "id": "a31eb4a4-6f01-4d1e-b13f-4e3a921255ed",
+    "statut": "traduite",
+    "enonce": "Which god, originally a local deity of Thebes, merged with the sun god Ra to become the supreme deity of the Egyptian empire in the New Kingdom?",
+    "reponse": "Amun",
+    "choix": [
+      "Amun",
+      "Ptah",
+      "Osiris",
+      "Set"
+    ],
+    "notesParChoix": {
+      "Ptah": "The demiurge of Memphis, one of the three great gods of Egypt along with Ra and Amun, but never merged with Ra.",
+      "Osiris": "God of the dead, king of the afterlife, worshiped mainly at Abydos: not the god of Thebes.",
+      "Set": "God of chaos, never merged with Ra as supreme ruler."
+    },
+    "explication": "At first a local Theban god, Amun became “king of the gods” and then merged with Ra to form Amun-Ra, the supreme deity of the Egyptian empire during the New Kingdom.\n\nSource: https://fr.wikipedia.org/wiki/Amon",
+    "astuce": "AMUN, “the Hidden One,” hides in TutankhAMUN, a pharaoh of the New Kingdom."
+  },
+  {
+    "id": "87bf22cd-830d-4fd5-8119-1c255a658243",
+    "statut": "traduite",
+    "enonce": "Which son of Agamemnon, to avenge his father's murder, killed his own mother Clytemnestra and her lover Aegisthus, before being pursued by the Erinyes?",
+    "reponse": "Orestes",
+    "choix": [
+      "Orestes",
+      "Pylades",
+      "Menelaus",
+      "Telemachus"
+    ],
+    "notesParChoix": {
+      "Pylades": "Orestes's loyal companion and cousin, an accomplice but not the killer.",
+      "Menelaus": "Agamemnon's brother, king of Sparta, husband of Helen.",
+      "Telemachus": "Son of Odysseus, unrelated to the Atreids."
+    },
+    "explication": "Urged by Apollo's oracle to avenge his father, Orestes killed Clytemnestra and Aegisthus, then was hunted by the Erinyes until his acquittal by the court of the Areopagus in Athens.\n\nSource: https://fr.wikipedia.org/wiki/Oreste",
+    "astuce": "Aeschylus's ORESTEIA bears his name: ORESTES, Agamemnon's avenging son."
+  },
+  {
+    "id": "020685be-bb40-4fa3-81d4-de893978f9e6",
+    "statut": "traduite",
+    "enonce": "Which warrior of the Mahabharata, son of the sun god Surya and Kunti, born out of wedlock and abandoned at birth, became one of the greatest archers before fighting against his own Pandava half-brothers?",
+    "reponse": "Karna",
+    "choix": [
+      "Karna",
+      "Arjuna",
+      "Bhima",
+      "Yudhishthira"
+    ],
+    "notesParChoix": {
+      "Arjuna": "The third Pandava brother, an archer guided by Krishna, Karna's half-brother and adversary.",
+      "Bhima": "The second Pandava brother, famed for his Herculean strength rather than for archery.",
+      "Yudhishthira": "The eldest of the Pandavas, famed for his righteousness, who loses the kingdom at dice."
+    },
+    "explication": "Born of a secret union between Kunti and the god Surya before her marriage, Karna was set adrift on a river and then raised by a charioteer. Having become a formidable archer, he fought alongside the Kauravas against the Pandavas, long unaware that he was their half-brother; it is one of them, Arjuna, who finally kills him.\n\nSource: https://fr.wikipedia.org/wiki/Karna",
+    "astuce": "KARNA means “ear” in Sanskrit: he was born with golden earrings, gifts of the Sun."
+  },
+  {
+    "id": "8218fcd3-1e09-4809-ac32-d270a52d990d",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : la française s'appuie sur Thorgal Ægirsson, héros de bande dessinée surtout connu du public francophone ; proposée à la place, le mascaret de la Trent appelé « Aegir », fait à vérifier.",
+    "enonce": "Which sea giant of Norse mythology, husband of the goddess Rán, hosts the gods at great feasts and owns a giant cauldron for brewing ale?",
+    "reponse": "Ægir",
+    "choix": [
+      "Ægir",
+      "Njord",
+      "Surtr",
+      "Thrym"
+    ],
+    "notesParChoix": {
+      "Njord": "Vanir god of the sea and wind, father of Freyr and Freyja, distinct from Ægir.",
+      "Surtr": "Also a giant, but unconnected with the sea and the gods' feasts.",
+      "Thrym": "King of the frost giants who steals Thor's hammer, a separate myth."
+    },
+    "explication": "The personification of the sea, Ægir holds great feasts where he receives the gods and brews ale in an immense cauldron that Thor and Tyr went to fetch from the giant Hymir. He is Rán's husband and the father of nine daughters who personify the waves.\n\nSource: https://fr.wikipedia.org/wiki/Ægir",
+    "astuce": "The tidal bore on England's River Trent is called the AEGIR, after the Norse sea giant."
+  },
+  {
+    "id": "991202ab-d2da-4c1d-859e-08b8705374af",
+    "statut": "traduite",
+    "enonce": "Which hundred-eyed Greek giant, set by Hera to watch over the nymph Io after she was turned into a heifer, was finally killed by Hermes?",
+    "reponse": "Argus",
+    "choix": [
+      "Argus",
+      "Typhon",
+      "Briareus",
+      "Orion"
+    ],
+    "notesParChoix": {
+      "Typhon": "A colossal monster, “father of all monsters,” struck down by Zeus's thunderbolt and then shut away under Etna.",
+      "Briareus": "One of the three Hecatoncheires: fifty heads and a hundred arms, not a hundred eyes.",
+      "Orion": "A giant hunter, turned into a constellation by Zeus."
+    },
+    "explication": "After his death, Hera is said to have placed his hundred eyes on the tail of her favorite animal, the peacock, which, according to legend, explains the patterns on its plumage.\n\nSource: https://fr.wikipedia.org/wiki/Argos_(Panopt%C3%A8s)",
+    "astuce": "Someone “ARGUS-EYED” watches everything: Argus is the Latin name of the Greek Argos."
+  },
+  {
+    "id": "c0ae3c8d-3993-42c7-a1f9-5fabba6c05bd",
+    "statut": "traduite",
+    "enonce": "Which primordial giant of Norse mythology, killed by Odin and his brothers, had his dismembered body give birth to the world (his flesh forming the earth, his blood the seas)?",
+    "reponse": "Ymir",
+    "choix": [
+      "Ymir",
+      "Surtr",
+      "Thrym",
+      "Skrymir"
+    ],
+    "notesParChoix": null,
+    "explication": "This myth of creation through the dismemberment of a primordial being finds echoes in several other ancient Indo-European traditions.\n\nSource: https://fr.wikipedia.org/wiki/Ymir",
+    "astuce": "YMIR hides MIR, Russian for “world”: as if his name foretold the world made from his body."
+  },
+  {
+    "id": "ed3d7e36-f89b-4cb0-b415-ce14c94793ae",
+    "statut": "traduite",
+    "enonce": "Which giant, a legendary king of the Island of Britain, had his head cut off at his own command after being mortally wounded in Ireland, the head going on talking before being buried in London to protect the island?",
+    "reponse": "Bran the Blessed",
+    "choix": [
+      "Bran the Blessed",
+      "Math fab Mathonwy",
+      "Pwyll",
+      "Gwydion"
+    ],
+    "notesParChoix": {
+      "Math fab Mathonwy": "Magician king of Gwynedd, Gwydion's uncle, associated with the creation of Blodeuwedd.",
+      "Pwyll": "Prince of Dyfed, with no link to this Irish episode.",
+      "Gwydion": "Welsh magician, Math's nephew, involved in the story of Lleu, unconnected with this legend."
+    },
+    "explication": "Wounded in the foot by a poisoned spear during a war in Ireland, the giant Bran the Blessed ordered his companions to cut off his head and bury it in London, facing France, to protect the island — his head went on talking and keeping them company for eighty-seven years.\n\nSource: https://fr.wikipedia.org/wiki/Bran_le_Béni",
+    "astuce": "BRAN means “raven”: like the ravens of the Tower of London, his buried head watches over the island."
+  },
+  {
+    "id": "94c2e022-e4c4-4ba7-b1c2-3f1f60c759c0",
+    "statut": "traduite",
+    "enonce": "Which hero of Greek mythology, served as a meal to the gods by his own father, was brought back to life with an ivory shoulder?",
+    "reponse": "Pelops",
+    "choix": [
+      "Pelops",
+      "Oenomaus",
+      "Myrtilus",
+      "Atreus"
+    ],
+    "notesParChoix": {
+      "Oenomaus": "King of Pisa, defeated by Pelops in a chariot race.",
+      "Myrtilus": "A charioteer who betrayed Oenomaus and was then killed by Pelops.",
+      "Atreus": "Son of Pelops, king of Mycenae."
+    },
+    "explication": "Dismembered and served to the gods by his father Tantalus, Pelops was brought back to life with an ivory shoulder replacing the one Demeter had eaten.\n\nSource: https://fr.wikipedia.org/wiki/Pélops",
+    "astuce": "The PELOPonnese is Greek for “island of PELOPS”: the ivory-shouldered hero named the peninsula."
+  },
+  {
+    "id": "90aba608-0ea0-490f-a1fd-765163281516",
+    "statut": "traduite",
+    "enonce": "Which hero of the Ulster Cycle, born Sétanta, got his legendary name after killing the guard dog of the smith Culann and offering to take its place?",
+    "reponse": "Cú Chulainn",
+    "choix": [
+      "Cú Chulainn",
+      "Conchobar",
+      "Fergus",
+      "Conall Cernach"
+    ],
+    "notesParChoix": {
+      "Conchobar": "King of Ulster, Cú Chulainn's uncle.",
+      "Fergus": "A former king of Ulster, exiled, an ally of Queen Medb.",
+      "Conall Cernach": "Another great Ulster warrior, a companion of Cú Chulainn."
+    },
+    "explication": "It was the druid Cathbad who gave him this name; trained in combat by the warrior woman Scáthach, the hero was subject to a transforming battle frenzy, the ríastrad.\n\nSource: https://fr.wikipedia.org/wiki/Cúchulainn",
+    "astuce": "CHULAINN is CULANN: in Irish, cú means hound — Cú Chulainn is the Hound of Culann."
+  },
+  {
+    "id": "8431cf82-626c-48e6-962b-1eff594f5aed",
+    "statut": "traduite",
+    "enonce": "Which Greek hero had to perform twelve impossible labors to atone for a wrong committed in a fit of madness?",
+    "reponse": "Heracles",
+    "choix": [
+      "Heracles",
+      "Theseus",
+      "Jason",
+      "Perseus"
+    ],
+    "notesParChoix": {
+      "Theseus": "Hero of Athens, slayer of the Minotaur and, before it, of bandits such as Procrustes.",
+      "Jason": "Leader of the Argonauts, sent by Pelias to fetch the Golden Fleece in Colchis.",
+      "Perseus": "Slayer of Medusa and rescuer of Andromeda."
+    },
+    "explication": "Driven mad by the goddess Hera, Heracles — the Romans' Hercules — had killed his own family: his twelve labors, including killing the Nemean Lion and cleaning the Augean stables, were his penance, imposed by the oracle of Delphi.\n\nSource: https://fr.wikipedia.org/wiki/H%C3%A9racl%C3%A8s",
+    "astuce": "A superhuman task is still called a “HERCULEAN” one."
+  },
+  {
+    "id": "7777e0d7-24d1-4926-9d06-fce4ea58cbb2",
+    "statut": "traduite",
+    "enonce": "Which Greek hero had to face the Chimera after a king who had welcomed him sent him to deliver to his father-in-law a sealed letter calling for his own death?",
+    "reponse": "Bellerophon",
+    "choix": [
+      "Bellerophon",
+      "Perseus",
+      "Theseus",
+      "Jason"
+    ],
+    "notesParChoix": {
+      "Perseus": "Kills Medusa, a different mythological episode.",
+      "Theseus": "Faces the Minotaur, not the Chimera.",
+      "Jason": "Sets off in quest of the Golden Fleece."
+    },
+    "explication": "Sent by Proetus, king of Argos, to carry a letter to Iobates, king of Lycia, calling for his death, Bellerophon was given the task of killing the Chimera; he succeeded thanks to Pegasus.\n\nSource: https://fr.wikipedia.org/wiki/Bellérophon",
+    "astuce": "A message that dooms its own bearer is still called a “BELLEROPHONTIC letter.”"
+  },
+  {
+    "id": "7de69d74-c758-40fe-a110-0b32c0f4624c",
+    "statut": "traduite",
+    "enonce": "Which Greek hero is said to be invulnerable everywhere except his heel?",
+    "reponse": "Achilles",
+    "choix": [
+      "Achilles",
+      "Hercules",
+      "Odysseus",
+      "Perseus"
+    ],
+    "notesParChoix": {
+      "Hercules": "Roman name of Heracles, the hero of the twelve labors.",
+      "Odysseus": "King of Ithaca, hero of the Odyssey; he is the one who found Achilles hidden at the court of Lycomedes.",
+      "Perseus": "Hero of Argos, slayer of the Gorgon Medusa."
+    },
+    "explication": "His mother Thetis is said to have dipped him in the Styx while holding him by the heel, the only spot left vulnerable — Achilles would die from an arrow in that very spot during the Trojan War.\n\nSource: https://fr.wikipedia.org/wiki/Achille",
+    "astuce": "A weak spot is called an “ACHILLES' heel.”"
+  },
+  {
+    "id": "618a0816-67c3-443c-9f23-b4882f0cb2ef",
+    "statut": "traduite",
+    "enonce": "Which Greek hero, famed for his cunning, took ten years to get home, a journey told in the Odyssey?",
+    "reponse": "Odysseus",
+    "choix": [
+      "Odysseus",
+      "Achilles",
+      "Ajax",
+      "Agamemnon"
+    ],
+    "notesParChoix": {
+      "Achilles": "Hero of the Iliad, killed before Troy: he never set out on the journey home.",
+      "Ajax": "Beaten by Odysseus for the arms of Achilles, Ajax son of Telamon sinks into madness and takes his own life.",
+      "Agamemnon": "Commander of the Greek army; back in Mycenae, he is murdered there by Aegisthus, his wife Clytemnestra's lover."
+    },
+    "explication": "His voyage home to Ithaca brought him up against the Cyclops Polyphemus, the bewitching Sirens and the sorceress Circe — the common noun “odyssey” comes straight from the title of this epic.\n\nSource: https://fr.wikipedia.org/wiki/Ulysse",
+    "astuce": "ODYSSEUS gives the ODYSSEY its name; the Romans called him Ulysses."
+  },
+  {
+    "id": "555cd0f8-8926-4c9d-b9a4-acaedaa32214",
+    "statut": "traduite",
+    "enonce": "Which Irish hero, future leader of the Fianna, received all the world's knowledge by sucking his thumb, burned on the Salmon of Knowledge he was cooking for his master?",
+    "reponse": "Fionn mac Cumhaill",
+    "choix": [
+      "Fionn mac Cumhaill",
+      "Cú Chulainn",
+      "Oisín",
+      "Diarmuid Ua Duibhne"
+    ],
+    "notesParChoix": {
+      "Cú Chulainn": "Hero of the Ulster Cycle, separate from the Fenian Cycle.",
+      "Oisín": "Son of Fionn, legendary poet of the Fianna.",
+      "Diarmuid Ua Duibhne": "A warrior of the Fianna, famous for eloping with Gráinne."
+    },
+    "explication": "The poet Finnegas had been lying in wait for this salmon of the Boyne for seven years: whoever first tasted its flesh would receive all the world's knowledge. Young Fionn, tasked with cooking it, burned his thumb and sucked it; he later became the legendary leader of the Fianna.\n\nSource: https://fr.wikipedia.org/wiki/Saumon_de_la_sagesse",
+    "astuce": "Fionn, or FINN: one burned THUMB, one taste of salmon, and all the world's wisdom was his."
+  },
+  {
+    "id": "93310fc6-c2a0-4701-80d7-4b412081e4e6",
+    "statut": "traduite",
+    "enonce": "Which Trojan hero, son of the mortal Anchises and the goddess Aphrodite, fled burning Troy carrying his father on his shoulders before founding the line that would lead to Rome?",
+    "reponse": "Aeneas",
+    "choix": [
+      "Aeneas",
+      "Antenor",
+      "Hector",
+      "Priam"
+    ],
+    "notesParChoix": {
+      "Antenor": "Another Trojan survivor, legendary founder of Padua according to tradition.",
+      "Hector": "Troy's chief defender, killed by Achilles before the city fell.",
+      "Priam": "King of Troy, killed when the city was taken."
+    },
+    "explication": "Son of Anchises and Aphrodite, Aeneas escaped burning Troy carrying his father on his back; his journey, told in Virgil's Aeneid, leads him to Italy, where his descendants will found Rome.\n\nSource: https://fr.wikipedia.org/wiki/Énée",
+    "astuce": "AENEAS hides in the AENEID, Virgil's epic that leads from the ruins of Troy to Rome."
+  }
+]

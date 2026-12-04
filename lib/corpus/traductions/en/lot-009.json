@@ -1,0 +1,889 @@
+[
+  {
+    "id": "e3a2b91f-ce32-4379-8cd3-03920f36929f",
+    "statut": "traduite",
+    "enonce": "Which type of twins share the same genetic makeup?",
+    "reponse": "Monozygotic (identical) twins",
+    "choix": [
+      "Monozygotic (identical) twins",
+      "Dizygotic (fraternal) twins",
+      "Sesquizygotic (semi-identical) twins",
+      "No type of twins"
+    ],
+    "notesParChoix": {
+      "Dizygotic (fraternal) twins": "Born of two separately fertilized eggs, they are no closer genetically than two children from two different pregnancies.",
+      "Sesquizygotic (semi-identical) twins": "An extremely rare case: they share all of their mother's genetic makeup, but only part of their father's.",
+      "No type of twins": "Identical twins, who come from a single egg, have the same genetic makeup, give or take a few mutations."
+    },
+    "explication": "Monozygotic twins come from a single fertilized egg that splits into two genetically identical embryos, unlike fraternal twins, who come from two distinct eggs fertilized separately. Their fingerprints still differ, from the first weeks of pregnancy.\n\nSource: https://fr.wikipedia.org/wiki/Jumeau",
+    "astuce": "MONOzygotic: MONO, Greek for “single” — one fertilized egg for two babies."
+  },
+  {
+    "id": "d253fbf0-13c2-4e1a-b062-eba6aeb07e15",
+    "statut": "traduite",
+    "enonce": "Which type of twins develop from two distinct eggs, fertilized separately by two different sperm cells?",
+    "reponse": "Dizygotic twins",
+    "choix": [
+      "Dizygotic twins",
+      "Monozygotic twins",
+      "Conjoined twins",
+      "Mirror-image twins"
+    ],
+    "notesParChoix": null,
+    "explication": "Unlike monozygotic twins (“identical twins,” from a single egg), dizygotic twins are no closer genetically than siblings born from different pregnancies, and can be of different sexes.\n\nSource: https://fr.wikipedia.org/wiki/Jumeaux_dizygotes",
+    "astuce": "DI-zygotic, from the Greek di- (two): two eggs, two zygotes."
+  },
+  {
+    "id": "80e77412-9310-41e9-8200-cef3311f0657",
+    "statut": "traduite",
+    "enonce": "Which virus causes AIDS?",
+    "reponse": "HIV",
+    "choix": [
+      "HIV",
+      "HBV",
+      "HPV",
+      "EBV"
+    ],
+    "notesParChoix": {
+      "HBV": "The hepatitis B virus: it multiplies in liver cells.",
+      "HPV": "Human papillomavirus, a cause of cervical cancer.",
+      "EBV": "The Epstein-Barr virus, the one behind infectious mononucleosis."
+    },
+    "explication": "The human immunodeficiency virus gradually destroys CD4 T lymphocytes, weakening the immune system until it reaches the AIDS stage without antiretroviral treatment.\n\nSource: https://fr.wikipedia.org/wiki/Virus_de_l%27immunod%C3%A9ficience_humaine",
+    "astuce": "AIDS: Acquired IMMUNODEFICIENCY Syndrome; HIV: Human IMMUNODEFICIENCY Virus. Same word, same foe."
+  },
+  {
+    "id": "9769434c-02e0-4adf-b87c-6997def9b732",
+    "statut": "traduite",
+    "enonce": "Which nitrogenous base replaces thymine in the RNA molecule?",
+    "reponse": "Uracil",
+    "choix": [
+      "Uracil",
+      "Cytosine",
+      "Guanine",
+      "Adenine"
+    ],
+    "notesParChoix": {
+      "Cytosine": "A base found in both DNA and RNA, paired with guanine — it is not the one that replaces thymine.",
+      "Guanine": "A base common to DNA and RNA, paired with cytosine — unrelated to replacing thymine.",
+      "Adenine": "A base common to DNA and RNA (paired with thymine or uracil) — it is not the one that replaces it."
+    },
+    "explication": "In RNA, uracil does the job thymine does in DNA; the two bases differ only by a methyl group, which uracil lacks.\n\nSource: https://fr.wikipedia.org/wiki/Acide_ribonucléique",
+    "astuce": "In RNA, the T of Thymine gives way to the next letter of the alphabet: U, for Uracil."
+  },
+  {
+    "id": "2179ff5b-b3f8-4ab2-bac7-e5670ee5ed1f",
+    "statut": "traduite",
+    "enonce": "Which enzyme, found in saliva, starts digesting starch as soon as you chew?",
+    "reponse": "Amylase",
+    "choix": [
+      "Amylase",
+      "Pepsin",
+      "Lipase",
+      "Trypsin"
+    ],
+    "notesParChoix": null,
+    "explication": "That is why a starchy food chewed for a long time can take on a slightly sweet taste: the starch is cut into shorter sugars, including maltose.\n\nSource: https://fr.wikipedia.org/wiki/Amylase",
+    "astuce": "AMYLase comes from the Latin amylum, “starch”: amylase is the starch enzyme."
+  },
+  {
+    "id": "073ff174-3576-46d0-8349-2fd3785a08e2",
+    "statut": "traduite",
+    "enonce": "What is the difference between a homeothermic animal and a poikilothermic one?",
+    "reponse": "Homeotherm: steady body temp; poikilotherm: follows outside",
+    "choix": [
+      "Homeotherm: steady body temp; poikilotherm: follows outside",
+      "Poikilotherm: steady body temp; homeotherm: follows outside",
+      "Only poikilotherms have an active metabolism",
+      "A poikilotherm is always colder than a homeotherm"
+    ],
+    "notesParChoix": {
+      "Poikilotherm: steady body temp; homeotherm: follows outside": "Swaps the two definitions exactly.",
+      "Only poikilotherms have an active metabolism": "Inaccurate: both kinds of animals have an active metabolism; only the way they handle heat differs.",
+      "A poikilotherm is always colder than a homeotherm": "False: “cold-blooded” is a misnomer. A poikilotherm's temperature isn't regulated, so it isn't necessarily low."
+    },
+    "explication": "Homeothermic and endothermic are not synonyms: most homeotherms (mammals, birds) also produce their own heat, but a lizard, an ectotherm, can at times keep a constant temperature by alternating between sun and shade.\n\nSource: https://fr.wikipedia.org/wiki/Homéotherme",
+    "astuce": "HOMEOtherm, “same”: same temperature; POIKILOtherm, “varied”: it follows its surroundings."
+  },
+  {
+    "id": "1c2977e2-9e98-4db4-84ee-3414a3ca94ce",
+    "statut": "traduite",
+    "enonce": "What is the difference between an open and a closed circulatory system?",
+    "reponse": "Open: hemolymph bathes organs; closed: blood kept in vessels",
+    "choix": [
+      "Open: hemolymph bathes organs; closed: blood kept in vessels",
+      "Closed: blood bathes organs; open: blood kept in vessels",
+      "An open system has no pumping organ, unlike a closed one",
+      "In an open system, the fluid connects with the outside world"
+    ],
+    "notesParChoix": {
+      "Closed: blood bathes organs; open: blood kept in vessels": "Swaps the two definitions exactly.",
+      "An open system has no pumping organ, unlike a closed one": "Inaccurate: even open systems, like those of mollusks, have a pumping heart.",
+      "In an open system, the fluid connects with the outside world": "False: “open” means outside the vessels, not open to the outside; the hemolymph stays in a body cavity, the hemocoel."
+    },
+    "explication": "Most mollusks (except cephalopods, which have a closed system) and many arthropods have an open system in which hemolymph flows freely around the organs, while vertebrates have a closed system, more efficient for targeted transport.\n\nSource: https://en.wikipedia.org/wiki/Circulatory_system",
+    "astuce": "CLOSED, as in enCLOSED: the blood never leaves its vessels."
+  },
+  {
+    "id": "3ddca4bd-0690-42e9-9ad3-7a68ba1b8efc",
+    "statut": "traduite",
+    "enonce": "In ecology, what is the difference between an “r” reproductive strategy and a “K” strategy?",
+    "reponse": "r: many offspring, little care; K: few offspring, much care",
+    "choix": [
+      "r: many offspring, little care; K: few offspring, much care",
+      "K: many offspring, little care; r: few offspring, much care",
+      "r suits stable, predictable habitats; K suits unstable ones",
+      "The r strategy applies only to plants, K only to animals"
+    ],
+    "notesParChoix": {
+      "K: many offspring, little care; r: few offspring, much care": "Swaps the two definitions exactly.",
+      "r suits stable, predictable habitats; K suits unstable ones": "Reversed: the r strategy responds to unstable or disturbed habitats, the K strategy to stable, predictable ones.",
+      "The r strategy applies only to plants, K only to animals": "Both strategies apply to animals and plants alike; kingdom is not the criterion."
+    },
+    "explication": "r-strategist species (many insects, fish) bet on quantity to make up for high juvenile mortality, while K-strategists (elephants, great apes) invest more in caring for each young, with few offspring. The model is now considered simplistic: most species fall between the two poles.\n\nSource: https://fr.wikipedia.org/wiki/Modèle_évolutif_r/K",
+    "astuce": "r, the growth rate: a crowd of young; K, the habitat's carrying capacity: few young, pampered."
+  },
+  {
+    "id": "a6c0af8a-e0fb-415e-b557-9870975883fb",
+    "statut": "traduite",
+    "enonce": "What is the main function of white blood cells?",
+    "reponse": "Fighting infection",
+    "choix": [
+      "Fighting infection",
+      "Carrying oxygen",
+      "Clotting the blood",
+      "Carrying nutrients"
+    ],
+    "notesParChoix": null,
+    "explication": "There are several types of white blood cells (lymphocytes, monocytes, neutrophils...) that work together to detect and neutralize pathogens — their number typically rises during an infection.\n\nSource: https://fr.wikipedia.org/wiki/Leucocyte",
+    "astuce": "WHITE blood cells are the blood's WHITE coats: they fight infection."
+  },
+  {
+    "id": "c7014e5d-6830-4526-a259-2c8f3a0396da",
+    "statut": "traduite",
+    "enonce": "What is the largest artery in the human body, leaving the heart directly to supply the whole body?",
+    "reponse": "The aorta",
+    "choix": [
+      "The aorta",
+      "The vena cava",
+      "The pulmonary artery",
+      "The carotid artery"
+    ],
+    "notesParChoix": null,
+    "explication": "About thirty centimeters long and 2.5 to 4 cm wide depending on the spot, it starts at the left ventricle, then branches into smaller and smaller arteries to serve every organ.\n\nSource: https://fr.wikipedia.org/wiki/Aorte",
+    "astuce": "The AORTA is the blood's main highway: the big road leaving the heart for the whole body."
+  },
+  {
+    "id": "5db7367c-09a9-4420-8752-3d4c295b406d",
+    "statut": "traduite",
+    "enonce": "What is the largest cell in the human body, just barely visible to the naked eye?",
+    "reponse": "The ovum (egg cell)",
+    "choix": [
+      "The ovum (egg cell)",
+      "The red blood cell",
+      "The neuron",
+      "The sperm cell"
+    ],
+    "notesParChoix": {
+      "The red blood cell": "About 8 µm across: fifteen times narrower than the ovum, invisible without a microscope.",
+      "The neuron": "Its axon can exceed a meter in length, but it is only 1 to 15 µm thick: a neuron can be very long, not very big.",
+      "The sperm cell": "The opposite: one of the smallest cells in the body, 100,000 to 1,000,000 times smaller in volume than the ovum."
+    },
+    "explication": "At 0.1 to 0.2 mm across, the ovum (biologists say “oocyte”) is just barely visible to the naked eye. Its volume is 100,000 to 1,000,000 times that of a sperm cell, one of the smallest cells in the body.\n\nSource: https://fr.wikipedia.org/wiki/Ovule",
+    "astuce": "Ovum is Latin for “egg”: a tiny egg as eggs go, but a giant as cells go."
+  },
+  {
+    "id": "b716d630-74c9-4339-8714-ff6983066f29",
+    "statut": "traduite",
+    "enonce": "What is the main reproductive difference between marsupials and placental mammals?",
+    "reponse": "Born very immature, the young finish growing on a teat",
+    "choix": [
+      "Born very immature, the young finish growing on a teat",
+      "Marsupials have a longer gestation than placentals",
+      "Marsupials lay eggs, like monotremes",
+      "Marsupials have a more developed placenta than placentals"
+    ],
+    "notesParChoix": {
+      "Marsupials have a longer gestation than placentals": "The reverse of reality: their gestation is very short, only 12 to 13 days in the Virginia opossum.",
+      "Marsupials lay eggs, like monotremes": "Confuses them with monotremes; marsupials give birth to live young, though very immature ones.",
+      "Marsupials have a more developed placenta than placentals": "The reverse of reality: in marsupials, the placenta is barely developed, unlike that of placentals."
+    },
+    "explication": "In marsupials, gestation accounts for only about 12% of development (versus 56% in placentals) and the placenta stays rudimentary: the young is born tiny, crawls to a teat and latches on, most often inside a pouch, the marsupium — some species have none.\n\nSource: https://fr.wikipedia.org/wiki/Marsupialia",
+    "astuce": "MARSUPIAL comes from the Greek for “little bag”: the pouch where the preemie often finishes growing."
+  },
+  {
+    "id": "92170adb-d0e4-482c-9959-6ef54b124e79",
+    "statut": "traduite",
+    "enonce": "What is the main difference between innate and adaptive immunity?",
+    "reponse": "Innate: fast, nonspecific; adaptive: specific, with memory",
+    "choix": [
+      "Innate: fast, nonspecific; adaptive: specific, with memory",
+      "Innate targets each pathogen; adaptive is nonspecific",
+      "Humans have only adaptive immunity",
+      "Innate immunity takes several weeks to set in"
+    ],
+    "notesParChoix": {
+      "Innate targets each pathogen; adaptive is nonspecific": "Swaps the two definitions exactly.",
+      "Humans have only adaptive immunity": "Inaccurate: humans have both systems, with the innate one acting as the front line from birth.",
+      "Innate immunity takes several weeks to set in": "The reverse: innate immunity is immediate; it is adaptive immunity that takes time to develop."
+    },
+    "explication": "Innate immunity (skin, phagocytes, inflammation) is the fast, general first line of defense; adaptive immunity (B and T lymphocytes) sets in more slowly but targets the pathogen precisely and allows a faster memory response upon reinfection.\n\nSource: https://fr.wikipedia.org/wiki/Système_immunitaire_inné",
+    "astuce": "INNATE, as in born with it: ready at once; ADAPTIVE must first ADAPT to the intruder."
+  },
+  {
+    "id": "49017f4d-7a7f-4a53-8384-f22070093c76",
+    "statut": "traduite",
+    "enonce": "Which endocrine gland, at the base of the neck, regulates metabolism through the hormones it secretes?",
+    "reponse": "The thyroid",
+    "choix": [
+      "The thyroid",
+      "The parathyroid",
+      "The adrenal gland",
+      "The pituitary gland"
+    ],
+    "notesParChoix": {
+      "The parathyroid": "The parathyroids, small glands tucked behind the thyroid, are indeed in the neck, but their hormone, parathyroid hormone, regulates calcium and phosphorus in the blood, not overall metabolism.",
+      "The adrenal gland": "Sitting on top of the kidneys, far from the neck, the adrenals secrete cortisol, adrenaline and aldosterone, among others: stress response, water and salt balance.",
+      "The pituitary gland": "Lodged under the brain, at the base of the skull, it controls the thyroid through TSH; it is the thyroid hormones that regulate metabolism."
+    },
+    "explication": "A malfunction of this gland, too much or too little, can cause rapid weight loss or, on the contrary, weight gain and chronic fatigue.\n\nSource: https://fr.wikipedia.org/wiki/Thyro%C3%AFde",
+    "astuce": "The THyroid is the neck's THermostat: it sets the metabolism."
+  },
+  {
+    "id": "4ba69e81-df4b-4836-ac73-4b4e3f2bb824",
+    "statut": "traduite",
+    "enonce": "Which gland is nicknamed the “master gland” because it regulates the activity of many other hormonal glands?",
+    "reponse": "The pituitary gland",
+    "choix": [
+      "The pituitary gland",
+      "The pineal gland",
+      "The thyroid",
+      "The thymus"
+    ],
+    "notesParChoix": {
+      "The pineal gland": "Or epiphysis, lodged in the brain: it secretes melatonin, which regulates sleep-wake rhythms.",
+      "The thyroid": "A gland in the neck, itself controlled by the pituitary, which sends it thyroid-stimulating hormone (TSH).",
+      "The thymus": "An organ in the chest, behind the breastbone, where T lymphocytes mature; it shrinks in adulthood."
+    },
+    "explication": "Lodged at the base of the brain and the size of a small pea, it controls growth, the thyroid, the adrenal glands and reproductive functions, among others.\n\nSource: https://fr.wikipedia.org/wiki/Hypophyse",
+    "astuce": "Pituitary, alias HYPOphysis, “growth beneath”: the master gland hangs under the brain."
+  },
+  {
+    "id": "33d8f348-25e5-46ec-b23f-d188e5b8015b",
+    "statut": "traduite",
+    "enonce": "Which pancreatic hormone, with the opposite effect of insulin, raises the level of glucose in the blood?",
+    "reponse": "Glucagon",
+    "choix": [
+      "Glucagon",
+      "Serotonin",
+      "Adrenaline",
+      "Cortisone"
+    ],
+    "notesParChoix": {
+      "Serotonin": "A neurotransmitter linked to mood, produced mostly in the gut: not a pancreatic hormone.",
+      "Adrenaline": "It too raises blood sugar, but it is secreted by the adrenal glands, not the pancreas.",
+      "Cortisone": "This glucocorticoid, close to the adrenals' cortisol, also raises blood sugar, but it does not come from the pancreas."
+    },
+    "explication": "Secreted by the pancreas when blood sugar drops, it prompts the liver to release glucose stored as glycogen.\n\nSource: https://fr.wikipedia.org/wiki/Glucagon",
+    "astuce": "GLUCagon, like GLUCose: the hormone that brings blood sugar back up."
+  },
+  {
+    "id": "a6173754-e0ed-4d1b-a8c7-e35dc4ca587c",
+    "statut": "traduite",
+    "enonce": "Which hormone, secreted mainly at night, regulates the sleep-wake cycle?",
+    "reponse": "Melatonin",
+    "choix": [
+      "Melatonin",
+      "Adrenaline",
+      "Serotonin",
+      "Cortisol"
+    ],
+    "notesParChoix": {
+      "Adrenaline": "A hormone secreted in response to stress or exertion, which speeds up the heart.",
+      "Serotonin": "The pineal gland makes melatonin from it at night: its precursor, not the sleep hormone.",
+      "Cortisol": "It peaks between 6 and 8 a.m. and drops almost to zero in the middle of the night: the opposite of melatonin."
+    },
+    "explication": "Its production by the pineal gland is stimulated by darkness and inhibited by light, especially the blue light of screens — which explains why late screen exposure can disrupt falling asleep.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9latonine",
+    "astuce": "MELAtonin carries the Greek melas, “black”: a way to remember the hormone that rises in the dark."
+  },
+  {
+    "id": "35e63786-3bcb-4818-8faf-222de244087a",
+    "statut": "traduite",
+    "enonce": "Which disease, caused by a severe vitamin C deficiency, was especially feared by sailors on long sea voyages?",
+    "reponse": "Scurvy",
+    "choix": [
+      "Scurvy",
+      "Beriberi",
+      "Rickets",
+      "Pellagra"
+    ],
+    "notesParChoix": {
+      "Beriberi": "A vitamin B1 deficiency, linked to diets based on white rice; it affects the heart and nerves.",
+      "Rickets": "A vitamin D and calcium deficiency in young children: poorly calcified bones become deformed.",
+      "Pellagra": "A vitamin B3 deficiency, linked to corn-based diets: dermatitis, diarrhea, dementia."
+    },
+    "explication": "In 1747, the Scottish physician James Lind compared six remedies on twelve sick sailors: those given oranges and lemons recovered fastest. It was one of the first controlled clinical trials in history, even though sailors had known about the virtues of citrus since the early 17th century.\n\nSource: https://fr.wikipedia.org/wiki/Scorbut",
+    "astuce": "Vitamin C is “a-SCORBic” acid, literally “anti-SCURVY” (Latin scorbutus)."
+  },
+  {
+    "id": "d712b74d-ed38-4e20-98f6-e9d56f8a7a24",
+    "statut": "traduite",
+    "enonce": "Which molecule carries genetic information in cells?",
+    "reponse": "DNA",
+    "choix": [
+      "DNA",
+      "ATP",
+      "Proteins",
+      "Lipids"
+    ],
+    "notesParChoix": null,
+    "explication": "Its double-helix structure, described in 1953, allows DNA to copy itself faithfully at every cell division.\n\nSource: https://fr.wikipedia.org/wiki/Acide_d%C3%A9soxyribonucl%C3%A9ique",
+    "astuce": "What a brand has “in its DNA” is what defines it: the image comes from the molecule of heredity."
+  },
+  {
+    "id": "45a616e8-c6c0-496c-be30-9d7c323ab4b6",
+    "statut": "traduite",
+    "enonce": "Which molecule carries oxygen in the blood?",
+    "reponse": "Hemoglobin",
+    "choix": [
+      "Hemoglobin",
+      "Insulin",
+      "Collagen",
+      "Melanin"
+    ],
+    "notesParChoix": {
+      "Insulin": "A pancreatic hormone that lowers the level of sugar in the blood (blood glucose).",
+      "Collagen": "A structural protein that gives tissues their resistance to stretching.",
+      "Melanin": "The pigment that colors skin, hair and eyes."
+    },
+    "explication": "Found in red blood cells, hemoglobin picks up oxygen in the lungs and releases it in the tissues. It also gives blood its red color — not through iron alone, as is often believed, but through heme, the porphyrin ring that holds that iron.\n\nSource: https://fr.wikipedia.org/wiki/H%C3%A9moglobine",
+    "astuce": "Hemo-, from the Greek haima, “blood”: hemoglobin is oxygen's taxi through the blood."
+  },
+  {
+    "id": "3d813259-cbf8-4087-b55f-426c231bb51a",
+    "statut": "traduite",
+    "enonce": "Which pair brings together two groups of animals, not closely related, that each developed echolocation on their own to find their way and hunt?",
+    "reponse": "Bats and dolphins",
+    "choix": [
+      "Bats and dolphins",
+      "Eagles and sharks",
+      "Ants and octopuses",
+      "Frogs and butterflies"
+    ],
+    "notesParChoix": {
+      "Eagles and sharks": "These two predators rely mainly on sight and on smell or electroreception, not on echolocation.",
+      "Ants and octopuses": "Neither ants nor octopuses use echolocation to find their way.",
+      "Frogs and butterflies": "Neither group uses echolocation; they rely on other senses (sight, vibrations, pheromones)."
+    },
+    "explication": "Bats (flying mammals) and dolphins (marine mammals) developed echolocation independently — emitting sounds and analyzing their echo —, a classic example of convergent evolution, visible even in their hearing genes. Other animals use it too, such as some shrews or the oilbird, a cave-dwelling bird.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89cholocalisation",
+    "astuce": "The bat in the night, the dolphin in murky water: two living sonars, each evolved on its own."
+  },
+  {
+    "id": "e715728a-6779-4bbe-86b5-5570e857d52b",
+    "statut": "traduite",
+    "enonce": "Which part of the brain is mainly associated with memory and learning?",
+    "reponse": "The hippocampus",
+    "choix": [
+      "The hippocampus",
+      "The cerebellum",
+      "The amygdala",
+      "The brainstem"
+    ],
+    "notesParChoix": null,
+    "explication": "Damage to the hippocampus can prevent the formation of new long-term memories while leaving old ones intact — a phenomenon studied through famous clinical cases such as that of patient H.M.\n\nSource: https://fr.wikipedia.org/wiki/Hippocampe_(cerveau)",
+    "astuce": "Curled like a seahorse, the HIPPOCAMPUS is named after one: your memory's little seahorse."
+  },
+  {
+    "id": "b0243e30-c933-4f68-b15b-00686819d9f4",
+    "statut": "traduite",
+    "enonce": "Which part of the human brain is mainly responsible for coordinating movement and balance?",
+    "reponse": "The cerebellum",
+    "choix": [
+      "The cerebellum",
+      "The hypothalamus",
+      "The hippocampus",
+      "The prefrontal cortex"
+    ],
+    "notesParChoix": null,
+    "explication": "Although it makes up only about 10% of the brain's volume, the cerebellum holds more than half of its neurons.\n\nSource: https://fr.wikipedia.org/wiki/Cervelet",
+    "astuce": "CEREBELLUM is Latin for “little brain”: a small brain doing the big job of keeping you balanced."
+  },
+  {
+    "id": "44a604c2-9779-4084-aec9-d55e4ee10585",
+    "statut": "traduite",
+    "enonce": "Which part of the nervous system readies the body for action (“fight or flight”) by raising the heart rate and blood pressure?",
+    "reponse": "The sympathetic nervous system",
+    "choix": [
+      "The sympathetic nervous system",
+      "The parasympathetic nervous system",
+      "The somatic nervous system",
+      "The enteric nervous system"
+    ],
+    "notesParChoix": {
+      "The parasympathetic nervous system": "It handles the opposite, rest and digestion functions, slowing the heart rate.",
+      "The somatic nervous system": "It controls voluntary movements of the skeletal muscles, not automatic stress responses.",
+      "The enteric nervous system": "The digestive tract's own nerve network, sometimes called the “second brain,” separate from the fight-or-flight response."
+    },
+    "explication": "A branch of the autonomic nervous system, the sympathetic system mobilizes the body under stress or in an emergency (faster heartbeat, dilated pupils), while the parasympathetic system, on the contrary, promotes rest and digestion.\n\nSource: https://fr.wikipedia.org/wiki/Système_nerveux_sympathique",
+    "astuce": "A Snake? Sympathetic: fight or flight. A Picnic? Parasympathetic: rest and digest."
+  },
+  {
+    "id": "628f7aeb-019a-4ff4-ae3e-732edcde2990",
+    "statut": "traduite",
+    "enonce": "Which carnivorous plant, native to North American wetlands, catches its prey by rapidly snapping its two leaf lobes shut?",
+    "reponse": "The Venus flytrap",
+    "choix": [
+      "The Venus flytrap",
+      "The trumpet pitcher (Sarracenia)",
+      "The tropical pitcher plant (Nepenthes)",
+      "The sundew (Drosera)"
+    ],
+    "notesParChoix": {
+      "The trumpet pitcher (Sarracenia)": "Also North American and a bog plant, but its trap is a motionless pitcher into which insects slip and drown.",
+      "The tropical pitcher plant (Nepenthes)": "A plant of the Old World tropics, mainly Southeast Asia: its hanging pitchers trap by falling, with no movement.",
+      "The sundew (Drosera)": "Its leaves, bristling with sticky hairs, glue prey down and then slowly curl around it: no snapping lobes."
+    },
+    "explication": "The closing mechanism, one of the fastest movements in the plant kingdom (about a tenth of a second), is triggered when tiny sensitive hairs are touched twice within about twenty seconds.\n\nSource: https://fr.wikipedia.org/wiki/Dionaea_muscipula",
+    "astuce": "The Venus FLYTRAP has the move in its name: its two lobes snap shut on the prey."
+  },
+  {
+    "id": "7f5c1bad-8f44-4ff4-9dc0-e0b458b0f433",
+    "statut": "traduite",
+    "enonce": "Roughly what share of marine species vanished in the Permian–Triassic extinction, the most severe of the five great mass extinctions?",
+    "reponse": "About 81%",
+    "choix": [
+      "About 81%",
+      "About 20%",
+      "About 50%",
+      "About 5%"
+    ],
+    "notesParChoix": {
+      "About 20%": "Far below reality: this was the most severe of the five, not the mildest.",
+      "About 50%": "Underestimates the true scale of this extinction, the most severe ever recorded at sea.",
+      "About 5%": "Far too low for the most devastating extinction in the history of marine life."
+    },
+    "explication": "It struck about 252 million years ago and also wiped out 70% of land vertebrate species. A figure of 90 to 96% of marine species was long quoted, but it lumped together two successive Permian crises. It is nicknamed the “Great Dying.”\n\nSource: https://en.wikipedia.org/wiki/Permian%E2%80%93Triassic_extinction_event",
+    "astuce": "The worst of the FIVE great extinctions took four marine species in FIVE: about 81%."
+  },
+  {
+    "id": "adbecc8e-8b0c-4640-8d5d-2907e57c7d69",
+    "statut": "traduite",
+    "enonce": "Which fibrous protein gives strength and structure to hair, nails and the outer layer of the skin?",
+    "reponse": "Keratin",
+    "choix": [
+      "Keratin",
+      "Collagen",
+      "Elastin",
+      "Myosin"
+    ],
+    "notesParChoix": null,
+    "explication": "The same protein also makes up birds' feathers, reptiles' scales and the horns of many mammals.\n\nSource: https://fr.wikipedia.org/wiki/K%C3%A9ratine",
+    "astuce": "KERAtin and rhinoCEROS share the Greek keras, “horn”: a rhino's horn is mostly keratin."
+  },
+  {
+    "id": "d8e5918a-84e0-4f6b-ab5c-58717ae49a42",
+    "statut": "traduite",
+    "enonce": "Which protein, secreted by virus-infected cells, helps warn and protect neighboring cells from infection?",
+    "reponse": "Interferon",
+    "choix": [
+      "Interferon",
+      "Insulin",
+      "Hemoglobin",
+      "Keratin"
+    ],
+    "notesParChoix": null,
+    "explication": "Discovered in 1957, this family of proteins is one of the first lines of defense of innate immunity against viral infections.\n\nSource: https://fr.wikipedia.org/wiki/Interf%C3%A9ron",
+    "astuce": "INTERFERON owes its name to the way it INTERFERES with viruses multiplying."
+  },
+  {
+    "id": "bd37b686-ea4d-44e5-bd48-b92cb7679363",
+    "statut": "traduite",
+    "enonce": "Which structure lets fish extract oxygen dissolved directly in water?",
+    "reponse": "Gills",
+    "choix": [
+      "Gills",
+      "Lungs",
+      "Skin",
+      "The swim bladder"
+    ],
+    "notesParChoix": {
+      "Lungs": "They draw oxygen from the air; only a few fish, such as lungfish, have them.",
+      "Skin": "It is not the fish's respiratory organ: the gills are its main surface for gas exchange.",
+      "The swim bladder": "A gas-filled sac that acts as ballast and adjusts the fish's buoyancy."
+    },
+    "explication": "Water flows across fine filaments richly supplied with blood, allowing gas exchange without the fish needing to surface.\n\nSource: https://fr.wikipedia.org/wiki/Branchie",
+    "astuce": "A fish “breathes” water: in through the mouth, out over the GILLS, which keep the oxygen."
+  },
+  {
+    "id": "fcbb0d59-6ad4-4dc7-9f01-19a9118c5f36",
+    "statut": "traduite",
+    "enonce": "Which rigid structure surrounds plant cells and gives them their strength?",
+    "reponse": "The cell wall",
+    "choix": [
+      "The cell wall",
+      "The plasma membrane",
+      "The nucleus",
+      "The cytoplasm"
+    ],
+    "notesParChoix": null,
+    "explication": "Absent from animal cells, which are more flexible, it gives plant cells their fixed shape and keeps them from swelling when water enters.\n\nSource: https://fr.wikipedia.org/wiki/Paroi_cellulaire",
+    "astuce": "Celery crunches between your teeth: it's the rigid WALLS of its cells giving way."
+  },
+  {
+    "id": "25d6d126-dde7-4722-b085-e4641c4d8ceb",
+    "statut": "traduite",
+    "enonce": "Which spiral-shaped structure of the inner ear converts sound vibrations into nerve signals sent to the brain?",
+    "reponse": "The cochlea",
+    "choix": [
+      "The cochlea",
+      "The eardrum",
+      "The stirrup (stapes)",
+      "The outer ear (pinna)"
+    ],
+    "notesParChoix": null,
+    "explication": "Filled with fluid and lined with hair cells sensitive to different frequencies, it is the basis of cochlear implants for people with hearing loss.\n\nSource: https://fr.wikipedia.org/wiki/Cochl%C3%A9e",
+    "astuce": "Cochlea, from the Latin for “snail”: it is coiled in a spiral, like a snail's shell."
+  },
+  {
+    "id": "2b94cee6-ab1c-43bb-b2cf-af2f15f6045d",
+    "statut": "traduite",
+    "enonce": "Which theory holds that mitochondria and chloroplasts descend from bacteria engulfed by an ancestral cell more than a billion years ago?",
+    "reponse": "Endosymbiotic theory",
+    "choix": [
+      "Endosymbiotic theory",
+      "The modern evolutionary synthesis",
+      "Cell theory",
+      "Group selection theory"
+    ],
+    "notesParChoix": null,
+    "explication": "Popularized by the American biologist Lynn Margulis in the 1960s, this theory is now widely accepted, notably because these organelles have their own DNA, distinct from that of the nucleus.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9orie_endosymbiotique",
+    "astuce": "ENDO, “inside”: the swallowed bacterium now lives inside the cell."
+  },
+  {
+    "id": "18ee891f-84e0-43e3-8d62-2186ad0d27ce",
+    "statut": "traduite",
+    "enonce": "Which vitamin, made by the skin under the sun's UV rays, is essential for fixing calcium in the bones?",
+    "reponse": "Vitamin D",
+    "choix": [
+      "Vitamin D",
+      "Vitamin C",
+      "Vitamin A",
+      "Vitamin K"
+    ],
+    "notesParChoix": null,
+    "explication": "Its deficiency, more common in winter or at latitudes with little sunshine, is associated with a higher risk of fragile bones.\n\nSource: https://fr.wikipedia.org/wiki/Vitamine_D",
+    "astuce": "Vitamin D as in DAYLIGHT: your skin makes it in the sun."
+  },
+  {
+    "id": "dce0c034-704f-4465-9b72-19bbe51fa4fd",
+    "statut": "traduite",
+    "enonce": "Which simplified overall equation sums up how green plants make glucose using light?",
+    "reponse": "6 CO2 + 6 H2O + light → C6H12O6 + 6 O2",
+    "choix": [
+      "6 CO2 + 6 H2O + light → C6H12O6 + 6 O2",
+      "6 O2 + 6 H2O + light → C6H12O6 + 6 CO2",
+      "C6H12O6 + 6 O2 → 6 CO2 + 6 H2O + energy",
+      "6 CO2 + 6 O2 + light → C6H12O6 + 6 H2O"
+    ],
+    "notesParChoix": {
+      "6 O2 + 6 H2O + light → C6H12O6 + 6 CO2": "Swaps the reactants: it is CO2 (not O2) that is taken in to make glucose.",
+      "C6H12O6 + 6 O2 → 6 CO2 + 6 H2O + energy": "This is the reverse equation: it consumes glucose instead of making it.",
+      "6 CO2 + 6 O2 + light → C6H12O6 + 6 H2O": "Oxygen is not a reactant of photosynthesis but its end product."
+    },
+    "explication": "This is the overall equation of photosynthesis. The oxygen released comes from water, which the plant splits, and not from carbon dioxide.\n\nSource: https://fr.wikipedia.org/wiki/Photosynthèse",
+    "astuce": "The plant takes in what you breathe out, gives off what you breathe in: CO2 left, O2 right."
+  },
+  {
+    "id": "ec839ae9-84bc-4504-a916-64beaec57f74",
+    "statut": "traduite",
+    "enonce": "Which glial cells form the myelin sheath around axons in the peripheral nervous system?",
+    "reponse": "Schwann cells",
+    "choix": [
+      "Schwann cells",
+      "Oligodendrocytes",
+      "Astrocytes",
+      "Microglia"
+    ],
+    "notesParChoix": {
+      "Oligodendrocytes": "They play this role in the central nervous system, not the peripheral one.",
+      "Astrocytes": "Glial cells of the central nervous system involved in metabolic support and the blood-brain barrier, not myelination.",
+      "Microglia": "The resident immune cells of the central nervous system, with no role in myelination."
+    },
+    "explication": "A Schwann cell myelinates a single axon of the peripheral nervous system, whereas oligodendrocytes, their counterpart in the central nervous system, can myelinate several axons at once.\n\nSource: https://fr.wikipedia.org/wiki/Cellule_de_Schwann",
+    "astuce": "COPS: Central = Oligodendrocytes, Peripheral = Schwann."
+  },
+  {
+    "id": "07170d62-5662-41fb-8758-f0d757027ace",
+    "statut": "traduite",
+    "enonce": "Which cells, derived from activated B lymphocytes, produce antibodies?",
+    "reponse": "Plasma cells",
+    "choix": [
+      "Plasma cells",
+      "Cytotoxic T cells",
+      "Macrophages",
+      "NK (natural killer) cells"
+    ],
+    "notesParChoix": {
+      "Cytotoxic T cells": "They directly destroy infected or cancerous cells, but do not produce antibodies.",
+      "Macrophages": "Phagocytic cells of innate immunity that engulf pathogens, without producing antibodies.",
+      "NK (natural killer) cells": "Cells of innate immunity that destroy infected or tumor cells, without secreting antibodies."
+    },
+    "explication": "Once activated by an antigen, a B lymphocyte differentiates into a plasma cell, a cell specialized in secreting large amounts of specific antibodies.\n\nSource: https://fr.wikipedia.org/wiki/Plasmocyte",
+    "astuce": "PLASMA cells, as in blood PLASMA: that is where the antibodies they make circulate."
+  },
+  {
+    "id": "60e17c1d-8672-4fa9-8ecb-eded2247234a",
+    "statut": "traduite",
+    "enonce": "Which components of the blood are mainly responsible for clotting when you're wounded?",
+    "reponse": "Platelets",
+    "choix": [
+      "Platelets",
+      "Red blood cells",
+      "Lymphocytes",
+      "Monocytes"
+    ],
+    "notesParChoix": {
+      "Red blood cells": "They carry oxygen; in a clot, they get trapped in the fibrin mesh without forming it.",
+      "Lymphocytes": "White blood cells of the immune defense (B, T and NK lymphocytes).",
+      "Monocytes": "White blood cells that become macrophages in the tissues to digest intruders."
+    },
+    "explication": "Also called thrombocytes, they are not complete cells but fragments of megakaryocytes, large cells of the bone marrow. They clump together at a wound to form a clot and stop the bleeding.\n\nSource: https://fr.wikipedia.org/wiki/Plaquette_sanguine",
+    "astuce": "PLATElets are little PLATES that pile onto the wound, like a makeshift bandage."
+  },
+  {
+    "id": "6e9afcea-bf67-4e4e-bd18-c2a16383b4fd",
+    "statut": "traduite",
+    "enonce": "Who discovered penicillin, in 1928?",
+    "reponse": "Alexander Fleming",
+    "choix": [
+      "Alexander Fleming",
+      "Louis Pasteur",
+      "Robert Koch",
+      "Joseph Lister"
+    ],
+    "notesParChoix": {
+      "Louis Pasteur": "Died in 1895, more than thirty years before the discovery; famous for the rabies vaccine.",
+      "Robert Koch": "Died in 1910; he discovered the tuberculosis bacillus, which bears his name.",
+      "Joseph Lister": "Died in 1912; a British surgeon, a pioneer of antisepsis."
+    },
+    "explication": "Fleming made the discovery almost by accident, noticing that a mold had destroyed bacterial colonies in a forgotten culture dish — the start of modern antibiotics.\n\nSource: https://fr.wikipedia.org/wiki/Alexander_Fleming",
+    "astuce": "FLEMING left a culture dish lying around his messy lab: penicillin grew out of the mess."
+  },
+  {
+    "id": "23076a37-5256-466c-8192-8e9acd8f8bff",
+    "statut": "traduite",
+    "enonce": "Who formulated the theory of evolution by natural selection?",
+    "reponse": "Charles Darwin",
+    "choix": [
+      "Charles Darwin",
+      "Gregor Mendel",
+      "Louis Pasteur",
+      "Jean-Baptiste Lamarck"
+    ],
+    "notesParChoix": null,
+    "explication": "Darwin laid out the theory in 1859 in On the Origin of Species, a year after presenting it with Alfred Russel Wallace, who had reached the same idea on his own. In the Galápagos, it was mainly the mockingbirds, different from one island to the next, that struck him: the decisive role of “Darwin's finches” is partly legend.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Darwin",
+    "astuce": "DarWIN has “win” in his name: he's the big winner of natural selection."
+  },
+  {
+    "id": "fd2be894-ceef-4c7b-bac2-b36e4aff8f37",
+    "statut": "traduite",
+    "enonce": "According to the most common estimate, how long can a human survive without water?",
+    "reponse": "3 to 4 days",
+    "choix": [
+      "3 to 4 days",
+      "1 day",
+      "2 weeks",
+      "1 month"
+    ],
+    "notesParChoix": null,
+    "explication": "The figure reportedly comes from a 1944 experiment in which two scientists went without water, one for three days, the other for four. It varies a lot: in intense heat, a few hours can be enough to kill; somewhere cool and at rest, people often last longer.\n\nSource: https://en.wikipedia.org/wiki/Rule_of_threes_(survival)",
+    "astuce": "Rule of 3s: 3 minutes without air, 3 days without water, 3 weeks without food."
+  },
+  {
+    "id": "6f30d890-6895-401f-aa78-de2a401972b3",
+    "statut": "traduite",
+    "enonce": "According to the rule of thumb drawn from the work of ecologist Raymond Lindeman (1942), what share of the energy in one trophic level is generally passed on to the next level up?",
+    "reponse": "About 10%",
+    "choix": [
+      "About 10%",
+      "About 50%",
+      "About 90%",
+      "Nearly all of it, with no notable loss"
+    ],
+    "notesParChoix": {
+      "About 50%": "Far above reality: most of the energy is lost as heat at each level.",
+      "About 90%": "It's the reverse: about 90% of the energy is lost, and only about 10% passed on.",
+      "Nearly all of it, with no notable loss": "Large energy losses (heat, movement, excretion) always occur at each trophic level."
+    },
+    "explication": "Known as the “10 percent law,” this rule of thumb holds that only about 10% of the energy available at one trophic level ends up in the consumers of the next, the rest being dissipated, mainly as heat — which limits the length of food chains. Lindeman himself did not treat it as a law: his estimates varied widely from one ecosystem to another.\n\nSource: https://fr.wikipedia.org/wiki/Efficience_écologique",
+    "astuce": "Each link in the food chain hands the next only a TITHE: one tenth of its energy."
+  },
+  {
+    "id": "9c76b241-bb36-4c19-b16e-afe4e0d1e400",
+    "statut": "traduite",
+    "enonce": "In Norse mythology, what is the name of the rainbow bridge linking the world of the gods to that of humans?",
+    "reponse": "Bifröst",
+    "choix": [
+      "Bifröst",
+      "Yggdrasil",
+      "Ginnungagap",
+      "Naglfar"
+    ],
+    "notesParChoix": {
+      "Yggdrasil": "The world tree (an ash or a yew), whose roots connect several worlds: a tree, not a bridge.",
+      "Ginnungagap": "The yawning void that separated Niflheim and Muspelheim, cold and fire, before the creation of the world.",
+      "Naglfar": "The ship that, at Ragnarök, will carry the giants into battle."
+    },
+    "explication": "The bridge links Midgard, the Earth, to Asgard, the stronghold of the gods, and Heimdall is its guardian. It will collapse at Ragnarök, when the sons of Muspell ride across it.\n\nSource: https://fr.wikipedia.org/wiki/Bifr%C3%B6st",
+    "astuce": "The rainbow bridge in Marvel's Thor movies bears the same name: the Bifröst."
+  },
+  {
+    "id": "5db77eb1-9664-47ca-9152-8d696cb6c6ee",
+    "statut": "traduite",
+    "enonce": "What are the women called who were condemned in the Underworld to endlessly fill a leaking jar, for killing their husbands on their wedding night?",
+    "reponse": "The Danaids",
+    "choix": [
+      "The Danaids",
+      "The Heliades",
+      "The Pleiades",
+      "The Amazons"
+    ],
+    "notesParChoix": {
+      "The Heliades": "Daughters of the Sun (Helios), turned into poplars weeping amber.",
+      "The Pleiades": "Seven daughters of Atlas, turned into stars.",
+      "The Amazons": "A people of women warriors, unrelated to this punishment."
+    },
+    "explication": "On the orders of their father Danaus, forty-nine of the fifty Danaids killed their husbands, the sons of Aegyptus, on their wedding night; they were condemned in the Underworld to fill a bottomless jar.\n\nSource: https://fr.wikipedia.org/wiki/Danaïdes",
+    "astuce": "The DANAIDS, daughters of DANAUS: forty-nine brides, one jar that never fills."
+  },
+  {
+    "id": "4b3b5a13-d693-4a2d-a4d8-b690968edc1b",
+    "statut": "traduite",
+    "enonce": "What is the name of the Norse thunder god's weapon, which returns to his hand on its own after being thrown?",
+    "reponse": "Mjölnir",
+    "choix": [
+      "Mjölnir",
+      "Gungnir",
+      "Gram",
+      "Tyrfing"
+    ],
+    "notesParChoix": {
+      "Gungnir": "Odin's spear, not Thor's weapon: forged by the sons of Ivaldi, it never misses its target.",
+      "Gram": "The sword of Sigmund, then of his son Sigurd (Siegfried), who kills the dragon Fáfnir with it.",
+      "Tyrfing": "A cursed sword forged by the dwarves Dvalinn and Durin: every time it is drawn, it must kill a man."
+    },
+    "explication": "Thor's hammer was forged by the dwarves Eitri and Brokkr, with whom Loki had wagered his head that they could not make treasures as precious; it had only one flaw, a handle too short, because Loki, turned into a fly, had stung Brokkr, who was working the bellows. The gods nonetheless judged it the most precious of the treasures.\n\nSource: https://fr.wikipedia.org/wiki/Mj%C3%B6llnir",
+    "astuce": "M for MALLET, M for Mjölnir: Thor's hammer."
+  },
+  {
+    "id": "5796aadb-3ff2-4373-91ac-8bdfdbfebaf0",
+    "statut": "traduite",
+    "enonce": "What is the name of the Greek Fate tasked with cutting the thread of life, thus setting the moment of death?",
+    "reponse": "Atropos",
+    "choix": [
+      "Atropos",
+      "Clotho",
+      "Lachesis",
+      "Nemesis"
+    ],
+    "notesParChoix": {
+      "Clotho": "She spins the thread of life at birth.",
+      "Lachesis": "She unwinds and measures the length of the thread.",
+      "Nemesis": "The goddess of retribution, distinct from the Fates."
+    },
+    "explication": "The three Fates share out human destiny: Clotho spins, Lachesis measures, and Atropos, “the inflexible,” cuts the thread, marking the end of life.\n\nSource: https://fr.wikipedia.org/wiki/Moires",
+    "astuce": "ATROPOS, “she who cannot be turned”: once she cuts the thread, there's no going back."
+  },
+  {
+    "id": "1e556337-4498-410f-8a15-e8f644adc7f0",
+    "statut": "traduite",
+    "enonce": "What is the name of the magic fetter, made by the dwarves from impossible things like the sound of a cat's footsteps or a woman's beard, that was used to bind the wolf Fenrir?",
+    "reponse": "Gleipnir",
+    "choix": [
+      "Gleipnir",
+      "Mjölnir",
+      "Draupnir",
+      "Andvaranaut"
+    ],
+    "notesParChoix": {
+      "Mjölnir": "The god Thor's hammer, which can return to his hand, unrelated to Fenrir.",
+      "Draupnir": "Odin's magic ring, from which eight rings of equal weight drop every ninth night: a different object.",
+      "Andvaranaut": "The cursed ring of the dwarf Andvari in another Norse legend, unrelated to Fenrir."
+    },
+    "explication": "Made by the dwarves in their underground realm from six impossible ingredients, the fetter Gleipnir, as light as a silk ribbon, managed to bind the wolf Fenrir fast, though not before the god Týr lost a hand to it.\n\nSource: https://fr.wikipedia.org/wiki/Gleipnir",
+    "astuce": "Mjölnir strikes, Draupnir drips, Gleipnir binds: it's the one that holds the wolf Fenrir."
+  },
+  {
+    "id": "8730c947-2dde-45c4-9e52-9f15132d240d",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : elle repose sur le mot français « mégère », qui n'a pas d'équivalent courant en anglais (« megaera » y est rarissime) ; traduite telle quelle.",
+    "enonce": "What are the names of the three Greek Erinyes (the Furies), born from the blood of the mutilated Uranus, whose task was to punish crimes, notably those against family?",
+    "reponse": "Alecto, Megaera and Tisiphone",
+    "choix": [
+      "Alecto, Megaera and Tisiphone",
+      "Clotho, Lachesis and Atropos",
+      "Aglaea, Euphrosyne and Thalia",
+      "Stheno, Euryale and Medusa"
+    ],
+    "notesParChoix": {
+      "Clotho, Lachesis and Atropos": "These are the Fates, goddesses of destiny, not of vengeance.",
+      "Aglaea, Euphrosyne and Thalia": "These are the three Charites (Graces).",
+      "Stheno, Euryale and Medusa": "These are the three Gorgons."
+    },
+    "explication": "Born from the blood of Uranus, castrated by Cronus, Alecto, Megaera and Tisiphone relentlessly hounded criminals, especially those who killed a parent, until they drove them mad.\n\nSource: https://fr.wikipedia.org/wiki/Érinyes",
+    "astuce": "The French word “mégère” (shrew) comes from a Fury: MEGAERA, sister of Alecto and Tisiphone."
+  },
+  {
+    "id": "b226740d-ed4e-4616-a3c5-1b92e045001b",
+    "statut": "traduite",
+    "enonce": "In Welsh legend, which young servant of the sorceress Cerridwen accidentally tasted three drops of the potion of inspiration (the Awen) meant for someone else, before being reborn as the bard Taliesin?",
+    "reponse": "Gwion Bach",
+    "choix": [
+      "Gwion Bach",
+      "Morfran",
+      "Elffin",
+      "Morda"
+    ],
+    "notesParChoix": {
+      "Morfran": "Cerridwen's ill-favored son, for whom the potion was meant.",
+      "Elffin": "Son of Gwyddno Garanhir: he finds the child in his father's fishing weir and names him Taliesin.",
+      "Morda": "A blind old man who tended the cauldron with Gwion: he did not taste the potion, but Cerridwen turned on him first."
+    },
+    "explication": "Cerridwen had brewed the potion for a year and a day for her son Morfran. Chased from one transformation to the next, Gwion, turned into a grain of wheat, is swallowed by Cerridwen, who gives birth to him again and then casts him adrift at sea; taken in by Elffin, the child is named Taliesin, “radiant brow.”\n\nSource: https://fr.wikipedia.org/wiki/Taliesin",
+    "astuce": "Gwion BACH means “little Gwion”: the little servant, before the great bard Taliesin."
+  },
+  {
+    "id": "cbf891f6-fdb8-40c6-9dba-b5ec0a76b06d",
+    "statut": "traduite",
+    "enonce": "In Norse mythology, which of the nine worlds is the one where Odin rules?",
+    "reponse": "Asgard",
+    "choix": [
+      "Asgard",
+      "Midgard",
+      "Valhalla",
+      "Vanaheim"
+    ],
+    "notesParChoix": {
+      "Midgard": "The world of humans, the “middle enclosure.”",
+      "Valhalla": "Odin's hall for fallen warriors: it lies within Asgard and is not one of the nine worlds.",
+      "Vanaheim": "The world of the Vanir, the other family of Norse gods (Njord, Freyr, Freyja)."
+    },
+    "explication": "Valhalla, where warriors who fell in battle are welcomed, is actually just one of the many halls inside Asgard.\n\nSource: https://fr.wikipedia.org/wiki/Asgard_(mythologie)",
+    "astuce": "ASgard is the “enclosure of the AESIR,” the family of gods of Odin and Thor."
+  },
+  {
+    "id": "2bd2e944-3f08-4094-9667-a52a24c8954c",
+    "statut": "traduite",
+    "enonce": "In Norse mythology, which god is associated with thunder and wields the hammer Mjölnir?",
+    "reponse": "Thor",
+    "choix": [
+      "Thor",
+      "Odin",
+      "Loki",
+      "Baldr"
+    ],
+    "notesParChoix": null,
+    "explication": "Forged by dwarves, this hammer always returns to Thor's hand after being thrown — the thunder god uses it to protect Asgard from the giants.\n\nSource: https://fr.wikipedia.org/wiki/Thor",
+    "astuce": "Thor means thunder: his name comes from the Germanic Þunraz, “thunder.”"
+  }
+]

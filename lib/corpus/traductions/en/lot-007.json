@@ -1,0 +1,642 @@
+[
+  {
+    "id": "3dbda568-c48b-479d-9993-4c8f31dd2d92",
+    "statut": "traduite",
+    "enonce": "How many standard amino acids does the genetic code directly specify?",
+    "reponse": "20",
+    "choix": ["20", "22", "16", "64"],
+    "notesParChoix": {
+      "22": "That's the number of proteinogenic amino acids: on top of the 20 standard ones come selenocysteine and pyrrolysine, inserted by recoding a stop codon, so not directly.",
+      "16": "16 = 4², the number of two-nucleotide “words”: too few for 20 amino acids — codons have three.",
+      "64": "That's the total number of possible codons (4³), not the number of amino acids they encode."
+    },
+    "explication": "The genetic code directly specifies 20 standard amino acids, used universally for protein synthesis in every known living thing.\n\nSource: https://fr.wikipedia.org/wiki/Acide_aminé",
+    "astuce": "20 standard amino acids: one for each finger and toe, not one more."
+  },
+  {
+    "id": "e1ae6a3e-3ca1-41db-aebe-505904086af9",
+    "statut": "traduite",
+    "enonce": "How many major mass extinctions are generally recognized in Earth's history, counting the one that wiped out the non-avian dinosaurs?",
+    "reponse": "5",
+    "choix": ["5", "3", "10", "2"],
+    "notesParChoix": {
+      "3": "An undercount: five major events, not three, make up the “Big Five.”",
+      "10": "A big overcount: only five events reach the status of a recognized major mass extinction.",
+      "2": "Far below the number paleontologists recognize, which is five major ones."
+    },
+    "explication": "Paleontologists generally recognize five major mass extinctions in Earth's history, from the Ordovician–Silurian (~445 million years ago) to the Cretaceous–Paleogene (~66 million years ago, the extinction of the non-avian dinosaurs).\n\nSource: https://fr.wikipedia.org/wiki/Extinction_massive",
+    "astuce": "Paleontologists nicknamed them the “Big Five”: the count is right there in the name."
+  },
+  {
+    "id": "b7cecabf-db19-4398-b902-295f1da51ac4",
+    "statut": "traduite",
+    "enonce": "How many arms and tentacles does a squid have in total?",
+    "reponse": "10: 8 arms and 2 tentacles",
+    "choix": ["10: 8 arms and 2 tentacles", "8: 8 arms, like the octopus", "6: 4 arms and 2 tentacles", "12: 10 arms and 2 tentacles"],
+    "notesParChoix": {
+      "8: 8 arms, like the octopus": "Forgets the squid's own two tentacles; it's the octopus that has only eight arms.",
+      "6: 4 arms and 2 tentacles": "Undercounts the squid's arms: it has eight, not four.",
+      "12: 10 arms and 2 tentacles": "An overcount: the squid's ten appendages already include its two tentacles."
+    },
+    "explication": "A squid has eight arms working in pairs and two long retractable tentacles ending in “clubs”; the octopus has only eight arms and no tentacles.\n\nSource: https://fr.wikipedia.org/wiki/Calmar",
+    "astuce": "Squid are DECApodiforms, octopuses OCTOpods: ten limbs vs. eight, as in DECAthlon and OCTagon."
+  },
+  {
+    "id": "44d0fd6e-a2e8-4eb0-9356-f80057c4d1c4",
+    "statut": "traduite",
+    "enonce": "How many chambers does the heart of an amphibian such as a frog have?",
+    "reponse": "3 (two atria, one ventricle)",
+    "choix": ["3 (two atria, one ventricle)", "2 (one atrium, one ventricle)", "4 (two atria, two ventricles)", "1 (a single chamber)"],
+    "notesParChoix": {
+      "2 (one atrium, one ventricle)": "That's the fish heart, with a single atrium; amphibians have two, for a single ventricle.",
+      "4 (two atria, two ventricles)": "That's the heart of mammals, birds and crocodilians; in amphibians, the ventricle stays single.",
+      "1 (a single chamber)": "A big undercount: even the fish heart, the simplest among vertebrates, has two chambers."
+    },
+    "explication": "Amphibians have a heart with two atria but a single, undivided ventricle, which causes partial mixing of oxygenated and deoxygenated blood — a double but incomplete circulation, halfway between fish and mammals.\n\nSource: https://fr.wikipedia.org/wiki/Cœur",
+    "astuce": "Fish 2, frog 3, human 4: between water and land, the frog's heart sits in between."
+  },
+  {
+    "id": "3dcce270-a3c7-49be-8050-302f01e0eea6",
+    "statut": "traduite",
+    "enonce": "How many main chambers does the heart of a fish (such as a trout) have?",
+    "reponse": "2 (one atrium, one ventricle)",
+    "choix": ["2 (one atrium, one ventricle)", "3 (two atria, one ventricle)", "4 (two atria, two ventricles)", "1 (a single chamber)"],
+    "notesParChoix": {
+      "3 (two atria, one ventricle)": "That's the layout of the heart in amphibians and most reptiles, not fish.",
+      "4 (two atria, two ventricles)": "That's the layout in mammals, birds and crocodilians. The four chambers sometimes credited to fish are in a row (sinus venosus, atrium, ventricle, conus arteriosus), with no two atria or two ventricles.",
+      "1 (a single chamber)": "The fish heart does have two distinct chambers, an atrium and a ventricle."
+    },
+    "explication": "The fish heart is the simplest among vertebrates: it has only two main chambers, an atrium and a ventricle, and pumps oxygen-poor blood straight to the gills to be reoxygenated. The sinus venosus before the atrium and the outflow compartment after the ventricle are sometimes counted as chambers, hence hearts described as having three or four chambers — always in a row.\n\nSource: https://fr.wikipedia.org/wiki/Cœur",
+    "astuce": "Leaving the water, you gain a chamber with each step: fish 2, frog 3, human 4."
+  },
+  {
+    "id": "2f9553ef-07e7-48d4-acca-cfd028e46953",
+    "statut": "traduite",
+    "enonce": "How many daughter cells, and of what type (haploid or diploid), does a complete meiosis produce from a diploid parent cell?",
+    "reponse": "4 haploid cells",
+    "choix": ["4 haploid cells", "2 haploid cells", "4 diploid cells", "2 diploid cells"],
+    "notesParChoix": {
+      "2 haploid cells": "Undercounts by half; meiosis involves two successive divisions, producing 4 cells, not 2.",
+      "4 diploid cells": "Wrong ploidy; meiosis precisely halves the number of chromosomes, giving haploid cells.",
+      "2 diploid cells": "Describes the outcome of mitosis, not meiosis."
+    },
+    "explication": "Meiosis chains two successive divisions starting from a single diploid cell, producing 4 haploid daughter cells (the origin of gametes in animals) — versus 2 identical diploid cells for mitosis.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9iose",
+    "astuce": "Meiosis, from the Greek for “lessening”: chromosomes are cut by half, hence 4 haploid cells."
+  },
+  {
+    "id": "647f7ed0-d230-41cf-89db-1b6e339dae3d",
+    "statut": "traduite",
+    "enonce": "How many chromosomes are in the nucleus of a human cell, excluding egg and sperm cells?",
+    "reponse": "46",
+    "choix": ["46", "44", "48", "23"],
+    "notesParChoix": {
+      "44": "That's the number of autosomes: 22 pairs, without the pair of sex chromosomes (XX or XY).",
+      "48": "That's the count in the other great apes (24 pairs): in humans, two ancestral chromosomes fused into one, chromosome 2.",
+      "23": "That's the number of pairs, and the count in eggs and sperm, which have only one copy of each chromosome."
+    },
+    "explication": "These 46 chromosomes are organized into 23 pairs, half inherited from each parent — reproductive cells (eggs and sperm) contain only 23.\n\nSource: https://fr.wikipedia.org/wiki/Chromosome",
+    "astuce": "46 chromosomes = 23 pairs of socks, one sock from each parent."
+  },
+  {
+    "id": "408b8a3f-eb8c-4460-b15a-c62910aeb451",
+    "statut": "traduite",
+    "enonce": "How many stop codons are there in the standard genetic code?",
+    "reponse": "3 stop codons",
+    "choix": ["3 stop codons", "Just 1 stop codon", "6 stop codons", "64 stop codons"],
+    "notesParChoix": {
+      "Just 1 stop codon": "Just one is the most common start codon, AUG; for stopping, the code has three.",
+      "6 stop codons": "Twice the real number: only three of the 64 codons play that role.",
+      "64 stop codons": "That's the total number of possible codons, not the number of stop codons specifically."
+    },
+    "explication": "Of the 64 possible codons, 3 are stop codons (UAA, UAG, UGA) that signal the end of translation; they code for no amino acid.\n\nSource: https://fr.wikipedia.org/wiki/Codon-stop",
+    "astuce": "One codon to start, three to stop: amber, ochre and opal."
+  },
+  {
+    "id": "178cef95-a9fa-4560-ab8e-ae2c00d4451a",
+    "statut": "traduite",
+    "enonce": "How many compartments does the stomach of ruminants such as cows have?",
+    "reponse": "4 (rumen, reticulum, omasum, abomasum)",
+    "choix": ["4 (rumen, reticulum, omasum, abomasum)", "3 (rumen, reticulum, abomasum)", "2 (rumen and abomasum)", "5 (rumen, reticulum, omasum, abomasum, cecum)"],
+    "notesParChoix": {
+      "3 (rumen, reticulum, abomasum)": "Leaves out the omasum, the third, intermediate compartment.",
+      "2 (rumen and abomasum)": "Leaves out the reticulum and the omasum, two of the four actual compartments.",
+      "5 (rumen, reticulum, omasum, abomasum, cecum)": "The cecum belongs to the large intestine, not the stomach: the stomach has only four compartments."
+    },
+    "explication": "The pre-intestinal digestive tract of ruminants has four distinct organs: the rumen (paunch), the reticulum (honeycomb), the omasum (manyplies) and the abomasum (rennet stomach).\n\nSource: https://fr.wikipedia.org/wiki/Rumination_(zoologie)",
+    "astuce": "Four compartments in a cow's stomach, as many as the teats on her udder."
+  },
+  {
+    "id": "41a4dc93-5adc-4559-adc6-fb9019e53c24",
+    "statut": "traduite",
+    "enonce": "How many cotyledons (seed leaves) does a wheat or corn seed have?",
+    "reponse": "1",
+    "choix": ["1", "2", "3", "0"],
+    "notesParChoix": {
+      "2": "The number in dicots, such as beans or peas; cereals have only one.",
+      "3": "No group of flowering plants is characterized by three cotyledons; it's conifers that often have more than two, up to 24.",
+      "0": "A grain of wheat or corn does have one, heavily modified: the scutellum, which absorbs the seed's reserves."
+    },
+    "explication": "The number of cotyledons in the seed (just one in monocots such as wheat or corn, two in dicots such as beans) is one of the fundamental criteria for classifying flowering plants.\n\nSource: https://fr.wikipedia.org/wiki/Cotylédon",
+    "astuce": "Wheat and corn are MONOcots: mono, “just one” cotyledon."
+  },
+  {
+    "id": "1a828407-3cb1-4ccc-86bd-60d0b4b64ca4",
+    "statut": "traduite",
+    "enonce": "How many teeth are in an adult human's permanent set, wisdom teeth included?",
+    "reponse": "32",
+    "choix": ["32", "28", "20", "36"],
+    "notesParChoix": {
+      "28": "That's the set without its four wisdom teeth, which some people lack; complete, it has 32.",
+      "20": "That's the number of a child's baby teeth, replaced and then added to by the 32 permanent teeth.",
+      "36": "Four too many: 36 teeth is the formula of most New World monkeys, which have one more premolar per half-jaw."
+    },
+    "explication": "A child's set has 20 deciduous teeth, gradually replaced by the 32 teeth of the permanent adult set (incisors, canines, premolars, molars, wisdom teeth included).\n\nSource: https://fr.wikipedia.org/wiki/Dent_(anatomie_humaine)",
+    "astuce": "Dentists number each quarter of the mouth 1 to 8, wisdom tooth included: 4 × 8 = 32."
+  },
+  {
+    "id": "f6c5dde6-e27a-49a3-bf6b-cb870977f2f0",
+    "statut": "traduite",
+    "enonce": "How many protein-coding genes does the human genome contain, according to current estimates?",
+    "reponse": "About 20,000",
+    "choix": ["About 20,000", "About 100,000", "About 2,000", "About 200,000"],
+    "notesParChoix": {
+      "About 100,000": "An old estimate, from before the complete sequencing, revised sharply downward since.",
+      "About 2,000": "Far too few to encode the known diversity of human proteins.",
+      "About 200,000": "Ten times too high: no serious current estimate comes anywhere near this figure."
+    },
+    "explication": "Long estimated at about 100,000, the number of protein-coding genes in the human genome has been revised downward: current estimates hover around 20,000.\n\nSource: https://fr.wikipedia.org/wiki/Génome_humain",
+    "astuce": "About 20,000 genes: roughly as many as the tiny worm C. elegans."
+  },
+  {
+    "id": "4b85c3ee-9a86-446e-a881-7f5d011e8f27",
+    "statut": "traduite",
+    "enonce": "How many pairs of wings does a bee have?",
+    "reponse": "2 pairs (4 wings)",
+    "choix": ["2 pairs (4 wings)", "1 pair (2 wings)", "3 pairs (6 wings)", "4 pairs (8 wings)"],
+    "notesParChoix": {
+      "1 pair (2 wings)": "That's the number of wings of flies and other dipterans, not bees (hymenopterans).",
+      "3 pairs (6 wings)": "An overcount; no common winged insect has three pairs of functional wings.",
+      "4 pairs (8 wings)": "No insect has that many: wings grow only on the second and third segments of the thorax."
+    },
+    "explication": "The bee's four wings, linked in twos by tiny hooks (hamuli), set it apart from flies, which have only one pair of wings.\n\nSource: https://fr.wikipedia.org/wiki/Abeille",
+    "astuce": "Flies are DIPTERA, Greek for “two wings”; bees have twice as many: 2 pairs."
+  },
+  {
+    "id": "305bdd46-0414-472d-b132-d55c4e4aabae",
+    "statut": "traduite",
+    "enonce": "How many pairs of major salivary glands do humans have?",
+    "reponse": "3 (parotid, submandibular, sublingual)",
+    "choix": ["3 (parotid, submandibular, sublingual)", "2 (parotid, submandibular)", "4, counting the lingual glands", "Only 1 pair"],
+    "notesParChoix": {
+      "2 (parotid, submandibular)": "Leaves out the sublingual glands, the third pair of major salivary glands.",
+      "4, counting the lingual glands": "Wrongly adds a fourth pair; only three pairs are classified as major salivary glands.",
+      "Only 1 pair": "A big undercount; the major salivary glands form three distinct pairs."
+    },
+    "explication": "The three pairs of major salivary glands are the parotids (the largest, in front of the ears), the submandibular glands and the sublingual glands, on top of hundreds of minor salivary glands.\n\nSource: https://fr.wikipedia.org/wiki/Glande_salivaire",
+    "astuce": "By the EAR, under the JAW, under the TONGUE: three neighbors, three pairs of glands."
+  },
+  {
+    "id": "eedfee4f-a283-438e-9e6b-7f33e6af92c2",
+    "statut": "traduite",
+    "enonce": "How many pairs of legs do most body segments of diplopods (millipedes) carry?",
+    "reponse": "2 pairs per segment",
+    "choix": ["2 pairs per segment", "1 pair per segment", "3 pairs per segment", "4 pairs per segment"],
+    "notesParChoix": {
+      "1 pair per segment": "That's the count in chilopods (centipedes), and only in the first few segments of diplopods.",
+      "3 pairs per segment": "An overcount; the very name “diplopod” points to two pairs, not three.",
+      "4 pairs per segment": "A big overcount of the actual number of legs per segment in diplopods."
+    },
+    "explication": "Only the very first segments are exceptions; the following ones, each formed by the fusion of two segments, carry two pairs of legs apiece.\n\nSource: https://fr.wikipedia.org/wiki/Diplopoda",
+    "astuce": "DIPLOpod, as in DIPLOpia, double vision: legs doubled up, two pairs per segment."
+  },
+  {
+    "id": "52d9c361-540b-4dd1-bcaa-514226f9b3fc",
+    "statut": "traduite",
+    "enonce": "How many pairs of “hearts” (pulsating aortic arches) does an earthworm have, depending on the species?",
+    "reponse": "Between 5 and 7 pairs",
+    "choix": ["Between 5 and 7 pairs", "Exactly 1 pair", "Between 15 and 20 pairs", "None: its blood moves with no pulsing organ at all"],
+    "notesParChoix": {
+      "Exactly 1 pair": "A big undercount: the earthworm has several pairs, grouped toward the front of the body, around the esophagus.",
+      "Between 15 and 20 pairs": "A big overcount of the actual number of pulsating aortic arches in the earthworm.",
+      "None: its blood moves with no pulsing organ at all": "Inaccurate; the earthworm has a closed circulatory system with a contractile dorsal vessel and pulsating aortic arches."
+    },
+    "explication": "These lateral aortic arches push blood from the contractile dorsal vessel to the ventral vessel, in a closed circulatory system.\n\nSource: https://fr.wikipedia.org/wiki/Lumbricina",
+    "astuce": "An earthworm is all heart: 5 to 7 pairs of them, up to 14 hearts in a single worm."
+  },
+  {
+    "id": "a2bc4f75-bb82-4ebd-ac25-2fff309ac0b0",
+    "statut": "traduite",
+    "enonce": "How many legs does a typical adult insect have?",
+    "reponse": "6 (three pairs)",
+    "choix": ["6 (three pairs)", "8 (four pairs)", "4 (two pairs)", "10 (five pairs)"],
+    "notesParChoix": {
+      "8 (four pairs)": "That's the number of legs of arachnids (spiders, scorpions...), not insects.",
+      "4 (two pairs)": "Undercounts the legs actually carried by an insect's thorax.",
+      "10 (five pairs)": "An overcount; no adult insect has five pairs of walking legs."
+    },
+    "explication": "An insect's thorax carries three pairs of jointed legs, six legs in all — a number shared by all hexapods, which sets insects apart from arachnids.\n\nSource: https://fr.wikipedia.org/wiki/Insecte",
+    "astuce": "HEXApod: hexa is Greek for six, like the insect's six legs."
+  },
+  {
+    "id": "16e498cd-b9f7-4714-b50b-c675c5fe39b5",
+    "statut": "traduite",
+    "enonce": "How many legs does an adult spider have?",
+    "reponse": "8",
+    "choix": ["8", "6", "10", "4"],
+    "notesParChoix": {
+      "6": "That's the number of legs in insects; arachnids, like the spider, have two more.",
+      "10": "That's the number of legs of some crustaceans such as crabs, not spiders.",
+      "4": "That's only the number of pairs of legs a spider has, not the total."
+    },
+    "explication": "Spiders, like almost all arachnids, have four pairs of walking legs, eight legs in all — a trait that sets them apart from insects, which have only six.\n\nSource: https://fr.wikipedia.org/wiki/Araneae",
+    "astuce": "A figure 8 looks like a spider's two-part body, and 8 is also its number of legs."
+  },
+  {
+    "id": "2ff5802a-e563-4047-97ef-145ff6084c94",
+    "statut": "traduite",
+    "enonce": "How many legs, claws included, does a typical crab have?",
+    "reponse": "10",
+    "choix": ["10", "8", "6", "12"],
+    "notesParChoix": {
+      "8": "That's the number of its walking legs, without the claws; it's also the number for spiders.",
+      "6": "That's the number of legs in insects.",
+      "12": "One pair too many: a crab has five, claws included."
+    },
+    "explication": "A crab has five pairs of legs, the first of which form the claws. In “false crabs” (Anomura), such as the coconut crab, the fifth pair is atrophied and is used to clean the gills.\n\nSource: https://fr.wikipedia.org/wiki/Crabe",
+    "astuce": "Crabs are DECApods: DECA means ten, as in DECAthlon."
+  },
+  {
+    "id": "25de2fb2-3255-4f6b-8da1-200dc3d7d75b",
+    "statut": "traduite",
+    "enonce": "How many basic tastes does the physiology of taste generally recognize?",
+    "reponse": "5 (sweet, salty, sour, bitter, umami)",
+    "choix": ["5 (sweet, salty, sour, bitter, umami)", "4 (sweet, salty, sour, bitter)", "6, counting spicy heat", "3 (sweet, salty, bitter)"],
+    "notesParChoix": {
+      "4 (sweet, salty, sour, bitter)": "Leaves out umami, the fifth basic taste, identified as early as 1908 by Kikunae Ikeda.",
+      "6, counting spicy heat": "Spicy heat is a thermal/pain sensation (capsaicin receptors), not a taste in the strict sense.",
+      "3 (sweet, salty, bitter)": "Leaves out sour and umami, two of the five recognized basic tastes."
+    },
+    "explication": "Umami, identified in 1908 by Kikunae Ikeda in a seaweed broth, joins the four classic tastes to make up the five recognized basic tastes; fat (“oleogustus”) is sometimes proposed as a sixth, without consensus.\n\nSource: https://fr.wikipedia.org/wiki/Goût",
+    "astuce": "Tastes count on one hand: sweet, salty, sour, bitter… and the thumb for umami."
+  },
+  {
+    "id": "f696af7c-8feb-4d44-be8e-b3761eccd2c3",
+    "statut": "traduite",
+    "enonce": "How many cervical vertebrae does a giraffe have?",
+    "reponse": "7",
+    "choix": ["7", "14", "19", "9"],
+    "notesParChoix": {
+      "14": "Double the human count: the giraffe's long neck comes from longer vertebrae, not more of them.",
+      "19": "Far too high; no common land mammal reaches this number of cervical vertebrae.",
+      "9": "Slightly too high; the giraffe has 7, like almost all mammals."
+    },
+    "explication": "Despite its long neck, the giraffe has 7 cervical vertebrae, like almost all mammals; each one is simply much longer (more than 25 cm).\n\nSource: https://fr.wikipedia.org/wiki/Girafe",
+    "astuce": "Seven, same as you: your neck has as many vertebrae as a giraffe's."
+  },
+  {
+    "id": "10ef7e49-8228-4af2-939a-a6d56aff33b4",
+    "statut": "traduite",
+    "enonce": "How many vertebrae does the human spine most often have, counting one by one those that fuse to form the sacrum and the coccyx?",
+    "reponse": "33",
+    "choix": ["33", "26", "24", "37"],
+    "notesParChoix": {
+      "26": "That's the number of separate bones in the adult spine: 24 free vertebrae, plus the sacrum and the coccyx counted as one each.",
+      "24": "That's only the number of movable vertebrae (cervical + thoracic + lumbar), without the sacrum or the coccyx.",
+      "37": "Too high: from one person to another, the count most often differs from 33 by just one vertebra, mainly at the coccyx."
+    },
+    "explication": "7 cervical, 12 thoracic, 5 lumbar, 5 sacral fused into the sacrum and, most often, 4 coccygeal fused into the coccyx: 33 in all. The coccyx sometimes has 3 or 5, hence spines of 32 or 34 vertebrae.\n\nSource: https://en.wikipedia.org/wiki/Spinal_column",
+    "astuce": "Breakfast at 7, lunch at 12, dinner at 5 — then 5 + 4 fused below: 33 in all."
+  },
+  {
+    "id": "32707bef-1b0b-4198-afbc-d439bb955b36",
+    "statut": "traduite",
+    "enonce": "What is the condition caused by a lack of iron — one of the most widespread nutritional deficiencies in the world — that brings chronic fatigue and pallor?",
+    "reponse": "Iron-deficiency anemia",
+    "choix": ["Iron-deficiency anemia", "Hemochromatosis", "Leukemia", "Thrombocytopenia"],
+    "notesParChoix": null,
+    "explication": "Since iron is essential for making hemoglobin, a deficiency reduces the blood's ability to carry oxygen to the tissues.\n\nSource: https://fr.wikipedia.org/wiki/An%C3%A9mie_ferriprive",
+    "astuce": "IRON-DEFICIENCY anemia: the cause, a lack of iron, is written right into the name."
+  },
+  {
+    "id": "1aa6d6c5-d7d7-435b-bf8e-2433bb8a152b",
+    "statut": "traduite",
+    "enonce": "What do you call the symbiotic association between a fungus and a plant's roots, which boosts the uptake of water and minerals?",
+    "reponse": "Mycorrhiza",
+    "choix": ["Mycorrhiza", "Lichen", "Endophyte", "Rhizobium"],
+    "notesParChoix": null,
+    "explication": "The association benefits both partners: the plant receives water and minerals, while the fungus gets sugars produced by photosynthesis in return.\n\nSource: https://fr.wikipedia.org/wiki/Mycorhize",
+    "astuce": "Mycorrhiza: MYCO, the fungus, and RHIZA, the root."
+  },
+  {
+    "id": "270bb5b2-78f0-4057-8a97-08b80416c2b8",
+    "statut": "traduite",
+    "enonce": "What do you call all the microorganisms that live in the human intestine?",
+    "reponse": "The gut microbiota",
+    "choix": ["The gut microbiota", "The lymphatic system", "The mesentery", "The epithelium"],
+    "notesParChoix": null,
+    "explication": "This microbiota includes tens of trillions of bacteria, playing a major role in digestion and immunity; recent research also credits it with an influence on mood, which remains to be confirmed.\n\nSource: https://fr.wikipedia.org/wiki/Microbiote_intestinal_humain",
+    "astuce": "Microbiota, from Greek mikros, “small,” and bios, “life”: all the tiny life in your gut."
+  },
+  {
+    "id": "f7d19af2-156b-4dd3-92da-d13d3d96fe8e",
+    "statut": "traduite",
+    "enonce": "What do you call the envelope that surrounds every living cell and controls the exchange of matter with the outside environment?",
+    "reponse": "The plasma membrane",
+    "choix": ["The plasma membrane", "The cell wall", "The cytoskeleton", "The endoplasmic reticulum"],
+    "notesParChoix": null,
+    "explication": "Its double layer of lipids, studded with proteins (the “fluid mosaic” model), lets certain molecules through selectively while blocking others.\n\nSource: https://fr.wikipedia.org/wiki/Membrane_plasmique",
+    "astuce": "The PLASMa membrane wraps the cytoPLASM."
+  },
+  {
+    "id": "7887cd18-d584-4f0e-bdab-3e4350fde0be",
+    "statut": "traduite",
+    "enonce": "What is the basic unit of every living thing?",
+    "reponse": "Cell",
+    "choix": ["Cell", "Molecule", "Atom", "Tissue"],
+    "notesParChoix": {
+      "Molecule": "An assembly of at least two atoms, not alive in itself: a cell contains countless numbers of them.",
+      "Atom": "The basic unit of matter, living or not: an atom itself isn't alive.",
+      "Tissue": "A group of similar cells, an intermediate level between the cell and the organ."
+    },
+    "explication": "Discovered in 1665 by Robert Hooke while observing cork under a microscope, the cell is the smallest structure able to reproduce on its own — an adult human has about 37 trillion of them.\n\nSource: https://fr.wikipedia.org/wiki/Cellule_(biologie)",
+    "astuce": "CELL comes from Latin cellula, “small room”: life is built from little rooms."
+  },
+  {
+    "id": "d0c860a7-d56f-45bb-ba75-c65f388a78bd",
+    "statut": "traduite",
+    "enonce": "What do you call the exchange of segments between homologous chromosomes that occurs during meiosis and shuffles the alleles inherited from both parents?",
+    "reponse": "Crossing over",
+    "choix": ["Crossing over", "Translocation", "Nondisjunction", "Replication"],
+    "notesParChoix": {
+      "Translocation": "An exchange between non-homologous chromosomes: a chromosomal abnormality, not the normal shuffling of meiosis.",
+      "Nondisjunction": "A failure of chromosomes to separate during division: nothing is exchanged.",
+      "Replication": "The copying of DNA before division: it doubles the information without exchanging anything."
+    },
+    "explication": "During the first division of meiosis, the two chromosomes of a pair overlap and swap segments of chromatids: each gamete thus receives a brand-new combination of alleles.\n\nSource: https://fr.wikipedia.org/wiki/Enjambement_(génétique)",
+    "astuce": "Two chromosomes CROSS their arms and swap a piece: that's CROSSING OVER."
+  },
+  {
+    "id": "065f13f6-1492-4f5c-9506-98c63e462ea5",
+    "statut": "traduite",
+    "enonce": "What do you call an organism's ability to maintain a stable internal environment despite changes in the outside world?",
+    "reponse": "Homeostasis",
+    "choix": ["Homeostasis", "Homology", "Homeopathy", "Homeostat"],
+    "notesParChoix": null,
+    "explication": "The regulation of human body temperature around 37°C, whatever the surrounding temperature, is its most familiar example.\n\nSource: https://fr.wikipedia.org/wiki/Hom%C3%A9ostasie",
+    "astuce": "HOMEO, “similar,” STASIS, “standing”: staying the same, whatever happens outside."
+  },
+  {
+    "id": "fc15dbc2-1ec8-421a-b8b5-699218145c34",
+    "statut": "traduite",
+    "enonce": "What do you call the part of the nervous system that regulates involuntary functions, such as heart rate and digestion?",
+    "reponse": "The autonomic nervous system",
+    "choix": ["The autonomic nervous system", "The central nervous system", "The somatic nervous system", "The sensory peripheral nervous system"],
+    "notesParChoix": null,
+    "explication": "Also called the vegetative nervous system, it controls the smooth muscles of the organs and blood vessels, the heart muscle and most exocrine glands, digestive and sweat glands alike.\n\nSource: https://fr.wikipedia.org/wiki/Syst%C3%A8me_nerveux_autonome",
+    "astuce": "AUTONOMIC, as in autonomous: it runs on its own — heart rate, digestion, on autopilot."
+  },
+  {
+    "id": "48819235-0d2e-483c-b81f-9085e6dbdec0",
+    "statut": "traduite",
+    "enonce": "What do you call the phase of the cardiac cycle during which the heart contracts to eject blood?",
+    "reponse": "Systole",
+    "choix": ["Systole", "Diastole", "Depolarization", "Peristole"],
+    "notesParChoix": {
+      "Diastole": "On the contrary, it's the heart's relaxation phase, during which the chambers fill with blood.",
+      "Depolarization": "Describes an electrical phenomenon in heart cells, not the mechanical phase of the heart's contraction.",
+      "Peristole": "An outdated term from digestive physiology: the peristaltic action of the intestinal canal, according to the Littré dictionary. Nothing to do with the cardiac cycle."
+    },
+    "explication": "Systole (contraction, ejection of blood) alternates with diastole (relaxation, filling of the heart's chambers) to make up the complete cardiac cycle.\n\nSource: https://fr.wikipedia.org/wiki/Systole",
+    "astuce": "S for systole, S for squeeze; D for diastole, D for dilate."
+  },
+  {
+    "id": "f9c05174-0e7d-444c-9746-78fd6c1668cd",
+    "statut": "traduite",
+    "enonce": "What do you call the reproduction of an organism from an unfertilized egg, with no sperm involved?",
+    "reponse": "Parthenogenesis",
+    "choix": ["Parthenogenesis", "Cross-fertilization", "Conjugation", "Sporulation"],
+    "notesParChoix": {
+      "Cross-fertilization": "On the contrary, refers to sexual reproduction involving two separate individuals, the exact opposite of parthenogenesis.",
+      "Conjugation": "A mechanism for exchanging genetic material between bacteria, unrelated to reproduction without fertilization in animals.",
+      "Sporulation": "Reproduction or survival by means of spores, used by fungi and some bacteria, not by an unfertilized egg."
+    },
+    "explication": "Some North American lizard species are made up only of females, aphids use it in spring and summer, and female Komodo dragons isolated in zoos have had young this way.\n\nSource: https://fr.wikipedia.org/wiki/Parth%C3%A9nogen%C3%A8se",
+    "astuce": "PARTHENOgenesis, as in PARTHENON, temple of Athena Parthenos: parthenos means “virgin.”"
+  },
+  {
+    "id": "46759d63-60a7-40ba-a860-9162b58f687f",
+    "statut": "traduite",
+    "enonce": "What do you call plants' physiological response to the relative length of day and night, which notably triggers flowering?",
+    "reponse": "Photoperiodism",
+    "choix": ["Photoperiodism", "Phototropism", "Photosynthesis", "Vernalization"],
+    "notesParChoix": {
+      "Phototropism": "Describes a plant's growth oriented toward light (via auxin), not its response to day length.",
+      "Photosynthesis": "Converting light energy into chemical energy, sugars made from CO₂ and water: nothing to do with measuring day length.",
+      "Vernalization": "Refers to the need for a prolonged cold period to trigger flowering in some plants, a mechanism distinct from photoperiodism."
+    },
+    "explication": "Photoperiodism lets a plant “measure” the length of the day (or night) to time its flowering to the right season — distinct from phototropism, which is growth oriented toward a light source.\n\nSource: https://fr.wikipedia.org/wiki/Photopériodisme",
+    "astuce": "Photoperiodism = light + PERIOD: the plant measures day length to know when to bloom."
+  },
+  {
+    "id": "d3f7e722-f456-43d3-983b-9309f964269d",
+    "statut": "traduite",
+    "enonce": "What is the science that describes living things, then names them and classifies them by rank (species, genus, family...)?",
+    "reponse": "Taxonomy",
+    "choix": ["Taxonomy", "Phylogeny", "Ecology", "Cladistics"],
+    "notesParChoix": null,
+    "explication": "The Swedish naturalist Carl Linnaeus largely formalized it in the 18th century, by making the two-word Latin name the general rule. Each species fits into ever-broader ranks: the wolf, Canis lupus, belongs to the genus Canis, the family Canidae and the class Mammalia.\n\nSource: https://fr.wikipedia.org/wiki/Taxonomie",
+    "astuce": "TAXOnomy, from Greek taxis, “order, arrangement,” and nomos, “law”: the law of sorting life."
+  },
+  {
+    "id": "0b248c56-1fde-415c-9ddb-031f68e31ae5",
+    "statut": "traduite",
+    "enonce": "What do you call the evolutionary strategy by which a harmless species copies the look of a toxic or dangerous one to fool its predators?",
+    "reponse": "Mimicry",
+    "choix": ["Mimicry", "Camouflage", "Aposematism", "Convergent evolution"],
+    "notesParChoix": null,
+    "explication": "More precisely, this is Batesian mimicry, named after the British naturalist Henry Walter Bates, who first described it in harmless Amazonian butterflies imitating toxic species — not to be confused with camouflage, which means blending into the surroundings rather than imitating another species.\n\nSource: https://fr.wikipedia.org/wiki/Mim%C3%A9tisme_animal",
+    "astuce": "MIMICry: the harmless species MIMICS the dangerous one."
+  },
+  {
+    "id": "c6aa8b4a-9ac6-466d-9674-29642d585beb",
+    "statut": "traduite",
+    "enonce": "What is the 20th-century theory that combines Mendelian genetics and Darwinian natural selection into a unified framework?",
+    "reponse": "The modern synthesis",
+    "choix": ["The modern synthesis", "Endosymbiotic theory", "Cell theory", "Epigenetics"],
+    "notesParChoix": null,
+    "explication": "Developed in the 1930s and 1940s by several population geneticists, it resolved an apparent contradiction between Mendel's laws of heredity and Darwin's theory of evolution.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9orie_synth%C3%A9tique_de_l%27%C3%A9volution",
+    "astuce": "Combining two theories means making a SYNTHESIS: the modern SYNTHESIS of evolution."
+  },
+  {
+    "id": "8ca6a096-9874-4193-b10a-54fb9859c510",
+    "statut": "traduite",
+    "enonce": "What do you call the group of cold-blooded vertebrates that includes snakes, lizards, turtles and crocodiles?",
+    "reponse": "Reptiles",
+    "choix": ["Reptiles", "Amphibians", "Archosaurs", "Squamates"],
+    "notesParChoix": {
+      "Amphibians": "Once called batrachians, they usually begin life as aquatic larvae.",
+      "Archosaurs": "This clade brings together crocodilians and birds (and the extinct dinosaurs), but not snakes, lizards or turtles.",
+      "Squamates": "This order brings together lizards and snakes, but leaves out turtles and crocodiles."
+    },
+    "explication": "Unlike mammals and birds, these animals don't actively regulate their body temperature and depend on outside heat. For cladistics, though, the group isn't a natural one: crocodiles are closer relatives of birds than of lizards.\n\nSource: https://fr.wikipedia.org/wiki/Reptilia",
+    "astuce": "REPTILE comes from Latin reptare, “to creep”: the name itself says they creep along."
+  },
+  {
+    "id": "374c2869-94fd-418f-a48e-08edfec9c96c",
+    "statut": "traduite",
+    "enonce": "What do you call the mode of asexual reproduction by which a freshwater hydra produces a new individual from an outgrowth of its body?",
+    "reponse": "Budding",
+    "choix": ["Budding", "Fragmentation", "Binary fission", "Sporogenesis"],
+    "notesParChoix": {
+      "Fragmentation": "A piece broken off the organism regenerates into a complete individual, a mechanism distinct from controlled budding.",
+      "Binary fission": "The division of an organism into two roughly equal parts (e.g., bacteria), unlike the growth of a localized bud.",
+      "Sporogenesis": "The production of spores for survival or dispersal, a mechanism distinct from budding in animals."
+    },
+    "explication": "In the hydra, a small swelling (the bud) develops on the parent's body, grows, then breaks off to form a new, genetically identical organism.\n\nSource: https://fr.wikipedia.org/wiki/Gemmiparit%C3%A9",
+    "astuce": "Like a branch putting out buds, the hydra grows a mini-hydra on its side, which then breaks off."
+  },
+  {
+    "id": "b45b1a75-f9ed-415f-ad1c-690b3725295b",
+    "statut": "traduite",
+    "enonce": "What do you call the process by which bacteria exchange genetic material with one another without reproducing, helping spread antibiotic resistance?",
+    "reponse": "Horizontal gene transfer",
+    "choix": ["Horizontal gene transfer", "Point mutation", "Meiotic recombination", "Genetic drift"],
+    "notesParChoix": null,
+    "explication": "This mechanism lets a resistance that appeared in a single bacterium spread quickly to other bacterial species, including unrelated ones.\n\nSource: https://fr.wikipedia.org/wiki/Transfert_horizontal_de_g%C3%A8nes",
+    "astuce": "HORIZONTAL transfer: neighbor to neighbor, while vertical goes from mother to daughters."
+  },
+  {
+    "id": "f5c47aa5-ceed-4a72-b7da-d2abda0a4968",
+    "statut": "traduite",
+    "enonce": "What do you call the phenomenon in which two unrelated species develop similar traits in response to comparable environmental pressures?",
+    "reponse": "Convergent evolution",
+    "choix": ["Convergent evolution", "Speciation", "Coevolution", "Genetic drift"],
+    "notesParChoix": null,
+    "explication": "The wings of bats, birds and insects are a classic example: the same function (flight) evolved independently several times.\n\nSource: https://fr.wikipedia.org/wiki/Convergence_%C3%A9volutive",
+    "astuce": "Two lineages start far apart and CONVERGE on the same form: CONVERGENT evolution."
+  },
+  {
+    "id": "e2398c5f-d9ea-4ebe-bd4f-75c7dd32bbcb",
+    "statut": "traduite",
+    "enonce": "What do you call the breakdown of glucose without oxygen, which for example produces lactic acid in the muscles during intense exercise?",
+    "reponse": "Fermentation",
+    "choix": ["Fermentation", "Cellular respiration", "Photosynthesis", "Hydrolysis"],
+    "notesParChoix": null,
+    "explication": "Muscle turns to it when the oxygen delivered by the blood is no longer enough, during a sprint for example: this is lactic acid fermentation. The lactate produced is then recycled into glucose by the liver.\n\nSource: https://fr.wikipedia.org/wiki/Fermentation",
+    "astuce": "Out of oxygen, your muscle FERMENTS like milk into yogurt: same lactic acid at the end."
+  },
+  {
+    "id": "c0cc81a2-d9cf-4d34-81dc-5a910ddc6e04",
+    "statut": "traduite",
+    "enonce": "What do you call the process by which plants lose water as vapor through their leaves?",
+    "reponse": "Transpiration",
+    "choix": ["Transpiration", "Photosynthesis", "Germination", "Osmosis"],
+    "notesParChoix": null,
+    "explication": "This process creates a suction that helps xylem sap rise from the roots to the leaves, sometimes over several tens of meters in tall trees.\n\nSource: https://fr.wikipedia.org/wiki/Transpiration_v%C3%A9g%C3%A9tale",
+    "astuce": "TRANSPIRATION rhymes with PERSPIRATION: plants sweat too, through their leaves, as vapor."
+  },
+  {
+    "id": "39a30fd5-78e7-4451-bce9-e4638653ffef",
+    "statut": "traduite",
+    "enonce": "What do you call the process by which a cell takes in solid particles by engulfing them through an infolding of its membrane?",
+    "reponse": "Phagocytosis",
+    "choix": ["Phagocytosis", "Osmosis", "Diffusion", "Exocytosis"],
+    "notesParChoix": {
+      "Osmosis": "The passage of water across a semipermeable membrane toward the more concentrated solution: no solid particle gets swallowed.",
+      "Diffusion": "Passive transport that evens out a medium: dissolved molecules move from the most concentrated areas to the least concentrated.",
+      "Exocytosis": "The reverse movement: vesicles fuse with the membrane and release their contents outside the cell (exo = “outside”)."
+    },
+    "explication": "Some white blood cells notably use this mechanism to capture and destroy pathogens or cell debris.\n\nSource: https://fr.wikipedia.org/wiki/Phagocytose",
+    "astuce": "PHAGOcytosis: in Greek, phago means “to eat” and cyte “cell” — it's the cell that eats."
+  },
+  {
+    "id": "fe24e0aa-83bb-4a91-baf2-f64310d471a3",
+    "statut": "traduite",
+    "enonce": "What do you call the process by which a seed develops into a new plant?",
+    "reponse": "Germination",
+    "choix": ["Germination", "Pollination", "Photosynthesis", "Fertilization"],
+    "notesParChoix": null,
+    "explication": "This process generally requires water, a suitable temperature and oxygen for the embryo inside the seed to resume its development.\n\nSource: https://fr.wikipedia.org/wiki/Germination",
+    "astuce": "A seed's embryo is its GERM, as in wheat germ: when it starts to grow, that's GERMINATION."
+  },
+  {
+    "id": "5980f8a7-8be9-4b4f-ac5c-0061df29f2f7",
+    "statut": "traduite",
+    "enonce": "What do you call the fibrous connective tissue that attaches a muscle to a bone?",
+    "reponse": "Tendon",
+    "choix": ["Tendon", "Ligament", "Cartilage", "Synovial membrane"],
+    "notesParChoix": {
+      "Ligament": "A fibrous band that links two bones at a joint, not a muscle to a bone.",
+      "Cartilage": "A flexible connective tissue that notably covers the joint surfaces of bones; it doesn't anchor muscle.",
+      "Synovial membrane": "A serous membrane lining the inside of the joint capsule: it connects nothing."
+    },
+    "explication": "Unlike the ligament, which links one bone to another, the tendon transmits the muscle's pulling force to the bone it moves.\n\nSource: https://fr.wikipedia.org/wiki/Tendon",
+    "astuce": "LIGaments (Latin ligare, “to bind”) bind bone to bone; taut TENDONS tie muscle to bone."
+  },
+  {
+    "id": "3b9b134a-9bde-402c-9991-b5e740ee0121",
+    "statut": "traduite",
+    "enonce": "What do you call the transport of seeds away from the parent plant, by wind, water or animals?",
+    "reponse": "Dispersal",
+    "choix": ["Dispersal", "Pollination", "Germination", "Fruiting"],
+    "notesParChoix": {
+      "Pollination": "The transport of pollen from the male to the female parts of flowers, before fertilization: wind and animals help here too, but for pollen, not seeds.",
+      "Germination": "The start of a new plant's development from a seed, not its transport.",
+      "Fruiting": "The transformation of flowers into fruits after fertilization: it forms the fruits that hold the seeds, without moving them."
+    },
+    "explication": "This mechanism avoids direct competition between the parent plant and its offspring for light, water and soil nutrients.\n\nSource: https://fr.wikipedia.org/wiki/Diss%C3%A9mination_des_graines",
+    "astuce": "Seeds DISPERSE like a crowd after a show: off they go, far from the parent plant."
+  },
+  {
+    "id": "7eb3a357-09d3-4473-805e-b6138a4d1dfc",
+    "statut": "traduite",
+    "enonce": "What do you call the bacteria and viruses that cause disease?",
+    "reponse": "Pathogens",
+    "choix": ["Pathogens", "Probiotics", "Antigens", "Antibodies"],
+    "notesParChoix": {
+      "Probiotics": "Live microorganisms added to foods such as yogurt and sold as good for your health: quite the opposite.",
+      "Antigens": "Substances the immune system recognizes as foreign; a microbe can play that role, but the word says nothing about disease.",
+      "Antibodies": "Proteins made by the immune system to neutralize pathogens: the defenders, not the attackers."
+    },
+    "explication": "The term covers any microorganism capable of causing disease in its host — bacteria, viruses, fungi or parasites.\n\nSource: https://fr.wikipedia.org/wiki/Agent_pathog%C3%A8ne",
+    "astuce": "PATHOgen: from Greek pathos, disease, and -gen, “that produces”: what gives rise to disease."
+  },
+  {
+    "id": "d6730be6-2ded-4eff-a1ac-4112048e1af1",
+    "statut": "traduite",
+    "enonce": "What do you call the protective ends of chromosomes, which shorten with each cell division and are linked to the aging process?",
+    "reponse": "Telomeres",
+    "choix": ["Telomeres", "Centromeres", "Histones", "Nucleosomes"],
+    "notesParChoix": null,
+    "explication": "The discovery of the enzyme telomerase, able to rebuild these ends, earned three American researchers the 2009 Nobel Prize in Physiology or Medicine.\n\nSource: https://fr.wikipedia.org/wiki/T%C3%A9lom%C3%A8re",
+    "astuce": "TELOmere, from Greek telos, “end”: the chromosome's tip, like the aglet on a shoelace."
+  },
+  {
+    "id": "6115fc97-c03b-4195-a50f-979919266155",
+    "statut": "traduite",
+    "enonce": "What do you call organisms, such as plants, that can produce their own organic matter from mineral matter?",
+    "reponse": "Autotrophs",
+    "choix": ["Autotrophs", "Heterotrophs", "Saprophytes", "Decomposers"],
+    "notesParChoix": {
+      "Heterotrophs": "The reverse: animals and fungi have to take organic matter from their surroundings.",
+      "Saprophytes": "They feed on dead or decaying organic matter: they're heterotrophs.",
+      "Decomposers": "They break down dead organic matter and return its mineral elements to the environment: the reverse path."
+    },
+    "explication": "Conversely, heterotrophs (humans included) must get their organic matter by consuming other living organisms.\n\nSource: https://fr.wikipedia.org/wiki/Autotrophie",
+    "astuce": "AUTOtroph: autos, “self,” and trophê, “food”: it makes its food all by itself."
+  },
+  {
+    "id": "49225bb7-1a1b-4682-84b2-a92f3ccbc2e9",
+    "statut": "traduite",
+    "enonce": "What is the scientific study of fungi called?",
+    "reponse": "Mycology",
+    "choix": ["Mycology", "Botany", "Bacteriology", "Lichenology"],
+    "notesParChoix": {
+      "Botany": "The science of plants: it long included fungi, which now form a kingdom of their own, closer to animals.",
+      "Bacteriology": "The study of bacteria, microorganisms without a nucleus, quite distinct from fungi.",
+      "Lichenology": "The branch of mycology devoted to lichens, partnerships between a fungus and an alga or a cyanobacterium: it studies only some fungi."
+    },
+    "explication": "Long attached to botany, fungi actually form a kingdom of their own, genetically closer to animals than to plants.\n\nSource: https://fr.wikipedia.org/wiki/Mycologie",
+    "astuce": "MYCOlogy, like MYCOsis, a fungal infection: both come from Greek mukês, “fungus.”"
+  }
+]
