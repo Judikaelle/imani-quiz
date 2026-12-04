@@ -1,0 +1,896 @@
+[
+  {
+    "id": "980c896b-1931-4dc3-88a4-87aecda1e05c",
+    "statut": "traduite",
+    "enonce": "Abu Dhabi is the capital of which country?",
+    "reponse": "United Arab Emirates",
+    "choix": [
+      "United Arab Emirates",
+      "Kuwait",
+      "Oman",
+      "Qatar"
+    ],
+    "notesParChoix": null,
+    "explication": "Abu Dhabi is the capital of the United Arab Emirates, a federation born in December 1971 from six emirates, joined by a seventh, Ras al-Khaimah, in February 1972. Its emirate covers more than four-fifths of the territory and holds most of the oil: its ruler traditionally presides over the federation. Dubai, its neighbor, is the largest and best-known city, but Abu Dhabi is where the country is governed.\n\nSource: https://www.wikidata.org/wiki/Q878#inverse",
+    "astuce": "In 2017, the Louvre opened a museum in the EMIRATES, on an island in the capital: Louvre Abu Dhabi."
+  },
+  {
+    "id": "3495e8e3-e059-49c3-a4d4-20a0f31cb31f",
+    "statut": "traduite",
+    "enonce": "After birth, which blood vessel, unlike every other artery in the body, carries oxygen-poor blood?",
+    "reponse": "The pulmonary artery",
+    "choix": [
+      "The pulmonary artery",
+      "The aorta",
+      "The pulmonary vein",
+      "The carotid artery"
+    ],
+    "notesParChoix": {
+      "The aorta": "On the contrary, it carries oxygen-rich blood from the left ventricle to the whole body.",
+      "The pulmonary vein": "It is the one that carries oxygenated blood (from the lungs to the heart), the reverse of the pulmonary artery.",
+      "The carotid artery": "A typical artery carrying oxygenated blood to the head and brain."
+    },
+    "explication": "The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs to be oxygenated — the exception that shows “artery” refers to a direction of flow (away from the heart), not necessarily to oxygen content. Before birth, the fetus's umbilical arteries do the same: they carry oxygen-poor blood to the placenta.\n\nSource: https://fr.wikipedia.org/wiki/Artère_pulmonaire",
+    "astuce": "ARTERIES carry blood Away from the heart — A for Away — even oxygen-poor blood headed to the lungs."
+  },
+  {
+    "id": "e9fd4740-a9fe-44bb-9b45-0791c44f87ce",
+    "statut": "traduite",
+    "enonce": "What is the name of the final battle in Norse mythology, marking the destruction of the world and the death of many gods?",
+    "reponse": "Ragnarök",
+    "choix": [
+      "Ragnarök",
+      "Valhalla",
+      "Bifröst",
+      "Niflheim"
+    ],
+    "notesParChoix": null,
+    "explication": "For all its apocalyptic scale, the story also foresees a kind of rebirth of the world after the catastrophe, carried by the survivors.\n\nSource: https://fr.wikipedia.org/wiki/Ragnar%C3%B6k",
+    "astuce": "Ragnarök = ragna, “of the gods,” + rök, “fate”: the final fate of the gods."
+  },
+  {
+    "id": "968d22ab-f836-4a84-ab21-83b7052d8ddb",
+    "statut": "traduite",
+    "enonce": "What is the name of the painting technique, systematized in the 1880s, that places small dabs of pure color side by side instead of mixing them on the palette?",
+    "reponse": "Pointillism",
+    "choix": [
+      "Pointillism",
+      "Cubism",
+      "Fauvism",
+      "Sfumato"
+    ],
+    "notesParChoix": {
+      "Cubism": "A movement launched around 1907 by Picasso and Braque, breaking objects down into geometric shapes.",
+      "Fauvism": "An early-20th-century movement around Matisse that puts color before drawing, with no system of dots.",
+      "Sfumato": "Leonardo da Vinci's technique in the Mona Lisa: outlines softened by blended glazes, the opposite of separate dabs."
+    },
+    "explication": "Georges Seurat made it a system, and Paul Signac theorized it under the name divisionism. The painters relied on the viewer's eye to blend the colors itself from a distance.\n\nSource: https://fr.wikipedia.org/wiki/Pointillisme",
+    "astuce": "POINTS of pure color, placed side by side: that's POINTillism."
+  },
+  {
+    "id": "954a98c4-11a0-48db-b1de-45269d0a9c4c",
+    "statut": "traduite",
+    "enonce": "After nitrogen and oxygen, what is the third most abundant gas in dry air, at about 0.93% by volume?",
+    "reponse": "Argon",
+    "choix": [
+      "Argon",
+      "Carbon dioxide",
+      "Helium",
+      "Neon"
+    ],
+    "notesParChoix": {
+      "Carbon dioxide": "It makes up only about 0.04% of dry air, far less than argon.",
+      "Helium": "It is present in the atmosphere only in tiny trace amounts.",
+      "Neon": "It is present in the atmosphere only in tiny trace amounts."
+    },
+    "explication": "Dry air is made up of about 78.08% nitrogen, 20.95% oxygen and 0.93% argon, the third most abundant gas, far ahead of carbon dioxide (0.04%).\n\nSource: https://fr.wikipedia.org/wiki/Atmosph%C3%A8re_terrestre",
+    "astuce": "Dry air spells N, O, AR: nitrogen, oxygen, then ARgon."
+  },
+  {
+    "id": "91ec6b5a-4d93-4086-8e63-d7d805cefa54",
+    "statut": "traduite",
+    "enonce": "How many sides does a dodecagon have?",
+    "reponse": "12",
+    "choix": [
+      "12",
+      "10",
+      "14",
+      "20"
+    ],
+    "notesParChoix": null,
+    "explication": "The prefix “dodeca” comes from Greek and means twelve — it also appears in “dodecahedron,” a solid with twelve faces.\n\nSource: https://fr.wikipedia.org/wiki/Dodécagone",
+    "astuce": "DODECA is DUO + DECA, two and ten: 12 sides, not 10."
+  },
+  {
+    "id": "7d4122e9-6a1d-4f7d-b11b-395bcd66311a",
+    "statut": "traduite",
+    "enonce": "In the core of the Sun, what is the net result of the proton-proton chain, the series of fusions that produces its energy?",
+    "reponse": "Four hydrogen nuclei fusing into one helium nucleus",
+    "choix": [
+      "Four hydrogen nuclei fusing into one helium nucleus",
+      "Two helium nuclei fusing into one carbon nucleus",
+      "A helium and a hydrogen nucleus fusing into lithium",
+      "Two hydrogen nuclei fusing into a stable deuterium nucleus"
+    ],
+    "notesParChoix": {
+      "Two helium nuclei fusing into one carbon nucleus": "It takes three: that's the triple-alpha process, at work in more evolved stars, not in today's Sun.",
+      "A helium and a hydrogen nucleus fusing into lithium": "A reaction that does not match the main mechanism producing the Sun's energy.",
+      "Two hydrogen nuclei fusing into a stable deuterium nucleus": "The deuterium formed is only an intermediate step of the proton-proton chain, not its end product."
+    },
+    "explication": "After several steps, four hydrogen nuclei (protium) yield one helium-4 nucleus, slightly lighter than they are: the lost mass becomes the energy that makes the Sun shine.\n\nSource: https://fr.wikipedia.org/wiki/Fusion_nucléaire",
+    "astuce": "HELIUM is named after hēlios, the Sun: it's what the Sun forges from four hydrogens."
+  },
+  {
+    "id": "9e732702-3e3f-4cb2-b153-8536a36678a1",
+    "statut": "traduite",
+    "enonce": "How many colored stripes does the most common version of the rainbow pride flag have?",
+    "reponse": "Six",
+    "choix": [
+      "Six",
+      "Five",
+      "Seven",
+      "Eight"
+    ],
+    "notesParChoix": {
+      "Five": "Five stripes, light blue, pink and white: that's the trans flag, created by Monica Helms in 1999.",
+      "Seven": "Seven is the version that lost the pink, for lack of fabric, before the turquoise was removed in 1979.",
+      "Eight": "Eight is the original flag raised in San Francisco on June 25, 1978, with hot pink and turquoise."
+    },
+    "explication": "The flag Gilbert Baker raised in San Francisco on June 25, 1978, had eight, each with a meaning. Hot pink disappeared for lack of fabric in that color, then turquoise, to keep an even number of stripes to hang from the lampposts of Market Street: what remains is red, orange, yellow, green, blue and violet.\n\nSources: https://fr.wikipedia.org/wiki/Drapeau_arc-en-ciel_(LGBT) ; https://glbthistory.org/rainbow-flag",
+    "astuce": "One color fewer than Newton's rainbow: the flag has no indigo."
+  },
+  {
+    "id": "9a0d8f66-25c6-44e4-acfb-10364c8971b8",
+    "statut": "traduite",
+    "enonce": "What is the technical process of assembling and ordering the shots filmed to build a movie's final narrative?",
+    "reponse": "Film editing",
+    "choix": [
+      "Film editing",
+      "Sound mixing",
+      "Color grading",
+      "Location scouting"
+    ],
+    "notesParChoix": {
+      "Sound mixing": "A sound operation: the various audio sources are blended and balanced.",
+      "Color grading": "Adjusting the color and light of the image, done after editing.",
+      "Location scouting": "Searching for filming locations, in preproduction, before shooting."
+    },
+    "explication": "The Soviet director Sergei Eisenstein is one of the first major theorists of this art.\n\nSource: https://fr.wikipedia.org/wiki/Montage",
+    "astuce": "Editors were once called cutters: they literally cut the film strips and spliced the shots together."
+  },
+  {
+    "id": "0aefda68-c89b-42e5-a5ad-0996fd712178",
+    "statut": "traduite",
+    "enonce": "After nearly three years in early access, on what exact date was Baldur's Gate 3 (Larian Studios) released in version 1.0 on PC?",
+    "reponse": "August 3, 2023",
+    "choix": [
+      "August 3, 2023",
+      "August 31, 2023",
+      "September 6, 2023",
+      "December 8, 2023"
+    ],
+    "notesParChoix": {
+      "August 31, 2023": "The date first announced, before Larian moved the release forward.",
+      "September 6, 2023": "The release date of the PlayStation 5 version, not the PC version.",
+      "December 8, 2023": "The release date of the Xbox Series version, the last platform served."
+    },
+    "explication": "Baldur's Gate 3 came out in version 1.0 on PC on August 3, 2023, the release having been moved up from the initially announced date of August 31.\n\nSource: https://fr.wikipedia.org/wiki/Baldur%27s_Gate_III",
+    "astuce": "Baldur's Gate 3 came out on a 3rd, not a 31st: August 3, 2023."
+  },
+  {
+    "id": "dc09625b-cdad-432c-b971-6b897dff79d9",
+    "statut": "traduite",
+    "enonce": "Abuja is the capital of which country?",
+    "reponse": "Nigeria",
+    "choix": [
+      "Nigeria",
+      "Cameroon",
+      "Ghana",
+      "Niger"
+    ],
+    "notesParChoix": null,
+    "explication": "Abuja is the capital of Nigeria (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1033#inverse",
+    "astuce": "Abuja, built mid-country, replaced Lagos (too far south, too big) in 1991: Nigeria."
+  },
+  {
+    "id": "9d2522ac-b97b-4d7c-bda6-6b47616a4eca",
+    "statut": "traduite",
+    "enonce": "In humans, how many distinct layers make up the epidermis of the palms of the hands?",
+    "reponse": "5",
+    "choix": [
+      "5",
+      "4",
+      "3",
+      "7"
+    ],
+    "notesParChoix": {
+      "4": "That's the count for thin skin, which covers almost the whole body: the clear layer exists only in the thick skin of palms and soles.",
+      "3": "Too few: even thin skin has four.",
+      "7": "Too many: the thickest skin has only five."
+    },
+    "explication": "From deepest to most superficial: the basal layer (stratum germinativum), spiny (spinosum), granular (granulosum), clear (lucidum) and horny (corneum). The clear layer exists only in the thick skin of the palms and soles: elsewhere, the epidermis has only four.\n\nSource: https://fr.wikipedia.org/wiki/Épiderme_(anatomie)",
+    "astuce": "Five fingers on the hand, five layers in the epidermis of its palm."
+  },
+  {
+    "id": "61809987-4827-46ca-9079-6a1b96cdfc1e",
+    "statut": "traduite",
+    "enonce": "What is the name of the scene in the Egyptian judgment of the dead where the deceased's heart is weighed against the feather of the goddess Maat?",
+    "reponse": "Psychostasia",
+    "choix": [
+      "Psychostasia",
+      "Metempsychosis",
+      "The Opening of the Mouth",
+      "Mummification"
+    ],
+    "notesParChoix": {
+      "Metempsychosis": "The passage of a soul into another body after death, an idea championed notably by Pythagoras: no weighing involved.",
+      "The Opening of the Mouth": "A very real funerary rite, performed on the mummy so the deceased could eat and drink again in the afterlife.",
+      "Mummification": "The preservation of the body by embalmers before burial: care of the body, not a judgment."
+    },
+    "explication": "If the heart, found heavier than the feather, revealed a life full of wrongdoing, it was devoured by the goddess Ammit, condemning the deceased to a second, final death.\n\nSource: https://fr.wikipedia.org/wiki/Psychostasie",
+    "astuce": "Psyche (soul) + stasis (weighing): psychostasia weighs the soul against Maat's feather."
+  },
+  {
+    "id": "e73d5156-3de5-44d0-96b5-623c3ea62ee3",
+    "statut": "traduite",
+    "enonce": "What is the name for a note struck on a weak beat and held over the following strong beat, a device very common in jazz and funk?",
+    "reponse": "Syncopation",
+    "choix": [
+      "Syncopation",
+      "Cadence",
+      "Compound meter",
+      "Modulation"
+    ],
+    "notesParChoix": null,
+    "explication": "Perceived as a shift of the expected accent, syncopation comes into “conflict” with the meter: pile them up in a piece, and syncopations make listeners want to tap out the beat, with their head or foot.\n\nSource: https://fr.wikipedia.org/wiki/Syncope_(musique)",
+    "astuce": "Doctors call fainting syncope: SYNCOPATION makes the strong beat faint away under a held note."
+  },
+  {
+    "id": "9fb5d34a-d786-47ee-a861-09940a0662ee",
+    "statut": "traduite",
+    "enonce": "Along with Q, which other letter of the Latin alphabet appears in no chemical symbol on the periodic table?",
+    "reponse": "J",
+    "choix": [
+      "J",
+      "W",
+      "X",
+      "Z"
+    ],
+    "notesParChoix": {
+      "W": "The symbol for tungsten, taken from its German name, Wolfram.",
+      "X": "Found in Xe, xenon.",
+      "Z": "Found in Zn (zinc) and Zr (zirconium)."
+    },
+    "explication": "Q only ever appeared in a provisional symbol: Uuq, ununquadium, which became Fl, flerovium, in 2012.\n\nSource: https://sciencenotes.org/what-letter-is-not-on-the-periodic-table/",
+    "astuce": "Germans wrote iodine as J, for Jod: since it has been written I, J has left the table."
+  },
+  {
+    "id": "7f613adb-9b49-43c7-b54e-158de8cba367",
+    "statut": "traduite",
+    "enonce": "How many sides does a decagon have?",
+    "reponse": "10",
+    "choix": [
+      "10",
+      "8",
+      "12",
+      "9"
+    ],
+    "notesParChoix": {
+      "8": "Eight sides: that's the octagon.",
+      "12": "Twelve sides: that's the dodecagon.",
+      "9": "Nine sides: that's the enneagon."
+    },
+    "explication": "Besides its ten sides, a decagon has 35 diagonals, and the sum of its interior angles is 1,440°.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9cagone",
+    "astuce": "DECA means ten: DECAthlon, ten events; DECAgon, ten sides."
+  },
+  {
+    "id": "fc35d4ac-da84-4c8f-9b43-8e39237bfaee",
+    "statut": "traduite",
+    "enonce": "What do you call atomic nuclei that have the same number of nucleons but different atomic numbers?",
+    "reponse": "Isobars",
+    "choix": [
+      "Isobars",
+      "Isotopes",
+      "Isotones",
+      "Isomers"
+    ],
+    "notesParChoix": {
+      "Isotopes": "A neighboring term, but one that does not fit this definition.",
+      "Isotones": "These are nuclei with the same number of neutrons, not the same number of nucleons.",
+      "Isomers": "In nuclear physics, these are two energy states of the same nucleus."
+    },
+    "explication": "Potassium-40 and argon-40 are isobars: 40 nucleons each, but 19 protons for one and 18 for the other. In beta decay, the parent nucleus and the daughter nucleus are isobars.\n\nSource: https://fr.wikipedia.org/wiki/Isobare_(chimie)",
+    "astuce": "Isobar, from Greek isos (equal) and baros (weight): same weight, so same number of nucleons."
+  },
+  {
+    "id": "fda12bfe-c38b-4bb9-bfa3-ac7d7afe6ed5",
+    "statut": "traduite",
+    "enonce": "What was the name of Alexander the Great's horse?",
+    "reponse": "Bucephalus",
+    "choix": [
+      "Bucephalus",
+      "Incitatus",
+      "Marengo",
+      "Babieca"
+    ],
+    "notesParChoix": {
+      "Incitatus": "The horse of a Roman emperor, more than three centuries after Alexander.",
+      "Marengo": "A warhorse too, but from the early 19th century.",
+      "Babieca": "The steed that legend gives to an 11th-century Castilian knight."
+    },
+    "explication": "According to Plutarch, the young Alexander tamed him by turning him to face the sun: the horse was afraid of its own shadow. When the horse died, Alexander founded a city in its honor, Bucephala.\n\nSource: https://fr.wikipedia.org/wiki/Buc%C3%A9phale",
+    "astuce": "Bucephalus, from Greek bous (ox) and kephalē (head): a horse with an “ox head.”"
+  },
+  {
+    "id": "eaa46690-ba5a-4fdd-ac25-7742952435c9",
+    "statut": "traduite",
+    "enonce": "What is the small slate struck at the start of a take, showing the scene and take numbers to help sync sound and picture in editing?",
+    "reponse": "The clapperboard",
+    "choix": [
+      "The clapperboard",
+      "The storyboard",
+      "The boom pole",
+      "The call sheet"
+    ],
+    "notesParChoix": null,
+    "explication": "In the silent era, only the slate was used, to log the takes; the hinged clapstick, painted with chevrons, appeared only with sound film.\n\nSource: https://fr.wikipedia.org/wiki/Clap",
+    "astuce": "The CLAPperboard goes “clap!” as it snaps shut: its name sounds like its noise."
+  },
+  {
+    "id": "4c5588d5-27df-4498-b3a3-2e0ef008e95c",
+    "statut": "traduite",
+    "enonce": "As of June 30, 2026, how many copies have Mario Kart 8 (Wii U, 2014) and Mario Kart 8 Deluxe (Switch, 2017) sold combined?",
+    "reponse": "About 80 million",
+    "choix": [
+      "About 80 million",
+      "About 50 million",
+      "About 100 million",
+      "About 35 million"
+    ],
+    "notesParChoix": {
+      "About 50 million": "Underestimates the combined total of the two versions.",
+      "About 100 million": "Overestimates the actual combined total.",
+      "About 35 million": "Far below the actual combined total."
+    },
+    "explication": "Nintendo counts 71.53 million copies of Mario Kart 8 Deluxe and 8.46 million of Mario Kart 8 on Wii U, for 79.99 million: by far the best-selling Mario Kart, ahead of Mario Kart Wii (37.38 million).\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_jeux_vidéo_les_plus_vendus",
+    "astuce": "Mario Kart 8? Add a zero: nearly 80 million copies."
+  },
+  {
+    "id": "87d2fc9e-bb38-47b6-99aa-0fd282691916",
+    "statut": "traduite",
+    "enonce": "Accra is the capital of which country?",
+    "reponse": "Ghana",
+    "choix": [
+      "Ghana",
+      "Ivory Coast",
+      "Nigeria",
+      "Togo"
+    ],
+    "notesParChoix": null,
+    "explication": "Accra is the capital of Ghana (Africa).\n\nSource: https://www.wikidata.org/wiki/Q117#inverse",
+    "astuce": "Accra: Ghana, the first sub-Saharan African country to gain independence, in 1957."
+  },
+  {
+    "id": "d492c7b9-5b15-4e12-8200-003e57941823",
+    "statut": "traduite",
+    "enonce": "In humans, which sex chromosome triggers male development through the SRY gene it carries?",
+    "reponse": "The Y chromosome",
+    "choix": [
+      "The Y chromosome",
+      "The X chromosome",
+      "The Z chromosome",
+      "The W chromosome"
+    ],
+    "notesParChoix": {
+      "The X chromosome": "Present in both sexes (XX as well as XY): it is the absence of Y, not the number of X chromosomes, that steers toward female development.",
+      "The Z chromosome": "The ZW system determines sex in birds and some reptiles or insects, not in humans (XY system).",
+      "The W chromosome": "Specific to females in the ZW system of birds; humans follow the XY system."
+    },
+    "explication": "The SRY gene carried by the Y chromosome activates the SOX9 gene, which triggers the differentiation of the undifferentiated gonads into testes; in its absence, development proceeds by default toward the female sex.\n\nSource: https://fr.wikipedia.org/wiki/Chromosome_Y",
+    "astuce": "SRY stands for Sex-determining Region Y: the chromosome is written into the gene's name."
+  },
+  {
+    "id": "98f0143b-1885-4b31-a43e-f0e44f46ce96",
+    "statut": "traduite",
+    "enonce": "What is the name of the main triad of Hindu gods, associated with the creation, preservation and destruction of the universe?",
+    "reponse": "Trimurti",
+    "choix": [
+      "Trimurti",
+      "Samsara",
+      "Dharma",
+      "Atman"
+    ],
+    "notesParChoix": {
+      "Samsara": "The cycle of successive rebirths, not a triad of gods.",
+      "Dharma": "The set of norms, duties and laws of the world order, not a triad of gods.",
+      "Atman": "The Self, the life principle of each being, not a triad of gods."
+    },
+    "explication": "Brahma handles creation, Vishnu preservation and Shiva destruction. Though important in classical Hinduism, this concept is only one of many ways of conceiving the divine in this religion of many currents.\n\nSource: https://fr.wikipedia.org/wiki/Trimurti",
+    "astuce": "TRImurti, “three forms” in Sanskrit: TRI as in TRIad."
+  },
+  {
+    "id": "1a2686d3-65b3-494d-89bf-723e64efc21f",
+    "statut": "traduite",
+    "enonce": "How do you find the tonic of the relative minor scale from the tonic of a major scale?",
+    "reponse": "Go down a minor third",
+    "choix": [
+      "Go down a minor third",
+      "Go up a fifth",
+      "Keep the same tonic",
+      "Go down an octave"
+    ],
+    "notesParChoix": null,
+    "explication": "The tonic of the relative minor is the 6th degree of the major scale: a minor third below its tonic (or, equivalently, a major sixth above). C major and A minor thus share the same key signature and, in natural minor, exactly the same notes: only the tonic — and so the scale's “center of gravity” — differs.\n\nSource: https://fr.wikipedia.org/wiki/Tonalit%C3%A9_relative",
+    "astuce": "For the relative MINOR, a MINOR third down: from C, down to A."
+  },
+  {
+    "id": "3b8e95b0-1781-4d6c-9b48-eb1a78cc4535",
+    "statut": "traduite",
+    "enonce": "How many carbon atoms make up the ring of the benzene molecule, whose cyclic structure Kekulé proposed in 1865?",
+    "reponse": "6",
+    "choix": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "notesParChoix": {
+      "4": "A ring of 4 carbons would be cyclobutane, not benzene.",
+      "5": "A ring of 5 carbons would be cyclopentane, not benzene.",
+      "8": "A ring of 8 carbons would be cyclooctane, not benzene."
+    },
+    "explication": "Benzene (C6H6) is made of a ring of six carbon atoms, each bonded to one hydrogen atom, with delocalized bonds between the carbons.\n\nSource: https://fr.wikipedia.org/wiki/Benz%C3%A8ne",
+    "astuce": "Benzene, C6H6: six carbons in a hexagon, like a honeycomb cell."
+  },
+  {
+    "id": "b284eccd-8e1d-43fb-ac6f-6972d35e4832",
+    "statut": "traduite",
+    "enonce": "How many sides does a heptagon have?",
+    "reponse": "7",
+    "choix": [
+      "7",
+      "6",
+      "8",
+      "9"
+    ],
+    "notesParChoix": null,
+    "explication": "The British 20p and 50p coins are Reuleaux heptagons, with seven curved sides; the 20 euro cent coin, for its part, keeps a round outline, cut with seven notches set on a regular heptagon. The heptagon is also the first regular polygon that cannot be constructed with a straightedge and compass.\n\nSource: https://fr.wikipedia.org/wiki/Heptagone",
+    "astuce": "HEPTAgon like HEPTAthlon: hepta is seven in Greek — seven sides, seven events."
+  },
+  {
+    "id": "a6e25179-c74d-48cc-af5c-ab9149fb55ba",
+    "statut": "traduite",
+    "enonce": "What is the effect, predicted by general relativity, by which a very massive celestial object bends the light of a more distant source enough to distort or multiply its images?",
+    "reponse": "Gravitational lensing",
+    "choix": [
+      "Gravitational lensing",
+      "Redshift",
+      "Tidal effect",
+      "Precession"
+    ],
+    "notesParChoix": {
+      "Redshift": "A stretching of light's wavelength; general relativity predicts a gravitational form of it (the Einstein shift), but it changes the wavelength, not the path.",
+      "Tidal effect": "A force that deforms one body under another's pull and causes the tides: it stretches matter, it does not bend light.",
+      "Precession": "The slow swiveling of an axis or an orbit: the advance of Mercury's perihelion, explained by Einstein in 1915, is one case, unrelated to light."
+    },
+    "explication": "The first gravitational mirage was not observed until 1979: two images of the same quasar, Q0957+561. When the alignment is perfect, the image of the distant source takes the shape of a ring, the Einstein ring.\n\nSource: https://fr.wikipedia.org/wiki/Lentille_gravitationnelle",
+    "astuce": "A huge mass plays magnifying glass: it bends light like a glass LENS."
+  },
+  {
+    "id": "c87b6f72-41d8-4cb1-9441-69a41d90d026",
+    "statut": "traduite",
+    "enonce": "In which city did the Stonewall riots, the starting point of the modern pride movement, break out in June 1969?",
+    "reponse": "New York",
+    "choix": [
+      "New York",
+      "San Francisco",
+      "Los Angeles",
+      "Chicago"
+    ],
+    "notesParChoix": {
+      "San Francisco": "San Francisco is where Gilbert Baker raised the first rainbow flag, on June 25, 1978.",
+      "Los Angeles": "Los Angeles marched on June 28, 1970, for the first anniversary of a riot born in New York.",
+      "Chicago": "About 150 people marched there on June 27, 1970, for the anniversary of the New York riot."
+    },
+    "explication": "In the early hours of June 28, 1969, a police raid on the Stonewall Inn, a bar in Greenwich Village, turned into a riot, and the uprising lasted several nights. A year later, at the end of June 1970, marches were held for the anniversary in New York, Los Angeles, Chicago and San Francisco: that is why pride events often take place in June.\n\nSources: https://fr.wikipedia.org/wiki/Émeutes_de_Stonewall ; https://www.nps.gov/articles/stonewall-national-monument-rising-for-equality.htm",
+    "astuce": "Greenwich Village, Manhattan's “village”: pride was born in New York."
+  },
+  {
+    "id": "a98eab6d-c9a3-44ba-bf5d-e88914950392",
+    "statut": "traduite",
+    "enonce": "What is the series of drawings that shows, shot by shot, how a film is meant to unfold, before shooting even begins?",
+    "reponse": "The storyboard",
+    "choix": [
+      "The storyboard",
+      "The clapperboard",
+      "The screenplay",
+      "The shot list"
+    ],
+    "notesParChoix": {
+      "The clapperboard": "A hinged slate shown to the camera at every take, to identify the shot and sync picture and sound.",
+      "The screenplay": "The text of the film, scenes and dialogue: words, not drawings.",
+      "The shot list": "It also describes the film shot by shot, but in writing: framing, focal length, camera moves."
+    },
+    "explication": "Disney studios did much to popularize this tool from the 1930s on for their animated films.\n\nSource: https://fr.wikipedia.org/wiki/Storyboard",
+    "astuce": "STORY + BOARD: the whole story, pinned up shot by shot on a board."
+  },
+  {
+    "id": "6541d357-e79a-4c43-8e6f-1ce4318ee86c",
+    "statut": "traduite",
+    "enonce": "In Japan, the video game crash of 1983 is named after an American manufacturer: which one?",
+    "reponse": "Atari",
+    "choix": [
+      "Atari",
+      "Coleco",
+      "Mattel",
+      "Magnavox"
+    ],
+    "notesParChoix": {
+      "Coleco": "Maker of the ColecoVision, the Atari 2600's rival in the early 1980s.",
+      "Mattel": "Maker of the Intellivision; it sold off its entire video game division after the crash.",
+      "Magnavox": "The brand of the Odyssey² console; its owner, North American Philips, left video games after the crash."
+    },
+    "explication": "Atari, then the world leader, suffered abysmal losses; the crisis, born of a market saturated with mediocre games, paved the way for the dominance of Japanese manufacturers.\n\nSource: https://fr.wikipedia.org/wiki/Krach_du_jeu_vid%C3%A9o_de_1983",
+    "astuce": "ATARI comes from a term in the Japanese game of Go, and in Japan the crash bears its name."
+  },
+  {
+    "id": "ec9b5e9e-c58e-49c4-bf72-f12f0c581411",
+    "statut": "traduite",
+    "enonce": "Addis Ababa is the capital of which country?",
+    "reponse": "Ethiopia",
+    "choix": [
+      "Ethiopia",
+      "Kenya",
+      "Somalia",
+      "Eritrea"
+    ],
+    "notesParChoix": null,
+    "explication": "Addis Ababa is the capital of Ethiopia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q115#inverse",
+    "astuce": "Addis Ababa, “the new flower”: Ethiopia, and the seat of the African Union."
+  },
+  {
+    "id": "f932b9e4-4af2-4ef5-808b-7028009eb5b7",
+    "statut": "traduite",
+    "enonce": "In bees, how is an individual's sex usually determined?",
+    "reponse": "Males from unfertilized eggs, females from fertilized ones",
+    "choix": [
+      "Males from unfertilized eggs, females from fertilized ones",
+      "Females from unfertilized eggs, males from fertilized ones",
+      "Only by egg incubation temperature, as in some reptiles",
+      "By a pair of XY sex chromosomes, as in humans"
+    ],
+    "notesParChoix": {
+      "Females from unfertilized eggs, males from fertilized ones": "The exact reverse of how bees actually reproduce.",
+      "Only by egg incubation temperature, as in some reptiles": "That's the mechanism of some reptiles (turtles, crocodiles), not that of bees, which relies on fertilization.",
+      "By a pair of XY sex chromosomes, as in humans": "Bees have no XY chromosomes; their system relies on the number of chromosome sets."
+    },
+    "explication": "Hymenoptera (bees, ants, wasps) have a sex-determination system called haplodiploidy: females (diploid) hatch from fertilized eggs, males (haploid, fatherless) from unfertilized eggs that the queen chooses not to fertilize.\n\nSource: https://fr.wikipedia.org/wiki/Système_de_détermination_sexuelle_haplodiploïde",
+    "astuce": "A drone has no father, but it does have a grandfather: it hatches from an unfertilized egg."
+  },
+  {
+    "id": "a54f5c95-4cf8-4997-9df7-0e296b474d26",
+    "statut": "traduite",
+    "enonce": "What are the women in a trance called who, along with the satyrs, make up Dionysus's retinue?",
+    "reponse": "The Maenads",
+    "choix": [
+      "The Maenads",
+      "The Muses",
+      "The Erinyes",
+      "The Sirens"
+    ],
+    "notesParChoix": {
+      "The Muses": "The nine daughters of Zeus and Mnemosyne, who preside over the arts.",
+      "The Erinyes": "Avenging deities, the Romans' Furies, who pursue criminals.",
+      "The Sirens": "Half-woman, half-bird sea creatures whose bewitching song lured sailors to their doom."
+    },
+    "explication": "Crowned with ivy and armed with the thyrsus, they are also called Bacchae, or Bacchantes: The Bacchae is the title of Euripides' tragedy describing their rites.\n\nSource: https://fr.wikipedia.org/wiki/Ménades",
+    "astuce": "MAENAD and MANIA come from the same Greek verb, mainomai: to rave."
+  },
+  {
+    "id": "1e78ad0e-bd5e-4397-82ca-6804be088c2d",
+    "statut": "traduite",
+    "enonce": "Where does the word “refrain” (the repeated part of a song) come from?",
+    "reponse": "From Latin refringere, “to break, shatter”",
+    "choix": [
+      "From Latin refringere, “to break, shatter”",
+      "From Latin refrenare, “to hold back, curb”",
+      "From Italian ritornare, “to come back”",
+      "From Greek rhythmos, “measure”"
+    ],
+    "notesParChoix": null,
+    "explication": "“Refrain” comes from the Old French refraindre, “to break,” from Latin refringere, “to break, shatter”: coming back at regular intervals, the refrain in a way breaks up the flow of the song.\n\nSource: https://www.cnrtl.fr/etymologie/refrain",
+    "astuce": "Refrain and refraction share Latin refringere, “to break”: a refrain breaks a song as water a ray."
+  },
+  {
+    "id": "e92dbb08-1f92-4fe6-b93b-ea40b3ec2c8b",
+    "statut": "traduite",
+    "enonce": "How many valence electrons do atoms such as carbon, nitrogen or oxygen tend to gather when forming chemical bonds?",
+    "reponse": "8",
+    "choix": [
+      "8",
+      "2",
+      "6",
+      "18"
+    ],
+    "notesParChoix": {
+      "2": "That's the count for hydrogen, for which two electrons are enough: the duet rule.",
+      "6": "That's the number of valence electrons of an isolated oxygen atom; it completes its count by forming two bonds.",
+      "18": "That's the 18-electron rule, which applies to transition metals."
+    },
+    "explication": "This is the octet rule: by sharing or exchanging electrons, these atoms fill their outer shell up to eight. In carbon dioxide, each atom thus counts eight, with the shared electrons counting for both atoms.\n\nSource: https://fr.wikipedia.org/wiki/R%C3%A8gle_de_l%27octet",
+    "astuce": "The OCTet rule: octo is Latin for eight, as in OCTagon."
+  },
+  {
+    "id": "5613ab29-ddda-4a51-8fe1-8da1182d179d",
+    "statut": "traduite",
+    "enonce": "How many faces does a cube have?",
+    "reponse": "6",
+    "choix": [
+      "6",
+      "8",
+      "12",
+      "4"
+    ],
+    "notesParChoix": {
+      "8": "That's the cube's number of vertices.",
+      "12": "That's the number of its edges.",
+      "4": "That's the number of faces of the regular tetrahedron, the Platonic solid with the fewest."
+    },
+    "explication": "A cube also has 8 vertices and 12 edges. It is one of the five Platonic solids, the only convex polyhedra whose faces are identical regular polygons and where every vertex joins the same number of faces.\n\nSource: https://fr.wikipedia.org/wiki/Cube",
+    "astuce": "“Cube” comes from Greek kubos, “die”: like a gaming die, it has 6 faces."
+  },
+  {
+    "id": "d3ee4497-3d60-4ce6-a4dc-390839724f4a",
+    "statut": "traduite",
+    "enonce": "What is the explosion of a massive star at the end of its life called?",
+    "reponse": "A supernova",
+    "choix": [
+      "A supernova",
+      "A nova",
+      "A black hole",
+      "A nebula"
+    ],
+    "notesParChoix": null,
+    "explication": "This explosion, among the most luminous events in the universe, can shine for a few weeks as brightly as an entire galaxy, and scatters into space the heavy elements that will form new planets.\n\nSource: https://fr.wikipedia.org/wiki/Supernova",
+    "astuce": "SUPERnova: far more violent than a mere nova, hence the “super” that astronomers added to it."
+  },
+  {
+    "id": "cb73fc0b-561c-4e51-8ee0-7c45446d6d10",
+    "statut": "traduite",
+    "enonce": "What was the origin of the dynasty of Cleopatra VII, which ruled Egypt from 305 BC?",
+    "reponse": "Macedonian",
+    "choix": [
+      "Macedonian",
+      "Egyptian",
+      "Nubian",
+      "Libyan"
+    ],
+    "notesParChoix": {
+      "Egyptian": "The trap: these kings governed in Greek, and Cleopatra is the first of the line known to have learned Egyptian.",
+      "Nubian": "The Nubian pharaohs, from the kingdom of Napata, form the 25th Dynasty, from 743 to 656 BC.",
+      "Libyan": "The 22nd Dynasty, founded around 943 BC by Shoshenq I, was of Libyan origin."
+    },
+    "explication": "It was founded by Ptolemy I, one of Alexander the Great's generals, who seized Egypt on the conqueror's death; every king of the line then bore his name.\n\nSource: https://fr.wikipedia.org/wiki/Cl%C3%A9op%C3%A2tre_VII",
+    "astuce": "Cleopatra, “glory of the father,” is a GREEK name: her dynasty came from Macedonia, not Egypt."
+  },
+  {
+    "id": "0a0069f7-2508-42e0-8bef-3d3a44ffdffe",
+    "statut": "traduite",
+    "enonce": "What is the technique of filming actors in front of a solid-colored background (often green) so it can be digitally replaced with another setting in postproduction?",
+    "reponse": "Chroma keying",
+    "choix": [
+      "Chroma keying",
+      "Rotoscoping",
+      "Matte painting",
+      "3D rendering"
+    ],
+    "notesParChoix": {
+      "Rotoscoping": "A technique of redrawing live-action characters frame by frame, for an animated film for example: it needs no solid-colored background.",
+      "Matte painting": "A painting or digital image depicting a setting, used as the background of a scene.",
+      "3D rendering": "The final computation of a computer-generated image from a 3D model, a step separate from the shoot."
+    },
+    "explication": "Chroma keying means filming in front of a solid green or blue background, a color then detected and digitally replaced with another setting during compositing in postproduction.\n\nSource: https://fr.wikipedia.org/wiki/Incrustation",
+    "astuce": "In front of a green screen, the weather presenter gets KEYED onto the map: that's chroma KEYING."
+  },
+  {
+    "id": "1750d42c-6fbe-42bc-a4a8-5f3abcfb1f06",
+    "statut": "traduite",
+    "enonce": "How many copies of Terraria (2011) had been sold by May 2026, for the game's fifteenth anniversary?",
+    "reponse": "About 70 million",
+    "choix": [
+      "About 70 million",
+      "About 30 million",
+      "About 100 million",
+      "About 45 million"
+    ],
+    "notesParChoix": {
+      "About 30 million": "The milestone Re-Logic announced at the end of March 2020: sales have more than doubled since.",
+      "About 100 million": "An overestimate: the game stood at 70 million in May 2026.",
+      "About 45 million": "The ballpark figure of spring 2022 (44.5 million in April), far exceeded since."
+    },
+    "explication": "For the game's fifteenth anniversary, in May 2026, Re-Logic announced 70 million copies sold across all platforms: one of the best-selling indie games in history.\n\nSource: https://en.wikipedia.org/wiki/Terraria",
+    "astuce": "70 million copies: roughly one for every person in the United Kingdom."
+  },
+  {
+    "id": "293b3062-deeb-4c4d-b60f-cbb80a68ad28",
+    "statut": "traduite",
+    "enonce": "Algiers is the capital of which country?",
+    "reponse": "Algeria",
+    "choix": [
+      "Algeria",
+      "Libya",
+      "Morocco",
+      "Tunisia"
+    ],
+    "notesParChoix": null,
+    "explication": "Algiers is the capital of Algeria (Africa).\n\nSource: https://www.wikidata.org/wiki/Q262#inverse",
+    "astuce": "Algiers, Arabic al-Jazā'ir, “the islands,” for the islets off its bay, gave Algeria its name."
+  },
+  {
+    "id": "6abce53d-de3c-464c-9b95-9d8430c8fd32",
+    "statut": "traduite",
+    "enonce": "In eukaryotes, in which cell compartment does the Krebs cycle take place?",
+    "reponse": "In the mitochondrion",
+    "choix": [
+      "In the mitochondrion",
+      "In the cytoplasm",
+      "In the nucleus",
+      "In the Golgi apparatus"
+    ],
+    "notesParChoix": {
+      "In the cytoplasm": "That's where the Krebs cycle takes place in prokaryotes (which lack mitochondria), not in eukaryotes.",
+      "In the nucleus": "The nucleus houses DNA and transcription, not the reactions of the Krebs cycle.",
+      "In the Golgi apparatus": "This organelle sorts and modifies proteins; it has nothing to do with cellular respiration."
+    },
+    "explication": "The Krebs cycle takes place in the mitochondrial matrix in eukaryotes (as opposed to the cytoplasm in prokaryotes, which lack mitochondria).\n\nSource: https://fr.wikipedia.org/wiki/Cycle_de_Krebs",
+    "astuce": "The Krebs cycle turns in the cell's “powerhouse”: the mitochondrion."
+  },
+  {
+    "id": "ad34c4c9-f9a4-4565-932b-e8be07b510da",
+    "statut": "traduite",
+    "enonce": "What are the three female figures of Norse mythology who weave the fate of gods and humans at the foot of the world tree?",
+    "reponse": "The Norns",
+    "choix": [
+      "The Norns",
+      "The Valkyries",
+      "The Dísir",
+      "The Fylgjur"
+    ],
+    "notesParChoix": {
+      "The Valkyries": "Deities in Odin's service who dealt out death among warriors and led the souls of heroes to Valhalla.",
+      "The Dísir": "Female deities comparable to the Norns, but associated with death and downfall; little is known about them.",
+      "The Fylgjur": "Guardian spirits: each fylgja is a double that follows a person, or even a clan."
+    },
+    "explication": "Urd, Verdandi and Skuld — usually associated with the past, the present and the future — together fix the fate of every living being, gods included.\n\nSource: https://fr.wikipedia.org/wiki/Nornes",
+    "astuce": "The NORns are the Fates of the NORth."
+  },
+  {
+    "id": "a310b3c4-564a-410c-a489-5894c3f39e1b",
+    "statut": "traduite",
+    "enonce": "When building a major scale, between which successive degrees is there always a half step (rather than a whole step)?",
+    "reponse": "Between degrees 3-4 and 7-8",
+    "choix": [
+      "Between degrees 3-4 and 7-8",
+      "Between degrees 1-2 and 5-6",
+      "Between degrees 2-3 and 6-7",
+      "Between all degrees, evenly"
+    ],
+    "notesParChoix": {
+      "Between degrees 1-2 and 5-6": "Two whole steps in major: C-D and G-A in C major.",
+      "Between degrees 2-3 and 6-7": "Two more whole steps (D-E, A-B in C major): the half step comes right after each.",
+      "Between all degrees, evenly": "A series of equal half steps is the chromatic scale, not the major scale."
+    },
+    "explication": "The pattern of a major scale is always: whole, whole, half, whole, whole, whole, half — whatever the starting note.\n\nSource: https://fr.wikipedia.org/wiki/Mode_majeur",
+    "astuce": "On the piano, C major has no black key between E-F or B-C: degrees 3-4 and 7-8."
+  },
+  {
+    "id": "af00af00-3e55-4e20-822c-b510846eee92",
+    "statut": "traduite",
+    "enonce": "How many covalent chemical bonds does a carbon atom typically form with other atoms?",
+    "reponse": "4",
+    "choix": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "notesParChoix": null,
+    "explication": "This tetravalence, combined with its ability to form long chains, explains why carbon is the basis of all organic chemistry and of life.\n\nSource: https://fr.wikipedia.org/wiki/Carbone",
+    "astuce": "Think of methane, CH4: a single carbon holds four hydrogens, one per bond."
+  },
+  {
+    "id": "97d9abd0-5786-426b-8143-542f609cabf4",
+    "statut": "traduite",
+    "enonce": "How many faces does an icosahedron, one of the five Platonic solids, have?",
+    "reponse": "20",
+    "choix": [
+      "20",
+      "12",
+      "8",
+      "30"
+    ],
+    "notesParChoix": {
+      "12": "The icosahedron's number of vertices, and the dodecahedron's number of faces.",
+      "8": "The number of faces of the octahedron, another Platonic solid.",
+      "30": "The icosahedron's number of edges."
+    },
+    "explication": "All its faces are identical equilateral triangles — this solid is notably used as the shape of the twenty-sided die in some role-playing games.\n\nSource: https://fr.wikipedia.org/wiki/Icosa%C3%A8dre",
+    "astuce": "ICOSA- means “twenty” in Greek, and -hedron “face”: the icosahedron has twenty faces."
+  },
+  {
+    "id": "abe1577e-0ca3-484e-98d9-e4d287d43b09",
+    "statut": "traduite",
+    "enonce": "What is the ideal object whose electromagnetic radiation depends only on its temperature, and whose study upended physics around 1900?",
+    "reponse": "The black body",
+    "choix": [
+      "The black body",
+      "The gray body",
+      "The white body",
+      "The transparent body"
+    ],
+    "notesParChoix": {
+      "The gray body": "A theoretical object that absorbs the same fraction of radiation at every wavelength, without absorbing all of it.",
+      "The white body": "A name sometimes given to the gray body that absorbs almost nothing: the opposite of the black body.",
+      "The transparent body": "It lets radiation pass through instead of absorbing it, the opposite of the black body."
+    },
+    "explication": "Classical physics' inability to explain its emission spectrum led Max Planck to introduce, on December 14, 1900, the idea of energy exchanged in quanta.\n\nSource: https://fr.wikipedia.org/wiki/Corps_noir",
+    "astuce": "BLACK body: it absorbs all the light it receives and sends none back, hence its name."
+  },
+  {
+    "id": "ab3ed292-4777-47b8-8d74-3e952ec61540",
+    "statut": "traduite",
+    "enonce": "In 1358, during the Hundred Years' War and while King John II was a captive of the English, what name was given to the peasant revolt that set northern France ablaze?",
+    "reponse": "The Jacquerie",
+    "choix": [
+      "The Jacquerie",
+      "The Fronde",
+      "The Praguerie",
+      "The Bonnets Rouges revolt"
+    ],
+    "notesParChoix": {
+      "The Fronde": "A revolt of the nobility and the Parlement against royal power, in the 17th century, under the child Louis XIV.",
+      "The Praguerie": "A revolt of great lords against Charles VII, in 1440, much later.",
+      "The Bonnets Rouges revolt": "An anti-tax revolt in Brittany in 1675, during the reign of Louis XIV."
+    },
+    "explication": "In 1358, after the capture of King John II the Good at Poitiers, the peasants of the Beauvaisis rose up against the nobility; the revolt, known as the Jacquerie, was crushed by June, at Mello and at Meaux.\n\nSource: https://fr.wikipedia.org/wiki/Grande_Jacquerie",
+    "astuce": "Nobles nicknamed the peasant “Jacques”: the peasants' revolt of 1358 became the JACQUERIE."
+  },
+  {
+    "id": "2d46813e-4864-4047-b029-7b82966aeb21",
+    "statut": "traduite",
+    "enonce": "What is the technique of re-creating in the studio, after filming, the everyday sounds (footsteps, rustling, impacts) that accompany a film's images?",
+    "reponse": "Foley",
+    "choix": [
+      "Foley",
+      "Dubbing",
+      "Sound mixing",
+      "Color grading"
+    ],
+    "notesParChoix": {
+      "Dubbing": "Replacing the dialogue with a version in another language, not re-creating sounds.",
+      "Sound mixing": "The final balancing of the various sound tracks (dialogue, music, sound effects) against one another.",
+      "Color grading": "Correcting and harmonizing the colors of the image, a visual postproduction step."
+    },
+    "explication": "Foley (named after Jack Foley, who systematized the method in Hollywood) means re-creating in the studio the sounds tied to the image, often more effective on screen than those recorded during the shoot.\n\nSource: https://fr.wikipedia.org/wiki/Bruitage",
+    "astuce": "FOLey artists FOLlow the picture step by step, shoes on and props in hand."
+  },
+  {
+    "id": "0028d695-6238-48ab-937d-1cfe2db106cc",
+    "statut": "traduite",
+    "enonce": "What is the organized, competitive practice of video gaming, pitting professional players or teams against each other in tournaments with prize pools sometimes worth millions?",
+    "reponse": "Esports",
+    "choix": [
+      "Esports",
+      "Retro gaming",
+      "Let's Play",
+      "Gamification"
+    ],
+    "notesParChoix": {
+      "Retro gaming": "The practice of playing old video games, or collecting them.",
+      "Let's Play": "A video of a game session with commentary by the person playing, focused on their experience of the game.",
+      "Gamification": "Applying game mechanics to other fields, such as work."
+    },
+    "explication": "Some countries, such as South Korea, have long recognized certain professional players on the same footing as traditional athletes.\n\nSource: https://fr.wikipedia.org/wiki/Sport_%C3%A9lectronique",
+    "astuce": "ESPORTS are Electronic SPORTS: tournaments and pros, but on a screen."
+  }
+]
