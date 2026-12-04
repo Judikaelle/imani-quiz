@@ -122,7 +122,7 @@
     ],
     "notesParChoix": null,
     "explication": "It has 12 pentagonal faces — dodeca means “twelve” in Greek —, 20 vertices and 30 edges. The tetrahedron, octahedron and icosahedron, by contrast, have only triangular faces. In the Timaeus, Plato associates the other four solids with the elements and says of the dodecahedron that the god used it for the whole universe.\n\nSource: https://fr.wikipedia.org/wiki/Solide_de_Platon",
-    "astuce": null
+    "astuce": "Count the pentagons on a soccer ball: twelve, as many as a dodecahedron's faces."
   },
   {
     "id": "6bc9cede-7d92-4a52-bdd5-6655a923eb51",
@@ -233,7 +233,7 @@
     ],
     "notesParChoix": null,
     "explication": "Born in Saint Petersburg but settled in Germany from childhood, Cantor saw his work, controversial at the time, rejected by some of his contemporaries such as Kronecker; yet today it counts among the foundations of modern mathematics. Hilbert came to his defense: “No one shall expel us from the Paradise that Cantor has created.”\n\nSource: https://fr.wikipedia.org/wiki/Georg_Cantor",
-    "astuce": null
+    "astuce": "Infinities are counted in alephs, the Hebrew letter Cantor picked for them."
   },
   {
     "id": "0e44cb0e-5161-4530-8f52-c1719717ae5a",
@@ -286,7 +286,7 @@
       "Alan Turing": "A British mathematician of a later generation, with no connection to this 1940 essay."
     },
     "explication": "In it, Hardy contrasts “pure” mathematics, which he considers aesthetically superior, with applied mathematics; he regarded his discovery of Ramanujan as his greatest contribution to mathematics.\n\nSource: https://fr.wikipedia.org/wiki/Godfrey_Harold_Hardy",
-    "astuce": null
+    "astuce": "Proud that the math was useless, Hardy still gave a name to a genetics law: Hardy-Weinberg."
   },
   {
     "id": "cf6988ff-0943-4fbe-9ad4-a542fe225f74",
@@ -396,7 +396,7 @@
       "Girard Desargues": "A 17th-century geometer and architect from Lyon, unconnected to this optical principle."
     },
     "explication": "This “Fermat's principle” allowed him to derive the law of refraction of light, in a 1662 memoir, the “Synthèse pour les réfractions.”\n\nSource: https://fr.wikipedia.org/wiki/Pierre_de_Fermat",
-    "astuce": null
+    "astuce": "Least ACTION is Maupertuis; least TIME is Fermat, a century earlier."
   },
   {
     "id": "e22658de-6d21-4e42-8330-ab03d110cf6f",
@@ -483,7 +483,7 @@
     ],
     "notesParChoix": null,
     "explication": "The theorem states that the square of the hypotenuse equals the sum of the squares of the other two sides — although it bears Pythagoras's name, the relationship was already known to the Babylonians more than a thousand years earlier.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Pythagore",
-    "astuce": null
+    "astuce": "Thales for parallels, Pythagoras for the right angle and its squares."
   },
   {
     "id": "5384dfe0-1f4c-4d8d-b506-3cfe28fe7513",
@@ -502,7 +502,7 @@
       "Madhava": "Madhava of Sangamagrama (1350-1425), founder of the Kerala school, known for his infinite series, including one for π: more than seven centuries after Brahmagupta."
     },
     "explication": "In his treatise of 628, he notably defines the rules of addition and subtraction involving zero and negative numbers.\n\nSource: https://fr.wikipedia.org/wiki/Brahmagupta",
-    "astuce": null
+    "astuce": "Brahmagupta even set 0 ÷ 0 = 0: a wrong rule, but zero had become a number."
   },
   {
     "id": "e85cb941-5189-4ac9-aff4-748932f22a46",
@@ -540,7 +540,7 @@
       "Rafael Bombelli": "A later Italian mathematician, known for his work on complex numbers applied to cubic equations."
     },
     "explication": "Gerolamo Cardano (Jérôme Cardan in French) had the method from Niccolò Tartaglia, who had entrusted it to him in 1539 in exchange for an oath never to publish it. Having learned that Scipione del Ferro had found it before Tartaglia, he considered himself released from his promise and published it; a bitter dispute with Tartaglia followed.\n\nSource: https://fr.wikipedia.org/wiki/Jérôme_Cardan",
-    "astuce": "Cardano's formula bears the name of who published it, not of who found it: Gerolamo Cardano."
+    "astuce": "Cardano's formula is named for the one who published it, not for the one who found it."
   },
   {
     "id": "fcabaaff-a74b-4ab2-9336-5a6e1961dba0",
@@ -589,7 +589,7 @@
       "Laurent Schwartz": "French mathematician known for the theory of distributions, unconnected to this refused prize."
     },
     "explication": "Grothendieck considered his professor's salary quite sufficient, denounced the declining ethical standards of the scientific community and objected that the prize rewarded work 25 years old; he had distanced himself from the scientific world as early as 1970.\n\nSource: https://fr.wikipedia.org/wiki/Alexandre_Grothendieck",
-    "astuce": null
+    "astuce": "Grothendieck shared that 1988 Crafoord with former student Deligne, who accepted it."
   },
   {
     "id": "1db6d8bc-5c16-4a7a-af8d-83202226e87d",
@@ -608,7 +608,7 @@
       "Cantor's aleph-null": "An infinite cardinal, whereas Graham's number remains a finite integer, however immense."
     },
     "explication": "This number is so gigantic that even writing it in ordinary exponential notation would be impossible within the observable universe; Knuth's up-arrow notation nonetheless makes it possible to define it precisely in a finite number of steps, 64 in all.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Graham",
-    "astuce": null
+    "astuce": "Graham's number is known to end in 7, but nobody knows its first digit."
   },
   {
     "id": "942cb523-d8fb-4411-a644-fcb1a6f09ab0",
@@ -627,7 +627,7 @@
       "Hilbert's paradox of the Grand Hotel": "Illustrates the counterintuitive properties of countably infinite sets, with no geometric cutting."
     },
     "explication": "This result is only possible by using non-measurable pieces (with no definable volume), a surprising but logically valid consequence of the axiom of choice.\n\nSource: https://fr.wikipedia.org/wiki/Paradoxe_de_Banach-Tarski",
-    "astuce": "Joke: an anagram of “Banach-Tarski” would be “Banach-Tarski Banach-Tarski,” doubled like the ball."
+    "astuce": "Old math joke: an anagram of 'Banach-Tarski' is 'Banach-Tarski Banach-Tarski'."
   },
   {
     "id": "11b64084-198b-4414-89dd-bd1fe7edd36e",
@@ -733,7 +733,7 @@
       "Abel's theorem": "This theorem concerns the radial convergence of power series at the boundary of their disk of convergence."
     },
     "explication": "The original case, due to Weierstrass in 1885, shows that every continuous function on a closed interval [a, b] is a uniform limit of polynomials; Marshall Stone extended it to continuous functions on a compact space.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Stone-Weierstrass",
-    "astuce": null
+    "astuce": "Weierstrass, maker of a continuous nowhere-differentiable function, tamed them with polynomials."
   },
   {
     "id": "74b900a2-7039-4807-86d3-bb952e0597b1",
@@ -752,7 +752,7 @@
       "The basis extension theorem": "Concerns extending a linearly independent set to a basis, a different subject."
     },
     "explication": "Named after Arthur Cayley and William Rowan Hamilton, this theorem is used in particular to compute the inverse or powers of a matrix.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Cayley-Hamilton",
-    "astuce": null
+    "astuce": "Cayley checked it for 2×2 and 3×3, then judged a general proof unnecessary."
   },
   {
     "id": "dccecad8-d31b-4d64-9876-cdd9ec7a58a1",
@@ -790,7 +790,7 @@
       "Abel's theorem": "This theorem concerns the radial convergence of power series at the boundary of their disk of convergence."
     },
     "explication": "Its proof relies on Cauchy's inequalities; in particular, it gives an elegant new proof of the fundamental theorem of algebra.\n\nSource: https://fr.wikipedia.org/wiki/Fonction_entière",
-    "astuce": "LiouVILLE, as in Louisville: a bounded entire function never leaves town, so it stays constant."
+    "astuce": "Liouville's theorem gives a two-line proof that every polynomial has a complex root."
   },
   {
     "id": "0fac4dde-5163-4dd9-ba9d-7afd6b3833f8",
@@ -809,7 +809,7 @@
       "Cauchy's integral formula": "This formula expresses the value of a holomorphic function at a point from an integral over a contour surrounding it."
     },
     "explication": "It generalizes Cauchy's integral theorem and Cauchy's integral formula, and is used in particular to compute improper real integrals.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_des_résidus",
-    "astuce": "Residue, from Latin residuum, “what remains”: around each singularity, it's all the integral keeps."
+    "astuce": "Residue, from Latin residuum, 'what remains': around each pole, that's all the integral keeps."
   },
   {
     "id": "e0c0419a-3bad-4161-9f0a-0b577faed4db",
@@ -828,7 +828,7 @@
       "The Stone–Weierstrass theorem": "It concerns neither power series nor their behavior at the boundary of the disk of convergence."
     },
     "explication": "It makes it possible, for example, to compute the sum of the alternating harmonic series by studying the behavior at the boundary of the associated logarithmic series.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_d'Abel_(analyse)",
-    "astuce": null
+    "astuce": "Abel-Ruffini makes the quintic unsolvable; Abel alone keeps the series continuous to the edge."
   },
   {
     "id": "84f61421-312a-447a-8ad1-8bc8f1736bfd",
@@ -866,7 +866,7 @@
       "Cauchy's theorem": "Refers to several different results, none of which concerns convergent subsequences."
     },
     "explication": "Named after Bernard Bolzano and Karl Weierstrass, this fundamental theorem of real analysis guarantees that a bounded sequence, even if it does not itself converge, always contains a subsequence that does.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Bolzano-Weierstrass",
-    "astuce": null
+    "astuce": "Halve it, keep the half with infinitely many terms, repeat: that's Bolzano-Weierstrass."
   },
   {
     "id": "f37fa4ab-5afe-4757-ad82-553890b2107b",
@@ -885,7 +885,7 @@
       "The Heine–Borel theorem": "This theorem characterizes the compact subsets of R^n as the closed and bounded ones."
     },
     "explication": "One consequence is that a non-empty complete metric space with no isolated point is necessarily uncountable.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Baire",
-    "astuce": null
+    "astuce": "Heine-Borel for compact sets, Banach for contractions; for dense open sets, it's Baire."
   },
   {
     "id": "cb946cf3-3261-4c29-8c4b-940aa1607755",

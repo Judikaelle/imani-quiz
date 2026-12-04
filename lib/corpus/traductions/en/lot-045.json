@@ -25,7 +25,7 @@
    "An exponent": "It tells how many times a number is multiplied by itself, like the 3 in 2³."
   },
   "explication": "The relationship works both ways: if d divides n, then n is a multiple of d. The divisors of 10, for example, are 1, 2, 5, and 10.\n\nSource: https://fr.wikipedia.org/wiki/Diviseur",
-  "astuce": null
+  "astuce": "A divisor never exceeds the number; its multiples start from it and climb forever."
  },
  {
   "id": "a43c3085-88d2-40e0-bbaf-fd9c44ce0e15",
@@ -39,7 +39,7 @@
    "A rational number": "A quotient of two integers: every integer is rational, and the word says nothing about its divisors."
   },
   "explication": "There are infinitely many prime numbers, as Euclid proved back in antiquity — and they remain at the heart of modern cryptography, notably for securing online banking transactions.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_premier",
-  "astuce": null
+  "astuce": "A composite is built by multiplying; a prime is a brick that can't be made."
  },
  {
   "id": "aa729a65-925d-4e40-8b29-920048974c8a",
@@ -63,7 +63,7 @@
   "choix": ["A palindromic number", "A prime number", "A perfect number", "A triangular number"],
   "notesParChoix": null,
   "explication": "The term, borrowed from literature (“kayak” and “radar” are palindromic words), applies to numbers just as well as to strings of letters.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_palindrome",
-  "astuce": "PALINDROME comes from Greek palindromos, “running back again”: it reads the same in reverse."
+  "astuce": "PALINDROME, from the Greek palindromos, 'running back again': the reading retraces its steps."
  },
  {
   "id": "0323d09e-6fe3-4864-b83e-f66832edf863",
@@ -97,7 +97,7 @@
   "choix": ["A regular polygon", "A convex polygon", "A concave polygon", "An irregular polygon"],
   "notesParChoix": null,
   "explication": "The equilateral triangle and the square are the simplest examples of regular polygons, with three and four sides.\n\nSource: https://fr.wikipedia.org/wiki/Polygone_r%C3%A9gulier",
-  "astuce": null
+  "astuce": "Regular comes from regula, a ruler: sides and angles all cut to the same one."
  },
  {
   "id": "dfe5d963-8406-4601-8441-f5db57504d68",
@@ -161,7 +161,7 @@
   "choix": ["A polyhedron", "A polygon", "A sphere", "A cylinder"],
   "notesParChoix": null,
   "explication": "The five Platonic solids (tetrahedron, cube, octahedron, dodecahedron, icosahedron) are the only possible convex regular polyhedra in three-dimensional Euclidean space.\n\nSource: https://fr.wikipedia.org/wiki/Poly%C3%A8dre",
-  "astuce": "TETRAHEDRON, OCTAHEDRON: -HEDRON means a solid, like a POLYHEDRON; a polyGON stays flat."
+  "astuce": "Ending in -HEDRON, it's a solid: tetrahedron, polyhedron. Ending in -GON, it's flat: polygon."
  },
  {
   "id": "7cb768be-5810-4e3a-a9c8-0e374ed48ae2",
@@ -227,7 +227,7 @@
   "choix": ["A quadratic equation", "A linear equation", "An exponential equation", "A differential equation"],
   "notesParChoix": null,
   "explication": "Solving it involves computing the discriminant (b² - 4ac), a method taught in high school and already known, in a different form, to Babylonian mathematicians some 4,000 years ago.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89quation_du_second_degr%C3%A9",
-  "astuce": null
+  "astuce": "QUADratic comes from the Latin quadratus, 'squared': the x² is what makes it quadratic."
  },
  {
   "id": "19f908b8-c75a-4cb1-b89d-a7aadbba9e75",
@@ -237,7 +237,7 @@
   "choix": ["Similar figures", "Congruent figures", "Symmetric figures", "Homothetic figures"],
   "notesParChoix": null,
   "explication": "Two congruent figures (also called isometric), by comparison, have not only the same shape but also exactly the same size; homothetic figures are just a special case of similar figures.\n\nSource: https://fr.wikipedia.org/wiki/Similitude_(g%C3%A9om%C3%A9trie)",
-  "astuce": null
+  "astuce": "Same shape and same size is congruent; same shape at any size is merely similar."
  },
  {
   "id": "1f02611a-e935-44a5-9277-77807769112c",
@@ -285,7 +285,7 @@
    "Equally likely events": "They have the same probability (heads and tails with a fair coin), which says nothing about whether one affects the other."
   },
   "explication": "The result of a die roll and that of a coin toss, carried out separately, are a classic example of events independent of each other.\n\nSource: https://fr.wikipedia.org/wiki/Ind%C3%A9pendance_(probabilit%C3%A9s)",
-  "astuce": null
+  "astuce": "The die doesn't know what the coin did: independent events."
  },
  {
   "id": "ee0786c1-6247-4fd6-b23d-493828eef6f5",
@@ -315,7 +315,7 @@
   "choix": ["The variance", "The median", "The standard deviation", "The mode"],
   "notesParChoix": null,
   "explication": "Its square root gives the standard deviation, a measure of dispersion that is easier to interpret since it is expressed in the same unit as the original data.\n\nSource: https://fr.wikipedia.org/wiki/Variance_(math%C3%A9matiques)",
-  "astuce": null
+  "astuce": "VARIANCE is made of SQUARES: double the deviations, and it quadruples."
  },
  {
   "id": "e173bdf7-6049-4ca9-aaf3-fac3f82631ed",
@@ -325,7 +325,7 @@
   "choix": ["The median", "The mean", "The mode", "The standard deviation"],
   "notesParChoix": null,
   "explication": "Unlike the mean, it is not influenced by isolated extreme values, which often makes it more representative for data such as salaries.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9diane_(statistiques)",
-  "astuce": "Like a triangle's median through the midpoint of a side, the MEDIAN cuts the data in half."
+  "astuce": "Like a triangle's median, it runs through the MIDDLE: as many values below as above."
  },
  {
   "id": "7b3e65ea-650a-40be-b0e1-b6318bc0cf77",
@@ -353,7 +353,7 @@
    "Coincident lines": "They have all their points in common. In the broad sense, they are in fact counted among parallel lines: those that never meet are called “strictly parallel.”"
   },
   "explication": "This concept, familiar from elementary school, nevertheless kept mathematicians busy for more than two thousand years: the parallel postulate, long thought to be provable, was only cleared up in the 19th century, with consistent geometries that do without it.\n\nSource: https://fr.wikipedia.org/wiki/Axiome_des_parall%C3%A8les",
-  "astuce": "In paraLLel, the two L's stand side by side and never touch, like two parallel lines."
+  "astuce": "In parALLel, the two L's stand side by side and never touch."
  },
  {
   "id": "e39e290e-bfca-4846-bb88-7f275965fa11",
@@ -381,7 +381,7 @@
    "Bertrand's postulate": "This result guarantees that a prime exists between an integer n>1 and its double 2n."
   },
   "explication": "It is named after its authors, Ben Green and Terence Tao. For example, (5, 11, 17, 23, 29) is an arithmetic progression of five primes; the theorem guarantees that such progressions exist for every length.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Green-Tao",
-  "astuce": null
+  "astuce": "Szemerédi covers dense sets; the primes, too sparse, needed Green and Tao."
  },
  {
   "id": "167214bb-94af-40e7-8f60-a2de645c3555",
@@ -409,7 +409,7 @@
    "Fermat's Last Theorem": "Proven by Wiles in 1994, it concerns the absence of solutions to x^n+y^n=z^n for n greater than 2."
   },
   "explication": "In other words, the only solution in integers strictly greater than 1 of the equation x^a − y^b = 1 is 3² − 2³ = 1. Stated by Eugène Catalan in 1844, the conjecture was proven by Preda Mihăilescu in 2002; his proof was published in 2004.\n\nSource: https://fr.wikipedia.org/wiki/Conjecture_de_Catalan",
-  "astuce": null
+  "astuce": "2³ then 3²: 8 and 9. Catalan, of Catalan numbers, was born in Bruges, not Barcelona."
  },
  {
   "id": "cede8c1d-bd64-430f-a197-9429c6c89d1f",
@@ -423,7 +423,7 @@
    "7": "That's the number of the Clay Institute's Millennium Prize Problems, formulated in 2000, a century later."
   },
   "explication": "This list, published after the congress, did indeed shape much of 20th-century mathematical research — not to be confused with the Clay Institute's seven Millennium Prize Problems, formulated a century later.\n\nSource: https://fr.wikipedia.org/wiki/Problèmes_de_Hilbert",
-  "astuce": null
+  "astuce": "At the congress Hilbert presented only 10; the list printed afterward had 23."
  },
  {
   "id": "563ac0d1-fb37-4615-8c03-25440ed4928d",
@@ -437,7 +437,7 @@
    "1943": "In the middle of the war, Turing was then serving British codebreaking, which he had joined at Bletchley Park in 1939; his theoretical machine dates from seven years earlier."
   },
   "explication": "This paper, published in the Proceedings of the London Mathematical Society, answered “no” to the Entscheidungsproblem, the decision problem posed by Hilbert — the same answer Alonzo Church reached independently that same year.\n\nSource: https://fr.wikipedia.org/wiki/Machine_de_Turing",
-  "astuce": null
+  "astuce": "Hilbert asked in 1928, Turing answered in 1936; the Turing test only came in 1950."
  },
  {
   "id": "51dfb092-37cb-4dfb-8270-3e9e29a0e165",
@@ -451,7 +451,7 @@
    "1866": "That's the year Riemann died, long after his habilitation."
   },
   "explication": "Delivered on June 10, 1854, in Göttingen, on a topic chosen by Gauss, the lecture “On the Hypotheses Which Lie at the Bases of Geometry” founded Riemannian geometry, which describes curved spaces more general than classical Euclidean geometry; Einstein would find in it the framework for general relativity.\n\nSource: https://fr.wikipedia.org/wiki/Bernhard_Riemann",
-  "astuce": null
+  "astuce": "Born 1826, died 1866: Riemann gave the lecture in between, aged 27, in 1854."
  },
  {
   "id": "b3373efd-cd0a-4dbf-b0f4-946127b67692",
@@ -465,7 +465,7 @@
    "1963": "That's the year Paul Cohen, using forcing, proved that the axiom of choice does not follow from the other axioms of ZF: a result about the axiom, not its formulation."
   },
   "explication": "Zermelo used it to prove his well-ordering theorem; the axiom, controversial at the time, is now the “C” in ZFC set theory, but it remains optional: it is independent of the other axioms of ZF.\n\nSource: https://fr.wikipedia.org/wiki/Axiome_du_choix",
-  "astuce": null
+  "astuce": "1874 Cantor, 1931 Gödel, 1963 Cohen: each decoy has its big name; Zermelo is 1904."
  },
  {
   "id": "a7161432-646d-440c-b790-3243c1c2349c",
@@ -494,7 +494,7 @@
    "1900": "A year with no particular connection to this result of Liouville's."
   },
   "explication": "Before Liouville, the very existence of transcendental numbers (numbers that are not solutions of any polynomial equation with rational coefficients) had never been proven.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Liouville",
-  "astuce": null
+  "astuce": "Hermite proved e in 1873, Lindemann π in 1882; Liouville's very first transcendental: 1844."
  },
  {
   "id": "f0021c3d-8ef5-4bf9-8cab-5de2f057e7ce",
@@ -508,7 +508,7 @@
    "1096": "A date well before Fibonacci's birth, around 1170."
   },
   "explication": "In it, Fibonacci brings together the mathematical knowledge he gained on his travels, notably in Béjaïa (in present-day Algeria), to convince European merchants and scholars of the advantages of the decimal system over Roman numerals.\n\nSource: https://fr.wikipedia.org/wiki/Liber_abaci",
-  "astuce": null
+  "astuce": "First Crusade, 1096; when the Fourth set out in 1202, the Liber Abaci came out."
  },
  {
   "id": "0441cf8b-3597-4ee2-b054-a3f2ed3b6234",
@@ -536,7 +536,7 @@
    "1998": "No milestone that year: the simplified proof by Robertson, Sanders, Seymour, and Thomas dates from 1996–1997, and Gonthier's formal verification from 2005."
   },
   "explication": "The first major theorem proven with the help of a computer: the two Americans had the machine check more than 1,400 critical configurations, at the cost of some 1,200 hours of computing. The problem had been posed as early as 1852 by Francis Guthrie.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_des_quatre_couleurs",
-  "astuce": null
+  "astuce": "1976, the US Bicentennial: Illinois math franked its mail 'Four colors suffice'."
  },
  {
   "id": "5abe7c5d-0fb2-4ce4-a8f0-e560c9504a83",
@@ -578,7 +578,7 @@
    "Catalan's conjecture": "This conjecture in arithmetic, proven by Mihailescu in 2002, concerns consecutive perfect powers."
   },
   "explication": "His proof, long and computer-assisted, was only formally verified by the Flyspeck project years later.\n\nSource: https://fr.wikipedia.org/wiki/Conjecture_de_Kepler",
-  "astuce": null
+  "astuce": "Grocers' oranges stacked in a pyramid: Kepler called that packing optimal back in 1611."
  },
  {
   "id": "dfe6e5e3-dfd0-499e-94af-c48bcfad67cd",
@@ -592,7 +592,7 @@
    "1990": "Sixteen years after Deligne's complete proof, published in 1974."
   },
   "explication": "The “rationality” part had already been established by Bernard Dwork in 1959–1960, but it was Deligne who proved the analogue of the Riemann hypothesis over finite fields in 1974, completing the full proof of the conjectures. He was awarded the Fields Medal in 1978.\n\nSource: https://fr.wikipedia.org/wiki/Conjectures_de_Weil",
-  "astuce": null
+  "astuce": "Grothendieck left the IHÉS in 1970; four years later, student Deligne finished the job there."
  },
  {
   "id": "edcaa6e2-9c2e-4368-95f1-8de2073ebf50",
@@ -606,7 +606,7 @@
    "The Baire category theorem": "This theorem concerns the density of countable intersections of dense open sets in a complete metric space."
   },
   "explication": "Stefan Banach stated it in his thesis in Lviv, for complete normed vector spaces; the general form, for any complete metric space, came later from Renato Caccioppoli. Any associated iterated sequence converges to this fixed point.\n\nSource: https://fr.wikipedia.org/wiki/Application_contractante",
-  "astuce": null
+  "astuce": "Brouwer promises a fixed point without naming it; Banach's contraction pins down exactly one."
  },
  {
   "id": "c244a784-e287-4a21-a59a-54d03e4bc3ee",
@@ -620,7 +620,7 @@
    "No general formula by radicals solves degree-5 equations": "That's the Abel–Ruffini theorem: some degree-5 equations can be solved by radicals, but no formula works for all of them."
   },
   "explication": "This theorem of Arthur Cayley shows that a finite group of order n can always be represented concretely as a subgroup of the symmetric group Sn, making permutation groups a universal setting.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Cayley",
-  "astuce": null
+  "astuce": "Lagrange divides, Cauchy finds an element of order p; Cayley makes the whole group PERMUTE."
  },
  {
   "id": "3d51e1bc-e8d1-4cff-aac6-9caeb4659abe",
@@ -634,6 +634,6 @@
    "The number of ways to arrange n elements in a circle": "Equals (n−1)!, a different notion: circular permutations."
   },
   "explication": "A partition splits the set into nonempty, pairwise disjoint parts. A three-element set has exactly 5 of them: that's B3, the fourth term of the sequence, which starts at B0 = 1 for the empty set. These numbers are named after the mathematician Eric Temple Bell.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Bell",
-  "astuce": null
+  "astuce": "A quatrain has 15 rhyme schemes (AABB, ABAB...): B4 = 15, as many PARTITIONS."
  }
 ]

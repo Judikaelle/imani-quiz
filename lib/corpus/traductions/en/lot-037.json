@@ -54,7 +54,7 @@
    "Mundfish": "A studio founded in Moscow in 2017 and based in Cyprus, creator of Atomic Heart, not Cocoon."
   },
   "explication": "Geometric Interactive, a small independent studio in Copenhagen, was founded by Jeppe Carlsen, gameplay designer on Limbo and Inside, and by programmer and composer Jakob Schmid; Cocoon is their first game.\n\nSource: https://www.geometricinteractive.com/",
-  "astuce": null
+  "astuce": "GEOMETRIC: in Cocoon, each world fits inside a sphere you carry on your back."
  },
  {
   "id": "75259af7-7367-4fc4-8cf3-ae125c2f60bb",
@@ -92,7 +92,7 @@
    "About 25 million": "Far below Wii Sports's actual sales."
   },
   "explication": "According to Nintendo, 82.90 million copies, bundles included: by far the best-selling Wii game, ahead of Mario Kart Wii (37.38 million).\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_jeux_vidéo_les_plus_vendus",
-  "astuce": null
+  "astuce": "83 million, about Germany's population: one Wii Sports for every person living there."
  },
  {
   "id": "f28be0a5-8d11-4784-9851-af45f466c1bc",
@@ -111,7 +111,7 @@
    "About 5 million": "A milestone passed within three days on sale."
   },
   "explication": "According to Capcom, the game alone accounts for 22.4 million copies and 30.4 million with its Iceborne Master Edition, ahead of Resident Evil 2 (19.7 million), second in the publisher's ranking.\n\nSource: https://www.capcom.co.jp/ir/english/business/million.html",
-  "astuce": null
+  "astuce": "'World': the first Monster Hunter released the same day worldwide, and 30 million to show for it."
  },
  {
   "id": "3a886c83-58c5-42f7-a121-d42f1dc1d060",
@@ -130,7 +130,7 @@
    "United Kingdom": "King has headquarters in London and British co-founders, but it was born in Stockholm, in 2003."
   },
   "explication": "King, creator of Candy Crush Saga, was founded in 2003 in Stockholm, Sweden, under the name Midasplayer.com; today it is headquartered in both Stockholm and London.\n\nSource: https://en.wikipedia.org/wiki/King_(company)",
-  "astuce": null
+  "astuce": "Angry Birds and Clash of Clans are Finnish; Candy Crush is Swedish, like Minecraft."
  },
  {
   "id": "3add2631-a1df-41dd-bb89-fa55f3b907d7",
@@ -149,7 +149,7 @@
    "France": "No Larian studio is based in France."
   },
   "explication": "Larian Studios, founded by Swen Vincke, is based in Ghent, Belgium. Baldur's Gate 3 came out on August 3, 2023 and won Game of the Year at The Game Awards 2023.\n\nSource: https://fr.wikipedia.org/wiki/Baldur's_Gate_III",
-  "astuce": null
+  "astuce": "The big Polish RPG is The Witcher; the Belgian one is Baldur's Gate 3, by Larian."
  },
  {
   "id": "bbe47515-e0c6-4759-bf7b-b1d2ad2e7732",
@@ -206,7 +206,7 @@
    "About 25 million": "The 30 million mark had already been passed in November 2024."
   },
   "explication": "In July 2026, Cyberpunk 2077 passed 40 million copies sold, a remarkable comeback after a launch panned in 2020.\n\nSource: https://fr.wikipedia.org/wiki/Cyberpunk_2077",
-  "astuce": null
+  "astuce": "40 million copies: more than Poland, CD Projekt's home country, has inhabitants."
  },
  {
   "id": "bfd967f4-55fc-4a85-b117-425d96103731",
@@ -225,7 +225,7 @@
    "Facebook": "No connection to Niantic's creation."
   },
   "explication": "Niantic was born in 2010 inside Google, driven by John Hanke, who was already behind Google Earth; the studio went independent in 2015, when Google reorganized under the holding company Alphabet.\n\nSource: https://fr.wikipedia.org/wiki/Niantic_(entreprise)",
-  "astuce": null
+  "astuce": "Pokémon Go grew out of a 2014 Google Maps April Fools' joke, when Niantic was still at Google."
  },
  {
   "id": "a3e02e60-4a5d-47cf-b05c-6462b1fab7b5",
@@ -244,7 +244,7 @@
    "Estonia": "The home country of studio ZA/UM (Disco Elysium), not of No Brakes Games."
   },
   "explication": "Human: Fall Flat was developed by Tomas Sakalauskas, founder of the Lithuanian studio No Brakes Games, and released in July 2016.\n\nSource: https://fr.wikipedia.org/wiki/Human:_Fall_Flat",
-  "astuce": null
+  "astuce": "The -AUSKAS ending of Sakalauskas marks a Lithuanian name, not a Latvian or Estonian one."
  },
  {
   "id": "9607ca7f-4f5c-4f0f-a563-5e52b2df9572",
@@ -320,7 +320,7 @@
    "$1.5 billion": "Far below the actual value of the acquisition."
   },
   "explication": "Announced at $7.5 billion in cash, the deal closed on March 9, 2021; in its accounts, Microsoft recorded it at $8.1 billion, including ZeniMax's cash.\n\nSources: https://fr.wikipedia.org/wiki/ZeniMax_Media ; https://www.microsoft.com/investor/reports/ar21/index.html",
-  "astuce": null
+  "astuce": "Minecraft cost $2.5 billion in 2014; ZeniMax, three times as much: $7.5 billion."
  },
  {
   "id": "71d4c0f8-5061-48de-b175-44fc49f0bf89",
@@ -339,7 +339,7 @@
    "$500 million": "Far below the actual value of the transaction."
   },
   "explication": "Sony Interactive Entertainment announced the acquisition of Bungie for $3.6 billion on January 31, 2022, while letting the studio operate independently.\n\nSource: https://fr.wikipedia.org/wiki/Bungie_Studios",
-  "astuce": null
+  "astuce": "Two weeks earlier, Microsoft had offered $68.7 billion for Activision: 19 times as much."
  },
  {
   "id": "1f1f063c-dd22-40da-8da3-d6edb8bfe871",
@@ -407,7 +407,7 @@
   ],
   "notesParChoix": null,
   "explication": "The Sims draws partly on his own experience: he lost his home in the 1991 Oakland firestorm and had to rebuild his life.\n\nSource: https://en.wikipedia.org/wiki/Will_Wright_(game_designer)",
-  "astuce": "Like architect Frank Lloyd WRIGHT, Will WRIGHT builds: cities in SimCity, houses in The Sims."
+  "astuce": "A WRIGHT is a builder, as in shipwright: Will Wright builds cities and houses."
  },
  {
   "id": "36743ce2-3b4c-470e-a28c-5cf9e5a9a4ee",
@@ -426,7 +426,7 @@
    "Chris Sawyer": "Scottish, the creator of Transport Tycoon and RollerCoaster Tycoon."
   },
   "explication": "Born in 1954 in Sarnia, Canada, Sid Meier has had his name in the series' title ever since Sid Meier's Civilization (1991).\n\nSource: https://fr.wikipedia.org/wiki/Sid_Meier",
-  "astuce": null
+  "astuce": "Wright made SimCity, Molyneux Populous, Sawyer RollerCoaster Tycoon: Civilization is Meier."
  },
  {
   "id": "31d7744b-0ed5-42d0-96cc-1402e6d97f81",
@@ -445,7 +445,7 @@
    "Todd Howard": "American, he heads the Elder Scrolls and Fallout series at Bethesda Game Studios."
   },
   "explication": "The British designer Peter Molyneux is often cited as a pioneer of the “god game,” with Populous in 1989.\n\nSource: https://fr.wikipedia.org/wiki/Peter_Molyneux",
-  "astuce": null
+  "astuce": "In Fable, an acorn was to grow into an oak as you played: a Molyneux promise never kept."
  },
  {
   "id": "4fe7654f-3dde-4d61-b30e-cd4a9592958d",
@@ -464,7 +464,7 @@
    "Todd Howard": "Designer and producer at Bethesda Game Studios, at the helm of the Elder Scrolls and Fallout series."
   },
   "explication": "A co-founder of id Software, he later joined Oculus VR as chief technology officer, before turning to research on artificial general intelligence.\n\nSource: https://fr.wikipedia.org/wiki/John_Carmack",
-  "astuce": null
+  "astuce": "Two Johns at id Software: Romero designed the levels, Carmack wrote the engines."
  },
  {
   "id": "46a94265-b337-4adb-95c0-0b609f810301",
@@ -483,7 +483,7 @@
    "Shigeru Miyamoto": "Japanese creator of Super Mario, Donkey Kong and The Legend of Zelda at Nintendo."
   },
   "explication": "His games are known for telling stories with very little dialogue, or none at all.\n\nSource: https://fr.wikipedia.org/wiki/Fumito_Ueda",
-  "astuce": null
+  "astuce": "Kojima loves long, talky cutscenes; Ueda made Ico with barely a word."
  },
  {
   "id": "2b91591e-b798-4757-81fc-64d30d0678fd",
@@ -498,7 +498,7 @@
   ],
   "notesParChoix": null,
   "explication": "He often appears in public wearing a mask of Emil, a NieR character, to hide his face. NieR: Automata alone has 26 endings.\n\nSource: https://fr.wikipedia.org/wiki/Yoko_Taro",
-  "astuce": null
+  "astuce": "Yoko Taro spun NieR off a hidden ending of Drakengard, one that lurches into modern Tokyo."
  },
  {
   "id": "6b094906-237b-43ca-b0ef-abcc1da91214",
@@ -532,7 +532,7 @@
   ],
   "notesParChoix": null,
   "explication": "Kojima left Konami in 2015 under strained circumstances to found his own independent studio, Kojima Productions, with which he went on to create Death Stranding.\n\nSource: https://fr.wikipedia.org/wiki/Hideo_Kojima",
-  "astuce": null
+  "astuce": "The name rolls before the title in the credits: 'A Hideo Kojima Game'."
  },
  {
   "id": "7de8256a-6b17-4369-8339-e40fbae48c9c",
@@ -679,7 +679,7 @@
   ],
   "notesParChoix": null,
   "explication": "Its name combines “tetromino,” the geometric shape it uses, and “tennis,” one of its creator's favorite sports.\n\nSource: https://fr.wikipedia.org/wiki/Tetris",
-  "astuce": null
+  "astuce": "Tetra is Greek for four: every piece has four squares, never three or five."
  },
  {
   "id": "89f4b53d-9e9b-411f-8bb0-594c75bf93a4",
@@ -698,7 +698,7 @@
    "Duke Nukem 3D": "A 3D Realms game released in 1996, three years after Doom."
   },
   "explication": "Its graphic violence for the time and its sets with height — a fake 3D, drawn on a flat map — made it a controversial cultural phenomenon: it was among the favorite games of one of the Columbine shooters, though nothing proves it influenced him.\n\nSource: https://fr.wikipedia.org/wiki/Doom_(jeu_vid%C3%A9o,_1993)",
-  "astuce": null
+  "astuce": "At id Software, D comes before Q: Doom in 1993, Quake three years later."
  },
  {
   "id": "f6a811a7-a4b1-4646-b8d4-2b9728078935",
@@ -811,7 +811,7 @@
    "Kirby Fighters": "A Smash Bros.-style fighting minigame, introduced in 2014 in Kirby: Triple Deluxe, where only Kirbys fight."
   },
   "explication": "Unlike classic fighting games that use a health bar, this game uses a damage percentage that increases how far a character flies when hit, an original mechanic that became the series' signature.\n\nSource: https://fr.wikipedia.org/wiki/Super_Smash_Bros._(jeu_vid%C3%A9o)",
-  "astuce": null
+  "astuce": "Mario Kart to race, Mario Party for the board, Smash Bros. to brawl it out."
  },
  {
   "id": "5556c7db-22b1-4a00-a91a-38f3a8a1a9c5",
@@ -864,7 +864,7 @@
    "Zoo Tycoon": "A zoo management series launched in 2001 by Blue Fang Games: animals, not roller coasters."
   },
   "explication": "Chris Sawyer wrote 99% of the code in x86 assembly, a very low-level language, and the rest in C, to interface with Windows and DirectX; the graphics are by Simon Foster, the music by Allister Brimble.\n\nSource: https://en.wikipedia.org/wiki/RollerCoaster_Tycoon_(video_game)",
-  "astuce": null
+  "astuce": "Before the roller coasters, Sawyer made Transport Tycoon (1994), also all in assembly."
  },
  {
   "id": "430262b0-b8e5-41b9-be9a-1919e213fcaf",

@@ -130,7 +130,7 @@
       "Collagen in the bones": "Collagen is involved in other genetic diseases, not in sickle cell disease."
     },
     "explication": "Sickle cell disease is caused by a point mutation in the HBB gene, which replaces a glutamic acid with a valine in the beta chain of hemoglobin; this abnormal hemoglobin (HbS) polymerizes and bends red blood cells into a sickle shape when oxygen is low.\n\nSource: https://fr.wikipedia.org/wiki/Drépanocytose",
-    "astuce": "AnEMia and hEMoglobin share the Greek haima, “blood”: this anemia starts in the hemoglobin."
+    "astuce": "AnEMia and HEMoglobin share the Greek root haima, \"blood\": the hemoglobin is what's mutated."
   },
   {
     "id": "6350b43a-b997-47be-a867-b2c7d57a248e",
@@ -168,7 +168,7 @@
       "The first pair of chromosomes": "A trisomy of the largest chromosome pair is not viable in humans."
     },
     "explication": "Down syndrome, or trisomy 21, is marked by three copies of chromosome 21 instead of two, which, in its most common form (about 95% of cases), means 47 chromosomes in total instead of 46.\n\nSource: https://fr.wikipedia.org/wiki/Trisomie_21",
-    "astuce": "Down syndrome = trisomy 21, hence its world day on 3/21: 21 for the pair, 3 for the copies."
+    "astuce": "World Down Syndrome Day is 21/3: the 21 gives the pair, the 3 gives the trisomy."
   },
   {
     "id": "ab12fbb5-127f-4a16-94c3-bb7d70bd6e84",
@@ -449,7 +449,7 @@
     ],
     "notesParChoix": null,
     "explication": "Besides its mechanical, protective role, this fluid also helps clear metabolic waste from the central nervous system.\n\nSource: https://fr.wikipedia.org/wiki/Liquide_c%C3%A9phalo-rachidien",
-    "astuce": "CEREBRO-, the brain; SPINAL, the spine: the fluid that runs from the head down the spinal column."
+    "astuce": "CEREBRO for the brain, SPINAL for the spine: the fluid that bathes both."
   },
   {
     "id": "5ebebc30-85f7-4c65-b31e-360abfca06e3",
@@ -547,7 +547,7 @@
       "Mycology": "It studies fungi (from the Greek múkês, “fungus”)."
     },
     "explication": "Insects alone make up about two-thirds of the animal species described on Earth.\n\nSource: https://www.africamuseum.be/research/discover/publications/repository/pub_view?pubid=2550",
-    "astuce": "ENTOMOlogy: the Greek entomon, “cut into parts,” was calqued by the Latin inSECTum, our insect."
+    "astuce": "Greek entomon, \"cut into parts,\" became Latin inSECTum: hence ENTOMOlogy."
   },
   {
     "id": "5662c5b4-b2ee-44d0-b9fd-b19d1a55477d",
@@ -886,7 +886,7 @@
     ],
     "notesParChoix": null,
     "explication": "Mitosis drives the growth and renewal of tissues, whereas meiosis, which produces reproductive cells, yields cells with half as many chromosomes.\n\nSource: https://fr.wikipedia.org/wiki/Mitose",
-    "astuce": "Meiosis, from the Greek for “lessening,” halves the chromosomes; MITOSIS copies the cell exactly."
+    "astuce": "MEIOSIS, from Greek for \"lessening,\" halves; it's the other one, MITOSIS, that copies exactly."
   },
   {
     "id": "284601d0-abbc-47cc-a3f4-7282544adbae",

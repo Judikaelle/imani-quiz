@@ -31,7 +31,7 @@
     ],
     "notesParChoix": null,
     "explication": "In his 1950s experiment, participants had to compare line lengths that were obvious to the naked eye, yet sometimes gave a plainly wrong answer simply because confederates, answering before them, had all given that same wrong answer.\n\nSource: https://fr.wikipedia.org/wiki/Solomon_Asch",
-    "astuce": null
+    "astuce": "Milgram the shocks, Zimbardo the prison, Festinger dissonance: the lines are Asch's."
   },
   {
     "id": "1010f062-ebec-4515-8fb7-06d859130995",
@@ -46,7 +46,7 @@
     ],
     "notesParChoix": null,
     "explication": "His baby monkeys preferred to cling to the soft cloth surrogate mother rather than the one holding the bottle. These experiments, now considered ethically unacceptable, nevertheless showed strikingly that tactile comfort mattered as much as, if not more than, simply meeting nutritional needs in the development of attachment.\n\nSource: https://fr.wikipedia.org/wiki/Harry_Harlow",
-    "astuce": null
+    "astuce": "Harlow had the monkeys, Bowlby the theory, Ainsworth the Strange Situation."
   },
   {
     "id": "9ceedf75-1e14-40e3-8303-cfa0e281f7de",
@@ -65,7 +65,7 @@
       "Martin Seligman": "Known for learned helplessness; with Hager, he named human taste aversion the “sauce béarnaise syndrome,” without having discovered it."
     },
     "explication": "As early as 1955, John Garcia showed that a single pairing of a flavor with radiation-induced sickness was enough to create an aversion, even with a long delay between the two — a result that challenged some classic principles of Pavlovian conditioning. The phenomenon bears his name: the “Garcia effect.”\n\nSource: https://en.wikipedia.org/wiki/Conditioned_taste_aversion",
-    "astuce": null
+    "astuce": "Seligman's \"sauce béarnaise syndrome\" is the Garcia effect experienced at the dinner table."
   },
   {
     "id": "220fe436-1ee1-407c-9207-0280b9f74f66",
@@ -114,7 +114,7 @@
     ],
     "notesParChoix": null,
     "explication": "Janis studied several disastrous political decisions, such as the failed Bay of Pigs invasion in Cuba in 1961, to show how the cohesion of a group of decision-makers can stifle dissenting voices and lead to collective blindness.\n\nSource: https://fr.wikipedia.org/wiki/Pens%C3%A9e_de_groupe",
-    "astuce": null
+    "astuce": "In Asch's study one person yields to the group; with Janis, the whole group goes wrong together."
   },
   {
     "id": "e5bd6558-c304-4eb1-9333-4d6b21597a28",
@@ -186,7 +186,7 @@
       "Howard Gardner": "An American psychologist, but born in 1943: too young for the cognitive revolution of the 1950s."
     },
     "explication": "Bruner pairs it with a second concept, the “format”: regular, ritualized patterns of exchange between adult and child, within which the child gradually gains autonomy.\n\nSource: https://fr.wikipedia.org/wiki/Jerome_Bruner",
-    "astuce": null
+    "astuce": "Vygotsky mapped the zone of proximal development; the scaffolding to climb it is Bruner's."
   },
   {
     "id": "bc08f681-a15a-4928-90b7-a006722f079b",
@@ -201,7 +201,7 @@
     ],
     "notesParChoix": null,
     "explication": "He argued that psychology should limit itself to the study of observable behavior.\n\nSource: https://fr.wikipedia.org/wiki/John_B._Watson",
-    "astuce": null
+    "astuce": "Pavlov the dog, Skinner the box, Bandura the Bobo doll; Little Albert is Watson's."
   },
   {
     "id": "2d28f9d8-e575-4027-aaa0-a7e6bff0cc14",
@@ -220,7 +220,7 @@
       "Daryl Bem": "Author of self-perception theory: people infer their own attitudes from their behavior, as they would for someone else."
     },
     "explication": "Fritz Heider laid the foundations of attribution theory by showing that ordinary people seek, like amateur scientists, to infer the hidden causes of others' behavior from what they observe. As early as 1944, with Simmel, he had shown that viewers attribute intentions to simple moving geometric shapes.\n\nSource: https://fr.wikipedia.org/wiki/Attribution_causale",
-    "astuce": null
+    "astuce": "Kelley covariation, Jones inference, Bem self-perception; the naive psychologist is Heider."
   },
   {
     "id": "306c0d32-524d-45ef-ad58-0e4ccad0fad9",
@@ -273,7 +273,7 @@
       "B.F. Skinner": "A 20th-century American psychologist and figure of behaviorism, long after James."
     },
     "explication": "In the mid-1870s, William James founded the first American psychology laboratory at Harvard; with Charles Sanders Peirce, he also founded pragmatism. His Principles of Psychology (1890) left a lasting mark on the discipline.\n\nSource: https://fr.wikipedia.org/wiki/William_James",
-    "astuce": null
+    "astuce": "Wundt is the German father; the American one is William James, brother of novelist Henry James."
   },
   {
     "id": "cd436d07-c023-40ae-8ba6-011672e3e0ca",
@@ -288,7 +288,7 @@
     ],
     "notesParChoix": null,
     "explication": "Pierre Janet coined the term “subconscious” and developed a theory of dissociation based on concepts such as psychological automatism and the narrowing of the field of consciousness, in connection with his clinical work on hysteria.\n\nSource: https://fr.wikipedia.org/wiki/Pierre_Janet",
-    "astuce": null
+    "astuce": "SUBconscious for Janet, UNconscious for Freud: the two quarreled over who got there first."
   },
   {
     "id": "92c4d6c9-dbbb-429b-94dd-005133905b9a",
@@ -307,7 +307,7 @@
       "Edward Thorndike": "Theorized, on the contrary, gradual trial-and-error learning (the law of effect), with no sudden insight."
     },
     "explication": "Wolfgang Köhler (1887-1967), cofounder of Gestalt psychology with Wertheimer and Koffka, observed chimpanzees on Tenerife between 1913 and 1920 solving problems through a sudden restructuring of the situation — “insight” — in a break with the dominant behaviorism.\n\nSource: https://fr.wikipedia.org/wiki/Wolfgang_K%C3%B6hler",
-    "astuce": null
+    "astuce": "Köhler had Sultan, the chimp who fitted two sticks together; Thorndike had cats in cages."
   },
   {
     "id": "35e4c666-4219-478d-8bd4-6e24d2101f2b",
@@ -402,7 +402,7 @@
       "Irving Janis": "An American psychologist born in Buffalo: minority influence is not his."
     },
     "explication": "Moscovici showed it in 1969: two confederates who consistently called blue slides “green” led other participants to say “green,” whereas when they alternated between the two colors, their influence fell back to the level of control groups. He also founded the theory of social representations.\n\nSource: https://fr.wikipedia.org/wiki/Influence_minoritaire",
-    "astuce": null
+    "astuce": "Asch: the group bends one person. Moscovici: a stubborn minority bends the group."
   },
   {
     "id": "fed58ee8-22e4-4f99-876d-02ed4cdc6a3c",
@@ -550,7 +550,7 @@
       "Karen Horney": "German-American psychoanalyst, known for her critique of Freud's “penis envy” and for her culturalist neo-Freudianism."
     },
     "explication": "Melanie Klein (1882-1960) developed, from the psychoanalysis of very young children, the concepts of the paranoid-schizoid position (splitting and projection) and the depressive position (integration of ambivalence), with a lasting influence on the British object relations school.\n\nSource: https://fr.wikipedia.org/wiki/Melanie_Klein",
-    "astuce": "Fitting: “klein” means “small” in German, and Melanie KLEIN probed the minds of the very small."
+    "astuce": "Klein means \"small\" in German: Melanie KLEIN probed the minds of the very small."
   },
   {
     "id": "45524d64-e2fa-4e16-9d41-fe6ce831c46b",
@@ -569,7 +569,7 @@
       "Marie Bonaparte": "French psychoanalyst, disciple and translator of Freud, whom she helped leave Vienna in 1938; the 1936 book is not hers."
     },
     "explication": "Anna Freud (1895-1982), daughter of Sigmund Freud, published The Ego and the Mechanisms of Defense in 1936, a classic that describes, with concrete examples, the ego's unconscious strategies for protecting itself from anxiety: repression, projection, sublimation, identification with the aggressor…\n\nSource: https://fr.wikipedia.org/wiki/Anna_Freud",
-    "astuce": null
+    "astuce": "Bonaparte translated the father, Klein challenged the daughter: the defenses book is Anna Freud's."
   },
   {
     "id": "02209ef7-ebcc-4a74-b158-58c0c570e724",
@@ -607,7 +607,7 @@
       "Karen Horney": "Psychoanalyst who criticized Freud's concept of penis envy, unrelated to occupational burnout."
     },
     "explication": "A pioneer of burnout research, Christina Maslach designed in 1981, with Susan E. Jackson, the Maslach Burnout Inventory (MBI), the most widely used instrument for measuring occupational burnout.\n\nSource: https://fr.wikipedia.org/wiki/Christina_Maslach",
-    "astuce": null
+    "astuce": "Maslach got the Stanford prison experiment stopped, then married its author, Philip Zimbardo."
   },
   {
     "id": "538be373-b710-498b-b7da-3a5e2637a0ed",
@@ -626,7 +626,7 @@
       "Eleanor Maccoby": "American developmental psychologist specializing in parent-child relationships and sex differences: the Strange Situation is not hers."
     },
     "explication": "She worked with John Bowlby. In her “Strange Situation,” a stranger enters, the mother leaves and then returns; depending on the child's reactions, she distinguishes in particular secure, avoidant, and ambivalent attachment.\n\nSource: https://fr.wikipedia.org/wiki/Mary_Ainsworth",
-    "astuce": null
+    "astuce": "Baumrind sorts parents, Ainsworth sorts children: the Strange Situation is Ainsworth's."
   },
   {
     "id": "624abab8-ebac-4542-8410-3eac610f56b2",
@@ -645,7 +645,7 @@
       "Eleanor Gibson": "American psychologist of perception, known for the “visual cliff” designed with Richard Walk to test toddlers: nothing on memory."
     },
     "explication": "Her work has had a major impact on how eyewitness testimony is assessed in court.\n\nSource: https://fr.wikipedia.org/wiki/Elizabeth_Loftus",
-    "astuce": "LOFTUS sounds a bit like LOST: she implanted false memories of getting lost in a mall as a child."
+    "astuce": "Hear LOST in LOFTUS: the classic false memory Loftus implanted was getting lost in a mall."
   },
   {
     "id": "99d5caf6-8425-4dc0-afc0-b4149f0bb255",
@@ -683,7 +683,7 @@
       "Early, late, acute, latent": "Markers of age and course. The trap: Bleuler does describe a latent schizophrenia, which he even believed to be the most common, but it is not one of his four subgroups; and “early” recalls Kraepelin's dementia praecox."
     },
     "explication": "Bleuler took up the three forms of dementia praecox described by Kraepelin (hebephrenic, catatonic, paranoid) and added the simple form, without delusions or hallucinations. He organized these four forms around a common trait, the splitting of psychic functions, which gives the illness its name.\n\nSource: https://en.wikipedia.org/wiki/Simple-type_schizophrenia",
-    "astuce": null
+    "astuce": "HEBEphrenic comes from Hebe, goddess of youth: the form that strikes in adolescence."
   },
   {
     "id": "266825a5-8247-4111-be70-8db38ab183de",
@@ -698,7 +698,7 @@
     ],
     "notesParChoix": null,
     "explication": "A German industrial designer who joined Braun in 1955 and headed its design from 1961 to 1995, Dieter Rams formulated ten principles (innovative, useful, aesthetic, understandable, unobtrusive, honest, long-lasting, thorough down to the last detail, environmentally friendly, “as little design as possible”) that notably influenced Apple's design.\n\nSource: https://fr.wikipedia.org/wiki/Dieter_Rams",
-    "astuce": null
+    "astuce": "The iPod echoes the 1958 Braun T3 radio: Apple was following Dieter Rams, not the other way round."
   },
   {
     "id": "c9478126-1c7a-4c5b-b02e-fcdd718095bc",
@@ -800,7 +800,7 @@
       "Louis Wirth": "Born in 1897, he was Thomas's student in Chicago, not his coauthor."
     },
     "explication": "Carried out mainly at the University of Chicago, this five-volume study, some 2,200 pages based largely on immigrants' letters, has remained a classic of empirical sociology.\n\nSource: https://en.wikipedia.org/wiki/The_Polish_Peasant_in_Europe_and_America",
-    "astuce": null
+    "astuce": "A study of Polish peasants needed a Pole: Znaniecki, who founded sociology in Poznań."
   },
   {
     "id": "62522621-3de7-42f7-9fe6-ae9bd90ef269",
@@ -834,7 +834,7 @@
     ],
     "notesParChoix": null,
     "explication": "In the first experiments, run by Western Electric itself, the lighting was varied: productivity rose both when the light increased and when it decreased. Workers were supposedly reacting to being observed, not to the material conditions themselves.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Hawthorne",
-    "astuce": null
+    "astuce": "The Cicero plant was called Hawthorne Works: the effect is named after a factory, not a researcher."
   },
   {
     "id": "492ec139-00fd-43d8-9bf0-dd47a09c94f0",

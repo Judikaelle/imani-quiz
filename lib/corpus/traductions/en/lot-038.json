@@ -81,7 +81,7 @@
     ],
     "notesParChoix": null,
     "explication": "The first game from the Montpellier studio, in December 2025 it became the first French game crowned “Game of the Year” at The Game Awards, with nine awards, a record for the ceremony.\n\nSource: https://fr.wikipedia.org/wiki/Clair_Obscur:_Expedition_33",
-    "astuce": null
+    "astuce": "Trap: the studio is Sandfall, but GreedFall is by Spiders. This one is Clair Obscur."
   },
   {
     "id": "d3ed9088-78c1-47d0-8120-169e1c480a4d",
@@ -187,7 +187,7 @@
       "Conan Exiles": "Survival game by Funcom (2018), set in the world of Conan the Barbarian."
     },
     "explication": "Known for its ruthless atmosphere where betrayal between players is common, Rust has been especially successful with streamers, its unpredictable, social side lending itself well to live video.\n\nSource: https://fr.wikipedia.org/wiki/Rust_(jeu_vid%C3%A9o)",
-    "astuce": null
+    "astuce": "Rust: you spawn naked, a rock in hand, and everything else you wrest from others."
   },
   {
     "id": "937fcbd3-a38f-4162-a486-3c061144ad29",
@@ -206,7 +206,7 @@
       "Call of Duty: Warzone": "Activision battle royale, released in March 2020."
     },
     "explication": "About a hundred players, parachuted in without gear, fight to the last survivor in a shrinking zone; the concept comes from the Japanese film Battle Royale (2000), which gave the genre its name.\n\nSource: https://fr.wikipedia.org/wiki/PUBG:_Battlegrounds",
-    "astuce": null
+    "astuce": "Fortnite only opened its battle royale mode in September 2017: PUBG was six months ahead."
   },
   {
     "id": "746ad5bc-465d-4b8f-9b45-3f03bfd33e32",
@@ -240,7 +240,7 @@
     ],
     "notesParChoix": null,
     "explication": "The game was praised at launch for the diversity of its playable cast. They're called heroes there, where Valorant speaks of agents, Apex Legends of legends, and Team Fortress 2 of classes.\n\nSource: https://en.wikipedia.org/wiki/Overwatch_(2016_video_game)",
-    "astuce": null
+    "astuce": "Overwatch is the heroes' task force, sworn to keep watch OVER the world."
   },
   {
     "id": "98e30080-7c68-4245-bcf2-7d934a033b02",
@@ -260,7 +260,7 @@
       "Rise of the Triad": "Apogee shooter released in 1994, first conceived as a sequel to Wolfenstein 3D."
     },
     "explication": "Developed by id Software, it draws on Muse Software's “Castle Wolfenstein” games (1981 and 1984); the studio followed up with “Doom” in 1993.\n\nSource: https://fr.wikipedia.org/wiki/Wolfenstein_3D",
-    "astuce": null
+    "astuce": "WOLF + STEIN, 'wolf stone': a Nazi castle. Hexen, by contrast, means 'witches'."
   },
   {
     "id": "c2dbc5da-1439-47d1-914e-06fed313aaa0",
@@ -294,7 +294,7 @@
       "Gears of War": "Third-person shooter by Epic Games, released in 2006 on Xbox 360."
     },
     "explication": "Halo was first meant to come out on Mac and PC: Steve Jobs unveiled it in July 1999 at Macworld Expo. Microsoft bought Bungie in June 2000 and made it the launch exclusive of its first Xbox, released on November 15, 2001, in the United States.\n\nSource: https://fr.wikipedia.org/wiki/Halo:_Combat_Evolved",
-    "astuce": null
+    "astuce": "The Halo is a ring-shaped world, like an angel's halo, girdling the sky."
   },
   {
     "id": "9551276e-0cd8-4c12-b7f1-f07ea18617ff",
@@ -313,7 +313,7 @@
       "Garry's Mod": "Sandbox by Facepunch Studios, born in 2004 as a mod for Valve's Source engine: players freely manipulate objects, with no survival at stake."
     },
     "explication": "The work of brothers Tarn and Zach Adams, this dwarf management game, known for its complexity and its austere ASCII-character display, has been distributed for free since 2006; a paid version came out on Steam in 2022.\n\nSource: https://fr.wikipedia.org/wiki/Dwarf_Fortress",
-    "astuce": "Before MINEcraft, dwarven miners: DWARF Fortress was already digging into the mountain."
+    "astuce": "Before MINEcraft, dwarves were already mining: DWARF Fortress dug into the mountain first."
   },
   {
     "id": "df70af56-2559-4e32-82ca-a2590bb3927a",
@@ -344,7 +344,7 @@
     ],
     "notesParChoix": null,
     "explication": "The game marked a turning point for the Japanese RPG genre in the West, notably thanks to its pre-rendered cutscenes, spectacular for the time, and the shocking, much-discussed death of one of its main characters.\n\nSource: https://fr.wikipedia.org/wiki/Final_Fantasy_VII",
-    "astuce": null
+    "astuce": "Cloud versus Sephiroth: the VII of FINAL FANTASY, on the first PlayStation."
   },
   {
     "id": "8d38539d-d93c-4713-b039-1b46d5aa60d2",
@@ -382,7 +382,7 @@
       "Plants vs. Zombies": "Defense game by PopCap Games (2009), first released on computers: players plant vegetation to fend off waves of zombies."
     },
     "explication": "The game spawned an animated film and a vast universe of spin-off products. The birds have good reason to be angry: the green pigs stole their eggs.\n\nSource: https://fr.wikipedia.org/wiki/Angry_Birds",
-    "astuce": null
+    "astuce": "Angry Birds: the birds are furious because the pigs stole their eggs."
   },
   {
     "id": "2da7a36b-fcb2-4f26-af67-06437572a348",
@@ -431,7 +431,7 @@
     ],
     "notesParChoix": null,
     "explication": "The fictional fungus behind the game's infection is directly inspired by the real fungus Ophiocordyceps unilateralis, which parasitizes certain ants in the wild and manipulates their behavior.\n\nSource: https://fr.wikipedia.org/wiki/The_Last_of_Us",
-    "astuce": null
+    "astuce": "The LAST of Us: Joel and Ellie, among the last humans facing the fungus."
   },
   {
     "id": "79cccb86-56c7-4200-a712-b28bc0f4e0c0",
@@ -450,7 +450,7 @@
       "Heavy Rain": "Interactive thriller from another Paris studio (2010), on the trail of the Origami Killer."
     },
     "explication": "Released in five episodes in 2015, the game is built on the butterfly effect: every time Max rewinds, the rest of the story changes. Critics praised its handling of taboo subjects, from online harassment to teen suicide.\n\nSource: https://fr.wikipedia.org/wiki/Life_is_Strange",
-    "astuce": null
+    "astuce": "The other three are Quantic Dream's; at Dontnod, Max rewinds a life that is STRANGE."
   },
   {
     "id": "ee573d7d-cd68-4986-a81c-1f37b7efbb57",
@@ -465,7 +465,7 @@
     ],
     "notesParChoix": null,
     "explication": "Its budget, development and marketing included, is estimated at more than $265 million, which made it the most expensive video game ever produced at the time of its release. In June 2026, it had passed 230 million copies shipped.\n\nSource: https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
-    "astuce": null
+    "astuce": "Los Santos, GTA V's Los Angeles: three playable characters, a first for the series."
   },
   {
     "id": "0335d567-043f-49c0-91bf-a0029cd385be",
@@ -514,7 +514,7 @@
       "Adam Sessler": "American journalist and host, the face of X-Play on TechTV and then G4; he didn't found The Game Awards."
     },
     "explication": "Canadian Geoff Keighley has covered video games since the 1990s. After producing the Spike Video Game Awards, he launched his own ceremony in 2014, The Game Awards, which he has hosted every December since, followed by Summer Game Fest in 2020.\n\nSource: https://fr.wikipedia.org/wiki/Geoff_Keighley",
-    "astuce": null
+    "astuce": "A 2012 photo of Geoff Keighley, seated between Doritos and Mountain Dew, became a meme."
   },
   {
     "id": "e7322f05-417a-457d-b68a-28fc3ee3fe8b",
@@ -529,7 +529,7 @@
     ],
     "notesParChoix": null,
     "explication": "Its first version debuted in 1998 in “Unreal,” the Epic shooter that gave the engine its name.\n\nSource: https://fr.wikipedia.org/wiki/Unreal_Engine",
-    "astuce": null
+    "astuce": "Epic built Unreal for its 1998 shooter Unreal, and it now runs Epic's own Fortnite."
   },
   {
     "id": "c63d5998-d187-488d-9c5f-bc192712569b",
@@ -548,7 +548,7 @@
       "The British Film Institute (BFI)": "Another British cultural institution, separate from BAFTA."
     },
     "explication": "That evening the BAFTA Games Awards were born: the academy, which already honored games among its interactive entertainment awards, now gave them a ceremony of their own.\n\nSource: https://fr.wikipedia.org/wiki/British_Academy_Games_Awards",
-    "astuce": null
+    "astuce": "'Film and Television' in its name, and yet it gives awards to games: BAFTA."
   },
   {
     "id": "b7f7e1bf-0b24-438f-8d13-ae75e383776c",
@@ -567,7 +567,7 @@
       "Mother Brain": "Final boss of the first Metroid, whom Samus must defeat."
     },
     "explication": "One of the original game's big surprises was revealing, only at the very end and only to the fastest players, that this armored bounty hunter was actually a woman, a rare twist for the time.\n\nSource: https://fr.wikipedia.org/wiki/Samus_Aran",
-    "astuce": null
+    "astuce": "Samus ARAN owes the name to Pelé, Edson ARANtes do Nascimento: the bounty hunter, not a monster."
   },
   {
     "id": "530b7dc7-7d86-4df8-a4d9-4435f45e8821",
@@ -700,7 +700,7 @@
       "Ninja Theory": "British studio known for Hellblade, unrelated to Resident Evil."
     },
     "explication": "According to Video Games Chronicle, M-Two, an Osaka studio headed by former Capcom producer Tatsuya Minami, ex-CEO of PlatinumGames, had been leading the remake since 2018, but its version, too faithful to the original, failed to win Capcom over, and Capcom took it in-house in early 2021 with many members of the Resident Evil 2 remake team.\n\nSource: https://fr.wikipedia.org/wiki/Resident_Evil_4_(jeu_vidéo,_2023)",
-    "astuce": "M-TWO sounds like “me too”: its take on the Resident Evil 4 remake copied the original too closely."
+    "astuce": "M-TWO sounds like 'me too': a studio that led the remake until Capcom took it back in-house."
   },
   {
     "id": "de611f48-cf09-4ccc-81d5-5f4fc9351768",
@@ -719,7 +719,7 @@
       "Raven Software": "It developed “Quake 4” in 2005, not the first installment from 1996."
     },
     "explication": "“Quake” is one of the first fully 3D games, and its multiplayer mode won over early internet users; based in Texas, the studio has belonged to ZeniMax Media since 2009.\n\nSource: https://fr.wikipedia.org/wiki/Id_Software",
-    "astuce": null
+    "astuce": "id, as in Freud's id: the studio behind Doom and Quake began as Ideas from the Deep."
   },
   {
     "id": "17e5dcb8-fa7e-4646-9a75-c44dcc324c3e",
@@ -753,7 +753,7 @@
     ],
     "notesParChoix": null,
     "explication": "Its parent company, Vivendi Games, merged with publisher Activision in 2008 to form Activision Blizzard, bought by Microsoft in 2023.\n\nSource: https://fr.wikipedia.org/wiki/Activision_Blizzard",
-    "astuce": null
+    "astuce": "id made Doom, Valve Half-Life, Bethesda Fallout; Blizzard, StarCraft and World of Warcraft."
   },
   {
     "id": "acda225c-3f48-4bf7-ae44-5053af123a36",
@@ -848,7 +848,7 @@
       "Bilibili": "Chinese streaming and gaming platform, not the game's developer."
     },
     "explication": "Genshin Impact was developed by Chinese studio miHoYo, whose subsidiary Cognosphere publishes it outside China under the HoYoverse brand; it came out on September 28, 2020, on PS4, PC, and mobile.\n\nSource: https://fr.wikipedia.org/wiki/Genshin_Impact",
-    "astuce": null
+    "astuce": "Founded by three Shanghai students, miHoYo has the motto 'Tech Otakus Save the World'."
   },
   {
     "id": "5cd98c44-5bf2-456e-a47f-1203a5b23c22",
@@ -886,6 +886,6 @@
       "Amplitude Studios": "Paris studio founded in 2010 by two Ubisoft alumni, specializing in strategy games like Endless Legend."
     },
     "explication": "These games rely on motion capture of professional actors and narrative choices with many branches, in a style often described as an “interactive movie” rather than a traditional action game.\n\nSource: https://fr.wikipedia.org/wiki/Quantic_Dream",
-    "astuce": null
+    "astuce": "Not Dontnod (Life is Strange): David Cage's DREAM of playable cinema is Quantic DREAM."
   }
 ]

@@ -102,7 +102,7 @@
   ],
   "notesParChoix": null,
   "explication": "New Delhi is the capital of India (Asia).\n\nSource: https://www.wikidata.org/wiki/Q668#inverse",
-  "astuce": "New Delhi is the district the British built inside Delhi: India's capital is the new city."
+  "astuce": "Built and inaugurated in 1931 for the British Raj, before Pakistan and Bangladesh: New Delhi."
  },
  {
   "id": "7a3d283d-b4a8-4d38-9b5e-1acc5bb2890f",
@@ -162,7 +162,7 @@
   ],
   "notesParChoix": null,
   "explication": "Oslo is the capital of Norway (Europe).\n\nSource: https://www.wikidata.org/wiki/Q20#inverse",
-  "astuce": "Oslo was called Christiania for three centuries before taking back its own name in 1925: Norway."
+  "astuce": "The Peace Prize in Oslo, the others in Stockholm: Nobel entrusted that one to Norway."
  },
  {
   "id": "25e9bc18-6586-4c8c-aa16-9ea7d3135d67",
@@ -177,7 +177,7 @@
   ],
   "notesParChoix": null,
   "explication": "Ottawa is the capital of Canada (North America).\n\nSource: https://www.wikidata.org/wiki/Q16#inverse",
-  "astuce": "Ottawa was picked for being neither Toronto nor Montreal: an English-French compromise. Canada."
+  "astuce": "Ottawa sits in Ontario, facing Quebec across the river: a capital between English and French."
  },
  {
   "id": "2f7ed6a2-dd0a-428f-99e8-4315d48a58c4",
@@ -456,7 +456,7 @@
    "The Strait of Hormuz": "It links the Persian Gulf to the Gulf of Oman, between Iran to the north and the Arabian Peninsula (UAE, Oman) to the south."
   },
   "explication": "This strait is only 14 km wide at its narrowest point — on a clear day, you can see the other continent's coast from either shore.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9troit_de_Gibraltar",
-  "astuce": "Gibraltar, Arabic “Jabal Tariq”: the mountain of Tariq, who crossed from Africa into Europe in 711."
+  "astuce": "Gibraltar comes from Jabal Tariq, \"Tariq's mountain,\" after the leader who crossed in 711."
  },
  {
   "id": "ff0726d1-1853-4268-b1c8-19b526cbdc80",
@@ -471,7 +471,7 @@
   ],
   "notesParChoix": null,
   "explication": "Germany's internet domain is .de.\n\nSource: https://www.wikidata.org/wiki/Q183",
-  "astuce": ".de for Germany, from Deutschland: the domain follows the country's own name, not the English one."
+  "astuce": ".de as in Deutschland. And .ge, the GE of GErmany, is a trap: that's Georgia."
  },
  {
   "id": "95e8866e-dd6e-41f4-83d9-cdb2478f59a3",
@@ -501,7 +501,7 @@
   ],
   "notesParChoix": null,
   "explication": "The internet domain of the United States is .us.\n\nSource: https://www.wikidata.org/wiki/Q30",
-  "astuce": ".us does exist, but Americans prefer .com: the generic domain has served as their national one."
+  "astuce": "A country domain is always two letters: .fr, .de, .us. Never .usa."
  },
  {
   "id": "b661287a-2420-4912-8804-5da536575f38",
@@ -778,7 +778,7 @@
    "The Gulf of Guinea": "A gulf of the Atlantic bordering West and Central Africa (Ghana, Nigeria, Cameroon…); depending on its definition, it covers 475,000 to 2,350,000 km²."
   },
   "explication": "The northeastern arm of the Indian Ocean, the Bay of Bengal receives the waters of great rivers such as the Ganges and the Brahmaputra, which form the largest delta in the world at their mouth.\n\nSource: https://fr.wikipedia.org/wiki/Golfe_du_Bengale",
-  "astuce": "Bangladesh means “land of Bengal”: the bay washing its shores bears that region's name."
+  "astuce": "Bangladesh means \"land of Bengal\": the bay that borders it bears the same name."
  },
  {
   "id": "49b68194-0ced-463c-8d22-32f758b3910f",

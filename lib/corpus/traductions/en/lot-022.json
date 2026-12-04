@@ -16,7 +16,7 @@
       "Abscisic acid": "The hormone of water stress and of seed and bud dormancy, not of climacteric fruit ripening."
     },
     "explication": "Ethylene, produced in a peak at the time of ripening, switches on the biochemical processes of ripening; that's why ventilating fruit to clear away this gas slows its ripening, and vice versa. A ripe banana slipped next to a rock-hard avocado thus makes it ripen faster.\n\nSource: https://fr.wikipedia.org/wiki/Éthylène",
-    "astuce": null
+    "astuce": "The only gaseous hormone has a hydrocarbon's name: ethylene, like ethane or propylene."
   },
   {
     "id": "93d3c252-bd18-4543-a3f5-59738809c1bd",
@@ -50,7 +50,7 @@
     ],
     "notesParChoix": null,
     "explication": "Its name, proposed in 1898 by Carl Benda, comes from the Greek mitos, “thread,” and chondros, “granule.” A cell can contain up to 2,000 of them, clustered where it uses the most ATP.\n\nSource: https://fr.wikipedia.org/wiki/Mitochondrie",
-    "astuce": null
+    "astuce": "All your mitochondria come from your mother, with their own DNA: a swallowed bacterium."
   },
   {
     "id": "7abcc5ce-cbe1-494c-9204-bdccd9c9ac49",
@@ -69,7 +69,7 @@
       "The hippocampus": "A structure of the temporal lobe, central to memory and spatial navigation."
     },
     "explication": "Located at the base of the brain, the hypothalamus controls the pituitary gland, often nicknamed the “master gland,” which in turn directs most of the body's other hormonal glands.\n\nSource: https://fr.wikipedia.org/wiki/Hypothalamus",
-    "astuce": null
+    "astuce": "Hypo-thalamus, Greek for under the chamber: this thermostat sits just below the thalamus."
   },
   {
     "id": "ec2fd6e2-9307-4eae-8d2f-8afd938723bd",
@@ -107,7 +107,7 @@
       "Eliminating innate immunity in favor of adaptive": "Both systems keep coexisting and cooperating after vaccination."
     },
     "explication": "By exposing the body to an attenuated or inactivated agent, or to fragments of it, a vaccine triggers an adaptive immune response that leaves behind memory B and T cells, ready to react faster and harder during a real infection.\n\nSource: https://fr.wikipedia.org/wiki/Vaccination",
-    "astuce": null
+    "astuce": "A vaccine is a rehearsal for the body: it keeps the intruder in memory."
   },
   {
     "id": "82af06e4-62ed-4e5e-b1cd-873d4be367b6",
@@ -127,7 +127,7 @@
       "Helium": "It in turn fuses into carbon and oxygen: that's the second stage, far from the end of the chain."
     },
     "explication": "In a massive star, hydrogen fuses into helium, helium into carbon, then come neon, oxygen and finally silicon, whose fusion forms an iron core. Fusing iron would cost energy: deprived of fuel, the core collapses and the star explodes as a supernova.\n\nSource: https://fr.wikipedia.org/wiki/Nucl%C3%A9osynth%C3%A8se_stellaire",
-    "astuce": null
+    "astuce": "Iron is the end of the line: one of the most stable nuclei, it has no energy left to give."
   },
   {
     "id": "dcb9db7e-8553-475b-9867-2b7cdb4149f4",
@@ -146,7 +146,7 @@
       "Heinrich Hertz": "Born in 1857, he was only two when this work began."
     },
     "explication": "Their spectroscope, perfected in 1859, revealed unknown lines in the mineral water of Dürkheim: those of cesium, named after the Latin caesius, “sky blue.” Rubidium followed in 1861.\n\nSource: https://periodic-table.rsc.org/element/55/caesium",
-    "astuce": null
+    "astuce": "Bunsen supplied the burner, Kirchhoff the prism: together they read the colors of flames."
   },
   {
     "id": "5eced887-fac1-4743-9e50-d1dc65f3a82a",
@@ -180,7 +180,7 @@
     ],
     "notesParChoix": null,
     "explication": "It's the principle behind stomach antacids, which neutralize excess hydrochloric acid in the stomach. It's also used to correct the pH of wastewater or farm soil.\n\nSource: https://fr.wikipedia.org/wiki/Neutralisation",
-    "astuce": null
+    "astuce": "NEUTRALization: acid and base cancel out, and the pH heads toward NEUTRAL, 7."
   },
   {
     "id": "533f53d2-3801-41b1-9eee-679a995390a1",
@@ -218,7 +218,7 @@
       "Sublimation": "The reverse path: from solid straight to gas, like dry ice vanishing without leaving anything wet."
     },
     "explication": "It's also called desublimation or reverse sublimation. Hoarfrost on winter mornings is an example: water vapor in the air deposits directly as ice crystals, without ever forming droplets.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9position_(physique)",
-    "astuce": null
+    "astuce": "Gas deposits itself straight as a solid, like frost on a window; sublimation goes the other way."
   },
   {
     "id": "efdf1727-d6d4-4594-b104-f84124813eb6",
@@ -237,7 +237,7 @@
       "Fenton reagents": "A solution of hydrogen peroxide and iron, used for oxidation."
     },
     "explication": "Discovered in 1900 by the French chemist Victor Grignard, they react with aldehydes and ketones to form alcohols, creating a carbon–carbon bond; they earned him the 1912 Nobel Prize in Chemistry.\n\nSource: https://fr.wikipedia.org/wiki/R%C3%A9actif_de_Grignard",
-    "astuce": null
+    "astuce": "Fehling and Tollens detect aldehydes; Grignard attacks them to turn them into alcohols."
   },
   {
     "id": "56b78cab-395f-432a-9d99-6d120a0cf810",
@@ -256,7 +256,7 @@
       "A sublimation reaction": "A direct transition from solid to gas: a change of state, not a chemical reaction."
     },
     "explication": "The species that loses electrons is said to be oxidized, the one that gains them is said to be reduced — the rusting of iron is an everyday example.\n\nSource: https://fr.wikipedia.org/wiki/Oxydor%C3%A9duction",
-    "astuce": null
+    "astuce": "Electrons: redox. Protons: neutralization. Dissolving and subliming are physical changes."
   },
   {
     "id": "44c4a629-5d21-45d5-91b7-7abd82107556",
@@ -332,7 +332,7 @@
       "Nuclear transfer cloning": "Used to produce a clone, not to precisely modify DNA."
     },
     "explication": "These “molecular scissors” are borrowed from the immune system of bacteria; published in 2012 in Science, their method revolutionized genetic engineering.\n\nSource: https://fr.wikipedia.org/wiki/Emmanuelle_Charpentier",
-    "astuce": null
+    "astuce": "PCR copies DNA (Nobel 1993), CRISPR cuts it: the 2020 Nobel went to the scissors."
   },
   {
     "id": "9c20f315-6d6d-42a3-bd34-21d7642883f3",
@@ -351,7 +351,7 @@
       "A second physics prize": "Unlike her first prize, her second one was in chemistry, not physics."
     },
     "explication": "In 1911, Marie Curie received the Nobel Prize in Chemistry “in recognition of her services to the advancement of chemistry by the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element,” becoming the first person to win two Nobel Prizes in two different fields.\n\nSource: https://fr.wikipedia.org/wiki/Marie_Curie",
-    "astuce": null
+    "astuce": "Radiation is physics; isolating an element is chemistry: 1903, then 1911."
   },
   {
     "id": "d35d90bf-0cb8-4f9c-a666-d2f70bfe63c1",
@@ -370,7 +370,7 @@
       "Fermium": "It's named after the physicist Enrico Fermi."
     },
     "explication": "The name was proposed as early as 1957 by the Nobel Institute of Physics in Stockholm, whose result could not be reproduced; the discovery was ultimately credited to the Dubna institute, but the name stuck.\n\nSource: https://fr.wikipedia.org/wiki/Nob%C3%A9lium",
-    "astuce": null
+    "astuce": "97 berkelium, 100 fermium, 101 mendelevium, 102 nobelium, 103 lawrencium."
   },
   {
     "id": "d2de8ed9-6e02-4e33-8385-f0f2e5c375a2",
@@ -389,7 +389,7 @@
       "1897": "Too late: Wöhler had died in 1882."
     },
     "explication": "Wöhler treated cyanic acid with ammonia: the resulting ammonium cyanate isomerized into urea. An organic compound was thus born outside any living organism, heralding the end of the theory of vital force.\n\nSource: https://fr.wikipedia.org/wiki/Urée",
-    "astuce": null
+    "astuce": "Urea \"without kidneys,\" wrote Wöhler in 1828, the year Jules Verne and Tolstoy were born."
   },
   {
     "id": "72698970-b4ae-4fec-b859-412a3aee149f",
@@ -408,7 +408,7 @@
       "1921": "That's the year of Frederick Soddy's Nobel Prize in Chemistry."
     },
     "explication": "This Nobel Prize in Chemistry rewarded “their synthesis of new radioactive elements”: in 1934, the couple had discovered artificial radioactivity.\n\nSource: https://fr.wikipedia.org/wiki/Frédéric_Joliot-Curie",
-    "astuce": null
+    "astuce": "Marie Curie died in 1934; the next year, Curie's daughter and son-in-law won theirs."
   },
   {
     "id": "2d3e903f-f42f-4999-a2e8-9ec9c9d30cbd",
@@ -427,7 +427,7 @@
       "1932": "That's the year James Chadwick discovered the neutron, well after Bohr's model."
     },
     "explication": "In 1913, Niels Bohr published his atomic model positing stable electron orbits of quantized energy, explaining the emission spectrum of hydrogen.\n\nSource: https://fr.wikipedia.org/wiki/Modèle_de_Bohr",
-    "astuce": null
+    "astuce": "Bohr quantized the atom a year before the Great War: 1914 minus one, so 1913."
   },
   {
     "id": "78754261-c4f8-4c90-8097-136d0ed39d1b",
@@ -446,7 +446,7 @@
       "1912": "That's the year of Sabatier and Grignard's Nobel Prize in Chemistry."
     },
     "explication": "Alfred Nobel developed dynamite in 1866 and patented it in 1867 in England, then in Sweden.\n\nSource: https://fr.wikipedia.org/wiki/Alfred_Nobel",
-    "astuce": null
+    "astuce": "In 1864 nitroglycerin killed Nobel's brother Emil; two years later, Alfred tamed it as dynamite."
   },
   {
     "id": "291e942c-2458-4405-8d08-46de8fe9b882",
@@ -465,7 +465,7 @@
       "1913": "That's the year of Bohr's atomic model, unrelated to the solubility of gases in a liquid."
     },
     "explication": "In 1803, William Henry formulated the law according to which, at constant temperature and at saturation, the amount of gas dissolved in a liquid is proportional to the partial pressure of that gas.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Henry",
-    "astuce": null
+    "astuce": "Boyle's law dates from 1662; Henry's from 1803, the year of the Louisiana Purchase."
   },
   {
     "id": "7ee31958-b754-4e88-ac7e-cbb63b34ddba",
@@ -484,7 +484,7 @@
       "1926": "That's the year Erwin Schrödinger formulated his wave equation in quantum mechanics."
     },
     "explication": "Raoult published it in the Comptes rendus de l'Académie des sciences of May 23, 1887, after measuring how substances dissolved in water and in eleven organic solvents lower the solvent's vapor pressure.\n\nSource: https://www.aps.org/apsnews/2011/05/this-month-in-physics-history",
-    "astuce": null
+    "astuce": "Raoult's law came out the year work began on the Eiffel Tower: 1887."
   },
   {
     "id": "8ebf3b75-3b56-40e8-9d03-4b83e3b4638f",
@@ -503,7 +503,7 @@
       "1802": "That's the year Gay-Lussac published Charles's law, relating volume and temperature at constant pressure."
     },
     "explication": "Robert Boyle published it in 1662, in the second edition of his “New Experiments” on the spring of the air; the Frenchman Edme Mariotte stated it in turn in 1676, hence its name, the Boyle–Mariotte law.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Boyle-Mariotte",
-    "astuce": null
+    "astuce": "Bernoulli 1738, Charles 1787, Gay-Lussac 1802: Boyle beat them all, back in 1662."
   },
   {
     "id": "8818f956-95ed-4bd7-b144-7b9cc9237f4d",
@@ -541,7 +541,7 @@
       "Saturn": "No major chemical element takes its name directly from Saturn."
     },
     "explication": "Klaproth had in fact obtained only an oxide, which he named “Uran”: the metal itself was not isolated until 1841, by the French chemist Eugène-Melchior Péligot.\n\nSource: https://fr.wikipedia.org/wiki/Uranium",
-    "astuce": null
+    "astuce": "The word is in the word: URANium comes from URANus, and neptunium and plutonium followed."
   },
   {
     "id": "7218481b-ac82-4959-b5ba-f3981e60c256",
@@ -560,7 +560,7 @@
       "Humphry Davy": "Davy notably confirmed the elemental nature of iodine and isolated several metals, but he did not discover bromine."
     },
     "explication": "Antoine Jérôme Balard identified bromine in 1826 in the mother liquor of the salt marshes of Montpellier and published his results before Carl Löwig, who had nonetheless isolated it as early as 1825.\n\nSource: https://fr.wikipedia.org/wiki/Brome",
-    "astuce": null
+    "astuce": "Liebig had it in a flask labeled iodine chloride: bromine's credit went to young Balard."
   },
   {
     "id": "a2acb4be-4c3d-4856-b13a-e92cd7e8420c",
@@ -579,7 +579,7 @@
       "William Henry": "In 1803, Henry formulated the law on the solubility of gases in a liquid, unrelated to Charles's law."
     },
     "explication": "Charles had published nothing about his experiments. Hence the other name sometimes given to this law, “Gay-Lussac's law” — a name usually reserved for the one relating pressure and temperature at constant volume.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Charles",
-    "astuce": null
+    "astuce": "A balloon fanatic like Charles: Gay-Lussac rose above 7,000 m in 1804."
   },
   {
     "id": "477e3681-352e-4ed8-a0da-d2a5a9faa68b",
@@ -598,7 +598,7 @@
       "Robert Grubbs": "Grubbs received the 2005 Nobel Prize in Chemistry for metathesis, a different honor from the 2019 one."
     },
     "explication": "In 2019, John Goodenough, Stanley Whittingham and Akira Yoshino received the Nobel Prize in Chemistry for the development of the lithium-ion battery: Whittingham laid its first stone during the oil crisis of the 1970s, Goodenough improved its cathode, and Yoshino turned it into a commercially viable design.\n\nSource: https://fr.wikipedia.org/wiki/John_B._Goodenough",
-    "astuce": null
+    "astuce": "Goodenough, 97, the cathode; Yoshino, the product; Whittingham, the pioneer at Exxon."
   },
   {
     "id": "803b8f4b-f500-45a6-b3e4-6b794ac87f17",
@@ -617,7 +617,7 @@
       "The half-equivalence point": "It's reached when only half of the acid has reacted: for a weak acid, the pH there equals the pKa."
     },
     "explication": "The equivalence point of an acid-base titration corresponds to the moment when the reactants have been mixed in the exact stoichiometric proportions of the reaction.\n\nSource: https://fr.wikipedia.org/wiki/Titrage",
-    "astuce": null
+    "astuce": "Equivalence: acid and base have been added in chemically equivalent amounts."
   },
   {
     "id": "dcce85e2-4d87-4af6-b4bc-7913a15c6125",
@@ -636,7 +636,7 @@
       "About 50%": "This level is far higher than that used in civilian light-water reactors, which stays below 5%."
     },
     "explication": "The fuel of civilian light-water reactors typically contains 3 to 5% uranium-235, compared with 0.71% in natural uranium extracted from mines; this is known as low-enriched uranium.\n\nSource: https://fr.wikipedia.org/wiki/Enrichissement_de_l%27uranium",
-    "astuce": null
+    "astuce": "Power plant: 3 to 5% uranium-235. Bomb: around 90%. Same metal, different dose."
   },
   {
     "id": "61ea2da1-b603-4ccf-84b2-f329f032dd0e",
@@ -655,7 +655,7 @@
       "Gas kinetics": "The kinetic theory of gases is the work of Maxwell and Boltzmann, not Nernst."
     },
     "explication": "The 1920 Nobel Prize in Chemistry was awarded to Walther Nernst “in recognition of his work in thermochemistry”: around 1906, his heat theorem foreshadowed the third law of thermodynamics. Reserved in 1920, the prize was presented to him in 1921.\n\nSource: https://fr.wikipedia.org/wiki/Walther_Nernst",
-    "astuce": null
+    "astuce": "The Nernst equation is electrochemical, but the Nobel honored heat: the third law."
   },
   {
     "id": "f99b48bd-831d-435b-8326-5260893ea9e0",
@@ -693,7 +693,7 @@
       "Acetic acid": "A weak acid, the main component of vinegar after water."
     },
     "explication": "Sulfuric acid is one of the most produced chemicals in the world, used notably in lead-acid batteries, fertilizers and petroleum refining.\n\nSource: https://fr.wikipedia.org/wiki/Acide_sulfurique",
-    "astuce": null
+    "astuce": "Vitriols, sulfates glassy as vitrum (Latin for glass), gave up their oil: sulfuric acid."
   },
   {
     "id": "ca26ace2-710d-400b-a109-1acdd4b23875",
@@ -708,7 +708,7 @@
     ],
     "notesParChoix": null,
     "explication": "A Swedish chemist, Scheele isolated oxygen around 1771–1772, before Priestley; but his only book, Chemical Treatise on Air and Fire, did not appear until 1777, which cost him priority for the discovery.\n\nSource: https://fr.wikipedia.org/wiki/Carl_Wilhelm_Scheele",
-    "astuce": null
+    "astuce": "Scheele made chlorine but Davy identified it; with oxygen, Priestley published first."
   },
   {
     "id": "5b8e9777-5956-4ac9-8131-75dfb997e017",
@@ -727,7 +727,7 @@
       "Emil Fischer": "He is known for his work on sugars and purines, which came after Kekulé."
     },
     "explication": "Kekulé proposed the ring structure of benzene in 1865 and recounted in 1890 that he had drawn inspiration from a dream of an ouroboros — an account whose authenticity is debated by historians of science.\n\nSource: https://fr.wikipedia.org/wiki/August_Kekulé",
-    "astuce": null
+    "astuce": "Kekulé dreamed often: before the snake, atoms dancing in chains on a London omnibus."
   },
   {
     "id": "e388862d-467c-442e-8157-934d43bd5be4",
@@ -746,7 +746,7 @@
       "Emil Fischer": "He is known for his work on sugars and purines, not on aspirin."
     },
     "explication": "Felix Hoffmann worked under the direction of Arthur Eichengrün, whose share in the discovery is still debated. Bayer registered the Aspirin trademark on March 6, 1899.\n\nSource: https://fr.wikipedia.org/wiki/Acide_ac%C3%A9tylsalicylique",
-    "astuce": null
+    "astuce": "Days after aspirin, the same Hoffmann synthesized another drug at Bayer: heroin."
   },
   {
     "id": "db01315b-ba8c-4cdd-99b1-00a690aa6244",
@@ -784,7 +784,7 @@
       "Charles Goodyear": "He is associated with the vulcanization of rubber, not with nylon."
     },
     "explication": "Wallace Carothers invented nylon on February 28, 1935, while working for the DuPont company. The fiber reached the general public with nylon stockings, in 1940.\n\nSource: https://fr.wikipedia.org/wiki/Nylon",
-    "astuce": null
+    "astuce": "Plunkett had Teflon, Baekeland Bakelite, Goodyear vulcanization; nylon was Carothers."
   },
   {
     "id": "7421419e-2373-40a5-9730-9685f98a76a3",
@@ -803,7 +803,7 @@
       "Felix Hoffmann": "He synthesized aspirin in 1897, with no link to PTFE."
     },
     "explication": "On April 6, 1938, at DuPont, a cylinder of tetrafluoroethylene stopped releasing anything: the gas had polymerized inside into a white powder that didn't stick to the walls, PTFE.\n\nSource: https://fr.wikipedia.org/wiki/Roy_Plunkett",
-    "astuce": null
+    "astuce": "Carothers had nylon, Baekeland Bakelite, Hoffmann aspirin: Teflon was Plunkett."
   },
   {
     "id": "c1997cf7-c928-424c-9936-bca088df9347",
@@ -822,7 +822,7 @@
       "Johan Gottlieb Gahn": "Gahn discovered manganese in 1774, more than twenty years after Cronstedt's discovery of nickel."
     },
     "explication": "The metal's name shortens this Kupfernickel, the “devil's copper”: miners blamed mischievous sprites, the nickels, for bewitching an ore from which they could extract no copper.\n\nSource: https://fr.wikipedia.org/wiki/Nickel",
-    "astuce": null
+    "astuce": "Scheele had chlorine, Gahn manganese, Berzelius selenium; nickel was Cronstedt's."
   },
   {
     "id": "ef460040-afeb-44e7-aa15-e37331b9ddd1",
@@ -837,7 +837,7 @@
     ],
     "notesParChoix": null,
     "explication": "He established it in the 1770s and 1780s by carefully weighing everything that goes into and comes out of a reaction, gases included. The maxim attributed to him, “nothing is lost, nothing is created, everything is transformed,” isn't from his pen: it sums up this principle.\n\nSource: https://fr.wikipedia.org/wiki/Antoine_Lavoisier",
-    "astuce": null
+    "astuce": "Lavoisier, a tax farmer, was guillotined in 1794: for the taxes, not for the chemistry."
   },
   {
     "id": "fe9bd9f2-df15-4f95-9251-2ba6cfaac1e5",
@@ -856,7 +856,7 @@
       "Nicolas Leblanc": "Also a French chemist, but he had nothing to do with the discovery of chromium."
     },
     "explication": "The element's name comes from the Greek khrôma, “color”: its compounds come in a variety of colors, like the chrome yellow of painters.\n\nSource: https://fr.wikipedia.org/wiki/Chrome",
-    "astuce": null
+    "astuce": "Vauquelin found chromium in 1797, then beryllium in 1798: two elements in two years."
   },
   {
     "id": "63e72b94-8995-4721-87f5-c32dda151497",
@@ -875,7 +875,7 @@
       "Emil Fischer": "He received the Nobel Prize in Chemistry in 1902, a year after van 't Hoff."
     },
     "explication": "A Dutch chemist, van 't Hoff had also founded stereochemistry in 1874, by pointing carbon's bonds toward the corners of a tetrahedron — an idea proposed at the same time by the Frenchman Joseph Le Bel.\n\nSource: https://fr.wikipedia.org/wiki/Jacobus_Henricus_van_%27t_Hoff",
-    "astuce": null
+    "astuce": "1901 van 't Hoff, 1902 Fischer, 1903 Arrhenius: the first three chemistry Nobels, in order."
   },
   {
     "id": "c8f6dbc8-f320-4653-842b-b0d2ea08ac5b",
@@ -894,7 +894,7 @@
       "Walther Nernst": "A German chemist, winner of the 1920 Nobel Prize in Chemistry: neither Swedish nor a 1903 laureate."
     },
     "explication": "His figure barely exceeds the top of the 2 to 4.5 °C range the IPCC would give more than a century later, in 2007.\n\nSource: https://fr.wikipedia.org/wiki/Svante_Arrhenius",
-    "astuce": null
+    "astuce": "Greta Thunberg's father, Svante, is named after this distant relative: Arrhenius."
   },
   {
     "id": "39229ba6-724c-4b73-a3d8-d0cfc1890b6e",
@@ -913,7 +913,7 @@
       "92": "The atomic number of uranium (U)."
     },
     "explication": "Gold (symbol Au, from the Latin aurum) has 79 protons — its rarity and chemical inertness have made it a precious metal since antiquity. Lead, the alchemists' dream, has only three more (82): CERN has measured this transmutation in its collider, for a fraction of a second.\n\nSource: https://fr.wikipedia.org/wiki/Or",
-    "astuce": null
+    "astuce": "Copper 29, silver 47, gold 79: the coinage-metal column, adding 18 then 32."
   },
   {
     "id": "68156947-abdb-4c9c-87bc-fe6ba9746d94",
@@ -932,6 +932,6 @@
       "About 9": "That's a basic value, the opposite of the acidity of gastric juice."
     },
     "explication": "Gastric juice has an average pH of around 2, an acidity that allows food to be broken down and many pathogens to be eliminated.\n\nSource: https://fr.wikipedia.org/wiki/Suc_gastrique",
-    "astuce": null
+    "astuce": "The stomach is as acidic as lemon juice: a pH of about 2."
   }
 ]

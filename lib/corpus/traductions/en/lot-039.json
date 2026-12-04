@@ -16,7 +16,7 @@
       "Deconstructeam": "Small independent Spanish studio, with no connection to Metroid Dread."
     },
     "explication": "Conceived for the Nintendo DS in the mid-2000s and then shelved, the project was entrusted to MercurySteam after its remake Metroid: Samus Returns (2017), and co-developed with Nintendo EPD.\n\nSource: https://en.wikipedia.org/wiki/Metroid_Dread",
-    "astuce": null
+    "astuce": "Blasphemous is The Game Kitchen's, Rime is Tequila Works'; Samus, twice, is MercurySteam's."
   },
   {
     "id": "ab36eecc-960c-4979-975f-1d25c74053e0",
@@ -54,7 +54,7 @@
       "Ubisoft": "A major French publisher, but Sifu was developed by a smaller independent studio."
     },
     "explication": "Sifu (“master” in Cantonese) was developed by the independent French studio Sloclap, based in Paris and already the maker of Absolver, and released on February 8, 2022; in it, the character ages with each death.\n\nSource: https://fr.wikipedia.org/wiki/Sifu_(jeu_vidéo)",
-    "astuce": null
+    "astuce": "Quantic Dream makes playable films, Dontnod Life is Strange; the kung fu is Sloclap."
   },
   {
     "id": "de6e9ef8-8fe5-412b-b484-73646e8afba2",
@@ -73,7 +73,7 @@
       "Amplitude Studios": "Also a French studio, with no connection to Stray."
     },
     "explication": "This small Montpellier studio, founded by two Ubisoft veterans, worked on the game for nearly seven years, with Annapurna Interactive as publisher; its hero is inspired by Murtaugh, a former stray cat.\n\nSource: https://fr.wikipedia.org/wiki/Stray",
-    "astuce": null
+    "astuce": "Dontnod has Life is Strange, Quantic Dream Detroit; the cat of Stray belongs to BlueTwelve."
   },
   {
     "id": "4c01b4e2-f80e-4c0b-972a-1f12dc8285f6",
@@ -130,7 +130,7 @@
       "Klei Entertainment": "Canadian studio known for Don't Starve, unrelated to Terraria."
     },
     "explication": "During development, Re-Logic had only two members: Andrew Spinks on programming and Finn Brice on design. Terraria sold 200,000 copies in its very first week.\n\nSource: https://fr.wikipedia.org/wiki/Terraria",
-    "astuce": null
+    "astuce": "REdigit founded RE-Logic; partner Finn Brice later left to found Chucklefish."
   },
   {
     "id": "ffb8bb8a-356d-407f-950a-d85d2567e059",
@@ -168,7 +168,7 @@
       "Retro Studios": "Nintendo's American subsidiary, known for Metroid Prime and Donkey Kong Country Returns, unrelated to Splatoon."
     },
     "explication": "Within Nintendo EAD Group No. 2, producer Hisashi Nogami's team started from a prototype in which blocks of “tofu” fought over territory with ink. In the game, released on Wii U, victory depends on the territory covered rather than on eliminations. It came out a few months before Nintendo EPD was born, in September 2015: so it still came from EAD.\n\nSource: https://fr.wikipedia.org/wiki/Splatoon",
-    "astuce": null
+    "astuce": "EAD Group No. 2 is the Animal Crossing team: Nogami had worked there before Splatoon."
   },
   {
     "id": "77927c99-a716-4d13-9474-dc99d4777559",
@@ -187,7 +187,7 @@
       "Level-5": "Studio known for Ni no Kuni and Professor Layton."
     },
     "explication": "Founded in 1999 by Tetsuya Takahashi and Hirohide Sugiura, two Square veterans, Monolith Soft became a Nintendo subsidiary in 2007 and then began Xenoblade Chronicles, released in Japan in 2010 on Wii.\n\nSource: https://fr.wikipedia.org/wiki/Monolith_Soft",
-    "astuce": null
+    "astuce": "Mistwalker made The Last Story, Level-5 Ni no Kuni, tri-Ace Star Ocean; Xenoblade, Monolith Soft."
   },
   {
     "id": "417d8a3b-8086-4a84-96e9-fb3b78a09be3",
@@ -225,7 +225,7 @@
       "11 bit studios": "Also a Polish studio, with no connection to this remake."
     },
     "explication": "Based in Kraków, Bloober Team had made its name with horror games such as Layers of Fear; the remake is published by Konami.\n\nSource: https://fr.wikipedia.org/wiki/Bloober_Team",
-    "astuce": null
+    "astuce": "CD Projekt has The Witcher, Techland Dying Light, 11 bit Frostpunk; the horror is Bloober."
   },
   {
     "id": "8bc49ce5-943c-4e00-a953-145578a0c33b",
@@ -244,7 +244,7 @@
       "Avalanche Studios": "Swedish studio that created the Just Cause series, not Helldivers."
     },
     "explication": "Published by Sony Interactive Entertainment, the game is the sequel to Helldivers (2015); it arrived on Xbox Series on August 26, 2025.\n\nSource: https://fr.wikipedia.org/wiki/Helldivers_2",
-    "astuce": "Helldivers 2 stratagems are called in by entering ARROWS: an ARROWhead game."
+    "astuce": "Stratagems are called in by typing ARROWS: a game from ARROWhead."
   },
   {
     "id": "0f65028f-c640-440f-a0b6-c1392be9c4fa",
@@ -282,7 +282,7 @@
       "Santa Monica Studio": "Studio behind the God of War series."
     },
     "explication": "The studio behind Spyro and Ratchet & Clank was still an outside partner of Sony when the game came out: it wasn't acquired until 2019.\n\nSource: https://fr.wikipedia.org/wiki/Insomniac_Games",
-    "astuce": null
+    "astuce": "Student by day, hero by night: Peter Parker barely sleeps, at INSOMNIAC."
   },
   {
     "id": "ba30e932-9454-41b8-8bc3-5f52e4fe904d",
@@ -301,7 +301,7 @@
       "Fatshark": "Swedish studio known for Warhammer: Vermintide, unrelated to Signalis."
     },
     "explication": "The German duo rose-engine spent eight years developing this survival horror game, published by Humble Games; it was first meant to be a side-scroller, before borrowing its look from the Resident Evil and Silent Hill games of the fifth console generation.\n\nSource: https://fr.wikipedia.org/wiki/Signalis",
-    "astuce": null
+    "astuce": "Mullins made Inscryption, Frictional Amnesia, Fatshark Vermintide; Signalis, rose-engine."
   },
   {
     "id": "a07a9233-ff85-4798-976a-248fd579b0ed",
@@ -339,7 +339,7 @@
       "Traveller's Tales": "British studio behind the LEGO games, including LEGO Harry Potter, and also a Warner Bros. Games subsidiary."
     },
     "explication": "Avalanche Software, a Salt Lake City studio long owned by Disney (Disney Infinity), was bought by Warner Bros. in January 2017; the game came out under the Portkey Games label, devoted to the world of Harry Potter.\n\nSource: https://fr.wikipedia.org/wiki/Avalanche_Software",
-    "astuce": null
+    "astuce": "Avalanche Studios makes Just Cause in Sweden; Avalanche SOFTWARE, of Salt Lake City, Hogwarts."
   },
   {
     "id": "aa9d3ffb-8d29-4ee4-a553-664aed3567d5",
@@ -358,7 +358,7 @@
       "Team Cherry": "Australian studio behind the Metroidvania Hollow Knight."
     },
     "explication": "Inspired by Greek mythology, Hades stars Zagreus, son of Hades, trying to escape the Underworld; the game had been playable in early access since December 2018.\n\nSource: https://fr.wikipedia.org/wiki/Hades_(jeu_vid%C3%A9o)",
-    "astuce": null
+    "astuce": "Team Cherry made Hollow Knight, Motion Twin Dead Cells; Hades comes from Supergiant."
   },
   {
     "id": "16faa70c-580a-4943-b3d4-591e1aef58dd",
@@ -415,7 +415,7 @@
       "Fortnitemares": "Name of Fortnite's seasonal Halloween events, not a late-November concert."
     },
     "explication": "On November 30, 2024, Remix: The Finale closed the Chapter 2 Remix season. Epic announced more than 14 million concurrent players (14.3 million according to the tracking site Fortnite.GG): a record for an in-game concert, ahead of the 12.3 million for Travis Scott's concert in 2020. The all-time record is still debated: Epic had announced 15.3 million players for the Galactus event in 2020.\n\nSource: https://musicbusinessworldwide.com/fortnites-remix-the-finale-concert-draws-over-14m-players-breaking-records",
-    "astuce": null
+    "astuce": "Eminem had already played the Big Bang in 2023; with Snoop in 2024, the finale is called Remix."
   },
   {
     "id": "14649f3c-894c-48e0-85ca-4cc0b8dc4366",
@@ -627,7 +627,7 @@
       "November 15, 2023": "Several months after the game's actual release."
     },
     "explication": "Developed in-house by Square Enix, the game didn't reach Windows until September 17, 2024, followed by Xbox Series on June 8, 2025.\n\nSource: https://fr.wikipedia.org/wiki/Final_Fantasy_XVI",
-    "astuce": null
+    "astuce": "Final Fantasy XVI came out the day after the longest day of 2023: the June 21 solstice."
   },
   {
     "id": "65825058-0797-406c-8be8-93214b5e5332",
@@ -646,7 +646,7 @@
       "November 3, 2023": "Several months after the actual release."
     },
     "explication": "Pikmin 4 was released on July 21, 2023, on Nintendo Switch, nearly eight years after Shigeru Miyamoto announced, in September 2015, that a new installment was in development.\n\nSource: https://fr.wikipedia.org/wiki/Pikmin_4",
-    "astuce": null
+    "astuce": "Pikmin 3 came out in July 2013: ten years later, in July again, Pikmin 4."
   },
   {
     "id": "ff9ec21d-d81a-43a1-bc5c-8d84732c11c0",
@@ -665,7 +665,7 @@
       "January 15, 2024": "Several months after the game's actual release."
     },
     "explication": "Announced at E3 2018, the game was first due out on November 11, 2022, before Bethesda delayed it in May 2022.\n\nSource: https://fr.wikipedia.org/wiki/Starfield",
-    "astuce": null
+    "astuce": "Starfield first aimed at 11/11/22, Skyrim's 11/11/11 birthday; delayed, it landed Sept. 6, 2023."
   },
   {
     "id": "58a322e4-c3e5-4444-9947-78c24cb66427",
@@ -790,7 +790,7 @@
       "God of War": "Santa Monica Studio (Sony) series launched in 2005, starring Kratos, a warrior at odds with the Greek and later the Norse gods."
     },
     "explication": "Created by the studio Naughty Dog in 2007, the series was adapted for the big screen in 2022, with Tom Holland as Nathan Drake.\n\nSource: https://fr.wikipedia.org/wiki/Uncharted",
-    "astuce": null
+    "astuce": "Drake claims descent from Sir Francis Drake, and heads where the map ends: UNCHARTED."
   },
   {
     "id": "54cdf5cb-f58a-4b10-9083-b0ab478ad016",
@@ -828,7 +828,7 @@
       "Dino Crisis": "Capcom survival horror series also launched in 1999, but against dinosaurs: the first installment is set on the fictional Ibis Island."
     },
     "explication": "The series is renowned for its oppressive atmosphere, focused more on psychological tension than on pure action.\n\nSource: https://fr.wikipedia.org/wiki/Silent_Hill_(s%C3%A9rie_de_jeux_vid%C3%A9o)",
-    "astuce": null
+    "astuce": "Silent HILL: an American hill town drowned in fog, where the silence is the scary part."
   },
   {
     "id": "436e37c0-52bc-4825-8ce3-facfab00a234",
@@ -923,6 +923,6 @@
       "Hideo Kojima": "Creator of the Metal Gear series."
     },
     "explication": "Before leading the design of the PlayStation, released in 1994, this engineer had created the SPC700, the Super Nintendo's sound chip; the console was born from a failed CD drive project with Nintendo.\n\nSource: https://fr.wikipedia.org/wiki/Ken_Kutaragi",
-    "astuce": null
+    "astuce": "Yokoi the Game Boy, Miyamoto Mario, Kojima Metal Gear; the PlayStation is Kutaragi."
   }
 ]

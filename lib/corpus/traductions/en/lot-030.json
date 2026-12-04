@@ -80,7 +80,7 @@
       "Perth": "Capital of the state of Western Australia."
     },
     "explication": "Canberra was built from scratch in the early 20th century as a political compromise between Sydney and Melbourne, which were both vying for the status of capital.\n\nSource: https://fr.wikipedia.org/wiki/Canberra",
-    "astuce": null
+    "astuce": "Neither Sydney nor Melbourne: Canberra was built between the two to settle the rivalry."
   },
   {
     "id": "32ecfcaf-121e-405e-9dff-03d073292da0",
@@ -110,7 +110,7 @@
     ],
     "notesParChoix": null,
     "explication": "New Delhi is the capital of India (Asia).\n\nSource: https://www.wikidata.org/wiki/Q668",
-    "astuce": "New Delhi is the district the British built inside Delhi: India's capital is the new city."
+    "astuce": "NEW Delhi: India's capital is the NEW city, not the old Delhi around it."
   },
   {
     "id": "d3dce00b-66ef-457b-9af4-2fa2aa4530f8",
@@ -245,7 +245,7 @@
     ],
     "notesParChoix": null,
     "explication": "Warsaw is the capital of Poland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q36",
-    "astuce": "Warsaw, over 80% razed in 1944, was rebuilt as it was from 18th-century paintings. Poland."
+    "astuce": "The WARSAW Pact, the Eastern Bloc's alliance, was signed in 1955 in the Polish capital."
   },
   {
     "id": "e4405d42-44ce-41b6-962d-81dd5dbb90c9",
@@ -275,7 +275,7 @@
     ],
     "notesParChoix": null,
     "explication": "Bern is the capital of Switzerland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q39",
-    "astuce": "Not Zurich, not Geneva: Bern, the bear city (Bär), chosen because it dominated no one."
+    "astuce": "The bear, Bär in German, is the emblem of BERN: the Swiss capital is neither Zurich nor Geneva."
   },
   {
     "id": "6671b102-5179-4937-b343-0d4821c11e39",
@@ -321,7 +321,7 @@
     ],
     "notesParChoix": null,
     "explication": "Washington is the capital of the United States (North America).\n\nSource: https://www.wikidata.org/wiki/Q30",
-    "astuce": "Washington is in no state: D.C. was carved out between Maryland and Virginia to belong to no one."
+    "astuce": "The first president's name went to a purpose-built capital: Washington, not New York."
   },
   {
     "id": "ede348cb-28eb-476d-8cfd-f3100cb9718f",
@@ -336,7 +336,7 @@
     ],
     "notesParChoix": null,
     "explication": "Brasília is the capital of Brazil (South America).\n\nSource: https://www.wikidata.org/wiki/Q155",
-    "astuce": "Brasília, built from nothing in four years, inland, so the coast would stop holding it all: Brazil."
+    "astuce": "The country is in the name: BRASÍLia, the city of Brasil, as Portuguese spells it."
   },
   {
     "id": "d47b2752-4010-48af-9dd7-41fc943c4da1",
@@ -351,7 +351,7 @@
     ],
     "notesParChoix": null,
     "explication": "Chosen in 1857 by Queen Victoria, on the advice of colonial leaders, notably for its position on the boundary between English-speaking Upper Canada and French-speaking Lower Canada, far from the American border.\n\nSource: https://fr.wikipedia.org/wiki/Ottawa",
-    "astuce": null
+    "astuce": "Capitals that aren't the biggest city: Ottawa, Canberra, Washington, Brasília."
   },
   {
     "id": "56563b25-bbc7-4fe1-90ce-fc0caa7d4ece",
@@ -528,7 +528,7 @@
       "Crete": "Greece's largest island, but smaller than Sicily."
     },
     "explication": "Separated from the Italian peninsula by the Strait of Messina, Sicily has been an autonomous region with special status within the Italian Republic since 1946.\n\nSource: https://fr.wikipedia.org/wiki/Sicile",
-    "astuce": null
+    "astuce": "The Italian boot kicks a triangular ball: Sicily, the island with three corners."
   },
   {
     "id": "aa31f30e-6fdb-4b9d-b10b-90fe0278f0de",
@@ -566,7 +566,7 @@
       "Perth": "Capital of Western Australia, the country's fourth-largest metro area."
     },
     "explication": "Metropolitan area included (“Greater Sydney”), Sydney remains the country's most populous city; Melbourne only pulls ahead in an Australian Bureau of Statistics boundary that attaches neighboring Melton to it. Melbourne's historic rival for the title of capital, Sydney ultimately had to leave that honor to Canberra, chosen as a compromise between the two cities.\n\nSource: https://en.wikipedia.org/wiki/List_of_cities_in_Australia_by_population",
-    "astuce": null
+    "astuce": "Sydney, the first British colony in 1788: the country's oldest city is also its most populous."
   },
   {
     "id": "ccc53fda-a1bd-4ae0-9d24-894d3e5e0529",
@@ -600,7 +600,7 @@
       "Republic of Karelia": "A Russian region bordering Finland, contiguous with the rest of the country."
     },
     "explication": "Formerly German Königsberg, taken by the Red Army in 1945 and then annexed by the USSR in 1946, Kaliningrad is now separated from the rest of Russia by two countries: by road or rail, the route crosses Lithuania and then Belarus.\n\nSource: https://fr.wikipedia.org/wiki/Kaliningrad_(oblast)",
-    "astuce": null
+    "astuce": "Kant barely ever left Königsberg: that city is now the exclave of Kaliningrad."
   },
   {
     "id": "7d1447a6-905d-47bb-9de0-8ec542eee82a",
@@ -619,7 +619,7 @@
       "Argentina–Chile border": "About 5,300 km along the Andes, shorter than this one."
     },
     "explication": "The border between Canada and the United States is longer in total (about 8,891 km), but it is split into two distinct sections (including the Alaska one) and is therefore not continuous. The Kazakhstan–Russia border measures, depending on the survey, from 6,846 to 7,644 km: more, in any case, than the longest Canada–US section (about 6,400 km).\n\nSource: https://fr.wikipedia.org/wiki/Frontière_entre_le_Kazakhstan_et_la_Russie",
-    "astuce": null
+    "astuce": "The largest landlocked country, Kazakhstan backs its whole north onto Russia, Caspian to Altai."
   },
   {
     "id": "1022ab55-1e02-4c28-a394-45d093d43c53",
@@ -672,7 +672,7 @@
       "The Aral Sea": "Another salt lake called a “sea,” which covered 67,500 km² in 1960 before losing nearly 90% of its area."
     },
     "explication": "Although salty and often called a “sea,” the Caspian is entirely surrounded by land and geographically classified as a lake — its area is comparable to that of Germany.\n\nSource: https://fr.wikipedia.org/wiki/Mer_Caspienne",
-    "astuce": null
+    "astuce": "The Dead Sea is saltier, Baikal deeper: the Caspian is the biggest."
   },
   {
     "id": "a12f5391-2a8d-474b-9752-74ecd47211d5",
@@ -691,7 +691,7 @@
       "The Sea of Okhotsk": "It lies north of Japan, between Hokkaido, Sakhalin, Kamchatka and the Kuril Islands."
     },
     "explication": "Its name is the subject of a lingering diplomatic dispute, with South Korea preferring the name “East Sea.”\n\nSource: https://fr.wikipedia.org/wiki/Mer_du_Japon",
-    "astuce": null
+    "astuce": "The Yellow Sea lies west of Korea, tinted by the Yellow River; to the east, the Sea of Japan."
   },
   {
     "id": "11b232b9-8283-4f99-9384-7c2ea1685880",
@@ -774,7 +774,7 @@
       "South Ossetia": "A separatist territory of Georgia, unrelated to Azerbaijan."
     },
     "explication": "Nakhchivan is separated from the rest of Azerbaijan by a strip of Armenian territory. Its short border with Turkey, only a few kilometers long, carries considerable geopolitical weight.\n\nSource: https://fr.wikipedia.org/wiki/Nakhitchevan",
-    "astuce": null
+    "astuce": "Legend says NAKHchivan means place of descent: Noah's, stepping off the Ark."
   },
   {
     "id": "02c64c44-c6c6-4db3-b95b-16a969664011",
@@ -793,7 +793,7 @@
       "The Gulf of St. Lawrence": "A gulf in eastern Canada, nowhere near the size of Hudson Bay."
     },
     "explication": "Hudson Bay is bordered by Manitoba, Ontario, Quebec and Nunavut. Despite its size, it is shallow (125 m on average); its rivers feed it fresh water, which lowers its surface salinity. Ice forms there as early as October and lasts until June. It is named after the explorer Henry Hudson, who was trapped in its ice in 1610.\n\nSource: https://fr.wikipedia.org/wiki/Baie_d%27Hudson",
-    "astuce": null
+    "astuce": "HUDSON Bay keeps the explorer's name: Henry Hudson's crew set the captain adrift there in 1611."
   },
   {
     "id": "b8e217bd-7dd1-472a-93cd-e3a594e370fd",
@@ -808,6 +808,6 @@
     ],
     "notesParChoix": null,
     "explication": "Seat of the Bolivian government, La Paz is nonetheless not the country's constitutional capital. Its center lies at 3,650 m, at the bottom of a basin overlooked by El Alto, on the Altiplano, at 4,000 m.\n\nSource: https://fr.wikipedia.org/wiki/La_Paz",
-    "astuce": null
+    "astuce": "La Paz sits at 3,650 m, higher than Aneto, the roof of the Pyrenees (3,404 m)."
   }
 ]

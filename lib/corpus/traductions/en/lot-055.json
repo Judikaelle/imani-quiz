@@ -65,7 +65,7 @@
       "Snell's law": "It describes the reflection and refraction of light at the boundary between two media."
     },
     "explication": "Robert Boyle published it in 1662, and Edme Mariotte rediscovered it in 1676 (hence “Boyle–Mariotte law” in French): the product P × V stays constant as long as the temperature doesn't change. It only holds well at low pressures, generally below 10 bar.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Boyle-Mariotte",
-    "astuce": null
+    "astuce": "Coulomb for charges, Ohm for circuits, Snell for light; gases go to Boyle (Mariotte, in France)."
   },
   {
     "id": "222a2249-ccdf-47d7-a4ce-0a2211d8d43a",
@@ -80,7 +80,7 @@
     ],
     "notesParChoix": null,
     "explication": "Formulated by Georg Ohm in 1827, this fundamental law of electricity is written U = R × I.\n\nSource: https://fr.wikipedia.org/wiki/Loi_d%27Ohm",
-    "astuce": "Resistance is measured in ohms (Ω): the law linking it to current and voltage is Ohm's."
+    "astuce": "The unit of resistance (Ω) bears Ohm's name, and so does the law of resistance."
   },
   {
     "id": "adc70279-d94b-4e46-b99c-ef59f11a3d1a",
@@ -114,7 +114,7 @@
       "Avogadro's law": "It says that equal volumes of gases, at the same temperature and pressure, contain the same number of molecules."
     },
     "explication": "A gas's partial pressure is the pressure it would have if it alone filled the whole volume: in air, about 78% of the pressure thus comes from nitrogen and 21% from oxygen. John Dalton discovered this law in 1801.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Dalton",
-    "astuce": "Like the outlaw Dalton Gang riding together, the gases in a mix add up their pressures."
+    "astuce": "John Dalton, of atomic theory: in a mix, each gas acts alone, and the pressures simply add up."
   },
   {
     "id": "08f1b405-3ec9-40e7-8de0-2db1ad6b612c",
@@ -201,7 +201,7 @@
       "Mars": "Axis tilted about 25°, close to Earth's: hence seasons, as on our planet."
     },
     "explication": "Its axis is tilted about 98 degrees, probably as the result of a major collision in its past: lying almost in the plane of its orbit, the planet turns first one pole, then the other, toward the Sun, and each pole gets about 42 years of continuous daylight, followed by as many of night.\n\nSource: https://fr.wikipedia.org/wiki/Uranus_(plan%C3%A8te)",
-    "astuce": null
+    "astuce": "Venus is odd for spinning backward; Uranus for spinning lying down."
   },
   {
     "id": "459d20e0-62b6-4423-a191-7bf53ca40303",
@@ -307,7 +307,7 @@
       "Vitaly Ginzburg, Alexei Abrikosov and Pyotr Kapitsa": "Real Soviet physicists too, but none was honored in 1958."
     },
     "explication": "Cherenkov studied the phenomenon from 1934; Frank and Tamm gave its theoretical explanation in 1937: a charged particle exceeds, in a medium, the speed of light in that medium. This is the Cherenkov effect.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Tcherenkov",
-    "astuce": null
+    "astuce": "Cherenkov saw the blue, Frank and Tamm explained it: a 'sonic boom' made of light."
   },
   {
     "id": "66224cbf-83e3-4692-92b0-4bfe4e16b35f",
@@ -326,7 +326,7 @@
       "Max Planck": "Founder of quantum theory, Nobel Prize 1918."
     },
     "explication": "Published in 1915, this theory describes gravity not as a classical force but as a curvature of spacetime caused by the mass of objects — confirmed experimentally as early as 1919.\n\nSource: https://fr.wikipedia.org/wiki/Relativit%C3%A9_g%C3%A9n%C3%A9rale",
-    "astuce": "Einstein sounds like “ein Stein,” a stone: on a taut sheet, it dents it as mass curves spacetime."
+    "astuce": "EIN STEIN is German for 'one stone': on a stretched sheet it sinks a well. Mass curves space."
   },
   {
     "id": "cad749ad-f79e-400b-ba50-581289bd7b09",
@@ -345,7 +345,7 @@
       "Steven Weinberg": "Contributed to electroweak unification, unrelated to the choice of the name “quark.”"
     },
     "explication": "Gell-Mann took the word “quark” from the line “Three quarks for Muster Mark!” in Joyce's novel, to name the elementary constituents of hadrons.\n\nSource: https://fr.wikipedia.org/wiki/Quark",
-    "astuce": null
+    "astuce": "Zweig said 'aces', Feynman 'partons': the word borrowed from Joyce is Gell-Mann's."
   },
   {
     "id": "fdbc2a5b-4dd7-42e1-8105-4e88ec4a2fb0",
@@ -360,7 +360,7 @@
     ],
     "notesParChoix": null,
     "explication": "The Soviet cosmonaut completed one full orbit of Earth aboard Vostok 1 on April 12, 1961, a 108-minute flight that marked a decisive turning point in the space race.\n\nSource: https://fr.wikipedia.org/wiki/Youri_Gagarine",
-    "astuce": null
+    "astuce": "Gagarin first; Shepard the first American, Tereshkova the first woman, Armstrong the Moon."
   },
   {
     "id": "eddb14b3-f6e9-4586-bc35-45f2135fec63",
@@ -379,7 +379,7 @@
       "About 38 milliseconds per day": "This value, a thousand times too large, would correspond to a positioning error of several thousand kilometers."
     },
     "explication": "Special relativity slows GPS satellite clocks by 7 µs/day, while general relativity speeds them up by 45 µs/day; the net result is a gain of 38 µs/day, corrected to keep the system accurate.\n\nSource: https://fr.wikipedia.org/wiki/Global_Positioning_System",
-    "astuce": null
+    "astuce": "38 µs, nothing at all? At light speed, it's 11 km of position error per day."
   },
   {
     "id": "583f6dd4-5eef-42c7-b559-7448587887bf",
@@ -455,7 +455,7 @@
       "June 22, 1799": "On that day, the “Kilogram of the Archives,” a platinum standard, was deposited in the Archives: the start of defining the kilogram by a metal object, not its end."
     },
     "explication": "Voted on November 16, 2018, by the 26th General Conference on Weights and Measures, the revision of the International System of Units took effect on May 20, 2019: since then, the kilogram has been defined using the Planck constant, no longer by the mass of the international prototype, the “Big K.” May 20 is also the anniversary of the Metre Convention, signed in 1875.\n\nSource: https://fr.wikipedia.org/wiki/Kilogramme",
-    "astuce": "The new kilogram took effect on a holiday: May 20, 2019, World Metrology Day."
+    "astuce": "Voted in 2018, applied on May 20, World Metrology Day: the kilo changed in 2019."
   },
   {
     "id": "bf43c957-d5d7-45a9-b497-7349e4ff1f23",
@@ -587,7 +587,7 @@
     ],
     "notesParChoix": null,
     "explication": "Hindsight bias distorts the memory of one's own past uncertainty once the outcome is known.\n\nSource: https://fr.wikipedia.org/wiki/Biais_rétrospectif",
-    "astuce": "HINDsight looks back from BEHIND: from there, everything seems to have been obvious all along."
+    "astuce": "Hindsight is 20/20: the bias that turns you into a prophet after the fact."
   },
   {
     "id": "cb1e8b5a-68b1-470e-93d9-ea892d319990",
@@ -602,7 +602,7 @@
     ],
     "notesParChoix": null,
     "explication": "Each toss being independent, the probability stays 50/50 whatever the history — the gambler's fallacy wrongly assumes that chance “evens itself out.”\n\nSource: https://fr.wikipedia.org/wiki/Erreur_du_parieur",
-    "astuce": null
+    "astuce": "Monte Carlo, 1913: black came up 26 times in a row, and gamblers went broke betting on red."
   },
   {
     "id": "8bfe7ff1-c861-41e9-9720-0cfdbd669484",
@@ -674,7 +674,7 @@
       "The halo effect": "A bias in which an overall impression influences judgments about a person's specific qualities."
     },
     "explication": "The more people around a victim, the more each one waits for someone else to act: responsibility is diluted in the crowd. In 1968, social psychologists John Darley and Bibb Latané demonstrated the bystander effect in the lab, after the outcry over the murder of Kitty Genovese in New York (1964), supposedly witnessed passively by 38 neighbors. That account, greatly exaggerated, has since been corrected: there were fewer witnesses, and some did call the police.\n\nSource: https://fr.wikipedia.org/wiki/Effet_du_t%C3%A9moin",
-    "astuce": null
+    "astuce": "First-aid trainers teach it: point at one person, and that bystander stops waiting."
   },
   {
     "id": "0db898ba-eb1f-47d8-a3f3-642fb6634b83",
@@ -708,7 +708,7 @@
       "University of Michigan": "The 1975 study doesn't concern it: it was about Berkeley's admissions in fall 1973."
     },
     "explication": "In fall 1973, 44% of male applicants to master's or doctoral programs were admitted, versus 35% of women. But women mostly applied to the most selective departments: once departments were taken into account, the study by Bickel, Hammel, and O'Connell even found a slight bias in their favor. It is the textbook example of Simpson's paradox.\n\nSource: https://en.wikipedia.org/wiki/Simpson%27s_paradox",
-    "astuce": null
+    "astuce": "An in-house study: Bickel and Hammel taught at Berkeley, which was examining itself."
   },
   {
     "id": "30003f8d-b7e4-4ff4-96c2-ea7bc303c0de",
@@ -776,7 +776,7 @@
     ],
     "notesParChoix": null,
     "explication": "In one of the most cited papers in the history of psychology, George Miller proposed that immediate memory can hold about seven units of information (“chunks”), give or take two. Later research (Cowan, 2001) revised this figure downward.\n\nSource: https://fr.wikipedia.org/wiki/Le_nombre_magique_sept,_plus_ou_moins_deux",
-    "astuce": null
+    "astuce": "Baddeley has working memory, Tulving episodic memory; the magical number seven is Miller's."
   },
   {
     "id": "b002d30f-581b-4372-a69d-cced42335fe6",
@@ -791,7 +791,7 @@
     ],
     "notesParChoix": null,
     "explication": "Among his English subjects, the tale's “canoes” sooner or later turned into “boats”: for Bartlett, remembering is not reviving a fixed trace but an imaginative reconstruction.\n\nSource: https://en.wikipedia.org/wiki/Frederic_Bartlett",
-    "astuce": null
+    "astuce": "Loftus has the car that \"smashed\", Tulving episodic memory; the ghosts of 1932 are Bartlett's."
   },
   {
     "id": "f4c7024c-3f82-4474-9875-81c529e7c7c0",
@@ -844,7 +844,7 @@
     ],
     "notesParChoix": null,
     "explication": "In his paper “The Intuitive Psychologist and His Shortcomings” (1977), Lee Ross introduced the term “fundamental attribution error,” drawing in particular on earlier work by Edward Jones and Victor Harris.\n\nSource: https://fr.wikipedia.org/wiki/Erreur_fondamentale_d%27attribution",
-    "astuce": null
+    "astuce": "Heider founded attribution, Kelley added covariation; the \"fundamental\" error was named by Ross."
   },
   {
     "id": "faef66b2-fb97-4183-8b2d-3f272a11b79e",

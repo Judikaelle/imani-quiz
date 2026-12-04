@@ -162,6 +162,14 @@ export const CHANGELOG: Release[] = [
         kind: "ajout",
         text: "**Outillage — les traductions rangées dans la base de questions**&nbsp;: une table à part, une ligne par question et par langue, que la question supprimée emporte avec elle. Les 3&nbsp;238 questions y sont en anglais&nbsp;; le jeu ne les montre pas encore. `npm run traductions:importer -- en` les y reverse après une retouche de lot, à blanc d’abord.",
       },
+      {
+        kind: "ajout",
+        text: "**1&nbsp;227 astuces de plus à la fin des questions**&nbsp;: celles des lots 1 à 5, 7 et 8, écrites en novembre et restées dans leurs fichiers, sont passées dans la base. 452 attendent encore qu’on les tranche dans Debug › Astuces.",
+      },
+      {
+        kind: "ajout",
+        text: "**Outillage — ces astuces traduites en anglais**&nbsp;: les jeux de mots qui ne tenaient qu’en français sont réécrits avec une accroche anglaise. 2&nbsp;751 des 3&nbsp;238 traductions ont désormais une astuce. Les traducteurs ont relevé cinq faits douteux dans les astuces françaises (saint Denis, Foucault, la Switch 2, M-Two, les côtes du Canada), notés pour être corrigés.",
+      },
     ],
   },
   {

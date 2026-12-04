@@ -16,7 +16,7 @@
       "Euclid's theorem": "States that there are infinitely many primes, without offering a way to recognize them."
     },
     "explication": "This theorem provides a primality test, but an inefficient one in practice, since computing the factorial becomes very costly for large numbers.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Wilson",
-    "astuce": null
+    "astuce": "Same p − 1 in both: Fermat makes it a power, Wilson a factorial, the '!'."
   },
   {
     "id": "f382f558-feba-479d-a110-0aac01bad1fe",
@@ -35,7 +35,7 @@
       "Helly's theorem": "Also a result in geometry, with no graph and no coloring."
     },
     "explication": "This theorem formalizes the idea that complete disorder is impossible in a large enough structure: for example, among any 6 people, there are always 3 who all know one another or 3 who are mutual strangers.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Ramsey",
-    "astuce": null
+    "astuce": "Frank Ramsey died at 26, leaving a name to the order no disorder can avoid."
   },
   {
     "id": "8c31c24f-586a-4e8b-b464-426eddc75909",
@@ -54,7 +54,7 @@
       "Ptolemy's theorem": "This theorem relates the diagonals and sides of a quadrilateral inscribed in a circle."
     },
     "explication": "Conjectured by Maclaurin as early as 1720, it is named after Étienne Bézout, who proved it in 1764 for the case where all intersections are simple. It holds over an algebraically closed field; without counting multiplicities, the number of points is only bounded above by m × n.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Bézout",
-    "astuce": null
+    "astuce": "Bézout's identity is about divisors; curves crossing in m × n points is the theorem."
   },
   {
     "id": "2d6a9da0-aadd-4bf6-be31-b3e306da74a3",
@@ -131,7 +131,7 @@
       "Morley's theorem": "Concerns the angle trisectors of a triangle."
     },
     "explication": "Stated by the Austrian Georg Pick in 1899, this theorem gives the formula A = i + b/2 − 1, where i is the number of interior points and b the number of boundary points.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Pick",
-    "astuce": "Like a hen PECKING grain on a grid: PICK's theorem counts the points to find the area."
+    "astuce": "Just PICK the lattice points, inside and on the edge, and the area follows."
   },
   {
     "id": "72e9fe67-10da-4c55-bee0-79b17e22b04e",
@@ -150,7 +150,7 @@
       "Varignon's theorem": "Concerns the midpoints of the sides of a quadrilateral."
     },
     "explication": "The theorem is traditionally attributed to Napoleon Bonaparte, but nothing proves he was its author: the statement appeared in 1825 in The Ladies' Diary, four years after his death.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Napoléon",
-    "astuce": null
+    "astuce": "Elected to the Institut in 1797, Bonaparte loved geometry enough to get credit for this."
   },
   {
     "id": "b347d415-e778-4856-bfd4-42438abd9861",
@@ -169,7 +169,7 @@
       "The intercept theorem": "Concerns the proportionality of segments cut by parallel lines."
     },
     "explication": "Due to Pierre Varignon, this theorem applies to any quadrilateral, including nonconvex or crossed ones — the resulting parallelogram is sometimes called the “Varignon parallelogram.”\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Varignon",
-    "astuce": null
+    "astuce": "VARIgnon: the quadrilateral VARIES, but its midpoints always make a parallelogram."
   },
   {
     "id": "0ddbb574-8932-4cd5-bcef-b472e9427aba",
@@ -188,7 +188,7 @@
       "Heron's formula": "Computes a triangle's area from its three sides — a different subject."
     },
     "explication": "This theorem applies only to cyclic quadrilaterals (those that can be inscribed in a circle) and yields the Pythagorean theorem in the special case of a rectangle. Ptolemy used it to build his table of chords.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Ptolémée",
-    "astuce": null
+    "astuce": "The astronomer who put Earth at the center kept this theorem inside a circle: Ptolemy."
   },
   {
     "id": "f587cc0e-0275-4bf9-9aea-be8447f695e2",
@@ -207,7 +207,7 @@
       "Varignon's theorem": "It doesn't cut any angle into three."
     },
     "explication": "Colleagues found the result so beautiful that they nicknamed it “Morley's miracle”; Frank Morley had proposed a solution, but a rigorous proof came only later.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Morley",
-    "astuce": null
+    "astuce": "Napoleon glues equilateral triangles onto the sides; Morley cuts each angle into three."
   },
   {
     "id": "1d981e38-5516-43bf-b764-d0a941c584b3",
@@ -227,7 +227,7 @@
       "Morley's theorem": "Concerns the angle trisectors of a triangle."
     },
     "explication": "This constant equals the triangle's height. Proved by the Italian Vincenzo Viviani.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Viviani",
-    "astuce": "Wherever a point “lives” (vive, in French) in an equilateral triangle, Viviani gives the same sum."
+    "astuce": "Viviani, Galileo's last pupil and first biographer, found a sum that never moves."
   },
   {
     "id": "79546db0-528e-48b7-9086-511bda0f0e0f",
@@ -246,7 +246,7 @@
       "Napoleon's theorem": "Concerns equilateral triangles built on the sides of a triangle."
     },
     "explication": "Giovanni Ceva published it in 1678: the three lines are concurrent if and only if the product of the three ratios of the segments they cut on the sides equals 1. Ibn Hud, king of Zaragoza, had already proved it in the 11th century. Menelaus's theorem, its dual, deals with collinearity rather than concurrence.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Ceva",
-    "astuce": "Lines from a vertex are called CEVIANS, after CEVA: the theorem says when they're concurrent."
+    "astuce": "Lines from a vertex to the opposite side are called CEVIANS, in honor of CEVA."
   },
   {
     "id": "ee4f1d44-6f86-43b7-88e4-b08a65b413b8",
@@ -284,7 +284,7 @@
       "Chebyshev's inequality": "Bounds the probability of deviating from the mean; has nothing to do with conditioning."
     },
     "explication": "Sent to the Royal Society by his friend Richard Price two years after the death of Thomas Bayes in 1761, this theorem of conditional probability underpins Bayesian inference.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Bayes",
-    "astuce": null
+    "astuce": "A minister who flips the 'given': Reverend Thomas Bayes, from P(B|A) to P(A|B)."
   },
   {
     "id": "c40bab00-778b-415e-9795-97292ccabd7f",
@@ -304,7 +304,7 @@
       "Markov's inequality": "Bounds the probability that a nonnegative variable exceeds a given value."
     },
     "explication": "First proved by Laplace in 1809, it explains why the normal distribution (the bell curve) is everywhere in statistics: all it takes is for the summed variables to have finite variance.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_central_limite",
-    "astuce": null
+    "astuce": "Large numbers: the mean settles down; central limit: its deviations draw a bell."
   },
   {
     "id": "12cde46c-726f-4142-8c3f-001d7b5096ba",
@@ -362,7 +362,7 @@
       "The intermediate value theorem": "This theorem guarantees that a continuous function on an interval takes every value between f(a) and f(b)."
     },
     "explication": "Its strengthened version also shows that the solution depends continuously on the initial condition; it is sometimes called the Picard–Lindelöf theorem.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Cauchy-Lipschitz",
-    "astuce": "Cauchy's initial condition, Lipschitz's inequality: the theorem bears both names, Cauchy–Lipschitz."
+    "astuce": "Initial value: CAUCHY problem; the k inequality: LIPSCHITZ condition. Hence both names."
   },
   {
     "id": "66f48dd5-79cc-4598-ac77-46579d13802d",
@@ -400,7 +400,7 @@
       "The Stone–Weierstrass theorem": "This theorem concerns the uniform approximation of continuous functions by subalgebras."
     },
     "explication": "Brouwer proved it for the disk in 1909, then in every dimension in 1912, two years after Hadamard. It generalizes to any continuous map from a nonempty compact convex subset of a finite-dimensional Euclidean space to itself.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_du_point_fixe_de_Brouwer",
-    "astuce": "BROUWER, as in BREW: stir a cup of coffee, and some point of it ends up right where it started."
+    "astuce": "Crumple a sheet onto its twin: some point lands right above its own spot. That's Brouwer."
   },
   {
     "id": "2040157d-684c-46a9-b971-740a6ab62fce",
@@ -458,7 +458,7 @@
       "Catalan's conjecture": "This number-theory conjecture, proved in 2002, concerns consecutive perfect powers."
     },
     "explication": "David Hilbert proved it in 1909, answering the problem posed by Edward Waring in 1770. The search for the smallest value of s for each k went on long afterward: for fourth powers, the value 19 was established only in 1986.\n\nSource: https://fr.wikipedia.org/wiki/Problème_de_Waring",
-    "astuce": null
+    "astuce": "Lagrange: four squares suffice; Waring extends it to every power, Hilbert proves it."
   },
   {
     "id": "d80073c2-dd40-43b7-9263-f4cc9ba883f3",
@@ -477,7 +477,7 @@
       "The “last universalist”": "A phrase that salutes the breadth of a body of work, not rigor in analysis; it doesn't refer to Weierstrass."
     },
     "explication": "His rigorous definition of continuity (for every positive ε, there exists a positive δ such that...) became the standard taught today, making it possible to prove unambiguously theorems previously accepted on intuition.\n\nSource: https://fr.wikipedia.org/wiki/Karl_Weierstrass",
-    "astuce": null
+    "astuce": "Prince of mathematicians is Gauss; ε-δ makes Weierstrass the father of modern analysis."
   },
   {
     "id": "72f9df1f-309b-4fd6-aa73-cc951ba6a00b",
@@ -496,7 +496,7 @@
       "The Riemann hypothesis": "It is connected to this result, but isn't its statement."
     },
     "explication": "Conjectured at the end of the 18th century by Gauss and Legendre, it was proved independently in 1896 by Jacques Hadamard and Charles-Jean de La Vallée Poussin. It quantifies how the primes “thin out” on the way to infinity, without giving their exact positions.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_des_nombres_premiers",
-    "astuce": null
+    "astuce": "Bertrand puts a prime between n and 2n; THE prime number theorem counts them: x/ln x."
   },
   {
     "id": "3a554705-9bbc-43fc-89ff-6de5aac787bf",
@@ -515,7 +515,7 @@
       "The Suslin hypothesis": "Concerns a characterization of the real line by its order properties; also independent of ZFC, but a different statement."
     },
     "explication": "Gödel showed that the continuum hypothesis could not be disproved from the ZFC axioms, and Cohen, with his forcing method, that it could not be proved from them either: it is therefore independent of these axioms.\n\nSource: https://fr.wikipedia.org/wiki/Hypothèse_du_continu",
-    "astuce": "The “continuum” is the real line: the continuum hypothesis is about the size of that infinity."
+    "astuce": "The reals' size is called 'the cardinality of the CONTINUUM': hence the name."
   },
   {
     "id": "189b143e-b997-42c0-85e3-bf023237393a",
@@ -549,7 +549,7 @@
     ],
     "notesParChoix": null,
     "explication": "Verified by computer for every even number up to 4 × 10¹⁸, or four quintillion, it remains one of the oldest unsolved problems in mathematics.\n\nSource: https://fr.wikipedia.org/wiki/Conjecture_de_Goldbach",
-    "astuce": null
+    "astuce": "GOLDbach, the golden conjecture: 4 = 2+2, 8 = 3+5, and nobody has proved it since 1742."
   },
   {
     "id": "53d8febd-3053-45a2-ae6c-9fca609e3c2d",
@@ -568,7 +568,7 @@
       "Combinatorics": "It counts and classifies arrangements of finite objects; useful to probability, it doesn't collect data."
     },
     "explication": "It is distinct from probability theory, which models chance theoretically, although the two disciplines are closely linked in practice.\n\nSource: https://fr.wikipedia.org/wiki/Statistique",
-    "astuce": "STATistics comes from German Statistik, knowledge for the STATEsman, who counts people and wealth."
+    "astuce": "STATistics shares its root with STATE: counting people and wealth in order to govern."
   },
   {
     "id": "33ce1d10-fb7a-494d-bcfe-34a6cbb0914c",
@@ -602,7 +602,7 @@
       "220 and 496": "496 is a perfect number, not 220's amicable partner."
     },
     "explication": "The proper divisors of 220 (1+2+4+5+10+11+20+22+44+55+110) add up to 284, and conversely the proper divisors of 284 add up to 220. Pythagoras is said to have defined a friend as “another I,” like 220 and 284.\n\nSource: https://fr.wikipedia.org/wiki/Nombres_amicaux",
-    "astuce": null
+    "astuce": "6, 28 and 496 are perfect, not amicable: the smallest pair of friends is 220 and 284."
   },
   {
     "id": "9c10fba4-bde4-4bf4-98b9-bed74c95d031",
@@ -742,7 +742,7 @@
       "Euler's identity": "A famous equation linking constants, unrelated to the factorial."
     },
     "explication": "Abraham de Moivre had established the formula up to a constant; James Stirling determined that this constant was exactly √(2π).\n\nSource: https://fr.wikipedia.org/wiki/Formule_de_Stirling",
-    "astuce": null
+    "astuce": "Heron has the triangle's area, Brahmagupta the quadrilateral's; the factorial goes to Stirling."
   },
   {
     "id": "5b02d60c-6ded-48fe-8127-8e6f01fae557",
@@ -837,7 +837,7 @@
       "Hypatia": "Greek philosopher and mathematician from Alexandria, murdered in 415: more than twelve centuries before the Principia (1687)."
     },
     "explication": "A French mathematician and physicist of the Enlightenment (1706-1749), Émilie du Châtelet produced the French translation of Newton's Principia that is still authoritative; she added an algebraic commentary, reviewed by Clairaut, which Voltaire, long her companion, judged “above the translation.” She was still working on it the night she gave birth, in 1749.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89milie_du_Ch%C3%A2telet",
-    "astuce": null
+    "astuce": "Hypatia too ancient, Agnesi Italian, Germain born too late (1776): Newton in French is du Châtelet."
   },
   {
     "id": "70c99499-94f3-45f6-ba9d-cfd8b1919c52",
@@ -856,7 +856,7 @@
       "Margaret Hamilton": "American computer scientist: at MIT she led Apollo's onboard software, not the trajectory calculations for the Mercury flights."
     },
     "explication": "Before his 1962 orbital flight, astronaut John Glenn, wary of computers, demanded that she redo the machine's trajectory calculations herself, by hand: without her go-ahead, he wasn't leaving.\n\nSource: https://fr.wikipedia.org/wiki/Katherine_Johnson",
-    "astuce": null
+    "astuce": "Hopper the compiler, Hamilton the Apollo code, Johnson the trajectories in pencil."
   },
   {
     "id": "d70d75f6-30ec-410f-99dc-2721d2a44cc5",
@@ -875,7 +875,7 @@
       "Mary the Jewess": "An alchemist who probably lived in Egypt in the 2nd–3rd centuries, not a mathematician."
     },
     "explication": "Daughter of the mathematician Theon of Alexandria, Hypatia taught Neoplatonist philosophy and mathematics; her violent death, amid religious tensions, made her a symbolic figure.\n\nSource: https://fr.wikipedia.org/wiki/Hypatie",
-    "astuce": null
+    "astuce": "In the film Agora (2009), Rachel Weisz plays the part: Hypatia of Alexandria."
   },
   {
     "id": "d04b484d-2afe-4824-8563-c0e95405b155",
@@ -890,7 +890,7 @@
     ],
     "notesParChoix": null,
     "explication": "Unable to enroll at the École Polytechnique, then closed to women, she corresponded with Gauss and Lagrange under the assumed name “Monsieur Le Blanc.”\n\nSource: https://fr.wikipedia.org/wiki/Sophie_Germain",
-    "astuce": null
+    "astuce": "The 72 names on the Eiffel Tower are all men's: Sophie Germain, of elasticity, is missing."
   },
   {
     "id": "96e53dda-822a-44e3-b1ca-3810faa5a2fb",
@@ -905,7 +905,7 @@
     ],
     "notesParChoix": null,
     "explication": "Her theorem, now fundamental in theoretical physics, links a system's symmetries to conservation laws (like that of energy) — she had to teach without pay for years, since women could not officially qualify as university lecturers in Germany at the time.\n\nSource: https://fr.wikipedia.org/wiki/Emmy_Noether",
-    "astuce": null
+    "astuce": "In algebra a ring can be 'Noetherian': the field kept Emmy Noether's name as an adjective."
   },
   {
     "id": "3b6658dd-039d-4019-a8d4-372d4ae69aac",
@@ -924,6 +924,6 @@
       "Emmy Noether": "German algebraist (1882-1935): at Göttingen, she first had to teach under Hilbert's name, the faculty refusing to appoint a woman professor, and then went into exile in the United States in 1933."
     },
     "explication": "Appointed full professor in Stockholm in 1889, she was the first woman to hold a chair at a European university since the Italians Laura Bassi and Maria Gaetana Agnesi, in the 18th century. She had to enter a sham marriage to be able to leave Russia and study abroad, since women weren't admitted to university there — her work in analysis and mechanics remains a reference.\n\nSource: https://fr.wikipedia.org/wiki/Sofia_Kovalevskaïa",
-    "astuce": null
+    "astuce": "As a child, Kovalevskaya learned calculus from a bedroom papered with Ostrogradsky's lecture notes."
   }
 ]
