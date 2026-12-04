@@ -1,0 +1,917 @@
+[
+ {
+  "id": "914159cd-44bb-43e5-a1dc-09305c4c71bf",
+  "statut": "traduite",
+  "enonce": "At about 603,500 km², what is the largest country located entirely on the European continent, Russia being excluded as transcontinental?",
+  "reponse": "Ukraine",
+  "choix": [
+   "Ukraine",
+   "France",
+   "Spain",
+   "Sweden"
+  ],
+  "notesParChoix": {
+   "France": "With its overseas territories, France is not entirely European; metropolitan France alone, at about 550,000 km², is still smaller than Ukraine.",
+   "Spain": "About 505,990 km², and not entirely European either: the Canary Islands lie off Africa, and Ceuta and Melilla are in North Africa.",
+   "Sweden": "About 450,300 km², clearly smaller."
+  },
+  "explication": "This figure includes Crimea, whose status has remained internationally disputed since its annexation by Russia in 2014.\n\nSource: https://fr.wikipedia.org/wiki/Ukraine",
+  "astuce": null
+ },
+ {
+  "id": "6ce3f17d-0f92-4d78-a95f-58b81ed8ffee",
+  "statut": "traduite",
+  "enonce": "At more than 1,100 km², which caldera lake is the largest volcanic lake in the world?",
+  "reponse": "Lake Toba",
+  "choix": [
+   "Lake Toba",
+   "Lake Taupo",
+   "Lake Nyos",
+   "Crater Lake"
+  ],
+  "notesParChoix": {
+   "Lake Taupo": "A large caldera lake in New Zealand, but much smaller (~616 km²).",
+   "Lake Nyos": "A small Cameroonian crater lake, known for a deadly limnic eruption in 1986, but covering only 1.58 km².",
+   "Crater Lake": "An iconic caldera lake in the United States, but much smaller (~53 km²)."
+  },
+  "explication": "In northern Sumatra, Indonesia, this lake fills the caldera left by a gigantic eruption some 74,000 years ago, one of the most powerful the Earth has ever known.\n\nSource: https://fr.wikipedia.org/wiki/Lac_Toba",
+  "astuce": null
+ },
+ {
+  "id": "c4e3e3f9-cd9b-4509-82d4-20bd3e4f53a4",
+  "statut": "traduite",
+  "enonce": "At more than 1.7 million km², or more than three times the area of metropolitan France, what is the largest US state?",
+  "reponse": "Alaska",
+  "choix": [
+   "Alaska",
+   "Texas",
+   "California",
+   "Montana"
+  ],
+  "notesParChoix": {
+   "Texas": "The second-largest US state by area, about 695,000 km².",
+   "California": "The third-largest state, about 424,000 km².",
+   "Montana": "The fourth-largest state, about 380,000 km²."
+  },
+  "explication": "Larger than Texas, California and Montana combined, Alaska nevertheless had only about 733,000 inhabitants in 2023.\n\nSource: https://fr.wikipedia.org/wiki/Alaska",
+  "astuce": null
+ },
+ {
+  "id": "39b0b90e-0c5e-4a9a-a21c-f37ae2317b7e",
+  "statut": "traduite",
+  "enonce": "With more than 150 million inhabitants, which Indonesian island is the most populous in the world?",
+  "reponse": "Java",
+  "choix": [
+   "Java",
+   "Sumatra",
+   "Borneo",
+   "Sulawesi"
+  ],
+  "notesParChoix": {
+   "Sumatra": "Indonesia's second most populous island, but far behind Java.",
+   "Borneo": "The largest island in Asia by area, but sparsely populated.",
+   "Sulawesi": "An Indonesian island of about 21 million inhabitants (2025 estimate), far behind Java."
+  },
+  "explication": "Java alone holds more than half of Indonesia's population (56% in the 2020 census) on just 7% of the national territory.\n\nSource: https://fr.wikipedia.org/wiki/Java_(%C3%AEle)",
+  "astuce": null
+ },
+ {
+  "id": "e91dfa34-a1df-44ad-bc92-c023067a8e56",
+  "statut": "traduite",
+  "enonce": "At more than 2 million km², what is the largest country in the Middle East by area?",
+  "reponse": "Saudi Arabia",
+  "choix": [
+   "Saudi Arabia",
+   "Iran",
+   "Iraq",
+   "Yemen"
+  ],
+  "notesParChoix": {
+   "Iran": "The second-largest country in the region by area, about 1,648,000 km².",
+   "Iraq": "Much smaller, about 435,000 km².",
+   "Yemen": "Between 455,000 and 528,000 km² depending on the estimate, far less extensive."
+  },
+  "explication": "Much of its border with the United Arab Emirates and Oman, deep in the desert, is not clearly demarcated, hence the varying estimates of its area.\n\nSource: https://fr.wikipedia.org/wiki/Arabie_saoudite",
+  "astuce": null
+ },
+ {
+  "id": "95c870c9-0259-46e6-84ff-532e805692fb",
+  "statut": "traduite",
+  "enonce": "At nearly 8,000 km², which ice cap is the largest in Norway?",
+  "reponse": "Austfonna",
+  "choix": [
+   "Austfonna",
+   "Vestfonna",
+   "Jostedalsbreen",
+   "Folgefonna"
+  ],
+  "notesParChoix": {
+   "Vestfonna": "Its western neighbor, on the same island of Nordaustlandet: about 2,500 km², the third-largest ice cap in Svalbard.",
+   "Jostedalsbreen": "The largest glacier in mainland Norway, and even in continental Europe, but under 500 km².",
+   "Folgefonna": "Three ice caps in southwestern mainland Norway; the largest is no more than 170 km²."
+  },
+  "explication": "It covers the east of the island of Nordaustlandet, in Svalbard, home to the country's largest glaciers. It is sometimes called the largest in Europe, but the ice cap on Severny Island, in Novaya Zemlya (Russia), is more than twice as large, and Iceland's Vatnajökull vies with it for second place.\n\nSource: https://snl.no/Norges_st%C3%B8rste_breer",
+  "astuce": null
+ },
+ {
+  "id": "6d7c69c8-6c09-4574-8655-8ad51c04507f",
+  "statut": "traduite",
+  "enonce": "With its deck 625 meters above the Beipan River, which Chinese bridge, opened in 2025, is the highest in the world?",
+  "reponse": "Huajiang Grand Canyon Bridge",
+  "choix": [
+   "Huajiang Grand Canyon Bridge",
+   "Duge Bridge",
+   "Sidu River Bridge",
+   "Puli Grand Bridge"
+  ],
+  "notesParChoix": {
+   "Duge Bridge": "A cable-stayed bridge between Yunnan and Guizhou, the highest in the world from 2016 to 2025 with 565 m beneath its deck, before being surpassed.",
+   "Sidu River Bridge": "A suspension bridge in Hubei, opened in 2009: it held the record from 2009 to 2016, at 496 m above the valley.",
+   "Puli Grand Bridge": "A suspension bridge in Yunnan, opened in 2015, 485 m high: among the highest in the world, without ever having been the highest."
+  },
+  "explication": "Opened on September 28, 2025, in Guizhou province, it took the record from the Duge Bridge, which had held it since 2016 with 565 m beneath its deck.\n\nSource: https://fr.wikipedia.org/wiki/Pont_du_canyon_de_Huajiang",
+  "astuce": null
+ },
+ {
+  "id": "eb74086f-1276-4056-9486-118d8068a70a",
+  "statut": "traduite",
+  "enonce": "With a density of about 18,700 inhabitants per km² on just 2.08 km², which microstate is the most densely populated country in the world?",
+  "reponse": "Monaco",
+  "choix": [
+   "Monaco",
+   "Singapore",
+   "Malta",
+   "Bahrain"
+  ],
+  "notesParChoix": {
+   "Singapore": "A very dense city-state (~8,000 inhabitants/km²), but far behind Monaco.",
+   "Malta": "A densely populated European country (~1,800 inhabitants/km²), nowhere near it.",
+   "Bahrain": "A densely populated Gulf archipelago (~2,000 inhabitants/km²)."
+  },
+  "explication": "The Principality of Monaco has about 38,900 inhabitants on a tiny territory, partly reclaimed from the sea through successive extensions such as the Fontvieille district.\n\nSource: https://fr.wikipedia.org/wiki/Monaco",
+  "astuce": null
+ },
+ {
+  "id": "679b0287-62d5-43ee-b1cc-9cf3697bf446",
+  "statut": "traduite",
+  "enonce": "Built on the slopes of the Pichincha volcano at about 2,850 meters above sea level, which South American capital is one of the highest in the world?",
+  "reponse": "Quito",
+  "choix": [
+   "Quito",
+   "La Paz",
+   "Bogotá",
+   "Sucre"
+  ],
+  "notesParChoix": {
+   "La Paz": "Seat of the Bolivian government, at more than 3,600 m, even higher than Quito.",
+   "Bogotá": "Capital of Colombia, at about 2,640 m above sea level.",
+   "Sucre": "Constitutional capital of Bolivia, at about 2,800 m above sea level, slightly lower than Quito."
+  },
+  "explication": "If Sucre, rather than La Paz, is taken as Bolivia's capital, Quito is the highest capital in the world. Its volcano is still active: in 1999, an eruption covered the city in ash.\n\nSource: https://en.wikipedia.org/wiki/Quito",
+  "astuce": null
+ },
+ {
+  "id": "d7873572-491e-4d35-aa35-102c4da423d6",
+  "statut": "traduite",
+  "enonce": "What is the name of the horseshoe-shaped volcanic and seismic zone that rims almost the entire Pacific Ocean?",
+  "reponse": "The Pacific Ring of Fire",
+  "choix": [
+   "The Pacific Ring of Fire",
+   "The San Andreas Fault",
+   "The Mid-Atlantic Ridge",
+   "The Bermuda Triangle"
+  ],
+  "notesParChoix": null,
+  "explication": "About 90% of the world's earthquakes and three-quarters of the planet's volcanoes are concentrated along this zone, some 40,000 km long.\n\nSource: https://fr.wikipedia.org/wiki/Ceinture_de_feu_du_Pacifique",
+  "astuce": null
+ },
+ {
+  "id": "450154f4-c638-4422-a641-0c7e086a0289",
+  "statut": "traduite",
+  "enonce": "Topping out at 2,764 meters, what is the highest paved mountain pass (a “pass” in the strict sense) in the entire Alps?",
+  "reponse": "Col de l'Iseran",
+  "choix": [
+   "Col de l'Iseran",
+   "Col du Galibier",
+   "Stelvio Pass",
+   "Great St Bernard Pass"
+  ],
+  "notesParChoix": {
+   "Col du Galibier": "A famous French Alpine pass, but topping out at 2,642 m.",
+   "Stelvio Pass": "A famous Italian pass, about 2,758 m, slightly lower.",
+   "Great St Bernard Pass": "A historic pass between Switzerland and Italy, at only 2,469 m."
+  },
+  "explication": "Other Alpine roads climb higher, such as the Cime de la Bonette loop (2,802 m) or the Ötztal Glacier Road in Austria, but their highest point is not a pass.\n\nSource: https://fr.wikipedia.org/wiki/Col_de_l'Iseran",
+  "astuce": null
+ },
+ {
+  "id": "c0b11cca-039f-4d0c-8260-3293eaf5275f",
+  "statut": "traduite",
+  "enonce": "At 6,879 meters, which volcano is the highest active volcano in the world?",
+  "reponse": "Ojos del Salado",
+  "choix": [
+   "Ojos del Salado",
+   "Cotopaxi",
+   "Etna",
+   "Kilimanjaro"
+  ],
+  "notesParChoix": {
+   "Cotopaxi": "An active Ecuadorian volcano among the highest in the world, but only 5,897 m.",
+   "Etna": "The highest active volcano in Europe, but only about 3,400 m, a height that varies from one eruption to the next.",
+   "Kilimanjaro": "A volcano considered dormant, and far lower: 5,892 m."
+  },
+  "explication": "Standing on the border between Chile and Argentina, it is Chile's highest point; its activity today is essentially limited to fumaroles.\n\nSource: https://fr.wikipedia.org/wiki/Ojos_del_Salado",
+  "astuce": null
+ },
+ {
+  "id": "fca0741e-2752-4bd3-a91f-280a505d2917",
+  "statut": "traduite",
+  "enonce": "Topping out at about 4,420 meters, what is the highest peak in the contiguous United States, excluding Alaska and Hawaii?",
+  "reponse": "Mount Whitney",
+  "choix": [
+   "Mount Whitney",
+   "Pikes Peak",
+   "Mount Rainier",
+   "Longs Peak"
+  ],
+  "notesParChoix": {
+   "Pikes Peak": "An iconic Colorado peak, only about 4,300 m.",
+   "Mount Rainier": "The highest point in Washington State, a volcano of about 4,390 m.",
+   "Longs Peak": "A Colorado peak in the Rockies, about 4,345 m."
+  },
+  "explication": "The highest point of the Sierra Nevada, in California, it has been named since 1864 after the California geologist Josiah Whitney.\n\nSource: https://fr.wikipedia.org/wiki/Mont_Whitney",
+  "astuce": null
+ },
+ {
+  "id": "e836c09c-5450-48ce-9c53-c4317336d94f",
+  "statut": "traduite",
+  "enonce": "Since 1999, which new city has housed Malaysia's federal administrative center, while Kuala Lumpur remains the official capital?",
+  "reponse": "Putrajaya",
+  "choix": [
+   "Putrajaya",
+   "Johor Bahru",
+   "George Town",
+   "Ipoh"
+  ],
+  "notesParChoix": {
+   "Johor Bahru": "A large Malaysian city on the border with Singapore, with no federal administrative status.",
+   "George Town": "Capital of the state of Penang, a historic city, not the federal capital.",
+   "Ipoh": "Capital of the state of Perak, with no role in the federal administration."
+  },
+  "explication": "Launched in 1995 by Prime Minister Mahathir Mohamad to relieve congestion in Kuala Lumpur, Putrajaya now houses most of Malaysia's ministries and federal administration.\n\nSource: https://fr.wikipedia.org/wiki/Putrajaya",
+  "astuce": null
+ },
+ {
+  "id": "77495dcf-5632-423f-839a-96e341d4a608",
+  "statut": "traduite",
+  "enonce": "Bathymetric surveys have revealed that this African river may be the deepest in the world, with submerged canyons more than 220 meters deep. Which river is it?",
+  "reponse": "The Congo River",
+  "choix": [
+   "The Congo River",
+   "The Niger River",
+   "The Zambezi River",
+   "The Orange River"
+  ],
+  "notesParChoix": {
+   "The Niger River": "Africa's 3rd-longest river, flowing in a vast bend through the Sahel.",
+   "The Zambezi River": "It feeds Victoria Falls, in southern Africa.",
+   "The Orange River": "South Africa's main river, much shallower than the Congo."
+  },
+  "explication": "The Congo crosses the equator twice: its basin spans both hemispheres, whose rainy seasons alternate, which keeps its flow steady all year round.\n\nSource: https://fr.wikipedia.org/wiki/Fleuve_Congo",
+  "astuce": null
+ },
+ {
+  "id": "776bc8bb-7fe8-40df-bf9c-3d82e47ba569",
+  "statut": "traduite",
+  "enonce": "Dodoma is the capital of which country?",
+  "reponse": "Tanzania",
+  "choix": [
+   "Tanzania",
+   "Kenya",
+   "Mozambique",
+   "Uganda"
+  ],
+  "notesParChoix": null,
+  "explication": "Dodoma, in the center of the country, was chosen in 1973 to replace Dar es Salaam, the great Indian Ocean port, deemed too far off-center. The move dragged on for decades: the National Assembly has only sat there since 1996, and the government only truly settled there in the late 2010s. Dar es Salaam remains the largest city and the economic heart of the country. The country itself was born in 1964 from the union of TANganyika and ZANzibar, hence its name.\n\nSource: https://www.wikidata.org/wiki/Q924#inverse",
+  "astuce": null
+ },
+ {
+  "id": "c7cbc57d-2a0c-4084-b574-b54651f40384",
+  "statut": "traduite",
+  "enonce": "In what year was the decision made to move the capital to Abuja, a new city to be built in the center of the country?",
+  "reponse": "1976",
+  "choix": [
+   "1976",
+   "1991",
+   "1966",
+   "1986"
+  ],
+  "notesParChoix": {
+   "1991": "The year the move took effect, on December 12: fifteen years after the decision.",
+   "1966": "Ten years too early.",
+   "1986": "Ten years too late."
+  },
+  "explication": "The government wanted a central site, neutral between the country's major ethnic groups, as the former capital was seen as too dominated by one of them; the decision was announced on February 4, 1976.\n\nSource: https://fr.wikipedia.org/wiki/Abuja",
+  "astuce": null
+ },
+ {
+  "id": "2a9d09f5-bc41-4f8b-9902-9a81ea7f9bbd",
+  "statut": "traduite",
+  "enonce": "Founded according to tradition in AD 301, which microstate, entirely enclaved within Italy, is considered the oldest republic still in existence?",
+  "reponse": "San Marino",
+  "choix": [
+   "San Marino",
+   "Vatican City",
+   "Andorra",
+   "Liechtenstein"
+  ],
+  "notesParChoix": {
+   "Vatican City": "The world's smallest state by area, founded only in 1929.",
+   "Andorra": "A Pyrenean co-principality, not a republic.",
+   "Liechtenstein": "A Central European principality, not a republic."
+  },
+  "explication": "Perched on Mount Titano, the Republic of San Marino claims unbroken institutional continuity since its legendary founding by a Christian stonemason, Marinus, fleeing Roman persecution.\n\nSource: https://fr.wikipedia.org/wiki/Saint-Marin",
+  "astuce": null
+ },
+ {
+  "id": "a562cf93-7a33-4b3a-97d8-438a46a41ef2",
+  "statut": "a-adapter",
+  "raison": "Fait douteux, traduit tel quel : le trajet Zurich-Milan dure environ 3 h 17 depuis l'ouverture du Ceneri (2020) ; 2 h 40 était l'objectif prévu, non le temps réel.",
+  "enonce": "Opened in 2016 and 57.1 km long, what is the longest railway tunnel in the world?",
+  "reponse": "The Gotthard Base Tunnel",
+  "choix": [
+   "The Gotthard Base Tunnel",
+   "The Channel Tunnel",
+   "The Seikan Tunnel",
+   "The Lötschberg Tunnel"
+  ],
+  "notesParChoix": {
+   "The Channel Tunnel": "Links France and the United Kingdom (~50 km), shorter.",
+   "The Seikan Tunnel": "A Japanese railway tunnel (~54 km), slightly shorter.",
+   "The Lötschberg Tunnel": "Another Swiss Alpine tunnel, shorter than the Gotthard."
+  },
+  "explication": "Bored beneath the Gotthard massif, in Switzerland, this “base tunnel” takes trains across the Alps at low altitude, which cuts the Zurich–Milan journey to 2 h 40 min; it is also the deepest tunnel in the world, under more than 2,000 m of rock.\n\nSource: https://fr.wikipedia.org/wiki/Tunnel_de_base_du_Saint-Gothard",
+  "astuce": null
+ },
+ {
+  "id": "5dc6d2b4-7869-457e-9ef6-16b5234f7fe5",
+  "statut": "traduite",
+  "enonce": "Which of these seas bordering Europe is the deepest, at more than 5,000 meters at its lowest point?",
+  "reponse": "Mediterranean Sea",
+  "choix": [
+   "Mediterranean Sea",
+   "Black Sea",
+   "Baltic Sea",
+   "North Sea"
+  ],
+  "notesParChoix": {
+   "Black Sea": "Maximum depth of about 2,200 m: less than half.",
+   "Baltic Sea": "A shallow sea, barely exceeding 450 m at its deepest point.",
+   "North Sea": "Generally modest in depth, about 700 m at most."
+  },
+  "explication": "Its lowest point, the Calypso Deep, lies in the Hellenic Trench, southwest of the Peloponnese, on the boundary between the African and Eurasian plates: more than 5,100 m deep, measured by a dive in 2020.\n\nSource: https://fr.wikipedia.org/wiki/Mer_Méditerranée",
+  "astuce": null
+ },
+ {
+  "id": "528837d9-5efd-41fc-8557-96af767e228e",
+  "statut": "traduite",
+  "enonce": "About 1,700 meters wide, which waterfall is often described as the largest single sheet of falling water in the world?",
+  "reponse": "Victoria Falls",
+  "choix": [
+   "Victoria Falls",
+   "Iguazu Falls",
+   "Niagara Falls",
+   "Angel Falls"
+  ],
+  "notesParChoix": {
+   "Iguazu Falls": "A vast system of cascades between Brazil and Argentina, but split into some 275 separate falls.",
+   "Niagara Falls": "Famous North American falls, narrower (about 1.1 km counting both their fronts) and half as high (52 m).",
+   "Angel Falls": "The highest waterfall in the world, in Venezuela, but with far lower flow and width."
+  },
+  "explication": "On the Zambezi, on the border between Zambia and Zimbabwe, Victoria Falls are neither the highest nor the widest in the world taken alone: they combine width and height (up to 108 m) to form the largest known continuous sheet of water. People living along the Zambezi call them Mosi-oa-Tunya, “the smoke that thunders.”\n\nSource: https://fr.wikipedia.org/wiki/Chutes_Victoria",
+  "astuce": null
+ },
+ {
+  "id": "86daacbf-07fe-4d57-b80f-483cd006983b",
+  "statut": "traduite",
+  "enonce": "Which of the Scandinavian countries has the largest territory in Europe?",
+  "reponse": "Sweden",
+  "choix": [
+   "Sweden",
+   "Norway",
+   "Finland",
+   "Denmark"
+  ],
+  "notesParChoix": {
+   "Norway": "About 385,000 km² with Svalbard and Jan Mayen, 324,000 without: despite its length, it remains behind Sweden.",
+   "Finland": "About 338,000 km²; besides, it is Scandinavian only in the broad sense of the Nordic countries.",
+   "Denmark": "The smallest state in Scandinavia, at about 43,000 km²; Greenland, which belongs to the kingdom, lies in North America."
+  },
+  "explication": "Sweden covers about 450,000 km², making it the fifth-largest country in Europe by area, behind Russia, Ukraine, France and Spain.\n\nSource: https://fr.wikipedia.org/wiki/Su%C3%A8de",
+  "astuce": null
+ },
+ {
+  "id": "91d4c58d-ee4b-4336-b94b-a9f9a72cc488",
+  "statut": "traduite",
+  "enonce": "At 24.5 km long, which Norwegian road tunnel is the longest road tunnel in the world?",
+  "reponse": "Lærdal Tunnel",
+  "choix": [
+   "Lærdal Tunnel",
+   "Gotthard Road Tunnel",
+   "Mont Blanc Tunnel",
+   "Channel Tunnel"
+  ],
+  "notesParChoix": {
+   "Gotthard Road Tunnel": "A Swiss Alpine road tunnel, about 17 km.",
+   "Mont Blanc Tunnel": "A French-Italian road tunnel, about 11.6 km.",
+   "Channel Tunnel": "A railway tunnel (not a road tunnel), 50.5 km long."
+  },
+  "explication": "To break the monotony of such a long drive, the tunnel is punctuated by three large caverns lit in blue and yellow, giving drivers a visual break.\n\nSource: https://fr.wikipedia.org/wiki/Tunnel_de_Lærdal",
+  "astuce": null
+ },
+ {
+  "id": "45e5b544-57cd-4da7-b9ea-5deaa38477ca",
+  "statut": "traduite",
+  "enonce": "Where is the Challenger Deep, the deepest point in the oceans, more than 10,000 meters below the surface?",
+  "reponse": "In the Mariana Trench, Pacific Ocean",
+  "choix": [
+   "In the Mariana Trench, Pacific Ocean",
+   "In the Puerto Rico Trench, Atlantic Ocean",
+   "In the Kuril–Kamchatka Trench, Pacific Ocean",
+   "In the Java Trench, Indian Ocean"
+  ],
+  "notesParChoix": {
+   "In the Puerto Rico Trench, Atlantic Ocean": "The deepest point in the Atlantic (about 8,400 m).",
+   "In the Kuril–Kamchatka Trench, Pacific Ocean": "A deep trench in the North Pacific, but not the deepest.",
+   "In the Java Trench, Indian Ocean": "The deepest point in the Indian Ocean (about 7,200 m)."
+  },
+  "explication": "The Challenger Deep, in the Mariana Trench, is the deepest known point in the oceans, about 10,900 meters below the surface — more than the height of Everest. It has been explored by crewed submersibles several times since 1960.\n\nSource: https://fr.wikipedia.org/wiki/Fosse_des_Mariannes",
+  "astuce": null
+ },
+ {
+  "id": "22956159-f2af-4770-89e0-7fb5c8e50dc0",
+  "statut": "traduite",
+  "enonce": "Among countries with more than 10 million inhabitants, which is the most densely populated in the world?",
+  "reponse": "Bangladesh",
+  "choix": [
+   "Bangladesh",
+   "Singapore",
+   "India",
+   "Vietnam"
+  ],
+  "notesParChoix": null,
+  "explication": "With more than 170 million inhabitants on an area barely larger than Greece, Bangladesh has about 1,300 inhabitants per km²: no country with more than 10 million inhabitants is as dense. Singapore is much denser, but has only about 6 million inhabitants. Bangladesh is also one of the countries most exposed to sea-level rise driven by climate change.\n\nSource: https://fr.wikipedia.org/wiki/Bangladesh",
+  "astuce": null
+ },
+ {
+  "id": "773804a4-7b07-43ef-bb7d-89e755873f56",
+  "statut": "traduite",
+  "enonce": "Which volcanic archipelago, located about a hundred kilometers off the African coast, is a very popular tourist destination?",
+  "reponse": "The Canary Islands",
+  "choix": [
+   "The Canary Islands",
+   "The Balearic Islands",
+   "Madeira",
+   "The Azores"
+  ],
+  "notesParChoix": {
+   "The Balearic Islands": "A Spanish archipelago in the Mediterranean (Majorca, Minorca, Ibiza), far from the African coast.",
+   "Madeira": "A Portuguese volcanic archipelago, some 640 km from Cape Juby, in Morocco.",
+   "The Azores": "A Portuguese volcanic archipelago in the middle of the North Atlantic, about 1,450 km from Lisbon."
+  },
+  "explication": "This Spanish archipelago is home to the highest point in the whole country: Mount Teide, on the island of Tenerife, more than 3,700 meters above sea level.\n\nSource: https://fr.wikipedia.org/wiki/%C3%8Eles_Canaries",
+  "astuce": null
+ },
+ {
+  "id": "b919139f-62fc-4449-8131-345c6de2a0b5",
+  "statut": "traduite",
+  "enonce": "Which artificial canal, completed in 1869, links the Mediterranean Sea to the Red Sea across Egypt?",
+  "reponse": "The Suez Canal",
+  "choix": [
+   "The Suez Canal",
+   "The Panama Canal",
+   "The Corinth Canal",
+   "The Kiel Canal"
+  ],
+  "notesParChoix": null,
+  "explication": "This canal spares ships from sailing around the whole of Africa via the Cape of Good Hope, considerably shortening the route between Europe and Asia — its accidental blockage by a container ship in 2021 disrupted world trade for several days.\n\nSource: https://fr.wikipedia.org/wiki/Canal_de_Suez",
+  "astuce": null
+ },
+ {
+  "id": "cda42b46-4034-4da2-88c0-6a5bf83cc4fb",
+  "statut": "traduite",
+  "enonce": "Which cold desert, stretching mainly across southern Argentina between the Andes and the Atlantic Ocean, is considered the largest in the Americas?",
+  "reponse": "The Patagonian Desert",
+  "choix": [
+   "The Patagonian Desert",
+   "The Atacama Desert",
+   "The Sonoran Desert",
+   "The Chihuahuan Desert"
+  ],
+  "notesParChoix": {
+   "The Atacama Desert": "Farther north, on the Pacific side, and far less extensive.",
+   "The Sonoran Desert": "A hot North American desert, between Mexico and the United States.",
+   "The Chihuahuan Desert": "A vast hot desert in northern Mexico, spilling over into the southwestern United States."
+  },
+  "explication": "Unlike the usual image of a hot desert, Patagonia has dry, violent winds and night frosts that can occur all year round. It is also called the Patagonian steppe.\n\nSource: https://fr.wikipedia.org/wiki/Steppe_patagonienne",
+  "astuce": null
+ },
+ {
+  "id": "9f0eeb3f-b59c-4483-a177-461ae60cb7a1",
+  "statut": "traduite",
+  "enonce": "Which semi-arid desert, covering much of Botswana and extending into Namibia and South Africa over about 900,000 km², supports scrub savanna and abundant wildlife despite its aridity?",
+  "reponse": "The Kalahari",
+  "choix": [
+   "The Kalahari",
+   "The Namib",
+   "The Karoo",
+   "The Ogaden"
+  ],
+  "notesParChoix": {
+   "The Namib": "A coastal desert in Namibia, west of the Kalahari, considered the oldest desert in the world.",
+   "The Karoo": "A semi-arid region of South Africa, farther south than the Kalahari.",
+   "The Ogaden": "A region in southeastern Ethiopia, bordering Somalia, unrelated to the Kalahari."
+  },
+  "explication": "Unlike a typical desert, the Kalahari receives enough seasonal rainfall to support grasses and shrubs, allowing varied wildlife (lions, giraffes, oryx) to survive there.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9sert_du_Kalahari",
+  "astuce": null
+ },
+ {
+  "id": "74257865-3181-48a5-a542-0fdeff60f5bd",
+  "statut": "traduite",
+  "enonce": "Which desert, the smallest of North America's four major deserts, is home to the city of Las Vegas?",
+  "reponse": "The Mojave Desert",
+  "choix": [
+   "The Mojave Desert",
+   "The Sonoran Desert",
+   "The Chihuahuan Desert",
+   "The Great Basin"
+  ],
+  "notesParChoix": {
+   "The Sonoran Desert": "A hot desert in Arizona, California and northwestern Mexico, famous for its saguaro cacti.",
+   "The Chihuahuan Desert": "A hot desert in northern Mexico and the southwestern United States, mostly in Mexico.",
+   "The Great Basin": "A cold desert in Nevada and Utah, north of the Mojave."
+  },
+  "explication": "Death Valley recorded one of the highest temperatures ever measured on Earth there in 1913, 56.7 °C. Its name comes from a Native American people, the Mohave.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9sert_des_Mojaves",
+  "astuce": null
+ },
+ {
+  "id": "fd8861a2-e07a-4908-a430-b859ef59af8a",
+  "statut": "traduite",
+  "enonce": "Which desert, shared between India and Pakistan, is considered the most densely populated desert in the world, with about 83 inhabitants per km²?",
+  "reponse": "The Thar Desert",
+  "choix": [
+   "The Thar Desert",
+   "The Negev Desert",
+   "The Sinai Desert",
+   "The Syrian Desert"
+  ],
+  "notesParChoix": {
+   "The Negev Desert": "A desert in southern Israel, far less populated.",
+   "The Sinai Desert": "An Egyptian desert peninsula between Africa and Asia.",
+   "The Syrian Desert": "A vast rocky desert in the Middle East, sparsely populated."
+  },
+  "explication": "Located mainly in the Indian state of Rajasthan (and called the Cholistan Desert on the Pakistani side), the Thar is crossed by the Indira Gandhi Canal: built in the 1970s and 1980s, this 650 km canal, the longest in India, has expanded the farmed areas there.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9sert_de_Thar",
+  "astuce": null
+ },
+ {
+  "id": "9a7117b0-54cb-48cd-957f-b14380ebd114",
+  "statut": "traduite",
+  "enonce": "Which desert, located in Chile, is considered one of the driest places in the world, with some weather stations never having recorded rain?",
+  "reponse": "The Atacama Desert",
+  "choix": [
+   "The Atacama Desert",
+   "The Gobi Desert",
+   "The Kalahari Desert",
+   "The Sonoran Desert"
+  ],
+  "notesParChoix": {
+   "The Gobi Desert": "A desert in Asia, between northern China and southern Mongolia.",
+   "The Kalahari Desert": "A dry region of southern Africa, mainly in Botswana, extending into Namibia and South Africa.",
+   "The Sonoran Desert": "A North American desert, between the southwestern United States and northern Mexico, famous for its saguaro cacti."
+  },
+  "explication": "Its extreme dryness and clear skies also make it one of the best astronomical observation sites in the world, home to several major international observatories.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9sert_d%27Atacama",
+  "astuce": null
+ },
+ {
+  "id": "b15776cf-0b11-4839-86f9-fc3c64995f32",
+  "statut": "traduite",
+  "enonce": "Which strait, just over 80 km wide at its narrowest point, separates Asia from North America between Russia and Alaska?",
+  "reponse": "The Bering Strait",
+  "choix": [
+   "The Bering Strait",
+   "The Strait of Magellan",
+   "The Strait of Malacca",
+   "The Strait of Hormuz"
+  ],
+  "notesParChoix": null,
+  "explication": "It is named after the Danish navigator Vitus Bering, in Russian service, who sailed through it in 1728. During ice ages, the lower sea level exposed a land bridge here, Beringia, by which the first humans are thought to have reached the Americas.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9troit_de_B%C3%A9ring",
+  "astuce": null
+ },
+ {
+  "id": "a8ecd94f-d7f7-4162-838c-6b06a1d79bc0",
+  "statut": "traduite",
+  "enonce": "Which strait, separating Europe from Asia, links the Sea of Marmara to the Black Sea?",
+  "reponse": "The Bosphorus",
+  "choix": [
+   "The Bosphorus",
+   "The Dardanelles",
+   "The Strait of Gibraltar",
+   "The Strait of Hormuz"
+  ],
+  "notesParChoix": {
+   "The Dardanelles": "It too separates Europe from Asia, but links the Sea of Marmara to the Aegean Sea.",
+   "The Strait of Gibraltar": "It links the Mediterranean to the Atlantic Ocean, between Spain and Morocco.",
+   "The Strait of Hormuz": "It links the Persian Gulf to the Gulf of Oman, between Iran and the Arabian Peninsula."
+  },
+  "explication": "This strategic strait, one of the narrowest in the world used for international navigation, separates the European and Asian shores of Istanbul.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9troit_du_Bosphore",
+  "astuce": null
+ },
+ {
+  "id": "570012c7-2c7b-4ac6-a3e9-8596643354e0",
+  "statut": "traduite",
+  "enonce": "What is the second-highest peak in Africa, topping out at 5,199 meters?",
+  "reponse": "Mount Kenya",
+  "choix": [
+   "Mount Kenya",
+   "Mount Meru",
+   "The Rwenzori Mountains",
+   "Ras Dashen"
+  ],
+  "notesParChoix": {
+   "Mount Meru": "A Tanzanian volcano (4,562 m), a neighbor of Kilimanjaro.",
+   "The Rwenzori Mountains": "A range between Uganda and the DRC; its highest point, Margherita Peak (5,109 m), is the third-highest summit in Africa.",
+   "Ras Dashen": "The highest peak in Ethiopia (about 4,550 m)."
+  },
+  "explication": "Mount Kenya is an extinct volcano that gave the country its name; in Africa, only Kilimanjaro is higher. Its location near the equator, with glaciers at its summit, makes it a notable geographical curiosity.\n\nSource: https://fr.wikipedia.org/wiki/Mont_Kenya",
+  "astuce": null
+ },
+ {
+  "id": "231f45ac-d515-4915-8b34-f1b4343924f0",
+  "statut": "traduite",
+  "enonce": "What is the most populous country in Africa?",
+  "reponse": "Nigeria",
+  "choix": [
+   "Nigeria",
+   "Ethiopia",
+   "Egypt",
+   "The Democratic Republic of the Congo"
+  ],
+  "notesParChoix": null,
+  "explication": "With more than 235 million inhabitants in 2025, Nigeria is also the sixth most populous country in the world. More than one African in seven lives there, and it is far ahead of Ethiopia, the continent's second most populous country. The UN's 2024 projections place it fourth in 2100, behind India, China and Pakistan.\n\nSource: https://fr.wikipedia.org/wiki/Nigeria",
+  "astuce": null
+ },
+ {
+  "id": "b2a708fe-6bbc-4192-9ccf-5c4673e9a349",
+  "statut": "traduite",
+  "enonce": "What is the largest country in Central America?",
+  "reponse": "Nicaragua",
+  "choix": [
+   "Nicaragua",
+   "Guatemala",
+   "Honduras",
+   "Panama"
+  ],
+  "notesParChoix": null,
+  "explication": "At about 130,000 km², it is ahead of Honduras (about 112,000 km²). It is also home to Lake Nicaragua, the largest freshwater lake in Central America, where the bull shark lives, able to tolerate its fresh water.\n\nSource: https://fr.wikipedia.org/wiki/Nicaragua",
+  "astuce": null
+ },
+ {
+  "id": "ba9b05ae-fd17-49a0-81a8-e65e75f34749",
+  "statut": "traduite",
+  "enonce": "What is the largest lake located entirely within Canada, in the Northwest Territories, at about 31,000 km²?",
+  "reponse": "Great Bear Lake",
+  "choix": [
+   "Great Bear Lake",
+   "Great Slave Lake",
+   "Lake Winnipeg",
+   "Lake Superior"
+  ],
+  "notesParChoix": {
+   "Great Slave Lake": "The second-largest lake entirely within Canada (about 28,500 km²), also in the Northwest Territories.",
+   "Lake Winnipeg": "A large lake in Manitoba, smaller (~24,500 km²).",
+   "Lake Superior": "The largest freshwater lake in the world by area, but shared with the United States."
+  },
+  "explication": "Only Lake Superior and Lake Huron, shared with the United States, are larger in Canada. Straddling the Arctic Circle, Great Bear Lake reaches 446 meters deep and drains into the Mackenzie River via the Great Bear River.\n\nSource: https://en.wikipedia.org/wiki/Great_Bear_Lake",
+  "astuce": null
+ },
+ {
+  "id": "8009a2c4-8879-47ee-b5a3-1f189e4760c7",
+  "statut": "traduite",
+  "enonce": "What is the largest country in Africa by area?",
+  "reponse": "Algeria",
+  "choix": [
+   "Algeria",
+   "The Democratic Republic of the Congo",
+   "Sudan",
+   "Libya"
+  ],
+  "notesParChoix": {
+   "The Democratic Republic of the Congo": "The second-largest country in Africa by area (2,345,410 km²), just behind Algeria (2,381,741 km²).",
+   "Sudan": "The largest country in Africa until South Sudan's independence in 2011; it now ranks only third.",
+   "Libya": "The fourth-largest country in Africa by area (1,759,540 km²)."
+  },
+  "explication": "Since the partition of Sudan in 2011, Algeria, overwhelmingly desert, has become the largest country on the African continent.\n\nSource: https://fr.wikipedia.org/wiki/Alg%C3%A9rie",
+  "astuce": null
+ },
+ {
+  "id": "10bf9240-6200-4869-aa2e-c11bb28e5dd2",
+  "statut": "traduite",
+  "enonce": "What is the largest archipelagic state in the world, made up of more than 17,000 islands?",
+  "reponse": "Indonesia",
+  "choix": [
+   "Indonesia",
+   "The Philippines",
+   "Japan",
+   "French Polynesia"
+  ],
+  "notesParChoix": null,
+  "explication": "Only some of these islands are permanently inhabited — Indonesia is also the most populous Muslim-majority country in the world, with more than 270 million inhabitants.\n\nSource: https://fr.wikipedia.org/wiki/Indon%C3%A9sie",
+  "astuce": null
+ },
+ {
+  "id": "a45a4a82-5a2f-4d7e-b0bc-1a2a0717754b",
+  "statut": "traduite",
+  "enonce": "What is the highest peak in Africa, a volcano located in Tanzania?",
+  "reponse": "Kilimanjaro",
+  "choix": [
+   "Kilimanjaro",
+   "Mount Kenya",
+   "The Rwenzori Mountains",
+   "Mount Meru"
+  ],
+  "notesParChoix": {
+   "Mount Kenya": "The second-highest peak in Africa (5,199 m), in Kenya, not Tanzania.",
+   "The Rwenzori Mountains": "A range of metamorphic rock between Uganda and the DR Congo, topping out at 5,109 m: not a volcano.",
+   "Mount Meru": "Also a Tanzanian volcano, a neighbor of Kilimanjaro, but lower (4,565 m)."
+  },
+  "explication": "Topping out at 5,892 meters according to a 2008 survey (5,895 m is often quoted), it is also one of the “Seven Summits” (the highest peak on each continent) and the highest freestanding mountain in the world.\n\nSource: https://fr.wikipedia.org/wiki/Kilimandjaro",
+  "astuce": null
+ },
+ {
+  "id": "0790f8e6-8b1a-4a95-817d-ff1c149fe3da",
+  "statut": "traduite",
+  "enonce": "What is the highest peak in Europe, topping out at about 5,642 meters in the Russian Caucasus?",
+  "reponse": "Mount Elbrus",
+  "choix": [
+   "Mount Elbrus",
+   "Mont Blanc",
+   "Dykh-Tau",
+   "Mount Kazbek"
+  ],
+  "notesParChoix": {
+   "Mont Blanc": "The highest peak in the Alps (4,806 m), far below Elbrus.",
+   "Dykh-Tau": "The 2nd-highest peak in the Caucasus (5,205 m), much less well known than Elbrus.",
+   "Mount Kazbek": "A dormant volcano in the Caucasus (about 5,050 m), in Georgia, very close to the Russian border."
+  },
+  "explication": "A dormant volcano in the Caucasus, in Russia, Elbrus stands more than 800 meters higher than Mont Blanc, although its location on the fringes of Europe and Asia sometimes makes its status as Europe's highest peak a matter of debate.\n\nSource: https://fr.wikipedia.org/wiki/Mont_Elbrouz",
+  "astuce": null
+ },
+ {
+  "id": "3608bead-eb2d-4b28-9c19-4b8f8a622b87",
+  "statut": "traduite",
+  "enonce": "What is the highest peak in Antarctica, topping out at 4,892 meters?",
+  "reponse": "Mount Vinson",
+  "choix": [
+   "Mount Vinson",
+   "Mount Erebus",
+   "Mount Sidley",
+   "Mount Kirkpatrick"
+  ],
+  "notesParChoix": {
+   "Mount Erebus": "The southernmost active volcano in the world (3,794 m), on Ross Island.",
+   "Mount Sidley": "The highest volcano in Antarctica (4,181 or 4,285 m depending on the survey), in Marie Byrd Land.",
+   "Mount Kirkpatrick": "The highest point of the Transantarctic Mountains (4,528 m), 364 m below Mount Vinson."
+  },
+  "explication": "Located in the Ellsworth Mountains, Mount Vinson, the highest point of the Vinson Massif, was first climbed only in 1966; as the roof of Antarctica, it is one of the “Seven Summits,” the highest points of each continent, which mountaineers collect. Its elevation was revised to 4,892 meters by a GPS survey in 2004.\n\nSource: https://fr.wikipedia.org/wiki/Massif_Vinson",
+  "astuce": null
+ },
+ {
+  "id": "7a6b870f-4927-4e05-b27d-306732ef45de",
+  "statut": "traduite",
+  "enonce": "What is the longest river entirely within France, flowing into the Atlantic Ocean?",
+  "reponse": "The Loire",
+  "choix": [
+   "The Loire",
+   "The Seine",
+   "The Rhône",
+   "The Garonne"
+  ],
+  "notesParChoix": {
+   "The Seine": "Also entirely French, but shorter (about 775 km), and it flows into the English Channel.",
+   "The Rhône": "It rises in Switzerland, at the Rhône Glacier, and flows into the Mediterranean.",
+   "The Garonne": "It rises in Spain, in the Val d'Aran: it is not entirely French."
+  },
+  "explication": "More than 1,000 km long, it is lined with many Renaissance châteaux, and its valley, between Sully-sur-Loire and Chalonnes-sur-Loire, has been a UNESCO World Heritage Site since 2000.\n\nSource: https://fr.wikipedia.org/wiki/Loire_(fleuve)",
+  "astuce": null
+ },
+ {
+  "id": "c6df6487-c205-4909-b348-3ce077ba844e",
+  "statut": "traduite",
+  "enonce": "What is the longest river system in North America, about 6,000 km long?",
+  "reponse": "The Mississippi-Missouri",
+  "choix": [
+   "The Mississippi-Missouri",
+   "The St. Lawrence",
+   "The Colorado",
+   "The Mackenzie"
+  ],
+  "notesParChoix": {
+   "The St. Lawrence": "It links the Great Lakes to the Atlantic, but is much shorter (~3,060 km).",
+   "The Colorado": "Sculptor of the Grand Canyon, but only about 2,330 km.",
+   "The Mackenzie": "Canada's longest river (1,738 km); with the Peace and Finlay rivers, it forms a system of about 4,241 km that flows into the Arctic."
+  },
+  "explication": "Adding to the Missouri, its main tributary, the course of the Mississippi below their confluence, the system reaches 5,970 to 6,275 km depending on the measurement: the longest in North America, and the fourth-longest in the world.\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_plus_longs_cours_d%27eau",
+  "astuce": null
+ },
+ {
+  "id": "cf731746-88bc-4bed-83e9-331ac3c40277",
+  "statut": "traduite",
+  "enonce": "What is the smallest independent state in South America by area?",
+  "reponse": "Suriname",
+  "choix": [
+   "Suriname",
+   "Uruguay",
+   "Guyana",
+   "Ecuador"
+  ],
+  "notesParChoix": {
+   "Uruguay": "Slightly larger: about 176,000 km², compared with some 164,000 for Suriname.",
+   "Guyana": "Its English-speaking western neighbor, and considerably larger.",
+   "Ecuador": "Larger still: more than 250,000 km²."
+  },
+  "explication": "A former Dutch colony, where Dutch remains the official language, it has been independent since November 25, 1975. French Guiana, its eastern neighbor, is smaller still, but it is a French territorial collectivity, not a state.\n\nSource: https://fr.wikipedia.org/wiki/Suriname",
+  "astuce": null
+ },
+ {
+  "id": "7b17c15a-3f74-4dbb-a8d7-11ccc0dd313d",
+  "statut": "traduite",
+  "enonce": "What is the smallest sovereign state in the world, enclaved within the city of Rome?",
+  "reponse": "Vatican City",
+  "choix": [
+   "Vatican City",
+   "Monaco",
+   "San Marino",
+   "Liechtenstein"
+  ],
+  "notesParChoix": {
+   "Monaco": "The world's second-smallest state (2.08 km²), on the Mediterranean and surrounded by French municipalities, far from Rome.",
+   "San Marino": "A microstate enclaved within Italy, between Emilia-Romagna and the Marche, and not within Rome; the fifth-smallest state in the world.",
+   "Liechtenstein": "An Alpine principality of 160 km², between Switzerland and Austria."
+  },
+  "explication": "At 0.44 km², Vatican City covers roughly a fifth of Monaco, the second-smallest state in the world; it is also the least populated. Its territory, partly enclosed by walls, includes St. Peter's Square.\n\nSource: https://fr.wikipedia.org/wiki/Vatican",
+  "astuce": null
+ },
+ {
+  "id": "c5919ee7-1272-43ee-aa31-c63bbdbddb77",
+  "statut": "traduite",
+  "enonce": "What is the largest ocean on the globe?",
+  "reponse": "The Pacific Ocean",
+  "choix": [
+   "The Pacific Ocean",
+   "The Atlantic Ocean",
+   "The Indian Ocean",
+   "The Arctic Ocean"
+  ],
+  "notesParChoix": null,
+  "explication": "The Pacific covers about a third of the Earth's total surface, more than all the land above sea level combined.\n\nSource: https://fr.wikipedia.org/wiki/Oc%C3%A9an_Pacifique",
+  "astuce": null
+ },
+ {
+  "id": "405edf9f-fc2c-40ea-9fea-17ff7ca9e1fa",
+  "statut": "traduite",
+  "enonce": "What is the largest landlocked country (with no access to the sea) in South America?",
+  "reponse": "Bolivia",
+  "choix": [
+   "Bolivia",
+   "Paraguay",
+   "Ecuador",
+   "Uruguay"
+  ],
+  "notesParChoix": {
+   "Paraguay": "South America's other landlocked country, but nearly three times smaller: 406,752 km², compared with 1,098,581 km² for Bolivia.",
+   "Ecuador": "Bordered to the west by the Pacific Ocean, where its Galápagos Islands also lie.",
+   "Uruguay": "Wide open to the Atlantic Ocean; its capital, Montevideo, is a port on the Río de la Plata."
+  },
+  "explication": "The country lost its only access to the Pacific Ocean to Chile in the War of the Pacific (1879–1884), a wound still raw in the national memory: Bolivia even keeps a navy, on Lake Titicaca.\n\nSource: https://fr.wikipedia.org/wiki/Bolivie",
+  "astuce": null
+ },
+ {
+  "id": "e369e23f-1352-4a7e-a8d4-1416d943b42f",
+  "statut": "traduite",
+  "enonce": "Which Southeast Asian river, more than 4,000 km long, successively crosses or borders China, Myanmar, Laos, Thailand, Cambodia and Vietnam?",
+  "reponse": "The Mekong",
+  "choix": [
+   "The Mekong",
+   "The Salween",
+   "The Irrawaddy",
+   "The Red River"
+  ],
+  "notesParChoix": {
+   "The Salween": "It too comes down from the Tibetan Plateau, but touches only China, Myanmar and Thailand.",
+   "The Irrawaddy": "Myanmar's main river, flowing through a single country.",
+   "The Red River": "It flows through China and Vietnam, and is much shorter than the Mekong."
+  },
+  "explication": "Rising on the Tibetan Plateau, the Mekong flows through China, Laos, Cambodia and Vietnam, and merely runs along Myanmar and Thailand, tracing their border. Its delta, in southern Vietnam, is the country's “rice bowl.” Its length varies by measurement, from 4,350 to 4,909 km.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9kong",
+  "astuce": null
+ }
+]

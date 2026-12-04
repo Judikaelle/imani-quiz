@@ -1,0 +1,937 @@
+[
+  {
+    "id": "1ee85901-cbb0-4398-af30-312649be4d5e",
+    "statut": "traduite",
+    "enonce": "Which gaseous plant hormone triggers the ripening of so-called “climacteric” fruits such as bananas and avocados?",
+    "reponse": "Ethylene",
+    "choix": [
+      "Ethylene",
+      "Auxin",
+      "Gibberellin",
+      "Abscisic acid"
+    ],
+    "notesParChoix": {
+      "Auxin": "A hormone mainly involved in directional growth (phototropism, gravitropism), not fruit ripening.",
+      "Gibberellin": "A hormone that mainly stimulates stem elongation and seed germination, not fruit ripening.",
+      "Abscisic acid": "The hormone of water stress and of seed and bud dormancy, not of climacteric fruit ripening."
+    },
+    "explication": "Ethylene, produced in a peak at the time of ripening, switches on the biochemical processes of ripening; that's why ventilating fruit to clear away this gas slows its ripening, and vice versa. A ripe banana slipped next to a rock-hard avocado thus makes it ripen faster.\n\nSource: https://fr.wikipedia.org/wiki/Éthylène",
+    "astuce": null
+  },
+  {
+    "id": "93d3c252-bd18-4543-a3f5-59738809c1bd",
+    "statut": "traduite",
+    "enonce": "Which British scientist produced the X-ray diffraction images essential to the discovery of DNA's structure, without receiving a Nobel Prize in her lifetime?",
+    "reponse": "Rosalind Franklin",
+    "choix": [
+      "Rosalind Franklin",
+      "Dorothy Hodgkin",
+      "Barbara McClintock",
+      "Jane Goodall"
+    ],
+    "notesParChoix": {
+      "Dorothy Hodgkin": "A British chemist and also a pioneer of X-ray crystallography, but she received the Nobel Prize in Chemistry in 1964.",
+      "Barbara McClintock": "An American cytogeneticist, Nobel Prize in Medicine in 1983 for the discovery of transposons.",
+      "Jane Goodall": "A British primatologist (1934–2025), known for her observations of chimpanzees, with no link to DNA."
+    },
+    "explication": "Her Photo 51, taken in 1952, revealed the helical shape of DNA. Having died of cancer in 1958, she could not share the 1962 Nobel awarded to Watson, Crick and Wilkins: only living people can be nominated for the prize.\n\nSource: https://fr.wikipedia.org/wiki/Rosalind_Franklin",
+    "astuce": null
+  },
+  {
+    "id": "d948d254-92a5-42a5-979a-86dc1b97d302",
+    "statut": "traduite",
+    "enonce": "Which cell structure, nicknamed the “powerhouse of the cell,” produces the ATP needed for its activities?",
+    "reponse": "The mitochondrion",
+    "choix": [
+      "The mitochondrion",
+      "The nucleus",
+      "The ribosome",
+      "The Golgi apparatus"
+    ],
+    "notesParChoix": null,
+    "explication": "Its name, proposed in 1898 by Carl Benda, comes from the Greek mitos, “thread,” and chondros, “granule.” A cell can contain up to 2,000 of them, clustered where it uses the most ATP.\n\nSource: https://fr.wikipedia.org/wiki/Mitochondrie",
+    "astuce": null
+  },
+  {
+    "id": "7abcc5ce-cbe1-494c-9204-bdccd9c9ac49",
+    "statut": "traduite",
+    "enonce": "Which brain structure regulates temperature, hunger and many hormones, linking the nervous system and the hormonal system?",
+    "reponse": "The hypothalamus",
+    "choix": [
+      "The hypothalamus",
+      "The thalamus",
+      "The pituitary gland",
+      "The hippocampus"
+    ],
+    "notesParChoix": {
+      "The thalamus": "Its upstairs neighbor: it relays sensory and motor information and regulates alertness and sleep, not hunger or hormones.",
+      "The pituitary gland": "The hormonal gland just below the hypothalamus, which controls it; in turn, it directs most of the other glands.",
+      "The hippocampus": "A structure of the temporal lobe, central to memory and spatial navigation."
+    },
+    "explication": "Located at the base of the brain, the hypothalamus controls the pituitary gland, often nicknamed the “master gland,” which in turn directs most of the body's other hormonal glands.\n\nSource: https://fr.wikipedia.org/wiki/Hypothalamus",
+    "astuce": null
+  },
+  {
+    "id": "ec2fd6e2-9307-4eae-8d2f-8afd938723bd",
+    "statut": "traduite",
+    "enonce": "What are the two main functions of the lymphatic system?",
+    "reponse": "Fluid drainage and immune defense",
+    "choix": [
+      "Fluid drainage and immune defense",
+      "Carrying oxygen and removing CO2",
+      "Digesting fats and producing urine",
+      "Regulating body heat and blood clotting"
+    ],
+    "notesParChoix": {
+      "Carrying oxygen and removing CO2": "That's the job of the blood circulatory system, not the lymphatic system.",
+      "Digesting fats and producing urine": "The lymphatic vessels of the intestine do absorb fats, but they don't digest them; and urine is produced by the kidneys.",
+      "Regulating body heat and blood clotting": "Functions handled by the skin/hypothalamus and by blood platelets, not by the lymphatic system."
+    },
+    "explication": "The lymphatic system collects excess interstitial fluid (returning it to the bloodstream) and houses a large part of the immune system (lymph nodes, lymphocytes).\n\nSource: https://fr.wikipedia.org/wiki/Syst%C3%A8me_lymphatique",
+    "astuce": null
+  },
+  {
+    "id": "7fac3cb8-3743-4796-a2f4-5ab1804f4646",
+    "statut": "traduite",
+    "enonce": "What immunological principle is vaccination based on?",
+    "reponse": "Creating memory cells that spot the pathogen fast",
+    "choix": [
+      "Creating memory cells that spot the pathogen fast",
+      "Instantly destroying every pathogen in the body",
+      "Toughening the skin to keep all microbes out",
+      "Eliminating innate immunity in favor of adaptive"
+    ],
+    "notesParChoix": {
+      "Instantly destroying every pathogen in the body": "A vaccine doesn't treat an infection already under way; it prepares the immune system for a future exposure.",
+      "Toughening the skin to keep all microbes out": "Vaccination acts on internal adaptive immunity, not on the skin barrier.",
+      "Eliminating innate immunity in favor of adaptive": "Both systems keep coexisting and cooperating after vaccination."
+    },
+    "explication": "By exposing the body to an attenuated or inactivated agent, or to fragments of it, a vaccine triggers an adaptive immune response that leaves behind memory B and T cells, ready to react faster and harder during a real infection.\n\nSource: https://fr.wikipedia.org/wiki/Vaccination",
+    "astuce": null
+  },
+  {
+    "id": "82af06e4-62ed-4e5e-b1cd-873d4be367b6",
+    "statut": "a-adapter",
+    "raison": "Fait douteux : la note sur le carbone place sa fusion « au-delà du milliard de kelvins », alors qu'elle démarre vers 0,5 à 0,6 milliard de kelvins.",
+    "enonce": "In the core of massive stars, the chain of fusion reactions stops at which element, whose fusion would absorb energy instead of releasing it?",
+    "reponse": "Iron",
+    "choix": [
+      "Iron",
+      "Silicon",
+      "Carbon",
+      "Helium"
+    ],
+    "notesParChoix": {
+      "Silicon": "It's the last fuel: its fusion still releases energy, and it's what forms the iron core.",
+      "Carbon": "Its fusion, beyond a billion kelvins, still releases energy and yields neon, sodium and magnesium.",
+      "Helium": "It in turn fuses into carbon and oxygen: that's the second stage, far from the end of the chain."
+    },
+    "explication": "In a massive star, hydrogen fuses into helium, helium into carbon, then come neon, oxygen and finally silicon, whose fusion forms an iron core. Fusing iron would cost energy: deprived of fuel, the core collapses and the star explodes as a supernova.\n\nSource: https://fr.wikipedia.org/wiki/Nucl%C3%A9osynth%C3%A8se_stellaire",
+    "astuce": null
+  },
+  {
+    "id": "dcb9db7e-8553-475b-9867-2b7cdb4149f4",
+    "statut": "traduite",
+    "enonce": "With which physicist did Robert Bunsen develop spectroscopy, the method that led in 1860 to the discovery of cesium, then rubidium?",
+    "reponse": "Gustav Kirchhoff",
+    "choix": [
+      "Gustav Kirchhoff",
+      "Max Planck",
+      "Wilhelm Röntgen",
+      "Heinrich Hertz"
+    ],
+    "notesParChoix": {
+      "Max Planck": "Born in 1858, he was only one year old when this work began.",
+      "Wilhelm Röntgen": "Born in 1845, he was only fourteen when this work began.",
+      "Heinrich Hertz": "Born in 1857, he was only two when this work began."
+    },
+    "explication": "Their spectroscope, perfected in 1859, revealed unknown lines in the mineral water of Dürkheim: those of cesium, named after the Latin caesius, “sky blue.” Rubidium followed in 1861.\n\nSource: https://periodic-table.rsc.org/element/55/caesium",
+    "astuce": null
+  },
+  {
+    "id": "5eced887-fac1-4743-9e50-d1dc65f3a82a",
+    "statut": "traduite",
+    "enonce": "What is the name of the state of matter, sometimes called the “fourth state,” in which atoms are ionized and form a conducting gas?",
+    "reponse": "Plasma",
+    "choix": [
+      "Plasma",
+      "Gas",
+      "Liquid",
+      "Solid"
+    ],
+    "notesParChoix": {
+      "Gas": "The third classical state: under ordinary conditions, it doesn't conduct electricity. Ionized enough, it becomes precisely a plasma.",
+      "Liquid": "One of the three classical states, along with solid and gas: its atoms aren't ionized.",
+      "Solid": "One of the three classical states: atoms bound together, no “soup” of ions and free electrons."
+    },
+    "explication": "In a plasma, electrons are stripped from atoms, forming a gas of charged particles that conducts electricity — lightning, the Sun and neon lights are examples of plasma.\n\nSource: https://fr.wikipedia.org/wiki/Plasma_(physique)",
+    "astuce": null
+  },
+  {
+    "id": "f2a37937-5614-4cfa-83a0-d3aadf27c163",
+    "statut": "traduite",
+    "enonce": "What is the name of the chemical reaction between an acid and a base that produces water and a salt?",
+    "reponse": "A neutralization reaction",
+    "choix": [
+      "A neutralization reaction",
+      "A combustion reaction",
+      "A precipitation reaction",
+      "A polymerization reaction"
+    ],
+    "notesParChoix": null,
+    "explication": "It's the principle behind stomach antacids, which neutralize excess hydrochloric acid in the stomach. It's also used to correct the pH of wastewater or farm soil.\n\nSource: https://fr.wikipedia.org/wiki/Neutralisation",
+    "astuce": null
+  },
+  {
+    "id": "533f53d2-3801-41b1-9eee-679a995390a1",
+    "statut": "traduite",
+    "enonce": "What is the name of the theory, dating back to Democritus in antiquity, that matter is made of indivisible particles?",
+    "reponse": "Atomism",
+    "choix": [
+      "Atomism",
+      "Materialism",
+      "Empiricism",
+      "Stoicism"
+    ],
+    "notesParChoix": {
+      "Materialism": "A broader doctrine holding that everything is matter: Democritus's atomism is one form of it, but materialism doesn't require indivisible particles.",
+      "Empiricism": "A theory of knowledge, which derives it from sensory experience (Locke, Hume): it says nothing about the makeup of matter.",
+      "Stoicism": "A school founded by Zeno of Citium around 300 BC, known for its ethics of virtue and self-control, not for indivisible particles."
+    },
+    "explication": "The word “atom” comes from the Greek atomos, “uncuttable.” Democritus took up and systematized the doctrine of his teacher Leucippus. Only with the discovery of the electron, in 1897, did it become clear that the atom is in fact divisible; protons and neutrons followed in the 20th century.\n\nSource: https://fr.wikipedia.org/wiki/Atomisme",
+    "astuce": null
+  },
+  {
+    "id": "75341591-cb77-44c6-9b9e-b6826e9aac11",
+    "statut": "traduite",
+    "enonce": "What is the name of the direct transition from the gaseous state to the solid state, without passing through the liquid state?",
+    "reponse": "Deposition",
+    "choix": [
+      "Deposition",
+      "Solidification",
+      "Liquefaction",
+      "Sublimation"
+    ],
+    "notesParChoix": {
+      "Solidification": "The transition from liquid to solid, like water freezing: it starts from a liquid, not a gas.",
+      "Liquefaction": "The transition from gas to liquid, also called condensation.",
+      "Sublimation": "The reverse path: from solid straight to gas, like dry ice vanishing without leaving anything wet."
+    },
+    "explication": "It's also called desublimation or reverse sublimation. Hoarfrost on winter mornings is an example: water vapor in the air deposits directly as ice crystals, without ever forming droplets.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9position_(physique)",
+    "astuce": null
+  },
+  {
+    "id": "efdf1727-d6d4-4594-b104-f84124813eb6",
+    "statut": "traduite",
+    "enonce": "What are the mixed organomagnesium compounds with the formula R–Mg–X, prepared by reacting an organic halide with magnesium, called?",
+    "reponse": "Grignard reagents",
+    "choix": [
+      "Grignard reagents",
+      "Fehling reagents",
+      "Tollens reagents",
+      "Fenton reagents"
+    ],
+    "notesParChoix": {
+      "Fehling reagents": "A solution used to test for the presence of reducing sugars.",
+      "Tollens reagents": "A reagent used for the silver mirror test.",
+      "Fenton reagents": "A solution of hydrogen peroxide and iron, used for oxidation."
+    },
+    "explication": "Discovered in 1900 by the French chemist Victor Grignard, they react with aldehydes and ketones to form alcohols, creating a carbon–carbon bond; they earned him the 1912 Nobel Prize in Chemistry.\n\nSource: https://fr.wikipedia.org/wiki/R%C3%A9actif_de_Grignard",
+    "astuce": null
+  },
+  {
+    "id": "56b78cab-395f-432a-9d99-6d120a0cf810",
+    "statut": "traduite",
+    "enonce": "What is a chemical reaction involving a transfer of electrons between two chemical species called?",
+    "reponse": "A redox reaction",
+    "choix": [
+      "A redox reaction",
+      "A neutralization reaction",
+      "A dissolution reaction",
+      "A sublimation reaction"
+    ],
+    "notesParChoix": {
+      "A neutralization reaction": "An acid-base reaction: it exchanges protons (H+), not electrons.",
+      "A dissolution reaction": "A solid disperses in a solvent, like salt in water, with no transfer of electrons.",
+      "A sublimation reaction": "A direct transition from solid to gas: a change of state, not a chemical reaction."
+    },
+    "explication": "The species that loses electrons is said to be oxidized, the one that gains them is said to be reduced — the rusting of iron is an everyday example.\n\nSource: https://fr.wikipedia.org/wiki/Oxydor%C3%A9duction",
+    "astuce": null
+  },
+  {
+    "id": "44c4a629-5d21-45d5-91b7-7abd82107556",
+    "statut": "traduite",
+    "enonce": "What is a substance that speeds up a chemical reaction without itself being consumed by the reaction called?",
+    "reponse": "A catalyst",
+    "choix": [
+      "A catalyst",
+      "A solvent",
+      "A reactant",
+      "A precipitate"
+    ],
+    "notesParChoix": {
+      "A solvent": "It dissolves other substances without changing itself, but its role is to serve as the medium for the reaction, like the water in a solution, not to speed it up.",
+      "A reactant": "It is consumed by the reaction: its atoms rearrange to form the products. The exact opposite of a catalyst.",
+      "A precipitate": "A solid that forms within a solution during a reaction: a product that appears, not an accelerator."
+    },
+    "explication": "Car catalytic converters and the enzymes of living things work on this principle, by lowering the energy the reaction needs.\n\nSource: https://fr.wikipedia.org/wiki/Catalyseur",
+    "astuce": null
+  },
+  {
+    "id": "7a4bbc8a-ae51-4f39-ac31-deb5270270d8",
+    "statut": "traduite",
+    "enonce": "What is a substance that, dissolved in water, releases H+ ions and turns litmus paper red called?",
+    "reponse": "An acid",
+    "choix": [
+      "An acid",
+      "A base",
+      "A salt",
+      "A solvent"
+    ],
+    "notesParChoix": {
+      "A base": "The opposite of an acid: it releases hydroxide ions (HO−) in water and turns litmus paper blue.",
+      "A salt": "The ionic compound obtained by reacting an acid with a base.",
+      "A solvent": "The substance that dissolves another, like the water in this question; it isn't an acidic property."
+    },
+    "explication": "The acidity of a solution is measured by its concentration of released H+ ions — the higher it is, the lower the pH.\n\nSource: https://fr.wikipedia.org/wiki/Acide",
+    "astuce": null
+  },
+  {
+    "id": "ae4b5441-f5a5-48b7-b327-52301784d568",
+    "statut": "traduite",
+    "enonce": "In the equation of state PV = nRT, which constant does the letter R stand for?",
+    "reponse": "The universal gas constant",
+    "choix": [
+      "The universal gas constant",
+      "The Boltzmann constant",
+      "The Avogadro constant",
+      "The Rydberg constant"
+    ],
+    "notesParChoix": {
+      "The Boltzmann constant": "Written k (or kB), it's the same quantity per single molecule rather than per mole.",
+      "The Avogadro constant": "Written NA, it's about 6.022 × 10²³ mol⁻¹: it's one of the two factors of R, not R itself.",
+      "The Rydberg constant": "Also written R (R∞), it comes from the spectroscopy of hydrogen, not from gases."
+    },
+    "explication": "It's about 8.314 J·mol⁻¹·K⁻¹ and links the pressure, volume, temperature and amount of a gas. It's the product of the Avogadro constant and the Boltzmann constant: R = NA × kB.\n\nSource: https://fr.wikipedia.org/wiki/Constante_universelle_des_gaz_parfaits",
+    "astuce": null
+  },
+  {
+    "id": "ee7baa58-51bd-4ea8-a064-ba39bb38dbda",
+    "statut": "traduite",
+    "enonce": "Emmanuelle Charpentier and Jennifer Doudna received the 2020 Nobel Prize in Chemistry for developing which gene-editing technique?",
+    "reponse": "CRISPR-Cas9",
+    "choix": [
+      "CRISPR-Cas9",
+      "Next-generation sequencing",
+      "PCR (polymerase chain reaction)",
+      "Nuclear transfer cloning"
+    ],
+    "notesParChoix": {
+      "Next-generation sequencing": "This family of DNA sequencing techniques is distinct from the gene editing honored in 2020.",
+      "PCR (polymerase chain reaction)": "Used to amplify DNA, not to modify it.",
+      "Nuclear transfer cloning": "Used to produce a clone, not to precisely modify DNA."
+    },
+    "explication": "These “molecular scissors” are borrowed from the immune system of bacteria; published in 2012 in Science, their method revolutionized genetic engineering.\n\nSource: https://fr.wikipedia.org/wiki/Emmanuelle_Charpentier",
+    "astuce": null
+  },
+  {
+    "id": "9c20f315-6d6d-42a3-bd34-21d7642883f3",
+    "statut": "traduite",
+    "enonce": "In 1911, Marie Curie became the first person to receive a second Nobel Prize — in which field, after the physics prize she won in 1903?",
+    "reponse": "Chemistry",
+    "choix": [
+      "Chemistry",
+      "Physiology or Medicine",
+      "Peace",
+      "A second physics prize"
+    ],
+    "notesParChoix": {
+      "Physiology or Medicine": "Marie Curie never received a Nobel Prize in this field.",
+      "Peace": "The chemistry-and-peace double belongs to Linus Pauling (1954 and 1962); Marie Curie never won the Nobel Peace Prize.",
+      "A second physics prize": "Unlike her first prize, her second one was in chemistry, not physics."
+    },
+    "explication": "In 1911, Marie Curie received the Nobel Prize in Chemistry “in recognition of her services to the advancement of chemistry by the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element,” becoming the first person to win two Nobel Prizes in two different fields.\n\nSource: https://fr.wikipedia.org/wiki/Marie_Curie",
+    "astuce": null
+  },
+  {
+    "id": "d35d90bf-0cb8-4f9c-a666-d2f70bfe63c1",
+    "statut": "traduite",
+    "enonce": "In honor of Alfred Nobel, which chemical element, with atomic number 102, bears his name?",
+    "reponse": "Nobelium",
+    "choix": [
+      "Nobelium",
+      "Berkelium",
+      "Lawrencium",
+      "Fermium"
+    ],
+    "notesParChoix": {
+      "Berkelium": "It's named after the city of Berkeley, California.",
+      "Lawrencium": "It's named after the physicist Ernest Lawrence.",
+      "Fermium": "It's named after the physicist Enrico Fermi."
+    },
+    "explication": "The name was proposed as early as 1957 by the Nobel Institute of Physics in Stockholm, whose result could not be reproduced; the discovery was ultimately credited to the Dubna institute, but the name stuck.\n\nSource: https://fr.wikipedia.org/wiki/Nob%C3%A9lium",
+    "astuce": null
+  },
+  {
+    "id": "d2de8ed9-6e02-4e33-8385-f0f2e5c375a2",
+    "statut": "traduite",
+    "enonce": "In what year did Friedrich Wöhler carry out the first synthesis of urea from inorganic compounds, an event considered the founding moment of modern organic chemistry?",
+    "reponse": "1828",
+    "choix": [
+      "1828",
+      "1811",
+      "1856",
+      "1897"
+    ],
+    "notesParChoix": {
+      "1811": "Too early: Wöhler, born in 1800, was still a child.",
+      "1856": "Too late: by then, the synthesis of urea was already nearly thirty years old.",
+      "1897": "Too late: Wöhler had died in 1882."
+    },
+    "explication": "Wöhler treated cyanic acid with ammonia: the resulting ammonium cyanate isomerized into urea. An organic compound was thus born outside any living organism, heralding the end of the theory of vital force.\n\nSource: https://fr.wikipedia.org/wiki/Urée",
+    "astuce": null
+  },
+  {
+    "id": "72698970-b4ae-4fec-b859-412a3aee149f",
+    "statut": "traduite",
+    "enonce": "In what year did Irène and Frédéric Joliot-Curie jointly receive the Nobel Prize?",
+    "reponse": "1935",
+    "choix": [
+      "1935",
+      "1903",
+      "1911",
+      "1921"
+    ],
+    "notesParChoix": {
+      "1903": "That's the year of Pierre and Marie Curie's Nobel Prize in Physics.",
+      "1911": "That's the year of Marie Curie's second Nobel, in chemistry this time, on her own.",
+      "1921": "That's the year of Frederick Soddy's Nobel Prize in Chemistry."
+    },
+    "explication": "This Nobel Prize in Chemistry rewarded “their synthesis of new radioactive elements”: in 1934, the couple had discovered artificial radioactivity.\n\nSource: https://fr.wikipedia.org/wiki/Frédéric_Joliot-Curie",
+    "astuce": null
+  },
+  {
+    "id": "2d3e903f-f42f-4999-a2e8-9ec9c9d30cbd",
+    "statut": "traduite",
+    "enonce": "In what year did Niels Bohr propose his model of the hydrogen atom, in which the electron occupies orbits of quantized energy?",
+    "reponse": "1913",
+    "choix": [
+      "1913",
+      "1897",
+      "1932",
+      "1926"
+    ],
+    "notesParChoix": {
+      "1897": "That's the year J.J. Thomson discovered the electron, sixteen years before Bohr's model.",
+      "1926": "That's the year Erwin Schrödinger published his wave equation: with it, quantum mechanics superseded Bohr's model.",
+      "1932": "That's the year James Chadwick discovered the neutron, well after Bohr's model."
+    },
+    "explication": "In 1913, Niels Bohr published his atomic model positing stable electron orbits of quantized energy, explaining the emission spectrum of hydrogen.\n\nSource: https://fr.wikipedia.org/wiki/Modèle_de_Bohr",
+    "astuce": null
+  },
+  {
+    "id": "78754261-c4f8-4c90-8097-136d0ed39d1b",
+    "statut": "traduite",
+    "enonce": "In what year was dynamite developed, the invention of Alfred Nobel that later funded the prizes bearing his name?",
+    "reponse": "1866",
+    "choix": [
+      "1866",
+      "1886",
+      "1901",
+      "1912"
+    ],
+    "notesParChoix": {
+      "1886": "That's the year Henri Moissan isolated fluorine, unrelated to dynamite.",
+      "1901": "That's the year the Nobel Prizes were first awarded, not the year dynamite was invented.",
+      "1912": "That's the year of Sabatier and Grignard's Nobel Prize in Chemistry."
+    },
+    "explication": "Alfred Nobel developed dynamite in 1866 and patented it in 1867 in England, then in Sweden.\n\nSource: https://fr.wikipedia.org/wiki/Alfred_Nobel",
+    "astuce": null
+  },
+  {
+    "id": "291e942c-2458-4405-8d08-46de8fe9b882",
+    "statut": "traduite",
+    "enonce": "In what year did the British chemist William Henry formulate the law stating that the amount of gas dissolved in a liquid is proportional to its partial pressure above that liquid — the phenomenon behind the fizz of CO2 when a soda is opened?",
+    "reponse": "1803",
+    "choix": [
+      "1803",
+      "1662",
+      "1882",
+      "1913"
+    ],
+    "notesParChoix": {
+      "1662": "That's the year of Boyle's law, relating the pressure and volume of a gas at constant temperature, a different law from Henry's.",
+      "1882": "In 1882, François-Marie Raoult published his law of cryometry (the lowering of the freezing point of solutions): an entirely different phenomenon from a gas dissolving under pressure.",
+      "1913": "That's the year of Bohr's atomic model, unrelated to the solubility of gases in a liquid."
+    },
+    "explication": "In 1803, William Henry formulated the law according to which, at constant temperature and at saturation, the amount of gas dissolved in a liquid is proportional to the partial pressure of that gas.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Henry",
+    "astuce": null
+  },
+  {
+    "id": "7ee31958-b754-4e88-ac7e-cbb63b34ddba",
+    "statut": "traduite",
+    "enonce": "In what year did the French chemist François-Marie Raoult establish the law relating the vapor pressure of an ideal solution to the mole fraction of its components?",
+    "reponse": "1887",
+    "choix": [
+      "1887",
+      "1803",
+      "1913",
+      "1926"
+    ],
+    "notesParChoix": {
+      "1803": "That's the year William Henry formulated his law on the solubility of gases, a different law from Raoult's.",
+      "1913": "That's the year Niels Bohr proposed his quantized atomic model, unrelated to Raoult's law.",
+      "1926": "That's the year Erwin Schrödinger formulated his wave equation in quantum mechanics."
+    },
+    "explication": "Raoult published it in the Comptes rendus de l'Académie des sciences of May 23, 1887, after measuring how substances dissolved in water and in eleven organic solvents lower the solvent's vapor pressure.\n\nSource: https://www.aps.org/apsnews/2011/05/this-month-in-physics-history",
+    "astuce": null
+  },
+  {
+    "id": "8ebf3b75-3b56-40e8-9d03-4b83e3b4638f",
+    "statut": "traduite",
+    "enonce": "In what year was the law first published stating that, at constant temperature, the product of the pressure and volume of an ideal gas remains constant?",
+    "reponse": "1662",
+    "choix": [
+      "1662",
+      "1802",
+      "1787",
+      "1738"
+    ],
+    "notesParChoix": {
+      "1738": "That's the year Daniel Bernoulli's Hydrodynamica was published, a founding work of the kinetic theory of gases.",
+      "1787": "That's the year Jacques Charles formulated his law on gases, well before Gay-Lussac published it in 1802.",
+      "1802": "That's the year Gay-Lussac published Charles's law, relating volume and temperature at constant pressure."
+    },
+    "explication": "Robert Boyle published it in 1662, in the second edition of his “New Experiments” on the spring of the air; the Frenchman Edme Mariotte stated it in turn in 1676, hence its name, the Boyle–Mariotte law.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Boyle-Mariotte",
+    "astuce": null
+  },
+  {
+    "id": "8818f956-95ed-4bd7-b144-7b9cc9237f4d",
+    "statut": "traduite",
+    "enonce": "Roughly how many chemical elements occur naturally on Earth?",
+    "reponse": "About 94",
+    "choix": [
+      "About 94",
+      "About 60",
+      "About 118",
+      "About 150"
+    ],
+    "notesParChoix": {
+      "About 60": "This figure is too low: nearly 94 elements occur naturally on Earth.",
+      "About 118": "That's the total number of known elements, including all the synthetic ones.",
+      "About 150": "This figure far exceeds the number of known elements, natural or synthetic."
+    },
+    "explication": "About 94 natural elements are counted on Earth: 83 primordial ones (older than the formation of the Earth) and 11 continuously generated by radioactive decay.\n\nSource: https://fr.wikipedia.org/wiki/Tableau_p%C3%A9riodique_des_%C3%A9l%C3%A9ments",
+    "astuce": null
+  },
+  {
+    "id": "ade7dda0-2a2e-4716-98e0-5b030bb00e98",
+    "statut": "traduite",
+    "enonce": "Uranium, discovered by Klaproth in 1789, owes its name to which planet, discovered eight years earlier by William Herschel?",
+    "reponse": "Uranus",
+    "choix": [
+      "Uranus",
+      "Neptune",
+      "Pluto",
+      "Saturn"
+    ],
+    "notesParChoix": {
+      "Neptune": "It's this planet that gave its name to neptunium, not to uranium.",
+      "Pluto": "It's this (former) planet that gave its name to plutonium, not to uranium.",
+      "Saturn": "No major chemical element takes its name directly from Saturn."
+    },
+    "explication": "Klaproth had in fact obtained only an oxide, which he named “Uran”: the metal itself was not isolated until 1841, by the French chemist Eugène-Melchior Péligot.\n\nSource: https://fr.wikipedia.org/wiki/Uranium",
+    "astuce": null
+  },
+  {
+    "id": "7218481b-ac82-4959-b5ba-f3981e60c256",
+    "statut": "traduite",
+    "enonce": "The discovery of bromine was first published in 1826. Who is credited as its discoverer?",
+    "reponse": "Antoine Balard",
+    "choix": [
+      "Antoine Balard",
+      "Carl Löwig",
+      "Bernard Courtois",
+      "Humphry Davy"
+    ],
+    "notesParChoix": {
+      "Carl Löwig": "Löwig had isolated bromine as early as 1825, a year before Balard, but his delay in publishing cost him official recognition.",
+      "Bernard Courtois": "Courtois discovered iodine in 1811, another halogen, but not bromine.",
+      "Humphry Davy": "Davy notably confirmed the elemental nature of iodine and isolated several metals, but he did not discover bromine."
+    },
+    "explication": "Antoine Jérôme Balard identified bromine in 1826 in the mother liquor of the salt marshes of Montpellier and published his results before Carl Löwig, who had nonetheless isolated it as early as 1825.\n\nSource: https://fr.wikipedia.org/wiki/Brome",
+    "astuce": null
+  },
+  {
+    "id": "a2acb4be-4c3d-4856-b13a-e92cd7e8420c",
+    "statut": "traduite",
+    "enonce": "Charles's law, relating the volume of a gas to its absolute temperature at constant pressure, was discovered by Jacques Charles as early as 1787. Which other scientist first published it, in 1802?",
+    "reponse": "Joseph Louis Gay-Lussac",
+    "choix": [
+      "Joseph Louis Gay-Lussac",
+      "Robert Boyle",
+      "Amedeo Avogadro",
+      "William Henry"
+    ],
+    "notesParChoix": {
+      "Robert Boyle": "Boyle was the author, as early as 1662, of the law relating pressure and volume at constant temperature, a different law.",
+      "Amedeo Avogadro": "In 1811, Avogadro formulated the hypothesis that equal volumes of gas contain the same number of molecules, distinct from Charles's law.",
+      "William Henry": "In 1803, Henry formulated the law on the solubility of gases in a liquid, unrelated to Charles's law."
+    },
+    "explication": "Charles had published nothing about his experiments. Hence the other name sometimes given to this law, “Gay-Lussac's law” — a name usually reserved for the one relating pressure and temperature at constant volume.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Charles",
+    "astuce": null
+  },
+  {
+    "id": "477e3681-352e-4ed8-a0da-d2a5a9faa68b",
+    "statut": "traduite",
+    "enonce": "The 2019 Nobel Prize in Chemistry, honoring the development of the lithium-ion battery, was shared by John Goodenough, Akira Yoshino and which other scientist?",
+    "reponse": "Stanley Whittingham",
+    "choix": [
+      "Stanley Whittingham",
+      "Michael Grätzel",
+      "Alan Heeger",
+      "Robert Grubbs"
+    ],
+    "notesParChoix": {
+      "Michael Grätzel": "Grätzel is known for his dye-sensitized solar cells, but he did not receive the 2019 Nobel Prize in Chemistry.",
+      "Alan Heeger": "Heeger received the 2000 Nobel Prize in Chemistry for conductive polymers, not the 2019 one.",
+      "Robert Grubbs": "Grubbs received the 2005 Nobel Prize in Chemistry for metathesis, a different honor from the 2019 one."
+    },
+    "explication": "In 2019, John Goodenough, Stanley Whittingham and Akira Yoshino received the Nobel Prize in Chemistry for the development of the lithium-ion battery: Whittingham laid its first stone during the oil crisis of the 1970s, Goodenough improved its cathode, and Yoshino turned it into a commercially viable design.\n\nSource: https://fr.wikipedia.org/wiki/John_B._Goodenough",
+    "astuce": null
+  },
+  {
+    "id": "803b8f4b-f500-45a6-b3e4-6b794ac87f17",
+    "statut": "traduite",
+    "enonce": "In an acid-base titration, what is the point called at which the amounts of acid and base have exactly reacted?",
+    "reponse": "The equivalence point",
+    "choix": [
+      "The equivalence point",
+      "The melting point",
+      "The critical point",
+      "The half-equivalence point"
+    ],
+    "notesParChoix": {
+      "The melting point": "That's the temperature of the solid-liquid change of state, unrelated to titration.",
+      "The critical point": "That's a concept from fluid phase changes, unrelated to titration.",
+      "The half-equivalence point": "It's reached when only half of the acid has reacted: for a weak acid, the pH there equals the pKa."
+    },
+    "explication": "The equivalence point of an acid-base titration corresponds to the moment when the reactants have been mixed in the exact stoichiometric proportions of the reaction.\n\nSource: https://fr.wikipedia.org/wiki/Titrage",
+    "astuce": null
+  },
+  {
+    "id": "dcce85e2-4d87-4af6-b4bc-7913a15c6125",
+    "statut": "traduite",
+    "enonce": "For the fuel of civilian light-water nuclear reactors, to what level of uranium-235 is uranium typically enriched, compared with about 0.7% in natural uranium?",
+    "reponse": "Between 3% and 5%",
+    "choix": [
+      "Between 3% and 5%",
+      "Between 20% and 30%",
+      "Between 80% and 99%",
+      "About 50%"
+    ],
+    "notesParChoix": {
+      "Between 20% and 30%": "Above 20% U-235, uranium is classed as highly enriched, a category beyond the threshold used in standard civilian reactors.",
+      "Between 80% and 99%": "This very high level corresponds to weapons-grade uranium used in nuclear weapons, not to civilian fuel.",
+      "About 50%": "This level is far higher than that used in civilian light-water reactors, which stays below 5%."
+    },
+    "explication": "The fuel of civilian light-water reactors typically contains 3 to 5% uranium-235, compared with 0.71% in natural uranium extracted from mines; this is known as low-enriched uranium.\n\nSource: https://fr.wikipedia.org/wiki/Enrichissement_de_l%27uranium",
+    "astuce": null
+  },
+  {
+    "id": "61ea2da1-b603-4ccf-84b2-f329f032dd0e",
+    "statut": "traduite",
+    "enonce": "For his work in which field did Walther Nernst receive the 1920 Nobel Prize in Chemistry?",
+    "reponse": "Thermochemistry",
+    "choix": [
+      "Thermochemistry",
+      "Spectroscopy",
+      "Industrial electrochemistry",
+      "Gas kinetics"
+    ],
+    "notesParChoix": {
+      "Spectroscopy": "A field associated with Bunsen and Kirchhoff, not with Nernst's prize.",
+      "Industrial electrochemistry": "The trap: Nernst is famous in electrochemistry (the Nernst equation), but the Nobel committee cited thermochemistry.",
+      "Gas kinetics": "The kinetic theory of gases is the work of Maxwell and Boltzmann, not Nernst."
+    },
+    "explication": "The 1920 Nobel Prize in Chemistry was awarded to Walther Nernst “in recognition of his work in thermochemistry”: around 1906, his heat theorem foreshadowed the third law of thermodynamics. Reserved in 1920, the prize was presented to him in 1921.\n\nSource: https://fr.wikipedia.org/wiki/Walther_Nernst",
+    "astuce": null
+  },
+  {
+    "id": "f99b48bd-831d-435b-8326-5260893ea9e0",
+    "statut": "traduite",
+    "enonce": "What does the famous X-ray taken on December 22, 1895, by the discoverer of X-rays show?",
+    "reponse": "Anna Bertha Röntgen's hand, ring on finger",
+    "choix": [
+      "Anna Bertha Röntgen's hand, ring on finger",
+      "The skull of Anna Bertha Röntgen",
+      "The rib cage of one of his students",
+      "A child's foot inside its shoe"
+    ],
+    "notesParChoix": {
+      "The skull of Anna Bertha Röntgen": "It was indeed Anna Bertha who posed, but for her hand, not her head.",
+      "The rib cage of one of his students": "Neither a chest nor a student: the image was taken of Anna Bertha.",
+      "A child's foot inside its shoe": "It's a hand, not a foot, that appears in this image."
+    },
+    "explication": "It's the left hand of Anna Bertha, Wilhelm Röntgen's wife: flesh lets the rays through far better than bone, which shows up on the plate along with the ring she was wearing on her finger.\n\nSource: https://fr.wikipedia.org/wiki/Rayon_X",
+    "astuce": null
+  },
+  {
+    "id": "aa8b2bc7-e99f-4802-910a-b79f68b17f89",
+    "statut": "traduite",
+    "enonce": "Which strong, corrosive acid, once called “oil of vitriol,” is widely used in industry?",
+    "reponse": "Sulfuric acid",
+    "choix": [
+      "Sulfuric acid",
+      "Hydrochloric acid",
+      "Nitric acid",
+      "Acetic acid"
+    ],
+    "notesParChoix": {
+      "Hydrochloric acid": "Also a strong acid, but once called “muriatic acid” or “spirit of salt.”",
+      "Nitric acid": "Also a strong acid, which copper engravers called “aqua fortis.”",
+      "Acetic acid": "A weak acid, the main component of vinegar after water."
+    },
+    "explication": "Sulfuric acid is one of the most produced chemicals in the world, used notably in lead-acid batteries, fertilizers and petroleum refining.\n\nSource: https://fr.wikipedia.org/wiki/Acide_sulfurique",
+    "astuce": null
+  },
+  {
+    "id": "ca26ace2-710d-400b-a109-1acdd4b23875",
+    "statut": "traduite",
+    "enonce": "Which chemist discovered oxygen independently, but only published the discovery in 1777, after rivals had?",
+    "reponse": "Carl Wilhelm Scheele",
+    "choix": [
+      "Carl Wilhelm Scheele",
+      "Joseph Priestley",
+      "Antoine Lavoisier",
+      "Humphry Davy"
+    ],
+    "notesParChoix": null,
+    "explication": "A Swedish chemist, Scheele isolated oxygen around 1771–1772, before Priestley; but his only book, Chemical Treatise on Air and Fire, did not appear until 1777, which cost him priority for the discovery.\n\nSource: https://fr.wikipedia.org/wiki/Carl_Wilhelm_Scheele",
+    "astuce": null
+  },
+  {
+    "id": "5b8e9777-5956-4ac9-8131-75dfb997e017",
+    "statut": "traduite",
+    "enonce": "Which German chemist recounted in 1890 having found the ring structure of benzene (proposed in 1865) while dreaming of a snake biting its own tail?",
+    "reponse": "August Kekulé",
+    "choix": [
+      "August Kekulé",
+      "Justus von Liebig",
+      "Robert Bunsen",
+      "Emil Fischer"
+    ],
+    "notesParChoix": {
+      "Justus von Liebig": "He is best known for his work in agricultural chemistry, with no link to benzene.",
+      "Robert Bunsen": "He is known for the Bunsen burner and spectroscopy, not the structure of benzene.",
+      "Emil Fischer": "He is known for his work on sugars and purines, which came after Kekulé."
+    },
+    "explication": "Kekulé proposed the ring structure of benzene in 1865 and recounted in 1890 that he had drawn inspiration from a dream of an ouroboros — an account whose authenticity is debated by historians of science.\n\nSource: https://fr.wikipedia.org/wiki/August_Kekulé",
+    "astuce": null
+  },
+  {
+    "id": "e388862d-467c-442e-8157-934d43bd5be4",
+    "statut": "traduite",
+    "enonce": "Which German chemist managed, in 1897, to synthesize acetylsalicylic acid in a stable form usable in medicine, on behalf of the Bayer company?",
+    "reponse": "Felix Hoffmann",
+    "choix": [
+      "Felix Hoffmann",
+      "Charles Gerhardt",
+      "Paul Ehrlich",
+      "Emil Fischer"
+    ],
+    "notesParChoix": {
+      "Charles Gerhardt": "He achieved a first synthesis as early as 1853, but obtained an impure, unstable compound that was later abandoned.",
+      "Paul Ehrlich": "He is known for his work in immunology and chemotherapy, not for aspirin.",
+      "Emil Fischer": "He is known for his work on sugars and purines, not on aspirin."
+    },
+    "explication": "Felix Hoffmann worked under the direction of Arthur Eichengrün, whose share in the discovery is still debated. Bayer registered the Aspirin trademark on March 6, 1899.\n\nSource: https://fr.wikipedia.org/wiki/Acide_ac%C3%A9tylsalicylique",
+    "astuce": null
+  },
+  {
+    "id": "db01315b-ba8c-4cdd-99b1-00a690aa6244",
+    "statut": "traduite",
+    "enonce": "Which American chemist launched the craze for high doses of vitamin C against colds, with his bestselling book “Vitamin C and the Common Cold” (1970)?",
+    "reponse": "Linus Pauling",
+    "choix": [
+      "Linus Pauling",
+      "Robert Millikan",
+      "Glenn Seaborg",
+      "Willard Libby"
+    ],
+    "notesParChoix": {
+      "Robert Millikan": "A physicist, and dead in 1953: he never saw this 1970 book.",
+      "Glenn Seaborg": "Also an American chemist, but a stranger to the vitamin C crusade.",
+      "Willard Libby": "Also an American chemist, with no connection to vitamin C."
+    },
+    "explication": "Pauling himself swallowed several grams of vitamin C a day; the effect of such doses on colds is still debated. He is also the only person to have received two unshared Nobel Prizes: chemistry in 1954, peace in 1962.\n\nSource: https://fr.wikipedia.org/wiki/Linus_Pauling",
+    "astuce": null
+  },
+  {
+    "id": "2a767392-7654-4390-8616-b052af951e34",
+    "statut": "traduite",
+    "enonce": "Which American chemist invented nylon, the first fully synthetic fiber, at DuPont in 1935?",
+    "reponse": "Wallace Carothers",
+    "choix": [
+      "Wallace Carothers",
+      "Roy Plunkett",
+      "Leo Baekeland",
+      "Charles Goodyear"
+    ],
+    "notesParChoix": {
+      "Roy Plunkett": "He discovered PTFE (Teflon) in 1938, three years after nylon.",
+      "Leo Baekeland": "He invented Bakelite in 1907, the first fully synthetic plastic: a plastic, not a fiber.",
+      "Charles Goodyear": "He is associated with the vulcanization of rubber, not with nylon."
+    },
+    "explication": "Wallace Carothers invented nylon on February 28, 1935, while working for the DuPont company. The fiber reached the general public with nylon stockings, in 1940.\n\nSource: https://fr.wikipedia.org/wiki/Nylon",
+    "astuce": null
+  },
+  {
+    "id": "7421419e-2373-40a5-9730-9685f98a76a3",
+    "statut": "traduite",
+    "enonce": "Which chemist accidentally discovered, in 1938, PTFE — later marketed under the name Teflon?",
+    "reponse": "Roy Plunkett",
+    "choix": [
+      "Roy Plunkett",
+      "Wallace Carothers",
+      "Leo Baekeland",
+      "Felix Hoffmann"
+    ],
+    "notesParChoix": {
+      "Wallace Carothers": "He invented nylon in 1935, at the same employer, DuPont, but he didn't discover PTFE.",
+      "Leo Baekeland": "He invented Bakelite in 1907, with no link to PTFE.",
+      "Felix Hoffmann": "He synthesized aspirin in 1897, with no link to PTFE."
+    },
+    "explication": "On April 6, 1938, at DuPont, a cylinder of tetrafluoroethylene stopped releasing anything: the gas had polymerized inside into a white powder that didn't stick to the walls, PTFE.\n\nSource: https://fr.wikipedia.org/wiki/Roy_Plunkett",
+    "astuce": null
+  },
+  {
+    "id": "c1997cf7-c928-424c-9936-bca088df9347",
+    "statut": "traduite",
+    "enonce": "Which Swedish chemist and mineralogist discovered and isolated nickel in 1751, from an ore nicknamed “Kupfernickel” by miners who believed it contained copper?",
+    "reponse": "Axel Fredrik Cronstedt",
+    "choix": [
+      "Axel Fredrik Cronstedt",
+      "Jöns Jacob Berzelius",
+      "Carl Wilhelm Scheele",
+      "Johan Gottlieb Gahn"
+    ],
+    "notesParChoix": {
+      "Jöns Jacob Berzelius": "Berzelius, another Swedish chemist, identified boron as an element in 1824, several decades after the discovery of nickel.",
+      "Carl Wilhelm Scheele": "Scheele notably discovered oxygen and chlorine, but not nickel.",
+      "Johan Gottlieb Gahn": "Gahn discovered manganese in 1774, more than twenty years after Cronstedt's discovery of nickel."
+    },
+    "explication": "The metal's name shortens this Kupfernickel, the “devil's copper”: miners blamed mischievous sprites, the nickels, for bewitching an ore from which they could extract no copper.\n\nSource: https://fr.wikipedia.org/wiki/Nickel",
+    "astuce": null
+  },
+  {
+    "id": "ef460040-afeb-44e7-aa15-e37331b9ddd1",
+    "statut": "traduite",
+    "enonce": "Which French chemist established the law of conservation of mass, laying the foundations of modern chemistry?",
+    "reponse": "Antoine Lavoisier",
+    "choix": [
+      "Antoine Lavoisier",
+      "Louis Pasteur",
+      "Marcelin Berthelot",
+      "Claude Berthollet"
+    ],
+    "notesParChoix": null,
+    "explication": "He established it in the 1770s and 1780s by carefully weighing everything that goes into and comes out of a reaction, gases included. The maxim attributed to him, “nothing is lost, nothing is created, everything is transformed,” isn't from his pen: it sums up this principle.\n\nSource: https://fr.wikipedia.org/wiki/Antoine_Lavoisier",
+    "astuce": null
+  },
+  {
+    "id": "fe9bd9f2-df15-4f95-9251-2ba6cfaac1e5",
+    "statut": "traduite",
+    "enonce": "Which French chemist discovered chromium in 1797, by analyzing Siberian red lead (crocoite), and isolated it in metallic form the following year?",
+    "reponse": "Louis-Nicolas Vauquelin",
+    "choix": [
+      "Louis-Nicolas Vauquelin",
+      "Antoine Lavoisier",
+      "Joseph Louis Proust",
+      "Nicolas Leblanc"
+    ],
+    "notesParChoix": {
+      "Antoine Lavoisier": "Also a French chemist, but he died before chromium was discovered.",
+      "Joseph Louis Proust": "Also a French chemist, but chromium wasn't his discovery.",
+      "Nicolas Leblanc": "Also a French chemist, but he had nothing to do with the discovery of chromium."
+    },
+    "explication": "The element's name comes from the Greek khrôma, “color”: its compounds come in a variety of colors, like the chrome yellow of painters.\n\nSource: https://fr.wikipedia.org/wiki/Chrome",
+    "astuce": null
+  },
+  {
+    "id": "63e72b94-8995-4721-87f5-c32dda151497",
+    "statut": "traduite",
+    "enonce": "Which chemist received the first Nobel Prize in Chemistry in 1901, for his work on chemical dynamics and osmotic pressure in solutions?",
+    "reponse": "Jacobus van 't Hoff",
+    "choix": [
+      "Jacobus van 't Hoff",
+      "Svante Arrhenius",
+      "Wilhelm Ostwald",
+      "Emil Fischer"
+    ],
+    "notesParChoix": {
+      "Svante Arrhenius": "He received the Nobel Prize in Chemistry in 1903, two years after van 't Hoff.",
+      "Wilhelm Ostwald": "He received the Nobel Prize in Chemistry in 1909.",
+      "Emil Fischer": "He received the Nobel Prize in Chemistry in 1902, a year after van 't Hoff."
+    },
+    "explication": "A Dutch chemist, van 't Hoff had also founded stereochemistry in 1874, by pointing carbon's bonds toward the corners of a tetrahedron — an idea proposed at the same time by the Frenchman Joseph Le Bel.\n\nSource: https://fr.wikipedia.org/wiki/Jacobus_Henricus_van_%27t_Hoff",
+    "astuce": null
+  },
+  {
+    "id": "c8f6dbc8-f320-4653-842b-b0d2ea08ac5b",
+    "statut": "traduite",
+    "enonce": "Which Swedish chemist, winner of the 1903 Nobel Prize in Chemistry for his theory of electrolytic dissociation, also estimated as early as 1896 that doubling atmospheric CO2 would cause warming of about 5 °C?",
+    "reponse": "Svante Arrhenius",
+    "choix": [
+      "Svante Arrhenius",
+      "Wilhelm Ostwald",
+      "Jacobus van 't Hoff",
+      "Walther Nernst"
+    ],
+    "notesParChoix": {
+      "Wilhelm Ostwald": "A chemist born in Riga, winner of the 1909 Nobel Prize in Chemistry: neither Swedish nor a 1903 laureate.",
+      "Jacobus van 't Hoff": "A Dutch chemist, born in Rotterdam: neither Swedish nor a 1903 laureate.",
+      "Walther Nernst": "A German chemist, winner of the 1920 Nobel Prize in Chemistry: neither Swedish nor a 1903 laureate."
+    },
+    "explication": "His figure barely exceeds the top of the 2 to 4.5 °C range the IPCC would give more than a century later, in 2007.\n\nSource: https://fr.wikipedia.org/wiki/Svante_Arrhenius",
+    "astuce": null
+  },
+  {
+    "id": "39229ba6-724c-4b73-a3d8-d0cfc1890b6e",
+    "statut": "traduite",
+    "enonce": "What is the atomic number of gold?",
+    "reponse": "79",
+    "choix": [
+      "79",
+      "47",
+      "82",
+      "92"
+    ],
+    "notesParChoix": {
+      "47": "The atomic number of silver (Ag), just above gold in the periodic table.",
+      "82": "The atomic number of lead (Pb), the metal alchemists dreamed of turning into gold.",
+      "92": "The atomic number of uranium (U)."
+    },
+    "explication": "Gold (symbol Au, from the Latin aurum) has 79 protons — its rarity and chemical inertness have made it a precious metal since antiquity. Lead, the alchemists' dream, has only three more (82): CERN has measured this transmutation in its collider, for a fraction of a second.\n\nSource: https://fr.wikipedia.org/wiki/Or",
+    "astuce": null
+  },
+  {
+    "id": "68156947-abdb-4c9c-87bc-fe6ba9746d94",
+    "statut": "traduite",
+    "enonce": "What is the average pH of gastric juice, the digestive fluid secreted by the stomach?",
+    "reponse": "About 2",
+    "choix": [
+      "About 2",
+      "About 5",
+      "About 7",
+      "About 9"
+    ],
+    "notesParChoix": {
+      "About 5": "This value is too high (not acidic enough) for gastric juice.",
+      "About 7": "That's the value of a neutral pH, very far from that of gastric juice.",
+      "About 9": "That's a basic value, the opposite of the acidity of gastric juice."
+    },
+    "explication": "Gastric juice has an average pH of around 2, an acidity that allows food to be broken down and many pathogens to be eliminated.\n\nSource: https://fr.wikipedia.org/wiki/Suc_gastrique",
+    "astuce": null
+  }
+]

@@ -1,0 +1,921 @@
+[
+  {
+    "id": "159358d5-f2d9-4619-9b5f-567d8f2ba629",
+    "statut": "a-adapter",
+    "raison": "Le leurre « Et » vient du français « étain » et l'explication repose sur l'ancien français « estain » : sans effet pour un public anglais (remplacer Et par Ti, par exemple, et réécrire la fin de l'explication).",
+    "enonce": "What is the chemical symbol for tin, inherited from the Latin “stannum”?",
+    "reponse": "Sn",
+    "choix": [
+      "Sn",
+      "Et",
+      "St",
+      "Es"
+    ],
+    "notesParChoix": {
+      "Et": "It isn't the symbol of any recognized chemical element.",
+      "St": "It isn't the symbol of any recognized chemical element.",
+      "Es": "That's the symbol for einsteinium, not tin."
+    },
+    "explication": "Tin, the element with atomic number 50, has the symbol Sn, from the Latin stannum. In Old French it was spelled “estain”: the S left the word, not the symbol.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89tain",
+    "astuce": null
+  },
+  {
+    "id": "86d3ca36-e3db-41b3-ab9b-c671e31042dc",
+    "statut": "traduite",
+    "enonce": "Which gas is mainly responsible for the enhanced greenhouse effect caused by human activity?",
+    "reponse": "Carbon dioxide",
+    "choix": [
+      "Carbon dioxide",
+      "Methane",
+      "Nitrous oxide",
+      "Ozone"
+    ],
+    "notesParChoix": {
+      "Methane": "The second-largest contributor (about 17%): far more warming than CO2 per unit of mass, but it lingers in the atmosphere for less than ten years.",
+      "Nitrous oxide": "A greenhouse gas emitted mostly by agriculture and its nitrogen fertilizers, but far behind CO2.",
+      "Ozone": "Tropospheric ozone, the low-altitude kind, is indeed a greenhouse gas, but a secondary one."
+    },
+    "explication": "CO2 traps the infrared radiation re-emitted by the Earth and accounts for nearly two-thirds of the enhanced greenhouse effect, far ahead of methane. Its atmospheric concentration has risen from about 280 ppm before the industrial era to more than 420 ppm today.\n\nSource: https://fr.wikipedia.org/wiki/Gaz_%C3%A0_effet_de_serre",
+    "astuce": null
+  },
+  {
+    "id": "592449ea-397c-43d5-8d8c-9ecbd5a2a997",
+    "statut": "traduite",
+    "enonce": "Which gas makes up about 21% of Earth's atmosphere?",
+    "reponse": "Oxygen",
+    "choix": [
+      "Oxygen",
+      "Nitrogen",
+      "Carbon dioxide",
+      "Hydrogen"
+    ],
+    "notesParChoix": {
+      "Nitrogen": "Nitrogen (N₂) is the main gas in air: about 78% by volume, nearly four times as much as oxygen.",
+      "Carbon dioxide": "A trace gas: about 420 ppm, or 0.04% of dry air.",
+      "Hydrogen": "Hydrogen gas is present in air only in trace amounts, about 0.5 ppm."
+    },
+    "explication": "Molecular oxygen (O₂), commonly just called oxygen, makes up 20.95% of dry air, far behind nitrogen (about 78%). It is produced by the photosynthesis of plants and algae, and consumed by the respiration of nearly all complex living things.\n\nSource: https://fr.wikipedia.org/wiki/Dioxyg%C3%A8ne",
+    "astuce": null
+  },
+  {
+    "id": "d1f2008a-7f70-4e59-8f14-338879b6fbd8",
+    "statut": "traduite",
+    "enonce": "Which gas, produced by fermentation, gives champagne and beer their bubbles?",
+    "reponse": "Carbon dioxide",
+    "choix": [
+      "Carbon dioxide",
+      "Nitrogen",
+      "Oxygen",
+      "Hydrogen"
+    ],
+    "notesParChoix": null,
+    "explication": "This CO2 is a byproduct of alcoholic fermentation by yeasts, which turn sugar into alcohol and carbon dioxide.\n\nSource: https://fr.wikipedia.org/wiki/Fermentation_alcoolique",
+    "astuce": null
+  },
+  {
+    "id": "fd292562-73e7-4714-8163-f2102ccc11c6",
+    "statut": "traduite",
+    "enonce": "Which gas, nearly absent from the young Earth's atmosphere, began to build up in it about 2.4 billion years ago because of cyanobacteria?",
+    "reponse": "Oxygen",
+    "choix": [
+      "Oxygen",
+      "Nitrogen",
+      "Methane",
+      "Hydrogen"
+    ],
+    "notesParChoix": {
+      "Nitrogen": "It was already one of the main gases of the young Earth's atmosphere, long before cyanobacteria.",
+      "Methane": "Present in the young Earth's air, it actually declined, consumed by the newcomer gas.",
+      "Hydrogen": "It was already present, in small amounts, in the young Earth's atmosphere."
+    },
+    "explication": "Cyanobacteria had been releasing it for a long time, but the dissolved iron of the oceans and methane captured it. Once these “sinks” were saturated, it spread through the air: this was the Great Oxidation Event, a crisis for anaerobic organisms, for which this gas was probably a poison.\n\nSource: https://fr.wikipedia.org/wiki/Grande_Oxydation",
+    "astuce": null
+  },
+  {
+    "id": "63d8645b-0adc-4f0f-9b60-d0a7010232d7",
+    "statut": "traduite",
+    "enonce": "Which mineralogist discovered titanium in 1791 while analyzing black sand (ilmenite) taken from a stream in Cornwall?",
+    "reponse": "William Gregor",
+    "choix": [
+      "William Gregor",
+      "Martin Heinrich Klaproth",
+      "Jöns Jacob Berzelius",
+      "Johan Gahn"
+    ],
+    "notesParChoix": {
+      "Martin Heinrich Klaproth": "The Prussian chemist independently identified the same metal in 1795, in rutile, and gave it its name; but Gregor had found it four years earlier.",
+      "Jöns Jacob Berzelius": "The Swedish chemist isolated titanium in 1825, in a still impure form (the pure metal would wait until 1910 and Matthew Hunter); he didn't discover it.",
+      "Johan Gahn": "Swedish chemist who discovered manganese in 1774: a different element from titanium."
+    },
+    "explication": "William Gregor, a British mineralogist and clergyman, discovered titanium in 1791 (1790 according to some sources) by analyzing ilmenite; Martin Heinrich Klaproth identified it independently in 1795 and named it, after the Titans of Greek mythology.\n\nSource: https://fr.wikipedia.org/wiki/Titane",
+    "astuce": null
+  },
+  {
+    "id": "eddeac1f-ff8d-428f-8f8d-6d2f0397e03d",
+    "statut": "traduite",
+    "enonce": "Which alkali metal reacts so violently with water that it bursts into flame at once, with a lilac-colored flame?",
+    "reponse": "Potassium",
+    "choix": [
+      "Potassium",
+      "Lithium",
+      "Sodium",
+      "Cesium"
+    ],
+    "notesParChoix": {
+      "Lithium": "It reacts gently with water, without even getting hot enough to melt.",
+      "Sodium": "It can catch fire only if it stays stuck against the side of the container, and not with a lilac flame.",
+      "Cesium": "It doesn't burn with a lilac flame: it explodes on contact with water."
+    },
+    "explication": "Like every alkali metal, it gives up its single valence electron very easily: the reaction with water releases enough heat to ignite the hydrogen produced, and potassium compounds tint that flame lilac.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9tal_alcalin",
+    "astuce": null
+  },
+  {
+    "id": "b4ee3dda-2b7f-4c5e-ac4c-74391691fe87",
+    "statut": "traduite",
+    "enonce": "Which radioactive metal served as the reference for defining the unit of radioactivity called the curie (the activity of one gram of this element)?",
+    "reponse": "Radium",
+    "choix": [
+      "Radium",
+      "Polonium",
+      "Uranium",
+      "Plutonium"
+    ],
+    "notesParChoix": null,
+    "explication": "The curie equals 37 billion decays per second (37 GBq), roughly the activity of one gram of radium-226. It has been superseded by the becquerel, the International System (SI) unit.\n\nSource: https://fr.wikipedia.org/wiki/Curie_(unit%C3%A9)",
+    "astuce": null
+  },
+  {
+    "id": "b35ec2c2-9dfe-411a-a4e4-c00ae9d55ed7",
+    "statut": "traduite",
+    "enonce": "Which metal, with a melting point of around 30 °C, literally melts in the hand?",
+    "reponse": "Gallium",
+    "choix": [
+      "Gallium",
+      "Sodium",
+      "Lead",
+      "Tin"
+    ],
+    "notesParChoix": null,
+    "explication": "Gallium melts at 29.76 °C, below human body temperature: magicians make spoons out of it that they “bend” with nothing but the warmth of their fingers.\n\nSource: https://www.lanl.gov/science-engineering/periodic-table/element/gallium",
+    "astuce": null
+  },
+  {
+    "id": "80d43362-4523-4c37-9860-aa35b5abefd8",
+    "statut": "traduite",
+    "enonce": "Which physicist discovered the electron in 1897 during experiments on cathode rays?",
+    "reponse": "J.J. Thomson",
+    "choix": [
+      "J.J. Thomson",
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "James Chadwick"
+    ],
+    "notesParChoix": {
+      "Ernest Rutherford": "New Zealand physicist, Thomson's student and then his successor at Cambridge: he revealed the atomic nucleus in 1911.",
+      "Niels Bohr": "Danish physicist: his 1913 model has electrons orbiting the nucleus; he didn't discover them.",
+      "James Chadwick": "A British physicist, but the discoverer of the neutron, in 1932."
+    },
+    "explication": "Thomson spoke of “corpuscles” coming from inside atoms: so the atom was not indivisible. His research on the conduction of electricity in gases earned him the 1906 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Joseph_John_Thomson",
+    "astuce": null
+  },
+  {
+    "id": "5f7e9830-5310-4fba-9cb6-cbb6aaca29e1",
+    "statut": "traduite",
+    "enonce": "Which physicist received, in 1908, a Nobel Prize... in chemistry?",
+    "reponse": "Ernest Rutherford",
+    "choix": [
+      "Ernest Rutherford",
+      "J. J. Thomson",
+      "Niels Bohr",
+      "James Chadwick"
+    ],
+    "notesParChoix": {
+      "J. J. Thomson": "He received the 1906 Nobel Prize in Physics, for his research on the conduction of electricity in gases, which had led him to the electron.",
+      "Niels Bohr": "He received the 1922 Nobel Prize in Physics, for his atomic model.",
+      "James Chadwick": "He received the 1935 Nobel Prize in Physics, for the discovery of the neutron."
+    },
+    "explication": "Rutherford received the 1908 Nobel Prize in Chemistry “for his investigations into the disintegration of the elements, and the chemistry of radioactive substances”: a chemistry prize for a physicist. He joked about it at the Nobel banquet: of all the transformations he had seen, the fastest was his own, from physicist to chemist.\n\nSource: https://fr.wikipedia.org/wiki/Ernest_Rutherford",
+    "astuce": null
+  },
+  {
+    "id": "6167dcc3-5055-4cdb-aac6-520c8b6190a7",
+    "statut": "traduite",
+    "enonce": "Which French physicist shared half of the 1903 Nobel Prize in Physics with Marie Curie, for their joint research on radiation?",
+    "reponse": "Pierre Curie",
+    "choix": [
+      "Pierre Curie",
+      "Henri Becquerel",
+      "Paul Langevin",
+      "Jean Perrin"
+    ],
+    "notesParChoix": {
+      "Henri Becquerel": "He received the other half of the same 1903 Nobel, alone, for his discovery of spontaneous radioactivity.",
+      "Paul Langevin": "A former student of Pierre Curie and a friend of the family, he never received the Nobel Prize.",
+      "Jean Perrin": "A close friend of the Curies, he won the Nobel Prize in Physics much later, in 1926."
+    },
+    "explication": "The couple discovered polonium and radium together in 1898, before Pierre Curie died prematurely in a road accident in 1906.\n\nSource: https://fr.wikipedia.org/wiki/Pierre_Curie",
+    "astuce": null
+  },
+  {
+    "id": "005b2d30-4da0-432f-9eb4-6fe7a22947de",
+    "statut": "traduite",
+    "enonce": "Which New Zealand physicist proposed in 1911 the atomic model of a dense nucleus surrounded by electrons, based on his gold foil experiment?",
+    "reponse": "Ernest Rutherford",
+    "choix": [
+      "Ernest Rutherford",
+      "J.J. Thomson",
+      "Niels Bohr",
+      "James Chadwick"
+    ],
+    "notesParChoix": null,
+    "explication": "In his Manchester laboratory, Hans Geiger and Ernest Marsden bombarded a thin sheet of gold with alpha particles: most passed through, but a tiny fraction bounced back — proof, for Rutherford, that the atom's mass is concentrated in a minuscule nucleus. The New Zealander appears on his country's 100-dollar bill.\n\nSource: https://fr.wikipedia.org/wiki/Ernest_Rutherford",
+    "astuce": null
+  },
+  {
+    "id": "6c7dd773-69d6-4a1e-97f8-f8f34b974b27",
+    "statut": "traduite",
+    "enonce": "Which early 20th-century industrial process synthesizes ammonia from nitrogen and hydrogen, revolutionizing fertilizer production?",
+    "reponse": "The Haber-Bosch process",
+    "choix": [
+      "The Haber-Bosch process",
+      "The Solvay process",
+      "The contact process",
+      "Catalytic cracking"
+    ],
+    "notesParChoix": null,
+    "explication": "Developed by Fritz Haber and industrialized by Carl Bosch around 1910, this process is said to have made it possible, by some estimates, to feed nearly half of today's world population thanks to nitrogen fertilizers.\n\nSource: https://fr.wikipedia.org/wiki/Proc%C3%A9d%C3%A9_Haber-Bosch",
+    "astuce": null
+  },
+  {
+    "id": "43169bc0-e543-4ea5-8379-fbe9119f1a71",
+    "statut": "traduite",
+    "enonce": "Which electrolytic process, developed in 1886, made the industrial production of aluminum far less expensive?",
+    "reponse": "The Hall-Héroult process",
+    "choix": [
+      "The Hall-Héroult process",
+      "The Haber-Bosch process",
+      "The Solvay process",
+      "The Bessemer process"
+    ],
+    "notesParChoix": {
+      "The Haber-Bosch process": "This process, developed in the early 20th century, is used to synthesize ammonia from nitrogen and hydrogen, unrelated to aluminum.",
+      "The Solvay process": "This 19th-century industrial process is used to produce sodium carbonate, not aluminum.",
+      "The Bessemer process": "This 19th-century process is used to make steel from pig iron, not aluminum."
+    },
+    "explication": "In 1886, the Frenchman Paul Héroult and the American Charles Martin Hall independently developed the same process for the electrolysis of dissolved alumina, making it possible to produce aluminum on a large scale. Both born in 1863 and both dead in 1914, they are nicknamed the “aluminum twins.”\n\nSource: https://fr.wikipedia.org/wiki/Aluminium",
+    "astuce": null
+  },
+  {
+    "id": "9b27e318-035a-4f75-a29a-0295020b7f7b",
+    "statut": "traduite",
+    "enonce": "Which scientist published in 1870 a periodic classification accompanied by a curve of atomic volumes, and in 1882 shared the Davy Medal with his Russian rival?",
+    "reponse": "Lothar Meyer",
+    "choix": [
+      "Lothar Meyer",
+      "John Newlands",
+      "Alexandre-Émile Béguyer de Chancourtois",
+      "Johann Wolfgang Döbereiner"
+    ],
+    "notesParChoix": {
+      "John Newlands": "The English chemist of the “law of octaves” (1865); the Royal Society awarded him the Davy Medal, alone, in 1887.",
+      "Alexandre-Émile Béguyer de Chancourtois": "French geologist whose “telluric screw” classified the elements by atomic weight as early as 1862, but remained little known to chemists.",
+      "Johann Wolfgang Döbereiner": "German chemist of the “triads” of elements with similar properties, who died in 1849, twenty years before Mendeleev's table."
+    },
+    "explication": "He had sketched a classification as early as 1864, but published his complete version a few months after Mendeleev's, whose priority he acknowledged.\n\nSource: https://en.wikipedia.org/wiki/Lothar_Meyer",
+    "astuce": null
+  },
+  {
+    "id": "7c6d5098-7cfa-4e84-a730-bb5858fc9c8b",
+    "statut": "traduite",
+    "enonce": "Which scientist introduced the pH scale in 1909 to measure the acidity of a solution?",
+    "reponse": "Søren Sørensen",
+    "choix": [
+      "Søren Sørensen",
+      "Niels Bohr",
+      "Johannes Brønsted",
+      "Svante Arrhenius"
+    ],
+    "notesParChoix": {
+      "Niels Bohr": "Danish physicist, 1922 Nobel Prize in Physics for his contribution to quantum mechanics, not to pH.",
+      "Johannes Brønsted": "Also a Danish chemist, but known for the Brønsted-Lowry theory of acids and bases, formulated in 1923.",
+      "Svante Arrhenius": "Swedish chemist, 1903 Nobel Prize in Chemistry, author of a theory of acids that Brønsted extended, but not of pH."
+    },
+    "explication": "A Danish chemist, Sørensen headed the chemistry department of the Carlsberg Laboratory, funded by the brewery of the same name; there he studied proteins and defined pH as the cologarithm of the hydrogen ion concentration.\n\nSource: https://fr.wikipedia.org/wiki/S%C3%B8ren_S%C3%B8rensen",
+    "astuce": null
+  },
+  {
+    "id": "595a519a-d198-44f2-998c-c49af02c82ee",
+    "statut": "traduite",
+    "enonce": "Which scientist proposed, in 1911, a “planetary” model of the atom with a central nucleus?",
+    "reponse": "Ernest Rutherford",
+    "choix": [
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "John Dalton",
+      "J. J. Thomson"
+    ],
+    "notesParChoix": {
+      "Niels Bohr": "Danish physicist who later adapted Rutherford's model to Planck's quantum theory, to explain its stability.",
+      "John Dalton": "British chemist whose atomic theory dates from 1808, a century before the discovery of the nucleus.",
+      "J. J. Thomson": "Discoverer of the electron (Nobel 1906); in his model, which Rutherford replaced, the positive charge is spread throughout the atom, with no nucleus."
+    },
+    "explication": "In his laboratory, Geiger and Marsden fired alpha particles at a thin sheet of gold, and a few bounced back. By interpreting these shots, Rutherford understood that the atom is almost entirely empty, with a tiny but very dense nucleus at its center.\n\nSource: https://fr.wikipedia.org/wiki/Ernest_Rutherford",
+    "astuce": null
+  },
+  {
+    "id": "c43af009-6b5f-48e8-a058-dd28a063268b",
+    "statut": "traduite",
+    "enonce": "Which scientist published the “Traité élémentaire de chimie” (Elementary Treatise on Chemistry) in 1789, the founding textbook of modern chemistry?",
+    "reponse": "Antoine Lavoisier",
+    "choix": [
+      "Antoine Lavoisier",
+      "Isaac Newton",
+      "Louis Pasteur",
+      "Robert Boyle"
+    ],
+    "notesParChoix": {
+      "Isaac Newton": "English physicist and mathematician who died in 1727, more than sixty years before this treatise.",
+      "Louis Pasteur": "French chemist and biologist born in 1822, a generation after this treatise.",
+      "Robert Boyle": "17th-century Irish chemist, author of “The Sceptical Chymist” (1661), who died in 1691."
+    },
+    "explication": "Its list of 33 simple substances still includes light and “caloric,” heat conceived as a weightless principle; the plates are by Marie-Anne Paulze, his wife and collaborator.\n\nSource: https://fr.wikipedia.org/wiki/Traité_élémentaire_de_chimie",
+    "astuce": null
+  },
+  {
+    "id": "408d1a1c-29a7-4610-a66d-d14ecf2d4df9",
+    "statut": "traduite",
+    "enonce": "Which 17th-century scientist formulated the law relating the pressure and volume of a gas at constant temperature?",
+    "reponse": "Robert Boyle",
+    "choix": [
+      "Robert Boyle",
+      "Isaac Newton",
+      "Robert Hooke",
+      "Edmond Halley"
+    ],
+    "notesParChoix": {
+      "Isaac Newton": "The English physicist of universal gravitation (“Principia,” 1687); the gas law isn't his.",
+      "Robert Hooke": "Boyle's assistant at Oxford, he designed the air pump for his experiments; but the law bears Boyle's name. Hooke's law concerns the elasticity of springs.",
+      "Edmond Halley": "English astronomer, known for predicting the return of the comet that bears his name; unconnected to this law."
+    },
+    "explication": "Due to the Anglo-Irish scientist Robert Boyle, Boyle's law, also known as the Boyle-Mariotte law (the French physicist Edme Mariotte having formulated it independently), states that the product of pressure × volume stays constant at a fixed temperature.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Boyle",
+    "astuce": null
+  },
+  {
+    "id": "d698b4d8-f992-4a85-a92e-f9b47aca2835",
+    "statut": "traduite",
+    "enonce": "What type of chemical bond holds sodium and chlorine together in table salt, once the sodium has given an electron to the chlorine?",
+    "reponse": "An ionic bond",
+    "choix": [
+      "An ionic bond",
+      "A covalent bond",
+      "A hydrogen bond",
+      "A metallic bond"
+    ],
+    "notesParChoix": {
+      "A covalent bond": "It mainly joins nonmetals to one another, without one atom giving its electron to the other.",
+      "A hydrogen bond": "It involves a hydrogen atom, which table salt doesn't contain.",
+      "A metallic bond": "It joins metal atoms to one another; chlorine is not a metal."
+    },
+    "explication": "Sodium becomes a positive ion, chlorine a negative ion, and it is the attraction between these opposite charges that holds the salt crystal together.\n\nSource: https://fr.wikipedia.org/wiki/Liaison_ionique",
+    "astuce": null
+  },
+  {
+    "id": "adf46f16-fe98-45ab-8859-b2ea2397ee04",
+    "statut": "traduite",
+    "enonce": "Which chemical element has atomic number 1?",
+    "reponse": "Hydrogen",
+    "choix": [
+      "Hydrogen",
+      "Helium",
+      "Carbon",
+      "Oxygen"
+    ],
+    "notesParChoix": null,
+    "explication": "It is the lightest and most abundant element in the universe: hydrogen fusion powers the Sun and most stars.\n\nSource: https://fr.wikipedia.org/wiki/Hydrog%C3%A8ne",
+    "astuce": null
+  },
+  {
+    "id": "b0041394-70cd-418b-a3c2-80730a6f409d",
+    "statut": "traduite",
+    "enonce": "Which chemical element was used to poison former Russian spy Alexander Litvinenko, who died in London in November 2006?",
+    "reponse": "Polonium",
+    "choix": [
+      "Polonium",
+      "Thallium",
+      "Radium",
+      "Uranium"
+    ],
+    "notesParChoix": {
+      "Thallium": "The toxic metal of rat poison: doctors suspected it at first, before ruling it out.",
+      "Radium": "A radioactive element, but unconnected to the case.",
+      "Uranium": "A radioactive element, but unconnected to the case."
+    },
+    "explication": "It was polonium-210, highly radioactive, served in a cup of tea at the Millennium Hotel; his symptoms had at first raised suspicions of thallium, an ingredient of rat poison.\n\nSource: https://fr.wikipedia.org/wiki/Alexandre_Litvinenko",
+    "astuce": null
+  },
+  {
+    "id": "46f9b961-4122-480d-a1da-05d0e3db2931",
+    "statut": "traduite",
+    "enonce": "Which chemical element has the highest electronegativity of all, with a value of 3.98 on the Pauling scale?",
+    "reponse": "Fluorine",
+    "choix": [
+      "Fluorine",
+      "Oxygen",
+      "Chlorine",
+      "Nitrogen"
+    ],
+    "notesParChoix": {
+      "Oxygen": "Oxygen is the second most electronegative element, with a value of 3.44 on the Pauling scale, behind fluorine.",
+      "Chlorine": "Chlorine, another highly electronegative halogen, has a value of 3.16, lower than fluorine's.",
+      "Nitrogen": "Nitrogen has an electronegativity of 3.04 on the Pauling scale, well below fluorine's."
+    },
+    "explication": "Fluorine, at the top right of the periodic table, is the most electronegative element, with a value of 3.98 on the Pauling scale.\n\nSource: https://fr.wikipedia.org/wiki/Électronégativité",
+    "astuce": null
+  },
+  {
+    "id": "56cdd73a-cfce-43c6-a824-f6dd087ca063",
+    "statut": "traduite",
+    "enonce": "Which synthetic chemical element, atomic number 101, has borne since 1955 the name of the father of the periodic table?",
+    "reponse": "Mendelevium",
+    "choix": [
+      "Mendelevium",
+      "Seaborgium",
+      "Curium",
+      "Nobelium"
+    ],
+    "notesParChoix": {
+      "Seaborgium": "It is named after Glenn Seaborg — a member, as it happens, of the team that discovered mendelevium.",
+      "Curium": "It is named after Pierre and Marie Curie.",
+      "Nobelium": "It is named after Alfred Nobel."
+    },
+    "explication": "Mendelevium was synthesized in 1955 at Berkeley by a team that included Glenn Seaborg, and named in honor of Dmitri Mendeleev for his contribution to the periodic table.\n\nSource: https://fr.wikipedia.org/wiki/Mend%C3%A9l%C3%A9vium",
+    "astuce": null
+  },
+  {
+    "id": "bf6536f8-3c79-4bb7-ac89-ecd74333be43",
+    "statut": "traduite",
+    "enonce": "Which highly reactive chemical element is traditionally used to disinfect swimming pool water?",
+    "reponse": "Chlorine",
+    "choix": [
+      "Chlorine",
+      "Fluorine",
+      "Bromine",
+      "Iodine"
+    ],
+    "notesParChoix": {
+      "Bromine": "Also used to disinfect pools and spas, but as an alternative to chlorine, which most public pools in France use."
+    },
+    "explication": "Chlorine destroys bacteria and microorganisms by oxidizing their cell membranes. The characteristic smell of swimming pools actually comes from chloramines, which it forms by reacting with swimmers' sweat and urine.\n\nSource: https://fr.wikipedia.org/wiki/Chlore",
+    "astuce": null
+  },
+  {
+    "id": "c3c6ad5f-c64c-455b-8846-ad07a8ef6d8b",
+    "statut": "traduite",
+    "enonce": "Which chemical element, at about 22.6 g/cm³, is the densest of all naturally occurring elements?",
+    "reponse": "Osmium",
+    "choix": [
+      "Osmium",
+      "Iridium",
+      "Platinum",
+      "Gold"
+    ],
+    "notesParChoix": {
+      "Iridium": "It is hot on osmium's heels (22.56 g/cm³ versus 22.59) and was long thought to be the denser of the two.",
+      "Platinum": "Its density (about 21.5 g/cm³) is notable but lower than osmium's.",
+      "Gold": "Its density (about 19.3 g/cm³) is well below osmium's."
+    },
+    "explication": "Osmium (22.59 g/cm³) beats iridium (22.56 g/cm³) by a hair: depending on the measurement method, one or the other long passed for the densest, until X-ray measurements settled it in favor of osmium in the 1990s.\n\nSource: https://fr.wikipedia.org/wiki/Osmium",
+    "astuce": null
+  },
+  {
+    "id": "c4c3f761-ca45-40b8-bd9b-2fc6693e3aa9",
+    "statut": "traduite",
+    "enonce": "Which part of a car's exhaust system turns carbon monoxide, unburned hydrocarbons and nitrogen oxides into carbon dioxide, water and nitrogen, thanks to thin layers of platinum, palladium and rhodium?",
+    "reponse": "The catalytic converter",
+    "choix": [
+      "The catalytic converter",
+      "The particulate filter",
+      "The oxygen sensor",
+      "The muffler"
+    ],
+    "notesParChoix": {
+      "The particulate filter": "It traps fine particles in the exhaust gases, especially from diesel engines, without transforming the toxic gases.",
+      "The oxygen sensor": "Also called a lambda sensor, it measures the oxygen in the exhaust gases to meter the fuel: it helps the converter work, without transforming the gases.",
+      "The muffler": "It dampens the noise of the exhaust gases, without cleaning them."
+    },
+    "explication": "Lead “poisons” its precious metals: that's one of the reasons it was removed from gasoline. The converter is also effective only once it's hot, hence its weakness on short trips.\n\nSource: https://fr.wikipedia.org/wiki/Pot_catalytique",
+    "astuce": null
+  },
+  {
+    "id": "bc2a3a3c-b346-4ec5-9210-7db454e52157",
+    "statut": "traduite",
+    "enonce": "What is the approximate half-life of polonium-210, the most common isotope of this radioactive element?",
+    "reponse": "138 days",
+    "choix": [
+      "138 days",
+      "138 minutes",
+      "138 years",
+      "5,730 years"
+    ],
+    "notesParChoix": {
+      "138 minutes": "This duration is far too short; the actual half-life of polonium-210 is counted in days, not minutes.",
+      "138 years": "This duration is a big overestimate; polonium-210 is far more radioactive and decays within a few months.",
+      "5,730 years": "That's the half-life of carbon-14, used in archaeological dating, unrelated to polonium-210."
+    },
+    "explication": "Precisely 138 days and 9 hours: an alpha emitter, polonium-210 loses half of its atoms in about four and a half months, hence its intense radioactivity.\n\nSource: https://fr.wikipedia.org/wiki/Polonium",
+    "astuce": null
+  },
+  {
+    "id": "80a1a79c-7b37-473f-891c-05b5deaa9e2e",
+    "statut": "traduite",
+    "enonce": "What is the unit of energy in the International System of Units?",
+    "reponse": "The joule",
+    "choix": [
+      "The joule",
+      "The watt",
+      "The newton",
+      "The pascal"
+    ],
+    "notesParChoix": {
+      "The watt": "That's the unit of power: one watt equals one joule per second.",
+      "The newton": "That's the unit of force, not energy.",
+      "The pascal": "That's the unit of pressure: one newton per square meter."
+    },
+    "explication": "The joule, named after the physicist James Prescott Joule, corresponds to the work done by a force of one newton moving an object one meter.\n\nSource: https://fr.wikipedia.org/wiki/Joule",
+    "astuce": null
+  },
+  {
+    "id": "63bcecf3-a735-4ba0-9905-d67e3fff688d",
+    "statut": "traduite",
+    "enonce": "What is the main chemical makeup of rust, which forms on iron exposed to moist air?",
+    "reponse": "Hydrated iron oxide",
+    "choix": [
+      "Hydrated iron oxide",
+      "Pure anhydrous iron oxide",
+      "Iron sulfide",
+      "Iron carbonate"
+    ],
+    "notesParChoix": {
+      "Pure anhydrous iron oxide": "Rust isn't anhydrous: it's a mixture of hydrated oxides and hydroxides, formed with water at every step.",
+      "Iron sulfide": "That's the makeup of pyrite, not of rust, which results from oxidation, not sulfidation.",
+      "Iron carbonate": "It isn't the main compound in rust formed by corrosion in moist air."
+    },
+    "explication": "Rust is a mixture of iron(III) oxides and hydroxides, more or less hydrated and poorly crystallized: water is involved at every step of its formation, hence the need for moisture. Crumbly and porous, it takes up more volume than the iron it comes from.\n\nSource: https://fr.wikipedia.org/wiki/Rouille_(oxyde)",
+    "astuce": null
+  },
+  {
+    "id": "4c4a17cc-33ee-4599-b715-6c64b0e02216",
+    "statut": "traduite",
+    "enonce": "What is the half-life of carbon-14, the isotope used for archaeological dating?",
+    "reponse": "About 5,730 years",
+    "choix": [
+      "About 5,730 years",
+      "About 500 years",
+      "About 50,000 years",
+      "About 1 million years"
+    ],
+    "notesParChoix": {
+      "About 500 years": "This figure is far too low for the half-life of carbon-14.",
+      "About 50,000 years": "This figure is too high: it's rather the order of magnitude of the practical dating limit, not the half-life itself.",
+      "About 1 million years": "This figure is far too high for the half-life of carbon-14."
+    },
+    "explication": "Carbon-14 has a half-life of 5,730 ± 40 years, which makes it possible to date organic materials going back several tens of thousands of years.\n\nSource: https://fr.wikipedia.org/wiki/Carbone-14",
+    "astuce": null
+  },
+  {
+    "id": "0bc0bdf6-791a-4ae4-a2da-83f246f4a04b",
+    "statut": "traduite",
+    "enonce": "What is the chemical formula of ammonia, the precursor of nitrogen fertilizers via the Haber-Bosch process?",
+    "reponse": "NH3",
+    "choix": [
+      "NH3",
+      "N2H4",
+      "HNO3",
+      "NH4OH"
+    ],
+    "notesParChoix": {
+      "N2H4": "That's the formula of hydrazine, a different compound from ammonia.",
+      "HNO3": "That's the formula of nitric acid, obtained by oxidizing ammonia.",
+      "NH4OH": "That's the formula of ammonium hydroxide, the aqueous solution of ammonia, not the NH3 gas itself."
+    },
+    "explication": "Ammonia has the formula NH3; its industrial synthesis from nitrogen and hydrogen (the Haber-Bosch process) revolutionized fertilizer production in the 20th century. The fertilizers made from it are said to feed nearly half of humanity.\n\nSource: https://fr.wikipedia.org/wiki/Ammoniac",
+    "astuce": null
+  },
+  {
+    "id": "3129a259-a243-47f8-872a-7433f7be2c28",
+    "statut": "traduite",
+    "enonce": "What is the chemical formula of methane, the main component of natural gas?",
+    "reponse": "CH₄",
+    "choix": [
+      "CH₄",
+      "CO₂",
+      "C₂H₆",
+      "NH₃"
+    ],
+    "notesParChoix": null,
+    "explication": "This greenhouse gas, though less abundant in the atmosphere than CO2, has a far greater warming power molecule for molecule over the short term. In alkane names, “meth-” counts 1 carbon and “eth-” 2: methane is CH₄, ethane C₂H₆; and a carbon atom forms 4 bonds, hence its 4 hydrogens.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9thane",
+    "astuce": null
+  },
+  {
+    "id": "40966aab-61d2-479b-bf55-cd8206f759e6",
+    "statut": "traduite",
+    "enonce": "What is the only substance that occurs naturally in all three states of matter (solid, liquid, gas) under ordinary conditions at the Earth's surface?",
+    "reponse": "Water",
+    "choix": [
+      "Water",
+      "Carbon dioxide",
+      "Nitrogen",
+      "Methane"
+    ],
+    "notesParChoix": {
+      "Carbon dioxide": "A gas in the air; at atmospheric pressure, it is never liquid and becomes solid (dry ice) only at −78.5 °C.",
+      "Nitrogen": "A gas, it makes up 78% of the air; it liquefies only at −196 °C.",
+      "Methane": "A gas on Earth; it's on Titan, Saturn's moon, that it rains methane."
+    },
+    "explication": "This coexistence of the three states at ordinary temperatures (ice, liquid water, vapor) is in fact an uncommon feature among chemical substances.\n\nSource: https://fr.wikipedia.org/wiki/Eau",
+    "astuce": null
+  },
+  {
+    "id": "ab311d95-5e67-40dd-9a89-a64628130574",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'expérience de la goutte d'huile est d'ordinaire datée de 1909 (avec Fletcher) ; « à partir de 1908 » renverrait aux essais antérieurs sur gouttes d'eau, à vérifier.",
+    "enonce": "Which experiment, conducted by Robert Millikan from 1908 and published in 1913, made it possible to measure precisely the elementary electric charge of the electron?",
+    "reponse": "The oil drop experiment",
+    "choix": [
+      "The oil drop experiment",
+      "The gold foil experiment",
+      "The Crookes tube experiment",
+      "The mass spectrometer"
+    ],
+    "notesParChoix": {
+      "The gold foil experiment": "Conducted by Rutherford, Geiger and Marsden, this experiment revealed the existence of a dense atomic nucleus, not the charge of the electron.",
+      "The Crookes tube experiment": "These cathode ray tubes enabled J.J. Thomson to discover the electron in 1897, before Millikan precisely measured its charge.",
+      "The mass spectrometer": "This instrument is used to measure the mass-to-charge ratio of ions, a technique distinct from Millikan's experiment."
+    },
+    "explication": "Millikan and his student Harvey Fletcher sprayed electrically charged oil droplets between the two plates of a capacitor: their charges were all whole-number multiples of the same value, the elementary charge. This work, along with his work on the photoelectric effect, counted toward his 1923 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Expérience_de_la_goutte_d%27huile_de_Millikan",
+    "astuce": null
+  },
+  {
+    "id": "5d6e2dfa-f047-436d-8066-c629f75ae4d7",
+    "statut": "traduite",
+    "enonce": "Which form of carbon, with 60-atom molecules shaped like a soccer ball, was discovered in 1985 by Kroto, Curl and Smalley, winners of the 1996 Nobel Prize in Chemistry?",
+    "reponse": "Buckminsterfullerene",
+    "choix": [
+      "Buckminsterfullerene",
+      "Graphene",
+      "Carbon nanotubes",
+      "Graphite"
+    ],
+    "notesParChoix": {
+      "Graphene": "This sheet of carbon a single atom thick wasn't isolated until 2004, and earned its discoverers a Nobel Prize in Physics, not Chemistry.",
+      "Carbon nanotubes": "Observed as early as 1952, these carbon tubes didn't excite researchers until Sumio Iijima's work in 1991: cylinders, not balls.",
+      "Graphite": "Graphite is an allotrope of carbon known since antiquity, unrelated to the 1985 discovery."
+    },
+    "explication": "Harold Kroto, Robert Curl and Richard Smalley discovered fullerene C60 in 1985, a spherical molecule of 60 carbon atoms, which earned them the 1996 Nobel Prize in Chemistry. Its 12 pentagons and 20 hexagons reproduce the pattern of a soccer ball and the geodesic domes of the architect Richard Buckminster Fuller, hence its name.\n\nSource: https://fr.wikipedia.org/wiki/Fullerène",
+    "astuce": null
+  },
+  {
+    "id": "86f97e24-069d-4bb7-8ba2-6433b93356c9",
+    "statut": "traduite",
+    "enonce": "Which law of chemistry, stated in the early 19th century, holds that when two elements form several compounds, the masses of one that combine with a fixed mass of the other are in ratios of small whole numbers?",
+    "reponse": "The law of multiple proportions",
+    "choix": [
+      "The law of multiple proportions",
+      "The law of definite proportions",
+      "The law of conservation of mass",
+      "Avogadro's law"
+    ],
+    "notesParChoix": {
+      "The law of definite proportions": "Stated by Proust at the end of the 18th century, it concerns a single compound, whose elements always keep the same mass ratio.",
+      "The law of conservation of mass": "Formulated by Lavoisier in 1789: the total mass doesn't change during a chemical reaction.",
+      "Avogadro's law": "Stated in 1811: at equal temperature and pressure, equal volumes of gas contain the same number of molecules."
+    },
+    "explication": "Stated by John Dalton in 1803, it makes sense if each element enters a compound as whole atoms: the mass of oxygen bound to a given mass of nitrogen doubles from NO to NO2. Dalton drew his atomic hypothesis from it.\n\nSource: https://fr.wikipedia.org/wiki/Loi_des_proportions_multiples",
+    "astuce": null
+  },
+  {
+    "id": "62b5b541-d64a-4f13-9e48-f982f7d11c3e",
+    "statut": "traduite",
+    "enonce": "Which simple molecule, made only of carbon and hydrogen, is the main constituent of natural gas?",
+    "reponse": "Methane",
+    "choix": [
+      "Methane",
+      "Ethane",
+      "Butane",
+      "Propane"
+    ],
+    "notesParChoix": {
+      "Ethane": "C2H6, two carbons: it does accompany methane in raw natural gas, but in a small share.",
+      "Butane": "C4H10: present in raw gas, it is best known as a liquefied gas sold in canisters.",
+      "Propane": "C3H8: like butane, a liquefied petroleum gas sold in cylinders or tanks, not the main constituent of natural gas."
+    },
+    "explication": "Methane is also a potent greenhouse gas, about 28 times more warming than CO2 over a century — it is emitted notably by livestock farming and landfills. With a single carbon atom (CH4), it is the simplest of the hydrocarbons.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9thane",
+    "astuce": null
+  },
+  {
+    "id": "7a9a8f4c-9595-4d01-8bc3-c5a77817baf3",
+    "statut": "traduite",
+    "enonce": "Which substance makes up about 60% of the mass of the adult human body?",
+    "reponse": "Water",
+    "choix": [
+      "Water",
+      "Proteins",
+      "Lipids",
+      "Calcium"
+    ],
+    "notesParChoix": {
+      "Proteins": "They build muscles and organs, but weigh far less than water, which itself makes up three-quarters of muscle.",
+      "Lipids": "Their share varies mainly with body build: the fatter a body, the lower its proportion of water.",
+      "Calcium": "Stored mostly in the bones, it accounts for only about 1 to 1.5% of body mass."
+    },
+    "explication": "This proportion varies with age and body build: it is higher in infants (around 75%) and decreases with age.\n\nSource: https://fr.wikipedia.org/wiki/Eau",
+    "astuce": null
+  },
+  {
+    "id": "137d3778-27bd-4714-a518-f183ad62fd48",
+    "statut": "traduite",
+    "enonce": "Which air pollutants, emitted notably by burning fossil fuels, are chiefly responsible for acid rain?",
+    "reponse": "Sulfur dioxide and nitrogen oxides",
+    "choix": [
+      "Sulfur dioxide and nitrogen oxides",
+      "Carbon dioxide and methane",
+      "Ozone and nitrous oxide",
+      "Carbon monoxide and ammonia"
+    ],
+    "notesParChoix": {
+      "Carbon dioxide and methane": "These are greenhouse gases, not the main culprits behind acid rain.",
+      "Ozone and nitrous oxide": "They aren't the main identified culprits behind acid rain.",
+      "Carbon monoxide and ammonia": "They aren't the main identified culprits behind acid rain."
+    },
+    "explication": "Sulfur dioxide (SO2) and nitrogen oxides (NOx), once oxidized in the atmosphere, form sulfuric acid and nitric acid respectively, which fall back to the ground with precipitation.\n\nSource: https://fr.wikipedia.org/wiki/Pluie_acide",
+    "astuce": null
+  },
+  {
+    "id": "650f6129-ab44-4b2c-85ad-be42b8f3cc1a",
+    "statut": "traduite",
+    "enonce": "Who gave his name to the SI unit of radioactivity?",
+    "reponse": "Henri Becquerel",
+    "choix": [
+      "Henri Becquerel",
+      "Marie Curie",
+      "Ernest Rutherford",
+      "Wilhelm Röntgen"
+    ],
+    "notesParChoix": {
+      "Marie Curie": "The curie (Ci), an older unit, bears the Curies' name, but was never part of the SI.",
+      "Ernest Rutherford": "The rutherford (Rd), one million decays per second, is an old unit, outside the SI.",
+      "Wilhelm Röntgen": "The roentgen (R) measured exposure to X-rays and gamma rays, not activity; it's an old unit."
+    },
+    "explication": "The becquerel (Bq) counts decays per second. It honors the discoverer of radioactivity and replaced the curie, an older unit that remained outside the SI.\n\nSource: https://fr.wikipedia.org/wiki/Becquerel_(unit%C3%A9)",
+    "astuce": null
+  },
+  {
+    "id": "800a4836-5d3c-4cf7-9a12-e799f0d568ad",
+    "statut": "traduite",
+    "enonce": "Who discovered nuclear fission in December 1938 with his assistant Fritz Strassmann, by observing the formation of barium after bombarding uranium with neutrons?",
+    "reponse": "Otto Hahn",
+    "choix": [
+      "Otto Hahn",
+      "Lise Meitner",
+      "Wilhelm Röntgen",
+      "Werner Heisenberg"
+    ],
+    "notesParChoix": {
+      "Lise Meitner": "Austrian physicist and refugee in Sweden: with Otto Frisch, she gave the theoretical interpretation of fission, but could not co-sign Hahn and Strassmann's paper, published in January 1939.",
+      "Wilhelm Röntgen": "He discovered X-rays in 1895, unrelated to fission.",
+      "Werner Heisenberg": "He is known for the uncertainty principle in quantum mechanics."
+    },
+    "explication": "Otto Hahn alone received the 1944 Nobel Prize in Chemistry for this discovery; Lise Meitner, who with Otto Frisch had given its first theoretical interpretation, had been left off the publication.\n\nSource: https://fr.wikipedia.org/wiki/Otto_Hahn",
+    "astuce": null
+  },
+  {
+    "id": "de6b6ab0-f335-49ed-9cda-a809a012f0d9",
+    "statut": "traduite",
+    "enonce": "Who first succeeded in isolating fluorine, in 1886, which earned him the Nobel Prize in Chemistry in 1906?",
+    "reponse": "Henri Moissan",
+    "choix": [
+      "Henri Moissan",
+      "Marguerite Perey",
+      "Paul Sabatier",
+      "Victor Grignard"
+    ],
+    "notesParChoix": {
+      "Marguerite Perey": "A French chemist, but born in 1909: long after fluorine was isolated.",
+      "Paul Sabatier": "Also a French chemist, but the isolation of fluorine isn't his doing.",
+      "Victor Grignard": "Also a French chemist, but his name isn't linked to fluorine."
+    },
+    "explication": "He achieved it by electrolysis of a mixture of potassium fluoride and hydrofluoric acid; the Nobel committee also hailed the electric furnace that bears his name.\n\nSource: https://fr.wikipedia.org/wiki/Henri_Moissan",
+    "astuce": null
+  },
+  {
+    "id": "20a354f5-4ce5-4927-bcd0-5e2d2c33800c",
+    "statut": "traduite",
+    "enonce": "Wilhelm Ostwald received the 1909 Nobel Prize in Chemistry for his work on which phenomenon, as well as on chemical equilibrium and reaction rates?",
+    "reponse": "Catalysis",
+    "choix": [
+      "Catalysis",
+      "Radioactivity",
+      "Electrolysis",
+      "Crystallography"
+    ],
+    "notesParChoix": {
+      "Radioactivity": "This field is associated rather with the work of the Curies or of Soddy.",
+      "Electrolysis": "Ostwald did study electrolytes (dilution law, 1888), but not electrolysis, associated rather with Davy and Faraday; his Nobel rewards catalysis.",
+      "Crystallography": "It isn't the subject for which Ostwald was honored."
+    },
+    "explication": "Ostwald received the 1909 Nobel Prize in Chemistry in recognition of his work on catalysis and on the principles governing chemical equilibrium and reaction rates; his name remains attached to the Ostwald process, which produces nitric acid by oxidizing ammonia over a platinum catalyst.\n\nSource: https://fr.wikipedia.org/wiki/Wilhelm_Ostwald",
+    "astuce": null
+  },
+  {
+    "id": "7ad707ce-7845-40fe-bf99-17fef7fde3ee",
+    "statut": "traduite",
+    "enonce": "At what temperature does ice melt, at normal atmospheric pressure?",
+    "reponse": "0 °C",
+    "choix": [
+      "0 °C",
+      "-10 °C",
+      "10 °C",
+      "100 °C"
+    ],
+    "notesParChoix": {
+      "-10 °C": "At normal pressure, pure water is still solid at −10 °C: ice doesn't melt there.",
+      "10 °C": "At 10 °C, ice has already melted: the water is liquid.",
+      "100 °C": "That's the boiling point of water at normal pressure, not the melting point of ice."
+    },
+    "explication": "This reference temperature long served to define the Celsius scale itself, with 100 °C set at the boiling point of water.\n\nSource: https://fr.wikipedia.org/wiki/Glace",
+    "astuce": null
+  },
+  {
+    "id": "8de4fa44-4ca3-4325-b916-e3d15a6f75b2",
+    "statut": "traduite",
+    "enonce": "What was the nickname of the cultural phenomenon born of the simultaneous release, in July 2023, of the films “Barbie” and “Oppenheimer”?",
+    "reponse": "Barbenheimer",
+    "choix": [
+      "Barbenheimer",
+      "The double feature",
+      "The blockbuster clash",
+      "The studio war"
+    ],
+    "notesParChoix": {
+      "The double feature": "A generic term for two films watched back to back, not specific to this event.",
+      "The blockbuster clash": "An informal descriptive phrase, not the nickname actually used by the public and the media.",
+      "The studio war": "A generic phrase for a rivalry between studios, not the name given to this particular event."
+    },
+    "explication": "A portmanteau of the two titles, “Barbenheimer” was born online from the contrast between Greta Gerwig's comedy and Christopher Nolan's biopic, released on the same day: July 21, 2023, in the United States, July 19 in France. Many moviegoers saw them back to back, as a double feature.\n\nSource: https://fr.wikipedia.org/wiki/Barbenheimer",
+    "astuce": null
+  },
+  {
+    "id": "bf1896cc-840b-459f-a03c-b522856d6968",
+    "statut": "traduite",
+    "enonce": "What is the term for the space of the action that exists within the film's diegesis but that the camera doesn't show on screen?",
+    "reponse": "Off-screen space",
+    "choix": [
+      "Off-screen space",
+      "Shot/reverse shot",
+      "The wide shot",
+      "The insert"
+    ],
+    "notesParChoix": {
+      "Shot/reverse shot": "An editing technique alternating two shots, typically during a face-to-face dialogue.",
+      "The wide shot": "A framing that shows a vast space or a character full-length within their surroundings.",
+      "The insert": "A brief shot inserted to show a detail (an object, a document) within a scene."
+    },
+    "explication": "Off-screen space refers to everything that belongs to the film's world without being visible on screen, often used to suggest a threat or an event without showing it directly.\n\nSource: https://fr.wikipedia.org/wiki/Hors-champ",
+    "astuce": null
+  },
+  {
+    "id": "11af4395-9ee3-4128-bc47-0bc30029ca42",
+    "statut": "a-adapter",
+    "raison": "Question sur le vocabulaire français : le leurre « le crédit » est le mot anglais lui-même (« The credit » contre « The credits »), et la fin de l'explication parle du faux ami ; remplacer le leurre et retirer la dernière phrase.",
+    "enonce": "What is the name of the sequence, at the beginning or end of a film, presenting the names of the cast and the crew who took part in making it?",
+    "reponse": "The credits",
+    "choix": [
+      "The credits",
+      "The credit",
+      "The title card",
+      "The epilogue"
+    ],
+    "notesParChoix": null,
+    "explication": "Since the rise of superhero movies, staying until the very end of the credits is sometimes rewarded with a bonus scene. In English, they're called “credits”: “le crédit” is only a false friend.\n\nSource: https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9rique_(%C5%93uvre)",
+    "astuce": null
+  },
+  {
+    "id": "435bee49-7019-421a-af9f-e70c2bde0866",
+    "statut": "traduite",
+    "enonce": "What is the name of the frame-by-frame animation technique using puppets or physical objects moved between each shot, used for example in “The Nightmare Before Christmas”?",
+    "reponse": "Stop-motion animation",
+    "choix": [
+      "Stop-motion animation",
+      "Rotoscoping",
+      "Morphing",
+      "Motion capture"
+    ],
+    "notesParChoix": {
+      "Rotoscoping": "It consists of tracing, frame by frame, the outlines of characters filmed in live action to turn them into a cartoon: tracing, not moving objects.",
+      "Morphing": "A special effect that gradually transforms one image into another, often one face into another: no puppet moves in it.",
+      "Motion capture": "It records the movements of a real actor to animate a virtual double on a computer: the opposite of puppets moved by hand."
+    },
+    "explication": "Stop-motion animation films real objects frame by frame — figurines, puppets, modeling clay — moved slightly between shots of one or two frames: when projected, they seem to move by themselves. Henry Selick used it for “The Nightmare Before Christmas.”\n\nSource: https://fr.wikipedia.org/wiki/Animation_en_volume",
+    "astuce": "STOP-motion: STOP, nudge the puppet, shoot a frame — real 3D figures, not flat drawings."
+  }
+]

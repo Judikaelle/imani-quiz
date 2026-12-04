@@ -1,0 +1,888 @@
+[
+ {
+  "id": "0e37bccf-a491-4478-b920-854136ca5e2f",
+  "statut": "traduite",
+  "enonce": "Developed by a Swedish team of just five people at Iron Gate, on what exact date did Valheim enter early access on Steam?",
+  "reponse": "February 2, 2021",
+  "choix": [
+   "February 2, 2021",
+   "February 8, 2022",
+   "September 9, 2026",
+   "January 19, 2024"
+  ],
+  "notesParChoix": {
+   "February 8, 2022": "Release date of Sifu, a game unrelated to Valheim.",
+   "September 9, 2026": "The date Valheim's version 1.0 came out, when the game left early access, not when it entered it.",
+   "January 19, 2024": "Early access launch date of Palworld, another survival game."
+  },
+  "explication": "Valheim, developed by the Swedish studio Iron Gate (five people at launch), entered early access on Steam on February 2, 2021; it only left it, with version 1.0, on September 9, 2026.\n\nSource: https://fr.wikipedia.org/wiki/Valheim",
+  "astuce": "Valheim entered early access on the 2nd of the 2nd month: February 2, 2021."
+ },
+ {
+  "id": "eac3c78e-40de-4347-84b8-1e6fb32bc87c",
+  "statut": "traduite",
+  "enonce": "Founded in December 1998 in New York by brothers Sam and Dan Houser, among others, which label publishes the Grand Theft Auto series?",
+  "reponse": "Rockstar Games",
+  "choix": [
+   "Rockstar Games",
+   "2K Games",
+   "Take-Two Interactive",
+   "Interplay Entertainment"
+  ],
+  "notesParChoix": {
+   "2K Games": "Another Take-Two label, created later (2005), separate from Rockstar.",
+   "Take-Two Interactive": "The parent company, founded in 1993: the Housers' label belongs to it, but it isn't the label itself.",
+   "Interplay Entertainment": "A historic American publisher with no connection to the founding of Rockstar."
+  },
+  "explication": "The first Grand Theft Auto, designed by Scotland's DMA Design and published by BMG Interactive, predates the label: Take-Two bought BMG Interactive in 1998, then the group acquired DMA Design, which became Rockstar North.\n\nSource: https://fr.wikipedia.org/wiki/Rockstar_Games",
+  "astuce": "Sam Houser started out in music, at BMG: his games label is named after a ROCK star."
+ },
+ {
+  "id": "83d3f994-e41b-460e-8fb9-0adc4ba230fa",
+  "statut": "traduite",
+  "enonce": "Founded by former Playdead developers (Limbo, Inside), which studio developed the puzzle game Cocoon, released on September 29, 2023?",
+  "reponse": "Geometric Interactive",
+  "choix": [
+   "Geometric Interactive",
+   "Klei Entertainment",
+   "Frictional Games",
+   "Mundfish"
+  ],
+  "notesParChoix": {
+   "Klei Entertainment": "A Canadian studio known for Don't Starve, with no connection to Cocoon.",
+   "Frictional Games": "The Swedish studio behind Amnesia, not Cocoon.",
+   "Mundfish": "A studio founded in Moscow in 2017 and based in Cyprus, creator of Atomic Heart, not Cocoon."
+  },
+  "explication": "Geometric Interactive, a small independent studio in Copenhagen, was founded by Jeppe Carlsen, gameplay designer on Limbo and Inside, and by programmer and composer Jakob Schmid; Cocoon is their first game.\n\nSource: https://www.geometricinteractive.com/",
+  "astuce": null
+ },
+ {
+  "id": "75259af7-7367-4fc4-8cf3-ae125c2f60bb",
+  "statut": "traduite",
+  "enonce": "Founded in 1991 by Tim Sweeney, under what name did Epic Games make its name before adopting its current one in 1999?",
+  "reponse": "Epic MegaGames",
+  "choix": [
+   "Epic MegaGames",
+   "Epic Systems",
+   "Unreal Software",
+   "Apogee Software"
+  ],
+  "notesParChoix": {
+   "Epic Systems": "An American medical software company founded in 1979, unrelated to Tim Sweeney's studio.",
+   "Unreal Software": "A small independent German studio (Stranded II), unrelated to Epic despite Epic's Unreal series.",
+   "Apogee Software": "A rival shareware publisher that became 3D Realms: never one of Epic's names."
+  },
+  "explication": "Tim Sweeney first released ZZT, in 1991, under the name Potomac Computer Systems, adopted Epic MegaGames in early 1992, then dropped the “Mega” in 1999, when the studio moved to Cary, North Carolina.\n\nSource: https://en.wikipedia.org/wiki/Epic_Games",
+  "astuce": "A MEGA name for a one-person studio: Epic MegaGames wanted to look big."
+ },
+ {
+  "id": "b462582d-ce0d-45cf-8235-eb1f84c889ad",
+  "statut": "traduite",
+  "enonce": "Bundled with the Wii in Europe and North America, Wii Sports (Nintendo, 2006) is one of the best-selling games in history. About how many copies has it sold?",
+  "reponse": "About 83 million",
+  "choix": [
+   "About 83 million",
+   "About 40 million",
+   "About 120 million",
+   "About 25 million"
+  ],
+  "notesParChoix": {
+   "About 40 million": "A big underestimate of Wii Sports's actual sales.",
+   "About 120 million": "Overestimates the game's actual sales.",
+   "About 25 million": "Far below Wii Sports's actual sales."
+  },
+  "explication": "According to Nintendo, 82.90 million copies, bundles included: by far the best-selling Wii game, ahead of Mario Kart Wii (37.38 million).\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_jeux_vidéo_les_plus_vendus",
+  "astuce": null
+ },
+ {
+  "id": "f28be0a5-8d11-4784-9851-af45f466c1bc",
+  "statut": "traduite",
+  "enonce": "Capcom's best-selling game ever, Monster Hunter: World (released in January 2018) had sold how many copies as of June 30, 2026, its Iceborne Master Edition included?",
+  "reponse": "About 30 million",
+  "choix": [
+   "About 30 million",
+   "About 10 million",
+   "About 50 million",
+   "About 5 million"
+  ],
+  "notesParChoix": {
+   "About 10 million": "A milestone already passed by late August 2018, the year of its release.",
+   "About 50 million": "A clear overestimate of the game's sales, Master Edition included.",
+   "About 5 million": "A milestone passed within three days on sale."
+  },
+  "explication": "According to Capcom, the game alone accounts for 22.4 million copies and 30.4 million with its Iceborne Master Edition, ahead of Resident Evil 2 (19.7 million), second in the publisher's ranking.\n\nSource: https://www.capcom.co.jp/ir/english/business/million.html",
+  "astuce": null
+ },
+ {
+  "id": "3a886c83-58c5-42f7-a121-d42f1dc1d060",
+  "statut": "traduite",
+  "enonce": "King, the company behind a famous mobile game about lining up candies, was founded in 2003 in which country?",
+  "reponse": "Sweden",
+  "choix": [
+   "Sweden",
+   "Finland",
+   "Denmark",
+   "United Kingdom"
+  ],
+  "notesParChoix": {
+   "Finland": "Home of Supercell and Rovio, not King.",
+   "Denmark": "No connection to King's founding.",
+   "United Kingdom": "King has headquarters in London and British co-founders, but it was born in Stockholm, in 2003."
+  },
+  "explication": "King, creator of Candy Crush Saga, was founded in 2003 in Stockholm, Sweden, under the name Midasplayer.com; today it is headquartered in both Stockholm and London.\n\nSource: https://en.wikipedia.org/wiki/King_(company)",
+  "astuce": null
+ },
+ {
+  "id": "3add2631-a1df-41dd-bb89-fa55f3b907d7",
+  "statut": "traduite",
+  "enonce": "Larian Studios, developer of Baldur's Gate 3, crowned 2023 Game of the Year, is headquartered in which country?",
+  "reponse": "Belgium",
+  "choix": [
+   "Belgium",
+   "Netherlands",
+   "Poland",
+   "France"
+  ],
+  "notesParChoix": {
+   "Netherlands": "Belgium's neighbor, but Larian Studios isn't based there.",
+   "Poland": "Home of CD Projekt Red (The Witcher, Cyberpunk 2077). Larian does have a studio there, in Warsaw, but its headquarters are in Ghent.",
+   "France": "No Larian studio is based in France."
+  },
+  "explication": "Larian Studios, founded by Swen Vincke, is based in Ghent, Belgium. Baldur's Gate 3 came out on August 3, 2023 and won Game of the Year at The Game Awards 2023.\n\nSource: https://fr.wikipedia.org/wiki/Baldur's_Gate_III",
+  "astuce": null
+ },
+ {
+  "id": "bbe47515-e0c6-4759-bf7b-b1d2ad2e7732",
+  "statut": "traduite",
+  "enonce": "The Game Developers Choice Awards, created in 2001, are presented every year at which American industry event?",
+  "reponse": "GDC",
+  "choix": [
+   "GDC",
+   "E3",
+   "PAX",
+   "Gamescom"
+  ],
+  "notesParChoix": {
+   "E3": "Another major American video game show, now defunct, but different from the GDC.",
+   "PAX": "A video game convention for the general public, separate from the GDC.",
+   "Gamescom": "A German video game show, not an American one."
+  },
+  "explication": "The winners are chosen by their peers, developers; since 2026, the conference hosting the ceremony, the Game Developers Conference (GDC), has been called “GDC Festival of Gaming.”\n\nSource: https://gamechoiceawards.com/",
+  "astuce": null
+ },
+ {
+  "id": "ff090afa-55ce-439c-b870-7277c1ee038f",
+  "statut": "traduite",
+  "enonce": "When it launched in early access on October 4, 2022, what major business model change did Overwatch 2 introduce compared with the first Overwatch?",
+  "reponse": "Going free-to-play",
+  "choix": [
+   "Going free-to-play",
+   "A mandatory monthly subscription",
+   "No more paid cosmetics at all",
+   "Paid seasons as the only model"
+  ],
+  "notesParChoix": {
+   "A mandatory monthly subscription": "Overwatch 2 has never required a monthly subscription.",
+   "No more paid cosmetics at all": "Quite the opposite: paid cosmetics multiplied with battle passes.",
+   "Paid seasons as the only model": "The base game is free; each season's premium battle pass remains optional."
+  },
+  "explication": "The first Overwatch had to be bought; its sequel also did away with loot boxes, replaced by a seasonal battle pass and a cosmetics shop.\n\nSource: https://en.wikipedia.org/wiki/Overwatch_(2023_video_game)",
+  "astuce": null
+ },
+ {
+  "id": "288fd905-adaa-4778-a25d-ae7e680045b8",
+  "statut": "traduite",
+  "enonce": "Despite a technically chaotic launch in 2020, how many copies had Cyberpunk 2077 sold by summer 2026?",
+  "reponse": "About 40 million",
+  "choix": [
+   "About 40 million",
+   "About 10 million",
+   "About 65 million",
+   "About 25 million"
+  ],
+  "notesParChoix": {
+   "About 10 million": "It had already sold 13 million ten days after release, in December 2020.",
+   "About 65 million": "That's The Witcher 3's tally, the same studio's other big hit (over 65 million); Cyberpunk 2077 is far from it.",
+   "About 25 million": "The 30 million mark had already been passed in November 2024."
+  },
+  "explication": "In July 2026, Cyberpunk 2077 passed 40 million copies sold, a remarkable comeback after a launch panned in 2020.\n\nSource: https://fr.wikipedia.org/wiki/Cyberpunk_2077",
+  "astuce": null
+ },
+ {
+  "id": "bfd967f4-55fc-4a85-b117-425d96103731",
+  "statut": "traduite",
+  "enonce": "Niantic, the augmented reality game studio founded in 2010 by John Hanke, started out as an internal startup at which company, before going independent in 2015?",
+  "reponse": "Google",
+  "choix": [
+   "Google",
+   "Apple",
+   "Amazon",
+   "Facebook"
+  ],
+  "notesParChoix": {
+   "Apple": "No connection to Niantic's creation.",
+   "Amazon": "No connection to Niantic's creation.",
+   "Facebook": "No connection to Niantic's creation."
+  },
+  "explication": "Niantic was born in 2010 inside Google, driven by John Hanke, who was already behind Google Earth; the studio went independent in 2015, when Google reorganized under the holding company Alphabet.\n\nSource: https://fr.wikipedia.org/wiki/Niantic_(entreprise)",
+  "astuce": null
+ },
+ {
+  "id": "a3e02e60-4a5d-47cf-b05c-6462b1fab7b5",
+  "statut": "traduite",
+  "enonce": "No Brakes Games, the studio that developed Human: Fall Flat, is based in which country?",
+  "reponse": "Lithuania",
+  "choix": [
+   "Lithuania",
+   "Latvia",
+   "Poland",
+   "Estonia"
+  ],
+  "notesParChoix": {
+   "Latvia": "A neighboring Baltic country, but No Brakes Games isn't based there.",
+   "Poland": "Home of CD Projekt Red, unrelated to this studio.",
+   "Estonia": "The home country of studio ZA/UM (Disco Elysium), not of No Brakes Games."
+  },
+  "explication": "Human: Fall Flat was developed by Tomas Sakalauskas, founder of the Lithuanian studio No Brakes Games, and released in July 2016.\n\nSource: https://fr.wikipedia.org/wiki/Human:_Fall_Flat",
+  "astuce": null
+ },
+ {
+  "id": "9607ca7f-4f5c-4f0f-a563-5e52b2df9572",
+  "statut": "traduite",
+  "enonce": "Besides Nintendo, which studios co-developed the fighting game Masahiro Sakurai directed on Switch in 2018?",
+  "reponse": "Sora Ltd. and Bandai Namco",
+  "choix": [
+   "Sora Ltd. and Bandai Namco",
+   "Sora Ltd. and Platinum Games",
+   "HAL Laboratory and Bandai Namco",
+   "HAL Laboratory and Platinum Games"
+  ],
+  "notesParChoix": {
+   "Sora Ltd. and Platinum Games": "Platinum Games had no part in developing Smash Ultimate.",
+   "HAL Laboratory and Bandai Namco": "HAL Laboratory developed the first Super Smash Bros., in 1999; not this one.",
+   "HAL Laboratory and Platinum Games": "Neither co-developed Ultimate; HAL Laboratory made the first installment, in 1999."
+  },
+  "explication": "That game is Super Smash Bros. Ultimate, released on December 7, 2018 and published by Nintendo. Sora Ltd. is the company that Masahiro Sakurai, the series' creator, founded in 2005.\n\nSource: https://fr.wikipedia.org/wiki/Super_Smash_Bros._Ultimate",
+  "astuce": "Two of the game's fighters give it away: SORA, the studio's namesake, and Pac-Man, born at NAMCO."
+ },
+ {
+  "id": "f485af39-31ab-4c9d-94ed-362712b70d65",
+  "statut": "traduite",
+  "enonce": "By what nickname do players refer to Valve's co-founder and president?",
+  "reponse": "Gaben",
+  "choix": [
+   "Gaben",
+   "Notch",
+   "Lord British",
+   "CliffyB"
+  ],
+  "notesParChoix": {
+   "Notch": "The handle of another game creator, unrelated to Valve.",
+   "Lord British": "Richard Garriott's alter ego, a game creator unrelated to Valve.",
+   "CliffyB": "Cliff Bleszinski's nickname, a game designer unrelated to Valve."
+  },
+  "explication": "Gabe Newell, who co-founded Valve in 1996 with Mike Harrington, owes this nickname to his work email address.\n\nSource: https://en.wikipedia.org/wiki/Gabe_Newell",
+  "astuce": "GABEN is GABE N.: Newell's first name joined to the initial of his last name."
+ },
+ {
+  "id": "509facf0-c19a-4caf-aeb9-44ccef002997",
+  "statut": "traduite",
+  "enonce": "For what amount did Microsoft announce, in January 2022, its acquisition of Activision Blizzard, the biggest deal in video game history?",
+  "reponse": "$68.7 billion",
+  "choix": [
+   "$68.7 billion",
+   "$45 billion",
+   "$82 billion",
+   "$26 billion"
+  ],
+  "notesParChoix": {
+   "$45 billion": "Too low: even the Electronic Arts buyout, announced in 2025 for $55 billion, exceeds this figure without matching Activision Blizzard's.",
+   "$82 billion": "Too high: even the total purchase price Microsoft recorded at closing, $75.4 billion, falls short of it.",
+   "$26 billion": "That's roughly the price of LinkedIn, which Microsoft bought in 2016 for $26.2 billion."
+  },
+  "explication": "Announced on January 18, 2022 at $95 per share, or $68.7 billion for Call of Duty, Warcraft and Candy Crush, the deal closed on October 13, 2023 after a long antitrust review; Microsoft then put the total purchase price at $75.4 billion. The Electronic Arts buyout, announced in 2025 for $55 billion, did not surpass it.\n\nSource: https://en.wikipedia.org/wiki/Acquisition_of_Activision_Blizzard_by_Microsoft",
+  "astuce": null
+ },
+ {
+  "id": "cc8daaf0-80ac-4330-a5b5-4b83345182d5",
+  "statut": "traduite",
+  "enonce": "For what amount did Microsoft announce, in September 2020, its acquisition of ZeniMax Media, Bethesda's parent company?",
+  "reponse": "$7.5 billion",
+  "choix": [
+   "$7.5 billion",
+   "$3 billion",
+   "$12 billion",
+   "$1.5 billion"
+  ],
+  "notesParChoix": {
+   "$3 billion": "Underestimates the actual value of the deal.",
+   "$12 billion": "Overestimates the actual value of the agreement.",
+   "$1.5 billion": "Far below the actual value of the acquisition."
+  },
+  "explication": "Announced at $7.5 billion in cash, the deal closed on March 9, 2021; in its accounts, Microsoft recorded it at $8.1 billion, including ZeniMax's cash.\n\nSources: https://fr.wikipedia.org/wiki/ZeniMax_Media ; https://www.microsoft.com/investor/reports/ar21/index.html",
+  "astuce": null
+ },
+ {
+  "id": "71d4c0f8-5061-48de-b175-44fc49f0bf89",
+  "statut": "traduite",
+  "enonce": "For what amount did Sony announce the acquisition of Bungie (creator of Halo, then Destiny) on January 31, 2022?",
+  "reponse": "$3.6 billion",
+  "choix": [
+   "$3.6 billion",
+   "$1.2 billion",
+   "$7 billion",
+   "$500 million"
+  ],
+  "notesParChoix": {
+   "$1.2 billion": "A big underestimate of the actual value of the deal.",
+   "$7 billion": "Overestimates the actual cost of acquiring Bungie.",
+   "$500 million": "Far below the actual value of the transaction."
+  },
+  "explication": "Sony Interactive Entertainment announced the acquisition of Bungie for $3.6 billion on January 31, 2022, while letting the studio operate independently.\n\nSource: https://fr.wikipedia.org/wiki/Bungie_Studios",
+  "astuce": null
+ },
+ {
+  "id": "1f1f063c-dd22-40da-8da3-d6edb8bfe871",
+  "statut": "traduite",
+  "enonce": "For what amount did Take-Two Interactive announce, in January 2022, its acquisition of mobile studio Zynga (FarmVille)?",
+  "reponse": "$12.7 billion",
+  "choix": [
+   "$12.7 billion",
+   "$5.9 billion",
+   "$68.7 billion",
+   "$7.5 billion"
+  ],
+  "notesParChoix": {
+   "$5.9 billion": "The price of Activision Blizzard's purchase of King (Candy Crush), announced in November 2015.",
+   "$68.7 billion": "The record amount of Microsoft's acquisition of Activision Blizzard, announced on January 18, 2022, eight days after Zynga's.",
+   "$7.5 billion": "The price of Microsoft's acquisition of ZeniMax Media (Bethesda), announced in September 2020."
+  },
+  "explication": "Take-Two Interactive announced in January 2022 that it would buy Zynga for $12.7 billion, a deal completed in May 2022.\n\nSource: https://fr.wikipedia.org/wiki/Zynga",
+  "astuce": "January 2022, two buyouts ending in .7: Zynga for $12.7 billion, Activision Blizzard for $68.7."
+ },
+ {
+  "id": "84ca5386-1d19-434a-b934-676d39a38218",
+  "statut": "traduite",
+  "enonce": "What was the very first game to receive a perfect 40/40 score from the Japanese magazine Famitsu, in 1998?",
+  "reponse": "The Legend of Zelda: Ocarina of Time",
+  "choix": [
+   "The Legend of Zelda: Ocarina of Time",
+   "Final Fantasy VII",
+   "Metal Gear Solid",
+   "Super Mario 64"
+  ],
+  "notesParChoix": {
+   "Final Fantasy VII": "A cult 1997 game, but it didn't get 40/40 on release.",
+   "Metal Gear Solid": "Also a 1998 game, scored 37/40 by Famitsu.",
+   "Super Mario 64": "A 1996 classic, but without a perfect Famitsu score."
+  },
+  "explication": "Famitsu adds up the scores out of 10 from four reviewers: Ocarina of Time received four 10s. The second 40/40, SoulCalibur, only came in 1999.\n\nSource: https://fr.wikipedia.org/wiki/Famitsu",
+  "astuce": "Famitsu's first perfect SCORE called for a musical instrument: the OCARINA."
+ },
+ {
+  "id": "126219f7-e772-46d5-a6bc-50a3fd395cde",
+  "statut": "traduite",
+  "enonce": "Which Bethesda Game Studios designer led the development of The Elder Scrolls V: Skyrim, Fallout 3 and Fallout 4?",
+  "reponse": "Todd Howard",
+  "choix": [
+   "Todd Howard",
+   "John Carmack",
+   "Sid Meier",
+   "Hideo Kojima"
+  ],
+  "notesParChoix": null,
+  "explication": "Game director of Fallout 3 (2008), Skyrim (2011) and Fallout 4 (2015), he personally presented Fallout 4 and then Fallout 76 at Bethesda's E3 showcases — a show shut down for good at the end of 2023.\n\nSource: https://fr.wikipedia.org/wiki/Todd_Howard",
+  "astuce": null
+ },
+ {
+  "id": "35565307-e38b-4c08-9e8f-1370e13e84d1",
+  "statut": "traduite",
+  "enonce": "Which game designer created SimCity and then The Sims, one of the best-selling franchises in history?",
+  "reponse": "Will Wright",
+  "choix": [
+   "Will Wright",
+   "Sid Meier",
+   "Peter Molyneux",
+   "Markus Persson"
+  ],
+  "notesParChoix": null,
+  "explication": "The Sims draws partly on his own experience: he lost his home in the 1991 Oakland firestorm and had to rebuild his life.\n\nSource: https://en.wikipedia.org/wiki/Will_Wright_(game_designer)",
+  "astuce": "Like architect Frank Lloyd WRIGHT, Will WRIGHT builds: cities in SimCity, houses in The Sims."
+ },
+ {
+  "id": "36743ce2-3b4c-470e-a28c-5cf9e5a9a4ee",
+  "statut": "traduite",
+  "enonce": "Which game designer, co-founder of MicroProse and later Firaxis Games, created the Civilization strategy series?",
+  "reponse": "Sid Meier",
+  "choix": [
+   "Sid Meier",
+   "Will Wright",
+   "Peter Molyneux",
+   "Chris Sawyer"
+  ],
+  "notesParChoix": {
+   "Will Wright": "American co-founder of Maxis: the creator of SimCity and The Sims.",
+   "Peter Molyneux": "British founder of Bullfrog and then Lionhead: the father of Populous, Black & White and Fable.",
+   "Chris Sawyer": "Scottish, the creator of Transport Tycoon and RollerCoaster Tycoon."
+  },
+  "explication": "Born in 1954 in Sarnia, Canada, Sid Meier has had his name in the series' title ever since Sid Meier's Civilization (1991).\n\nSource: https://fr.wikipedia.org/wiki/Sid_Meier",
+  "astuce": null
+ },
+ {
+  "id": "31d7744b-0ed5-42d0-96cc-1402e6d97f81",
+  "statut": "traduite",
+  "enonce": "Which game designer, known for ambitious promises he sometimes failed to keep, created the Populous, Black & White and Fable series?",
+  "reponse": "Peter Molyneux",
+  "choix": [
+   "Peter Molyneux",
+   "Will Wright",
+   "Sid Meier",
+   "Todd Howard"
+  ],
+  "notesParChoix": {
+   "Will Wright": "American co-founder of Maxis: the creator of SimCity and The Sims.",
+   "Sid Meier": "Born in Canada, co-founder of MicroProse and then Firaxis: the father of the Civilization series.",
+   "Todd Howard": "American, he heads the Elder Scrolls and Fallout series at Bethesda Game Studios."
+  },
+  "explication": "The British designer Peter Molyneux is often cited as a pioneer of the “god game,” with Populous in 1989.\n\nSource: https://fr.wikipedia.org/wiki/Peter_Molyneux",
+  "astuce": null
+ },
+ {
+  "id": "4fe7654f-3dde-4d61-b30e-cd4a9592958d",
+  "statut": "traduite",
+  "enonce": "Which game creator is considered a pioneer of 3D game engines thanks to Doom and Quake?",
+  "reponse": "John Carmack",
+  "choix": [
+   "John Carmack",
+   "Gabe Newell",
+   "Sid Meier",
+   "Todd Howard"
+  ],
+  "notesParChoix": {
+   "Gabe Newell": "Co-founded Valve, the studio behind Half-Life, in 1996, after thirteen years at Microsoft.",
+   "Sid Meier": "Creator of the Civilization series (1991) and co-founder of MicroProse: strategy, not 3D shooters.",
+   "Todd Howard": "Designer and producer at Bethesda Game Studios, at the helm of the Elder Scrolls and Fallout series."
+  },
+  "explication": "A co-founder of id Software, he later joined Oculus VR as chief technology officer, before turning to research on artificial general intelligence.\n\nSource: https://fr.wikipedia.org/wiki/John_Carmack",
+  "astuce": null
+ },
+ {
+  "id": "46a94265-b337-4adb-95c0-0b609f810301",
+  "statut": "traduite",
+  "enonce": "Which Japanese game creator, known for his narrative minimalism, made Ico and Shadow of the Colossus?",
+  "reponse": "Fumito Ueda",
+  "choix": [
+   "Fumito Ueda",
+   "Yoko Taro",
+   "Hideo Kojima",
+   "Shigeru Miyamoto"
+  ],
+  "notesParChoix": {
+   "Yoko Taro": "Japanese designer of the Drakengard and NieR series, known for his dark stories and for wearing a mask in interviews.",
+   "Hideo Kojima": "Japanese creator of the Metal Gear series and Death Stranding, famous on the contrary for his long cutscenes.",
+   "Shigeru Miyamoto": "Japanese creator of Super Mario, Donkey Kong and The Legend of Zelda at Nintendo."
+  },
+  "explication": "His games are known for telling stories with very little dialogue, or none at all.\n\nSource: https://fr.wikipedia.org/wiki/Fumito_Ueda",
+  "astuce": null
+ },
+ {
+  "id": "2b91591e-b798-4757-81fc-64d30d0678fd",
+  "statut": "traduite",
+  "enonce": "Which Japanese game creator, known for his experimental storytelling and multiple endings, is behind the NieR series?",
+  "reponse": "Yoko Taro",
+  "choix": [
+   "Yoko Taro",
+   "Hideo Kojima",
+   "Fumito Ueda",
+   "Hidetaka Miyazaki"
+  ],
+  "notesParChoix": null,
+  "explication": "He often appears in public wearing a mask of Emil, a NieR character, to hide his face. NieR: Automata alone has 26 endings.\n\nSource: https://fr.wikipedia.org/wiki/Yoko_Taro",
+  "astuce": null
+ },
+ {
+  "id": "6b094906-237b-43ca-b0ef-abcc1da91214",
+  "statut": "traduite",
+  "enonce": "Which game creator, known by the handle “Notch,” developed Minecraft before selling it to Microsoft in 2014?",
+  "reponse": "Markus Persson",
+  "choix": [
+   "Markus Persson",
+   "Jonas Kyratzes",
+   "Jonatan Söderström",
+   "Klaus Lyngeled"
+  ],
+  "notesParChoix": {
+   "Jonas Kyratzes": "German-Greek game designer, co-writer of The Talos Principle: neither Swedish nor “Notch.”",
+   "Jonatan Söderström": "A Swedish developer, but known by the handle “Cactus”: he co-created Hotline Miami, not Minecraft.",
+   "Klaus Lyngeled": "Founder, in 2001, of the Swedish studio Zoink, in Gothenburg: not the creator of Minecraft."
+  },
+  "explication": "About 71% of the $2.5 billion sale went to Persson. His controversial social media posts later led Microsoft to leave him out of the game's tenth anniversary and remove his name from the launch screen, in 2019.\n\nSource: https://fr.wikipedia.org/wiki/Markus_Persson",
+  "astuce": null
+ },
+ {
+  "id": "0dcff287-e966-4f42-af28-7132c3c7a7e3",
+  "statut": "traduite",
+  "enonce": "Which Japanese game creator, known for the Metal Gear Solid series, is famous for his cinematic style and complex plots?",
+  "reponse": "Hideo Kojima",
+  "choix": [
+   "Hideo Kojima",
+   "Shigeru Miyamoto",
+   "Yoko Taro",
+   "Fumito Ueda"
+  ],
+  "notesParChoix": null,
+  "explication": "Kojima left Konami in 2015 under strained circumstances to found his own independent studio, Kojima Productions, with which he went on to create Death Stranding.\n\nSource: https://fr.wikipedia.org/wiki/Hideo_Kojima",
+  "astuce": null
+ },
+ {
+  "id": "7de8256a-6b17-4369-8339-e40fbae48c9c",
+  "statut": "traduite",
+  "enonce": "Which Japanese creator is the lead designer of the Mario and The Legend of Zelda series?",
+  "reponse": "Shigeru Miyamoto",
+  "choix": [
+   "Shigeru Miyamoto",
+   "Hideo Kojima",
+   "Satoru Iwata",
+   "Masahiro Sakurai"
+  ],
+  "notesParChoix": {
+   "Hideo Kojima": "Creator of the Metal Gear series, then Death Stranding: another great figure of Japanese gaming, but neither Mario nor Zelda.",
+   "Satoru Iwata": "A programmer who became Nintendo's president from 2002 until his death in 2015, behind the DS and the Wii; he designed neither Mario nor Zelda.",
+   "Masahiro Sakurai": "Creator of Kirby and the Super Smash Bros. series, at HAL Laboratory and then for Nintendo."
+  },
+  "explication": "Miyamoto drew on his own childhood explorations of the Japanese countryside, notably the discovery of a cave, to shape the spirit of exploration that defines the Zelda series.\n\nSource: https://fr.wikipedia.org/wiki/Shigeru_Miyamoto",
+  "astuce": null
+ },
+ {
+  "id": "090cb023-714a-48e9-b787-32e4724412c9",
+  "statut": "traduite",
+  "enonce": "What is the best-selling video game in history, with more than 400 million copies sold?",
+  "reponse": "Minecraft",
+  "choix": [
+   "Minecraft",
+   "Red Dead Redemption 2",
+   "Grand Theft Auto V",
+   "Wii Sports"
+  ],
+  "notesParChoix": null,
+  "explication": "Originally created by Swedish developer Markus Persson (“Notch”) in 2009, this block-building game was bought by Microsoft in 2014 for $2.5 billion. Tetris only beats it by adding up its many versions, which are usually counted as a series of games.\n\nSource: https://fr.wikipedia.org/wiki/Minecraft",
+  "astuce": "Minecraft sells like hotcakes… square ones: more than 400 million copies."
+ },
+ {
+  "id": "22d1912a-7d43-41ce-859c-a49df09b7b99",
+  "statut": "traduite",
+  "enonce": "What is the name of the mustachioed plumber, Nintendo's iconic character, who first appeared in a 1981 arcade game?",
+  "reponse": "Mario",
+  "choix": [
+   "Mario",
+   "Luigi",
+   "Wario",
+   "Yoshi"
+  ],
+  "notesParChoix": null,
+  "explication": "Mario was originally just called “Jumpman” and was a carpenter, not a plumber — his current name reportedly comes from Mario Segale, the owner of the warehouse Nintendo of America was renting at the time. He only became a plumber in 1983, in Mario Bros., which introduced his younger brother Luigi.\n\nSource: https://fr.wikipedia.org/wiki/Mario_(personnage)",
+  "astuce": null
+ },
+ {
+  "id": "8e30f463-6da2-4217-a31a-9783b5e9f285",
+  "statut": "traduite",
+  "enonce": "Which 1981 arcade game was originally meant to star Popeye, before its creators had to invent their own characters?",
+  "reponse": "Donkey Kong",
+  "choix": [
+   "Donkey Kong",
+   "Radar Scope",
+   "Mario Bros.",
+   "Space Panic"
+  ],
+  "notesParChoix": {
+   "Radar Scope": "A Nintendo shoot 'em up (1980): its unsold cabinets were converted into Donkey Kong.",
+   "Mario Bros.": "A Nintendo arcade game released in 1983, two years later.",
+   "Space Panic": "A platform game by Universal (1980), unrelated to Popeye."
+  },
+  "explication": "Nintendo held the Popeye license at the time for playing cards and Game & Watch units, but ultimately couldn't use it in this game, and its designer doesn't remember why. Popeye, Olive Oyl and Bluto became a carpenter, Jumpman (the future Mario), his girlfriend and a gorilla.\n\nSource: https://fr.wikipedia.org/wiki/Donkey_Kong_(jeu_vid%C3%A9o,_1981)",
+  "astuce": "Working title: “Popeye's Beer Barrel Attack”; DONKEY KONG's barrels were already there."
+ },
+ {
+  "id": "d6584596-3545-4f72-910d-c4bff2b332d4",
+  "statut": "traduite",
+  "enonce": "Which 1978 Japanese arcade game, in which the player fends off waves of alien invaders with a mobile cannon, is considered one of the founders of the shoot 'em up genre?",
+  "reponse": "Space Invaders",
+  "choix": [
+   "Space Invaders",
+   "Galaga",
+   "Asteroids",
+   "Defender"
+  ],
+  "notesParChoix": null,
+  "explication": "Legend has it that its success caused a shortage of 100-yen coins in Japan.\n\nSource: https://fr.wikipedia.org/wiki/Space_Invaders",
+  "astuce": "INVADERS from SPACE: the title sums up the whole game."
+ },
+ {
+  "id": "c72d750c-3c86-460d-8cc3-a6f360b0e1f5",
+  "statut": "traduite",
+  "enonce": "Which 1980 Japanese arcade game, featuring a yellow creature eating dots while being chased by ghosts, became a worldwide cultural icon?",
+  "reponse": "Pac-Man",
+  "choix": [
+   "Pac-Man",
+   "Space Invaders",
+   "Galaga",
+   "Donkey Kong"
+  ],
+  "notesParChoix": null,
+  "explication": "Its creator, Toru Iwatani, says he was inspired by a pizza with a slice missing, but also by the Japanese character 口 (kuchi, “mouth”). Guinness World Records named it the best-selling arcade game in history.\n\nSource: https://fr.wikipedia.org/wiki/Pac-Man_(personnage)",
+  "astuce": "PAC-Man comes from “PAKU paku,” the Japanese sound of a mouth chomping greedily."
+ },
+ {
+  "id": "f022bf4c-7cf5-418c-bd44-a3938b6591d6",
+  "statut": "traduite",
+  "enonce": "Which 2019 game, in which a shinobi with a prosthetic arm protects a young lord in Sengoku-era Japan, was named Game of the Year at The Game Awards?",
+  "reponse": "Sekiro: Shadows Die Twice",
+  "choix": [
+   "Sekiro: Shadows Die Twice",
+   "Ghost of Tsushima",
+   "Nioh",
+   "Onimusha: Warlords"
+  ],
+  "notesParChoix": {
+   "Ghost of Tsushima": "Released in 2020, it is set in 1274, during the Mongol invasion, long before the Sengoku period.",
+   "Nioh": "Released in 2017, it stars a sailor from the West who becomes a samurai, not a shinobi.",
+   "Onimusha: Warlords": "Released in 2001 (remastered in 2019), it follows a samurai battling demons."
+  },
+  "explication": "The same night, it also won Best Action/Adventure Game. Its combat is built on parrying: breaking an opponent's “posture” opens them up to a critical blow, or even a finishing move.\n\nSource: https://fr.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice",
+  "astuce": "SEKIRO means “one-armed wolf”: the nickname of the shinobi who lost his arm."
+ },
+ {
+  "id": "13d1de8b-4bae-41e5-8cfe-5bbb6cbdf15b",
+  "statut": "traduite",
+  "enonce": "Which first-person puzzle game, developed by Valve and released in 2007, revolves around a gun that can link two surfaces with a teleportation passage?",
+  "reponse": "Portal",
+  "choix": [
+   "Portal",
+   "The Talos Principle",
+   "Antichamber",
+   "Q.U.B.E."
+  ],
+  "notesParChoix": null,
+  "explication": "The game is remembered for the dark humor of its antagonist artificial intelligence, GLaDOS.\n\nSource: https://fr.wikipedia.org/wiki/Portal_(jeu_vid%C3%A9o)",
+  "astuce": "Portal, as in a “portal”: the game's gun opens two of them, linked to each other."
+ },
+ {
+  "id": "d697faab-0792-42fa-8deb-145117019585",
+  "statut": "traduite",
+  "enonce": "Which puzzle game, created in 1984 by Soviet programmer Alexey Pajitnov, involves rotating and stacking geometric pieces to complete horizontal lines?",
+  "reponse": "Tetris",
+  "choix": [
+   "Tetris",
+   "Columns",
+   "Puyo Puyo",
+   "Dr. Mario"
+  ],
+  "notesParChoix": null,
+  "explication": "Its name combines “tetromino,” the geometric shape it uses, and “tennis,” one of its creator's favorite sports.\n\nSource: https://fr.wikipedia.org/wiki/Tetris",
+  "astuce": null
+ },
+ {
+  "id": "89f4b53d-9e9b-411f-8bb0-594c75bf93a4",
+  "statut": "traduite",
+  "enonce": "Which first-person shooter, released in 1993, is often cited as one of the founders of the genre?",
+  "reponse": "Doom",
+  "choix": [
+   "Doom",
+   "Quake",
+   "Half-Life",
+   "Duke Nukem 3D"
+  ],
+  "notesParChoix": {
+   "Quake": "Another id Software game, but released in 1996, and one that displays everything in true 3D.",
+   "Half-Life": "A Valve game released in 1998, which followed in Doom's footsteps.",
+   "Duke Nukem 3D": "A 3D Realms game released in 1996, three years after Doom."
+  },
+  "explication": "Its graphic violence for the time and its sets with height — a fake 3D, drawn on a flat map — made it a controversial cultural phenomenon: it was among the favorite games of one of the Columbine shooters, though nothing proves it influenced him.\n\nSource: https://fr.wikipedia.org/wiki/Doom_(jeu_vid%C3%A9o,_1993)",
+  "astuce": null
+ },
+ {
+  "id": "f6a811a7-a4b1-4646-b8d4-2b9728078935",
+  "statut": "traduite",
+  "enonce": "Which mobile game, developed by Niantic and released in 2016, became a sudden worldwide hit by using geolocation and augmented reality with the Pokémon license?",
+  "reponse": "Pokémon GO",
+  "choix": [
+   "Pokémon GO",
+   "Pokémon Café Mix",
+   "Pokémon Unite",
+   "Pokémon Masters"
+  ],
+  "notesParChoix": null,
+  "explication": "The game caused an unprecedented social phenomenon on release, with crowds of players gathering in person in public parks to catch virtual creatures overlaid on the real world through their smartphone cameras.\n\nSource: https://fr.wikipedia.org/wiki/Pok%C3%A9mon_Go",
+  "astuce": "GO, as in “go outside!”: Pokémon GO is the game that gets players out walking."
+ },
+ {
+  "id": "df4c84f4-9ed1-4b1d-a7f2-dc3fc597bfd1",
+  "statut": "traduite",
+  "enonce": "Which 2012 indie narrative game, without any dialogue, features a lone traveler in a red robe crossing a desert toward a distant mountain?",
+  "reponse": "Journey",
+  "choix": [
+   "Journey",
+   "Gris",
+   "Abzû",
+   "Inside"
+  ],
+  "notesParChoix": null,
+  "explication": "Developed by the studio Thatgamecompany, the game has players cross paths with other anonymous players online, with no voice or text chat: the only way to communicate is a single sung note.\n\nSource: https://fr.wikipedia.org/wiki/Journey_(jeu_vid%C3%A9o,_2012)",
+  "astuce": "A traveler on a long trip: the title, JOURNEY, says it all."
+ },
+ {
+  "id": "3485c243-b1d7-4006-98b3-ff70a1553eb4",
+  "statut": "traduite",
+  "enonce": "Which battle royale video game, free from its release in 2017, became a worldwide cultural phenomenon?",
+  "reponse": "Fortnite",
+  "choix": [
+   "Fortnite",
+   "PUBG: Battlegrounds",
+   "Apex Legends",
+   "Call of Duty: Warzone"
+  ],
+  "notesParChoix": null,
+  "explication": "Published by Epic Games, it answered PUBG, then a paid game, that same year by staying free and letting players build walls and ramps mid-match. It regularly hosts virtual concerts: Marshmello's, in February 2019, drew more than 10 million players.\n\nSource: https://en.wikipedia.org/wiki/Fortnite_Battle_Royale",
+  "astuce": null
+ },
+ {
+  "id": "37adabd3-5eed-49df-adc1-ea0771df1a51",
+  "statut": "traduite",
+  "enonce": "Which FromSoftware action RPG, released in 2015 on PlayStation 4, is set in the nightmarish Gothic city of Yharnam?",
+  "reponse": "Bloodborne",
+  "choix": [
+   "Bloodborne",
+   "Dark Souls",
+   "Elden Ring",
+   "Sekiro"
+  ],
+  "notesParChoix": null,
+  "explication": "The game draws heavily on the cosmic horror aesthetic of writer H. P. Lovecraft. Its title, “carried by blood,” refers to Yharnam's plague, spread by the Healing Church's healing blood.\n\nSource: https://fr.wikipedia.org/wiki/Bloodborne",
+  "astuce": null
+ },
+ {
+  "id": "05f3b7c1-fb1a-4420-a6a6-6ba0b9b23334",
+  "statut": "traduite",
+  "enonce": "Which action RPG by Guerrilla Games, released in 2017, is set in a post-apocalyptic world populated by robotic creatures resembling animals?",
+  "reponse": "Horizon Zero Dawn",
+  "choix": [
+   "Horizon Zero Dawn",
+   "Death Stranding",
+   "Days Gone",
+   "Ghost of Tsushima"
+  ],
+  "notesParChoix": null,
+  "explication": "Its heroine, Aloy, gradually uncovers the technological origins hidden behind her world's apparent mythology, all the way to “Zero Dawn”: the project meant to bring life back after the apocalypse.\n\nSource: https://fr.wikipedia.org/wiki/Horizon_Zero_Dawn",
+  "astuce": null
+ },
+ {
+  "id": "5019459c-e637-4921-bcf7-6fe139e37fbb",
+  "statut": "traduite",
+  "enonce": "Which action RPG, released in 2022 with writer George R. R. Martin contributing to its world, won numerous Game of the Year awards?",
+  "reponse": "Elden Ring",
+  "choix": [
+   "Elden Ring",
+   "Dark Souls III",
+   "Bloodborne",
+   "Sekiro"
+  ],
+  "notesParChoix": {
+   "Dark Souls III": "The third installment of FromSoftware's Dark Souls series, released in 2016.",
+   "Bloodborne": "A FromSoftware game released in 2015 on PlayStation 4, set in the Gothic city of Yharnam.",
+   "Sekiro": "A FromSoftware game set in Sengoku-era Japan; it too was named Game of the Year at The Game Awards, but in 2019, the year of its release."
+  },
+  "explication": "The writer notably helped build the mythology and history of the game's world, the Lands Between. Developed by FromSoftware, Elden Ring was named Game of the Year at The Game Awards 2022.\n\nSource: https://fr.wikipedia.org/wiki/Elden_Ring",
+  "astuce": null
+ },
+ {
+  "id": "97d411f4-d0c1-49e1-a97c-497add6aac14",
+  "statut": "traduite",
+  "enonce": "Which platform fighting game, published by Nintendo and pitting characters from Nintendo franchises such as Mario, Link and Pikachu against each other, first came out in 1999?",
+  "reponse": "Super Smash Bros.",
+  "choix": [
+   "Super Smash Bros.",
+   "Mario Kart",
+   "Mario Party",
+   "Kirby Fighters"
+  ],
+  "notesParChoix": {
+   "Mario Kart": "Nintendo's racing game series, launched in 1992 with Super Mario Kart on the Super Nintendo.",
+   "Mario Party": "A series of board game-style party games, launched on December 18, 1998 in Japan on the Nintendo 64.",
+   "Kirby Fighters": "A Smash Bros.-style fighting minigame, introduced in 2014 in Kirby: Triple Deluxe, where only Kirbys fight."
+  },
+  "explication": "Unlike classic fighting games that use a health bar, this game uses a damage percentage that increases how far a character flies when hit, an original mechanic that became the series' signature.\n\nSource: https://fr.wikipedia.org/wiki/Super_Smash_Bros._(jeu_vid%C3%A9o)",
+  "astuce": null
+ },
+ {
+  "id": "5556c7db-22b1-4a00-a91a-38f3a8a1a9c5",
+  "statut": "traduite",
+  "enonce": "Which fighting game, released in 1991, pits fighters from around the world such as Ryu and Ken against each other, popularizing the one-on-one fighting genre?",
+  "reponse": "Street Fighter II",
+  "choix": [
+   "Street Fighter II",
+   "Mortal Kombat",
+   "Tekken",
+   "The King of Fighters"
+  ],
+  "notesParChoix": {
+   "Mortal Kombat": "A fighting game by the American company Midway, released in arcades in 1992, a year after Street Fighter II, famous for its violence.",
+   "Tekken": "A 3D fighting game by Namco, released in arcades in 1994.",
+   "The King of Fighters": "SNK's fighting game series, launched in 1994 by bringing together the heroes of Fatal Fury and Art of Fighting."
+  },
+  "explication": "Developed by Capcom, it brings back Ryu, Ken and the joystick-motion special moves of the first Street Fighter (1987), and adds a choice of eight characters with distinct styles, plus combos, which became the genre's standard.\n\nSource: https://en.wikipedia.org/wiki/Street_Fighter_II",
+  "astuce": null
+ },
+ {
+  "id": "f8169700-f5ee-487c-a40c-6336b6942ddd",
+  "statut": "traduite",
+  "enonce": "Which colony management game, developed by Ludeon Studios and officially released in 2018, puts the player in charge of survivors stranded on a distant planet?",
+  "reponse": "RimWorld",
+  "choix": [
+   "RimWorld",
+   "Oxygen Not Included",
+   "FTL: Faster Than Light",
+   "Kerbal Space Program"
+  ],
+  "notesParChoix": null,
+  "explication": "Open to the public in alpha as early as November 2013, then in early access on Steam in 2016, the game hands its events over to an AI “storyteller,” chosen from several.\n\nSource: https://fr.wikipedia.org/wiki/RimWorld",
+  "astuce": "RIMWORLD, a world on the rim: a planet at the very edge of known space."
+ },
+ {
+  "id": "b6be8559-b62a-4e72-a2e0-c74f448d7b2c",
+  "statut": "traduite",
+  "enonce": "Which amusement park building and management game, released in 1999, was programmed almost entirely in assembly language by Chris Sawyer, a rare technical feat for a commercial game of that scale?",
+  "reponse": "RollerCoaster Tycoon",
+  "choix": [
+   "RollerCoaster Tycoon",
+   "Theme Park",
+   "Planet Coaster",
+   "Zoo Tycoon"
+  ],
+  "notesParChoix": {
+   "Theme Park": "A Bullfrog amusement park management game, released in 1994 and designed by Peter Molyneux and Demis Hassabis.",
+   "Planet Coaster": "An amusement park management game by Frontier Developments, released in 2016.",
+   "Zoo Tycoon": "A zoo management series launched in 2001 by Blue Fang Games: animals, not roller coasters."
+  },
+  "explication": "Chris Sawyer wrote 99% of the code in x86 assembly, a very low-level language, and the rest in C, to interface with Windows and DirectX; the graphics are by Simon Foster, the music by Allister Brimble.\n\nSource: https://en.wikipedia.org/wiki/RollerCoaster_Tycoon_(video_game)",
+  "astuce": null
+ },
+ {
+  "id": "430262b0-b8e5-41b9-be9a-1919e213fcaf",
+  "statut": "traduite",
+  "enonce": "Which platform game, released in 1985 on the NES, first took a mustachioed plumber into the Mushroom Kingdom to face Bowser?",
+  "reponse": "Super Mario Bros.",
+  "choix": [
+   "Super Mario Bros.",
+   "Donkey Kong",
+   "Duck Hunt",
+   "Kirby's Adventure"
+  ],
+  "notesParChoix": {
+   "Donkey Kong": "The 1981 arcade game in which Mario first appeared, under the name Jumpman, facing a giant gorilla: no Mushroom Kingdom, no Bowser.",
+   "Duck Hunt": "A light gun shooting game, released in Japan in 1984 and then at the NES launch in 1985; it shared a cartridge with Super Mario Bros.",
+   "Kirby's Adventure": "A platform game released on the NES in 1993, starring Kirby, the little pink ball who swallows enemies."
+  },
+  "explication": "Bundled with some NES consoles in North America from late 1986, the game sold more than 40 million copies and helped revive the North American video game market after the 1983 crash. Mario had appeared as early as 1981 in Donkey Kong, under the name Jumpman.\n\nSource: https://fr.wikipedia.org/wiki/Super_Mario_Bros.",
+  "astuce": null
+ }
+]

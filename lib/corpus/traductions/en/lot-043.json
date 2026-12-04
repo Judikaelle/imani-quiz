@@ -1,0 +1,916 @@
+[
+  {
+    "id": "ecf21f6d-5cea-442a-a71d-8281b8875b15",
+    "statut": "traduite",
+    "enonce": "Which contemporary Japanese novelist, often named among the favorites for the Nobel Prize, wrote Kafka on the Shore and 1Q84?",
+    "reponse": "Haruki Murakami",
+    "choix": [
+      "Haruki Murakami",
+      "Kenzaburō Ōe",
+      "Yukio Mishima",
+      "Kazuo Ishiguro"
+    ],
+    "notesParChoix": null,
+    "explication": "His work often blends realism and supernatural elements, against a backdrop of pop culture and jazz.\n\nSource: https://fr.wikipedia.org/wiki/Haruki_Murakami",
+    "astuce": null
+  },
+  {
+    "id": "cf5b23f4-4199-4f65-806d-328d2efb5d2f",
+    "statut": "traduite",
+    "enonce": "Which Portuguese novelist, winner of the 1998 Nobel Prize in Literature, wrote Blindness (1995), about an epidemic of white blindness?",
+    "reponse": "José Saramago",
+    "choix": [
+      "José Saramago",
+      "Fernando Pessoa",
+      "António Lobo Antunes",
+      "Eça de Queiroz"
+    ],
+    "notesParChoix": {
+      "Fernando Pessoa": "Portuguese poet of the early 20th century, never a Nobel laureate.",
+      "António Lobo Antunes": "Portuguese novelist and contemporary of Saramago, never a Nobel laureate.",
+      "Eça de Queiroz": "Portuguese realist novelist of the 19th century, who died in 1900, before the very first Nobel Prize in Literature (1901)."
+    },
+    "explication": "Titled in Portuguese Ensaio sobre a cegueira (“Essay on Blindness”), this allegorical novel about the collapse of a society was adapted for the screen in 2008 by Fernando Meirelles under the title Blindness.\n\nSource: https://fr.wikipedia.org/wiki/L'Aveuglement",
+    "astuce": null
+  },
+  {
+    "id": "831ef385-7a5e-403b-aa31-46e13a46c510",
+    "statut": "a-adapter",
+    "raison": "Prix Goncourt et roman peu connus du public anglophone : question à adapter ou à écarter de la version anglaise.",
+    "enonce": "Which novelist won the 1993 Prix Goncourt for The Rock of Tanios, set in the mountains of his childhood?",
+    "reponse": "Amin Maalouf",
+    "choix": [
+      "Amin Maalouf",
+      "Andreï Makine",
+      "Jonathan Littell",
+      "Tahar Ben Jelloun"
+    ],
+    "notesParChoix": {
+      "Andreï Makine": "Russian-born writer naturalized French, winner of the 1995 Goncourt for Dreams of My Russian Summers (Le Testament français).",
+      "Jonathan Littell": "French-American writer, winner of the 2006 Goncourt for The Kindly Ones.",
+      "Tahar Ben Jelloun": "French-Moroccan writer, winner of the 1987 Goncourt for The Sacred Night."
+    },
+    "explication": "Born in Beirut in 1949, Maalouf sets the novel in the 19th century in a village in the Lebanese mountains. He was elected permanent secretary of the Académie française in 2023.\n\nSource: https://fr.wikipedia.org/wiki/Amin_Maalouf",
+    "astuce": null
+  },
+  {
+    "id": "6e5b9e5d-af87-43e3-b5b6-0a119bc9c3e3",
+    "statut": "traduite",
+    "enonce": "Which Czech-French novelist, author of The Unbearable Lightness of Being, lived in exile in France after fleeing communist Czechoslovakia?",
+    "reponse": "Milan Kundera",
+    "choix": [
+      "Milan Kundera",
+      "Václav Havel",
+      "Bohumil Hrabal",
+      "Ivan Klíma"
+    ],
+    "notesParChoix": {
+      "Václav Havel": "A dissident playwright who stayed in his country and was imprisoned several times; he became its president after the Velvet Revolution.",
+      "Bohumil Hrabal": "Author of Closely Watched Trains, he stayed in Czechoslovakia despite censorship.",
+      "Ivan Klíma": "Often compared to Kundera, he returned to Czechoslovakia after 1968 and was banned from publishing there until the Velvet Revolution."
+    },
+    "explication": "Having emigrated to France in 1975, stripped of his Czechoslovak citizenship in 1979 and then naturalized French in 1981, Kundera wrote only in French from Slowness (1993) on, a rare transition for a writer already acclaimed in his mother tongue.\n\nSource: https://fr.wikipedia.org/wiki/Milan_Kundera",
+    "astuce": null
+  },
+  {
+    "id": "2d87967b-e501-46de-9bcf-37d243743a0b",
+    "statut": "traduite",
+    "enonce": "Which novelist, winner of the 2010 Nobel Prize in Literature, wrote The Time of the Hero (La ciudad y los perros)?",
+    "reponse": "Mario Vargas Llosa",
+    "choix": [
+      "Mario Vargas Llosa",
+      "Julio Cortázar",
+      "Carlos Fuentes",
+      "Jorge Amado"
+    ],
+    "notesParChoix": {
+      "Julio Cortázar": "Argentine author of Hopscotch (1963) and, like Vargas Llosa, a figure of the Latin American Boom, but never a Nobel laureate.",
+      "Carlos Fuentes": "Mexican, another pillar of the Latin American Boom and a friend of Vargas Llosa, never a Nobel laureate.",
+      "Jorge Amado": "Brazilian novelist from Bahia, never a Nobel laureate."
+    },
+    "explication": "This first novel by the Peruvian writer, published in 1963 and drawn from his experience at a military academy, made his name: the “dogs” of the original title (“The City and the Dogs”) are the cadets of the Lima military school where he was a boarder.\n\nSource: https://fr.wikipedia.org/wiki/Mario_Vargas_Llosa",
+    "astuce": null
+  },
+  {
+    "id": "d5225e1e-36e6-41f4-b7f9-d67043cc785e",
+    "statut": "a-adapter",
+    "raison": "Prix Goncourt, auteur et roman (Force ennemie, sans titre anglais) peu connus hors de France.",
+    "enonce": "Which writer received the very first Prix Goncourt, awarded in 1903, for his novel Force ennemie?",
+    "reponse": "John-Antoine Nau",
+    "choix": [
+      "John-Antoine Nau",
+      "Romain Gary",
+      "Marcel Proust",
+      "Anatole France"
+    ],
+    "notesParChoix": {
+      "Romain Gary": "Born in 1914, eleven years after this first prize.",
+      "Marcel Proust": "In 1903, he had not yet published a single novel.",
+      "Anatole France": "Never a Goncourt winner: he had been a member of the Académie française since 1896."
+    },
+    "explication": "A former sailor born in San Francisco, John-Antoine Nau won on December 21, 1903, by six votes out of ten, having published only a few short stories and a slim volume of verse.\n\nSource: https://fr.wikipedia.org/wiki/John-Antoine_Nau",
+    "astuce": null
+  },
+  {
+    "id": "f0267aa9-14cd-4c3e-a7b8-a001247c2e8e",
+    "statut": "traduite",
+    "enonce": "Which African American writer published Giovanni's Room in 1956, a novel about a love affair between two men in Paris?",
+    "reponse": "James Baldwin",
+    "choix": [
+      "James Baldwin",
+      "Richard Wright",
+      "Ralph Ellison",
+      "Langston Hughes"
+    ],
+    "notesParChoix": {
+      "Richard Wright": "Author of Native Son (1940); Richard Wright also lived in Paris after the war, but did not write this novel.",
+      "Ralph Ellison": "Author of Invisible Man (1952), which won the National Book Award in 1953.",
+      "Langston Hughes": "Poet of the Harlem Renaissance, known for The Weary Blues (1926), not a novelist of Paris."
+    },
+    "explication": "James Baldwin arrived in Paris on November 11, 1948, aged 24, weary of racial discrimination in the United States; Richard Wright, who had recommended his first manuscript to his publishers, was already living there. The writer went on to spend much of his life in France, and died in Saint-Paul-de-Vence on December 1, 1987.\n\nSources: https://fr.wikipedia.org/wiki/James_Baldwin_(écrivain) ; https://www.paris.fr/pages/sur-les-traces-de-l-ecrivain-james-baldwin-a-paris-26658",
+    "astuce": "Baldwin got the Room, Ellison the Invisible Man, Wright the Native Son."
+  },
+  {
+    "id": "722e399b-9ea0-44a3-9df6-a998c904b6ef",
+    "statut": "traduite",
+    "enonce": "Which 19th-century American writer, a figure of Transcendentalism, wrote Walden; or, Life in the Woods?",
+    "reponse": "Henry David Thoreau",
+    "choix": [
+      "Henry David Thoreau",
+      "Ralph Waldo Emerson",
+      "Walt Whitman",
+      "Nathaniel Hawthorne"
+    ],
+    "notesParChoix": {
+      "Ralph Waldo Emerson": "Thoreau's mentor, who built his Walden cabin on land owned by Emerson; he did not write the book.",
+      "Walt Whitman": "Poet of Leaves of Grass, also touched by Transcendentalism, but not the author of Walden.",
+      "Nathaniel Hawthorne": "Novelist of The Scarlet Letter (1850), Thoreau's neighbor in Concord, but not the author of Walden."
+    },
+    "explication": "The book recounts his experience of a simple, self-reliant life near Walden Pond, in Massachusetts.\n\nSource: https://fr.wikipedia.org/wiki/Henry_David_Thoreau",
+    "astuce": "Walden is a pond, and a pond is for rowing: hear the “row” in Tho-REAU."
+  },
+  {
+    "id": "ce3f3183-9e29-44e8-a7cb-d45024d997a7",
+    "statut": "traduite",
+    "enonce": "Which American writer wrote Moby-Dick, the story of the obsessive hunt for a white whale?",
+    "reponse": "Herman Melville",
+    "choix": [
+      "Herman Melville",
+      "Nathaniel Hawthorne",
+      "Mark Twain",
+      "Jack London"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in 1851, the novel was a commercial failure in his lifetime before being rediscovered in the 20th century.\n\nSource: https://fr.wikipedia.org/wiki/Herman_Melville",
+    "astuce": "The musician MOBY was born Richard MELVILLE Hall: his nickname comes from the white whale."
+  },
+  {
+    "id": "899a4e9e-1001-4329-a489-b549dc7d5b37",
+    "statut": "traduite",
+    "enonce": "Which American writer claimed to have invented the “nonfiction novel” with In Cold Blood (1966), the account of a quadruple murder in Kansas?",
+    "reponse": "Truman Capote",
+    "choix": [
+      "Truman Capote",
+      "Norman Mailer",
+      "Tom Wolfe",
+      "Gore Vidal"
+    ],
+    "notesParChoix": {
+      "Norman Mailer": "American writer who also practiced the nonfiction novel, notably with The Armies of the Night (1968).",
+      "Tom Wolfe": "A figure of American “New Journalism,” which Capote, in 1966, refused to have confused with his “nonfiction novel.”",
+      "Gore Vidal": "Contemporary American writer, author of historical novels, a different genre."
+    },
+    "explication": "Capote spent several years investigating the murder of a Kansas family for this account blending reporting and novelistic writing.\n\nSource: https://fr.wikipedia.org/wiki/De_sang-froid_(roman)",
+    "astuce": "TRUman as in TRUE: In Cold Blood is subtitled “A True Account,” a true story."
+  },
+  {
+    "id": "af84f751-9b66-4423-a512-dab94ecc8441",
+    "statut": "traduite",
+    "enonce": "Which American writer, a figure of the Beat Generation, wrote On the Road?",
+    "reponse": "Jack Kerouac",
+    "choix": [
+      "Jack Kerouac",
+      "Allen Ginsberg",
+      "William S. Burroughs",
+      "Charles Bukowski"
+    ],
+    "notesParChoix": null,
+    "explication": "The novel, published in 1957, had been typed in three weeks, in April 1951, on a roll of sheets taped end to end, more than 36 meters long.\n\nSource: https://fr.wikipedia.org/wiki/Sur_la_route",
+    "astuce": "Kerouac typed the ROAD on a ROLL: On the Road came out of one long scroll of paper."
+  },
+  {
+    "id": "1d2c1747-35f0-4d9f-bffd-75358dbdc498",
+    "statut": "traduite",
+    "enonce": "Which 18th-century Anglo-Irish writer wrote Gulliver's Travels, a satire of the society of his time?",
+    "reponse": "Jonathan Swift",
+    "choix": [
+      "Jonathan Swift",
+      "Daniel Defoe",
+      "Samuel Johnson",
+      "Laurence Sterne"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in 1726, this satirical novel piles up imaginary worlds to criticize English manners; one of them, Lilliput, gave the language the word “Lilliputian.”\n\nSource: https://fr.wikipedia.org/wiki/Jonathan_Swift",
+    "astuce": null
+  },
+  {
+    "id": "abbc1907-d9c4-41cc-ac7f-03b23b30a496",
+    "statut": "traduite",
+    "enonce": "Which Argentine writer, a scholarly master of the fantastic short story, wrote Ficciones and The Aleph?",
+    "reponse": "Jorge Luis Borges",
+    "choix": [
+      "Jorge Luis Borges",
+      "Julio Cortázar",
+      "Adolfo Bioy Casares",
+      "Ernesto Sabato"
+    ],
+    "notesParChoix": {
+      "Julio Cortázar": "A compatriot and another master of the fantastic short story, author of Hopscotch, but not of these two collections.",
+      "Adolfo Bioy Casares": "Borges's friend from 1932 on and his writing partner, author of The Invention of Morel (1940).",
+      "Ernesto Sabato": "Argentine novelist, author of The Tunnel (1948) and On Heroes and Tombs."
+    },
+    "explication": "Almost totally blind in the second half of his life, Borges kept composing his labyrinthine, erudite texts by dictating them, without ever receiving the Nobel Prize despite decades of nominations.\n\nSource: https://fr.wikipedia.org/wiki/Jorge_Luis_Borges",
+    "astuce": null
+  },
+  {
+    "id": "eec8ec4e-c066-4fdc-9102-4070e64d5faa",
+    "statut": "traduite",
+    "enonce": "Which Austrian writer, who died in exile in Switzerland in 1942, wrote the unfinished novel The Man Without Qualities, published in two volumes between 1930 and 1933?",
+    "reponse": "Robert Musil",
+    "choix": [
+      "Robert Musil",
+      "Stefan Zweig",
+      "Hermann Broch",
+      "Joseph Roth"
+    ],
+    "notesParChoix": {
+      "Stefan Zweig": "He too died in exile in 1942, but in Brazil, not Switzerland.",
+      "Hermann Broch": "Also an exile, but in the United States, where he died in 1951.",
+      "Joseph Roth": "Died in exile in Paris in 1939, not in Switzerland in 1942."
+    },
+    "explication": "Musil, a former engineer, left this sweeping novel unfinished at his death in Geneva.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Musil",
+    "astuce": null
+  },
+  {
+    "id": "fc415d53-0d5c-4efa-b6f0-6f94bfb2f8fa",
+    "statut": "traduite",
+    "enonce": "Which British writer wrote The Hobbit, a novel published in 1937?",
+    "reponse": "J. R. R. Tolkien",
+    "choix": [
+      "J. R. R. Tolkien",
+      "C. S. Lewis",
+      "Terry Pratchett",
+      "Roald Dahl"
+    ],
+    "notesParChoix": {
+      "C. S. Lewis": "Tolkien's friend and Oxford colleague, he read the manuscript but did not write it.",
+      "Terry Pratchett": "Also a British fantasy novelist, but born in 1948, eleven years after the book came out.",
+      "Roald Dahl": "British children's author, but he only began writing books in 1942."
+    },
+    "explication": "An Oxford professor, Tolkien wrote the story to entertain his children; he came up with its first sentence, “In a hole in the ground there lived a hobbit,” while grading exam papers, on a sheet left blank.\n\nSource: https://fr.wikipedia.org/wiki/Le_Hobbit",
+    "astuce": null
+  },
+  {
+    "id": "d43c430c-5947-4945-ab66-4258ea9018fb",
+    "statut": "traduite",
+    "enonce": "Which Polish-born writer, naturalized British in 1886 and writing in English, wrote Heart of Darkness (1899)?",
+    "reponse": "Joseph Conrad",
+    "choix": [
+      "Joseph Conrad",
+      "Vladimir Nabokov",
+      "Arthur Koestler",
+      "Ivan Turgenev"
+    ],
+    "notesParChoix": {
+      "Vladimir Nabokov": "Born in Saint Petersburg and naturalized American: Russian, not Polish.",
+      "Arthur Koestler": "Also naturalized British, but born in Budapest in 1905: Hungarian, not Polish.",
+      "Ivan Turgenev": "19th-century Russian writer, never naturalized British."
+    },
+    "explication": "Born Józef Teodor Konrad Korzeniowski in what is now Ukraine, he became a captain in the British merchant navy before writing in English.\n\nSource: https://fr.wikipedia.org/wiki/Joseph_Conrad",
+    "astuce": null
+  },
+  {
+    "id": "ffad7b9e-3fc7-4b25-bb42-e96520c4541b",
+    "statut": "traduite",
+    "enonce": "Which Spanish writer, captured at sea by Barbary corsairs in 1575, spent five years as a captive in Algiers before being ransomed in 1580?",
+    "reponse": "Miguel de Cervantes",
+    "choix": [
+      "Miguel de Cervantes",
+      "Lope de Vega",
+      "Pedro Calderón de la Barca",
+      "Francisco de Quevedo"
+    ],
+    "notesParChoix": {
+      "Lope de Vega": "Born in 1562, he was only twelve in 1575.",
+      "Pedro Calderón de la Barca": "Born in 1600, twenty-five years after this capture.",
+      "Francisco de Quevedo": "Born in 1580, the very year of this ransom."
+    },
+    "explication": "He tried to escape four times, each time taking sole responsibility before his jailers; it was the Trinitarian friars who finally negotiated his release. Several of his plays, such as The Bagnios of Algiers, return to this captivity.\n\nSource: https://fr.wikipedia.org/wiki/Miguel_de_Cervantes",
+    "astuce": "Before Algiers, he lost the use of his left hand at Lepanto: Cervantes, “the maimed one of Lepanto.”"
+  },
+  {
+    "id": "60423ba0-7274-4440-9bf6-2683dfefd5f5",
+    "statut": "traduite",
+    "enonce": "Which writer wrote The Metamorphosis, a novella published in 1915 in which the traveling salesman Gregor Samsa wakes up transformed into vermin?",
+    "reponse": "Franz Kafka",
+    "choix": [
+      "Franz Kafka",
+      "Milan Kundera",
+      "Stefan Zweig",
+      "Robert Musil"
+    ],
+    "notesParChoix": {
+      "Milan Kundera": "Czech novelist born in 1929 in Brno, author of Life Is Elsewhere: he wrote in Czech, then only in French from 1993 on.",
+      "Stefan Zweig": "Austrian writer born in Vienna, author of biographies and of novellas such as Amok, but not this one.",
+      "Robert Musil": "Austrian writer, author of The Confusions of Young Törless and of The Man Without Qualities, which he left unfinished."
+    },
+    "explication": "A German-speaking writer from Prague, Kafka published only a few stories in his lifetime, including The Metamorphosis. He had asked his friend Max Brod to burn his manuscripts: Brod disobeyed, and the great unfinished novels, such as The Castle, appeared after his death.\n\nSource: https://fr.wikipedia.org/wiki/Franz_Kafka",
+    "astuce": "An absurd nightmare is “Kafkaesque”: like waking up turned into vermin, in Kafka."
+  },
+  {
+    "id": "93191eea-f08c-414a-992c-31441c078962",
+    "statut": "traduite",
+    "enonce": "Which writer wrote The Life and Opinions of Tristram Shandy, Gentleman, a novel published in nine volumes between 1759 and 1767?",
+    "reponse": "Laurence Sterne",
+    "choix": [
+      "Laurence Sterne",
+      "Jonathan Swift",
+      "Henry Fielding",
+      "Samuel Johnson"
+    ],
+    "notesParChoix": {
+      "Jonathan Swift": "Irish satirist of Gulliver's Travels, a generation earlier.",
+      "Henry Fielding": "Contemporary English novelist, author of Tom Jones.",
+      "Samuel Johnson": "18th-century English lexicographer and essayist, author of a famous dictionary."
+    },
+    "explication": "A highly digressive novel with an experimental tone, it only recounts its hero's birth a third of the way through.\n\nSource: https://fr.wikipedia.org/wiki/Vie_et_opinions_de_Tristram_Shandy,_gentilhomme",
+    "astuce": null
+  },
+  {
+    "id": "822eb42e-b309-45e2-83d4-16718496adac",
+    "statut": "traduite",
+    "enonce": "Which French writer recounted, in Nadja (1928), his encounters with a young woman met in the streets of Paris?",
+    "reponse": "André Breton",
+    "choix": [
+      "André Breton",
+      "Louis Aragon",
+      "Paul Éluard",
+      "Philippe Soupault"
+    ],
+    "notesParChoix": {
+      "Louis Aragon": "His own Parisian wanderings are Paris Peasant, published in 1926.",
+      "Paul Éluard": "A poet of the Surrealist group, he published the collection Capital of Pain in 1926.",
+      "Philippe Soupault": "Coauthor with Breton of The Magnetic Fields (1920), he published Last Nights of Paris in 1928, not Nadja."
+    },
+    "explication": "The young woman, Léona Delcourt, met in October 1926, had chosen this nickname herself, saying it came from the beginning of the Russian word for “hope.” The book closes on a famous sentence: “Beauty will be convulsive or will not be at all.”\n\nSource: https://fr.wikipedia.org/wiki/Nadja_(Andr%C3%A9_Breton)",
+    "astuce": null
+  },
+  {
+    "id": "3adda9a7-5b69-46a5-82bb-d3d16de8fb23",
+    "statut": "traduite",
+    "enonce": "Which French Renaissance writer wrote Gargantua (1534) and Pantagruel (1532), giant-sized, earthy tales?",
+    "reponse": "François Rabelais",
+    "choix": [
+      "François Rabelais",
+      "Clément Marot",
+      "Michel de Montaigne",
+      "Pierre de Ronsard"
+    ],
+    "notesParChoix": {
+      "Clément Marot": "A poet of the same period, but an author of epigrams and court poetry.",
+      "Michel de Montaigne": "Essayist of the second half of the 16th century, author of the Essays.",
+      "Pierre de Ronsard": "Leader of the Pléiade, a poet and not a novelist."
+    },
+    "explication": "A monk and later a physician, Rabelais published Pantagruel in 1532 and then Gargantua in 1534 — the son before the father — blending erudition with verbal exuberance.\n\nSource: https://fr.wikipedia.org/wiki/François_Rabelais",
+    "astuce": "A gargantuan appetite, a Rabelaisian verve: the giant and his author each got their own adjective."
+  },
+  {
+    "id": "fd067528-0324-42d6-83fa-ee4ff798fd88",
+    "statut": "traduite",
+    "enonce": "Which 19th-century French writer, a disciple of Flaubert and master of the realist short story, wrote Boule de Suif?",
+    "reponse": "Guy de Maupassant",
+    "choix": [
+      "Guy de Maupassant",
+      "Alphonse Daudet",
+      "Émile Zola",
+      "Prosper Mérimée"
+    ],
+    "notesParChoix": null,
+    "explication": "This 1880 story, published in the collective volume Les Soirées de Médan, made him famous.\n\nSource: https://fr.wikipedia.org/wiki/Guy_de_Maupassant",
+    "astuce": "In Boule de Suif, the coach can only PASS at the price of the heroine's sacrifice: MauPASSant."
+  },
+  {
+    "id": "de016baf-5f1a-4fe6-b861-052796deaf4f",
+    "statut": "traduite",
+    "enonce": "Which French writer wrote In Search of Lost Time, the multivolume novel famous for its madeleine scene?",
+    "reponse": "Marcel Proust",
+    "choix": [
+      "Marcel Proust",
+      "André Gide",
+      "Romain Rolland",
+      "Anatole France"
+    ],
+    "notesParChoix": null,
+    "explication": "This seven-volume work, published between 1913 and 1927, explores involuntary memory.\n\nSource: https://fr.wikipedia.org/wiki/Marcel_Proust",
+    "astuce": "Any taste or smell that brings old memories flooding back is called “Proust's madeleine.”"
+  },
+  {
+    "id": "39e49e88-538d-4601-820a-e044b2a085ce",
+    "statut": "traduite",
+    "enonce": "Which French writer wrote The Three Musketeers and Queen Margot?",
+    "reponse": "Alexandre Dumas",
+    "choix": [
+      "Alexandre Dumas",
+      "Victor Hugo",
+      "Émile Zola",
+      "Gustave Flaubert"
+    ],
+    "notesParChoix": {
+      "Victor Hugo": "A Romantic like Dumas, but the author of Les Misérables and The Hunchback of Notre-Dame, not the musketeers.",
+      "Émile Zola": "Leader of Naturalism, a generation later: Germinal, L'Assommoir, the Rougon-Macquart saga.",
+      "Gustave Flaubert": "Author of Madame Bovary and Sentimental Education, far from the swashbuckling novel."
+    },
+    "explication": "Dumas, whose grandmother, Marie-Cessette Dumas, was an enslaved woman in Saint-Domingue, made his fortune with serialized novels published in installments in the press, a format that kept readers on the edge of their seats week after week.\n\nSource: https://fr.wikipedia.org/wiki/Alexandre_Dumas",
+    "astuce": null
+  },
+  {
+    "id": "bb60496a-9006-47a2-9b97-3577a1b8697b",
+    "statut": "a-adapter",
+    "raison": "Prix Goncourt et roman (Le Rivage des Syrtes) peu connus du public anglophone ; l'astuce sur « crac » passe telle quelle en anglais avec « crack ».",
+    "enonce": "Which French writer publicly refused the 1951 Prix Goncourt awarded to him for his novel The Opposing Shore?",
+    "reponse": "Julien Gracq",
+    "choix": [
+      "Julien Gracq",
+      "Michel Tournier",
+      "Claude Simon",
+      "Alain Robbe-Grillet"
+    ],
+    "notesParChoix": {
+      "Michel Tournier": "Novelist awarded the 1970 Goncourt for The Erl-King, which he accepted.",
+      "Claude Simon": "Accepted his Nobel Prize in Literature in 1985, unrelated to this Goncourt refusal.",
+      "Alain Robbe-Grillet": "A figure of the Nouveau Roman, never awarded the Goncourt; elected to the Académie française in 2004, he never delivered his induction speech."
+    },
+    "explication": "Gracq had declared himself a “non-candidate” even before the jury's announcement, denouncing the charade of literary prizes.\n\nSource: https://fr.wikipedia.org/wiki/Julien_Gracq",
+    "astuce": "GRACQ sounds like “crack”: the sound of the 1951 Goncourt, snapped in two by his refusal."
+  },
+  {
+    "id": "3667a822-170a-40a2-a2d3-4e8bdf428180",
+    "statut": "traduite",
+    "enonce": "Which French writer won the 2014 Nobel Prize in Literature, praised for “the art of memory” displayed notably in Missing Person (1978)?",
+    "reponse": "Patrick Modiano",
+    "choix": [
+      "Patrick Modiano",
+      "J.M.G. Le Clézio",
+      "Michel Houellebecq",
+      "Pascal Quignard"
+    ],
+    "notesParChoix": {
+      "J.M.G. Le Clézio": "French-Mauritian writer, winner of the Nobel Prize in Literature in 2008, six years earlier.",
+      "Michel Houellebecq": "Contemporary French novelist, never a winner of the Nobel Prize in Literature.",
+      "Pascal Quignard": "French writer, winner of the 2002 Prix Goncourt, never a Nobel laureate."
+    },
+    "explication": "Missing Person, in which an amnesiac detective investigates his own past, won the Prix Goncourt the year it came out, in 1978, and marked Modiano's breakthrough.\n\nSource: https://fr.wikipedia.org/wiki/Patrick_Modiano",
+    "astuce": null
+  },
+  {
+    "id": "5f8310ff-58e3-4c2c-abfd-9833468122ca",
+    "statut": "traduite",
+    "enonce": "Which French writer, author of the tale René (1802), is considered a forerunner of Romanticism?",
+    "reponse": "Chateaubriand",
+    "choix": [
+      "Chateaubriand",
+      "Benjamin Constant",
+      "Alphonse de Lamartine",
+      "Victor Hugo"
+    ],
+    "notesParChoix": {
+      "Benjamin Constant": "Author of Adolphe (1816), a novel that came after Chateaubriand's René.",
+      "Alphonse de Lamartine": "Romantic poet of the next generation, Poetic Meditations in 1820.",
+      "Victor Hugo": "Leader of Romanticism, born in 1802, a generation after Chateaubriand."
+    },
+    "explication": "Inserted in The Genius of Christianity, René heralds the mal du siècle and influenced the whole Romantic generation.\n\nSource: https://fr.wikipedia.org/wiki/Fran%C3%A7ois-Ren%C3%A9_de_Chateaubriand",
+    "astuce": "René is Chateaubriand himself: his first names were François-René."
+  },
+  {
+    "id": "5b272acd-b42f-4623-95fd-d9cecf6ff371",
+    "statut": "traduite",
+    "enonce": "Which French writer, Resistance member and philosopher of the absurd, wrote The Plague and The Stranger and won the 1957 Nobel Prize?",
+    "reponse": "Albert Camus",
+    "choix": [
+      "Albert Camus",
+      "Jean-Paul Sartre",
+      "André Malraux",
+      "Georges Bernanos"
+    ],
+    "notesParChoix": {
+      "Jean-Paul Sartre": "Philosopher of existentialism, author of Nausea and No Exit; he refused the Nobel Prize in Literature in 1964.",
+      "André Malraux": "Author of Man's Fate (Prix Goncourt 1933), Resistance member and later General de Gaulle's Minister of Culture; never a Nobel laureate.",
+      "Georges Bernanos": "Catholic novelist of Under Satan's Sun and The Diary of a Country Priest; neither a Nobel laureate nor a philosopher of the absurd."
+    },
+    "explication": "Camus died in a car crash in 1960, at just 46, with an unused train ticket found in his pocket — he could have taken the train rather than the car that day.\n\nSource: https://fr.wikipedia.org/wiki/Albert_Camus",
+    "astuce": null
+  },
+  {
+    "id": "f29947d9-4662-47a4-9fee-6336e7ce38e6",
+    "statut": "traduite",
+    "enonce": "Which German-Swiss writer, winner of the 1946 Nobel Prize in Literature, wrote Siddhartha and Steppenwolf?",
+    "reponse": "Hermann Hesse",
+    "choix": [
+      "Hermann Hesse",
+      "Thomas Mann",
+      "Stefan Zweig",
+      "Rainer Maria Rilke"
+    ],
+    "notesParChoix": null,
+    "explication": "His work, marked by an interest in Eastern spirituality, enjoyed a revival of popularity in the 1960s and 1970s.\n\nSource: https://fr.wikipedia.org/wiki/Hermann_Hesse",
+    "astuce": "Harry Haller, hero of Steppenwolf, shares his author's initials: H. H., Hermann Hesse."
+  },
+  {
+    "id": "342920e6-3efc-489c-8532-06aaaf2cedfa",
+    "statut": "traduite",
+    "enonce": "Which Irish writer wrote Ulysses, a monumental novel set over a single day in Dublin?",
+    "reponse": "James Joyce",
+    "choix": [
+      "James Joyce",
+      "Oscar Wilde",
+      "Samuel Beckett",
+      "Bram Stoker"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in 1922, the novel draws freely on Homer's Odyssey and makes heavy use of interior monologue — its stylistic complexity makes it one of the most discussed novels of the 20th century. Its single day, June 16, 1904, is celebrated every year in Dublin: it's Bloomsday.\n\nSource: https://fr.wikipedia.org/wiki/Ulysse_(roman)",
+    "astuce": null
+  },
+  {
+    "id": "ea44c984-3371-491b-af9a-62374af0c2db",
+    "statut": "traduite",
+    "enonce": "Which Italian writer of the Middle Ages, a forerunner of the Renaissance, wrote The Decameron, a collection of one hundred stories?",
+    "reponse": "Boccaccio",
+    "choix": [
+      "Boccaccio",
+      "Dante Alighieri",
+      "Petrarch",
+      "Machiavelli"
+    ],
+    "notesParChoix": null,
+    "explication": "To escape the plague epidemic of 1348, seven young women and three young men leave Florence: each tells one story a day, for ten days. Hence the title, from the Greek deka (ten) and hēmera (day).\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9cam%C3%A9ron",
+    "astuce": null
+  },
+  {
+    "id": "19f9e93b-609e-4f97-96d9-8e5eec7bc531",
+    "statut": "traduite",
+    "enonce": "Which Italian writer wrote The Betrothed (I promessi sposi), a historical novel first published in 1827 and considered the founding work of modern literary Italian?",
+    "reponse": "Alessandro Manzoni",
+    "choix": [
+      "Alessandro Manzoni",
+      "Giacomo Leopardi",
+      "Ugo Foscolo",
+      "Silvio Pellico"
+    ],
+    "notesParChoix": {
+      "Giacomo Leopardi": "Italian poet contemporary with Manzoni, author of short lyric poems.",
+      "Ugo Foscolo": "Italian writer slightly older than Manzoni (born in 1778), author of The Last Letters of Jacopo Ortis.",
+      "Silvio Pellico": "Contemporary Italian writer, author of My Prisons."
+    },
+    "explication": "Manzoni reworked the language of his novel based on the Tuscan spoken in Florence, helping to unify literary Italian.\n\nSource: https://fr.wikipedia.org/wiki/Alessandro_Manzoni",
+    "astuce": null
+  },
+  {
+    "id": "fd34e23a-4ce6-4150-a63a-2cf316ab4a18",
+    "statut": "traduite",
+    "enonce": "Which Japanese writer, author of Confessions of a Mask (1949), took his own life by seppuku in 1970 after a failed attempt at a military uprising?",
+    "reponse": "Yukio Mishima",
+    "choix": [
+      "Yukio Mishima",
+      "Kenzaburō Ōe",
+      "Kōbō Abe",
+      "Jun'ichirō Tanizaki"
+    ],
+    "notesParChoix": {
+      "Kenzaburō Ōe": "Japanese novelist, died of natural causes in 2023.",
+      "Kōbō Abe": "Japanese novelist, died of natural causes in 1993.",
+      "Jun'ichirō Tanizaki": "Earlier Japanese novelist, died of natural causes in 1965."
+    },
+    "explication": "After taking a general hostage at the headquarters of the Self-Defense Forces in Ichigaya (Tokyo), Mishima performed the ritual of seppuku on November 25, 1970.\n\nSource: https://fr.wikipedia.org/wiki/Yukio_Mishima",
+    "astuce": "In 1966, Mishima was already performing seppuku in his own film, Patriotism."
+  },
+  {
+    "id": "57dea366-dc40-4905-ad33-e8f0628759fc",
+    "statut": "traduite",
+    "enonce": "Which Latin American writer, winner of the 1982 Nobel Prize in Literature, wrote One Hundred Years of Solitude, the emblem of magical realism?",
+    "reponse": "Gabriel García Márquez",
+    "choix": [
+      "Gabriel García Márquez",
+      "Mario Vargas Llosa",
+      "Pablo Neruda",
+      "Jorge Luis Borges"
+    ],
+    "notesParChoix": {
+      "Mario Vargas Llosa": "Peruvian writer, winner of the 2010 Nobel Prize in Literature; like García Márquez a figure of the Latin American “Boom,” but not the author of One Hundred Years of Solitude.",
+      "Pablo Neruda": "Chilean poet, winner of the 1971 Nobel Prize in Literature, author of Canto General: poetry, not this novel.",
+      "Jorge Luis Borges": "Argentine writer, master of the short story (Ficciones), tipped several times but never a Nobel laureate."
+    },
+    "explication": "This novel by the Colombian García Márquez traces seven generations of the Buendía family in the imaginary village of Macondo, blending historical events and supernatural elements treated with the same matter-of-factness, a hallmark of Latin American magical realism.\n\nSource: https://fr.wikipedia.org/wiki/Gabriel_Garc%C3%ADa_M%C3%A1rquez",
+    "astuce": null
+  },
+  {
+    "id": "d57eadbb-85a4-4e01-b214-ba721b554a4d",
+    "statut": "traduite",
+    "enonce": "Which Nigerian writer, winner of the 1986 Nobel Prize in Literature, became the first African author to receive the honor?",
+    "reponse": "Wole Soyinka",
+    "choix": [
+      "Wole Soyinka",
+      "Chinua Achebe",
+      "Ngũgĩ wa Thiong'o",
+      "J. M. Coetzee"
+    ],
+    "notesParChoix": {
+      "Chinua Achebe": "Also a Nigerian novelist, but never a Nobel laureate.",
+      "Ngũgĩ wa Thiong'o": "Kenyan writer, never a Nobel laureate.",
+      "J. M. Coetzee": "South African, honored seventeen years later."
+    },
+    "explication": "A playwright, poet and essayist, he was also imprisoned for his activism during the Nigerian Civil War.\n\nSource: https://fr.wikipedia.org/wiki/Wole_Soyinka",
+    "astuce": null
+  },
+  {
+    "id": "2b09c5da-014e-40a0-9392-e82f9bba472c",
+    "statut": "traduite",
+    "enonce": "Which Norwegian writer, winner of the 1920 Nobel Prize in Literature, published Hunger as early as 1890, a novel that anticipates interior monologue?",
+    "reponse": "Knut Hamsun",
+    "choix": [
+      "Knut Hamsun",
+      "Henrik Ibsen",
+      "Sigrid Undset",
+      "Bjørnstjerne Bjørnson"
+    ],
+    "notesParChoix": {
+      "Henrik Ibsen": "19th-century Norwegian playwright, author of A Doll's House, not of Hunger.",
+      "Sigrid Undset": "Norwegian novelist, winner of the 1928 Nobel Prize in Literature, of the next generation.",
+      "Bjørnstjerne Bjørnson": "Norwegian writer, winner of the 1903 Nobel Prize in Literature, a different author."
+    },
+    "explication": "Hunger (Sult in Norwegian) describes with great modernity the mental wanderings of a starving writer roaming Christiania, today's Oslo.\n\nSource: https://fr.wikipedia.org/wiki/Knut_Hamsun",
+    "astuce": "When hungry, you dream of HAM: Hunger is by Knut HAMsun."
+  },
+  {
+    "id": "5582ece9-2aa6-4e24-a6b8-4fa675c7c47c",
+    "statut": "traduite",
+    "enonce": "Which writer won the 2008 Nobel Prize in Literature, hailed as the “author of new departures, poetic adventure and sensual ecstasy”?",
+    "reponse": "J. M. G. Le Clézio",
+    "choix": [
+      "J. M. G. Le Clézio",
+      "Patrick Modiano",
+      "Michel Houellebecq",
+      "Amin Maalouf"
+    ],
+    "notesParChoix": {
+      "Patrick Modiano": "French writer, winner of the Nobel Prize in Literature in 2014, six years later.",
+      "Michel Houellebecq": "French novelist, winner of the 2010 Prix Goncourt for The Map and the Territory: not the 2008 Nobel.",
+      "Amin Maalouf": "French-Lebanese writer, winner of the 1993 Prix Goncourt for The Rock of Tanios: not the 2008 Nobel."
+    },
+    "explication": "A French and Mauritian national, Le Clézio was born in Nice in 1940 into a Breton family that had settled in Mauritius in the 18th century: a double anchoring that feeds a body of work in which writing and travel are inseparable.\n\nSource: https://fr.wikipedia.org/wiki/J._M._G._Le_Clézio",
+    "astuce": null
+  },
+  {
+    "id": "9aeca0af-34be-4d1f-9968-f63b979e793f",
+    "statut": "traduite",
+    "enonce": "Which 19th-century Russian writer wrote War and Peace?",
+    "reponse": "Leo Tolstoy",
+    "choix": [
+      "Leo Tolstoy",
+      "Fyodor Dostoevsky",
+      "Anton Chekhov",
+      "Ivan Turgenev"
+    ],
+    "notesParChoix": {
+      "Fyodor Dostoevsky": "Author of Crime and Punishment (1866) and The Brothers Karamazov (1880).",
+      "Anton Chekhov": "Short-story writer and playwright, author of The Seagull and The Cherry Orchard.",
+      "Ivan Turgenev": "Novelist of Fathers and Sons, who died in Bougival in 1883."
+    },
+    "explication": "Published from 1865 to 1869, War and Peace follows several aristocratic Russian families during the Napoleonic Wars, and mixes in historical figures such as Napoleon, Alexander I and Kutuzov with its invented characters.\n\nSource: https://fr.wikipedia.org/wiki/Guerre_et_Paix",
+    "astuce": "War and Peace fights NapoLEOn, and LEO is the name of its author: Leo Tolstoy."
+  },
+  {
+    "id": "88e82eaa-7ab4-49dd-90cf-5c532b5260e6",
+    "statut": "traduite",
+    "enonce": "Which Russian writer wrote Crime and Punishment and The Brothers Karamazov?",
+    "reponse": "Fyodor Dostoevsky",
+    "choix": [
+      "Fyodor Dostoevsky",
+      "Leo Tolstoy",
+      "Nikolai Gogol",
+      "Alexander Pushkin"
+    ],
+    "notesParChoix": {
+      "Leo Tolstoy": "Author of War and Peace and Anna Karenina.",
+      "Nikolai Gogol": "Author of Dead Souls and The Government Inspector.",
+      "Alexander Pushkin": "Poet, author of Eugene Onegin and The Captain's Daughter."
+    },
+    "explication": "Sentenced to death in 1849 for his ties to a circle of opponents of the tsar, Dostoevsky went through a mock execution: his sentence, commuted in advance, was announced to him only in front of the firing squad. Four years of hard labor followed in Omsk, in Siberia, which echo in the epilogue of Crime and Punishment.\n\nSource: https://fr.wikipedia.org/wiki/Fiodor_Dosto%C3%AFevski",
+    "astuce": null
+  },
+  {
+    "id": "493730e5-78d5-4988-a1ad-5e68768fc5ae",
+    "statut": "traduite",
+    "enonce": "Which writer, winner of the 1988 Nobel Prize in Literature, was the first Arabic-language author to receive the honor?",
+    "reponse": "Naguib Mahfouz",
+    "choix": [
+      "Naguib Mahfouz",
+      "Taha Hussein",
+      "Tayeb Salih",
+      "Adonis"
+    ],
+    "notesParChoix": {
+      "Taha Hussein": "Egyptian writer (1889–1973), nicknamed the “dean of Arabic literature,” author of The Days: nominated many times for the Nobel, he never received it.",
+      "Tayeb Salih": "Sudanese novelist (1929–2009), author of Season of Migration to the North; he never received the Nobel.",
+      "Adonis": "Syrian-born poet naturalized Lebanese, born in 1930, named almost every year among the Nobel contenders; the first Arabic-language laureate, in 1988, is Mahfouz."
+    },
+    "explication": "An Egyptian novelist, he is best known for his Cairo Trilogy, a vast portrait of 20th-century Egyptian society. No other Arabic-language author had received the prize as of 2025.\n\nSource: https://fr.wikipedia.org/wiki/Naguib_Mahfouz",
+    "astuce": null
+  },
+  {
+    "id": "b7f90724-4fbc-4099-acdc-9a80b90c1f8d",
+    "statut": "traduite",
+    "enonce": "Which writer, winner of the 2001 Nobel Prize in Literature, wrote A House for Mr Biswas (1961)?",
+    "reponse": "V. S. Naipaul",
+    "choix": [
+      "V. S. Naipaul",
+      "Derek Walcott",
+      "Wilson Harris",
+      "George Lamming"
+    ],
+    "notesParChoix": {
+      "Derek Walcott": "Poet from Saint Lucia, 1992 Nobel laureate, not the author of this novel.",
+      "Wilson Harris": "Guyanese novelist, never a Nobel laureate in literature.",
+      "George Lamming": "Barbadian novelist, never a Nobel laureate in literature."
+    },
+    "explication": "Born in 1932 in Chaguanas, on the island of Trinidad, Naipaul drew on his own father's life for this novel about a man who dreams of having a house of his own.\n\nSource: https://fr.wikipedia.org/wiki/V._S._Naipaul",
+    "astuce": null
+  },
+  {
+    "id": "46371b71-cf83-4012-b5f1-bccfa6cb1991",
+    "statut": "traduite",
+    "enonce": "Which writer, a survivor of deportation to Auschwitz, published the testimony If This Is a Man in 1947?",
+    "reponse": "Primo Levi",
+    "choix": [
+      "Primo Levi",
+      "Elie Wiesel",
+      "Jorge Semprún",
+      "Robert Antelme"
+    ],
+    "notesParChoix": {
+      "Elie Wiesel": "Romanian-American writer, author of Night (1958), another account of deportation.",
+      "Jorge Semprún": "Spanish writer, author of Literature or Life, deported to Buchenwald.",
+      "Robert Antelme": "French writer, author of The Human Race (1947), deported to Buchenwald and Dachau."
+    },
+    "explication": "Written after his return to Turin, between December 1945 and January 1947, the account by the Italian chemist Primo Levi, printed in 2,500 copies, at first went little noticed before becoming a worldwide reference on the Holocaust.\n\nSource: https://fr.wikipedia.org/wiki/Si_c'est_un_homme",
+    "astuce": "Primo means “first” in Italian: If This Is a Man is Primo Levi's first book."
+  },
+  {
+    "id": "1e7daa36-fde0-4316-bfcf-8cacab447b32",
+    "statut": "a-adapter",
+    "raison": "Question sur une institution française (l'Académie Goncourt, le restaurant Drouant) peu connue hors de France.",
+    "enonce": "Which literary academy, born of the will of a 19th-century writer, gathers its ten members at the Drouant restaurant and awards each year one of the most prestigious prizes in French-language literature?",
+    "reponse": "The Académie Goncourt",
+    "choix": [
+      "The Académie Goncourt",
+      "The Académie française",
+      "The Académie des Inscriptions et Belles-Lettres",
+      "The Académie Mallarmé"
+    ],
+    "notesParChoix": null,
+    "explication": "Founded on the will of Edmond de Goncourt, it has awarded the Prix Goncourt since 1903; its ten members meet at the Drouant restaurant, in Paris. The Académie française, for its part, has forty seats.\n\nSource: https://fr.wikipedia.org/wiki/Acad%C3%A9mie_Goncourt",
+    "astuce": null
+  },
+  {
+    "id": "6a3cf665-fdb2-45f8-a150-d05d1245151a",
+    "statut": "traduite",
+    "enonce": "Which British writer created the detectives Hercule Poirot and Miss Marple?",
+    "reponse": "Agatha Christie",
+    "choix": [
+      "Agatha Christie",
+      "Dorothy L. Sayers",
+      "P. D. James",
+      "Ruth Rendell"
+    ],
+    "notesParChoix": {
+      "Dorothy L. Sayers": "British crime novelist, creator of Lord Peter Wimsey; Agatha Christie succeeded her as president of the Detection Club in 1957.",
+      "P. D. James": "British crime novelist, creator of Adam Dalgliesh, the investigator of almost all her novels.",
+      "Ruth Rendell": "British author of crime and psychological novels, creator of Inspector Wexford."
+    },
+    "explication": "According to Guinness World Records, Agatha Christie is the best-selling fiction writer of all time; Hercule Poirot appears in her very first novel, The Mysterious Affair at Styles (1920).\n\nSource: https://fr.wikipedia.org/wiki/Agatha_Christie",
+    "astuce": null
+  },
+  {
+    "id": "5f63460e-b24f-462d-bb58-2841b0594585",
+    "statut": "traduite",
+    "enonce": "Which 19th-century British writer wrote Wuthering Heights?",
+    "reponse": "Emily Brontë",
+    "choix": [
+      "Emily Brontë",
+      "Charlotte Brontë",
+      "Jane Austen",
+      "George Eliot"
+    ],
+    "notesParChoix": {
+      "Charlotte Brontë": "Her older sister, author of Jane Eyre, published the same year, 1847.",
+      "Jane Austen": "Author of Pride and Prejudice (1813), who died in 1817, a year before Emily Brontë was born.",
+      "George Eliot": "Pen name of Mary Ann Evans, author of Middlemarch (1871–1872)."
+    },
+    "explication": "Emily Brontë published only one novel, Wuthering Heights (1847), before dying young at 30.\n\nSource: https://fr.wikipedia.org/wiki/Emily_Bront%C3%AB",
+    "astuce": null
+  },
+  {
+    "id": "bf0daa6b-6f0d-49a9-93d6-8c440ef0b3e6",
+    "statut": "traduite",
+    "enonce": "Which medieval writer, considered the first professional woman of letters in France, wrote The Book of the City of Ladies around 1405?",
+    "reponse": "Christine de Pizan",
+    "choix": [
+      "Christine de Pizan",
+      "Marie de France",
+      "Marguerite de Navarre",
+      "Louise Labé"
+    ],
+    "notesParChoix": {
+      "Marie de France": "12th-century poet, author of Lais, about two centuries earlier.",
+      "Marguerite de Navarre": "Author of the Heptameron in the 16th century, after Christine de Pizan.",
+      "Louise Labé": "16th-century poet from Lyon, more than a century later."
+    },
+    "explication": "Widowed and without means, Christine de Pizan lived by her pen, an exceptional feat for a woman of her time.\n\nSource: https://fr.wikipedia.org/wiki/Christine_de_Pizan",
+    "astuce": null
+  },
+  {
+    "id": "814f4b32-4616-4204-a012-03f5b02343e6",
+    "statut": "traduite",
+    "enonce": "Which 11th-century Japanese court lady wrote The Tale of Genji, often cited as one of the very first novels in the history of world literature?",
+    "reponse": "Murasaki Shikibu",
+    "choix": [
+      "Murasaki Shikibu",
+      "Sei Shōnagon",
+      "Ono no Komachi",
+      "Izumi Shikibu"
+    ],
+    "notesParChoix": {
+      "Sei Shōnagon": "Another court lady of the same century, author of The Pillow Book, a different genre.",
+      "Ono no Komachi": "9th-century Japanese poet, more than a century earlier.",
+      "Izumi Shikibu": "Contemporary Japanese poet, author of a separate poetic diary."
+    },
+    "explication": "A lady-in-waiting at the court of Empress Shōshi during the Heian period, she wrote this vast fresco in 54 chapters.\n\nSource: https://fr.wikipedia.org/wiki/Murasaki_Shikibu",
+    "astuce": null
+  },
+  {
+    "id": "92d415ca-f29b-4fae-9129-abd73d240824",
+    "statut": "traduite",
+    "enonce": "What is the oldest chanson de geste in French literature, recounting the Battle of Roncevaux?",
+    "reponse": "The Song of Roland",
+    "choix": [
+      "The Song of Roland",
+      "The Song of Aspremont",
+      "The Song of the Saxons",
+      "The Pilgrimage of Charlemagne"
+    ],
+    "notesParChoix": {
+      "The Song of Aspremont": "A chanson de geste composed around 1190: Charlemagne fights the Saracens in Calabria there, not at Roncevaux.",
+      "The Song of the Saxons": "A chanson de geste by Jean Bodel, from before 1200, about Charlemagne's war against the Saxons.",
+      "The Pilgrimage of Charlemagne": "A chanson de geste from the mid-12th century, which actually parodies the already famous Song of Roland."
+    },
+    "explication": "Composed around 1100, The Song of Roland is the oldest major surviving text of French literature.\n\nSource: https://fr.wikipedia.org/wiki/Chanson_de_Roland",
+    "astuce": "ROland dies at ROncevaux: both names open with the same RO."
+  },
+  {
+    "id": "a1de821e-3fb1-4eed-9ee3-533dd872d221",
+    "statut": "traduite",
+    "enonce": "Which journalist and writer, author of Voices from Chernobyl (1997) about the Chernobyl disaster, won the 2015 Nobel Prize in Literature?",
+    "reponse": "Svetlana Alexievich",
+    "choix": [
+      "Svetlana Alexievich",
+      "Herta Müller",
+      "Olga Tokarczuk",
+      "Elfriede Jelinek"
+    ],
+    "notesParChoix": {
+      "Herta Müller": "Romanian writer working in German, winner of the Nobel Prize in Literature in 2009.",
+      "Olga Tokarczuk": "Polish novelist, Nobel Prize in Literature awarded in 2019 for the year 2018.",
+      "Elfriede Jelinek": "Austrian novelist and playwright, winner of the Nobel Prize in Literature in 2004."
+    },
+    "explication": "The Belarusian Alexievich became the first Russian-language woman writer honored with the prize.\n\nSource: https://fr.wikipedia.org/wiki/Svetlana_Alexievitch",
+    "astuce": null
+  },
+  {
+    "id": "d817b391-de1d-474c-bf56-6d031d36a497",
+    "statut": "traduite",
+    "enonce": "Which Stefan Zweig novella, published in 1942 after the author's suicide in exile in Brazil, features a self-taught chess player facing the world champion?",
+    "reponse": "The Royal Game",
+    "choix": [
+      "The Royal Game",
+      "Confusion",
+      "Letter from an Unknown Woman",
+      "Amok"
+    ],
+    "notesParChoix": {
+      "Confusion": "Zweig novella published in 1927, about the relationship between a student and his professor.",
+      "Letter from an Unknown Woman": "Zweig novella published in 1922, in the form of an anonymous love letter.",
+      "Amok": "Zweig novella published in 1922, the story of an obsessive passion in the Dutch East Indies."
+    },
+    "explication": "Zweig ended his life on February 22, 1942; his last novella appeared in December in Buenos Aires, in a printing of 300 copies, then in Europe, in Stockholm, in 1943.\n\nSource: https://fr.wikipedia.org/wiki/Le_Joueur_d'échecs",
+    "astuce": null
+  }
+]

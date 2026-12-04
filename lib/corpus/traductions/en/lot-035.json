@@ -1,0 +1,900 @@
+[
+  {
+    "id": "be59470e-9a5a-4118-b807-ea81897767cf",
+    "statut": "traduite",
+    "enonce": "Which treaty, signed in 1919, made peace between the Allies and Austria at the end of World War I?",
+    "reponse": "The Treaty of Saint-Germain",
+    "choix": [
+      "The Treaty of Saint-Germain",
+      "The Treaty of Versailles",
+      "The Treaty of Trianon",
+      "The Treaty of Neuilly"
+    ],
+    "notesParChoix": {
+      "The Treaty of Versailles": "Signed on June 28, 1919, with Germany, not with Austria.",
+      "The Treaty of Trianon": "Signed on June 4, 1920, with Hungary, the other half of the former Austria-Hungary.",
+      "The Treaty of Neuilly": "Signed on November 27, 1919, with Bulgaria."
+    },
+    "explication": "Signed on September 10, 1919, at the Château de Saint-Germain-en-Laye, it sealed the breakup of the Austrian part of the Habsburg empire and forbade Austria's union with Germany.\n\nSource: https://fr.wikipedia.org/wiki/Trait%C3%A9_de_Saint-Germain-en-Laye_(1919)",
+    "astuce": null
+  },
+  {
+    "id": "107a6d10-36d4-41da-a6d9-6aa8a9aeb76b",
+    "statut": "traduite",
+    "enonce": "Which 1917 event led directly to the abdication of Tsar Nicholas II of Russia?",
+    "reponse": "The February Revolution",
+    "choix": [
+      "The February Revolution",
+      "The October Revolution",
+      "Bloody Sunday",
+      "The mutiny on the battleship Potemkin"
+    ],
+    "notesParChoix": null,
+    "explication": "Distinct from the October Revolution, which would bring the Bolsheviks to power later that year, this first revolution of 1917 ended three centuries of the Romanov dynasty.\n\nSource: https://fr.wikipedia.org/wiki/Révolution_de_février",
+    "astuce": "February comes before October: the tsar falls first, then the Bolsheviks take power."
+  },
+  {
+    "id": "402ee271-04a3-42eb-a16d-173fd4577512",
+    "statut": "traduite",
+    "enonce": "Which event of November 9 and 10, 1938, in Nazi Germany, marked a brutal escalation of the persecution of Jews, with synagogues and businesses destroyed?",
+    "reponse": "Kristallnacht",
+    "choix": [
+      "Kristallnacht",
+      "The Night of the Long Knives",
+      "The Anschluss",
+      "The Wannsee Conference"
+    ],
+    "notesParChoix": {
+      "The Night of the Long Knives": "A purge led by Hitler from June 29 to July 2, 1934, against Ernst Röhm's SA and conservative opponents, not against Jews.",
+      "The Anschluss": "Nazi Germany's annexation of Austria, in March 1938, eight months earlier.",
+      "The Wannsee Conference": "A meeting of senior Nazi officials, on January 20, 1942, in Berlin, to organize the “Final Solution”: more than three years later."
+    },
+    "explication": "This organized pogrom, named after the shattered shop windows littering the streets — the “Night of Broken Glass” — marked a turn toward openly violent persecution, foreshadowing the extermination policies that would follow during World War II.\n\nSource: https://fr.wikipedia.org/wiki/Nuit_de_Cristal",
+    "astuce": null
+  },
+  {
+    "id": "df067910-0710-4471-8d68-60b0dad7ecb2",
+    "statut": "traduite",
+    "enonce": "Which event of October 24, 1929, nicknamed “Black Thursday,” set off the worst economic crisis of the 20th century?",
+    "reponse": "The Wall Street stock market crash",
+    "choix": [
+      "The Wall Street stock market crash",
+      "The bankruptcy of Lehman Brothers",
+      "The crash of 1987",
+      "The Panic of 1907"
+    ],
+    "notesParChoix": null,
+    "explication": "The sudden collapse of prices on the New York Stock Exchange triggered a global economic crisis that lasted throughout the 1930s.\n\nSource: https://fr.wikipedia.org/wiki/Krach_de_1929",
+    "astuce": null
+  },
+  {
+    "id": "6e8a152b-ec65-4013-9196-6809a15b078b",
+    "statut": "traduite",
+    "enonce": "Which event of June 28, 1914, set off the chain of events leading to World War I?",
+    "reponse": "The assassination of Franz Ferdinand",
+    "choix": [
+      "The assassination of Franz Ferdinand",
+      "The German invasion of Poland",
+      "The First Battle of the Marne",
+      "The sinking of the liner Lusitania"
+    ],
+    "notesParChoix": {
+      "The German invasion of Poland": "Launched by Germany on September 1, 1939, it plunged Europe into World War II.",
+      "The First Battle of the Marne": "Fought from September 5 to 12, 1914, when the war had already been declared.",
+      "The sinking of the liner Lusitania": "A British ocean liner torpedoed by a German submarine on May 7, 1915, in the middle of the war."
+    },
+    "explication": "This assassination in Sarajevo, committed by a Serbian nationalist, set off a cascade of military alliances across Europe, turning a regional Balkan crisis into a world war within a few weeks.\n\nSource: https://fr.wikipedia.org/wiki/Assassinat_de_Fran%C3%A7ois-Ferdinand_d%27Autriche",
+    "astuce": "Two June 28ths frame the Great War: Sarajevo in 1914, the Treaty of Versailles in 1919."
+  },
+  {
+    "id": "c978adc6-e04d-4920-871c-f2c22185a5e9",
+    "statut": "traduite",
+    "enonce": "Which event of June 6, 1944, marked the start of the liberation of mainland France, occupied by Nazi Germany?",
+    "reponse": "The Normandy landings",
+    "choix": [
+      "The Normandy landings",
+      "The liberation of Paris",
+      "Operation Torch",
+      "The Battle of the Bulge"
+    ],
+    "notesParChoix": null,
+    "explication": "More than 150,000 Allied soldiers landed that day on five Normandy beaches, in the largest amphibious operation in military history — the complete liberation of France would not come until several months later.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9barquement_de_Normandie",
+    "astuce": null
+  },
+  {
+    "id": "067b0f7c-e063-473b-a17d-ea0c451edc7f",
+    "statut": "traduite",
+    "enonce": "Which event does the International Day Against Homophobia and Transphobia commemorate, every May 17?",
+    "reponse": "The removal of homosexuality from mental illnesses",
+    "choix": [
+      "The removal of homosexuality from mental illnesses",
+      "The start of the Stonewall riots in New York",
+      "The first same-sex marriage, in the Netherlands",
+      "The birth of activist Harvey Milk, elected in San Francisco"
+    ],
+    "notesParChoix": {
+      "The start of the Stonewall riots in New York": "The Stonewall riots began on the night of June 28, 1969, at the Stonewall Inn in Greenwich Village.",
+      "The first same-sex marriage, in the Netherlands": "The Netherlands, the first country to open marriage to same-sex couples, did so on April 1, 2001.",
+      "The birth of activist Harvey Milk, elected in San Francisco": "Harvey Milk, elected to the San Francisco Board of Supervisors in 1977, was born on May 22, 1930."
+    },
+    "explication": "On May 17, 1990, the WHO stopped classifying homosexuality as a mental illness, with the tenth revision of its International Classification of Diseases, adopted that month. The day, created at the initiative of French activist Louis-Georges Tin, was first held worldwide on May 17, 2005, fifteen years to the day later.\n\nSources: https://fr.wikipedia.org/wiki/Journée_mondiale_contre_l'homophobie,_la_transphobie_et_la_biphobie ; https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/journee-internationale-de-lutte-contre-les-lgbtphobies",
+    "astuce": "May 17 celebrates a stroke of the eraser: the WHO's, on homosexuality, in 1990."
+  },
+  {
+    "id": "5bdc06f9-2286-45c7-9cef-f76ca4fd8ca1",
+    "statut": "a-adapter",
+    "raison": "Références françaises peu connues hors de France : une action parisienne, et des associations (Aides, Sidaction, Médecins du monde) qu'un public anglophone ne situe guère.",
+    "enonce": "Which association capped the obelisk of the Place de la Concorde, in Paris, with a giant pink condom on December 1, 1993?",
+    "reponse": "Act Up-Paris",
+    "choix": [
+      "Act Up-Paris",
+      "AIDES",
+      "Sidaction",
+      "Doctors of the World"
+    ],
+    "notesParChoix": {
+      "AIDES": "Founded in 1984 by Daniel Defert after the death of Michel Foucault, AIDES did not carry out this action.",
+      "Sidaction": "It did not exist yet: Ensemble contre le sida was born in February 1994, and its first televised fundraiser aired on April 7, 1994.",
+      "Doctors of the World": "A humanitarian NGO founded in 1980 around Bernard Kouchner, which provides care in the field and did not carry out this action."
+    },
+    "explication": "Founded on June 9, 1989, on the model of ACT UP New York, born two years earlier, Act Up-Paris staged one stunt after another against indifference to the epidemic; the obelisk action marked the sixth World AIDS Day. Robin Campillo, an activist in the early 1990s, drew on it for BPM (Beats per Minute), winner of the Grand Prix at Cannes in 2017.\n\nSources: https://fr.wikipedia.org/wiki/Act_Up-Paris ; https://mediaclip.ina.fr/en/cab93077669-aids-a-giant-condom-on-place-de-la-concorde.html",
+    "astuce": "ACT UP stands for “AIDS Coalition to Unleash Power”: act, and loudly."
+  },
+  {
+    "id": "bddab259-b9f4-403b-ab46-4d1a640954f9",
+    "statut": "traduite",
+    "enonce": "Which bacterium caused the great epidemic that devastated Europe from 1347 to 1352?",
+    "reponse": "Yersinia pestis",
+    "choix": [
+      "Yersinia pestis",
+      "Vibrio cholerae",
+      "Mycobacterium tuberculosis",
+      "Treponema pallidum"
+    ],
+    "notesParChoix": {
+      "Vibrio cholerae": "The agent of cholera, whose pandemics, starting in Asia, only reached Europe in the 19th century.",
+      "Mycobacterium tuberculosis": "The agent of tuberculosis, which spreads through the air, from human to human.",
+      "Treponema pallidum": "The agent of syphilis, whose first great European epidemic broke out in Naples in 1494."
+    },
+    "explication": "Transmitted mainly by flea bites, the bacterium is named after Alexandre Yersin, who isolated it in 1894; its DNA, recovered from victims of the epidemic, confirmed its role.\n\nSource: https://fr.wikipedia.org/wiki/Peste_noire",
+    "astuce": "Yersinia PESTIS carries PESTilence, the plague, in its name."
+  },
+  {
+    "id": "7d42dcb3-0588-480f-90e1-8a9a3b00066b",
+    "statut": "traduite",
+    "enonce": "Which battle saw a small Greek force, led by the Spartan king Leonidas, hold out for several days against the vast Persian army?",
+    "reponse": "The Battle of Thermopylae",
+    "choix": [
+      "The Battle of Thermopylae",
+      "The Battle of Marathon",
+      "The Battle of Salamis",
+      "The Battle of Plataea"
+    ],
+    "notesParChoix": {
+      "The Battle of Marathon": "An Athenian victory during the first Persian invasion; held back by a religious festival, the Spartans did not fight there.",
+      "The Battle of Salamis": "A Greek naval victory of September 480 BC, sought by the Athenian Themistocles, after the fall of Thermopylae.",
+      "The Battle of Plataea": "The Greeks' decisive land victory the following year (479 BC), which ended the Persian invasion."
+    },
+    "explication": "Though ultimately defeated, the defenders of this narrow pass gave the Greek city-states time to organize for the rest of the conflict.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_des_Thermopyles",
+    "astuce": "THERMOpylae, the “hot gates”: the gateway to Greece that Leonidas held against the Persians."
+  },
+  {
+    "id": "7eb502a3-35c1-4594-b054-8317926bfc61",
+    "statut": "traduite",
+    "enonce": "Which 1066 battle saw William the Conqueror defeat the Anglo-Saxon king Harold II, opening the way to the Norman conquest of England?",
+    "reponse": "The Battle of Hastings",
+    "choix": [
+      "The Battle of Hastings",
+      "The Battle of Hastenbeck",
+      "The Battle of Bosworth",
+      "The Battle of Agincourt"
+    ],
+    "notesParChoix": {
+      "The Battle of Hastenbeck": "A French victory over the Hanoverians and their allies on July 26, 1757, during the Seven Years' War: a similar name, seven centuries later.",
+      "The Battle of Bosworth": "On August 22, 1485, Henry Tudor defeated Richard III there, killed in battle, during the Wars of the Roses.",
+      "The Battle of Agincourt": "On October 25, 1415, Henry V of England defeated the French army there, during the Hundred Years' War."
+    },
+    "explication": "Harold II was killed there: by an arrow in the eye, according to tradition, but under the caption “Here King Harold is killed,” the Bayeux Tapestry shows one man struck in the eye and another cut down by a sword, without saying which one is the king. William was crowned at Westminster on Christmas Day 1066.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_d%27Hastings",
+    "astuce": null
+  },
+  {
+    "id": "eae7d1d5-fead-45a8-92d6-d8571bf69383",
+    "statut": "traduite",
+    "enonce": "Which 1346 battle, in which the English and Welsh archers of Edward III of England decimated the French chivalry of Philip VI, marked the decline of heavy medieval cavalry?",
+    "reponse": "The Battle of Crécy",
+    "choix": [
+      "The Battle of Crécy",
+      "The Battle of Poitiers",
+      "The Battle of Agincourt",
+      "The Battle of Formigny"
+    ],
+    "notesParChoix": {
+      "The Battle of Poitiers": "Another French defeat of the Hundred Years' War, but ten years later.",
+      "The Battle of Agincourt": "Another French defeat of the Hundred Years' War, but much later.",
+      "The Battle of Formigny": "A French victory of 1450 that hastened the end of the English presence in Normandy."
+    },
+    "explication": "On August 26, 1346, Philip VI's Genoese crossbowmen, their strings soaked by a storm, could not answer the English and Welsh archers; some fifteen French charges then broke under their arrows.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Crécy",
+    "astuce": null
+  },
+  {
+    "id": "5de03640-e6c3-4bba-a156-6b9bcb9aa8fd",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel dans l'astuce : Bosworth n'est pas « la bataille finale » de la guerre des Deux-Roses, l'explication elle-même cite Stoke (1487), que la note de vérification dit la dernière.",
+    "enonce": "Which 1485 battle decided the outcome of the Wars of the Roses and put Henry Tudor on the throne?",
+    "reponse": "The Battle of Bosworth",
+    "choix": [
+      "The Battle of Bosworth",
+      "The Battle of Tewkesbury",
+      "The Battle of Agincourt",
+      "The Battle of Hastings"
+    ],
+    "notesParChoix": {
+      "The Battle of Tewkesbury": "An earlier battle (1471) of the same Wars of the Roses, without the final outcome.",
+      "The Battle of Agincourt": "A 1415 battle of the Hundred Years' War, between France and England.",
+      "The Battle of Hastings": "The 1066 battle that put William the Conqueror on the English throne, much earlier."
+    },
+    "explication": "On August 22, 1485, Henry Tudor defeated the army of Richard III, killed in battle at Bosworth: it was the end of the Plantagenet dynasty and the accession of the Tudors. A last Yorkist revolt would be crushed at Stoke in 1487.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Bosworth",
+    "astuce": "BOSworth sounds like the final BOSS: the final battle of the Wars of the Roses."
+  },
+  {
+    "id": "663160d9-9f62-4e85-ae7c-d51a3aadbe59",
+    "statut": "traduite",
+    "enonce": "Which 1526 battle, in which Babur defeated the Sultan of Delhi Ibrahim Lodi, marks the founding of the Mughal Empire in India?",
+    "reponse": "The Battle of Panipat",
+    "choix": [
+      "The Battle of Panipat",
+      "The Battle of Plassey",
+      "The Battle of Talikota",
+      "The Siege of Delhi"
+    ],
+    "notesParChoix": {
+      "The Battle of Plassey": "A British victory of 1757 that established the East India Company in Bengal, much later.",
+      "The Battle of Talikota": "The defeat of the Hindu Vijayanagara Empire by Deccan sultanates, in 1565.",
+      "The Siege of Delhi": "An episode of the Indian Rebellion of 1857, unrelated to the Mughal founding."
+    },
+    "explication": "On April 21, 1526, at Panipat, north of Delhi, the artillery and firearms of Babur, a descendant of Tamerlane, routed the far larger army of Sultan Ibrahim Lodi, who died on the battlefield. The Mughal Empire born of it would survive, at least in name, until the Indian Rebellion of 1857.\n\nSource: https://fr.wikipedia.org/wiki/Première_bataille_de_Panipat",
+    "astuce": "At PANIpat, PANIC for Ibrahim Lodi: his elephants bolt under Babur's cannons."
+  },
+  {
+    "id": "b213698e-4017-48c0-a260-f6b6ea156f9c",
+    "statut": "traduite",
+    "enonce": "Which 1690 battle, fought in Ireland, saw the Protestant William III of Orange defeat the deposed Catholic king James II, who had come to win back his throne?",
+    "reponse": "The Battle of the Boyne",
+    "choix": [
+      "The Battle of the Boyne",
+      "The Battle of Culloden",
+      "The Siege of Derry",
+      "The Battle of Killiecrankie"
+    ],
+    "notesParChoix": {
+      "The Battle of Culloden": "The final defeat of the Jacobites in Scotland in 1746, more than fifty years after the Boyne.",
+      "The Siege of Derry": "A 1689 siege by Jacobite forces, lifted before the Battle of the Boyne.",
+      "The Battle of Killiecrankie": "A Jacobite victory in Scotland in 1689, the year before the Boyne."
+    },
+    "explication": "On July 1, 1690 (July 11 in the Gregorian calendar), near the River Boyne in Ireland, William III defeated the troops of James II, who had to flee to France; the victory sealed Protestant supremacy in Ireland for generations.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_la_Boyne",
+    "astuce": null
+  },
+  {
+    "id": "f28e9c74-4942-4761-a5e4-f53f5a2cb952",
+    "statut": "traduite",
+    "enonce": "Which 1746 battle, in Scotland, ended in under an hour the hopes of Charles Edward Stuart's Jacobites of restoring the Stuarts to the British throne?",
+    "reponse": "The Battle of Culloden",
+    "choix": [
+      "The Battle of Culloden",
+      "The Battle of the Boyne",
+      "The Siege of Derry",
+      "The Battle of Preston"
+    ],
+    "notesParChoix": {
+      "The Battle of the Boyne": "Long before the rising of 1745–1746, and fought outside Scotland.",
+      "The Siege of Derry": "A Jacobite siege of 1689 in Ireland, during an earlier dynastic conflict.",
+      "The Battle of Preston": "A Jacobite defeat of 1715, during a rising earlier than that of 1745–1746."
+    },
+    "explication": "On April 16, 1746, at Culloden, the Duke of Cumberland's Hanoverian troops crushed Charles Edward Stuart's Jacobite army in under an hour, putting a definitive end to attempts to restore the Stuarts.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Culloden",
+    "astuce": "CULloden, the CUL-de-sac where the Jacobite adventure comes to an end."
+  },
+  {
+    "id": "345411a4-5107-43b7-bbd1-12860b3675ab",
+    "statut": "traduite",
+    "enonce": "Which 1757 battle, won by Robert Clive for the British East India Company against the Nawab of Bengal, opened the way to British domination of India?",
+    "reponse": "The Battle of Plassey",
+    "choix": [
+      "The Battle of Plassey",
+      "The Battle of Panipat",
+      "The Siege of Delhi",
+      "The Battle of Talikota"
+    ],
+    "notesParChoix": {
+      "The Battle of Panipat": "Three battles bear this name (1526, 1556, 1761), and none involved the British: the first, Babur's victory, founded the Mughal Empire more than two centuries before Plassey.",
+      "The Siege of Delhi": "A central episode of the Indian Rebellion of 1857, a century after Plassey.",
+      "The Battle of Talikota": "The defeat of the Hindu Vijayanagara Empire by Muslim sultanates, in 1565."
+    },
+    "explication": "On June 23, 1757, at Plassey, a small British army commanded by Robert Clive defeated the far larger forces of the Nawab of Bengal, Siraj ud-Daulah, thanks in particular to the betrayal of an enemy general, Mir Jafar, to whom Clive had promised the throne of Bengal; the victory opened Bengal to the domination of the East India Company.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Plassey",
+    "astuce": "PLASSEY was a PLAY staged in advance: one of the nawab's generals had already betrayed him."
+  },
+  {
+    "id": "ccac99c6-2dc3-4cf2-899a-0e5df5db1475",
+    "statut": "traduite",
+    "enonce": "Which 1815 battle marks the final defeat of Napoleon I?",
+    "reponse": "Waterloo",
+    "choix": [
+      "Waterloo",
+      "Austerlitz",
+      "Trafalgar",
+      "Jena"
+    ],
+    "notesParChoix": null,
+    "explication": "This battle of June 18, 1815, in present-day Belgium, pitted Napoleon against Wellington's allied army, joined by Blücher's Prussians; defeated, he abdicated four days later and ended his life in exile on Saint Helena.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Waterloo",
+    "astuce": "ABBA's “Waterloo” sings of a surrender in love, just like Napoleon's defeat."
+  },
+  {
+    "id": "d20606a7-c96c-4573-b13b-e96379470810",
+    "statut": "traduite",
+    "enonce": "Which battle of 338 BC saw Philip II of Macedon defeat the coalition of Athens and Thebes, securing Macedonian hegemony over Greece?",
+    "reponse": "The Battle of Chaeronea",
+    "choix": [
+      "The Battle of Chaeronea",
+      "The Battle of Mantinea",
+      "The Battle of Leuctra",
+      "The Battle of Issus"
+    ],
+    "notesParChoix": {
+      "The Battle of Mantinea": "A battle of 362 BC between Greek city-states, with no Macedonian involvement.",
+      "The Battle of Leuctra": "A battle of 371 BC between Greek city-states, before the rise of Macedon.",
+      "The Battle of Issus": "A battle of 333 BC, fought in Asia Minor against the Persians, not in Greece."
+    },
+    "explication": "The young Alexander commanded the Companion cavalry there; the victory marked the end of the Greek city-states' independence.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Ch%C3%A9ron%C3%A9e_(338_av._J.-C.)",
+    "astuce": null
+  },
+  {
+    "id": "c3ff2ffd-102f-447a-a6ce-aeeca502f8f0",
+    "statut": "a-adapter",
+    "raison": "Nom français différent de l'anglais : la réponse française est « Poitiers », l'anglais dit « bataille de Tours » ; réponse et phrase de l'explication sur les deux noms adaptées, à relire.",
+    "enonce": "Which battle of 732 is traditionally presented as having halted the advance of Umayyad forces into Western Europe?",
+    "reponse": "The Battle of Tours",
+    "choix": [
+      "The Battle of Tours",
+      "The Battle of Covadonga",
+      "The Battle of Roncevaux Pass",
+      "The Siege of Vienna"
+    ],
+    "notesParChoix": {
+      "The Battle of Covadonga": "A victory of Pelagius's Asturians over an Umayyad column, ten years earlier (722), seen as the start of the Reconquista.",
+      "The Battle of Roncevaux Pass": "In 778, Charlemagne's rearguard fell into an ambush there by the Vascones, not the Umayyads.",
+      "The Siege of Vienna": "The sieges of Vienna (1529 and 1683) stopped the Ottomans, centuries later."
+    },
+    "explication": "Also called the Battle of Poitiers, its usual name in French, it saw Charles Martel — “hammer” in Old French — defeat the troops of Abd al-Rahman; its real importance for the course of European history is debated by modern historians.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Poitiers_(732)",
+    "astuce": null
+  },
+  {
+    "id": "c66d0e46-23a4-4adc-b712-a00631f6c6cd",
+    "statut": "traduite",
+    "enonce": "Which battle of July 1863, the deadliest of the American Civil War, inspired a famous speech by Abraham Lincoln?",
+    "reponse": "The Battle of Gettysburg",
+    "choix": [
+      "The Battle of Gettysburg",
+      "The Battle of Antietam",
+      "The Battle of Chancellorsville",
+      "The Battle of Fredericksburg"
+    ],
+    "notesParChoix": {
+      "The Battle of Antietam": "September 17, 1862: the bloodiest single day in U.S. history, but a one-day battle, with far lower losses than Gettysburg.",
+      "The Battle of Chancellorsville": "May 1863: Lee's greatest victory, two months before his defeat at Gettysburg.",
+      "The Battle of Fredericksburg": "December 1862: a Confederate victory."
+    },
+    "explication": "From July 1 to 3, 1863, in Pennsylvania, Robert E. Lee's army was driven back by the Union army: it is often seen as the turning point of the conflict. On November 19 that year, Lincoln delivered his address while dedicating the Gettysburg National Cemetery.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Gettysburg",
+    "astuce": null
+  },
+  {
+    "id": "55939592-3f68-47fd-a69c-00fbbc87bc1f",
+    "statut": "traduite",
+    "enonce": "Which battle of AD 9 saw three Roman legions commanded by Varus wiped out by Arminius's Germanic tribes, ending Roman expansion beyond the Rhine?",
+    "reponse": "The Battle of Teutoburg Forest",
+    "choix": [
+      "The Battle of Teutoburg Forest",
+      "The Battle of Pharsalus",
+      "The Battle of Actium",
+      "The Battle of Zama"
+    ],
+    "notesParChoix": {
+      "The Battle of Pharsalus": "It pitted Caesar against Pompey in 48 BC, not the Romans against the Germanic tribes.",
+      "The Battle of Actium": "A naval battle of 31 BC between Octavian and Mark Antony, for power in Rome.",
+      "The Battle of Zama": "A battle of 202 BC that ended the Second Punic War against Hannibal."
+    },
+    "explication": "In September of AD 9, the three legions of Publius Quinctilius Varus were wiped out after several days of fighting in the Teutoburg Forest by the Germanic tribes led by Arminius, a chieftain of the Cherusci. After Germanicus's reprisals (14–16), Rome gave up conquering Germania beyond the Rhine. “Varus, give me back my legions!” Augustus is said to have cried; the 17th, 18th and 19th legions were never re-formed.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Teutobourg",
+    "astuce": "TEUTOburg: hear “Teuton” in it — and it was indeed Germanic tribes who crushed Varus there."
+  },
+  {
+    "id": "f0fce52e-aa4c-494b-ba51-ad08da064aa9",
+    "statut": "traduite",
+    "enonce": "Which naval battle of 1571 saw the Christian Holy League defeat the fleet of the Ottoman Empire in the Mediterranean?",
+    "reponse": "The Battle of Lepanto",
+    "choix": [
+      "The Battle of Lepanto",
+      "The Battle of Trafalgar",
+      "The Battle of Salamis",
+      "The Siege of Vienna"
+    ],
+    "notesParChoix": null,
+    "explication": "This victory, one of the last great naval battles fought with oared ships in history, dealt a symbolic blow to Ottoman naval expansion in the western Mediterranean.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Lépante_(1571)",
+    "astuce": null
+  },
+  {
+    "id": "6a67335d-0d9a-4e51-b57a-04242877f62b",
+    "statut": "traduite",
+    "enonce": "Which naval battle of 31 BC saw Octavian defeat the fleet of Mark Antony and the queen of Egypt, paving the way for the Roman Empire?",
+    "reponse": "The Battle of Actium",
+    "choix": [
+      "The Battle of Actium",
+      "The Battle of Pharsalus",
+      "The Battle of Philippi",
+      "The Battle of Naulochus"
+    ],
+    "notesParChoix": {
+      "The Battle of Pharsalus": "It pitted Caesar against Pompey in 48 BC, nearly 20 years before Actium.",
+      "The Battle of Philippi": "In 42 BC, it saw Octavian and Mark Antony defeat Caesar's assassins.",
+      "The Battle of Naulochus": "Another naval victory of Octavian's fleet led by Agrippa, but in 36 BC and against Sextus Pompey."
+    },
+    "explication": "On September 2, 31 BC, Octavian's fleet, commanded by Agrippa, won off Actium; Mark Antony and Cleopatra took their own lives the following year in Alexandria.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_d'Actium",
+    "astuce": "ACTium, like the last ACT of the Roman Republic: after it comes the Empire."
+  },
+  {
+    "id": "deab7705-70f4-4899-bd4e-c5dbe00222e1",
+    "statut": "traduite",
+    "enonce": "Which battle, fought on December 2, 1805, in Moravia, has gone down in history as the “Battle of the Three Emperors”?",
+    "reponse": "The Battle of Austerlitz",
+    "choix": [
+      "The Battle of Austerlitz",
+      "The Battle of Trafalgar",
+      "The Battle of Leipzig",
+      "The Battle of Wagram"
+    ],
+    "notesParChoix": {
+      "The Battle of Trafalgar": "A naval battle, fought in October 1805 off the coast of Spain.",
+      "The Battle of Leipzig": "Fought in October 1813, in Saxony.",
+      "The Battle of Wagram": "Fought in July 1809, near Vienna."
+    },
+    "explication": "The Emperor of Austria and the Tsar of Russia saw their armies routed by a Grande Armée that was nonetheless smaller; the Third Coalition broke up, and Austria signed the Peace of Pressburg.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_d%27Austerlitz",
+    "astuce": null
+  },
+  {
+    "id": "d48cd636-814f-4a52-a183-0d4e1fa34dc0",
+    "statut": "traduite",
+    "enonce": "Which battle, won by the French, is considered the last of the Hundred Years' War?",
+    "reponse": "The Battle of Castillon",
+    "choix": [
+      "The Battle of Castillon",
+      "The Battle of Formigny",
+      "The Battle of Crécy",
+      "The Battle of Agincourt"
+    ],
+    "notesParChoix": {
+      "The Battle of Formigny": "Also a French victory, but in Normandy, three years earlier.",
+      "The Battle of Crécy": "A French defeat, at the start of the war.",
+      "The Battle of Agincourt": "A French defeat, much earlier in the war."
+    },
+    "explication": "Jean Bureau's cannons decimated the Anglo-Gascon army of John Talbot, killed in the fighting: it was the first battle in which field artillery played the leading role.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Castillon",
+    "astuce": "The town is now called Castillon-la-Bataille, “Castillon-the-Battle,” in memory of this victory."
+  },
+  {
+    "id": "bfa5354e-9af6-45f5-b400-b2edc6825000",
+    "statut": "traduite",
+    "enonce": "Which Greek city-state, led by the general Epaminondas, broke Sparta's military hegemony at the Battle of Leuctra, in 371 BC?",
+    "reponse": "Thebes",
+    "choix": [
+      "Thebes",
+      "Athens",
+      "Corinth",
+      "Argos"
+    ],
+    "notesParChoix": {
+      "Athens": "Sparta's historic rival in the Peloponnesian War, but absent from the Battle of Leuctra.",
+      "Corinth": "A city sometimes allied with Sparta, sometimes its enemy: it fought Sparta during the Corinthian War (395–386 BC), but it was the Thebans who defeated Sparta at Leuctra.",
+      "Argos": "A city of the Peloponnese, Sparta's traditional enemy but not a main player in this battle."
+    },
+    "explication": "On July 6, 371 BC, at Leuctra, Epaminondas's Theban army used the oblique order, a tactical revolution, to crush the Spartan army, ending decades of Spartan military supremacy in Greece.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Leuctres",
+    "astuce": null
+  },
+  {
+    "id": "cf1af805-9431-4d60-b93f-0a2551638e4c",
+    "statut": "traduite",
+    "enonce": "Which civilization built the pyramids of Giza?",
+    "reponse": "The Egyptians",
+    "choix": [
+      "The Egyptians",
+      "The Maya",
+      "The Babylonians",
+      "The Phoenicians"
+    ],
+    "notesParChoix": null,
+    "explication": "The Pyramid of Khufu (Cheops), the largest of the three, is the only one of the Seven Wonders of the Ancient World still standing.\n\nSource: https://fr.wikipedia.org/wiki/Pyramides_de_Gizeh",
+    "astuce": null
+  },
+  {
+    "id": "c454896b-d46d-43f4-8685-253db17e55c6",
+    "statut": "traduite",
+    "enonce": "Which ancient civilization of Mesopotamia invented one of the very first known writing systems, cuneiform?",
+    "reponse": "The Sumerians",
+    "choix": [
+      "The Sumerians",
+      "The Babylonians",
+      "The Assyrians",
+      "The Persians"
+    ],
+    "notesParChoix": null,
+    "explication": "Developed around 3400 BC, this script of wedge-shaped marks incised in clay tablets was first used for accounting and administration, before expanding into literature with texts such as the Epic of Gilgamesh.\n\nSource: https://fr.wikipedia.org/wiki/Sum%C3%A9riens",
+    "astuce": "SUMerians: think SUM — their writing was first used to keep accounts."
+  },
+  {
+    "id": "c277caae-86f5-4018-bf65-1489d7f8005b",
+    "statut": "traduite",
+    "enonce": "Which ancient civilization is associated with the Code of Hammurabi, one of the oldest known law codes (around 1750 BC)?",
+    "reponse": "The Babylonians",
+    "choix": [
+      "The Babylonians",
+      "The Sumerians",
+      "The Assyrians",
+      "The Hittites"
+    ],
+    "notesParChoix": null,
+    "explication": "Engraved on a basalt stele now kept at the Louvre, this code sets out the principle of the law of retaliation (“an eye for an eye, a tooth for a tooth”).\n\nSource: https://fr.wikipedia.org/wiki/Code_de_Hammurabi",
+    "astuce": null
+  },
+  {
+    "id": "c705e9d3-c402-4795-a222-b7027f39c3d5",
+    "statut": "traduite",
+    "enonce": "Which pre-Columbian civilization built Machu Picchu, in Peru?",
+    "reponse": "The Incas",
+    "choix": [
+      "The Incas",
+      "The Aztecs",
+      "The Maya",
+      "The Olmecs"
+    ],
+    "notesParChoix": null,
+    "explication": "Built in the 15th century at an altitude of 2,438 meters, the city was gradually abandoned after the fall of the Inca Empire. Local people knew it, and visitors from Cusco had left their names there in 1902: the American Hiram Bingham, who explored it in 1911, above all made it known to the world.\n\nSource: https://fr.wikipedia.org/wiki/Machu_Picchu",
+    "astuce": null
+  },
+  {
+    "id": "3774ef05-9784-4406-b519-e22cc94a976f",
+    "statut": "traduite",
+    "enonce": "Which coalition inflicted a decisive defeat on Emperor Frederick Barbarossa at the Battle of Legnano, in 1176?",
+    "reponse": "The Lombard League",
+    "choix": [
+      "The Lombard League",
+      "The Hanseatic League",
+      "The Holy League",
+      "The Swiss Confederacy"
+    ],
+    "notesParChoix": {
+      "The Hanseatic League": "A network of merchant towns in Northern Europe, unrelated to Legnano.",
+      "The Holy League": "The name of several Catholic coalitions, from the late 15th century to the 18th, including the one that defeated the Ottomans at Lepanto in 1571.",
+      "The Swiss Confederacy": "An alliance of Swiss cantons, born in the late 13th century."
+    },
+    "explication": "On May 29, 1176, at Legnano, the infantry of the allied Lombard communes defeated Frederick Barbarossa's imperial army; the emperor would eventually recognize their right to govern themselves, at the Peace of Constance, in 1183.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Legnano",
+    "astuce": null
+  },
+  {
+    "id": "d9fe93ee-0677-4201-9451-d8286bdeaca4",
+    "statut": "traduite",
+    "enonce": "Which conference of February 1945, bringing together Roosevelt, Churchill and Stalin, was meant to settle the fate of postwar Europe?",
+    "reponse": "The Yalta Conference",
+    "choix": [
+      "The Yalta Conference",
+      "The Potsdam Conference",
+      "The Tehran Conference",
+      "The Munich Conference"
+    ],
+    "notesParChoix": null,
+    "explication": "Meeting at the Livadia Palace, in Crimea, the “Big Three” decided on the occupation of defeated Germany, with a zone for France, and promised free elections to liberated Europe. The “division of the world” attributed to Yalta is a myth: spheres of influence had been sketched out in Moscow as early as October 1944.\n\nSource: https://fr.wikipedia.org/wiki/Conf%C3%A9rence_de_Yalta",
+    "astuce": "Roosevelt died in April 1945: he saw Yalta in February, never Potsdam in July."
+  },
+  {
+    "id": "89efb94e-f71a-485b-aad7-b74f10ef3dc1",
+    "statut": "traduite",
+    "enonce": "Which dynasty ruled France from 1589 to 1792 and then from 1814 to 1830, with Henry IV as its first king?",
+    "reponse": "The Bourbons",
+    "choix": [
+      "The Bourbons",
+      "The Valois",
+      "The direct Capetians",
+      "The Orléans"
+    ],
+    "notesParChoix": {
+      "The Valois": "The dynasty before the Bourbons, from 1328 to 1589; Henry III was its last king.",
+      "The direct Capetians": "The line that ruled from 987 to 1328; the Bourbons descend from it through Robert of Clermont, son of Saint Louis.",
+      "The Orléans": "A cadet branch of the Bourbons, on the throne from 1830 to 1848 with Louis Philippe I."
+    },
+    "explication": "This dynasty ruled France for most of the Ancien Régime, producing major figures such as Louis XIV, before being overthrown by the Revolution and then briefly restored after Napoleon's fall.\n\nSource: https://fr.wikipedia.org/wiki/Maison_de_Bourbon",
+    "astuce": "BOURBON whiskey owes its name, by way of America, to Henry IV's dynasty."
+  },
+  {
+    "id": "e15045a4-4d18-443e-bf53-02f37b0ec853",
+    "statut": "traduite",
+    "enonce": "Which Chinese dynasty had Beijing's Forbidden City built, completed in 1420?",
+    "reponse": "The Ming dynasty",
+    "choix": [
+      "The Ming dynasty",
+      "The Han dynasty",
+      "The Tang dynasty",
+      "The Qing dynasty"
+    ],
+    "notesParChoix": {
+      "The Han dynasty": "Ended in 220, nearly twelve centuries before work began on the palace.",
+      "The Tang dynasty": "Ended in 907, five centuries before work began on the palace.",
+      "The Qing dynasty": "It moved in in 1644, more than two centuries after its completion: it occupied it, but did not build it."
+    },
+    "explication": "The Yongle Emperor, the third Ming ruler, had it built from 1406 to 1420; fourteen Ming emperors then ruled from it until 1644, before the Qing moved in in turn.\n\nSource: https://fr.wikipedia.org/wiki/Cit%C3%A9_interdite",
+    "astuce": null
+  },
+  {
+    "id": "39acafb0-bbad-4a82-b5fb-dfd66e153611",
+    "statut": "traduite",
+    "enonce": "Which Chinese dynasty built most of the Great Wall of China visible today?",
+    "reponse": "The Ming dynasty",
+    "choix": [
+      "The Ming dynasty",
+      "The Qin dynasty",
+      "The Han dynasty",
+      "The Tang dynasty"
+    ],
+    "notesParChoix": {
+      "The Qin dynasty": "Its founder, Qin Shi Huang, linked older walls in the 3rd century BC; almost nothing remains of that wall.",
+      "The Han dynasty": "Under Emperor Wu (2nd century BC), it extended the wall by nearly a thousand kilometers, into the Gobi Desert.",
+      "The Tang dynasty": "A dynasty from 618 to 907 that undertook no major work on the wall."
+    },
+    "explication": "Although the first walls date back to the 7th century BC and Qin Shi Huang linked them in the 3rd century BC, the brick-and-stone structure visible today mostly dates from the Ming dynasty (1368–1644), which greatly strengthened it.\n\nSource: https://fr.wikipedia.org/wiki/Grande_Muraille_de_Chine",
+    "astuce": null
+  },
+  {
+    "id": "92192353-8b0e-4d86-a7b0-22627af12249",
+    "statut": "traduite",
+    "enonce": "Which military expedition of 1812 ended in disaster for Napoleon's Grande Armée, marking the start of his decline?",
+    "reponse": "The Russian campaign",
+    "choix": [
+      "The Russian campaign",
+      "The Egyptian campaign",
+      "The Spanish campaign",
+      "The Italian campaign"
+    ],
+    "notesParChoix": {
+      "The Egyptian campaign": "Led by Bonaparte and then his successors from 1798 to 1801, under the Republic, long before 1812.",
+      "The Spanish campaign": "The war in Spain lasted from 1808 to 1814: a long war of occupation, not the 1812 expedition.",
+      "The Italian campaign": "The first Italian campaign, in 1796–1797, made the young General Bonaparte famous, long before the Empire."
+    },
+    "explication": "Of some 600,000 men committed, only a fraction came back: the Grande Armée was decimated by fighting, disease and hunger from the advance onward, then by the cold of the retreat from Moscow.\n\nSource: https://fr.wikipedia.org/wiki/Campagne_de_Russie_(1812)",
+    "astuce": "1812, like the 1812 Overture by Russia's Tchaikovsky, marking Napoleon's retreat from RUSSIA."
+  },
+  {
+    "id": "6245eb23-cd95-4642-ac27-e0f1d9b47e68",
+    "statut": "traduite",
+    "enonce": "Which scientific and military expedition, led by Napoleon Bonaparte in 1798, led to the rediscovery of the Rosetta Stone?",
+    "reponse": "The Egyptian campaign",
+    "choix": [
+      "The Egyptian campaign",
+      "The Italian campaign",
+      "The Russian campaign",
+      "The Spanish campaign"
+    ],
+    "notesParChoix": {
+      "The Italian campaign": "The one of 1796–1797, which made Bonaparte famous two years before Egypt: there is nothing Italian about the Rosetta Stone.",
+      "The Russian campaign": "The one of 1812, under the Empire, which ended with the Grande Armée's retreat: fourteen years after the Egyptian expedition.",
+      "The Spanish campaign": "Napoleon led it in person at the end of 1808, during the Spanish War of Independence: ten years after Egypt."
+    },
+    "explication": "Found in July 1799 in the walls of a fort at Rosetta (Rashid), in the Nile Delta, where it had been reused, this stone bears the same text in hieroglyphs, in Demotic and in Ancient Greek. It enabled Jean-François Champollion to decipher Egyptian hieroglyphs in 1822, paving the way for modern Egyptology.\n\nSource: https://fr.wikipedia.org/wiki/Pierre_de_Rosette",
+    "astuce": null
+  },
+  {
+    "id": "f7bee4cf-5002-4f32-aa95-1a60613a5f72",
+    "statut": "traduite",
+    "enonce": "Which family of Italian bankers dominated the political, economic and cultural life of Florence during the Renaissance?",
+    "reponse": "The Medici",
+    "choix": [
+      "The Medici",
+      "The Borgia",
+      "The Sforza",
+      "The Visconti"
+    ],
+    "notesParChoix": null,
+    "explication": "Patrons of Michelangelo, Botticelli and Leonardo da Vinci, they also gave the Church three popes, including Leo X and Clement VII.\n\nSource: https://fr.wikipedia.org/wiki/Maison_de_M%C3%A9dicis",
+    "astuce": null
+  },
+  {
+    "id": "6779c1c1-4a32-4874-b412-0136339c5c67",
+    "statut": "traduite",
+    "enonce": "Which Italian family gave France two queens, Catherine and Marie, who both governed the kingdom as regents?",
+    "reponse": "The Medici",
+    "choix": [
+      "The Medici",
+      "The Borgia",
+      "The Sforza",
+      "The Este"
+    ],
+    "notesParChoix": {
+      "The Borgia": "A family of Valencian origin that gave two popes during the Renaissance, but no queen of France.",
+      "The Sforza": "Dukes of Milan from 1450 to 1535: they gave a queen to Poland, not to France.",
+      "The Este": "Lords of Ferrara from 1208 to 1598, with no queen of France."
+    },
+    "explication": "The family also gave the Church three popes. Its name, Medici, is said to come from an ancestor who was a physician, according to Cosimo the Elder.\n\nSource: https://fr.wikipedia.org/wiki/Maison_de_M%C3%A9dicis",
+    "astuce": null
+  },
+  {
+    "id": "f2d8c665-45e8-4193-b7d7-a7413022c0b0",
+    "statut": "traduite",
+    "enonce": "Which war pitted Athens and Sparta, along with their respective allies, against each other from 431 to 404 BC?",
+    "reponse": "The Peloponnesian War",
+    "choix": [
+      "The Peloponnesian War",
+      "The Greco-Persian Wars",
+      "The Corinthian War",
+      "The Lamian War"
+    ],
+    "notesParChoix": null,
+    "explication": "This conflict of about twenty-seven years ended in the defeat of Athens and the end of its golden age, leaving a lasting mark on the balance among the Greek city-states.\n\nSource: https://fr.wikipedia.org/wiki/Guerre_du_Péloponnèse",
+    "astuce": "Sparta lies in the PELOPONNESE: the Greeks spoke of the “war of the Peloponnesians.”"
+  },
+  {
+    "id": "36e9874f-2f2d-4f70-ba42-bed2ca5ad2a4",
+    "statut": "traduite",
+    "enonce": "Which war pitted France against England, with interruptions, from 1337 to 1453?",
+    "reponse": "The Hundred Years' War",
+    "choix": [
+      "The Hundred Years' War",
+      "The French Wars of Religion",
+      "The War of the Spanish Succession",
+      "The Thirty Years' War"
+    ],
+    "notesParChoix": {
+      "The French Wars of Religion": "Eight civil wars between French Catholics and Protestants, from 1562 to 1598, more than a century after the end of the Hundred Years' War.",
+      "The War of the Spanish Succession": "A European war for the throne of Spain, from 1701 to 1714: Louis XIV's last great war.",
+      "The Thirty Years' War": "A European conflict from 1618 to 1648, sparked by the Bohemian revolt: it really did last thirty years."
+    },
+    "explication": "This conflict, marked by the intervention of Joan of Arc, who helped bring about a French military revival, ultimately ended in victory for France and the almost complete expulsion of the English from French territory.\n\nSource: https://fr.wikipedia.org/wiki/Guerre_de_Cent_Ans",
+    "astuce": "The Hundred Years' War lasted 116 years, more than its name; the Thirty Years' War kept its word."
+  },
+  {
+    "id": "88e380ad-bee6-44fb-9200-ef034218e736",
+    "statut": "a-adapter",
+    "raison": "Nom français différent de l'anglais : « guerre de Sécession » se dit American Civil War, l'énoncé français (« guerre civile ») donnait la réponse anglaise et l'astuce bâtie sur « Sécession » ne l'accroche plus ; astuce à réécrire.",
+    "enonce": "Which American war (1861–1865) pitted the Northern states against the Southern states, notably over the question of slavery?",
+    "reponse": "The American Civil War",
+    "choix": [
+      "The American Civil War",
+      "The American Revolutionary War",
+      "The Spanish–American War",
+      "The War of 1812"
+    ],
+    "notesParChoix": {
+      "The American Revolutionary War": "A war from 1775 to 1783 between the Thirteen Colonies and Great Britain.",
+      "The Spanish–American War": "A conflict in 1898 between the United States and Spain.",
+      "The War of 1812": "A war from 1812 to 1815 between the United States and the United Kingdom."
+    },
+    "explication": "This conflict, the deadliest in the history of the United States, ended with the victory of the North and the abolition of slavery throughout the country.\n\nSource: https://fr.wikipedia.org/wiki/Guerre_de_S%C3%A9cession",
+    "astuce": "SECESSION, Latin secessio, “withdrawal”: the war born of the South's withdrawal from the Union."
+  },
+  {
+    "id": "7a25b818-5021-4983-b3dc-301d6c8cde3c",
+    "statut": "traduite",
+    "enonce": "Which American activist created the transgender pride flag in 1999, with its light blue, pink and white stripes?",
+    "reponse": "Monica Helms",
+    "choix": [
+      "Monica Helms",
+      "Christine Jorgensen",
+      "Sylvia Rivera",
+      "Janet Mock"
+    ],
+    "notesParChoix": {
+      "Christine Jorgensen": "Christine Jorgensen, made famous in 1952 by her surgery in Denmark, died in 1989, ten years before this flag.",
+      "Sylvia Rivera": "Sylvia Rivera is known for founding the mutual-aid group STAR in New York in 1970, with Marsha P. Johnson.",
+      "Janet Mock": "Janet Mock, born in 1983, is known for her memoir Redefining Realness (2014) and for the series Pose."
+    },
+    "explication": "The stripes run light blue, pink, white, pink, light blue: the flag looks the same upside down, a way of saying there is no wrong way to find one's path. The white, in the center, represents gender-neutral people among others. Monica Helms donated the original to the Smithsonian's National Museum of American History on August 19, 2014.\n\nSources: https://fr.wikipedia.org/wiki/Monica_Helms ; https://roughdraftatlanta.com/2014/08/19/atlanta-transgender-activist-donates-flag-smithsonian/",
+    "astuce": "HELMS: a “helm” steers a ship — and Monica Helms served on two submarines."
+  },
+  {
+    "id": "619274d7-85dd-4191-a59e-a3e21dfbfa43",
+    "statut": "traduite",
+    "enonce": "Which New York activist, who took part in the Stonewall riots, founded STAR with Sylvia Rivera in 1970 to help homeless trans youth?",
+    "reponse": "Marsha P. Johnson",
+    "choix": [
+      "Marsha P. Johnson",
+      "Stormé DeLarverie",
+      "Miss Major Griffin-Gracy",
+      "Christine Jorgensen"
+    ],
+    "notesParChoix": {
+      "Stormé DeLarverie": "For many witnesses, Stormé DeLarverie's scuffle with the police was the spark of Stonewall, but STAR did not grow out of it.",
+      "Miss Major Griffin-Gracy": "Miss Major Griffin-Gracy, another Stonewall veteran, later led a justice organization for trans people in California, the TGIJP.",
+      "Christine Jorgensen": "Christine Jorgensen made headlines across the United States in 1952 with her transition, with surgery in Denmark, long before Stonewall."
+    },
+    "explication": "From November 1970 to July 1971, STAR ran a “STAR House” in a run-down building in the East Village to shelter these young people. Since August 24, 2020, the day that would have been Marsha P. Johnson's 75th birthday, a state park in Brooklyn has borne the name of Marsha P. Johnson: the first in New York State to honor an LGBT person.\n\nSources: https://fr.wikipedia.org/wiki/Marsha_P._Johnson ; https://www.nyclgbtsites.org/site/marsha-p-johnson-state-park/",
+    "astuce": "The “P.” in Marsha P. JOHNSON? “Pay it no mind.”"
+  },
+  {
+    "id": "cdd7207a-5c8b-4f9e-a74c-c6e55e2e2a84",
+    "statut": "traduite",
+    "enonce": "Which international organization was founded in 1945, in the aftermath of World War II, to maintain world peace?",
+    "reponse": "The United Nations",
+    "choix": [
+      "The United Nations",
+      "The League of Nations",
+      "NATO",
+      "The European Union"
+    ],
+    "notesParChoix": null,
+    "explication": "It succeeded the League of Nations, created after World War I but unable to prevent the Second — the UN now has 193 member states and is headquartered in New York.\n\nSource: https://fr.wikipedia.org/wiki/Organisation_des_Nations_unies",
+    "astuce": "Before the UN, the “United Nations” were the Allies of 1942, united against the Axis."
+  },
+  {
+    "id": "6520ffbb-1d89-47c8-b1f3-4346a42de453",
+    "statut": "traduite",
+    "enonce": "Which especially deadly flu pandemic swept the world at the end of World War I, in 1918–1919?",
+    "reponse": "The Spanish flu",
+    "choix": [
+      "The Spanish flu",
+      "The Asian flu",
+      "The Russian flu",
+      "The Hong Kong flu"
+    ],
+    "notesParChoix": {
+      "The Asian flu": "A pandemic of 1956–1958, caused by the H2N2 virus; the name was also used for the one of 1889–1890.",
+      "The Russian flu": "A pandemic of 1889–1890, about a million deaths; the name also refers to an epidemic of 1977.",
+      "The Hong Kong flu": "A pandemic of 1968–1970, caused by the H3N2 virus."
+    },
+    "explication": "Despite its name, it probably did not originate in Spain — that country, neutral during the war, was simply one of the few not to censor health news about the epidemic.\n\nSource: https://fr.wikipedia.org/wiki/Grippe_espagnole",
+    "astuce": null
+  },
+  {
+    "id": "f1c4c280-d386-467b-9269-92fc8e18ff35",
+    "statut": "traduite",
+    "enonce": "Which British queen reigned for more than 63 years in the 19th century, giving her name to an entire era?",
+    "reponse": "Victoria",
+    "choix": [
+      "Victoria",
+      "Elizabeth I",
+      "Anne",
+      "Mary I"
+    ],
+    "notesParChoix": null,
+    "explication": "Her reign (1837–1901) coincided with the industrial and colonial peak of the British Empire; by 1896, it had surpassed that of her grandfather George III, until then the longest in British history.\n\nSource: https://fr.wikipedia.org/wiki/Victoria_(reine_du_Royaume-Uni)",
+    "astuce": null
+  },
+  {
+    "id": "5988fa9d-ce7e-4500-99d9-2bf888b67ca6",
+    "statut": "traduite",
+    "enonce": "Which queen of Egypt, the last before the Roman annexation, allied herself first with Julius Caesar and then with Mark Antony?",
+    "reponse": "Cleopatra VII",
+    "choix": [
+      "Cleopatra VII",
+      "Nefertiti",
+      "Hatshepsut",
+      "Arsinoe II"
+    ],
+    "notesParChoix": {
+      "Nefertiti": "Great Royal Wife of Akhenaten, in the 14th century BC, more than a thousand years before Caesar.",
+      "Hatshepsut": "A queen who became pharaoh in the 18th Dynasty, around 1479 BC, fourteen centuries before Caesar.",
+      "Arsinoe II": "Also a Ptolemaic queen, but of the 3rd century BC, sister and wife of Ptolemy II."
+    },
+    "explication": "The last ruler of the Ptolemaic dynasty, she died in 30 BC: her death marked the end of ancient Egypt's independence, now annexed as a Roman province.\n\nSource: https://fr.wikipedia.org/wiki/Cl%C3%A9op%C3%A2tre_VII",
+    "astuce": null
+  },
+  {
+    "id": "7e24ade3-db93-40df-b479-d3b421386c27",
+    "statut": "traduite",
+    "enonce": "Which queen of France was guillotined in October 1793, during the French Revolution?",
+    "reponse": "Marie Antoinette",
+    "choix": [
+      "Marie Antoinette",
+      "Marie Leszczyńska",
+      "Marie de' Medici",
+      "Anne of Austria"
+    ],
+    "notesParChoix": {
+      "Marie Leszczyńska": "Wife of Louis XV, queen of France from 1725 until her death, at Versailles, in 1768.",
+      "Marie de' Medici": "Wife of Henry IV and regent for Louis XIII, she died in Cologne in 1642.",
+      "Anne of Austria": "Wife of Louis XIII and mother of Louis XIV, she died in 1666, long before the Revolution."
+    },
+    "explication": "Nine months after Louis XVI, executed on January 21, 1793, she was convicted of high treason by the Revolutionary Tribunal, then guillotined on October 16 on the Place de la Révolution, today's Place de la Concorde.\n\nSource: https://fr.wikipedia.org/wiki/Marie-Antoinette_d%27Autriche",
+    "astuce": null
+  }
+]

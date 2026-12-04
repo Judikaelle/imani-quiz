@@ -1,0 +1,903 @@
+[
+  {
+    "id": "81a9dde5-190b-4cdc-90dc-b7439ed51f13",
+    "statut": "traduite",
+    "enonce": "What is the editing technique that alternates shots of two characters facing each other, typically during a dialogue?",
+    "reponse": "Shot/reverse shot",
+    "choix": [
+      "Shot/reverse shot",
+      "The long take",
+      "The axial cut",
+      "Parallel editing"
+    ],
+    "notesParChoix": {
+      "The long take": "A single take with no cut: the opposite of alternating edited shots.",
+      "The axial cut": "Two shots along the same axis, the second one tighter: moving closer to the same subject without turning to the other.",
+      "Parallel editing": "It brings together shots from different places or eras, not two characters facing each other in the same scene."
+    },
+    "explication": "This highly codified technique generally follows the 180-degree rule so as not to disorient the viewer.\n\nSource: https://fr.wikipedia.org/wiki/Champ-contrechamp",
+    "astuce": null
+  },
+  {
+    "id": "94b4c1a2-59b9-4fe0-90d0-9706437b414e",
+    "statut": "traduite",
+    "enonce": "What is the digital technique that records the movements of an actor covered in markers to animate a computer-generated character, used for example to create Gollum in The Lord of the Rings?",
+    "reponse": "Motion capture",
+    "choix": [
+      "Motion capture",
+      "Rotoscoping",
+      "Animatronics",
+      "Compositing"
+    ],
+    "notesParChoix": {
+      "Rotoscoping": "An older technique that consists of redrawing an already-shot film frame by frame.",
+      "Animatronics": "The use of mechanically animated puppets or robots to create physical creatures.",
+      "Compositing": "Overlaying an image on a different background, notably with a green screen."
+    },
+    "explication": "Motion capture records the movements of an actor fitted with sensors and transfers them onto a digital character, a technique used notably for Gollum, played by Andy Serkis.\n\nSource: https://fr.wikipedia.org/wiki/Capture_de_mouvement",
+    "astuce": null
+  },
+  {
+    "id": "d982b217-2399-4e66-9ef3-6406f0d303e4",
+    "statut": "traduite",
+    "enonce": "What is the transition that gradually overlays the end of one shot onto the start of the next, often used to suggest the passing of time?",
+    "reponse": "The dissolve",
+    "choix": [
+      "The dissolve",
+      "The cut",
+      "The axial cut",
+      "The split screen"
+    ],
+    "notesParChoix": {
+      "The cut": "A clean, instantaneous break between two shots, with no gradual transition.",
+      "The axial cut": "Two shots of the same subject joined with different framings, with no dissolve.",
+      "The split screen": "Dividing the screen into several areas showing simultaneous images."
+    },
+    "explication": "An old convention has it mark a fairly short ellipsis, while the fade to black signals a longer period. It can also link two characters, one face replacing another.\n\nSource: https://fr.wikipedia.org/wiki/Fondu",
+    "astuce": null
+  },
+  {
+    "id": "67b4c5e3-1cd3-44d0-b1d5-2772dd8a1656",
+    "statut": "traduite",
+    "enonce": "What is the ranking of films by the revenue they bring in at movie theaters called?",
+    "reponse": "The box office",
+    "choix": [
+      "The box office",
+      "The ratings",
+      "The charts",
+      "The rankings"
+    ],
+    "notesParChoix": {
+      "The ratings": "A rating is an evaluation or a score: a grade, not a revenue total.",
+      "The charts": "The “charts” are music rankings, based on record sales and radio airplay.",
+      "The rankings": "A ranking in the general sense: the word doesn't refer to theater revenue."
+    },
+    "explication": "It can be counted in revenue or in admissions: France mostly follows admissions; the United States, dollars, which favors recent films because of inflation.\n\nSource: https://fr.wikipedia.org/wiki/Box-office",
+    "astuce": "The BOX office is the ticket booth where tickets are bought: hence the ranking of receipts."
+  },
+  {
+    "id": "1663d0ba-a51f-485d-b250-74a96b5f6142",
+    "statut": "traduite",
+    "enonce": "What is the short promotional montage released before a film comes out to give the public a preview of it?",
+    "reponse": "The trailer",
+    "choix": [
+      "The trailer",
+      "The premiere",
+      "The pitch",
+      "The making-of"
+    ],
+    "notesParChoix": {
+      "The premiere": "A screening of the film itself before its official theatrical release: it isn't a montage.",
+      "The pitch": "A summary of the story in one sentence or a short paragraph, with no images.",
+      "The making-of": "A documentary about the shooting or production of the film, not a preview of its story."
+    },
+    "explication": "A trailer assembles shots chosen from the film it announces; a teaser, shorter, sometimes precedes it by a few weeks or a few months.\n\nSource: https://fr.wikipedia.org/wiki/Bande-annonce",
+    "astuce": null
+  },
+  {
+    "id": "2a9abfad-224b-499b-aa90-93e82d4c75ef",
+    "statut": "traduite",
+    "enonce": "What is the very-high-resolution film projection format offering a giant screen and a particularly immersive image?",
+    "reponse": "IMAX",
+    "choix": [
+      "IMAX",
+      "4DX",
+      "Dolby Cinema",
+      "Cinerama"
+    ],
+    "notesParChoix": null,
+    "explication": "The name is a coined word: its Canadian founders flipped the English “maximum image” around to get IMAX.\n\nSource: https://en.wikipedia.org/wiki/IMAX",
+    "astuce": "There's MAX in IMAX: the MAXimum image, on a giant screen."
+  },
+  {
+    "id": "3471ec91-8019-4b92-8ab6-07393644ded6",
+    "statut": "traduite",
+    "enonce": "What is the process of replacing a film's original dialogue with a new version recorded in another language?",
+    "reponse": "Dubbing",
+    "choix": [
+      "Dubbing",
+      "Subtitling",
+      "Partial post-synchronization",
+      "Dialogue adaptation"
+    ],
+    "notesParChoix": {
+      "Subtitling": "It keeps the original voices and translates the dialogue in writing, on screen.",
+      "Partial post-synchronization": "Post-synchronization re-records lines in the studio in the language of the shoot, usually by the same actor: nothing is translated.",
+      "Dialogue adaptation": "The writing of the translated dialogue, entrusted to the adapter: a step in dubbing, not the process itself."
+    },
+    "explication": "France is one of the countries where this practice remains most widespread for foreign films, unlike other European countries that favor subtitling.\n\nSource: https://fr.wikipedia.org/wiki/Doublage",
+    "astuce": null
+  },
+  {
+    "id": "9fa42288-a642-4f9c-8c9f-e802abc5e299",
+    "statut": "traduite",
+    "enonce": "What is the color film process, developed between the 1910s and the 1930s, that enabled cinema's gradual transition from black and white to color?",
+    "reponse": "Technicolor",
+    "choix": [
+      "Technicolor",
+      "CinemaScope",
+      "Panavision",
+      "Kinemacolor"
+    ],
+    "notesParChoix": {
+      "CinemaScope": "An anamorphic widescreen process, introduced in 1953 with The Robe: it concerns the format, not color.",
+      "Panavision": "An American lens and camera company, founded in 1953, known for its anamorphic optics.",
+      "Kinemacolor": "A British color process by George Albert Smith and Charles Urban, developed in 1906; its company went bankrupt in 1914."
+    },
+    "explication": "The Wizard of Oz (1939) remains its most famous showcase: Kansas is filmed in sepia, the land of Oz in Technicolor.\n\nSource: https://fr.wikipedia.org/wiki/Le_Magicien_d%27Oz_(film,_1939)",
+    "astuce": null
+  },
+  {
+    "id": "65a65758-2e7e-451c-91df-2fbf73f937b2",
+    "statut": "traduite",
+    "enonce": "What is the widescreen projection process developed by 20th Century Fox in the 1950s and launched with The Robe (1953)?",
+    "reponse": "CinemaScope",
+    "choix": [
+      "CinemaScope",
+      "Technicolor",
+      "IMAX",
+      "Cinerama"
+    ],
+    "notesParChoix": {
+      "Technicolor": "A color process, not a widescreen format.",
+      "IMAX": "A later Canadian format, introduced at the Osaka World Expo in 1970.",
+      "Cinerama": "A competitor of CinemaScope that used three projectors at once."
+    },
+    "explication": "CinemaScope, launched by 20th Century Fox, premiered with The Robe in 1953 to offer a much wider image than before, in the face of competition from television.\n\nSource: https://fr.wikipedia.org/wiki/CinemaScope",
+    "astuce": null
+  },
+  {
+    "id": "66ca97c1-6e60-4183-ae6f-44b403ee9baf",
+    "statut": "traduite",
+    "enonce": "What is a film about the life, real or fictionalized, of a historical or famous figure called, like Bohemian Rhapsody about Freddie Mercury?",
+    "reponse": "The biopic",
+    "choix": [
+      "The biopic",
+      "The docudrama",
+      "The mockumentary",
+      "The historical epic"
+    ],
+    "notesParChoix": {
+      "The docudrama": "A dramatized reconstruction of real events, not necessarily centered on a single person.",
+      "The mockumentary": "A fake documentary, often a parody: fiction that borrows the form of a documentary, not the story of a life.",
+      "The historical epic": "A large-scale story about a historical period, without focusing on one particular individual."
+    },
+    "explication": "The biopic (short for “biographical picture”) retraces the life of a real person, with varying degrees of historical accuracy.\n\nSource: https://fr.wikipedia.org/wiki/Film_biographique",
+    "astuce": null
+  },
+  {
+    "id": "4009eab5-4653-42ec-bbec-f3673ea45f5c",
+    "statut": "traduite",
+    "enonce": "What is a fiction film that adopts the formal codes of documentary, often for comic effect, like This Is Spinal Tap (1984), called?",
+    "reponse": "The mockumentary",
+    "choix": [
+      "The mockumentary",
+      "Found footage",
+      "The biopic",
+      "Docufiction"
+    ],
+    "notesParChoix": {
+      "Found footage": "A genre presenting supposedly “found” images, filmed by the characters themselves, often in horror.",
+      "The biopic": "A film about the life of a real person, the opposite of pure fiction.",
+      "Docufiction": "A blend of real documentary elements and fictional scenes, distinct from the all-out parody of the mockumentary."
+    },
+    "explication": "The mockumentary, or parody documentary, imitates the visual codes of documentary (interviews, handheld camera) to tell a fictional, often satirical story, like the classic This Is Spinal Tap (1984).\n\nSource: https://fr.wikipedia.org/wiki/Documentaire_parodique",
+    "astuce": "To MOCK is to imitate in jest: the mockumentary mocks the documentary."
+  },
+  {
+    "id": "52a8a368-3909-4b11-ba75-35e47cbd5f17",
+    "statut": "traduite",
+    "enonce": "What is a film that expands the universe of an existing work through a secondary character or plotline called, like Hobbs & Shaw (2019) in relation to the Fast & Furious saga?",
+    "reponse": "The spin-off",
+    "choix": [
+      "The spin-off",
+      "The reboot",
+      "The prequel",
+      "The remake"
+    ],
+    "notesParChoix": {
+      "The reboot": "A complete restart of a franchise with a new continuity, not an offshoot of the existing universe.",
+      "The prequel": "A story set chronologically before the original work, in the same continuity.",
+      "The remake": "A new version of an existing film, broadly retelling the same story."
+    },
+    "explication": "A spin-off is literally a by-product: the work takes an element of a hit, often a secondary character, and builds a story of its own around it. Hobbs & Shaw thus follows two characters from Fast & Furious, Luke Hobbs and Deckard Shaw.\n\nSource: https://fr.wikipedia.org/wiki/Série_dérivée",
+    "astuce": null
+  },
+  {
+    "id": "57b5aa17-3fbf-4c87-af6d-72efff720f2f",
+    "statut": "traduite",
+    "enonce": "What is the American film genre, which emerged in the 1940s–1950s, characterized by a dark urban atmosphere, high-contrast lighting, and pessimistic crime plots?",
+    "reponse": "Film noir",
+    "choix": [
+      "Film noir",
+      "The thriller",
+      "Neo-noir",
+      "The crime film"
+    ],
+    "notesParChoix": {
+      "The thriller": "A much broader suspense genre, limited neither to the 1940s–1950s nor to the dark aesthetic of film noir.",
+      "Neo-noir": "The heir to film noir, which emerged after its classic period, from the 1970s on.",
+      "The crime film": "A catch-all term for any crime story, with no particular era or style."
+    },
+    "explication": "The term was applied to these films in 1946 by the French critic Nino Frank, who at the Liberation was discovering American films that had gone unreleased in France during the Occupation.\n\nSource: https://fr.wikipedia.org/wiki/Film_noir",
+    "astuce": "NEO- means “new”: neo-noir came later; the 1940s–1950s original is FILM NOIR."
+  },
+  {
+    "id": "545358b2-40e2-4f76-b497-1b57faed8d95",
+    "statut": "traduite",
+    "enonce": "What is the film genre centered on a road trip, often a coming-of-age journey, of which Easy Rider (1969) is a founding example?",
+    "reponse": "The road movie",
+    "choix": [
+      "The road movie",
+      "The buddy movie",
+      "The teen movie",
+      "The survival film"
+    ],
+    "notesParChoix": {
+      "The buddy movie": "A genre centered on the relationship between two close characters, not necessarily on a journey.",
+      "The teen movie": "A genre centered on teenage characters, with no necessary link to a journey.",
+      "The survival film": "A genre centered on characters surviving a danger, not a road trip."
+    },
+    "explication": "The road movie features a journey, often by car, as the narrative engine and the pretext for a quest of self-discovery; Easy Rider (1969), with Peter Fonda and Dennis Hopper, is a founding milestone: two bikers leave Los Angeles for Mardi Gras in New Orleans.\n\nSource: https://fr.wikipedia.org/wiki/Road_movie",
+    "astuce": null
+  },
+  {
+    "id": "0b78475c-f70e-4d17-bf6b-a6594c2cfa1c",
+    "statut": "traduite",
+    "enonce": "What is the film genre centered on the often comic bond between two main characters who start out as complete opposites, as in Lethal Weapon?",
+    "reponse": "The buddy movie",
+    "choix": [
+      "The buddy movie",
+      "The road movie",
+      "The ensemble film",
+      "The slasher"
+    ],
+    "notesParChoix": {
+      "The road movie": "A genre centered on a road trip, without necessarily featuring a close-knit duo.",
+      "The ensemble film": "A genre following the intersecting fates of many characters, not a central duo.",
+      "The slasher": "A horror subgenre in which a serial killer stalks victims."
+    },
+    "explication": "The buddy movie rests on the comic or dramatic dynamic of a duo who start out as complete opposites, popularized notably by films like Lethal Weapon (1987).\n\nSource: https://fr.wikipedia.org/wiki/Buddy_movie",
+    "astuce": "A BUDDY is a pal: the buddy movie forces two opposites to become pals."
+  },
+  {
+    "id": "0b8fc6c1-0e2b-4d19-b06e-bc74ed8e8754",
+    "statut": "traduite",
+    "enonce": "What is the film genre, often horror, presented as made of “found” images shot first-person by the characters themselves, popularized by The Blair Witch Project (1999)?",
+    "reponse": "Found footage",
+    "choix": [
+      "Found footage",
+      "The mockumentary",
+      "Found art",
+      "Docufiction"
+    ],
+    "notesParChoix": null,
+    "explication": "This approach makes it possible to shoot on a very small budget while heightening the sense of realism and immersion.\n\nSource: https://fr.wikipedia.org/wiki/Found_footage",
+    "astuce": "Blair Witch's tapes were supposedly FOUND after the three young filmmakers vanished."
+  },
+  {
+    "id": "3b598408-0b89-4776-b85b-ae10152c006d",
+    "statut": "traduite",
+    "enonce": "What is the narrative device that interrupts the present story to show an earlier event?",
+    "reponse": "The flashback",
+    "choix": [
+      "The flashback",
+      "The flash-forward",
+      "The ellipsis",
+      "Parallel editing"
+    ],
+    "notesParChoix": {
+      "The flash-forward": "The opposite device, which shows an event in the future relative to the story's present.",
+      "The ellipsis": "A jump in time that skips over part of the story without going back: chronological order is respected.",
+      "Parallel editing": "Bringing together, for their meaning, sequences that differ in place or era, not going back in time within a story; simultaneous actions fall under cross-cutting."
+    },
+    "explication": "The flashback (or analepsis) interrupts the story's chronology to return to a past event, often used to shed light on a character's psychology or on a plot.\n\nSource: https://fr.wikipedia.org/wiki/Flashback",
+    "astuce": "A flashBACK goes BACK in time; a flash-forward jumps ahead."
+  },
+  {
+    "id": "3238c80b-be93-42b2-97b0-1109bde476f6",
+    "statut": "traduite",
+    "enonce": "What is a narrator's or character's voice heard on the soundtrack without its source being visible on screen called?",
+    "reponse": "Voice-over",
+    "choix": [
+      "Voice-over",
+      "Dubbing",
+      "Audio commentary",
+      "On-screen voice"
+    ],
+    "notesParChoix": {
+      "Dubbing": "Replacing the original voices with others, most often in another language: it says nothing about who is on screen.",
+      "Audio commentary": "An extra soundtrack added to a video release, outside the film itself.",
+      "On-screen voice": "Its opposite: the voice of a character seen speaking on screen."
+    },
+    "explication": "A voice-over is a voice heard on the soundtrack without its source (narrator or character) being visible in the image, a narrative device common from film noir to contemporary cinema.\n\nSource: https://fr.wikipedia.org/wiki/Voix_off",
+    "astuce": "A voice-OVER is laid OVER the picture: it's heard, but nobody on screen is speaking."
+  },
+  {
+    "id": "471b4cd1-95db-4b39-848c-d447bdbbc05a",
+    "statut": "traduite",
+    "enonce": "In film, what is a camera movement in which the camera physically moves (on a dolly, a track, or a crane) rather than simply pivoting in place?",
+    "reponse": "The tracking shot",
+    "choix": [
+      "The tracking shot",
+      "The zoom",
+      "The pan",
+      "The static shot"
+    ],
+    "notesParChoix": {
+      "The zoom": "A move closer or farther away obtained through the lens's focal length, without moving the camera.",
+      "The pan": "A rotation of the camera on its axis, with no physical movement.",
+      "The static shot": "A shot filmed without any camera movement."
+    },
+    "explication": "A tracking shot is a camera movement obtained by physically moving the camera, unlike the zoom (which plays on focal length) or the pan (a simple rotation on a tripod).\n\nSource: https://fr.wikipedia.org/wiki/Travelling",
+    "astuce": "A TRACKING shot runs on tracks: the camera rides its rails or its dolly."
+  },
+  {
+    "id": "6e0bed8c-594a-4b8d-be75-a185bdf3fcb6",
+    "statut": "traduite",
+    "enonce": "In film, what is an entire scene filmed in a single shot, without any cut, called?",
+    "reponse": "The long take",
+    "choix": [
+      "The long take",
+      "Shot/reverse shot",
+      "The tracking shot",
+      "The wide shot"
+    ],
+    "notesParChoix": {
+      "Shot/reverse shot": "The scene is filmed from one angle and then from the opposite angle, and the editing alternates the two: the very opposite of a single shot.",
+      "The tracking shot": "A movement of the camera during the take; a long take often includes some, but the term says nothing about the absence of cuts.",
+      "The wide shot": "A framing scale, showing part of the set and a group of characters: it says nothing about duration."
+    },
+    "explication": "Sam Mendes's 1917 (2019) joins long takes with hidden cuts to create the illusion of one continuous shot.\n\nSource: https://fr.wikipedia.org/wiki/1917_(film)",
+    "astuce": null
+  },
+  {
+    "id": "73aec06a-d162-416e-a572-50d865153f61",
+    "statut": "traduite",
+    "enonce": "In the vocabulary popularized by Alfred Hitchcock, what is the element or object whose nature hardly matters but which serves as a pretext to set the plot in motion?",
+    "reponse": "The MacGuffin",
+    "choix": [
+      "The MacGuffin",
+      "The deus ex machina",
+      "The twist",
+      "The red herring"
+    ],
+    "notesParChoix": {
+      "The deus ex machina": "A narrative device in which an outside, improbable solution suddenly resolves the plot.",
+      "The twist": "An unexpected reversal in a story, not a triggering object.",
+      "The red herring": "A false lead meant to mislead the viewer, a related but distinct notion."
+    },
+    "explication": "The word may come from the screenwriter Angus MacPhail, a friend of Hitchcock's. The best MacGuffin, according to Hitchcock himself: the “government secrets” of North by Northwest, which don't even exist as documents.\n\nSource: https://fr.wikipedia.org/wiki/MacGuffin",
+    "astuce": "Per Hitchcock, the MacGuffin traps lions in the Highlands: there are none, and it doesn't matter."
+  },
+  {
+    "id": "201c5fae-6c2f-4b94-aae8-94e6db72ea00",
+    "statut": "traduite",
+    "enonce": "What is the annual ceremony held by the Academy of Motion Picture Arts and Sciences to honor the year's best films in Hollywood?",
+    "reponse": "The Oscars",
+    "choix": [
+      "The Oscars",
+      "The Golden Globes",
+      "The BAFTAs",
+      "The Césars"
+    ],
+    "notesParChoix": null,
+    "explication": "Officially, the Oscars are called the Academy Awards. The first ceremony was held in 1929 and lasted only about fifteen minutes.\n\nSource: https://fr.wikipedia.org/wiki/1re_cérémonie_des_Oscars",
+    "astuce": null
+  },
+  {
+    "id": "ec25dbd7-2315-47eb-bcb5-c1a80d2f72d6",
+    "statut": "traduite",
+    "enonce": "What is the nickname for westerns produced in Europe, mainly in Italy, in the 1960s–1970s?",
+    "reponse": "The spaghetti western",
+    "choix": [
+      "The spaghetti western",
+      "The twilight western",
+      "The revisionist western",
+      "The neo-western"
+    ],
+    "notesParChoix": null,
+    "explication": "The term, initially pejorative, refers to the Italian nationality of most of the production crews.\n\nSource: https://fr.wikipedia.org/wiki/Western_spaghetti",
+    "astuce": null
+  },
+  {
+    "id": "bb209b12-5e34-4ae7-a736-cf4a13587e4f",
+    "statut": "traduite",
+    "enonce": "At which school of witchcraft and wizardry does the young hero with the lightning-bolt scar study, in the novels as in their film adaptations?",
+    "reponse": "Hogwarts",
+    "choix": [
+      "Hogwarts",
+      "Beauxbatons",
+      "Durmstrang",
+      "Ilvermorny"
+    ],
+    "notesParChoix": {
+      "Beauxbatons": "A French academy of magic, whose delegation comes to Hogwarts for the Triwizard Tournament.",
+      "Durmstrang": "An Eastern European school of magic, also invited to the Triwizard Tournament.",
+      "Ilvermorny": "An American school of magic from the same universe, on Mount Greylock, in Massachusetts."
+    },
+    "explication": "For the first films, the crew shot the “real-world” scenes at Alnwick Castle and Gloucester Cathedral; corridors and classrooms were filmed at Durham Cathedral and at Christ Church, Oxford.\n\nSource: https://fr.wikipedia.org/wiki/Harry_Potter_(s%C3%A9rie_de_films)",
+    "astuce": "HOG + WARTS: an unlovely name for the grand castle where Harry learns magic."
+  },
+  {
+    "id": "b8812166-8692-4d85-b79e-099e04ab6ded",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : la date de la première cérémonie des César, présidée par Jean Gabin, est peu connue hors de France.",
+    "enonce": "In what year was the very first César Awards ceremony held, presided over by Jean Gabin?",
+    "reponse": "1976",
+    "choix": [
+      "1976",
+      "1968",
+      "1981",
+      "1972"
+    ],
+    "notesParChoix": {
+      "1968": "8 years before the César Awards were actually created.",
+      "1972": "4 years before the César Awards were actually created.",
+      "1981": "Too late: by then the ceremony had already existed for five years."
+    },
+    "explication": "The first “Nuit des César” was held on April 3, 1976, at the Palais des Congrès in Paris, a few months before Gabin's death; the Césars took over from the Étoiles de cristal, awarded from 1955 to 1975.\n\nSource: https://fr.wikipedia.org/wiki/César_du_cinéma",
+    "astuce": null
+  },
+  {
+    "id": "139db853-652f-4311-be12-2c7f9ae86a38",
+    "statut": "traduite",
+    "enonce": "Which actor played James Bond from Casino Royale (2006) to No Time to Die (2021)?",
+    "reponse": "Daniel Craig",
+    "choix": [
+      "Daniel Craig",
+      "Pierce Brosnan",
+      "Timothy Dalton",
+      "Roger Moore"
+    ],
+    "notesParChoix": null,
+    "explication": "Craig played James Bond in five films, from Casino Royale (2006) to No Time to Die (2021), giving the character a darker, more vulnerable side than his predecessors.\n\nSource: https://fr.wikipedia.org/wiki/Daniel_Craig",
+    "astuce": "Bond goes blond: Daniel Craig, criticized on arrival for his fair hair."
+  },
+  {
+    "id": "59b7d85f-ba2a-4c1d-8c20-531befc186a5",
+    "statut": "traduite",
+    "enonce": "Which actor played the Joker in the film Joker (2019), earning the Oscar for Best Actor?",
+    "reponse": "Joaquin Phoenix",
+    "choix": [
+      "Joaquin Phoenix",
+      "Heath Ledger",
+      "Jared Leto",
+      "Cesar Romero"
+    ],
+    "notesParChoix": {
+      "Heath Ledger": "Australian actor, the Joker of The Dark Knight (2008): Oscar for Best Supporting Actor, awarded posthumously, in 2009.",
+      "Jared Leto": "The Joker of Suicide Squad (2016), a role that disappointed critics and earned him no Oscar.",
+      "Cesar Romero": "The Joker of the Batman TV series (1966–1968), long before the Oscar-winning versions."
+    },
+    "explication": "Joaquin Phoenix received the 2020 Oscar for Best Actor for the role of Arthur Fleck. To play him, he lost about 24 kilograms in three months: director Todd Phillips wanted him to look like a hungry wolf.\n\nSource: https://en.wikipedia.org/wiki/Joker_(2019_film)",
+    "astuce": "JOker, JOaquin: the 2019 role and its actor start the same way."
+  },
+  {
+    "id": "52d2bce7-80b9-4249-9f68-070255bb109e",
+    "statut": "traduite",
+    "enonce": "Which actor played the Joker in The Dark Knight (2008), a role that earned him a posthumous Oscar?",
+    "reponse": "Heath Ledger",
+    "choix": [
+      "Heath Ledger",
+      "Joaquin Phoenix",
+      "Jared Leto",
+      "Jack Nicholson"
+    ],
+    "notesParChoix": {
+      "Joaquin Phoenix": "The Joker of the film Joker (2019), a role that earned him the Oscar for Best Actor in 2020, in his lifetime.",
+      "Jared Leto": "The Joker of Suicide Squad (2016); he had received his Best Supporting Actor Oscar in 2014 for Dallas Buyers Club.",
+      "Jack Nicholson": "The Joker of Tim Burton's Batman (1989), a role Heath Ledger took over in The Dark Knight."
+    },
+    "explication": "Having died of an accidental overdose of medication in January 2008, a few months before the film's release, the Australian actor received the Oscar for Best Supporting Actor in 2009: he is the second actor to win an Oscar posthumously, after Peter Finch in 1977.\n\nSource: https://fr.wikipedia.org/wiki/Heath_Ledger",
+    "astuce": null
+  },
+  {
+    "id": "f4287373-0529-4c9a-b671-c4838ed766ef",
+    "statut": "traduite",
+    "enonce": "Which actor played Captain Jack Sparrow in the Pirates of the Caribbean saga?",
+    "reponse": "Johnny Depp",
+    "choix": [
+      "Johnny Depp",
+      "Orlando Bloom",
+      "Geoffrey Rush",
+      "Javier Bardem"
+    ],
+    "notesParChoix": null,
+    "explication": "He drew inspiration from Keith Richards, guitarist of the Rolling Stones, who went on to play Jack Sparrow's father in two films of the saga.\n\nSource: https://fr.wikipedia.org/wiki/Jack_Sparrow",
+    "astuce": null
+  },
+  {
+    "id": "ba106adb-3b40-473f-aeaa-579335fb4743",
+    "statut": "traduite",
+    "enonce": "Which actor played the main character in all three films of the original Matrix trilogy?",
+    "reponse": "Keanu Reeves",
+    "choix": [
+      "Keanu Reeves",
+      "Laurence Fishburne",
+      "Hugo Weaving",
+      "Will Smith"
+    ],
+    "notesParChoix": null,
+    "explication": "Reeves underwent months of intensive martial arts training with choreographer Yuen Woo-ping, while recovering from neck surgery, so he could perform most of his fights himself.\n\nSource: https://en.wikipedia.org/wiki/The_Matrix",
+    "astuce": "REEVES rhymes with BELIEVES: in the Matrix, Neo comes to believe he is The One."
+  },
+  {
+    "id": "c4e53473-535a-45e9-95ba-6e7ec12adc8f",
+    "statut": "traduite",
+    "enonce": "Which actor won the 2024 Oscar for Best Supporting Actor for playing Lewis Strauss?",
+    "reponse": "Robert Downey Jr.",
+    "choix": [
+      "Robert Downey Jr.",
+      "Ryan Gosling",
+      "Robert De Niro",
+      "Mark Ruffalo"
+    ],
+    "notesParChoix": {
+      "Ryan Gosling": "Nominated the same year for the role of Ken in Barbie.",
+      "Robert De Niro": "Nominated the same year for Killers of the Flower Moon.",
+      "Mark Ruffalo": "Nominated the same year for Poor Things."
+    },
+    "explication": "He won it thirty-one years after his first nomination, for his performance as Charlie Chaplin (1993), and fifteen years after his nomination for Tropic Thunder.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Downey_Jr.",
+    "astuce": null
+  },
+  {
+    "id": "7ac56fb4-f77d-4d17-a925-431a063eb74b",
+    "statut": "traduite",
+    "enonce": "Which actor won his second Best Actor Oscar in 2025, for The Brutalist, after a first win in 2003 for The Pianist that had made him the youngest winner ever in this category?",
+    "reponse": "Adrien Brody",
+    "choix": [
+      "Adrien Brody",
+      "Timothée Chalamet",
+      "Ralph Fiennes",
+      "Sebastian Stan"
+    ],
+    "notesParChoix": {
+      "Timothée Chalamet": "American actor nominated in 2025 for A Complete Unknown, who did not win.",
+      "Ralph Fiennes": "British actor nominated in 2025 for Conclave, who did not win.",
+      "Sebastian Stan": "American actor nominated in 2025 for The Apprentice, who did not win."
+    },
+    "explication": "Twenty-two years separate his two statuettes: in The Pianist, he played the Polish Jewish musician Władysław Szpilman; in The Brutalist, a Hungarian Jewish architect, a fictional character, who flees postwar Europe for the United States.\n\nSource: https://fr.wikipedia.org/wiki/Adrien_Brody",
+    "astuce": null
+  },
+  {
+    "id": "2bbf2cab-6569-4b9e-890d-1bec47d21c1a",
+    "statut": "traduite",
+    "enonce": "Which African American actor won the 2002 Oscar for Best Actor for Training Day, becoming only the second Black actor to win in this category?",
+    "reponse": "Denzel Washington",
+    "choix": [
+      "Denzel Washington",
+      "Will Smith",
+      "Morgan Freeman",
+      "Samuel L. Jackson"
+    ],
+    "notesParChoix": null,
+    "explication": "Before him, only one Black actor had won this Oscar: Sidney Poitier, in 1964, for Lilies of the Field. At the same 2002 ceremony, Halle Berry became the first African American actress to win the Oscar for Best Actress, for Monster's Ball, and Sidney Poitier received an honorary Oscar.\n\nSource: https://fr.wikipedia.org/wiki/Denzel_Washington",
+    "astuce": null
+  },
+  {
+    "id": "9fbb9ea3-6ef0-4ec9-8fdd-68ee10b57868",
+    "statut": "traduite",
+    "enonce": "Which American actor played Forrest Gump, earning the Oscar for Best Actor in 1995?",
+    "reponse": "Tom Hanks",
+    "choix": [
+      "Tom Hanks",
+      "Tom Cruise",
+      "Kevin Costner",
+      "Robin Williams"
+    ],
+    "notesParChoix": {
+      "Tom Cruise": "Nominated three times for an Oscar, he has received only one, an honorary award for his career.",
+      "Kevin Costner": "Won Oscars for Dances with Wolves as director and for Best Picture, not as an actor.",
+      "Robin Williams": "Won an Oscar in 1998, but for a supporting role, in Good Will Hunting."
+    },
+    "explication": "Hanks won the Oscar for Best Actor two years in a row, for Philadelphia in 1994 and then Forrest Gump in 1995, a feat only Spencer Tracy (in 1938 and 1939) had achieved before him.\n\nSource: https://fr.wikipedia.org/wiki/Tom_Hanks",
+    "astuce": null
+  },
+  {
+    "id": "8c49301f-a39c-4c13-b926-2f0f07a5f556",
+    "statut": "traduite",
+    "enonce": "Which American actor played Michael Corleone, Vito Corleone's youngest son, in the Godfather trilogy?",
+    "reponse": "Al Pacino",
+    "choix": [
+      "Al Pacino",
+      "Marlon Brando",
+      "Robert De Niro",
+      "Robert Duvall"
+    ],
+    "notesParChoix": {
+      "Marlon Brando": "He plays the father, Don Vito Corleone, the “Godfather” of the first film.",
+      "Robert De Niro": "He plays the young Vito Corleone in The Godfather Part II.",
+      "Robert Duvall": "He plays Tom Hagen, the Corleone family's lawyer and adopted son."
+    },
+    "explication": "His character goes from the son reluctant to have anything to do with the family business to the ruthless head of the organization.\n\nSource: https://fr.wikipedia.org/wiki/Al_Pacino",
+    "astuce": "Al PACINO's maternal grandparents came from CORLEONE, Sicily: his character's very name."
+  },
+  {
+    "id": "f9eaad65-efb3-40de-9d62-fb77bdde41b0",
+    "statut": "traduite",
+    "enonce": "Which American actor played Don Vito Corleone in The Godfather (1972)?",
+    "reponse": "Marlon Brando",
+    "choix": [
+      "Marlon Brando",
+      "Al Pacino",
+      "Robert De Niro",
+      "James Caan"
+    ],
+    "notesParChoix": null,
+    "explication": "For his makeup test, he had stuffed cotton in his cheeks; during the shoot, a dental appliance made by makeup artist Dick Smith gave him his jowls.\n\nSource: https://fr.wikipedia.org/wiki/Marlon_Brando",
+    "astuce": null
+  },
+  {
+    "id": "faf5bc93-a6b9-400d-b4bd-8f72c5304e19",
+    "statut": "traduite",
+    "enonce": "Which American actor won the 2026 Oscar for Best Actor for his dual role in Sinners?",
+    "reponse": "Michael B. Jordan",
+    "choix": [
+      "Michael B. Jordan",
+      "Wagner Moura",
+      "Timothée Chalamet",
+      "Delroy Lindo"
+    ],
+    "notesParChoix": {
+      "Wagner Moura": "He doesn't appear in Sinners: he isn't the winner.",
+      "Timothée Chalamet": "An American actor regularly nominated for Oscars, but not the 2026 winner.",
+      "Delroy Lindo": "An actor nominated for a supporting role in Sinners, not in the Best Actor category."
+    },
+    "explication": "He plays the twins Elijah “Smoke” and Elias “Stack” Moore, in 1930s Mississippi; it is the first Oscar of his career.\n\nSource: https://fr.wikipedia.org/wiki/98e_c%C3%A9r%C3%A9monie_des_Oscars",
+    "astuce": "SINNERS were baptized in the river JORDAN: the winner is Michael B. Jordan."
+  },
+  {
+    "id": "0e8f48bc-2243-46f4-b8a3-a448af6ae96b",
+    "statut": "traduite",
+    "enonce": "Which American actor received the Honorary Palme d'Or, an award for an entire career, at the opening ceremony of the 2025 Cannes Film Festival?",
+    "reponse": "Robert De Niro",
+    "choix": [
+      "Robert De Niro",
+      "Al Pacino",
+      "Harrison Ford",
+      "Jack Nicholson"
+    ],
+    "notesParChoix": {
+      "Al Pacino": "American actor, De Niro's co-star in Heat (1995); he did not receive the Honorary Palme d'Or in 2025.",
+      "Harrison Ford": "American actor who received the Honorary Palme d'Or in 2023, at the screening of Indiana Jones and the Dial of Destiny, not in 2025.",
+      "Jack Nicholson": "American actor who hasn't made a film since 2010; he did not receive the Honorary Palme d'Or in 2025."
+    },
+    "explication": "Robert De Niro received the Honorary Palme d'Or from Leonardo DiCaprio on May 13, 2025, at the opening of the Festival, fourteen years after presiding over its jury. Denzel Washington received his by surprise six days later. Nearly fifty years earlier, in 1976, Taxi Driver, starring Robert De Niro, had won the Palme d'Or.\n\nSource: https://fr.wikipedia.org/wiki/Festival_de_Cannes_2025",
+    "astuce": null
+  },
+  {
+    "id": "ba2cbbef-d896-4b35-bd68-8ca9932f711e",
+    "statut": "traduite",
+    "enonce": "Which American actor, known for his action roles, played John McClane in the Die Hard saga?",
+    "reponse": "Bruce Willis",
+    "choix": [
+      "Bruce Willis",
+      "Sylvester Stallone",
+      "Arnold Schwarzenegger",
+      "Mel Gibson"
+    ],
+    "notesParChoix": null,
+    "explication": "Before this role, Willis was known mainly for the TV comedy Moonlighting; the role instantly made him an action-movie star.\n\nSource: https://fr.wikipedia.org/wiki/Bruce_Willis",
+    "astuce": null
+  },
+  {
+    "id": "822d58dd-23fc-4142-ba2d-ac05ce6fb586",
+    "statut": "traduite",
+    "enonce": "Which American actor, long denied a statuette despite several nominations, finally won the 2016 Oscar for Best Actor for The Revenant?",
+    "reponse": "Leonardo DiCaprio",
+    "choix": [
+      "Leonardo DiCaprio",
+      "Tom Hanks",
+      "Denzel Washington",
+      "Joaquin Phoenix"
+    ],
+    "notesParChoix": {
+      "Tom Hanks": "He won the Oscar for Best Actor two years in a row, in 1994 for Philadelphia and in 1995 for Forrest Gump.",
+      "Denzel Washington": "Oscar for Best Actor in 2002, for Training Day.",
+      "Joaquin Phoenix": "Oscar for Best Actor in 2020, for Joker."
+    },
+    "explication": "Nominated four times as an actor without winning (What's Eating Gilbert Grape, The Aviator, Blood Diamond, The Wolf of Wall Street), he was finally rewarded on February 28, 2016, at the 88th ceremony, for his role as the trapper Hugh Glass.\n\nSource: https://fr.wikipedia.org/wiki/Leonardo_DiCaprio",
+    "astuce": null
+  },
+  {
+    "id": "cdfb1522-177e-4e81-814f-28e1318165ea",
+    "statut": "traduite",
+    "enonce": "Which British actor played the wizard Gandalf and the mutant Magneto on the big screen?",
+    "reponse": "Ian McKellen",
+    "choix": [
+      "Ian McKellen",
+      "Anthony Hopkins",
+      "Michael Caine",
+      "Patrick Stewart"
+    ],
+    "notesParChoix": null,
+    "explication": "A Shakespearean actor by training, he was nominated for the Oscar for Best Supporting Actor for his first Gandalf; in the X-Men films, his friend Patrick Stewart played opposite him.\n\nSource: https://fr.wikipedia.org/wiki/Ian_McKellen",
+    "astuce": null
+  },
+  {
+    "id": "7461d937-2292-48e1-b5d9-ca181f728545",
+    "statut": "traduite",
+    "enonce": "Which British actor played Dr. Hannibal Lecter in The Silence of the Lambs (1991)?",
+    "reponse": "Anthony Hopkins",
+    "choix": [
+      "Anthony Hopkins",
+      "Ian McKellen",
+      "Ben Kingsley",
+      "Michael Caine"
+    ],
+    "notesParChoix": {
+      "Ian McKellen": "Gandalf in The Lord of the Rings and Magneto in X-Men.",
+      "Ben Kingsley": "Oscar for Best Actor for Gandhi (1982).",
+      "Michael Caine": "Two Best Supporting Actor Oscars (1987, 2000), and Alfred, Batman's butler, in Christopher Nolan's films."
+    },
+    "explication": "Yet he appears on screen for only 16 minutes, which didn't stop the role from earning him the Oscar for Best Actor.\n\nSource: https://fr.wikipedia.org/wiki/Anthony_Hopkins",
+    "astuce": null
+  },
+  {
+    "id": "33d4d9f8-a21a-46b6-9617-751118bf8d79",
+    "statut": "traduite",
+    "enonce": "Which British actor played the title role of Harry Potter in all eight films of the saga?",
+    "reponse": "Daniel Radcliffe",
+    "choix": [
+      "Daniel Radcliffe",
+      "Rupert Grint",
+      "Tom Felton",
+      "Matthew Lewis"
+    ],
+    "notesParChoix": null,
+    "explication": "He was eleven when the first film, released in 2001, was shot.\n\nSource: https://fr.wikipedia.org/wiki/Daniel_Radcliffe",
+    "astuce": null
+  },
+  {
+    "id": "c5da9235-225c-4c84-87c4-7c70bd10de67",
+    "statut": "traduite",
+    "enonce": "Which British actor played Gollum, King Kong (2005), and Caesar in the Planet of the Apes trilogy?",
+    "reponse": "Andy Serkis",
+    "choix": [
+      "Andy Serkis",
+      "Doug Jones",
+      "Benedict Cumberbatch",
+      "Toby Kebbell"
+    ],
+    "notesParChoix": {
+      "Doug Jones": "American actor who plays creatures under makeup and costume, notably for Guillermo del Toro (the faun in Pan's Labyrinth).",
+      "Benedict Cumberbatch": "British actor who lent his voice and movements to the dragon Smaug in The Hobbit, but played neither Gollum nor Caesar.",
+      "Toby Kebbell": "An actor who played Koba, another ape, in the Planet of the Apes films, not Caesar."
+    },
+    "explication": "He doesn't just lend his voice to these creatures: he plays them with his whole body. Spielberg also made him Captain Haddock in Tintin (2011), and he was Baloo the bear in Mowgli: Legend of the Jungle, which he directed himself (2018).\n\nSource: https://fr.wikipedia.org/wiki/Andy_Serkis",
+    "astuce": "SERKIS sounds like CIRCUS: a gorilla, a chimp, and Gollum, a whole menagerie for one actor."
+  },
+  {
+    "id": "7495d1ec-8ea9-4e95-b674-e4bb8cd3c37a",
+    "statut": "traduite",
+    "enonce": "Which Brazilian actor became, in 2026, the first from his country to be nominated for the Oscar for Best Actor, for his role in The Secret Agent?",
+    "reponse": "Wagner Moura",
+    "choix": [
+      "Wagner Moura",
+      "Lázaro Ramos",
+      "Rodrigo Santoro",
+      "Selton Mello"
+    ],
+    "notesParChoix": {
+      "Lázaro Ramos": "Brazilian actor and director, star of Madame Satã (2002), never nominated for the Oscar for Best Actor.",
+      "Rodrigo Santoro": "Internationally known Brazilian actor, never nominated for the Oscar for Best Actor.",
+      "Selton Mello": "Brazilian actor and director, never nominated for the Oscar for Best Actor."
+    },
+    "explication": "Kleber Mendonça Filho's film (O Agente Secreto) received four nominations in all, including Best Picture; the Oscar for Best Actor ultimately went to Michael B. Jordan, for Sinners.\n\nSource: https://fr.wikipedia.org/wiki/98e_c%C3%A9r%C3%A9monie_des_Oscars",
+    "astuce": null
+  },
+  {
+    "id": "c3157d93-a5ab-4962-b6a4-1a9f3d944685",
+    "statut": "traduite",
+    "enonce": "Which actor is the only one to have won the Oscar for Best Actor three times, for his roles in My Left Foot (1989), There Will Be Blood (2007), and Lincoln (2012)?",
+    "reponse": "Daniel Day-Lewis",
+    "choix": [
+      "Daniel Day-Lewis",
+      "Jack Nicholson",
+      "Marlon Brando",
+      "Dustin Hoffman"
+    ],
+    "notesParChoix": {
+      "Jack Nicholson": "3 Oscars in all, but only 2 for Best Actor (the 3rd for a supporting role).",
+      "Marlon Brando": "Won 2 Oscars for Best Actor, for On the Waterfront and The Godfather.",
+      "Dustin Hoffman": "Won 2 Oscars for Best Actor, for Kramer vs. Kramer and Rain Man."
+    },
+    "explication": "Nominated six times for the Oscar for Best Actor, he won it three times; having retired from the screen in 2017, he returned for Anemone (2025), the first film directed by his son Ronan.\n\nSource: https://fr.wikipedia.org/wiki/Daniel_Day-Lewis",
+    "astuce": "Daniel Day-Lewis: three initials (D, D, L), three Oscars for Best Actor."
+  },
+  {
+    "id": "f95354bf-6e21-4aed-996e-e47207316ad7",
+    "statut": "traduite",
+    "enonce": "Which American actor and director, who played Dirty Harry, directed Unforgiven and Million Dollar Baby?",
+    "reponse": "Clint Eastwood",
+    "choix": [
+      "Clint Eastwood",
+      "Charles Bronson",
+      "Lee Van Cleef",
+      "Steve McQueen"
+    ],
+    "notesParChoix": null,
+    "explication": "Each of these two films earned him the Oscar for Best Director.\n\nSource: https://fr.wikipedia.org/wiki/Clint_Eastwood",
+    "astuce": "An icon of the WESTern, yet he carries EAST in his name: EASTwood."
+  },
+  {
+    "id": "a94f0b8f-3188-4ddc-a608-fc96e39e1359",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : elle repose sur « Charlot », le nom français du personnage, traduite avec sa glose faute de mieux.",
+    "enonce": "Which silent-film actor and director created the universally recognized character of the Tramp?",
+    "reponse": "Charlie Chaplin",
+    "choix": [
+      "Charlie Chaplin",
+      "Buster Keaton",
+      "Harold Lloyd",
+      "Stan Laurel"
+    ],
+    "notesParChoix": {
+      "Buster Keaton": "American, nicknamed “The Great Stone Face”: his deadpan character is not the Tramp.",
+      "Harold Lloyd": "American, famous for his “glasses character,” hanging from the hands of a clock in Safety Last! (1923).",
+      "Stan Laurel": "British like Chaplin, he was Chaplin's understudy in Fred Karno's troupe before teaming up with Oliver Hardy."
+    },
+    "explication": "He composed the music for several of his films himself, including Modern Times.\n\nSource: https://fr.wikipedia.org/wiki/Charlie_Chaplin",
+    "astuce": "In French, the Tramp is called CHARLot, a diminutive of CHARLie: he bears Chaplin's first name."
+  },
+  {
+    "id": "92e43b91-2cdd-4676-a283-b2ee27155492",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : les Fantômas, Louis de Funès et les autres comédiens proposés sont peu connus hors de France.",
+    "enonce": "Which French actor played Commissioner Juve in the Fantômas films of the 1960s, alongside Jean Marais?",
+    "reponse": "Louis de Funès",
+    "choix": [
+      "Louis de Funès",
+      "Bourvil",
+      "Fernandel",
+      "Jean Gabin"
+    ],
+    "notesParChoix": {
+      "Bourvil": "The role of Juve had first been offered to him, but he turned it down; he was Louis de Funès's co-star in Le Corniaud (1965) and La Grande Vadrouille (1966).",
+      "Fernandel": "He had Louis de Funès as a co-star in The Sheep Has Five Legs (1954), but did not appear in the Fantômas films.",
+      "Jean Gabin": "He played opposite Louis de Funès in La Traversée de Paris and Le Tatoué (1968), not in the Fantômas films."
+    },
+    "explication": "Released in 1964, two months after Le Gendarme de Saint-Tropez, Fantômas extended Louis de Funès's triumph: as Commissioner Juve, he upstaged Jean Marais, who played both Fantômas and Fandor, and he reprised the role in both sequels, up to 1967.\n\nSource: https://fr.wikipedia.org/wiki/Louis_de_Fun%C3%A8s",
+    "astuce": null
+  },
+  {
+    "id": "880a8c2a-57fe-4b6f-ab81-001cd0c2c73a",
+    "statut": "traduite",
+    "enonce": "Which French actor played the title role in Léon: The Professional, the Luc Besson film released in 1994?",
+    "reponse": "Jean Reno",
+    "choix": [
+      "Jean Reno",
+      "Christophe Lambert",
+      "Vincent Cassel",
+      "Jean-Hugues Anglade"
+    ],
+    "notesParChoix": {
+      "Christophe Lambert": "Star of Luc Besson's Subway (1985), in which Jean Reno had a supporting role.",
+      "Vincent Cassel": "Broke through in 1995 with Mathieu Kassovitz's La Haine.",
+      "Jean-Hugues Anglade": "Marco, the heroine's lover in Luc Besson's La Femme Nikita (1990)."
+    },
+    "explication": "Jean Reno is one of the few French actors to have built a significant Hollywood career while keeping up an active parallel career in French cinema, notably with Luc Besson.\n\nSource: https://fr.wikipedia.org/wiki/Jean_Reno",
+    "astuce": null
+  }
+]

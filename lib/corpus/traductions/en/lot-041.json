@@ -1,0 +1,906 @@
+[
+  {
+    "id": "b6c09795-732a-4b1d-822f-d846dfd25e15",
+    "statut": "traduite",
+    "enonce": "Which ancient Greek playwright wrote satirical comedies such as The Frogs and Lysistrata?",
+    "reponse": "Aristophanes",
+    "choix": [
+      "Aristophanes",
+      "Menander",
+      "Sophocles",
+      "Euripides"
+    ],
+    "notesParChoix": {
+      "Menander": "Also a comic poet, but from the early Hellenistic period: the great name of New Comedy, not Old Comedy.",
+      "Sophocles": "A tragic poet, one of the big three with Aeschylus and Euripides: not a writer of comedies.",
+      "Euripides": "A tragic poet, and the very one Aristophanes mocks in The Frogs."
+    },
+    "explication": "He is the chief surviving representative of Attic “Old Comedy.”\n\nSource: https://fr.wikipedia.org/wiki/Aristophane",
+    "astuce": null
+  },
+  {
+    "id": "f74dd8cb-5311-4045-bec0-fe90eba220df",
+    "statut": "traduite",
+    "enonce": "Which ancient Greek playwright wrote the tragedies Oedipus Rex and Antigone?",
+    "reponse": "Sophocles",
+    "choix": [
+      "Sophocles",
+      "Aeschylus",
+      "Euripides",
+      "Aristophanes"
+    ],
+    "notesParChoix": null,
+    "explication": "Of the more than a hundred plays he is said to have written, only seven have survived intact.\n\nSource: https://fr.wikipedia.org/wiki/Sophocle",
+    "astuce": null
+  },
+  {
+    "id": "ce24782a-8307-4020-bc02-87e66913822e",
+    "statut": "traduite",
+    "enonce": "Which Spanish Golden Age playwright wrote Life Is a Dream?",
+    "reponse": "Pedro Calderón de la Barca",
+    "choix": [
+      "Pedro Calderón de la Barca",
+      "Lope de Vega",
+      "Tirso de Molina",
+      "Miguel de Cervantes"
+    ],
+    "notesParChoix": null,
+    "explication": "This philosophical play from 1635 explores the boundary between dream and reality.\n\nSource: https://fr.wikipedia.org/wiki/Pedro_Calder%C3%B3n_de_la_Barca",
+    "astuce": "BARCA means boat in Spanish: drift off to dreamland aboard CALDERÓN DE LA BARCA."
+  },
+  {
+    "id": "5a0a7760-7229-49d0-b941-9ba396c345ac",
+    "statut": "traduite",
+    "enonce": "Which playwright wrote Romeo and Juliet and Hamlet?",
+    "reponse": "William Shakespeare",
+    "choix": [
+      "William Shakespeare",
+      "Christopher Marlowe",
+      "Oscar Wilde",
+      "George Bernard Shaw"
+    ],
+    "notesParChoix": {
+      "Christopher Marlowe": "An English playwright born the same year as Shakespeare (1564), author of Doctor Faustus; fringe theories make him the “real” Shakespeare, with no accepted basis.",
+      "Oscar Wilde": "An Irish writer (1854–1900), author of The Importance of Being Earnest, three centuries later.",
+      "George Bernard Shaw": "An Irish playwright (1856–1950), author of Pygmalion, winner of the 1925 Nobel Prize in Literature."
+    },
+    "explication": "Surprisingly little is known about Shakespeare's private life, which has fueled theories — without serious evidence — disputing that he really wrote the plays attributed to him.\n\nSource: https://fr.wikipedia.org/wiki/William_Shakespeare",
+    "astuce": null
+  },
+  {
+    "id": "7ffad942-d0f6-4bd1-ad39-73d0a0a9654e",
+    "statut": "traduite",
+    "enonce": "Which French playwright wrote Tartuffe and The Imaginary Invalid?",
+    "reponse": "Molière",
+    "choix": [
+      "Molière",
+      "Pierre Corneille",
+      "Jean Racine",
+      "Beaumarchais"
+    ],
+    "notesParChoix": {
+      "Pierre Corneille": "Author of Le Cid (1637); he also wrote comedies, such as The Comic Illusion, but neither Tartuffe nor The Imaginary Invalid.",
+      "Jean Racine": "A master of tragedy (Andromache, Phèdre); his only comedy is The Litigants (1668).",
+      "Beaumarchais": "An 18th-century playwright, author of the Figaro trilogy, including The Marriage of Figaro."
+    },
+    "explication": "Molière died shortly after playing the title role in The Imaginary Invalid in 1673.\n\nSource: https://fr.wikipedia.org/wiki/Moli%C3%A8re",
+    "astuce": null
+  },
+  {
+    "id": "ab852e29-105e-451f-8ff7-09789a9624ab",
+    "statut": "a-adapter",
+    "raison": "Œuvres, auteur et pièges (Crébillon fils, Destouches) peu connus hors de France ; l'astuce repose sur « marivaudage », mot rare en anglais.",
+    "enonce": "Which 18th-century French playwright wrote The Game of Love and Chance (1730) and False Confidences (1737)?",
+    "reponse": "Marivaux",
+    "choix": [
+      "Marivaux",
+      "Beaumarchais",
+      "Crébillon fils",
+      "Destouches"
+    ],
+    "notesParChoix": {
+      "Beaumarchais": "An 18th-century playwright, author of The Marriage of Figaro, with a different style.",
+      "Crébillon fils": "An 18th-century libertine novelist, author of The Wayward Head and Heart, not of these two comedies.",
+      "Destouches": "An actor and playwright contemporary with Marivaux, author of Le Glorieux, not of these two plays."
+    },
+    "explication": "Born Pierre Carlet in 1688, Marivaux became the regular playwright of the Comédie-Italienne in Paris; he also wrote novels, including The Life of Marianne.\n\nSource: https://fr.wikipedia.org/wiki/Marivaux",
+    "astuce": "Playful, flirtatious banter is called MARIVAUDAGE: the word comes straight from MARIVAUX's name."
+  },
+  {
+    "id": "82f6d045-68e9-45bd-bef6-149a1c217350",
+    "statut": "traduite",
+    "enonce": "Which 17th-century French playwright wrote Phèdre and Andromache?",
+    "reponse": "Jean Racine",
+    "choix": [
+      "Jean Racine",
+      "Pierre Corneille",
+      "Molière",
+      "Jean de La Fontaine"
+    ],
+    "notesParChoix": {
+      "Pierre Corneille": "Racine's elder and great rival, author of Le Cid (1637) and Cinna.",
+      "Molière": "A contemporary of Racine, but an author of comedies such as The Miser and The Misanthrope.",
+      "Jean de La Fontaine": "Famous for his Fables; his few plays have remained in the shadows."
+    },
+    "explication": "Educated by the Jansenists of Port-Royal, Racine built a body of tragic work centered on all-consuming passion and fate, in strict observance of the classical unities of time, place, and action.\n\nSource: https://fr.wikipedia.org/wiki/Jean_Racine",
+    "astuce": "Phèdre and Andromache come from Euripides: RACINE, French for “root,” is rooted in Greek tragedy."
+  },
+  {
+    "id": "7138744b-c52e-4387-bdb6-09b43a4a6a26",
+    "statut": "traduite",
+    "enonce": "Which French playwright wrote Cyrano de Bergerac, which premiered to triumph on December 28, 1897?",
+    "reponse": "Edmond Rostand",
+    "choix": [
+      "Edmond Rostand",
+      "Victorien Sardou",
+      "Georges Feydeau",
+      "Alfred de Musset"
+    ],
+    "notesParChoix": {
+      "Victorien Sardou": "A successful playwright contemporary with Rostand, author of La Tosca (1887), which Puccini turned into his opera.",
+      "Georges Feydeau": "The master of farce in the same period, a different genre.",
+      "Alfred de Musset": "An earlier Romantic playwright (first half of the 19th century)."
+    },
+    "explication": "On opening night, at the Théâtre de la Porte-Saint-Martin, the Minister of Public Instruction pinned his own Legion of Honor on Rostand's chest between the fourth and fifth acts: “Allow me to get a little ahead of things.”\n\nSource: https://fr.wikipedia.org/wiki/Cyrano_de_Bergerac_(Rostand)",
+    "astuce": "Cyrano's nose is a true ROSTRUM (the ram of ancient warships): practically ROSTand's signature."
+  },
+  {
+    "id": "4d41b293-dacc-4e83-9021-574dbf9745a9",
+    "statut": "traduite",
+    "enonce": "Which ancient Greek playwright wrote the tragedy, staged in 431 BC, in which a wife abandoned by Jason kills her own children for revenge?",
+    "reponse": "Euripides",
+    "choix": [
+      "Euripides",
+      "Sophocles",
+      "Aeschylus",
+      "Menander"
+    ],
+    "notesParChoix": {
+      "Sophocles": "A Greek tragedian of the same time, but Medea is not his.",
+      "Aeschylus": "Also a Greek tragedian, but he died more than twenty years before Medea premiered.",
+      "Menander": "A Greek writer of comedies, a century later, a different genre."
+    },
+    "explication": "In his Medea, Euripides breaks new ground by presenting the infanticide as a deliberate act by the heroine, no longer accidental or divine.\n\nSource: https://fr.wikipedia.org/wiki/Médée_(Euripide)",
+    "astuce": null
+  },
+  {
+    "id": "b1e8b0e8-6cb3-4e8d-9e35-a9e20cc8b754",
+    "statut": "traduite",
+    "enonce": "Which ancient Greek playwright, the oldest of the three great Attic tragedians, wrote the Oresteia trilogy (458 BC)?",
+    "reponse": "Aeschylus",
+    "choix": [
+      "Aeschylus",
+      "Sophocles",
+      "Euripides",
+      "Aristophanes"
+    ],
+    "notesParChoix": {
+      "Sophocles": "The second of the three great tragedians, but the Oresteia is not his.",
+      "Euripides": "The youngest of the three great tragedians: the Oresteia is not his.",
+      "Aristophanes": "A Greek comic playwright, not a tragedian."
+    },
+    "explication": "The final testament of Aeschylus, who died two years later, the Oresteia (Agamemnon, The Libation Bearers, The Eumenides) won first prize at the Great Dionysia and remains the only connected trilogy of Athenian theater to have survived.\n\nSource: https://fr.wikipedia.org/wiki/Orestie",
+    "astuce": null
+  },
+  {
+    "id": "5bbbdf09-f28d-46d9-9e33-1b0eb3fe59da",
+    "statut": "traduite",
+    "enonce": "Which playwright, one of the fathers of modern Scandinavian theater, wrote Miss Julie, a naturalistic tragedy written in 1888?",
+    "reponse": "August Strindberg",
+    "choix": [
+      "August Strindberg",
+      "Henrik Ibsen",
+      "Bjørnstjerne Bjørnson",
+      "Pär Lagerkvist"
+    ],
+    "notesParChoix": {
+      "Henrik Ibsen": "A Norwegian playwright often compared with Strindberg, author of A Doll's House (1879), not of this play.",
+      "Bjørnstjerne Bjørnson": "A Norwegian novelist and playwright, 1903 Nobel Prize in Literature, contemporary with Strindberg, but not the author of this play.",
+      "Pär Lagerkvist": "A Swedish writer and playwright, 1951 Nobel Prize in Literature, born in 1891, three years after the play."
+    },
+    "explication": "The Swede August Strindberg's play stages the destructive attraction between an aristocrat, a count's daughter, and a valet on Midsummer Night.\n\nSource: https://fr.wikipedia.org/wiki/August_Strindberg",
+    "astuce": null
+  },
+  {
+    "id": "c10abca1-d420-482a-b5f3-a93ec6be2112",
+    "statut": "traduite",
+    "enonce": "Which playwright, often considered the father of modern drama, wrote A Doll's House?",
+    "reponse": "Henrik Ibsen",
+    "choix": [
+      "Henrik Ibsen",
+      "August Strindberg",
+      "Anton Chekhov",
+      "Bertolt Brecht"
+    ],
+    "notesParChoix": null,
+    "explication": "First staged in 1879, the Norwegian's play caused a scandal: Nora leaves her husband and children, so much so that in Germany Ibsen had to write a different ending.\n\nSource: https://fr.wikipedia.org/wiki/Une_maison_de_poup%C3%A9e",
+    "astuce": "In NORa, hear NORway: A Doll's House is the work of the Norwegian Ibsen."
+  },
+  {
+    "id": "e6fa09b1-a425-423e-ab42-148b396c94ec",
+    "statut": "a-adapter",
+    "raison": "Pièce et « bataille d'Hernani » surtout connues en France ; l'explication repose sur une formule proverbiale française.",
+    "enonce": "Which Victor Hugo drama, premiered at the Comédie-Française on February 25, 1830, sparked a “battle” between classicists and Romantics?",
+    "reponse": "Hernani",
+    "choix": [
+      "Hernani",
+      "Ruy Blas",
+      "Lucretia Borgia",
+      "Cromwell"
+    ],
+    "notesParChoix": {
+      "Ruy Blas": "Premiered in 1838 at the Théâtre de la Renaissance, not in 1830 at the Comédie-Française.",
+      "Lucretia Borgia": "A prose drama premiered in 1833 at the Théâtre de la Porte-Saint-Martin.",
+      "Cromwell": "Written in 1827 and deemed unstageable, it was not performed until 1956."
+    },
+    "explication": "For the premiere, Hugo had replaced the theater's usual claque with his own: young artists armed with red tickets marked “Hierro” (“iron”). The phrase “j'en passe et des meilleurs” (“I'm skipping some, and better ones”), taken from the play, has become proverbial in French.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_d%27Hernani",
+    "astuce": null
+  },
+  {
+    "id": "ff559735-dccc-4089-94dc-000c18afb83e",
+    "statut": "a-adapter",
+    "raison": "Œuvre et auteur surtout connus en France (le roman paraît en anglais sous plusieurs titres, The Wanderer ou The Lost Estate), comme les pièges René et Adolphe.",
+    "enonce": "What is Alain-Fournier's only novel, published in 1913, a year before its author was killed in action at the very start of World War I?",
+    "reponse": "Le Grand Meaulnes",
+    "choix": [
+      "Le Grand Meaulnes",
+      "The Devil in the Flesh",
+      "René",
+      "Adolphe"
+    ],
+    "notesParChoix": {
+      "The Devil in the Flesh": "Published in 1923, nine years after Alain-Fournier's death.",
+      "René": "Published in 1802, more than a century too early.",
+      "Adolphe": "Published in 1816, nearly a century too early."
+    },
+    "explication": "Alain-Fournier died on September 22, 1914, near Saint-Remy-la-Calonne; his body, buried in a mass grave, was not found until 1991.\n\nSource: https://fr.wikipedia.org/wiki/Alain-Fournier",
+    "astuce": "Alain-Fournier finished only one novel, but a GRAND one: Le Grand Meaulnes."
+  },
+  {
+    "id": "3fde55f5-d01f-4648-b86c-34a147f5050b",
+    "statut": "traduite",
+    "enonce": "What is the name of the fictional town where most of the novel One Hundred Years of Solitude takes place?",
+    "reponse": "Macondo",
+    "choix": [
+      "Macondo",
+      "Comala",
+      "Santa María",
+      "Aracataca"
+    ],
+    "notesParChoix": {
+      "Comala": "The village in Pedro Páramo (1955), by the Mexican Juan Rulfo: Juan Preciado goes there to claim what his father owes him and finds only a deserted village.",
+      "Santa María": "The imaginary town of the Uruguayan Juan Carlos Onetti, setting of A Brief Life (1950) and a whole cycle of novels.",
+      "Aracataca": "García Márquez's real hometown in Colombia, which inspired Macondo: a real place, not a town in a novel."
+    },
+    "explication": "García Márquez drew partly on Aracataca, his hometown, to create this fictional village, whose name he took from a banana plantation he saw from the train near Aracataca: he loved its “poetic resonance.”\n\nSource: https://fr.wikipedia.org/wiki/Macondo",
+    "astuce": null
+  },
+  {
+    "id": "2d0b29b2-c922-4cc3-a858-7a4be065894c",
+    "statut": "traduite",
+    "enonce": "What is the birth name of the poet Pablo Neruda?",
+    "reponse": "Ricardo Eliécer Neftalí Reyes Basoalto",
+    "choix": [
+      "Ricardo Eliécer Neftalí Reyes Basoalto",
+      "Ricardo Eliécer Neftalí Reyes Neruda",
+      "Pablo Ricardo Neftalí Reyes Basoalto",
+      "Neftalí Ricardo Eliécer Basoalto Reyes"
+    ],
+    "notesParChoix": {
+      "Ricardo Eliécer Neftalí Reyes Neruda": "Neruda is not one of his family names: it is the pen name, adopted in 1920; his mother's name was Basoalto.",
+      "Pablo Ricardo Neftalí Reyes Basoalto": "Pablo only appears with the pen name, in 1920: it is not one of his given names at birth.",
+      "Neftalí Ricardo Eliécer Basoalto Reyes": "Wrong order: the given names are Ricardo Eliécer Neftalí, and, Spanish-style, the father's name, Reyes, comes before the mother's, Basoalto."
+    },
+    "explication": "Young Neftalí Reyes signed as “Pablo Neruda” from 1920, to spare a father hostile to his calling; the name probably pays tribute to the Czech poet Jan Neruda, unless it comes from the violinist Wilma Neruda, mentioned in Conan Doyle's A Study in Scarlet. He later made it his legal name. His birth name carries, in this order, his father's name, Reyes, then his mother's, Basoalto.\n\nSource: https://fr.wikipedia.org/wiki/Pablo_Neruda",
+    "astuce": null
+  },
+  {
+    "id": "cf79293d-6aa1-45e4-b408-d84a67eaba5a",
+    "statut": "traduite",
+    "enonce": "Who is the only writer to have won the Prix Goncourt twice, the second time under the pen name Émile Ajar?",
+    "reponse": "Romain Gary",
+    "choix": [
+      "Romain Gary",
+      "Michel Houellebecq",
+      "Patrick Modiano",
+      "Marguerite Yourcenar"
+    ],
+    "notesParChoix": {
+      "Michel Houellebecq": "Won the Goncourt in 2010 for The Map and the Territory, only once.",
+      "Patrick Modiano": "Won the Goncourt in 1978, only once.",
+      "Marguerite Yourcenar": "Never won the Prix Goncourt."
+    },
+    "explication": "Romain Gary won the Goncourt in 1956 for The Roots of Heaven, then in 1975 for The Life Before Us, signed Émile Ajar, which the jury did not know.\n\nSource: https://fr.wikipedia.org/wiki/Prix_Goncourt",
+    "astuce": "In Russian, GARY means “burn!” and AJAR “embers”: one single fire behind both Goncourts."
+  },
+  {
+    "id": "f6097664-315c-464d-9d95-1d5daa1de63f",
+    "statut": "traduite",
+    "enonce": "What is the title of Isabel Allende's first novel, published in 1982, which established her as a major figure of magical realism?",
+    "reponse": "The House of the Spirits",
+    "choix": [
+      "The House of the Spirits",
+      "Eva Luna",
+      "Paula",
+      "Of Love and Shadows"
+    ],
+    "notesParChoix": {
+      "Eva Luna": "A later Allende novel, published in 1987.",
+      "Paula": "An autobiographical account by Allende published in 1994, addressed to her sick daughter.",
+      "Of Love and Shadows": "Allende's second novel, published in 1984."
+    },
+    "explication": "The House of the Spirits traces several generations of a Chilean family and was a huge international success from 1982 on.\n\nSource: https://fr.wikipedia.org/wiki/La_Maison_aux_esprits_(roman)",
+    "astuce": null
+  },
+  {
+    "id": "b64daa5a-f537-4248-8a17-119fa792aa21",
+    "statut": "traduite",
+    "enonce": "What is the title of the first volume of the novel cycle In Search of Lost Time, published in 1913?",
+    "reponse": "Swann's Way",
+    "choix": [
+      "Swann's Way",
+      "Within a Budding Grove",
+      "The Guermantes Way",
+      "Time Regained"
+    ],
+    "notesParChoix": {
+      "Within a Budding Grove": "The second volume of the cycle, published in 1919.",
+      "The Guermantes Way": "The third volume of the work, published in 1920–1921.",
+      "Time Regained": "The last volume, published posthumously in 1927."
+    },
+    "explication": "Swann's Way opened the cycle in 1913, published by Grasset at the author's own expense after several publishers, including Gallimard, turned it down.\n\nSource: https://fr.wikipedia.org/wiki/À_la_recherche_du_temps_perdu",
+    "astuce": null
+  },
+  {
+    "id": "a79c08fc-9d93-47c6-ae26-7f18492b9e72",
+    "statut": "a-adapter",
+    "raison": "Œuvre et auteur surtout connus en France, comme le piège Saint-Évremond.",
+    "enonce": "Which 17th-century French moralist wrote The Characters, a collection of satirical portraits of the society of his time?",
+    "reponse": "Jean de La Bruyère",
+    "choix": [
+      "Jean de La Bruyère",
+      "François de La Rochefoucauld",
+      "Blaise Pascal",
+      "Saint-Évremond"
+    ],
+    "notesParChoix": {
+      "François de La Rochefoucauld": "Author of the Maxims, a short form different from fully developed portraits.",
+      "Blaise Pascal": "Author of the Pensées, a religious and philosophical reflection, not satirical portraits.",
+      "Saint-Évremond": "A 17th-century libertine moralist and critic, exiled in England, but not the author of The Characters."
+    },
+    "explication": "Published from 1688 on, The Characters paints sharp portraits of the manners of the court and the town.\n\nSource: https://fr.wikipedia.org/wiki/Jean_de_La_Bruyère",
+    "astuce": null
+  },
+  {
+    "id": "0466dbcc-23c4-4401-b8f3-1311846daaf0",
+    "statut": "traduite",
+    "enonce": "Which literary movement, embodied by Émile Zola, seeks to depict social reality with a rigor close to the scientific method?",
+    "reponse": "Naturalism",
+    "choix": [
+      "Naturalism",
+      "Romanticism",
+      "Surrealism",
+      "Symbolism"
+    ],
+    "notesParChoix": null,
+    "explication": "Zola laid out the theory of naturalism in The Experimental Novel (1880), drawing on the scientific methods of his time.\n\nSource: https://fr.wikipedia.org/wiki/Naturalisme_(litt%C3%A9rature)",
+    "astuce": "Zola studies society the way a NATURALIST studies specimens, methodically: that's NATURALISM."
+  },
+  {
+    "id": "61232d57-660f-4c10-ad81-5051dcb7ca32",
+    "statut": "traduite",
+    "enonce": "Which Enlightenment philosopher wrote Candide, a philosophical tale mocking optimism?",
+    "reponse": "Voltaire",
+    "choix": [
+      "Voltaire",
+      "Denis Diderot",
+      "Jean-Jacques Rousseau",
+      "Montesquieu"
+    ],
+    "notesParChoix": {
+      "Denis Diderot": "Editor-in-chief of the Encyclopédie and author of Jacques the Fatalist, not of Candide.",
+      "Jean-Jacques Rousseau": "Author of The Social Contract; he saw Candide as Voltaire's reply to his letter on Providence.",
+      "Montesquieu": "Author of the Persian Letters and The Spirit of the Laws, he died in 1755, four years before Candide."
+    },
+    "explication": "Published in 1759, this tale ridicules, through its hero's absurd misadventures, the thesis that “all is for the best in the best of all possible worlds.” Voltaire includes the deadly 1755 Lisbon earthquake, which had deeply shaken him.\n\nSource: https://fr.wikipedia.org/wiki/Candide,_ou_l%27Optimisme",
+    "astuce": null
+  },
+  {
+    "id": "215120d5-3a49-46c3-87d9-3fce601a04d7",
+    "statut": "traduite",
+    "enonce": "Which French Enlightenment philosopher and writer led the Encyclopédie through to its completion in 1772?",
+    "reponse": "Denis Diderot",
+    "choix": [
+      "Denis Diderot",
+      "Voltaire",
+      "Jean-Jacques Rousseau",
+      "Jean le Rond d'Alembert"
+    ],
+    "notesParChoix": null,
+    "explication": "This titanic project, gathering the knowledge of the age in 28 volumes published between 1751 and 1772, was banned and censored several times by royal and religious authorities before it was finally completed. D'Alembert, its co-editor in the early years, had withdrawn in the late 1750s; Voltaire and Rousseau only contributed articles.\n\nSource: https://fr.wikipedia.org/wiki/Encyclop%C3%A9die_ou_Dictionnaire_raisonn%C3%A9_des_sciences,_des_arts_et_des_m%C3%A9tiers",
+    "astuce": null
+  },
+  {
+    "id": "e142cfa2-558b-45c9-8f6a-8831807c619d",
+    "statut": "traduite",
+    "enonce": "Which French philosopher and writer, a leading figure of existentialism, wrote Nausea?",
+    "reponse": "Jean-Paul Sartre",
+    "choix": [
+      "Jean-Paul Sartre",
+      "Albert Camus",
+      "Simone de Beauvoir",
+      "Maurice Merleau-Ponty"
+    ],
+    "notesParChoix": null,
+    "explication": "In it, Sartre sets out, in novel form, his reflections on the contingency of existence.\n\nSource: https://fr.wikipedia.org/wiki/Jean-Paul_Sartre",
+    "astuce": null
+  },
+  {
+    "id": "0ac8963b-fc69-42d4-b687-239960ab2d62",
+    "statut": "traduite",
+    "enonce": "Which French philosopher and writer, a leading figure of existentialism, turned down the Nobel Prize in Literature awarded to him in 1964?",
+    "reponse": "Jean-Paul Sartre",
+    "choix": [
+      "Jean-Paul Sartre",
+      "Albert Camus",
+      "Simone de Beauvoir",
+      "André Malraux"
+    ],
+    "notesParChoix": {
+      "Albert Camus": "Received and accepted the Nobel Prize in Literature in 1957.",
+      "Simone de Beauvoir": "Philosopher and novelist, 1954 Prix Goncourt for The Mandarins, never a Nobel laureate.",
+      "André Malraux": "French writer and minister, never a Nobel laureate in literature."
+    },
+    "explication": "Sartre explained his refusal by his wish not to let himself be “transformed into an institution.”\n\nSource: https://fr.wikipedia.org/wiki/Jean-Paul_Sartre",
+    "astuce": null
+  },
+  {
+    "id": "75425f4d-0f0b-4130-be1d-1cd33f354aca",
+    "statut": "traduite",
+    "enonce": "Which medieval English poet wrote The Canterbury Tales, a collection of stories in Middle English composed between 1387 and 1400?",
+    "reponse": "Geoffrey Chaucer",
+    "choix": [
+      "Geoffrey Chaucer",
+      "John Gower",
+      "William Langland",
+      "Thomas Malory"
+    ],
+    "notesParChoix": {
+      "John Gower": "An English poet contemporary with Chaucer, author of Confessio Amantis.",
+      "William Langland": "A 14th-century English poet, author of Piers Plowman, a religious allegory.",
+      "Thomas Malory": "A 15th-century English author, known for Le Morte d'Arthur."
+    },
+    "explication": "These twenty-four tales are told by pilgrims on their way from Southwark to the tomb of Thomas Becket in Canterbury; they rank among the very first great works of English literature.\n\nSource: https://fr.wikipedia.org/wiki/Les_Contes_de_Canterbury",
+    "astuce": "CHAUCER comes from the French for “shoemaker”: just the name for a pilgrims' walk to Canterbury."
+  },
+  {
+    "id": "b27a5f80-49a9-4174-ab6f-90a28399c6da",
+    "statut": "a-adapter",
+    "raison": "Poète et pseudonyme peu connus hors de France, malgré le Nobel.",
+    "enonce": "Which French poet and diplomat, winner of the 1960 Nobel Prize in Literature, wrote under the pen name Saint-John Perse?",
+    "reponse": "Alexis Leger",
+    "choix": [
+      "Alexis Leger",
+      "Paul Valéry",
+      "Henri Michaux",
+      "Blaise Cendrars"
+    ],
+    "notesParChoix": null,
+    "explication": "A senior official at the Quai d'Orsay, the French Foreign Ministry, he adopted this pen name to keep his diplomatic career separate from his poetry.\n\nSource: https://fr.wikipedia.org/wiki/Saint-John_Perse",
+    "astuce": "Before Saint-John Perse, he signed SAINT-Leger Leger: under the “Saint” hides Alexis LEGER."
+  },
+  {
+    "id": "ea5cc0e3-8b77-4b5c-abb8-73d776afa958",
+    "statut": "traduite",
+    "enonce": "Which German poet and playwright wrote Faust, one of the major works of German literature?",
+    "reponse": "Johann Wolfgang von Goethe",
+    "choix": [
+      "Johann Wolfgang von Goethe",
+      "Friedrich Schiller",
+      "Thomas Mann",
+      "Heinrich Heine"
+    ],
+    "notesParChoix": null,
+    "explication": "Goethe worked on Faust for much of his life, publishing the first part in 1808; the second, finished shortly before his death in March 1832, appeared only after he died.\n\nSource: https://fr.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe",
+    "astuce": null
+  },
+  {
+    "id": "a598a18a-d8df-4022-b098-809f376f8752",
+    "statut": "traduite",
+    "enonce": "Which Irish poet and playwright, winner of the 1923 Nobel Prize in Literature, is a major figure of the Irish Literary Revival?",
+    "reponse": "William Butler Yeats",
+    "choix": [
+      "William Butler Yeats",
+      "James Joyce",
+      "Seamus Heaney",
+      "Oscar Wilde"
+    ],
+    "notesParChoix": {
+      "James Joyce": "The Irish novelist of Ulysses (1922) never received the Nobel Prize.",
+      "Seamus Heaney": "Also an Irish poet, but Nobel Prize in Literature in 1995.",
+      "Oscar Wilde": "An Irish playwright who died in 1900, before the first Nobel Prize in Literature (1901)."
+    },
+    "explication": "Yeats also served as a senator of the new Irish Free State in the 1920s.\n\nSource: https://fr.wikipedia.org/wiki/William_Butler_Yeats",
+    "astuce": null
+  },
+  {
+    "id": "27add604-9ec8-4878-ab25-f382e405385f",
+    "statut": "traduite",
+    "enonce": "Which Mexican poet and essayist, winner of the 1990 Nobel Prize in Literature, wrote the essay The Labyrinth of Solitude (1950) on Mexican identity?",
+    "reponse": "Octavio Paz",
+    "choix": [
+      "Octavio Paz",
+      "Carlos Fuentes",
+      "Juan Rulfo",
+      "Carlos Monsiváis"
+    ],
+    "notesParChoix": {
+      "Carlos Fuentes": "A Mexican novelist, author of Where the Air Is Clear, not a Nobel laureate.",
+      "Juan Rulfo": "A Mexican novelist, author of Pedro Páramo, not a Nobel laureate.",
+      "Carlos Monsiváis": "A Mexican essayist and chronicler, not a Nobel laureate."
+    },
+    "explication": "Octavio Paz received the Nobel Prize in Literature in 1990; his 1950 essay remains his best-known prose work.\n\nSource: https://fr.wikipedia.org/wiki/Octavio_Paz",
+    "astuce": "Alone in a labyrinth, at least there's PEACE — PAZ in Spanish: Octavio Paz."
+  },
+  {
+    "id": "c2295c9a-aef8-444b-815d-e4e2607f5bb5",
+    "statut": "traduite",
+    "enonce": "Which 19th-century French poet and novelist wrote The Hunchback of Notre-Dame and Les Contemplations?",
+    "reponse": "Victor Hugo",
+    "choix": [
+      "Victor Hugo",
+      "Honoré de Balzac",
+      "Gustave Flaubert",
+      "Émile Zola"
+    ],
+    "notesParChoix": null,
+    "explication": "A central figure of French Romanticism, Hugo was also a committed politician, exiled for nearly twenty years on Jersey and then Guernsey for his opposition to Napoleon III.\n\nSource: https://fr.wikipedia.org/wiki/Victor_Hugo",
+    "astuce": null
+  },
+  {
+    "id": "36adee91-2a93-43ab-924f-06f72ab9861e",
+    "statut": "traduite",
+    "enonce": "Which French poet and novelist, author of The Little Prince, was also an aviator before vanishing in flight in 1944?",
+    "reponse": "Antoine de Saint-Exupéry",
+    "choix": [
+      "Antoine de Saint-Exupéry",
+      "Blaise Cendrars",
+      "Jean Giono",
+      "André Malraux"
+    ],
+    "notesParChoix": {
+      "Blaise Cendrars": "A poet and novelist (Prose of the Trans-Siberian, Gold), Swiss-born and naturalized French after losing an arm in 1915; he died in 1961, in Paris.",
+      "Jean Giono": "A novelist of Provence (Second Harvest, The Horseman on the Roof), who died in 1970 in his hometown of Manosque.",
+      "André Malraux": "He fought the Spanish Civil War in the air, leading the España squadron, but never as a pilot; he died in 1976, the author of Man's Fate."
+    },
+    "explication": "After the Bible, The Little Prince is one of the most translated books in the world, available in more than 600 languages and dialects; its narrator, an aviator stranded in the Sahara, resembles the author, who had himself crashed in the desert in 1935. Saint-Exupéry vanished on a reconnaissance mission over the Mediterranean; his plane was not located until 2000.\n\nSource: https://fr.wikipedia.org/wiki/Antoine_de_Saint-Exup%C3%A9ry",
+    "astuce": null
+  },
+  {
+    "id": "d1f139f0-bf40-4ffe-8a23-2ece6ec1ed2b",
+    "statut": "traduite",
+    "enonce": "Which 20th-century Portuguese poet and writer, known for writing under many heteronyms, wrote The Book of Disquiet?",
+    "reponse": "Fernando Pessoa",
+    "choix": [
+      "Fernando Pessoa",
+      "José Saramago",
+      "Luís de Camões",
+      "Eça de Queiroz"
+    ],
+    "notesParChoix": null,
+    "explication": "He wrote under dozens of assumed names; his major heteronyms each have their own biography and style, and The Book of Disquiet is attributed to Bernardo Soares, his “semi-heteronym.”\n\nSource: https://fr.wikipedia.org/wiki/Fernando_Pessoa",
+    "astuce": "PESSOA means “person” in Portuguese: he invented dozens of them."
+  },
+  {
+    "id": "191a7a8a-71e7-419d-a0a9-6d88d91c6962",
+    "statut": "traduite",
+    "enonce": "Which Florentine poet wrote The Divine Comedy in the 14th century?",
+    "reponse": "Dante Alighieri",
+    "choix": [
+      "Dante Alighieri",
+      "Petrarch",
+      "Boccaccio",
+      "Machiavelli"
+    ],
+    "notesParChoix": null,
+    "explication": "This long poem, describing a journey through Hell, Purgatory, and Paradise, left a deep mark on the Italian language — Dante wrote it in the Tuscan vernacular rather than in scholarly Latin.\n\nSource: https://fr.wikipedia.org/wiki/Dante_Alighieri",
+    "astuce": "A “Dantesque” vision is Dante's Inferno, the first stage of his Divine Comedy."
+  },
+  {
+    "id": "c3e72134-37e2-4544-9a6f-b83a63ca9336",
+    "statut": "traduite",
+    "enonce": "Which medieval French poet, who led a turbulent life as a robber, wrote The Testament?",
+    "reponse": "François Villon",
+    "choix": [
+      "François Villon",
+      "Christine de Pizan",
+      "Charles d'Orléans",
+      "Rutebeuf"
+    ],
+    "notesParChoix": null,
+    "explication": "All trace of him disappears for good in 1463, after a sentence commuted to banishment.\n\nSource: https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Villon",
+    "astuce": null
+  },
+  {
+    "id": "26ff5532-cf33-4e2c-8f98-3a4bb2278a03",
+    "statut": "a-adapter",
+    "raison": "astuce à réécrire : elle joue sur « RIMbaud » / « rimer », qui ne s'entend plus en anglais (rhyme).",
+    "enonce": "Which 19th-century French poet stopped writing poetry around the age of 20, before becoming an explorer and arms dealer in Africa?",
+    "reponse": "Arthur Rimbaud",
+    "choix": [
+      "Arthur Rimbaud",
+      "Paul Verlaine",
+      "Stéphane Mallarmé",
+      "Tristan Corbière"
+    ],
+    "notesParChoix": null,
+    "explication": "After a dazzling literary youth marked by a stormy relationship with Verlaine, Rimbaud abruptly gave up writing to lead a life of adventurer and trader, never to return to it.\n\nSource: https://fr.wikipedia.org/wiki/Arthur_Rimbaud",
+    "astuce": "RIMbaud stopped making RhYMes around 20, and for good."
+  },
+  {
+    "id": "e676cda2-5b09-4945-b3e1-3e07bd8fc352",
+    "statut": "traduite",
+    "enonce": "Which 19th-century French poet wrote The Flowers of Evil, a collection censored on its publication in 1857?",
+    "reponse": "Charles Baudelaire",
+    "choix": [
+      "Charles Baudelaire",
+      "Arthur Rimbaud",
+      "Paul Verlaine",
+      "Stéphane Mallarmé"
+    ],
+    "notesParChoix": null,
+    "explication": "Six of its poems were banned for offending public morals and decency after a famous trial — it was not until 1949 that France's Court of Cassation overturned the conviction.\n\nSource: https://fr.wikipedia.org/wiki/Les_Fleurs_du_mal",
+    "astuce": null
+  },
+  {
+    "id": "11e85084-c45e-4312-930c-2af03a02a50e",
+    "statut": "traduite",
+    "enonce": "Which French poet wrote the collection Calligrammes (1918), some of whose poems are laid out to draw the shape of their subject?",
+    "reponse": "Guillaume Apollinaire",
+    "choix": [
+      "Guillaume Apollinaire",
+      "André Breton",
+      "Paul Éluard",
+      "Louis Aragon"
+    ],
+    "notesParChoix": {
+      "André Breton": "Founder of Surrealism, a later movement influenced by Apollinaire.",
+      "Paul Éluard": "A Surrealist poet, later in the Resistance, not the author of Calligrammes.",
+      "Louis Aragon": "A Surrealist, then Communist, poet and novelist, with no link to this collection."
+    },
+    "explication": "The collection, subtitled “Poems of Peace and War 1913–1916,” gave its name to the calligram, a word coined by Apollinaire — like “surrealism,” which Breton later took up.\n\nSource: https://fr.wikipedia.org/wiki/Guillaume_Apollinaire",
+    "astuce": null
+  },
+  {
+    "id": "7654b6b3-ba3f-4b9c-8dc7-15fb4483fe0c",
+    "statut": "a-adapter",
+    "raison": "Poème et pièges (Aragon, Char, Desnos) surtout connus en France ; l'astuce française jouait sur « ÉLUard a ÉLU », perdu en anglais.",
+    "enonce": "Which French poet, active in the Resistance, wrote the famous poem “Liberty,” circulated secretly and then dropped by parachute over occupied France?",
+    "reponse": "Paul Éluard",
+    "choix": [
+      "Paul Éluard",
+      "Louis Aragon",
+      "René Char",
+      "Robert Desnos"
+    ],
+    "notesParChoix": {
+      "Louis Aragon": "Also a Resistance poet, author of “La Rose et le Réséda.”",
+      "René Char": "A poet and maquis leader, author of Leaves of Hypnos, drawn from his notebooks as a Resistance fighter.",
+      "Robert Desnos": "A Resistance poet, deported, who died of typhus in Theresienstadt in June 1945."
+    },
+    "explication": "The poem, published in 1942 in the clandestine collection Poésie et vérité 1942, was widely distributed by the Royal Air Force.\n\nSource: https://fr.wikipedia.org/wiki/Paul_%C3%89luard",
+    "astuce": "ÉLUARD's poem was meant to end on his wife Nusch's name; he chose the word “Liberty” instead."
+  },
+  {
+    "id": "0be15371-1f3d-4d56-a93c-2d2c00284e66",
+    "statut": "a-adapter",
+    "raison": "Œuvre et auteur surtout connus en France ; astuce à réécrire : elle repose sur « char » (blindé), qui ne dit rien en anglais.",
+    "enonce": "Which French poet, a Resistance fighter under the name “Captain Alexandre,” wrote the collection Leaves of Hypnos, published in 1946?",
+    "reponse": "René Char",
+    "choix": [
+      "René Char",
+      "Paul Éluard",
+      "Louis Aragon",
+      "Robert Desnos"
+    ],
+    "notesParChoix": {
+      "Paul Éluard": "A Resistance poet, author of the poem “Liberty,” but not of Leaves of Hypnos.",
+      "Louis Aragon": "A Resistance poet and novelist, author of Aurélien, a separate work.",
+      "Robert Desnos": "A Surrealist Resistance poet, who died in deportation in 1945, not the author of this collection."
+    },
+    "explication": "Char recorded in it fragments written while commanding a maquis in the Céreste area. Published in 1946, they were included in 1948 in the collection Fureur et mystère.\n\nSource: https://fr.wikipedia.org/wiki/Feuillets_d'Hypnos",
+    "astuce": "René CHAR, a tank's name for a maquis captain: Captain Alexandre is him."
+  },
+  {
+    "id": "8737c4f8-01a3-4a57-a52a-f5e8692ed5f4",
+    "statut": "traduite",
+    "enonce": "Which ancient Greek poet is traditionally credited with the Iliad and the Odyssey?",
+    "reponse": "Homer",
+    "choix": [
+      "Homer",
+      "Hesiod",
+      "Sophocles",
+      "Euripides"
+    ],
+    "notesParChoix": {
+      "Hesiod": "A Greek poet of the late 8th or early 7th century BC, author of the Theogony and Works and Days.",
+      "Sophocles": "An Athenian playwright of the 5th century BC: tragedies, not epics.",
+      "Euripides": "One of the three great tragedians of classical Athens, with Aeschylus and Sophocles."
+    },
+    "explication": "Homer's historical existence is still debated; some scholars think these epics, passed down orally for centuries, are the work of several successive authors rather than a single individual.\n\nSource: https://fr.wikipedia.org/wiki/Hom%C3%A8re",
+    "astuce": "HOMERIC laughter is the laughter of the Iliad's gods at limping Hephaestus."
+  },
+  {
+    "id": "9098f53b-3944-448f-8f86-e765b40c1d3f",
+    "statut": "traduite",
+    "enonce": "Which Latin poet wrote the Aeneid, the founding epic telling of Rome's mythical origins?",
+    "reponse": "Virgil",
+    "choix": [
+      "Virgil",
+      "Ovid",
+      "Horace",
+      "Lucretius"
+    ],
+    "notesParChoix": {
+      "Ovid": "The poet of the Metamorphoses and The Art of Love, who died in exile at Tomis.",
+      "Horace": "A close friend of Virgil, whom he called “half of my soul.”",
+      "Lucretius": "Author of De rerum natura, a philosophical poem, not an epic about Rome."
+    },
+    "explication": "On his deathbed, Virgil is said to have asked for the unfinished manuscript to be destroyed — a wish Augustus ignored.\n\nSource: https://fr.wikipedia.org/wiki/Virgile",
+    "astuce": null
+  },
+  {
+    "id": "4edbcec6-7b31-447d-8415-fcd0cd730929",
+    "statut": "traduite",
+    "enonce": "Which Latin poet wrote the Metamorphoses, a vast mythological poem in fifteen books recounting transformations?",
+    "reponse": "Ovid",
+    "choix": [
+      "Ovid",
+      "Virgil",
+      "Horace",
+      "Lucan"
+    ],
+    "notesParChoix": {
+      "Virgil": "The Latin poet of the Aeneid, an epic separate from the Metamorphoses.",
+      "Horace": "The Latin poet of the Odes and the Ars Poetica, not of narrative mythology.",
+      "Lucan": "The Latin poet of the Pharsalia, a historical epic on the Roman civil war."
+    },
+    "explication": "Composed at the start of the 1st century, this poem of nearly twelve thousand lines links several hundred mythological stories, from primordial Chaos to the apotheosis of Caesar.\n\nSource: https://fr.wikipedia.org/wiki/Métamorphoses_(Ovide)",
+    "astuce": null
+  },
+  {
+    "id": "ac9c1e82-8179-4db9-8a1d-517e67878d67",
+    "statut": "traduite",
+    "enonce": "Which poet from Saint Lucia, winner of the 1992 Nobel Prize in Literature, wrote Omeros (1990), a vast Caribbean epic in 64 chapters?",
+    "reponse": "Derek Walcott",
+    "choix": [
+      "Derek Walcott",
+      "V. S. Naipaul",
+      "Kamau Brathwaite",
+      "Aimé Césaire"
+    ],
+    "notesParChoix": {
+      "V. S. Naipaul": "A Trinidadian writer, 2001 Nobel laureate, but a novelist rather than an epic poet.",
+      "Kamau Brathwaite": "A renowned Barbadian poet, never a Nobel laureate in literature.",
+      "Aimé Césaire": "A Martinican poet, founder of Négritude, never a Nobel laureate in literature."
+    },
+    "explication": "This long epic poem transposes Homeric figures into the contemporary world of the Caribbean.\n\nSource: https://fr.wikipedia.org/wiki/Derek_Walcott",
+    "astuce": null
+  },
+  {
+    "id": "2ddcb40b-6a12-4058-b514-c1ab5ee54534",
+    "statut": "traduite",
+    "enonce": "Which poet, winner of the 1971 Nobel Prize in Literature, is famous for his love poems and his political activism?",
+    "reponse": "Pablo Neruda",
+    "choix": [
+      "Pablo Neruda",
+      "Octavio Paz",
+      "Gabriela Mistral",
+      "César Vallejo"
+    ],
+    "notesParChoix": {
+      "Octavio Paz": "A Mexican poet, Nobel Prize in Literature in 1990, nineteen years after Neruda.",
+      "Gabriela Mistral": "Also a Chilean poet, but a Nobel laureate as early as 1945: the first from Latin America.",
+      "César Vallejo": "A Peruvian poet who died in 1938, never a Nobel laureate."
+    },
+    "explication": "The Chilean poet wrote, among others, Twenty Love Poems and a Song of Despair (1924); elected senator in 1945, he joined the Communist Party that same year.\n\nSource: https://fr.wikipedia.org/wiki/Pablo_Neruda",
+    "astuce": null
+  },
+  {
+    "id": "2d03ab98-c54c-416f-ba1c-323713ef0cd0",
+    "statut": "a-adapter",
+    "raison": "Institution française (prix littéraires) peu connue hors de France.",
+    "enonce": "Which French literary prize, created in 1904 by contributors to the magazine La Vie heureuse, is awarded every year by an all-female jury?",
+    "reponse": "The Prix Femina",
+    "choix": [
+      "The Prix Femina",
+      "The Prix Goncourt",
+      "The Prix Renaudot",
+      "The Prix Médicis"
+    ],
+    "notesParChoix": {
+      "The Prix Goncourt": "A literary prize created in 1903, awarded by the Académie Goncourt, a mixed jury.",
+      "The Prix Renaudot": "Created in 1926 by ten journalists and critics waiting for the Goncourt verdict; its jury is mixed.",
+      "The Prix Médicis": "A prize created in 1958, with a mixed jury of writers and critics."
+    },
+    "explication": "Created in reaction to the Goncourt, seen as misogynistic — its jury of ten men ignored women novelists —, the Prix Femina is now awarded by a jury of twelve women of letters; there were twenty-two at its founding.\n\nSource: https://fr.wikipedia.org/wiki/Prix_Femina",
+    "astuce": "Femina means “woman” in Latin: the prize carries its all-female jury in its very name."
+  },
+  {
+    "id": "0db8e39f-8be1-4850-a330-2b9bac2262d1",
+    "statut": "traduite",
+    "enonce": "Which autobiographical novel by Marguerite Duras, about her adolescence in French Indochina, won the Prix Goncourt in 1984?",
+    "reponse": "The Lover",
+    "choix": [
+      "The Lover",
+      "Hiroshima mon amour",
+      "The Sea Wall",
+      "Moderato Cantabile"
+    ],
+    "notesParChoix": {
+      "Hiroshima mon amour": "A screenplay by Duras (1959), not a prize-winning novel.",
+      "The Sea Wall": "An earlier Duras novel (1950) also set in Indochina, which won no prize.",
+      "Moderato Cantabile": "A Duras novel published in 1958, not set in Indochina."
+    },
+    "explication": "The novel tells of a fifteen-year-old girl's affair with her Chinese lover in Indochina. The Lover won the Prix Goncourt in 1984 — Duras had missed it in 1950 with The Sea Wall — and became a huge international success.\n\nSource: https://fr.wikipedia.org/wiki/Marguerite_Duras",
+    "astuce": null
+  },
+  {
+    "id": "5497e73f-6b8e-447c-b470-131ed311e058",
+    "statut": "traduite",
+    "enonce": "Which short novel by Colette, published in 1944, tells how a Parisian teenager is trained by her grandmother and great-aunt in the ways of the demimonde?",
+    "reponse": "Gigi",
+    "choix": [
+      "Gigi",
+      "Chéri",
+      "The Vagabond",
+      "The Ripening Seed"
+    ],
+    "notesParChoix": {
+      "Chéri": "A Colette novel published in 1920, about the affair between an aging courtesan and a young man.",
+      "The Vagabond": "A Colette novel published in 1910, inspired by her own music-hall career.",
+      "The Ripening Seed": "A Colette novel published in 1923, about two teenagers' awakening to love."
+    },
+    "explication": "The heroine, Gilberte, known as Gigi, ends up refusing the role of mistress and is married instead by her wealthy suitor.\n\nSource: https://fr.wikipedia.org/wiki/Gigi_(nouvelle)",
+    "astuce": null
+  },
+  {
+    "id": "9cc3203d-7421-4ec0-bf37-0f3707e966d9",
+    "statut": "a-adapter",
+    "raison": "Œuvre et prix surtout connus en France ; l'astuce repose sur le titre français (Le Testament français), publié aux États-Unis sous le titre Dreams of My Russian Summers.",
+    "enonce": "Which novel by Andreï Makine, a Russian-born writer naturalized French, won both the Prix Goncourt and the Prix Médicis in 1995?",
+    "reponse": "Dreams of My Russian Summers",
+    "choix": [
+      "Dreams of My Russian Summers",
+      "The Rock of Tanios",
+      "The Kindly Ones",
+      "The Crime of Olga Arbyelina"
+    ],
+    "notesParChoix": {
+      "The Rock of Tanios": "A novel by Amin Maalouf, 1993 Prix Goncourt.",
+      "The Kindly Ones": "A novel by Jonathan Littell, winner of the Prix Goncourt and the Académie française's Grand Prix du roman in 2006.",
+      "The Crime of Olga Arbyelina": "A novel by Andreï Makine, but published in 1998, three years after Dreams of My Russian Summers."
+    },
+    "explication": "The novel also won the Goncourt des lycéens, and this success earned Makine French citizenship the following year, after several refusals since 1991.\n\nSource: https://fr.wikipedia.org/wiki/Andreï_Makine",
+    "astuce": "The Russian who became FRENCH signed Le Testament FRANÇAIS, its original title."
+  },
+  {
+    "id": "42413f50-3df1-4542-bf8a-24d1a6754294",
+    "statut": "traduite",
+    "enonce": "Which Italo Calvino novel, published in 1957, tells of a young 18th-century nobleman who climbs a tree at age twelve and never comes down again?",
+    "reponse": "The Baron in the Trees",
+    "choix": [
+      "The Baron in the Trees",
+      "The Cloven Viscount",
+      "The Nonexistent Knight",
+      "If on a Winter's Night a Traveler"
+    ],
+    "notesParChoix": {
+      "The Cloven Viscount": "The first part of the same Calvino trilogy, published in 1952.",
+      "The Nonexistent Knight": "The third part of the trilogy, published in 1959.",
+      "If on a Winter's Night a Traveler": "A late, experimental Calvino novel, published in 1979."
+    },
+    "explication": "The second part of the trilogy Our Ancestors, the novel uses fable to question individual freedom.\n\nSource: https://fr.wikipedia.org/wiki/Le_Baron_perché",
+    "astuce": null
+  }
+]

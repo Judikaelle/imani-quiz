@@ -1,0 +1,900 @@
+[
+  {
+    "id": "bf12b809-8263-43e6-961e-f7948024f8fe",
+    "statut": "traduite",
+    "enonce": "Which Greek musician, whose song charmed wild beasts and rocks, lost his wife forever by turning back to look at her before leaving the Underworld?",
+    "reponse": "Orpheus",
+    "choix": [
+      "Orpheus",
+      "Amphion",
+      "Linus",
+      "Musaeus"
+    ],
+    "notesParChoix": {
+      "Amphion": "Built the walls of Thebes to the sound of his lyre — a different myth.",
+      "Linus": "Legendary musician killed by his pupil Heracles.",
+      "Musaeus": "Legendary poet, a disciple of Orpheus according to tradition."
+    },
+    "explication": "His wife, the dryad Eurydice, had died of a snakebite on their wedding day. Moved by his music, Hades gave her back on one condition: that he not turn around before reaching the world of the living.\n\nSource: https://fr.wikipedia.org/wiki/Orphée",
+    "astuce": null
+  },
+  {
+    "id": "85d0d537-1cf2-4aaa-940a-6ae8d6b8df41",
+    "statut": "traduite",
+    "enonce": "Which character in the Ramayana, son of the wind god Vayu, leaped all the way to Lanka to find Sita and became Rama's most faithful ally?",
+    "reponse": "Hanuman",
+    "choix": [
+      "Hanuman",
+      "Garuda",
+      "Sugriva",
+      "Jatayu"
+    ],
+    "notesParChoix": {
+      "Garuda": "A half-man, half-eagle being, the mount of Vishnu, distinct from Hanuman.",
+      "Sugriva": "King of the monkeys of Kishkindha and an ally of Rama, but a son of the sun god Surya, not of Vayu.",
+      "Jatayu": "King of the vultures, who tries in vain to save Sita from her abductor."
+    },
+    "explication": "Hanuman has the appearance of a monkey, a black-faced langur; he is often shown tearing open his chest to reveal Rama and Sita inside, an image of his unfailing devotion.\n\nSource: https://fr.wikipedia.org/wiki/Hanumān",
+    "astuce": null
+  },
+  {
+    "id": "953a93ad-943e-47a6-be23-8b6c608ec2dc",
+    "statut": "traduite",
+    "enonce": "Which king of Iolcus usurped the throne of his half-brother Aeson, then sent his nephew Jason to fetch the Golden Fleece, hoping he would never return?",
+    "reponse": "Pelias",
+    "choix": [
+      "Pelias",
+      "Aeetes",
+      "Laomedon",
+      "Oeneus"
+    ],
+    "notesParChoix": {
+      "Aeetes": "King of Colchis, keeper of the Golden Fleece; he does not reign at Iolcus.",
+      "Laomedon": "Legendary king of Troy, father of Priam, with no link to the Golden Fleece.",
+      "Oeneus": "King of Calydon, father of Meleager, with no part in the Argonauts' expedition."
+    },
+    "explication": "Pelias usurped the throne of Iolcus from his half-brother Aeson. Recognizing in Jason, who arrived wearing a single sandal, the man an oracle had foretold would bring his death, he sent him to fetch the Golden Fleece from Colchis, thinking he would never see him again.\n\nSource: https://fr.wikipedia.org/wiki/Pélias",
+    "astuce": null
+  },
+  {
+    "id": "19c059cc-63ba-4fa7-b405-d0bf523fa041",
+    "statut": "a-adapter",
+    "raison": "Explication bâtie en partie sur une étymologie française (le mot « pactole »), traduite avec sa glose ; à remplacer par un fait qui parle à un public anglophone.",
+    "enonce": "Which king of Phrygia, according to myth, turned everything he touched into gold, including his own food?",
+    "reponse": "Midas",
+    "choix": [
+      "Midas",
+      "Priam",
+      "Tantalus",
+      "Sisyphus"
+    ],
+    "notesParChoix": null,
+    "explication": "This gift, granted by Dionysus as a reward for a service rendered, soon proved to be a curse when Midas realized he could no longer eat or drink — he had to beg the god to take it back. To rid himself of it, he bathed in the Pactolus, which then ran with gold: the French word pactole, “windfall,” comes from this river.\n\nSource: https://fr.wikipedia.org/wiki/Midas",
+    "astuce": null
+  },
+  {
+    "id": "79c7d4da-f507-4241-bf9e-3b11086933b5",
+    "statut": "traduite",
+    "enonce": "Which king of the Tuatha Dé Danann had to give up his throne for a time after losing an arm at the First Battle of Mag Tuired, a disability that barred him from kingship under Celtic custom?",
+    "reponse": "Nuada",
+    "choix": [
+      "Nuada",
+      "Lugh",
+      "Bres",
+      "Ogma"
+    ],
+    "notesParChoix": {
+      "Lugh": "Nuada's successor, who leads the Tuatha Dé Danann against the Fomorians.",
+      "Bres": "King imposed on the Tuatha Dé Danann while Nuada was unfit to rule, judged a tyrant.",
+      "Ogma": "Champion of the Tuatha Dé Danann and brother of the Dagda, credited with inventing ogham writing."
+    },
+    "explication": "Nuada received a silver arm from the physician Dian Cécht, hence his epithet Airgetlám, “of the silver arm,” then an arm of flesh grafted on by Miach, Dian Cécht's son, and took the throne back from Bres.\n\nSource: https://fr.wikipedia.org/wiki/Nuada",
+    "astuce": null
+  },
+  {
+    "id": "e9cab951-d1f0-4e29-9976-94765d58b6b6",
+    "statut": "traduite",
+    "enonce": "Which king of the devas, in the Vedas, slew the serpent Vritra to set the waters free?",
+    "reponse": "Indra",
+    "choix": [
+      "Indra",
+      "Varuna",
+      "Agni",
+      "Vayu"
+    ],
+    "notesParChoix": {
+      "Varuna": "Vedic god of the cosmic order and of the waters, distinct from Indra.",
+      "Agni": "God of fire and of sacrifices.",
+      "Vayu": "Vedic god of the wind, not the vanquisher of Vritra."
+    },
+    "explication": "This battle, sung in the Rigveda, earned him the epithet Vritrahan, “slayer of Vritra”; he strikes down the serpent with the Vajra, the thunderbolt Tvashtri forged for him.\n\nSource: https://fr.wikipedia.org/wiki/Indra",
+    "astuce": null
+  },
+  {
+    "id": "db857fb4-7dbe-4713-be51-82388e147166",
+    "statut": "traduite",
+    "enonce": "Which legendary king of Thebes unknowingly killed his father and married his mother, a myth taken up by psychoanalysis?",
+    "reponse": "Oedipus",
+    "choix": [
+      "Oedipus",
+      "Agamemnon",
+      "Creon",
+      "Laius"
+    ],
+    "notesParChoix": null,
+    "explication": "Abandoned at birth because of a prophecy that he would kill his father, Oedipus ended up fulfilling that fate without suspecting who his parents really were — psychoanalysis drew the “Oedipus complex” from his story.\n\nSource: https://fr.wikipedia.org/wiki/%C5%92dipe",
+    "astuce": null
+  },
+  {
+    "id": "38925856-cfcf-49fd-baab-dc596b037d44",
+    "statut": "traduite",
+    "enonce": "Which legendary king took his own life on seeing the black sails of his son Theseus's ship returning from Crete?",
+    "reponse": "Aegeus",
+    "choix": [
+      "Aegeus",
+      "Minos",
+      "Priam",
+      "Pelops"
+    ],
+    "notesParChoix": {
+      "Minos": "King of Crete, husband of Pasiphaë, the Minotaur's mother: it was to him that Athens delivered its tribute of young people. He is not Theseus's father.",
+      "Priam": "Legendary king of Troy during the Trojan War, with no link to Theseus.",
+      "Pelops": "Founding hero of the line of the kings of Mycenae, with no link to this episode."
+    },
+    "explication": "Theseus had promised to hoist white sails if he defeated the Minotaur, but he forgot his promise. Seeing the black sails, his father Aegeus, king of Athens, believed him dead and took his own life in despair; according to the Latin tradition, the Aegean Sea takes its name from him.\n\nSource: https://fr.wikipedia.org/wiki/Égée_(mythologie)",
+    "astuce": null
+  },
+  {
+    "id": "627eb4c9-18ab-4729-8743-5addd54b4de1",
+    "statut": "traduite",
+    "enonce": "Which Norse sea serpent or dragon, so huge that it encircles the whole world while biting its own tail, is the sworn enemy of the thunder god?",
+    "reponse": "Jörmungandr",
+    "choix": [
+      "Jörmungandr",
+      "Nidhogg",
+      "Fafnir",
+      "Ratatoskr"
+    ],
+    "notesParChoix": {
+      "Nidhogg": "Dragon or serpent that gnaws at the roots of the world tree: it lives underground, not in the ocean surrounding the lands.",
+      "Fafnir": "Dwarf turned dragon to guard a cursed treasure, slain by the hero Sigurd: nothing to do with Thor or the sea.",
+      "Ratatoskr": "Not a serpent: the squirrel that runs up and down the world tree carrying hateful words between Nidhogg and the eagle at the top."
+    },
+    "explication": "According to the prophecy of Ragnarök, Thor and Jörmungandr are destined to kill each other in the final battle: the serpent poisons Thor as he strikes it down with his hammer, then Thor takes nine steps before dying. This Midgard Serpent had been thrown into the sea by Odin and grew there until it girdled the world.\n\nSource: https://fr.wikipedia.org/wiki/J%C3%B6rmungand",
+    "astuce": null
+  },
+  {
+    "id": "64a3e125-207e-417a-a656-24bd0bb9604d",
+    "statut": "traduite",
+    "enonce": "Which Greek huntress, said to be unbeatable in a footrace, was defeated only after Hippomenes scattered along the course three golden apples given by Aphrodite?",
+    "reponse": "Atalanta",
+    "choix": [
+      "Atalanta",
+      "Camilla",
+      "Cyrene",
+      "Britomartis"
+    ],
+    "notesParChoix": {
+      "Camilla": "Legendary warrior of the Volsci in Virgil's Aeneid.",
+      "Cyrene": "Nymph loved by Apollo, mother of Aristaeus.",
+      "Britomartis": "Cretan nymph associated with Artemis."
+    },
+    "explication": "Atalanta would accept as husband only the man who could beat her in a race, and the losers were put to death. Hippomenes dropped along the way three golden apples given by Aphrodite; she stopped to pick them up, and so lost the race.\n\nSource: https://fr.wikipedia.org/wiki/Atalante",
+    "astuce": null
+  },
+  {
+    "id": "045b0c7e-54a8-41b4-a508-39ccfd8378a8",
+    "statut": "traduite",
+    "enonce": "Which creature of Greek mythology has the body of a lion and the head of a woman, and asks riddles of travelers?",
+    "reponse": "The Sphinx",
+    "choix": [
+      "The Sphinx",
+      "The Chimera",
+      "The Gorgon",
+      "The Minotaur"
+    ],
+    "notesParChoix": null,
+    "explication": "The Sphinx of Thebes asked travelers a famous riddle (“What animal walks on four legs in the morning, two at noon, and three in the evening?”) and devoured those who failed to answer — Oedipus was the only one to solve it.\n\nSource: https://fr.wikipedia.org/wiki/Sphinx_(cr%C3%A9ature)",
+    "astuce": null
+  },
+  {
+    "id": "068f51df-c18e-43ba-b84e-de94bc79df3d",
+    "statut": "traduite",
+    "enonce": "Which Hindu goddess of wealth and prosperity is often depicted with four arms, seated on a lotus, surrounded by gold coins?",
+    "reponse": "Lakshmi",
+    "choix": [
+      "Lakshmi",
+      "Saraswati",
+      "Kali",
+      "Durga"
+    ],
+    "notesParChoix": null,
+    "explication": "She is especially worshipped during Diwali, the Hindu festival of lights, when homes are lit up to welcome her.\n\nSource: https://fr.wikipedia.org/wiki/Lakshmi",
+    "astuce": null
+  },
+  {
+    "id": "f166c613-4e9f-4d68-ae42-e5e5e3127290",
+    "statut": "traduite",
+    "enonce": "Which fierce Hindu goddess, whose name evokes time, is depicted dancing on her husband's body, wearing a necklace of skulls, her tongue sticking out?",
+    "reponse": "Kali",
+    "choix": [
+      "Kali",
+      "Durga",
+      "Lakshmi",
+      "Saraswati"
+    ],
+    "notesParChoix": {
+      "Durga": "Kali is often seen as her emanation, but the iconography described is not hers.",
+      "Lakshmi": "A benevolent goddess, with nothing of this macabre iconography.",
+      "Saraswati": "A peaceful goddess, never shown adorned with skulls."
+    },
+    "explication": "Her name comes from the Sanskrit kāla, time “that destroys all things.” According to one story, drunk on her victory, she trampled without noticing her husband, who had come to stop her, then stuck out her tongue in shame when she realized it.\n\nSource: https://fr.wikipedia.org/wiki/Kali",
+    "astuce": null
+  },
+  {
+    "id": "6e8804ca-36ea-4a79-8fcb-e5f71f7493b4",
+    "statut": "traduite",
+    "enonce": "Which Hindu goddess, a reincarnation of Sati who became Shiva's wife after long austerities to win him, is the mother of Ganesha?",
+    "reponse": "Parvati",
+    "choix": [
+      "Parvati",
+      "Saraswati",
+      "Lakshmi",
+      "Sita"
+    ],
+    "notesParChoix": {
+      "Saraswati": "Goddess of knowledge and the arts, Brahma's consort in the tradition.",
+      "Lakshmi": "Goddess of prosperity, Vishnu's consort.",
+      "Sita": "Rama's wife in the Ramayana, held to be an avatar of Lakshmi."
+    },
+    "explication": "Her name means “she of the mountain”: she is the daughter of Himavat, king of the Himalayas. According to myth, she conceived Ganesha on her own, and Shiva later recognized him as his son; Durga and Kali are among her other names.\n\nSource: https://fr.wikipedia.org/wiki/Parvati",
+    "astuce": null
+  },
+  {
+    "id": "df176284-5e27-4d59-9212-c726ab1479a8",
+    "statut": "traduite",
+    "enonce": "Which Roman goddess, patron of craftsmen, was celebrated every year at the Quinquatria?",
+    "reponse": "Minerva",
+    "choix": [
+      "Minerva",
+      "Juno",
+      "Ceres",
+      "Bellona"
+    ],
+    "notesParChoix": null,
+    "explication": "According to Ovid, craftsmen, physicians, and teachers celebrated her on March 19; on that day, pupils gave their teachers a present called the “minerval.”\n\nSource: https://fr.wikipedia.org/wiki/Minerve_(mythologie)",
+    "astuce": null
+  },
+  {
+    "id": "266bb240-478b-4897-b263-03c86baa7b44",
+    "statut": "traduite",
+    "enonce": "Which Vanir goddess of love and magic (seiðr), owner of the necklace Brísingamen, welcomes half of the warriors fallen in battle to her realm, Fólkvangr?",
+    "reponse": "Freyja",
+    "choix": [
+      "Freyja",
+      "Frigg",
+      "Idun",
+      "Sif"
+    ],
+    "notesParChoix": {
+      "Frigg": "Odin's wife, goddess of marriage and motherhood.",
+      "Idun": "Keeper of the apples of youth.",
+      "Sif": "Thor's wife, known for her golden hair."
+    },
+    "explication": "Freyja, sister of Freyr, shares the warriors who die in battle with Odin: half go to her realm, Fólkvangr, the other half to Valhalla. Her necklace Brísingamen, forged by dwarves, is one of her most famous attributes. Her name means “the Lady”; it is related to the German Frau.\n\nSource: https://fr.wikipedia.org/wiki/Freyja",
+    "astuce": null
+  },
+  {
+    "id": "2f0eae38-f66f-4b31-a889-9b37ad18a3d9",
+    "statut": "traduite",
+    "enonce": "Which Egyptian goddess, the personification of truth and cosmic order, is represented by a feather that was weighed against the hearts of the dead at the judgment of the afterlife?",
+    "reponse": "Maat",
+    "choix": [
+      "Maat",
+      "Isis",
+      "Nephthys",
+      "Sekhmet"
+    ],
+    "notesParChoix": {
+      "Isis": "Goddess of magic and motherhood, associated with the mourning of Osiris.",
+      "Nephthys": "Funerary goddess, Isis's sister, who protects the dead without embodying the cosmic order.",
+      "Sekhmet": "Warrior goddess, with no link to the weighing of the heart."
+    },
+    "explication": "Daughter of Ra, Maat personified order, truth, and cosmic balance against chaos (isfet); at the weighing of the heart, her symbol, an ostrich feather, was placed on the other pan of the scales, opposite the heart of the deceased. A heart heavier than the feather was swallowed by the devourer Ammit; one as light as the feather opened the afterlife to the deceased.\n\nSource: https://fr.wikipedia.org/wiki/Maât",
+    "astuce": null
+  },
+  {
+    "id": "6f59d0c8-1a67-4a19-aaf6-e76b3fd122ac",
+    "statut": "traduite",
+    "enonce": "Which Egyptian goddess, sister of Isis, is associated with mourning and the protection of the dead?",
+    "reponse": "Nephthys",
+    "choix": [
+      "Nephthys",
+      "Hathor",
+      "Sekhmet",
+      "Bastet"
+    ],
+    "notesParChoix": {
+      "Hathor": "Goddess of love, beauty, and music, daughter of Ra: she is not Isis's sister.",
+      "Sekhmet": "Lion-headed warrior goddess, daughter of Ra, who embodies the destructive power of the Sun.",
+      "Bastet": "Cat-shaped goddess, protector of the home and of pregnant women, daughter of Ra and not Isis's sister."
+    },
+    "explication": "She traditionally accompanies Isis in funeral rites, notably in putting back together the body of Osiris, dismembered by Set.\n\nSource: https://fr.wikipedia.org/wiki/Nephtys",
+    "astuce": null
+  },
+  {
+    "id": "62b1e83b-61a3-4c0d-830e-8a48b9bd6cbc",
+    "statut": "traduite",
+    "enonce": "Which legendary warrior, queen of the Amazons, is said to have fought alongside the Trojans and was killed by Achilles, who supposedly fell in love with her as she died?",
+    "reponse": "Penthesilea",
+    "choix": [
+      "Penthesilea",
+      "Hippolyta",
+      "Antiope",
+      "Camilla"
+    ],
+    "notesParChoix": {
+      "Hippolyta": "Queen of the Amazons whose girdle Heracles must bring back (his ninth labor); according to several authors, Penthesilea had killed her by accident while hunting.",
+      "Antiope": "Amazon, sister of Hippolyta, wife of Theseus and mother of his son Hippolytus: she did not fight at Troy.",
+      "Camilla": "Volscian warrior of the Aeneid: she fights against Aeneas's Trojans, in Italy, and Virgil compares her precisely to Penthesilea."
+    },
+    "explication": "This myth, told in texts later than the Iliad, depicts Achilles's remorse, overwhelmed with regret on discovering the beauty of the Amazon queen he had just killed in combat. Penthesilea had come to Troy's aid after the death of Hector.\n\nSource: https://fr.wikipedia.org/wiki/Penth%C3%A9sil%C3%A9e",
+    "astuce": null
+  },
+  {
+    "id": "c49136d4-51d6-4211-8c3e-3890bac8740f",
+    "statut": "traduite",
+    "enonce": "Which heroine of Hindu epic, abducted and then rescued, had to undergo a trial by fire (Agni Pariksha) to prove her faithfulness to her husband?",
+    "reponse": "Sita",
+    "choix": [
+      "Sita",
+      "Draupadi",
+      "Radha",
+      "Savitri"
+    ],
+    "notesParChoix": {
+      "Draupadi": "Shared wife of the five Pandava brothers in the Mahabharata.",
+      "Radha": "Krishna's youthful companion, a figure of loving devotion.",
+      "Savitri": "Heroine known for saving her husband Satyavan from death through her cleverness."
+    },
+    "explication": "She throws herself into the fire and comes out unharmed, proof of her purity. Her name means “furrow”: according to legend, King Janaka found her while plowing the earth.\n\nSource: https://fr.wikipedia.org/wiki/S%C4%ABt%C4%81",
+    "astuce": null
+  },
+  {
+    "id": "de17483e-305f-4402-aa3d-eb12acf1fbf2",
+    "statut": "traduite",
+    "enonce": "Which sorceress of Greek mythology, an expert in poisons, turned Odysseus's companions into swine?",
+    "reponse": "Circe",
+    "choix": [
+      "Circe",
+      "Medea",
+      "Hecate",
+      "Calypso"
+    ],
+    "notesParChoix": null,
+    "explication": "Odysseus, protected by a magic herb given to him by the god Hermes, resisted the transformation and forced Circe to give his companions back their human form — he then stayed a year on her island before setting sail again.\n\nSource: https://fr.wikipedia.org/wiki/Circ%C3%A9",
+    "astuce": null
+  },
+  {
+    "id": "83ec51ff-817c-4a68-a76d-afb6ebe45985",
+    "statut": "traduite",
+    "enonce": "Which queen of Thebes, having boasted of having more children than the goddess Leto, saw her children killed by the goddess's twins and was then turned into a weeping rock?",
+    "reponse": "Niobe",
+    "choix": [
+      "Niobe",
+      "Antiope",
+      "Alcmene",
+      "Ino"
+    ],
+    "notesParChoix": {
+      "Antiope": "Name of an Amazon queen, and of a Boeotian princess, mother of Amphion — Niobe's husband.",
+      "Alcmene": "Mother of Heracles, seduced by Zeus.",
+      "Ino": "Aunt and nurse of Dionysus."
+    },
+    "explication": "Proud of her many children (the Niobids) compared with Leto, mother only of Apollo and Artemis, Niobe saw her family wiped out by these two avenging gods, then was turned into a rock on Mount Sipylus.\n\nSource: https://fr.wikipedia.org/wiki/Niobé_(fille_de_Tantale)",
+    "astuce": null
+  },
+  {
+    "id": "80fea4fd-8e5d-4629-9033-d93075a324fb",
+    "statut": "traduite",
+    "enonce": "Which legendary queen of Connacht started the war of the Táin Bó Cúailnge by trying to seize the Brown Bull of Cooley, refusing to let her husband own more wealth than she did?",
+    "reponse": "Medb",
+    "choix": [
+      "Medb",
+      "Deirdre",
+      "Macha",
+      "Étaín"
+    ],
+    "notesParChoix": {
+      "Deirdre": "Tragic heroine of the Ulster Cycle, at the origin of an ill-fated elopement, not of this war.",
+      "Macha": "Figure associated with horses and with a curse weighing on the warriors of Ulster.",
+      "Étaín": "Heroine of a myth of love and reincarnation, with no link to this cattle raid."
+    },
+    "explication": "To match the wealth of her husband Ailill, Queen Medb of Connacht coveted the Brown Bull of Cooley and raised an army to seize it, starting the war of the Táin Bó Cúailnge, in which Cú Chulainn defended Ulster single-handed.\n\nSource: https://fr.wikipedia.org/wiki/Medb",
+    "astuce": null
+  },
+  {
+    "id": "2296e53c-9e85-4b9b-be27-4040a862e9f5",
+    "statut": "traduite",
+    "enonce": "Which dwarf smiths made the thunder god's hammer, the ring Draupnir, and the boar Gullinbursti, in a wager in which Loki had staked his head?",
+    "reponse": "Brokkr and Eitri",
+    "choix": [
+      "Brokkr and Eitri",
+      "Fjalar and Galar",
+      "Durin and Dvalin",
+      "Fafnir and Regin"
+    ],
+    "notesParChoix": {
+      "Fjalar and Galar": "Dwarves who killed the wise Kvasir to make the mead of poetry.",
+      "Durin and Dvalin": "Dwarves named in the Völuspá and in the name lists of the Edda; they are not the smiths of the wager.",
+      "Fafnir and Regin": "Brothers, one turned into a dragon, the other a smith, linked to the legend of Sigurd."
+    },
+    "explication": "Challenged by Loki to outdo the sons of Ivaldi, the brothers Brokkr and Eitri — whom other manuscripts call Sindri — forged Gullinbursti, Draupnir, and Mjölnir. Loki, turned into a fly, managed only to shorten the hammer's handle; having lost, he saved his head by arguing that his neck had not been wagered, and Brokkr sewed his lips shut.\n\nSource: https://fr.wikipedia.org/wiki/Mjöllnir",
+    "astuce": null
+  },
+  {
+    "id": "72dd6c43-e19b-4fda-bf4b-b9e4e02fbf9b",
+    "statut": "traduite",
+    "enonce": "According to Irish legend, how many children of the god Lir were turned into swans for nine hundred years by their jealous stepmother Aoife?",
+    "reponse": "Four",
+    "choix": [
+      "Four",
+      "Three",
+      "Five",
+      "Seven"
+    ],
+    "notesParChoix": {
+      "Three": "That's the number of three-hundred-year periods of their exile, not the number of children, who are four.",
+      "Five": "One too many: Aoibh gave Lir only four children, one daughter and three sons.",
+      "Seven": "The legend counts only four: Fionnuala, Aodh, and the twins Fiachra and Conn."
+    },
+    "explication": "Aoibh had given Lir four children: Fionnuala and her brothers Aodh, Fiachra, and Conn, the last two being twins. Turned into swans, they spend three hundred years on Lough Derravaragh, three hundred on the Sea of Moyle, and three hundred in the bay of Erris.\n\nSource: https://fr.wikipedia.org/wiki/Oidheadh_Chloinne_Lir",
+    "astuce": null
+  },
+  {
+    "id": "ee2ca0b2-ab8c-4020-8abc-f659cc6fa9ea",
+    "statut": "traduite",
+    "enonce": "At the end of the war between the Aesir and the Vanir, which Aesir god was sent as a hostage to the Vanir, who judged him useless without Mimir's advice and cut off Mimir's head?",
+    "reponse": "Hœnir",
+    "choix": [
+      "Hœnir",
+      "Tyr",
+      "Vidar",
+      "Bragi"
+    ],
+    "notesParChoix": {
+      "Tyr": "An Aesir god too, but absent from the exchange of hostages that sealed the peace with the Vanir.",
+      "Vidar": "God of silence, Odin's avenger at Ragnarök.",
+      "Bragi": "God of poetry and eloquence."
+    },
+    "explication": "To seal the peace between the Aesir and the Vanir, Hœnir and Mimir were sent to the Vanir in exchange for Njord and his son Freyr; judging Hœnir mediocre without Mimir's advice, the Vanir beheaded Mimir and sent his head back to Odin, who kept it for its counsel.\n\nSource: https://fr.wikipedia.org/wiki/Guerre_entre_les_Ases_et_les_Vanes",
+    "astuce": null
+  },
+  {
+    "id": "71670ae2-50ee-4533-b73c-55a16b2f0fae",
+    "statut": "a-adapter",
+    "raison": "Explication faite d'expressions et d'un proverbe français (« pente savonneuse », « doigt dans l'engrenage », « Qui vole un œuf vole un bœuf »), traduits avec leur glose ; à remplacer par des équivalents anglais (thin end of the wedge, camel's nose).",
+    "enonce": "Claiming that a first action will inevitably lead, through an unproven chain of events, to an extreme consequence is a fallacy called:",
+    "reponse": "The slippery slope",
+    "choix": [
+      "The slippery slope",
+      "The false dilemma",
+      "The straw man",
+      "Post hoc ergo propter hoc"
+    ],
+    "notesParChoix": {
+      "The false dilemma": "Reduces the choice to two options when others exist.",
+      "The straw man": "Distorts the opposing view to refute it more easily.",
+      "Post hoc ergo propter hoc": "“After this, therefore because of this”: mistakes a mere sequence in time for a cause."
+    },
+    "explication": "French also calls it the “soapy slope,” the “fatal slope,” or “a finger caught in the gears,” and the proverb “Who steals an egg will steal an ox” can describe it too.\n\nSource: https://fr.wikipedia.org/wiki/Pente_savonneuse",
+    "astuce": null
+  },
+  {
+    "id": "0f824423-e976-486c-a8ed-e17c20956a5d",
+    "statut": "traduite",
+    "enonce": "Attacking the person making an argument (their reputation, their character…) rather than the argument itself is a fallacy commonly called:",
+    "reponse": "Ad hominem",
+    "choix": [
+      "Ad hominem",
+      "Appeal to authority",
+      "The straw man",
+      "Begging the question"
+    ],
+    "notesParChoix": null,
+    "explication": "Even if the person has a real flaw, that does not in itself make their argument false — concluding one from the other is fallacious reasoning. In the strict sense, inherited from Schopenhauer, the ad hominem argument turns opponents' own words or actions against them; the attack on the person themselves is then called ad personam.\n\nSource: https://fr.wikipedia.org/wiki/Argumentum_ad_hominem",
+    "astuce": "Ad hominem, Latin for “to the man”: it aims at the person speaking, not at the argument."
+  },
+  {
+    "id": "b2bef7e3-edee-4786-918a-1210c332eed5",
+    "statut": "traduite",
+    "enonce": "With which mathematician and philosopher did Bertrand Russell collaborate for nearly ten years to write Principia Mathematica, an effort to ground mathematics in pure logic?",
+    "reponse": "Alfred North Whitehead",
+    "choix": [
+      "Alfred North Whitehead",
+      "Gottlob Frege",
+      "George Edward Moore",
+      "Ludwig Wittgenstein"
+    ],
+    "notesParChoix": null,
+    "explication": "As Cambridge University Press expected to lose 600 pounds on it, Russell and Whitehead each had to pay 50 pounds out of their own pockets to see the three volumes published, from 1910 to 1913.\n\nSource: https://fr.wikipedia.org/wiki/Principia_Mathematica",
+    "astuce": null
+  },
+  {
+    "id": "5b01fdc6-245d-4abc-8b5a-62f61ed2f95c",
+    "statut": "traduite",
+    "enonce": "For Anaximander, what is the name of the first principle (arche) of all things, conceived as a boundless, indeterminate reality, distinct from the four elements?",
+    "reponse": "The apeiron",
+    "choix": [
+      "The apeiron",
+      "The logos",
+      "The atom",
+      "The nous"
+    ],
+    "notesParChoix": {
+      "The logos": "A central notion in Heraclitus of Ephesus: universal reason, common to all, which governs becoming. It is not Anaximander's principle.",
+      "The atom": "Principle of the atomists Leucippus and Democritus, more than a century after Anaximander: indivisible bodies moving in the void, not a single, indeterminate reality.",
+      "The nous": "The Mind of Anaxagoras, which sets in order and in motion the original mixture of things; Anaxagoras got his nickname from it."
+    },
+    "explication": "Anaximander of Miletus uses apeiron (“the boundless,” “the indefinite”) for the original principle from which all things arise and to which they return, a reality that is neither water, nor air, nor fire, nor earth.\n\nSource: https://fr.wikipedia.org/wiki/Anaximandre",
+    "astuce": "A-PEIRON: privative “a” plus peras, “limit”: the boundless."
+  },
+  {
+    "id": "aa649df0-e872-4d30-92c9-8655bd00694f",
+    "statut": "traduite",
+    "enonce": "What is the name for the state of public debate in which truth becomes a secondary value, subordinate to desire, self-image, or belonging to a group?",
+    "reponse": "Post-truth",
+    "choix": [
+      "Post-truth",
+      "Relativism",
+      "Skepticism",
+      "Nihilism"
+    ],
+    "notesParChoix": {
+      "Relativism": "The philosophical thesis that truth depends on one's point of view or culture: a doctrine, not a state of public debate.",
+      "Skepticism": "An attitude of doubt toward what is held to be true: it cares about truth enough to doubt it, rather than losing interest in it.",
+      "Nihilism": "The denial of all value and all meaning, going far beyond the place of facts in public debate."
+    },
+    "explication": "The philosopher Myriam Revault d'Allonnes sees in it less a reign of lies than the era “of a distinction between true and false that has become inessential” (La Faiblesse du vrai, 2018). Oxford Dictionaries had made “post-truth” its word of the year for 2016.\n\nSource: https://fr.wikipedia.org/wiki/%C3%88re_post-v%C3%A9rit%C3%A9",
+    "astuce": "POST, Latin for “after”: in POST-truth, truth comes after everything else."
+  },
+  {
+    "id": "d745d06f-87e6-4c29-91a3-19496fad370d",
+    "statut": "a-adapter",
+    "raison": "Explication en partie bâtie sur le nom français du sophisme (« épouvantail »), traduite avec sa glose ; à remplacer par un fait qui parle à un public anglophone.",
+    "enonce": "What is the name of the fallacy that consists of distorting or caricaturing an opponent's argument to attack it more easily, rather than answering the real argument?",
+    "reponse": "The straw man",
+    "choix": [
+      "The straw man",
+      "Ad hominem",
+      "The false dilemma",
+      "The slippery slope"
+    ],
+    "notesParChoix": null,
+    "explication": "French also calls it the “scarecrow” (épouvantail). Its opposite, the “steel man” argument, instead looks for the strongest form of the opposing view before discussing it.\n\nSource: https://fr.wikipedia.org/wiki/Épouvantail_(rhétorique)",
+    "astuce": "A STRAW man falls at a flick: you knock down a dummy, not the opponent."
+  },
+  {
+    "id": "c536d3d3-bc7e-4288-9ed7-7b33b06fa682",
+    "statut": "traduite",
+    "enonce": "In political philosophy, what is the name for the idea that individuals agree to limit some of their freedoms in exchange for the protection and order guaranteed by a common authority?",
+    "reponse": "The social contract",
+    "choix": [
+      "The social contract",
+      "The state of nature",
+      "The general will",
+      "The federative pact"
+    ],
+    "notesParChoix": null,
+    "explication": "This notion, developed notably by Hobbes, Locke, and Rousseau, provides the philosophical foundation for the legitimacy of political authority.\n\nSource: https://fr.wikipedia.org/wiki/Contrat_social",
+    "astuce": null
+  },
+  {
+    "id": "56f72f80-ff02-4581-b389-490203096231",
+    "statut": "traduite",
+    "enonce": "Holding a claim to be true solely because a renowned expert or prestigious figure supports it, without examining the evidence, is:",
+    "reponse": "An appeal to authority",
+    "choix": [
+      "An appeal to authority",
+      "An ad hominem attack",
+      "Confirmation bias",
+      "Begging the question"
+    ],
+    "notesParChoix": {
+      "An ad hominem attack": "Attacking the person speaking rather than their arguments, to dismiss what they say.",
+      "Confirmation bias": "The tendency to retain mostly the information that confirms what one already believes.",
+      "Begging the question": "Circular reasoning, which already takes for granted what it claims to prove."
+    },
+    "explication": "It is also called the argument from authority (ad verecundiam). An authority can be wrong or speak outside its field of expertise — its status is no substitute for evidence.\n\nSource: https://fr.wikipedia.org/wiki/Argument_d%27autorit%C3%A9",
+    "astuce": "Ad hominem rejects an idea because of who says it; appeal to authority accepts it for that reason."
+  },
+  {
+    "id": "f5a26e89-19cb-4a02-82b9-eb550198c861",
+    "statut": "traduite",
+    "enonce": "Regarded as the founder of ancient skepticism, which Greek philosopher taught that by refraining from all opinion one reaches tranquility of the soul?",
+    "reponse": "Pyrrho of Elis",
+    "choix": [
+      "Pyrrho of Elis",
+      "Sextus Empiricus",
+      "Arcesilaus of Pitane",
+      "Timon of Phlius"
+    ],
+    "notesParChoix": {
+      "Sextus Empiricus": "A much later skeptic, from the 2nd–3rd centuries AD.",
+      "Arcesilaus of Pitane": "A skeptic too, but born around 315 BC, roughly half a century after Pyrrho.",
+      "Timon of Phlius": "Pyrrho's disciple: he passed on his thought, he did not found it."
+    },
+    "explication": "Pyrrho wrote nothing: he is known through his disciple Timon and the later skeptics. Diogenes Laërtius tells how, caught in a storm at sea, he stayed calm and pointed out to his companions a pig eating on board: the wise man, he said, should have the same tranquility.\n\nSource: https://fr.wikipedia.org/wiki/Pyrrhon_d'Élis",
+    "astuce": "Radical skepticism bears his name: PYRRHONISM, the doctrine of PYRRHO and his followers."
+  },
+  {
+    "id": "31f5e61c-a057-4ce8-b776-d9b274e795e7",
+    "statut": "traduite",
+    "enonce": "In Thus Spoke Zarathustra, which thought, presented by Nietzsche as the most vertiginous he ever conceived, invites us to live each moment as if it were to repeat itself endlessly, exactly the same?",
+    "reponse": "Eternal recurrence",
+    "choix": [
+      "Eternal recurrence",
+      "The will to power",
+      "The transvaluation of values",
+      "Active nihilism"
+    ],
+    "notesParChoix": {
+      "The will to power": "Another key concept of Zarathustra (“On Self-Overcoming”): the drive of every living thing to increase its power, not the return of the same.",
+      "The transvaluation of values": "The overturning of inherited values, notably Christian ones, which Nietzsche wants to set right side up: nothing to do with a life that repeats itself.",
+      "Active nihilism": "The nihilism of the strong, which discards outworn values to invent new ones; it is opposed to passive nihilism."
+    },
+    "explication": "Eternal recurrence, set out by the character of Zarathustra, is an existential test that forces one to ask whether one loves one's life enough to want to live it again eternally, exactly the same — a test of total acceptance of existence.\n\nSource: https://fr.wikipedia.org/wiki/Éternel_retour_(concept_nietzschéen)",
+    "astuce": null
+  },
+  {
+    "id": "125ac3fa-3363-4c37-8790-3b422d2173e7",
+    "statut": "traduite",
+    "enonce": "In Fear and Trembling (1843), published under the pseudonym Johannes de Silentio, which biblical figure does Kierkegaard hold up as the “knight of faith,” ready to suspend universal ethics out of paradoxical obedience to God?",
+    "reponse": "Abraham",
+    "choix": [
+      "Abraham",
+      "Moses",
+      "Job",
+      "Jacob"
+    ],
+    "notesParChoix": null,
+    "explication": "Kierkegaard takes Abraham — ready to sacrifice Isaac while believing “by virtue of the absurd” that he will keep him — as the figure of the knight of faith who performs a “teleological suspension of the ethical,” a theme that foreshadows the existentialist emphasis on individual choice beyond universal moral rules.\n\nSource: https://fr.wikipedia.org/wiki/Crainte_et_Tremblement",
+    "astuce": "The knight of faith is the “father of faith,” as Saint Paul calls him: Abraham."
+  },
+  {
+    "id": "622f4371-f386-4e4d-99ea-ea59d11675a3",
+    "statut": "traduite",
+    "enonce": "In The Spirit of the Laws (1748), which theory holds that a country's heat or cold shapes the character of its inhabitants and the regime that suits them, with hot countries leaning toward despotism?",
+    "reponse": "The theory of climate",
+    "choix": [
+      "The theory of climate",
+      "The separation of powers",
+      "The theory of national mores",
+      "Political relativism"
+    ],
+    "notesParChoix": {
+      "The separation of powers": "Another major thesis of The Spirit of the Laws (Book XI): distinguishing legislative, executive, and judicial powers, with no bearing on climate.",
+      "The theory of national mores": "Not an established name: Montesquieu speaks rather of a nation's “general spirit” (Book XIX), in which climate is only one cause among others.",
+      "Political relativism": "Montesquieu grants that laws vary from people to people, but this term refers to a general philosophical position, not this theory of climate."
+    },
+    "explication": "Montesquieu devotes a large part of The Spirit of the Laws to the theory of climate, inherited from Hippocrates, according to which climatic conditions shape the temperament of peoples and therefore the political regimes suited to each.\n\nSource: https://fr.wikipedia.org/wiki/Théorie_des_climats",
+    "astuce": null
+  },
+  {
+    "id": "e0e9b9b4-db33-4b17-b942-9bd95e5fb407",
+    "statut": "traduite",
+    "enonce": "In On the Genealogy of Morals (1887), which feeling does Nietzsche identify as the origin of “slave morality,” which sets itself against everything outside it with a “no” before even affirming itself?",
+    "reponse": "Ressentiment",
+    "choix": [
+      "Ressentiment",
+      "Compassion",
+      "Aristocratic pride",
+      "Bad conscience"
+    ],
+    "notesParChoix": null,
+    "explication": "Nietzsche shows that slave morality, unlike aristocratic morality, which springs from a triumphant affirmation of the self, needs ressentiment toward an external, hostile world in order to create its own values.\n\nSource: https://fr.wikipedia.org/wiki/Généalogie_de_la_morale",
+    "astuce": null
+  },
+  {
+    "id": "e5ca63eb-becd-437f-9c80-c0dda4cda70c",
+    "statut": "traduite",
+    "enonce": "In The Birth of Tragedy (1872), published when he was only 27, which two opposing aesthetic principles does Nietzsche identify as the origin of Greek tragedy, before Socratic rationalism hastened its decline?",
+    "reponse": "The Apollonian and the Dionysian",
+    "choix": [
+      "The Apollonian and the Dionysian",
+      "The sublime and the beautiful",
+      "The tragic and the comic",
+      "The finite and the infinite"
+    ],
+    "notesParChoix": null,
+    "explication": "Nietzsche explains the birth of Attic tragedy as the fusion of two drives: the Apollonian, a principle of measure and form, and the Dionysian, a principle of intoxication and excess — their decline being brought about, in his view, by “Socratism.”\n\nSource: https://fr.wikipedia.org/wiki/La_Naissance_de_la_tragédie",
+    "astuce": "Tragedy was staged at the festivals of DIONYSUS: there the DIONYSIAN faces the Apollonian."
+  },
+  {
+    "id": "2cd29c9e-a029-46be-9ab3-69756a479b75",
+    "statut": "traduite",
+    "enonce": "In The World as Will and Representation (1818), how does Schopenhauer describe the will, the single metaphysical principle at work behind all phenomena?",
+    "reponse": "A blind, aimless will to live",
+    "choix": [
+      "A blind, aimless will to live",
+      "A universal reason marching toward freedom",
+      "A monad endowed with perception",
+      "An absolute spirit realizing itself in history"
+    ],
+    "notesParChoix": {
+      "A universal reason marching toward freedom": "That's Hegel, for whom Reason, which is freedom, governs history. Schopenhauer, who called him a charlatan, sees only a blind will at work.",
+      "A monad endowed with perception": "That's Leibniz: in the Monadology (1714), monads, simple substances, are endowed with perception and appetition.",
+      "An absolute spirit realizing itself in history": "Hegel again: history as the realization of Spirit. Schopenhauer's will, by contrast, stands outside time and is headed nowhere."
+    },
+    "explication": "For Schopenhauer, the will as thing-in-itself is a blind, aimless will to live: unconscious, outside space and time, the source of selfishness and suffering.\n\nSource: https://fr.wikipedia.org/wiki/Le_Monde_comme_volonté_et_comme_représentation",
+    "astuce": null
+  },
+  {
+    "id": "9714ce19-546e-4e69-bdb5-5cf2168aaefa",
+    "statut": "traduite",
+    "enonce": "In A Thousand Plateaus (1980), which botanical image do Deleuze and Guattari set against the tree model of Western thought (the trunk and its hierarchical branches) to describe multiplicities with no center or hierarchy?",
+    "reponse": "The rhizome",
+    "choix": [
+      "The rhizome",
+      "The mycorrhiza",
+      "The lichen",
+      "The liana"
+    ],
+    "notesParChoix": {
+      "The mycorrhiza": "A symbiotic association between fungi and plant roots: a real botanical term, but not the image of A Thousand Plateaus.",
+      "The lichen": "An organism born of the symbiosis of a fungus and chlorophyll-bearing cells, absent from Deleuze and Guattari's vocabulary.",
+      "The liana": "A climbing plant that relies on other plants to reach the light; it is not the model of A Thousand Plateaus."
+    },
+    "explication": "In botany, a rhizome is an underground stem, like that of ginger; for Deleuze and Guattari, “any point of a rhizome can be connected to anything other, and must be.” They list its principles from the introduction of A Thousand Plateaus onward.\n\nSource: https://fr.wikipedia.org/wiki/Rhizome_(philosophie)",
+    "astuce": "Against the upright tree, the RHIZOme grows hoRIZOntally."
+  },
+  {
+    "id": "24be0f37-60dd-44ae-a82b-8e048e2525f7",
+    "statut": "traduite",
+    "enonce": "In A Theory of Justice (1971), which hypothetical device does John Rawls imagine to guarantee the fairness of the principles of justice, by keeping individuals ignorant of their own social position, talents, and tastes?",
+    "reponse": "The veil of ignorance",
+    "choix": [
+      "The veil of ignorance",
+      "The original contract",
+      "The natural lottery",
+      "Reflective equilibrium"
+    ],
+    "notesParChoix": {
+      "The original contract": "Kant's idea: a contract never actually made, a mere idea of reason that binds the lawmaker to laws the whole people could have willed. Nothing in it hides anyone's position from them.",
+      "The natural lottery": "A notion of Rawls's own, but it refers to the arbitrary distribution of talents at birth, which his principles aim to correct, not to the device that hides it.",
+      "Reflective equilibrium": "A method of Rawls's own: adjusting general principles and considered judgments until they agree. It is not a device of ignorance."
+    },
+    "explication": "In A Theory of Justice (1971), Rawls conceives the “original position,” in which individuals choose the principles of justice behind a veil of ignorance that hides their identity, talents, and social position from them, thus guaranteeing the fairness of their choice.\n\nSource: https://fr.wikipedia.org/wiki/Voile_d'ignorance",
+    "astuce": "Justice wears a blindfold; Rawls, for his part, draws a veil of ignorance."
+  },
+  {
+    "id": "b09aeacc-2565-42d6-919d-997075a4f59a",
+    "statut": "traduite",
+    "enonce": "In the Nicomachean Ethics, Aristotle defines moral virtue as a disposition to choose a “mean” between two excesses. What is this central concept of his ethics called?",
+    "reponse": "Mesotes",
+    "choix": [
+      "Mesotes",
+      "Eudaimonia",
+      "Phronesis",
+      "Akrasia"
+    ],
+    "notesParChoix": {
+      "Eudaimonia": "This is happiness, the flourishing life, the end that all of Aristotle's ethics aims at, not the mean.",
+      "Phronesis": "This is prudence, or practical wisdom: the intellectual virtue that makes it possible to discern the mean, not the mean itself.",
+      "Akrasia": "This is incontinence, or weakness of will: a state less blameworthy than vice, but not a virtue."
+    },
+    "explication": "Mesotes (μεσότης, which translations render as “mean” or “golden mean”) refers, in Aristotle, to the intermediate position between a vice of excess and a vice of deficiency: courage, for example, lies between rashness and cowardice.\n\nSource: https://fr.wikipedia.org/wiki/Éthique_à_Nicomaque",
+    "astuce": "MESOtes comes from mesos, “middle,” as in MESOpotamia, the land between the rivers."
+  },
+  {
+    "id": "57c9afee-d713-4dc6-a26e-c3e29884c4b9",
+    "statut": "traduite",
+    "enonce": "In the Ethics, what does Spinoza call the striving by which each thing endeavors to persevere in its being, a central notion of his theory of the affects?",
+    "reponse": "Conatus",
+    "choix": [
+      "Conatus",
+      "Substance",
+      "Intuition",
+      "Blessedness"
+    ],
+    "notesParChoix": {
+      "Substance": "In Spinoza, the single substance, “God or Nature”: not the striving proper to each thing.",
+      "Intuition": "“Intuitive science,” the third kind of knowledge according to Spinoza: a way of knowing, not a striving to persevere.",
+      "Blessedness": "The supreme happiness, born of the intellectual love of God, to which the end of the Ethics leads."
+    },
+    "explication": "In the Ethics (Part III, Propositions 6 and 7), Spinoza defines the conatus as the striving by which each thing endeavors to persevere in its being, the principle from which he derives all human affects.\n\nSource: https://fr.wikipedia.org/wiki/Conatus",
+    "astuce": "CONATUS comes from Latin conari, “to strive”: the striving to persevere in one's being."
+  },
+  {
+    "id": "24ba9e58-97ad-4284-9f0f-15fceb1dd6b7",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : jeu de mots français (« Fichte » et « se fiche »), traduit avec sa glose faute d'équivalent anglais.",
+    "enonce": "In the Science of Knowledge (Wissenschaftslehre, 1794), which philosopher posits the “absolute I” as the first and unconditioned principle, positing itself through an act of freedom?",
+    "reponse": "Johann Gottlieb Fichte",
+    "choix": [
+      "Johann Gottlieb Fichte",
+      "Friedrich Schelling",
+      "Georg Wilhelm Friedrich Hegel",
+      "Immanuel Kant"
+    ],
+    "notesParChoix": null,
+    "explication": "In his Wissenschaftslehre (1794), Fichte develops the idea that the absolute I posits itself through an unconditioned act of freedom, the founding principle of the first system of post-Kantian German idealism.\n\nSource: https://fr.wikipedia.org/wiki/Moi_absolu_de_Fichte",
+    "astuce": "Fichte sounds like French “se fiche” (couldn't care less): his absolute I needs no support."
+  },
+  {
+    "id": "31e90bcf-8002-4011-b62f-816471415305",
+    "statut": "traduite",
+    "enonce": "In Hegel's Phenomenology of Spirit (1807), which episode shows that the one who dominates, by not working, paradoxically becomes dependent on the one who serves, who alone attains freedom by transforming the world?",
+    "reponse": "The master–slave dialectic",
+    "choix": [
+      "The master–slave dialectic",
+      "The cunning of reason",
+      "The Aufhebung",
+      "The beautiful soul"
+    ],
+    "notesParChoix": {
+      "The cunning of reason": "Another of Hegel's ideas, from his lectures on the philosophy of history: reason lets the passions act in its place to achieve its ends.",
+      "The Aufhebung": "Dialectical “sublation,” which both cancels and preserves: a central concept for Hegel, not an episode.",
+      "The beautiful soul": "A figure of the Phenomenology too, but that of a consciousness that keeps its innocence by refusing to act in the world."
+    },
+    "explication": "In Hegel, the master–slave dialectic (Phenomenology of Spirit, 1807) shows that the master, who passively enjoys objects without transforming them, becomes dependent on the slave's labor, while the slave alone attains freedom through the mediation of work.\n\nSource: https://fr.wikipedia.org/wiki/Dialectique_du_maître_et_de_l'esclave",
+    "astuce": null
+  },
+  {
+    "id": "5dce4fc1-d1b8-42d1-ba4e-a9d30346c112",
+    "statut": "traduite",
+    "enonce": "In the Republic, Plato distinguishes three parts of the human soul. Which trio makes up this structure?",
+    "reponse": "Reason, spirit, appetite",
+    "choix": [
+      "Reason, spirit, appetite",
+      "Sensation, memory, imagination",
+      "Intellect, will, consciousness",
+      "Body, soul, spirit"
+    ],
+    "notesParChoix": {
+      "Sensation, memory, imagination": "These are faculties of knowledge, not the three parts of the soul: appetite is missing.",
+      "Intellect, will, consciousness": "Intellect recalls reason, but the trio leaves out appetite, the third part of the soul.",
+      "Body, soul, spirit": "This trio divides up the whole human being, body included; Plato divides the soul alone."
+    },
+    "explication": "In Book IV, Plato distinguishes the rational part (logistikon), the spirited or irascible part (thymoeides), and the appetitive part (epithymetikon). Wisdom is the virtue of reason, courage that of spirit; temperance, for its part, is the agreement of all three to let reason govern.\n\nSource: https://fr.wikipedia.org/wiki/La_République",
+    "astuce": "Head, chest, belly: in the Timaeus, Plato houses reason, spirit, and appetite there."
+  },
+  {
+    "id": "d5e61f6a-9127-4c96-b58f-e14cd0e14181",
+    "statut": "traduite",
+    "enonce": "In the problem of universals, which 12th-century Parisian master, author of Sic et Non, sought a middle way between realism and radical nominalism?",
+    "reponse": "Peter Abelard",
+    "choix": [
+      "Peter Abelard",
+      "William of Champeaux",
+      "Roscelin of Compiègne",
+      "John of Salisbury"
+    ],
+    "notesParChoix": {
+      "William of Champeaux": "Abelard's teacher and an advocate of realism: Sic et Non is not his work.",
+      "Roscelin of Compiègne": "Abelard's first teacher, an advocate of radical nominalism, not of a middle way.",
+      "John of Salisbury": "Abelard's pupil, a generation younger: Sic et Non is not his work."
+    },
+    "explication": "Abelard develops a position known as conceptualism, between the realism of his teacher William of Champeaux and the radical nominalism of Roscelin: the universal is neither a thing nor a mere vocal sound, but a name (nomen) that signifies, formed by abstraction.\n\nSource: https://fr.wikipedia.org/wiki/Pierre_Abélard",
+    "astuce": null
+  },
+  {
+    "id": "751617d4-5047-4c94-a8ba-14aa4b43ebb3",
+    "statut": "traduite",
+    "enonce": "In Leviathan and De Cive, which philosopher describes the state of nature, before any civil society, as a “war of all against all” in which human life would be “solitary, poor, nasty, brutish, and short”?",
+    "reponse": "Thomas Hobbes",
+    "choix": [
+      "Thomas Hobbes",
+      "John Locke",
+      "Samuel von Pufendorf",
+      "Hugo Grotius"
+    ],
+    "notesParChoix": {
+      "John Locke": "An English philosopher too, but his state of nature is one of equality and peace, governed by natural law.",
+      "Samuel von Pufendorf": "German jurist and philosopher of natural law, author of Of the Law of Nature and Nations (1672).",
+      "Hugo Grotius": "Dutch jurist, author of Mare Liberum (1609) and On the Law of War and Peace (1625)."
+    },
+    "explication": "In Leviathan (1651), Hobbes describes the state of nature as a war of every man against every man (the Latin formula bellum omnium contra omnes, used in De Cive of 1642), which only a sovereign power instituted by contract can end.\n\nSource: https://en.wikipedia.org/wiki/Bellum_omnium_contra_omnes",
+    "astuce": "The tiger in “Calvin and Hobbes” owes his name to this pessimistic philosopher: Thomas Hobbes."
+  }
+]

@@ -1,0 +1,909 @@
+[
+  {
+    "id": "c39e21e8-998d-4019-a8eb-68cf310deb68",
+    "statut": "traduite",
+    "enonce": "Which mathematician, the first woman to receive the Fields Medal, in 2014, worked on the geometry of hyperbolic surfaces?",
+    "reponse": "Maryam Mirzakhani",
+    "choix": [
+      "Maryam Mirzakhani",
+      "Sofia Kovalevskaya",
+      "Emmy Noether",
+      "Karen Uhlenbeck"
+    ],
+    "notesParChoix": {
+      "Sofia Kovalevskaya": "Russian mathematician who died in 1891, long before the first Fields Medal, awarded in 1936.",
+      "Emmy Noether": "German mathematician who died in 1935, a year before the first Fields Medal.",
+      "Karen Uhlenbeck": "American mathematician, the first woman to win the Abel Prize, in 2019 — not the Fields Medal."
+    },
+    "explication": "Born in Tehran, she died of cancer in 2017, at 40. She remained the only woman Fields medalist until Ukraine's Maryna Viazovska in 2022; China's Hong Wang followed in 2026.\n\nSource: https://fr.wikipedia.org/wiki/Maryam_Mirzakhani",
+    "astuce": null
+  },
+  {
+    "id": "96c9b1c0-9132-4725-929f-dedc8afa39d0",
+    "statut": "traduite",
+    "enonce": "Which method of proof, known since ancient Greece, shows that the square root of 2 cannot be written as a fraction of two integers?",
+    "reponse": "A proof by contradiction",
+    "choix": [
+      "A proof by contradiction",
+      "A proof by induction",
+      "A proof by computing its decimal digits",
+      "A proof by infinitesimal calculus"
+    ],
+    "notesParChoix": {
+      "A proof by induction": "Mathematical induction was only made explicit in the 17th century, notably by Pascal, long after the ancient proof.",
+      "A proof by computing its decimal digits": "No finite number of decimal digits proves they will never become periodic, which is what characterizes an irrational number.",
+      "A proof by infinitesimal calculus": "Invented in the 17th century, more than two thousand years after this proof."
+    },
+    "explication": "Assume the square root of 2 equals a fraction in lowest terms p/q: then p² = 2q², so p is even, and then q is too, which contradicts the fraction being in lowest terms. Aristotle already cites this reasoning, which ends with a number that is both even and odd.\n\nSource: https://fr.wikipedia.org/wiki/Racine_carr%C3%A9e_de_2",
+    "astuce": null
+  },
+  {
+    "id": "0b7bd4cd-4b89-43ca-9912-121c1604ac74",
+    "statut": "traduite",
+    "enonce": "Which rule states that the number of strictly positive roots of a polynomial with real coefficients, counted with multiplicity, equals the number of sign changes between consecutive nonzero coefficients, or that number reduced by a multiple of 2?",
+    "reponse": "Descartes' rule of signs",
+    "choix": [
+      "Descartes' rule of signs",
+      "Sturm's theorem",
+      "Vieta's formulas",
+      "The fundamental theorem of algebra"
+    ],
+    "notesParChoix": {
+      "Sturm's theorem": "This theorem gives the exact number of distinct real roots in an interval, using a sequence of polynomials.",
+      "Vieta's formulas": "These formulas relate a polynomial's coefficients to the symmetric functions of its roots, without counting their signs.",
+      "The fundamental theorem of algebra": "This theorem only guarantees the existence of at least one complex root, without counting signs."
+    },
+    "explication": "For example, the polynomial x³ + x² − x − 1 has a single sign change, so exactly one positive root.\n\nSource: https://fr.wikipedia.org/wiki/Règle_des_signes_de_Descartes",
+    "astuce": null
+  },
+  {
+    "id": "868e2d27-b2e5-4864-8cc3-5066d6bd689c",
+    "statut": "traduite",
+    "enonce": "Which equation links five fundamental mathematical constants — 0, 1, e, i and π — in a single expression?",
+    "reponse": "Euler's identity",
+    "choix": [
+      "Euler's identity",
+      "Euler's theorem",
+      "Stirling's formula",
+      "Laplace's equation"
+    ],
+    "notesParChoix": {
+      "Euler's theorem": "In number theory, it states that a^φ(n) ≡ 1 (mod n) when a is coprime to n: no e, no i, no π.",
+      "Stirling's formula": "It gives an asymptotic equivalent of n! as n tends to infinity; e and π appear in it, but neither i nor 0.",
+      "Laplace's equation": "A partial differential equation found in electrostatics, fluid mechanics and heat propagation."
+    },
+    "explication": "Often called “the most beautiful equation in mathematics,” it reads e^(iπ) + 1 = 0. It bears Euler's name, but the English mathematician Roger Cotes, who died in 1716, already knew it.\n\nSource: https://fr.wikipedia.org/wiki/Identit%C3%A9_d%27Euler",
+    "astuce": null
+  },
+  {
+    "id": "c76c847b-e6a4-4eab-a94f-fb919cc561bd",
+    "statut": "traduite",
+    "enonce": "Which formulas relate the coefficients of a polynomial that splits to the elementary symmetric functions of its roots — for instance, the sum of the roots equals −b/a for a quadratic ax² + bx + c?",
+    "reponse": "Vieta's formulas",
+    "choix": [
+      "Vieta's formulas",
+      "Sturm's theorem",
+      "Descartes' rule of signs",
+      "Rolle's theorem"
+    ],
+    "notesParChoix": {
+      "Sturm's theorem": "This theorem counts the distinct real roots of a polynomial in an interval, without giving their values.",
+      "Descartes' rule of signs": "It gives neither the sum nor the product of the roots.",
+      "Rolle's theorem": "A theorem of analysis, unrelated to the coefficients of a polynomial."
+    },
+    "explication": "For a polynomial of degree 3, they also give the sum of the pairwise products of the roots and their overall product.\n\nSource: https://fr.wikipedia.org/wiki/Relations_entre_coefficients_et_racines",
+    "astuce": "VIETA, as in a quick VIEW: sum and product of the roots can be read right off the coefficients."
+  },
+  {
+    "id": "a2a55487-8086-4ac3-98d9-d04c13d7fff5",
+    "statut": "traduite",
+    "enonce": "Which group theory theorems, proved in 1872 by a Norwegian mathematician, guarantee the existence of subgroups whose order is a power of a prime p dividing the order of the group?",
+    "reponse": "The Sylow theorems",
+    "choix": [
+      "The Sylow theorems",
+      "Lagrange's theorem",
+      "Cayley's theorem",
+      "Abel's theorem"
+    ],
+    "notesParChoix": {
+      "Lagrange's theorem": "It only states that the order of a subgroup divides the order of the group, without guaranteeing subgroups of every dividing order.",
+      "Cayley's theorem": "It states that every finite group is isomorphic to a subgroup of a permutation group.",
+      "Abel's theorem": "Also called the Abel–Ruffini theorem, it concerns the unsolvability by radicals of equations of degree 5 and higher; Abel, also Norwegian, had died in 1829."
+    },
+    "explication": "These three theorems (existence, conjugacy, and counting of p-subgroups) provide a partial converse to Lagrange's theorem.\n\nSource: https://fr.wikipedia.org/wiki/Théorèmes_de_Sylow",
+    "astuce": null
+  },
+  {
+    "id": "89a497a3-ee63-4e7c-8c51-91be88d35f78",
+    "statut": "a-adapter",
+    "raison": "La note de Pascal dit la pascaline « première machine à calculer », alors que l'horloge à calculer de Schickard (1623) la précède : à nuancer (« la première à être commercialisée », par exemple).",
+    "enonce": "Who developed calculus independently of Isaac Newton?",
+    "reponse": "Gottfried Leibniz",
+    "choix": [
+      "Gottfried Leibniz",
+      "Blaise Pascal",
+      "René Descartes",
+      "Carl Friedrich Gauss"
+    ],
+    "notesParChoix": {
+      "Blaise Pascal": "Inventor of the Pascaline, the first calculating machine; died in 1662, before Leibniz's work on calculus.",
+      "René Descartes": "Founder of analytic geometry, the geometry of axes and coordinates; died in 1650.",
+      "Carl Friedrich Gauss": "Born in 1777, fifty years after Newton's death: too late to be his rival."
+    },
+    "explication": "Newton laid the foundations of differential and integral calculus as early as the 1660s but did not publish; Leibniz got there on his own around 1675 and published first, in 1684. A bitter priority dispute between England and continental Europe followed.\n\nSource: https://fr.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz",
+    "astuce": null
+  },
+  {
+    "id": "f27fe6f0-cc8e-4380-83d7-142412723cc0",
+    "statut": "traduite",
+    "enonce": "Who still holds the record as the youngest gold medalist at the International Mathematical Olympiad, won in 1988 at age 13, before receiving the Fields Medal in 2006?",
+    "reponse": "Terence Tao",
+    "choix": [
+      "Terence Tao",
+      "Grigori Perelman",
+      "Andrew Wiles",
+      "Maryam Mirzakhani"
+    ],
+    "notesParChoix": {
+      "Grigori Perelman": "An Olympiad gold medalist too, but in 1982, at 16.",
+      "Andrew Wiles": "Never received the Fields Medal: he was already past forty.",
+      "Maryam Mirzakhani": "An Olympiad gold medalist too, but in 1994 and 1995, at 17 and 18."
+    },
+    "explication": "Australian Terence Tao had competed in the Olympiad from age 10 in 1986 (bronze), then won silver in 1987, before gold in 1988 — a feat never matched since.\n\nSource: https://fr.wikipedia.org/wiki/Terence_Tao",
+    "astuce": null
+  },
+  {
+    "id": "98e57f93-8702-478b-b545-c72708f45557",
+    "statut": "traduite",
+    "enonce": "What mathematical difficulty underpins the security of RSA encryption, published in 1978 by Ronald Rivest, Adi Shamir and Leonard Adleman?",
+    "reponse": "Factoring the product of two huge primes",
+    "choix": [
+      "Factoring the product of two huge primes",
+      "Solving the traveling salesman problem",
+      "Finding the square root of a large number",
+      "Proving the Goldbach conjecture"
+    ],
+    "notesParChoix": {
+      "Solving the traveling salesman problem": "A classic combinatorial optimization problem, unrelated to RSA.",
+      "Finding the square root of a large number": "On the contrary, it can be computed efficiently, unlike factoring.",
+      "Proving the Goldbach conjecture": "An open question in number theory, unrelated to RSA cryptography."
+    },
+    "explication": "An RSA user publishes the product n of two large secret primes; anyone who recovered those two factors from n alone would break the encryption, a computation considered infeasible in a reasonable time for large enough numbers.\n\nSource: https://fr.wikipedia.org/wiki/Chiffrement_RSA",
+    "astuce": null
+  },
+  {
+    "id": "96069e51-50fd-4b66-afe0-c72db672a526",
+    "statut": "traduite",
+    "enonce": "Visiting a sick Srinivasa Ramanujan, a mathematician remarks that his taxi's number, 1729, seems rather dull. What does Ramanujan reply?",
+    "reponse": "Smallest sum of two cubes in two different ways",
+    "choix": [
+      "Smallest sum of two cubes in two different ways",
+      "Smallest prime followed by ten composites",
+      "Only number equal to the sum of its digits' cubes",
+      "Smallest Carmichael number, or pseudoprime"
+    ],
+    "notesParChoix": {
+      "Smallest prime followed by ten composites": "1729 isn't even a prime number (1729 = 7×13×19).",
+      "Only number equal to the sum of its digits' cubes": "That property defines narcissistic numbers, a different topic from the anecdote.",
+      "Smallest Carmichael number, or pseudoprime": "1729 is indeed a Carmichael number, but the third one: the smallest is 561."
+    },
+    "explication": "That mathematician was G. H. Hardy, who tells the story: 1729 = 12³ + 1³ = 10³ + 9³. Bernard Frénicle de Bessy had noted the property as early as 1657, but it's the anecdote that earned 1729 its nickname, the “Hardy–Ramanujan number.”\n\nSource: https://fr.wikipedia.org/wiki/1_729_(nombre)",
+    "astuce": "Picture two dice hanging from the mirror of taxi 1729: two CUBES, added up two different ways."
+  },
+  {
+    "id": "0ed57359-e114-49c3-b4e9-a1c7be337b36",
+    "statut": "traduite",
+    "enonce": "Stated in 1922 and proved in 1983 by the German Gerd Faltings, earning him the Fields Medal, which conjecture asserts that an algebraic curve of genus 2 or more has only finitely many rational points?",
+    "reponse": "The Mordell conjecture",
+    "choix": [
+      "The Mordell conjecture",
+      "The Catalan conjecture",
+      "The Weil conjectures",
+      "The Riemann hypothesis"
+    ],
+    "notesParChoix": {
+      "The Catalan conjecture": "This number theory conjecture, proved in 2002, concerns consecutive perfect powers.",
+      "The Weil conjectures": "These conjectures, proved by Deligne in 1974, concern counting points of varieties over finite fields.",
+      "The Riemann hypothesis": "It has nothing to do with the rational points of algebraic curves."
+    },
+    "explication": "Faltings's proof, published in Inventiones Mathematicae, earned him the Fields Medal in 1986.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Faltings",
+    "astuce": null
+  },
+  {
+    "id": "15ec9138-51a5-4f1e-b654-0c990428a072",
+    "statut": "traduite",
+    "enonce": "What are the giants of Norse mythology, ancestral enemies of the Æsir gods, called?",
+    "reponse": "The jötnar",
+    "choix": [
+      "The jötnar",
+      "The Vanir",
+      "The dark elves",
+      "The dwarves"
+    ],
+    "notesParChoix": null,
+    "explication": "Despite their enmity with the Æsir, several Norse gods, Odin himself among them — his mother, Bestla, is a giantess — count jötnar among their ancestors. Their realm, Jötunheim, gave its name to Norway's Jotunheimen mountains.\n\nSource: https://fr.wikipedia.org/wiki/J%C3%B6tunn",
+    "astuce": null
+  },
+  {
+    "id": "326cd9a7-5c20-4fa1-91bf-3d9cde20139e",
+    "statut": "traduite",
+    "enonce": "What is the name of the collection of ancient Egyptian funerary spells meant to guide and protect the dead on their journey to the afterlife?",
+    "reponse": "The Book of the Dead",
+    "choix": [
+      "The Book of the Dead",
+      "The Turin Papyrus",
+      "The Rosetta Stone",
+      "The Book of Kings"
+    ],
+    "notesParChoix": {
+      "The Turin Papyrus": "Common name of the Turin King List, a list of the kings of Egypt and their years of reign. The Turin museum also holds copies of the Book of the Dead, but they are only copies.",
+      "The Rosetta Stone": "A stele bearing the same decree of Ptolemy V in hieroglyphs, Demotic and Greek: it played a key role in deciphering hieroglyphs.",
+      "The Book of Kings": "Two books of the Bible, or Ferdowsi's Persian epic: nothing Egyptian or funerary."
+    },
+    "explication": "These texts, copied onto papyrus scrolls placed near the mummy, contained magic spells meant to help the deceased overcome the ordeals of the afterlife. The Egyptians called it the “Book of Coming Forth by Day.”\n\nSource: https://fr.wikipedia.org/wiki/Livre_des_morts_des_Anciens_Égyptiens",
+    "astuce": null
+  },
+  {
+    "id": "569dac1e-ffa9-45fc-85d4-64df40b40bb2",
+    "statut": "traduite",
+    "enonce": "What is the name of the mythical bird that burns and is then reborn from its own ashes?",
+    "reponse": "The phoenix",
+    "choix": [
+      "The phoenix",
+      "The griffin",
+      "The harpy",
+      "The roc"
+    ],
+    "notesParChoix": {
+      "The griffin": "A hybrid creature with a lion's body and an eagle's head and wings: nothing like a bird that is reborn.",
+      "The harpy": "A winged monster of Greek mythology, a spirit of devastation and divine vengeance.",
+      "The roc": "Giant bird of Persian tales and the Thousand and One Nights, able to lift an elephant in the story of Sinbad."
+    },
+    "explication": "The phoenix comes from Greco-Roman antiquity: the Greek historian Herodotus gives this name to the bennu, the sacred bird of Heliopolis linked to the sun god Ra. The pyre from whose ashes it rises appears only later, in Latin poets. In Greek, phoînix also means red: a flame-colored bird.\n\nSource: https://fr.wikipedia.org/wiki/Ph%C3%A9nix_(mythologie)",
+    "astuce": null
+  },
+  {
+    "id": "5b7150c2-864f-4a1d-ac46-065519873029",
+    "statut": "traduite",
+    "enonce": "What is the name of the winged horse born from the blood of a beheaded Gorgon?",
+    "reponse": "Pegasus",
+    "choix": [
+      "Pegasus",
+      "Bucephalus",
+      "Arion",
+      "Xanthus"
+    ],
+    "notesParChoix": {
+      "Bucephalus": "A very real horse of antiquity: neither winged nor born of a Gorgon.",
+      "Arion": "A divine horse of fabulous speed, son of Poseidon and Demeter in most accounts; he saves King Adrastus in the war of the Seven against Thebes.",
+      "Xanthus": "Achilles' immortal horse, born of the harpy Podarge and the wind Zephyrus; gifted with speech, he foretells his master's coming death."
+    },
+    "explication": "Born from the blood of Medusa, this mythical horse would strike the ground with his hoof to make the Hippocrene spring gush forth — his name may even come from pēgē, “spring,” according to Hesiod. He is also said to have helped the hero Bellerophon defeat the Chimera, before being turned into a constellation by Zeus.\n\nSource: https://fr.wikipedia.org/wiki/P%C3%A9gase",
+    "astuce": null
+  },
+  {
+    "id": "a53cc65f-8e92-4aa3-b706-c819124fa08e",
+    "statut": "traduite",
+    "enonce": "What are the names of the two immortal Gorgons, sisters of the only one of the three who was mortal?",
+    "reponse": "Stheno and Euryale",
+    "choix": [
+      "Stheno and Euryale",
+      "Aglaea and Thalia",
+      "Clotho and Lachesis",
+      "Alecto and Tisiphone"
+    ],
+    "notesParChoix": {
+      "Aglaea and Thalia": "Two of the three Charites (Graces), unrelated to the Gorgons.",
+      "Clotho and Lachesis": "Two of the three Moirai, goddesses of fate.",
+      "Alecto and Tisiphone": "Two of the three Erinyes, goddesses of vengeance."
+    },
+    "explication": "Stheno and Euryale, unlike their sister Medusa, were immortal; the three Gorgons, daughters of Phorcys and Ceto, had snakes for hair and a gaze that turned people to stone.\n\nSource: https://fr.wikipedia.org/wiki/Gorgones",
+    "astuce": null
+  },
+  {
+    "id": "7f1d81e6-5452-41ae-9025-c3f9268ccf05",
+    "statut": "traduite",
+    "enonce": "What are the names of Odin's two ravens, whose names mean “Thought” and “Memory,” and who fly over the world every day to bring him the news?",
+    "reponse": "Huginn and Muninn",
+    "choix": [
+      "Huginn and Muninn",
+      "Geri and Freki",
+      "Sköll and Hati",
+      "Víðópnir and Fjalar"
+    ],
+    "notesParChoix": {
+      "Geri and Freki": "Odin's two wolf companions, not birds.",
+      "Sköll and Hati": "Wolves that chase the Sun and the Moon across the sky.",
+      "Víðópnir and Fjalar": "Two roosters of Norse mythology: Víðópnir gleams atop the tree Mímameiðr, Fjalar crows to wake the giants before Ragnarök."
+    },
+    "explication": "According to Snorri's Edda, Odin sends them out at dawn to fly over the world; on their return, perched on his shoulders, they whisper into his ears what they have seen and heard, hence his byname Hrafnaguð, “raven god.”\n\nSource: https://fr.wikipedia.org/wiki/Hugin_et_Munin",
+    "astuce": null
+  },
+  {
+    "id": "ff6b7f89-28d3-421a-934c-d98066d28f25",
+    "statut": "traduite",
+    "enonce": "In Egyptian mythology, which jackal-headed god presides over the weighing of the hearts of the dead?",
+    "reponse": "Anubis",
+    "choix": [
+      "Anubis",
+      "Thoth",
+      "Osiris",
+      "Set"
+    ],
+    "notesParChoix": null,
+    "explication": "God of embalming and master of the necropolises, Anubis owes his canine form to the jackals that prowled around tombs at night; his black color evokes the resins of mummification and the fertile silt left by the Nile flood, a symbol of regeneration.\n\nSource: https://fr.wikipedia.org/wiki/Anubis",
+    "astuce": null
+  },
+  {
+    "id": "908bba9c-b8d2-4c44-9906-ea4aa493a653",
+    "statut": "traduite",
+    "enonce": "At the Judgment of Paris, which goddess won the golden apple by promising the Trojan shepherd the love of the most beautiful woman in the world?",
+    "reponse": "Aphrodite",
+    "choix": [
+      "Aphrodite",
+      "Hera",
+      "Athena",
+      "Eris"
+    ],
+    "notesParChoix": {
+      "Hera": "Offered sovereignty over all men.",
+      "Athena": "Offered victory in war.",
+      "Eris": "Goddess of discord, the source of the apple but not a contestant in the judgment."
+    },
+    "explication": "Faced with Hera, who offered sovereignty over all men, and Athena, who promised victory in war, Paris chose Aphrodite, who promised him the love of Helen, setting off her abduction and the Trojan War.\n\nSource: https://fr.wikipedia.org/wiki/Jugement_de_Pâris",
+    "astuce": null
+  },
+  {
+    "id": "5dd84d06-34e8-415c-b856-a395c979fb59",
+    "statut": "traduite",
+    "enonce": "By which river of the Underworld did the Greek gods swear their most solemn oaths, on pain of losing their breath for a year?",
+    "reponse": "The Styx",
+    "choix": [
+      "The Styx",
+      "The Lethe",
+      "The Acheron",
+      "The Cocytus"
+    ],
+    "notesParChoix": {
+      "The Lethe": "The river of forgetfulness, whose water the dead drink to erase their past life; the gods did not swear by it.",
+      "The Acheron": "The river Charon's boat crosses in most Greek authors, not the one of divine oaths.",
+      "The Cocytus": "The river of lamentation, a tributary of the Acheron."
+    },
+    "explication": "For siding with Zeus against the Titans, the Oceanid Styx saw her name become sacred: the gods swore by her water, which Iris drew in a golden cup, and an oath-breaker lost their breath for a year. The oath bound even Zeus: having sworn it to Semele, he had to show himself to her in all his glory, and she died of it. Charon's boat, for its part, crosses the Acheron in most Greek authors, the Styx in the Latin ones.\n\nSource: https://fr.wikipedia.org/wiki/Styx",
+    "astuce": null
+  },
+  {
+    "id": "e46ede09-3c25-415e-93a4-d6bb5b241332",
+    "statut": "traduite",
+    "enonce": "Which gigantic tree in Norse mythology connects the nine worlds and holds up the entire universe?",
+    "reponse": "Yggdrasil",
+    "choix": [
+      "Yggdrasil",
+      "The Bodhi Tree",
+      "The oak of Dodona",
+      "The sacred Celtic yew"
+    ],
+    "notesParChoix": null,
+    "explication": "This cosmic tree, an ash in most texts (some see it as a yew instead), sends its three roots toward three wells; a squirrel runs up and down it endlessly, sowing discord between the dragon gnawing at its roots and the eagle perched in its branches.\n\nSource: https://fr.wikipedia.org/wiki/Yggdrasil",
+    "astuce": null
+  },
+  {
+    "id": "fbd3ce39-0f99-4a29-a2eb-52ffbd363dce",
+    "statut": "traduite",
+    "enonce": "Which avatar of Vishnu, charioteer and adviser to the warrior Arjuna at the Battle of Kurukshetra, delivers the founding teaching of the Bhagavad Gita?",
+    "reponse": "Krishna",
+    "choix": [
+      "Krishna",
+      "Rama",
+      "Vamana",
+      "Parashurama"
+    ],
+    "notesParChoix": {
+      "Rama": "Also an avatar of Vishnu, but not the one who drives Arjuna's chariot.",
+      "Vamana": "The dwarf avatar of Vishnu, in the myth of King Bali.",
+      "Parashurama": "The warrior avatar of Vishnu, a Brahmin who exterminated the Kshatriyas."
+    },
+    "explication": "An avatar of Vishnu, Krishna guides Arjuna as his charioteer at the Battle of Kurukshetra in the Mahabharata, delivering to him on the battlefield the spiritual teaching of the Bhagavad Gita on duty (dharma) and detachment.\n\nSource: https://fr.wikipedia.org/wiki/Krishna",
+    "astuce": null
+  },
+  {
+    "id": "5e802c62-8aa8-4a7e-a17b-bd0a075a583b",
+    "statut": "traduite",
+    "enonce": "Which Greek hunter, for catching a goddess bathing naked, was turned into a stag and then devoured by his own pack of hounds?",
+    "reponse": "Actaeon",
+    "choix": [
+      "Actaeon",
+      "Orion",
+      "Hippolytus",
+      "Adonis"
+    ],
+    "notesParChoix": {
+      "Orion": "A hunter killed by Artemis in different circumstances.",
+      "Hippolytus": "Son of Theseus, devotee of Artemis, killed in his chariot.",
+      "Adonis": "Lover of Aphrodite, killed by a boar."
+    },
+    "explication": "Having caught Artemis bathing naked, Actaeon was turned into a stag by the outraged goddess, then torn apart by his own hunting dogs, who did not recognize him.\n\nSource: https://fr.wikipedia.org/wiki/Actéon",
+    "astuce": null
+  },
+  {
+    "id": "029cb000-f3f3-4bfd-872f-2f39edc1787e",
+    "statut": "traduite",
+    "enonce": "Which eight-legged horse, Odin's mount, was born of the union between Loki, turned into a mare, and the stallion Svaðilfari during the building of Asgard's walls?",
+    "reponse": "Sleipnir",
+    "choix": [
+      "Sleipnir",
+      "Gulltoppr",
+      "Hrímfaxi",
+      "Skinfaxi"
+    ],
+    "notesParChoix": {
+      "Gulltoppr": "Heimdall's horse according to some Eddic sources.",
+      "Hrímfaxi": "The horse that draws the chariot of Night.",
+      "Skinfaxi": "The horse that draws the chariot of Day."
+    },
+    "explication": "To keep a giant builder from finishing Asgard's walls on time, Loki turned himself into a mare to distract his stallion Svaðilfari; from their union was born Sleipnir, the best of horses, whom Odin made his own. His name means “the slippery one” in Old Norse.\n\nSource: https://fr.wikipedia.org/wiki/Sleipnir",
+    "astuce": null
+  },
+  {
+    "id": "0b37215f-5098-4861-bbab-51cb0c38c11f",
+    "statut": "traduite",
+    "enonce": "Which Greek seer, able to understand the language of birds, was blinded after siding with Zeus in a debate with Hera about the pleasure of love?",
+    "reponse": "Tiresias",
+    "choix": [
+      "Tiresias",
+      "Calchas",
+      "Amphiaraus",
+      "Melampus"
+    ],
+    "notesParChoix": {
+      "Calchas": "Greek seer of the Trojan War in the service of the Achaeans, with no part in this debate.",
+      "Amphiaraus": "Argive seer of the expedition of the Seven against Thebes, a myth separate from that of Tiresias.",
+      "Melampus": "A Greek seer who also understood the language of animals, thanks to snakes, but had no part in the debate between Zeus and Hera."
+    },
+    "explication": "Having lived as both a man and a woman, Tiresias was asked by Zeus and Hera to settle which of the two sexes felt more pleasure in love. His answer, siding with Zeus, got him blinded by Hera; in compensation, Zeus gave him the gift of prophecy and a life of seven generations. His understanding of birds comes from another version, in which Athena, caught bathing, blinds him and then cleanses his ears.\n\nSource: https://fr.wikipedia.org/wiki/Tirésias",
+    "astuce": null
+  },
+  {
+    "id": "90fe7e9c-a0fe-4159-bb5a-0d3342c40f60",
+    "statut": "traduite",
+    "enonce": "Which god of the sea and wind, father of Freyr and Freyja, married the giantess Skadi in a union made unhappy by their incompatible homes?",
+    "reponse": "Njord",
+    "choix": [
+      "Njord",
+      "Ægir",
+      "Vidar",
+      "Bragi"
+    ],
+    "notesParChoix": {
+      "Ægir": "A giant (or god) personifying the sea, famous for the feasts he hosts for the gods.",
+      "Vidar": "Son of Odin, destined to avenge his death at Ragnarök.",
+      "Bragi": "God of poetry, husband of Idunn."
+    },
+    "explication": "Njord, one of the Vanir, ruled over the sea, the wind and fishing; his marriage to Skadi failed because she could not sleep at Nóatún, by the sea, for the cries of the gulls, and he could not stand the howling of the wolves in the mountains of Thrymheim.\n\nSource: https://en.wikipedia.org/wiki/Nj%C3%B6r%C3%B0r",
+    "astuce": null
+  },
+  {
+    "id": "70675868-b973-48ad-a0e1-9021fa9fa811",
+    "statut": "traduite",
+    "enonce": "Which god of the Tuatha Dé Danann, “master of all the arts,” killed his grandfather, a fearsome Fomorian chief, with a sling stone to the eye at the Second Battle of Mag Tuired?",
+    "reponse": "Lugh",
+    "choix": [
+      "Lugh",
+      "Nuada",
+      "Ogma",
+      "The Dagda"
+    ],
+    "notesParChoix": {
+      "Nuada": "Silver-handed king of the Tuatha Dé Danann, who held the throne before Lugh.",
+      "Ogma": "God associated with eloquence and Ogham writing.",
+      "The Dagda": "Druid god with a cauldron of never-ending plenty."
+    },
+    "explication": "Turned away at the door of King Nuada's feast, Lugh presented himself in turn as a carpenter, smith, harpist, poet and historian, and was let in because no one else combined all these arts: hence his byname Samildánach. His maternal grandfather was the Fomorian Balor.\n\nSource: https://fr.wikipedia.org/wiki/Lug_(dieu)",
+    "astuce": null
+  },
+  {
+    "id": "ccaa5dbb-9c09-44e8-9832-11212d3f601e",
+    "statut": "traduite",
+    "enonce": "Which Greek god of the seas, brother of Zeus, wields a trident?",
+    "reponse": "Poseidon",
+    "choix": [
+      "Poseidon",
+      "Hades",
+      "Apollo",
+      "Ares"
+    ],
+    "notesParChoix": null,
+    "explication": "Poseidon ruled the seas, stirred up storms and earthquakes, and the Greeks called on him for protection from the perils of sea voyages; the Romans identified him with their Neptune.\n\nSource: https://fr.wikipedia.org/wiki/Pos%C3%A9idon",
+    "astuce": null
+  },
+  {
+    "id": "88e7b2e0-36ff-4409-9a2e-4388c7fbf915",
+    "statut": "traduite",
+    "enonce": "Which Irish healing god, after making a silver arm for the king of the Tuatha Dé Danann, killed out of jealousy his own son Miach, who had managed to restore the king's real arm?",
+    "reponse": "Dian Cécht",
+    "choix": [
+      "Dian Cécht",
+      "Goibniu",
+      "Credne",
+      "Luchta"
+    ],
+    "notesParChoix": {
+      "Goibniu": "Divine smith, maker of the invincible weapons of the Tuatha Dé Danann.",
+      "Credne": "Divine bronze-worker, who helped Dian Cécht make the silver arm, but was no healer.",
+      "Luchta": "Divine carpenter of the Tuatha Dé Danann."
+    },
+    "explication": "Dian Cécht, god of medicine, had fitted King Nuada, with the help of the bronze-worker Credne, with a silver arm that moved like a real one. But his son Miach grafted the severed arm back on, “joint to joint, sinew to sinew,” and healed it in three times three days. On his grave grew 365 healing herbs, as many as his joints and sinews.\n\nSource: https://celt.ucc.ie/published/T300011.html",
+    "astuce": null
+  },
+  {
+    "id": "174e506d-c7a3-4abc-b334-a6494f68a350",
+    "statut": "traduite",
+    "enonce": "Which Hindu god of destruction and transformation performs the cosmic Tandava dance, symbolizing the cycle of the universe's creation and destruction?",
+    "reponse": "Shiva",
+    "choix": [
+      "Shiva",
+      "Brahma",
+      "Indra",
+      "Agni"
+    ],
+    "notesParChoix": null,
+    "explication": "Often depicted with a third eye and a serpent necklace, he is also worshiped in the form of the lingam, an aniconic symbol found widely in Indian temples.\n\nSource: https://fr.wikipedia.org/wiki/Shiva",
+    "astuce": null
+  },
+  {
+    "id": "f664100c-55e2-4307-ac06-6054302d4036",
+    "statut": "traduite",
+    "enonce": "Which elephant-headed Hindu god is worshiped as the remover of obstacles and the lord of new beginnings?",
+    "reponse": "Ganesha",
+    "choix": [
+      "Ganesha",
+      "Hanuman",
+      "Indra",
+      "Vishnu"
+    ],
+    "notesParChoix": null,
+    "explication": "According to the most widespread myth, his father, not recognizing the boy posted at his mother's door, cut off his head in a fit of rage before replacing it with that of the first animal he came across, an elephant.\n\nSource: https://fr.wikipedia.org/wiki/Ganesh",
+    "astuce": null
+  },
+  {
+    "id": "31dcce0e-e2d2-484d-8159-604e497248cc",
+    "statut": "traduite",
+    "enonce": "Which Japanese god of storms and the sea, quarrelsome brother of Amaterasu, was banished from heaven after wreaking havoc in her domain?",
+    "reponse": "Susanoo",
+    "choix": [
+      "Susanoo",
+      "Tsukuyomi",
+      "Ryujin",
+      "Fujin"
+    ],
+    "notesParChoix": {
+      "Tsukuyomi": "Amaterasu's other brother, god of the Moon. He angered her too, by killing the goddess of food, but she was the one who moved away from him: hence day and night kept apart.",
+      "Ryujin": "Dragon god of the sea, who commands the tides with magic jewels; he is not the one heaven banished.",
+      "Fujin": "God of the wind, shown carrying a bag full of wind on his shoulders; he is not the one heaven banished."
+    },
+    "explication": "According to the myth, Susanoo was born from the nose of Izanagi, whose eyes had given birth to Amaterasu, the Sun, and Tsukuyomi, the Moon. After his banishment, he is said to have slain Yamata no Orochi, an eight-headed dragon, and found in one of its tails the sword Kusanagi, which became one of the three sacred treasures of the imperial family.\n\nSource: https://fr.wikipedia.org/wiki/Susanoo",
+    "astuce": null
+  },
+  {
+    "id": "204f205a-00b5-4a00-a3f7-6c5f747e2124",
+    "statut": "traduite",
+    "enonce": "Which Norse god of light and beauty, son of Odin, is killed by a branch of mistletoe at Loki's instigation?",
+    "reponse": "Baldr",
+    "choix": [
+      "Baldr",
+      "Heimdall",
+      "Tyr",
+      "Vidar"
+    ],
+    "notesParChoix": null,
+    "explication": "His mother Frigg had made every thing in the world promise never to harm him, with the sole exception of mistletoe, deemed too insignificant — a loophole exploited by Loki, who had a branch of it thrown by the blind god Höðr.\n\nSource: https://fr.wikipedia.org/wiki/Baldr",
+    "astuce": null
+  },
+  {
+    "id": "2730609c-b5e2-45e4-8a4c-8f57a3b26c79",
+    "statut": "traduite",
+    "enonce": "Which Norse god, associated with fertility and harvests, sent his servant Skírnir to woo the giantess Gerd, with whom he had fallen in love?",
+    "reponse": "Freyr",
+    "choix": [
+      "Freyr",
+      "Njord",
+      "Heimdall",
+      "Ullr"
+    ],
+    "notesParChoix": {
+      "Njord": "Freyr's father, god of the sea and wind.",
+      "Heimdall": "Guardian of the Bifröst bridge.",
+      "Ullr": "God of skiing and winter hunting."
+    },
+    "explication": "In love with the giantess Gerd, glimpsed from Odin's throne, Freyr sent his servant Skírnir to win her over in exchange for his magic sword, which he would fatally lack at Ragnarök. His name means “the Lord.”\n\nSource: https://fr.wikipedia.org/wiki/Freyr",
+    "astuce": null
+  },
+  {
+    "id": "fb3bce8d-49a0-4884-8cd5-bcc9a8a27a97",
+    "statut": "traduite",
+    "enonce": "Which cunning, shape-shifting Norse god is often described as a troublemaker among the gods?",
+    "reponse": "Loki",
+    "choix": [
+      "Loki",
+      "Odin",
+      "Tyr",
+      "Heimdall"
+    ],
+    "notesParChoix": null,
+    "explication": "Son of the giant Farbauti, he is nonetheless welcomed among the Æsir. Punished by the gods, he is bound beneath a serpent whose venom drips onto his face; when his wife Sigyn empties the bowl that shields him, he writhes in pain and the earth shakes.\n\nSource: https://fr.wikipedia.org/wiki/Loki",
+    "astuce": null
+  },
+  {
+    "id": "6086f1f4-4358-4ce5-862e-b6b0dd80a49f",
+    "statut": "traduite",
+    "enonce": "Which primordial Japanese god, after trying to bring his dead wife back from the land of the dead (Yomi), fled in horror at the sight of her decaying body and sealed the entrance with a boulder?",
+    "reponse": "Izanagi",
+    "choix": [
+      "Izanagi",
+      "Susanoo",
+      "Ninigi",
+      "Ōkuninushi"
+    ],
+    "notesParChoix": {
+      "Susanoo": "Storm god, a son of Izanagi born from his purification after this journey to the underworld.",
+      "Ninigi": "Grandson of Amaterasu sent to rule the earth, from a later divine generation.",
+      "Ōkuninushi": "God who built Japan and god of the bonds of marriage, unconnected to the Yomi episode."
+    },
+    "explication": "Having gone in search of his wife Izanami, who died in childbirth, Izanagi found her in the underworld of Yomi but broke his promise not to look at her: discovering her rotting body, he fled and sealed the entrance to the land of the dead with a boulder. Izanagi and Izanami were the creator couple of Japan.\n\nSource: https://fr.wikipedia.org/wiki/Izanagi",
+    "astuce": null
+  },
+  {
+    "id": "1493f3d3-ac49-40b1-a8a4-9b61c231c045",
+    "statut": "traduite",
+    "enonce": "Which Egyptian god of chaos and violence killed and dismembered his brother Osiris out of jealousy?",
+    "reponse": "Set",
+    "choix": [
+      "Set",
+      "Apophis",
+      "Sobek",
+      "Khnum"
+    ],
+    "notesParChoix": null,
+    "explication": "After cutting Osiris into fourteen pieces (according to Plutarch) scattered throughout the land, Set would later face his nephew Horus in a long struggle for the throne of Egypt, finally won by Horus. Apophis, for his part, is the serpent of chaos that Set harpoons to defend Ra's barque.\n\nSource: https://fr.wikipedia.org/wiki/Seth",
+    "astuce": null
+  },
+  {
+    "id": "5317b9ad-97c1-4bc1-8996-69be880da47c",
+    "statut": "traduite",
+    "enonce": "Which Egyptian god of the underworld judges the souls of the dead and rules over the afterlife?",
+    "reponse": "Osiris",
+    "choix": [
+      "Osiris",
+      "Anubis",
+      "Set",
+      "Thoth"
+    ],
+    "notesParChoix": {
+      "Anubis": "Canine-headed god of necropolises and embalming: he guides the deceased and watches over the scales at the weighing of the heart, but it is Osiris who judges and rules over the afterlife.",
+      "Set": "God of disorder and storms, master of the deserts: Osiris's murderer, not the king of the dead.",
+      "Thoth": "Ibis-headed god of writing, scribe of the gods: at Osiris's tribunal, he records the result of the weighing of the heart."
+    },
+    "explication": "Murdered and then dismembered by his jealous brother Set, Osiris was brought back to life by his wife Isis — this myth of death and resurrection became the model for every Egyptian's passage into the afterlife. His name is written with the hieroglyph of the throne.\n\nSource: https://fr.wikipedia.org/wiki/Osiris",
+    "astuce": null
+  },
+  {
+    "id": "c2f81825-b137-48ec-9261-eb18f440e2ac",
+    "statut": "traduite",
+    "enonce": "Which ibis-headed Egyptian god is associated with writing, wisdom and the moon?",
+    "reponse": "Thoth",
+    "choix": [
+      "Thoth",
+      "Anubis",
+      "Horus",
+      "Khnum"
+    ],
+    "notesParChoix": null,
+    "explication": "Regarded as the scribe of the gods, he was said in ancient Egyptian tradition to have invented hieroglyphic writing.\n\nSource: https://fr.wikipedia.org/wiki/Thot",
+    "astuce": null
+  },
+  {
+    "id": "e3254b1f-3b0f-4dce-955a-7a2f83779060",
+    "statut": "traduite",
+    "enonce": "Which ram-headed Egyptian god shapes humans and their ka on a potter's wheel, and opens the cavern from which the Nile flood bursts forth at Elephantine?",
+    "reponse": "Khnum",
+    "choix": [
+      "Khnum",
+      "Sobek",
+      "Ra",
+      "Ptah"
+    ],
+    "notesParChoix": {
+      "Sobek": "He has no ram's head and does not shape humans.",
+      "Ra": "He does not shape humans on a potter's wheel.",
+      "Ptah": "No ram's head, and nothing linking him to Elephantine."
+    },
+    "explication": "He shaped his creatures out of Nile silt. He was worshiped above all at Elephantine and Esna, where he formed a triad with the goddesses Satis and Anuket.\n\nSource: https://fr.wikipedia.org/wiki/Khnoum",
+    "astuce": null
+  },
+  {
+    "id": "4bb0a6e0-53e6-4260-b229-2f49fdab271b",
+    "statut": "traduite",
+    "enonce": "Which crocodile-headed Egyptian god, associated with military might and the fertility of the Nile, was worshiped mainly at Crocodilopolis, in the Faiyum region?",
+    "reponse": "Sobek",
+    "choix": [
+      "Sobek",
+      "Set",
+      "Khnum",
+      "Ra"
+    ],
+    "notesParChoix": {
+      "Set": "God of disorder, storms and violence, shown with the head of a hybrid animal with a long snout, not a crocodile.",
+      "Khnum": "Creator ram god, whose cult was centered on Elephantine.",
+      "Ra": "Falcon-headed sun god; Sobek was merged with him as Sobek-Ra, but Ra himself is not a crocodile god."
+    },
+    "explication": "Feared and revered for the crocodile's power, Sobek embodied military might and the fertility brought by the Nile; his main cult center, Crocodilopolis in the Faiyum, housed sacred crocodiles.\n\nSource: https://fr.wikipedia.org/wiki/Sobek",
+    "astuce": null
+  },
+  {
+    "id": "fa57ad84-6f24-4773-b8f6-f0d760b99df6",
+    "statut": "traduite",
+    "enonce": "Which fire giant, guardian of Muspelheim and armed with a flaming sword, is destined to face Freyr and set the whole world ablaze at Ragnarök?",
+    "reponse": "Surtr",
+    "choix": [
+      "Surtr",
+      "Fenrir",
+      "Thrym",
+      "Hrym"
+    ],
+    "notesParChoix": {
+      "Fenrir": "A wolf, not a fire giant: not the one Freyr faces.",
+      "Thrym": "King of Jötunheim, killed long before Ragnarök: not the one Freyr faces.",
+      "Hrym": "A giant who leads the forces of chaos by sea, according to some sources."
+    },
+    "explication": "His name derives from Old Norse svartr, “black.” Facing him, Freyr falls for lack of his magic sword; Surtr then sets the whole earth on fire.\n\nSource: https://fr.wikipedia.org/wiki/Surt",
+    "astuce": null
+  },
+  {
+    "id": "80a99f49-a93b-42ca-89aa-76ff811a1f94",
+    "statut": "traduite",
+    "enonce": "Which hero of Mesopotamian mythology, legendary king of the city of Uruk, sets out in search of immortality after the death of his closest friend?",
+    "reponse": "Gilgamesh",
+    "choix": [
+      "Gilgamesh",
+      "Sargon",
+      "Enmerkar",
+      "Ziusudra"
+    ],
+    "notesParChoix": {
+      "Sargon": "Sargon of Akkad, founder of the Akkadian Empire, is a historical king, not a legendary king of Uruk.",
+      "Enmerkar": "Another legendary king of Uruk, hero of the Aratta legends, but not of a quest for immortality.",
+      "Ziusudra": "King of Shuruppak and Sumerian hero of the Flood, he receives immortality from the gods without having to seek it."
+    },
+    "explication": "The epic that bears his name, whose first known version was written in Akkadian on clay tablets around the 18th century BC, is among humanity's oldest works of literature.\n\nSource: https://fr.wikipedia.org/wiki/Épopée_de_Gilgamesh",
+    "astuce": null
+  },
+  {
+    "id": "acc2676e-6375-4754-be91-a4d0f2e4a3dd",
+    "statut": "traduite",
+    "enonce": "Which Greek hero beheaded the only mortal Gorgon by looking at her only in the reflection of his polished shield?",
+    "reponse": "Perseus",
+    "choix": [
+      "Perseus",
+      "Theseus",
+      "Bellerophon",
+      "Jason"
+    ],
+    "notesParChoix": {
+      "Theseus": "Slayer of the Minotaur in the labyrinth of Crete.",
+      "Bellerophon": "Slayer of the Chimera, riding Pegasus — the winged horse born from the blood of the Gorgon beheaded by Perseus.",
+      "Jason": "Leader of the Argonauts, who set out to win the Golden Fleece."
+    },
+    "explication": "He carries the head away in a bag: it keeps its power to turn people to stone, and Perseus later uses it to petrify Phineus, Andromeda's rival suitor, and then King Polydectes.\n\nSource: https://fr.wikipedia.org/wiki/Pers%C3%A9e",
+    "astuce": null
+  },
+  {
+    "id": "4de62f95-d7e2-4ab1-9efb-f42b5174e704",
+    "statut": "traduite",
+    "enonce": "Which Greek hero flew with wings of feathers and wax made by his father, before falling for flying too close to the Sun?",
+    "reponse": "Icarus",
+    "choix": [
+      "Icarus",
+      "Perseus",
+      "Bellerophon",
+      "Phaethon"
+    ],
+    "notesParChoix": {
+      "Perseus": "He flies with Hermes' winged sandals and doesn't fall: he beheads Medusa and rescues Andromeda.",
+      "Bellerophon": "He flies on Pegasus and falls when he tries to reach Olympus: Zeus sends a gadfly to sting the winged horse. No wax wings.",
+      "Phaethon": "Son of Helios, he borrows the Sun's chariot, loses control of it and is struck down by Zeus's thunderbolt: a chariot, not wings."
+    },
+    "explication": "His father Daedalus, architect of the Cretan labyrinth, had warned him to fly neither too low (the moisture would weigh down his wings) nor too high — Icarus, carried away by flight, ignored the warning and plunged into the sea, the one that has borne his name ever since: the Icarian Sea.\n\nSource: https://fr.wikipedia.org/wiki/Icare",
+    "astuce": null
+  },
+  {
+    "id": "f98933b3-c2f2-48bd-a266-6d1442490d61",
+    "statut": "traduite",
+    "enonce": "Which Greek hero, slayer of the Calydonian Boar, had his life bound to a firebrand that his mother Althaea finally threw into the fire to punish him for killing her brothers?",
+    "reponse": "Meleager",
+    "choix": [
+      "Meleager",
+      "Peleus",
+      "Admetus",
+      "Cephalus"
+    ],
+    "notesParChoix": {
+      "Peleus": "He took part in the Calydonian hunt, but he was not the one who killed the boar, and no firebrand held his life.",
+      "Admetus": "He too was part of the Calydonian hunt, without killing the beast or depending on a firebrand.",
+      "Cephalus": "Missing from Apollodorus's list of the Calydonian hunters, and unconnected to the story of the firebrand."
+    },
+    "explication": "At his birth, the Moirai had foretold that Meleager would live as long as a firebrand was not burned up; after he killed his uncles in a quarrel following the Calydonian Boar hunt, his mother Althaea threw the firebrand into the fire, causing his death.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9l%C3%A9agre_(mythologie)",
+    "astuce": null
+  },
+  {
+    "id": "a08aa369-5622-4eeb-9d9c-c51897b059e2",
+    "statut": "traduite",
+    "enonce": "Which Phoenician hero, searching for his sister abducted by Zeus, founded Thebes after killing a dragon and sowing its teeth, which sprang up as armed warriors?",
+    "reponse": "Cadmus",
+    "choix": [
+      "Cadmus",
+      "Cilix",
+      "Danaus",
+      "Erichthonius"
+    ],
+    "notesParChoix": {
+      "Cilix": "Brother of Cadmus, who also set out to find their sister; he settled in Asia Minor, which took his name: Cilicia.",
+      "Danaus": "Founder of the line of Argos, father of the Danaids.",
+      "Erichthonius": "Legendary king of Athens, born from the earth."
+    },
+    "explication": "Cadmus, son of the Phoenician king Agenor, founded Thebes after defeating a dragon sacred to Ares; the sown teeth gave rise to the Spartoi, warriors of whom five survived to build the city with him.\n\nSource: https://fr.wikipedia.org/wiki/Cadmos",
+    "astuce": null
+  },
+  {
+    "id": "7358da9a-7849-447d-b8d4-32691ba0720f",
+    "statut": "traduite",
+    "enonce": "Which young man in Greek mythology fell in love with his own reflection in the water and died of it?",
+    "reponse": "Narcissus",
+    "choix": [
+      "Narcissus",
+      "Adonis",
+      "Hyacinthus",
+      "Ganymede"
+    ],
+    "notesParChoix": {
+      "Adonis": "Lover of Aphrodite, fatally wounded by a boar while hunting.",
+      "Hyacinthus": "Beloved of Apollo, killed by a discus that a jealous Zephyrus blew off course; a flower springs from his blood.",
+      "Ganymede": "A mortal youth of proverbial beauty, who became cupbearer to the gods."
+    },
+    "explication": "This myth gave rise to the modern psychological term “narcissism,” meaning excessive love of oneself — according to the legend, the flower of the same name grew on the very spot where he died.\n\nSource: https://fr.wikipedia.org/wiki/Narcisse_(mythologie)",
+    "astuce": null
+  },
+  {
+    "id": "2135a557-af9f-4ff8-b347-a3562a108ab7",
+    "statut": "traduite",
+    "enonce": "Which gigantic wolf of Norse mythology, a child of Loki, is destined to kill Odin at Ragnarök before being slain in turn?",
+    "reponse": "Fenrir",
+    "choix": [
+      "Fenrir",
+      "Sköll",
+      "Hati",
+      "Garm"
+    ],
+    "notesParChoix": null,
+    "explication": "Fearing his growing strength, the gods had bound him with a magic fetter made from impossible things, such as the sound of a cat's footsteps or a woman's beard.\n\nSource: https://fr.wikipedia.org/wiki/Fenrir",
+    "astuce": null
+  },
+  {
+    "id": "6eca9808-0ef5-426e-bc90-3e95ac67fb63",
+    "statut": "traduite",
+    "enonce": "Which messenger of the Greek gods, known for his speed, wears winged sandals and a winged hat?",
+    "reponse": "Hermes",
+    "choix": [
+      "Hermes",
+      "Apollo",
+      "Eros",
+      "Zephyrus"
+    ],
+    "notesParChoix": {
+      "Apollo": "God of the arts and of light, from whom the newborn Hermes stole fifty cattle.",
+      "Eros": "God of love, shown as a winged young man, but not the messenger of the gods.",
+      "Zephyrus": "Winged god of the west wind, not the messenger of the gods."
+    },
+    "explication": "His winged hat is called the petasos. Hermes was also the god of travelers, merchants and even thieves — the Romans identified him with Mercury, whose name was given to the planet that orbits the Sun fastest.\n\nSource: https://fr.wikipedia.org/wiki/Herm%C3%A8s",
+    "astuce": null
+  }
+]

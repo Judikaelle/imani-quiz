@@ -1,0 +1,908 @@
+[
+  {
+    "id": "cd52ab68-bf89-45fe-a8db-deaa76fea7c6",
+    "statut": "traduite",
+    "enonce": "Which slave revolt, led notably by Toussaint Louverture, brought independence in 1804 to the French colony of Saint-Domingue?",
+    "reponse": "The Haitian Revolution",
+    "choix": [
+      "The Haitian Revolution",
+      "Spartacus's revolt",
+      "Nat Turner's rebellion",
+      "The Ragamuffin War"
+    ],
+    "notesParChoix": null,
+    "explication": "On January 1, 1804, Dessalines proclaimed independence and gave Saint-Domingue back its Amerindian name, Haiti: the first independent Black republic, born of the first successful slave revolt of the modern era.\n\nSource: https://fr.wikipedia.org/wiki/Révolution_haïtienne",
+    "astuce": null
+  },
+  {
+    "id": "4df5ac8d-d5de-40e9-abb4-527d801d794c",
+    "statut": "traduite",
+    "enonce": "Which revolution brought the Bolsheviks, led by Lenin, to power in Russia?",
+    "reponse": "The October Revolution",
+    "choix": [
+      "The October Revolution",
+      "The Revolution of 1905",
+      "The February Revolution",
+      "The Kronstadt rebellion"
+    ],
+    "notesParChoix": {
+      "The Revolution of 1905": "The first Russian revolution, set off by “Bloody Sunday”: the tsar promised a constitution, but the regime survived.",
+      "The February Revolution": "Also in 1917, but it overthrew Nicholas II in favor of a provisional government, which the Bolsheviks drove out in October.",
+      "The Kronstadt rebellion": "An uprising of the Kronstadt sailors in March 1921, not for the Bolsheviks but against them: the Red Army crushed it."
+    },
+    "explication": "It was the second Russian revolution of 1917: the February one had overthrown the tsar. The name comes from the Julian calendar then in use in Russia, thirteen days behind — by the Gregorian calendar used in the West, the event took place in November.\n\nSource: https://fr.wikipedia.org/wiki/R%C3%A9volution_d%27Octobre",
+    "astuce": null
+  },
+  {
+    "id": "d0e6f411-436e-4415-9678-51d998311929",
+    "statut": "traduite",
+    "enonce": "Which revolution overthrew the Romanov dynasty in 1917?",
+    "reponse": "The Russian Revolution",
+    "choix": [
+      "The Russian Revolution",
+      "The French Revolution",
+      "The Chinese Revolution",
+      "The Cuban Revolution"
+    ],
+    "notesParChoix": null,
+    "explication": "Held by the Bolsheviks in Yekaterinburg, the imperial family was executed there in July 1918; their remains were buried in Saint Petersburg in 1998, eighty years to the day after their deaths.\n\nSource: https://fr.wikipedia.org/wiki/R%C3%A9volution_russe",
+    "astuce": null
+  },
+  {
+    "id": "662289b4-a256-494a-9ae1-7a54a87fd99d",
+    "statut": "traduite",
+    "enonce": "Which 14th-century epidemic killed, by estimates, between a third and half of Europe's population?",
+    "reponse": "The Black Death",
+    "choix": [
+      "The Black Death",
+      "The Spanish flu",
+      "Cholera",
+      "Smallpox"
+    ],
+    "notesParChoix": {
+      "The Spanish flu": "A flu pandemic of 1918–1919, in the 20th century.",
+      "Cholera": "Its great pandemics, which started in India, only struck Europe in the 19th century.",
+      "Smallpox": "A viral disease that killed tens of thousands of Europeans a year until the 18th century, eradicated in 1980."
+    },
+    "explication": "Spreading from Central Asia along trade routes from 1347, this bubonic plague pandemic profoundly upended European society, economy, and demography.\n\nSource: https://fr.wikipedia.org/wiki/Peste_noire",
+    "astuce": null
+  },
+  {
+    "id": "2bb97f68-bde7-4531-b453-2e460445edf3",
+    "statut": "traduite",
+    "enonce": "Which medieval military expeditions, launched by Christian Europe from 1096, aimed to retake Jerusalem from the Muslims?",
+    "reponse": "The Crusades",
+    "choix": [
+      "The Crusades",
+      "The Reconquista",
+      "The Hundred Years' War",
+      "The Punic Wars"
+    ],
+    "notesParChoix": null,
+    "explication": "In all, there were eight major crusades spread over nearly two centuries, with very uneven results — the first was the only one to take Jerusalem by force of arms; the sixth recovered it by treaty, in 1229, before its final loss in 1244.\n\nSource: https://fr.wikipedia.org/wiki/Croisades",
+    "astuce": "CRUSADE comes from the Latin crux, “cross”: crusaders were “signed with the cross” for Jerusalem."
+  },
+  {
+    "id": "f7317cc5-74e5-4a55-99c9-13a0ef8e074b",
+    "statut": "traduite",
+    "enonce": "Which 1989 protests in Beijing, on an iconic square, were violently crushed by the Chinese army?",
+    "reponse": "The Tiananmen Square protests",
+    "choix": [
+      "The Tiananmen Square protests",
+      "The Cultural Revolution",
+      "The Great Leap Forward",
+      "The Boxer Rebellion"
+    ],
+    "notesParChoix": null,
+    "explication": "The image of a lone man blocking a column of tanks the day after the crackdown became a worldwide symbol of peaceful resistance.\n\nSource: https://fr.wikipedia.org/wiki/Manifestations_de_la_place_Tian%27anmen",
+    "astuce": null
+  },
+  {
+    "id": "ef5d5918-0680-42a9-abc1-b12351190e17",
+    "statut": "traduite",
+    "enonce": "Which 1993 accords, signed in Washington, marked a major step in the peace negotiations between Israel and the PLO?",
+    "reponse": "The Oslo Accords",
+    "choix": [
+      "The Oslo Accords",
+      "The Camp David Accords",
+      "The Taif Agreement",
+      "The Wye River Memorandum"
+    ],
+    "notesParChoix": null,
+    "explication": "Negotiated in secret in the Norwegian capital before their official signing, they provided for the creation of a self-governing Palestinian Authority.\n\nSource: https://fr.wikipedia.org/wiki/Accords_d%27Oslo",
+    "astuce": null
+  },
+  {
+    "id": "09661e3e-4472-4955-af32-027f125077a0",
+    "statut": "traduite",
+    "enonce": "Which German and Soviet foreign ministers signed, on August 23, 1939, in Moscow, the non-aggression pact with a secret protocol carving up Poland?",
+    "reponse": "Joachim von Ribbentrop and Vyacheslav Molotov",
+    "choix": [
+      "Joachim von Ribbentrop and Vyacheslav Molotov",
+      "Adolf Hitler and Joseph Stalin",
+      "Hermann Göring and Leon Trotsky",
+      "Konstantin von Neurath and Maxim Litvinov"
+    ],
+    "notesParChoix": {
+      "Adolf Hitler and Joseph Stalin": "The leaders of the two countries, but it was their ministers who signed the text.",
+      "Hermann Göring and Leon Trotsky": "Göring was a Nazi dignitary, Trotsky an opponent in exile: neither had any part in this signing.",
+      "Konstantin von Neurath and Maxim Litvinov": "Former German and Soviet foreign ministers, already replaced by 1939."
+    },
+    "explication": "On August 23, 1939, German minister Joachim von Ribbentrop and his Soviet counterpart Vyacheslav Molotov signed in Moscow a non-aggression pact with a secret protocol dividing up Poland and the spheres of influence in Eastern Europe.\n\nSource: https://fr.wikipedia.org/wiki/Pacte_germano-soviétique",
+    "astuce": "The German-Soviet pact bears the names of its signatories: it's the Molotov–Ribbentrop Pact."
+  },
+  {
+    "id": "7f2fd6a6-b084-4efe-b47e-b0a5810cec9c",
+    "statut": "traduite",
+    "enonce": "Who in 1977 became the first openly gay elected official in California, on the San Francisco Board of Supervisors, before being assassinated the following year?",
+    "reponse": "Harvey Milk",
+    "choix": [
+      "Harvey Milk",
+      "Cleve Jones",
+      "Bayard Rustin",
+      "Larry Kramer"
+    ],
+    "notesParChoix": {
+      "Cleve Jones": "Cleve Jones, a close associate of Harvey Milk, never sat on the board, but in 1985 came up with the idea of the quilt in memory of those who died of AIDS.",
+      "Bayard Rustin": "Bayard Rustin, a civil rights activist, is known for organizing the 1963 March on Washington, not for holding elected office.",
+      "Larry Kramer": "Larry Kramer, a New York writer, cofounded ACT UP in 1987 to fight AIDS, without ever being elected."
+    },
+    "explication": "On November 27, 1978, at City Hall, Dan White, a former supervisor, killed Mayor George Moscone and then Harvey Milk. Elected in November 1977 to represent the Castro district, Harvey Milk served only eleven months.\n\nSources: https://fr.wikipedia.org/wiki/Harvey_Milk ; https://www.history.com/this-day-in-history/january-9/harvey-milk-first-openly-gay-person-elected-in-california",
+    "astuce": "Gus Van Sant's film about him is simply titled “MILK,” and it won Sean Penn an Oscar."
+  },
+  {
+    "id": "23e14ed4-e5a3-4f6e-a372-2c2ba4bdf7ba",
+    "statut": "a-adapter",
+    "raison": "Personnalité peu connue hors de France (comme Jules Ferry et Léon Gambetta, proposés en pièges), sur l'histoire coloniale française.",
+    "enonce": "At the urging of which politician was the decree abolishing slavery in the French colonies signed on April 27, 1848?",
+    "reponse": "Victor Schœlcher",
+    "choix": [
+      "Victor Schœlcher",
+      "Victor Hugo",
+      "Jules Ferry",
+      "Léon Gambetta"
+    ],
+    "notesParChoix": {
+      "Victor Hugo": "A writer and politician of the same era, committed against the death penalty but not the initiator of this decree.",
+      "Jules Ferry": "A statesman of the Third Republic, known for his school laws, a generation later.",
+      "Léon Gambetta": "A republican figure of the late 19th century, after the 1848 abolition."
+    },
+    "explication": "As under-secretary of state for the Navy and the colonies in the provisional government, Victor Schœlcher secured the decree of April 27, 1848, which definitively abolished slavery in the French colonies.\n\nSource: https://fr.wikipedia.org/wiki/Victor_Schœlcher",
+    "astuce": "Not Victor Hugo, the other Victor: Schœlcher, who got slavery abolished in 1848."
+  },
+  {
+    "id": "ec9c5c22-b636-475d-965e-994fba805141",
+    "statut": "traduite",
+    "enonce": "Under which emperor did the Roman Empire reach its greatest territorial extent, around AD 117?",
+    "reponse": "Trajan",
+    "choix": [
+      "Trajan",
+      "Hadrian",
+      "Marcus Aurelius",
+      "Septimius Severus"
+    ],
+    "notesParChoix": {
+      "Hadrian": "Trajan's successor; on the contrary, he gave up some eastern conquests too costly to defend.",
+      "Marcus Aurelius": "The philosopher emperor of the 2nd century, after Hadrian, over an empire that had already shrunk.",
+      "Septimius Severus": "Emperor at the turn of the 2nd and 3rd centuries, long after the territorial peak."
+    },
+    "explication": "Through his conquests in Dacia, then in Mesopotamia and Armenia, Trajan brought the Roman Empire to its maximum extent shortly before his death in 117.\n\nSource: https://fr.wikipedia.org/wiki/Trajan",
+    "astuce": "TRAJAN's Column in Rome still celebrates the Dacian conquest that took the empire to its peak."
+  },
+  {
+    "id": "4ec88c45-02bf-4c0a-8ebe-5b1c2b9c57d5",
+    "statut": "traduite",
+    "enonce": "Under which emperor did a gigantic fire ravage Rome in AD 64?",
+    "reponse": "Nero",
+    "choix": [
+      "Nero",
+      "Caligula",
+      "Claudius",
+      "Vespasian"
+    ],
+    "notesParChoix": {
+      "Caligula": "An emperor assassinated in AD 41, more than twenty years before the fire.",
+      "Claudius": "Nero's predecessor, who died in AD 54.",
+      "Vespasian": "The emperor who reigned after Nero's death, from AD 69."
+    },
+    "explication": "In July AD 64, a fire destroyed much of Rome; legend blames Nero for it, or has him watching it while playing the lyre, singing of the fall of Troy before the flames.\n\nSource: https://fr.wikipedia.org/wiki/Grand_incendie_de_Rome",
+    "astuce": null
+  },
+  {
+    "id": "aedfc637-b9e5-44f6-a7aa-97b8bbb8ee38",
+    "statut": "traduite",
+    "enonce": "Under which dynasty were the great pyramids of the Giza plateau, including that of Khufu, built?",
+    "reponse": "The Fourth Dynasty",
+    "choix": [
+      "The Fourth Dynasty",
+      "The First Dynasty",
+      "The Eighteenth Dynasty",
+      "The Twenty-fifth Dynasty"
+    ],
+    "notesParChoix": {
+      "The First Dynasty": "Around 3100 BC, it predates the Giza pyramids by more than four centuries.",
+      "The Eighteenth Dynasty": "The New Kingdom dynasty (c. 1550–1292 BC): many of its pharaohs rest in the Valley of the Kings, not under pyramids.",
+      "The Twenty-fifth Dynasty": "Nubian pharaohs (743–656 BC) who took up the pyramid again for their tombs, but in Nubia, at El-Kurru and Nuri."
+    },
+    "explication": "This dynasty, around 2600–2500 BC, marks the peak of the construction of the great smooth-sided pyramids.\n\nSource: https://fr.wikipedia.org/wiki/IVe_dynastie_%C3%A9gyptienne",
+    "astuce": null
+  },
+  {
+    "id": "ce8eb299-175a-474b-ade2-c1f67d9d2b20",
+    "statut": "traduite",
+    "enonce": "Around what year did Chandragupta Maurya found the Maurya Empire, the first great empire to unify much of the Indian subcontinent?",
+    "reponse": "Around 321 BC",
+    "choix": [
+      "Around 321 BC",
+      "Around 180 BC",
+      "Around 480 BC",
+      "Around AD 100"
+    ],
+    "notesParChoix": {
+      "Around 180 BC": "The time of the Maurya Empire's fall, some 140 years later.",
+      "Around 480 BC": "The time of the Buddha and of the Persian Wars in Greece, before even Alexander the Great.",
+      "Around AD 100": "Long after the Maurya dynasty, which had disappeared well before."
+    },
+    "explication": "Around 321 BC, Chandragupta Maurya overthrew the Nanda dynasty and founded the Maurya Empire, which lasted until around 185 BC.\n\nSource: https://fr.wikipedia.org/wiki/Empire_maurya",
+    "astuce": "3, 2, 1… go: around 321 BC, the Maurya Empire gets off the ground."
+  },
+  {
+    "id": "3805e729-22c0-43f6-b26d-7dfbf8538b2c",
+    "statut": "traduite",
+    "enonce": "Around what year did Johannes Gutenberg develop movable-type printing in Europe?",
+    "reponse": "Around 1450",
+    "choix": [
+      "Around 1450",
+      "Around 1350",
+      "Around 1500",
+      "Around 1600"
+    ],
+    "notesParChoix": {
+      "Around 1350": "A century too early; Europe is still in the time of the Black Death.",
+      "Around 1500": "Some fifty years after the actual beginnings of Gutenberg's printing.",
+      "Around 1600": "Far too late: by then, printing had been widespread across Europe for more than a century."
+    },
+    "explication": "In the early 1450s, in Mainz, Gutenberg perfected the technique of metal movable type, leading to the printing of the famous 42-line Bible around 1454–1455.\n\nSource: https://fr.wikipedia.org/wiki/Johannes_Gutenberg",
+    "astuce": "Gutenberg comes before Columbus: his Bible came out around 1455, nearly forty years before 1492."
+  },
+  {
+    "id": "a224639f-1ffb-4ca4-9606-dc3b0df3801a",
+    "statut": "traduite",
+    "enonce": "To which house did Louis Philippe I, the last king to reign in France, belong?",
+    "reponse": "The House of Orléans",
+    "choix": [
+      "The House of Orléans",
+      "The House of Valois",
+      "The direct Capetians",
+      "The House of Bonaparte"
+    ],
+    "notesParChoix": {
+      "The House of Valois": "A Capetian branch that reigned from 1328 to 1589, before the Bourbons.",
+      "The direct Capetians": "Kings who succeeded one another from father to son, from Hugh Capet (987) to Charles IV the Fair (1328).",
+      "The House of Bonaparte": "An imperial house: Napoleon I and then Napoleon III ruled France as emperors, not as kings."
+    },
+    "explication": "This cadet branch of the Bourbons descends from Philippe, Duke of Orléans and brother of Louis XIV. Louis Philippe reigned with the title “King of the French,” not “King of France.”\n\nSource: https://fr.wikipedia.org/wiki/Quatri%C3%A8me_maison_d%27Orl%C3%A9ans",
+    "astuce": null
+  },
+  {
+    "id": "2be48283-95ef-43dd-9d4f-7546e157a676",
+    "statut": "traduite",
+    "enonce": "In what year was ARPANET born, the Pentagon-funded research network that was the ancestor of the Internet?",
+    "reponse": "1969",
+    "choix": [
+      "1969",
+      "1972",
+      "1991",
+      "1983"
+    ],
+    "notesParChoix": {
+      "1972": "The year of ARPANET's first major public demonstration, in Washington: the network had already been running for three years.",
+      "1983": "On January 1, 1983, ARPANET adopted the TCP/IP protocol, still the basis of the Internet: a milestone, not the birth.",
+      "1991": "The year Tim Berners-Lee, at CERN, released the World Wide Web software: it was the Web opening up to the world, not ARPANET, which shut down in 1990."
+    },
+    "explication": "Funded by ARPA, the Pentagon's research agency, ARPANET first linked universities and research centers: the first message went from UCLA to the Stanford Research Institute on October 29, 1969. The idea of a military network designed to survive a nuclear attack is a myth. ARPANET adopted TCP/IP in 1983 and shut down in 1990.\n\nSource: https://fr.wikipedia.org/wiki/ARPANET",
+    "astuce": "1969, the year of the Moon: three months after Apollo 11, ARPANET sent its first message."
+  },
+  {
+    "id": "2cb31cea-2d9b-4849-8494-f5f93b99ac05",
+    "statut": "traduite",
+    "enonce": "Are the Web and the Internet the same thing?",
+    "reponse": "No, the Web is a service that runs on the Internet",
+    "choix": [
+      "No, the Web is a service that runs on the Internet",
+      "Yes, they are two names for the same thing",
+      "No, the Internet is a service that runs on the Web",
+      "No, they are two completely separate networks"
+    ],
+    "notesParChoix": null,
+    "explication": "The Internet, born of ARPANET (1969) and officially named in 1983 with the switch to the TCP/IP protocol, predates the Web, invented at CERN in 1989 and opened to the public in 1991: the Web is just one of the services carried over the Internet, alongside email and FTP.\n\nSource: https://fr.wikipedia.org/wiki/World_Wide_Web",
+    "astuce": "The Web is a spider's web strung over the Internet: it lives inside the Internet, not vice versa."
+  },
+  {
+    "id": "eb3c60fa-7246-4c1d-84e0-7c538c3d6f3b",
+    "statut": "traduite",
+    "enonce": "What does “the cloud” mean in computing, in the broadest sense?",
+    "reponse": "Servers reached online, plus their software and databases",
+    "choix": [
+      "Servers reached online, plus their software and databases",
+      "A programming language made specifically for data storage",
+      "A security protocol for encrypting exchanges on the web",
+      "Storing files on a computer's own hard drive"
+    ],
+    "notesParChoix": null,
+    "explication": "The word comes from the cloud that sometimes stands for the Internet on network diagrams; it is also called cloud computing. Instead of a local server or a personal computer, a provider's machines are used remotely.\n\nSource: https://fr.wikipedia.org/wiki/Cloud_computing",
+    "astuce": "As the slogan goes: “There is no cloud, just someone else's computer,” a server reached online."
+  },
+  {
+    "id": "0089abf1-2116-4381-a648-ad71c5b3c951",
+    "statut": "traduite",
+    "enonce": "What does the “S” in HTTPS stand for, compared with HTTP?",
+    "reponse": "Secure: the pages exchanged are encrypted",
+    "choix": [
+      "Secure: the pages exchanged are encrypted",
+      "Server: the protocol exists only server-side",
+      "Standard: it is the standardized HTTP",
+      "Static: the protocol handles only static pages"
+    ],
+    "notesParChoix": null,
+    "explication": "This encryption ensures that no one can read the data in transit, including someone spying on an undersea cable carrying Internet traffic.\n\nSource: https://fr.wikipedia.org/wiki/Hypertext_Transfer_Protocol_Secure",
+    "astuce": null
+  },
+  {
+    "id": "45e2016c-a426-4ea7-833e-e07a6f5c8ba9",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : la note de G. H. Hardy le dit mort « avant les premiers ordinateurs », alors que Colossus (1944) et l'ENIAC (1945) existaient avant sa mort, en décembre 1947.",
+    "enonce": "Which British mathematician, a computing pioneer convicted of homosexuality in 1952, received a posthumous royal pardon in 2013?",
+    "reponse": "Alan Turing",
+    "choix": [
+      "Alan Turing",
+      "Max Newman",
+      "G. H. Hardy",
+      "Tommy Flowers"
+    ],
+    "notesParChoix": {
+      "Max Newman": "Max Newman, Alan Turing's mentor at Cambridge, headed a codebreaking section at Bletchley Park, and was never convicted.",
+      "G. H. Hardy": "G. H. Hardy, a number theorist, died in 1947, before the first computers and without any trial.",
+      "Tommy Flowers": "Tommy Flowers, a British Post Office engineer and not a mathematician, built Colossus, the Bletchley Park codebreaking machine."
+    },
+    "explication": "Given the choice between prison and chemical castration, Alan Turing underwent the latter, then died in June 1954, aged 41. The pardon, signed on December 24, 2013, was followed in 2017 by the “Alan Turing law,” which posthumously pardoned thousands of men convicted for consensual homosexual relations.\n\nSources: https://fr.wikipedia.org/wiki/Alan_Turing ; https://www.gov.uk/government/news/royal-pardon-for-ww2-code-breaker-dr-alan-turing",
+    "astuce": "The £50 note bearing TURING's portrait came out on June 23, 2021, his birthday."
+  },
+  {
+    "id": "6b2ac4f0-d8ea-4b26-947f-d4d55443e889",
+    "statut": "traduite",
+    "enonce": "What is the difference between a “client-side” language (HTML, CSS, JavaScript) and a “server-side” language (PHP, Java, Python)?",
+    "reponse": "Client code runs in the browser, server code on the server",
+    "choix": [
+      "Client code runs in the browser, server code on the server",
+      "Client code handles the database, server code the display",
+      "There is no difference between the two categories",
+      "Client languages are always newer than server ones"
+    ],
+    "notesParChoix": {
+      "Client code handles the database, server code the display": "It's the other way around: the database is queried on the server side, and the display happens in the browser.",
+      "There is no difference between the two categories": "The difference lies in where the code runs: in the browser or on the server.",
+      "Client languages are always newer than server ones": "Age has nothing to do with it: the distinction lies in where the code runs."
+    },
+    "explication": "The browser interprets the HTML, CSS, and JavaScript it receives; server code runs before the page is sent: it can query a database, or show a menu only to logged-in users. JavaScript can also run on the server side, with Node.js.\n\nSource: https://fr.wikipedia.org/wiki/Programmation_web",
+    "astuce": null
+  },
+  {
+    "id": "b0ffe062-75c7-46a0-8692-ebbb72f21b0d",
+    "statut": "traduite",
+    "enonce": "What is the difference between a “responsive” website and a “native” app?",
+    "reponse": "Responsive adapts to screen size; native targets one system",
+    "choix": [
+      "Responsive adapts to screen size; native targets one system",
+      "Responsive reacts faster to touch; native loads slower",
+      "Responsive installs from a store; native opens in a browser",
+      "Responsive is built for iOS, native for Android"
+    ],
+    "notesParChoix": {
+      "Responsive reacts faster to touch; native loads slower": "“Responsive” isn't about speed here: the page rearranges itself to fit the screen size.",
+      "Responsive installs from a store; native opens in a browser": "It's the other way around: a native app installs from the system's store, while the site opens in the browser.",
+      "Responsive is built for iOS, native for Android": "A responsive site opens on any system; a native app targets one specific system, iOS and Android alike."
+    },
+    "explication": "A responsive site keeps a single codebase for every device and opens in the browser; a native app installs from the system's store and can make use of the device (camera, GPS) or work offline.\n\nSource: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/What_is_a_progressive_web_app",
+    "astuce": "A native app is BORN (Latin nativus) for one system; a responsive site RESPONDS to every screen."
+  },
+  {
+    "id": "f0c35818-5308-40f1-86a6-93383143ef8a",
+    "statut": "traduite",
+    "enonce": "Who invented the World Wide Web in 1989, while working as a researcher at CERN?",
+    "reponse": "Tim Berners-Lee",
+    "choix": [
+      "Tim Berners-Lee",
+      "Vint Cerf",
+      "Marc Andreessen",
+      "Bill Gates"
+    ],
+    "notesParChoix": null,
+    "explication": "He designed both the HTML language and the foundations of the HTTP protocol, made the project public in August 1991, then founded the W3C in 1994 to develop web technologies.\n\nSource: https://fr.wikipedia.org/wiki/Tim_Berners-Lee",
+    "astuce": null
+  },
+  {
+    "id": "3defb594-78b4-4097-969f-055b076879c1",
+    "statut": "traduite",
+    "enonce": "Who is considered one of the “fathers of the Internet” for designing, with Bob Kahn, the TCP/IP protocol the network still runs on?",
+    "reponse": "Vint Cerf",
+    "choix": [
+      "Vint Cerf",
+      "Tim Berners-Lee",
+      "Alan Turing",
+      "Steve Wozniak"
+    ],
+    "notesParChoix": {
+      "Tim Berners-Lee": "Inventor of the World Wide Web at CERN, at the turn of the 1990s: the Web is a service that travels over the Internet, not the network itself.",
+      "Alan Turing": "A British mathematician, theoretical founder of computer science (the Turing machine, 1936), who died in 1954, long before the Internet.",
+      "Steve Wozniak": "Cofounder of Apple with Steve Jobs and designer of the first Apple computers, not of the Internet's protocols."
+    },
+    "explication": "With Bob Kahn, he formalized the TCP/IP protocol in 1974, which replaced ARPANET's NCP protocol in 1983 and still underpins the Internet; it is on this network that Tim Berners-Lee would later build the Web.\n\nSource: https://fr.wikipedia.org/wiki/Vint_Cerf",
+    "astuce": "CERF and CERN, one letter apart: Cerf built the network, and the Web was born at CERN to run on it."
+  },
+  {
+    "id": "5c6fcb47-ba0a-40b4-b71d-0161f09d5150",
+    "statut": "traduite",
+    "enonce": "On the Web, what is the difference between a “client” and a “server”?",
+    "reponse": "The client views websites; the server hosts and serves them",
+    "choix": [
+      "The client views websites; the server hosts and serves them",
+      "The client hosts websites; the server views them",
+      "They are two synonyms for a web browser",
+      "The client pays for Internet; the server is its provider"
+    ],
+    "notesParChoix": {
+      "The client hosts websites; the server views them": "It's the other way around: the site is stored on the server, and the client, the browser, comes to view it.",
+      "They are two synonyms for a web browser": "Only the client is the browser; the server is the program, or machine, that answers its requests.",
+      "The client pays for Internet; the server is its provider": "Here, client and server are roles played by programs or machines in an exchange of requests, not a subscriber and their Internet provider."
+    },
+    "explication": "The client, most often a web browser, sends requests; the server, which hosts the site, answers them by sending back the requested pages. Server machines are generally more powerful than personal computers, so as to answer many clients at once.\n\nSource: https://fr.wikipedia.org/wiki/Client-serveur",
+    "astuce": "As at a restaurant: the client orders, the server brings it; on the Web, the server serves the page."
+  },
+  {
+    "id": "29b6fa3b-4f1d-4542-9862-0b4a46b1bee6",
+    "statut": "traduite",
+    "enonce": "What is DNS for?",
+    "reponse": "Translating a domain name into an IP address",
+    "choix": [
+      "Translating a domain name into an IP address",
+      "Encrypting exchanges between client and server",
+      "Storing a website's data",
+      "Visually displaying a web page in the browser"
+    ],
+    "notesParChoix": {
+      "Encrypting exchanges between client and server": "That's the job of TLS, the encryption layer that puts the “s” in https. DNS can itself travel encrypted (DNS over HTTPS), but encryption isn't its function.",
+      "Storing a website's data": "That's the work of the web host and its servers; DNS only says at which address to find them.",
+      "Visually displaying a web page in the browser": "It's the browser's rendering engine that draws the page; DNS comes in earlier, to find the server's address."
+    },
+    "explication": "DNS (Domain Name System) matches an easy-to-remember name, like “google.com,” to the IP address that identifies the machine on the network, a series of numbers like 192.0.2.1; resolving a name means finding that address.\n\nSource: https://fr.wikipedia.org/wiki/Domain_Name_System",
+    "astuce": "DNS is the Internet's phone book: it turns a name into an IP address, as a name gives a number."
+  },
+  {
+    "id": "df991bd1-62a6-4790-8d34-e328b1beb6dc",
+    "statut": "traduite",
+    "enonce": "On exactly what date was Grand Theft Auto V first released, on PlayStation 3 and Xbox 360?",
+    "reponse": "September 17, 2013",
+    "choix": [
+      "September 17, 2013",
+      "November 18, 2014",
+      "April 14, 2015",
+      "September 12, 2013"
+    ],
+    "notesParChoix": {
+      "November 18, 2014": "Release date of the PlayStation 4 / Xbox One version.",
+      "April 14, 2015": "Release date of the game's Windows version.",
+      "September 12, 2013": "Close, but a few days before the actual release."
+    },
+    "explication": "Grand Theft Auto V was released on September 17, 2013, on PlayStation 3 and Xbox 360, before arriving on PS4/Xbox One on November 18, 2014, then on Windows on April 14, 2015.\n\nSource: https://fr.wikipedia.org/wiki/Grand_Theft_Auto_V",
+    "astuce": null
+  },
+  {
+    "id": "a7345b8e-0360-4d43-a4ea-0e15ddfd8f78",
+    "statut": "traduite",
+    "enonce": "On exactly what date was StarCraft II: Wings of Liberty released?",
+    "reponse": "July 27, 2010",
+    "choix": [
+      "July 27, 2010",
+      "July 27, 2009",
+      "March 18, 2010",
+      "January 1, 2011"
+    ],
+    "notesParChoix": {
+      "July 27, 2009": "A year before the actual release date.",
+      "March 18, 2010": "Several months before the actual release.",
+      "January 1, 2011": "Several months after the actual release."
+    },
+    "explication": "StarCraft II: Wings of Liberty was released on July 27, 2010, on PC and Macintosh.\n\nSource: https://fr.wikipedia.org/wiki/StarCraft_2:_Wings_of_Liberty",
+    "astuce": null
+  },
+  {
+    "id": "dd4c8924-d76b-40ea-b726-b85a49b7f3d5",
+    "statut": "traduite",
+    "enonce": "Colossal Order, the studio behind Cities: Skylines (released March 10, 2015), is based in which country?",
+    "reponse": "Finland",
+    "choix": [
+      "Finland",
+      "Sweden",
+      "Norway",
+      "Denmark"
+    ],
+    "notesParChoix": {
+      "Sweden": "Home country of the game's publisher, Paradox Interactive, but not of the studio.",
+      "Norway": "Another Nordic country, with no connection to Colossal Order.",
+      "Denmark": "Another Nordic country, but Colossal Order isn't based there."
+    },
+    "explication": "The game was developed by the Finnish studio Colossal Order and published by the Swedish Paradox Interactive.\n\nSource: https://fr.wikipedia.org/wiki/Cities:_Skylines",
+    "astuce": null
+  },
+  {
+    "id": "87fcdbb3-1143-4439-b701-9ad2e39aeec6",
+    "statut": "traduite",
+    "enonce": "How much had Epic Games promised to hand out in prize money for Fortnite tournaments over one year, including the 2019 World Cup?",
+    "reponse": "$100 million",
+    "choix": [
+      "$100 million",
+      "$50 million",
+      "$150 million",
+      "$25 million"
+    ],
+    "notesParChoix": {
+      "$50 million": "Only half the amount promised.",
+      "$150 million": "Overstates the amount Epic Games promised.",
+      "$25 million": "That was the prize pool of The International 2018 (Dota 2), usually the richest tournament; the Fortnite World Cup finals alone offered 30."
+    },
+    "explication": "Promised as early as May 2018, this $100 million covered all of the year's tournaments; the World Cup finals, in New York in July 2019, handed out 30 million on their own.\n\nSource: https://en.wikipedia.org/wiki/Fortnite_Battle_Royale",
+    "astuce": null
+  },
+  {
+    "id": "4b7da5b4-e8d9-4525-b668-b5d599097072",
+    "statut": "traduite",
+    "enonce": "How much had Genshin Impact earned on mobile by spring 2022, a year and a half after its release?",
+    "reponse": "About $3 billion",
+    "choix": [
+      "About $3 billion",
+      "About $1 billion",
+      "About $8 billion",
+      "About $500 million"
+    ],
+    "notesParChoix": {
+      "About $1 billion": "That's what it had earned on mobile in under six months, by March 2021.",
+      "About $8 billion": "That's PUBG Mobile's cumulative total in May 2022, one of the few mobile games to reach that figure.",
+      "About $500 million": "Far below: the game had passed a billion on mobile in under six months."
+    },
+    "explication": "According to Sensor Tower, the game passed $3 billion in spending on the App Store and Google Play 551 days after its release, in spring 2022: one billion in under six months, two in the first year, so one billion per half-year. The PC and PlayStation versions, not measured, come on top.\n\nSource: https://sensortower.com/blog/genshin-impact-three-billion-revenue",
+    "astuce": null
+  },
+  {
+    "id": "9d52922f-6d02-4176-a566-27de5246d2ae",
+    "statut": "traduite",
+    "enonce": "What is the practice of finishing a video game as fast as possible, often by exploiting bugs, shortcuts, or expert knowledge of its mechanics, called?",
+    "reponse": "Speedrunning",
+    "choix": [
+      "Speedrunning",
+      "Farming",
+      "Grinding",
+      "Glitch hunting"
+    ],
+    "notesParChoix": {
+      "Farming": "Repeating the same actions to amass money, items, or experience, especially in online role-playing games.",
+      "Grinding": "From the verb “to grind”: tirelessly repeating a task to level up a character.",
+      "Glitch hunting": "Hunting for exploitable bugs: it often serves speedrunners, but it isn't about finishing the game."
+    },
+    "explication": "Charity events like “Games Done Quick” bring together speedrunners from all over the world to raise funds.\n\nSource: https://fr.wikipedia.org/wiki/Speedrun",
+    "astuce": "SPEED plus RUN: speedrunning is a race against the clock."
+  },
+  {
+    "id": "b9cf17e4-88f0-441f-a2dd-850b56ca6687",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : elle repose sur le « Meuporg », une bourde du journal télévisé français inconnue du public anglophone.",
+    "enonce": "What is the online video game genre called in which thousands of players play simultaneously in the same persistent world?",
+    "reponse": "MMORPG",
+    "choix": [
+      "MMORPG",
+      "MOBA",
+      "Roguelike",
+      "Battle royale"
+    ],
+    "notesParChoix": null,
+    "explication": "The acronym stands for “Massively Multiplayer Online Role-Playing Game.”\n\nSource: https://fr.wikipedia.org/wiki/Massively_multiplayer_online_role-playing_game",
+    "astuce": "A French TV news anchor once read it as “MEUPORG”: it's been the MMORPG's mocking nickname since."
+  },
+  {
+    "id": "406d73e9-35f9-4d0e-b48b-08b777fd1b8a",
+    "statut": "traduite",
+    "enonce": "What is the name of a video game microtransaction in which a random item (objects, characters, cosmetics) is bought without knowing its contents in advance?",
+    "reponse": "Loot boxes",
+    "choix": [
+      "Loot boxes",
+      "Season pass",
+      "DLC",
+      "Pay-to-win"
+    ],
+    "notesParChoix": {
+      "Season pass": "A bundle that gives access to a game's current and upcoming downloadable content: nothing is drawn at random.",
+      "DLC": "Additional downloadable content: a game expansion, free or paid, not a random draw.",
+      "Pay-to-win": "A model where paying gives an in-game advantage; it relies on purchases, not necessarily on chance."
+    },
+    "explication": "Likened to gambling, loot boxes were declared illegal under Belgian law in April 2018; in France, the online gaming regulator ARJEL was asked to look into them as early as November 2017.\n\nSource: https://fr.wikipedia.org/wiki/Loot_box",
+    "astuce": "A LOOT BOX: paying for the closed box without knowing what loot hides inside."
+  },
+  {
+    "id": "11365f9b-7894-4503-ac2e-9d70299bb1df",
+    "statut": "traduite",
+    "enonce": "What is the annual ceremony, created in 2014, that honors the year's best video games and broadcasts many live announcements of upcoming titles?",
+    "reponse": "The Game Awards",
+    "choix": [
+      "The Game Awards",
+      "E3",
+      "Gamescom",
+      "The BAFTA Games Awards"
+    ],
+    "notesParChoix": null,
+    "explication": "Launched by Geoff Keighley, The Game Awards hand out their trophies and premiere trailers live every December. The event's online audience has grown steadily: from 1.9 million livestreams for the first edition, in 2014, to a record 171 million in 2025. E3, for its part, was a video game trade show, which disappeared in 2023.\n\nSource: https://fr.wikipedia.org/wiki/The_Game_Awards",
+    "astuce": null
+  },
+  {
+    "id": "d0902c0c-c55b-4813-9bc2-9b733c7dcfae",
+    "statut": "traduite",
+    "enonce": "What is the name of the December 30, 2020, battle in EVE Online that set the record for the greatest destruction of value in the game's history?",
+    "reponse": "The Massacre at M2-XFE",
+    "choix": [
+      "The Massacre at M2-XFE",
+      "The Battle of B-R5RB",
+      "The Battle of Asakai",
+      "The Battle of FWST-8"
+    ],
+    "notesParChoix": {
+      "The Battle of B-R5RB": "A 2014 battle, the previous record, beaten by M2-XFE.",
+      "The Battle of Asakai": "Another famous EVE Online battle, but not the 2020 one.",
+      "The Battle of FWST-8": "Fought in October 2020, two months earlier, and far less costly."
+    },
+    "explication": "Nearly 7,000 players took part, and the losses, counted in ISK, the in-game currency, reached nearly three times those of the bloodbath of B-R5RB, the previous record, in 2014.\n\nSource: https://fr.wikipedia.org/wiki/Eve_Online",
+    "astuce": null
+  },
+  {
+    "id": "60b1f581-f8db-41b7-89e1-5a23254dbc20",
+    "statut": "traduite",
+    "enonce": "What is the name of the recurring hero played in “The Legend of Zelda” series?",
+    "reponse": "Link",
+    "choix": [
+      "Link",
+      "Zelda",
+      "Ganon",
+      "Impa"
+    ],
+    "notesParChoix": {
+      "Zelda": "The princess of Hyrule, who gives the series its name: she's often mistaken for the hero.",
+      "Ganon": "The series' main antagonist, called Ganondorf in his human form.",
+      "Impa": "Princess Zelda's nursemaid, a Sheikah who protects her."
+    },
+    "explication": "“Zelda” is actually the princess he must rescue, and she gives her name to the whole series. As for Link, the name reflects Miyamoto's wish to make him the link between past and future.\n\nSource: https://fr.wikipedia.org/wiki/Link_(The_Legend_of_Zelda)",
+    "astuce": null
+  },
+  {
+    "id": "3d67747b-c474-43e7-98c3-213fcbaf0a77",
+    "statut": "traduite",
+    "enonce": "Designed by a Canadian developer known only by the pseudonym LocalThunk, which roguelike card game was released on February 20, 2024?",
+    "reponse": "Balatro",
+    "choix": [
+      "Balatro",
+      "Slay the Spire",
+      "Inscryption",
+      "Monster Train"
+    ],
+    "notesParChoix": {
+      "Slay the Spire": "A roguelike card game developed by the studio MegaCrit, released in 2019.",
+      "Inscryption": "A horror card game developed by Daniel Mullins Games, released in 2021.",
+      "Monster Train": "A roguelike card game from the American studio Shiny Shoe, released in 2020."
+    },
+    "explication": "Balatro, a roguelike poker game, was created single-handedly by the Canadian developer known by the pseudonym LocalThunk and was released on February 20, 2024.\n\nSource: https://fr.wikipedia.org/wiki/Balatro",
+    "astuce": "BALATRO is Latin for “jester”: a roguelike poker game where JOKERS make scores explode."
+  },
+  {
+    "id": "a21dc388-1da2-4e03-8d77-cd26b836c69b",
+    "statut": "traduite",
+    "enonce": "Created in 1983, the Golden Joystick Awards stand apart from the other major video game ceremonies in what way?",
+    "reponse": "Winners are chosen by public vote",
+    "choix": [
+      "Winners are chosen by public vote",
+      "Winners are chosen by a jury of developers",
+      "They only honor British games",
+      "They are presented by BAFTA"
+    ],
+    "notesParChoix": {
+      "Winners are chosen by a jury of developers": "No: the public votes in most categories, and the rare exceptions go to critics.",
+      "They only honor British games": "The ceremony is British, not its winners: the French game Clair Obscur: Expedition 33 was crowned game of the year in 2025.",
+      "They are presented by BAFTA": "BAFTA has given out its own video game awards since 2004; the Golden Joysticks are organized by the GamesRadar+ website, part of the Future group."
+    },
+    "explication": "Created with only five awards and presented every year without interruption since 2002, they are the oldest video game ceremony still running. Only a few awards, such as “Critics' Choice,” are not put to a vote.\n\nSource: https://fr.wikipedia.org/wiki/Golden_Joystick_Awards",
+    "astuce": "Their nickname gives it away: the “People's Gaming Awards,” decided by the PEOPLE's vote."
+  },
+  {
+    "id": "d2ea1e02-ea7b-42b9-8a7e-3fb07b18f011",
+    "statut": "traduite",
+    "enonce": "Cuphead, released on September 29, 2017, was developed by Studio MDHR, founded by which brothers?",
+    "reponse": "Chad and Jared Moldenhauer",
+    "choix": [
+      "Chad and Jared Moldenhauer",
+      "Rand and Robyn Miller",
+      "Tim and Chris Stamper",
+      "Dan and Sam Houser"
+    ],
+    "notesParChoix": {
+      "Rand and Robyn Miller": "Brothers who founded a studio too, but Cuphead isn't theirs.",
+      "Tim and Chris Stamper": "Brothers who founded a studio too, with no connection to Cuphead.",
+      "Dan and Sam Houser": "Video game brothers too, with no part in Cuphead."
+    },
+    "explication": "To fund this game inspired by 1930s cartoons, the two brothers mortgaged their houses.\n\nSource: https://fr.wikipedia.org/wiki/Cuphead",
+    "astuce": "Studio MDHR: M, D, H, R, the letters of the brothers' name, MolDenHaueR."
+  },
+  {
+    "id": "07dcd366-ead9-4ba1-870a-514ef525203e",
+    "statut": "traduite",
+    "enonce": "In Outer Wilds (Mobius Digital, 2019), after how many minutes does the time loop reset, when the sun explodes?",
+    "reponse": "22 minutes",
+    "choix": [
+      "22 minutes",
+      "15 minutes",
+      "30 minutes",
+      "45 minutes"
+    ],
+    "notesParChoix": {
+      "15 minutes": "Too short compared with the actual length of the loop.",
+      "30 minutes": "Longer than the game's actual loop.",
+      "45 minutes": "Far longer than the actual 22-minute loop."
+    },
+    "explication": "In Outer Wilds, each loop lasts 22 minutes before the sun explodes, forcing the player to start over with nothing but the knowledge gained.\n\nSource: https://fr.wikipedia.org/wiki/Outer_Wilds",
+    "astuce": "Outer Wilds is a true Catch-22: on every loop, the sun explodes after 22 minutes."
+  },
+  {
+    "id": "9f642002-7f13-4456-a595-e797510976bb",
+    "statut": "traduite",
+    "enonce": "In the very first Diablo, beneath which village do the sixteen levels of underground passages leading down to Hell lie?",
+    "reponse": "Tristram",
+    "choix": [
+      "Tristram",
+      "Lut Gholein",
+      "Kurast",
+      "Harrogath"
+    ],
+    "notesParChoix": {
+      "Lut Gholein": "A port in the Aranoch desert, where Diablo II's second act begins.",
+      "Kurast": "A jungle city in Kehjistan where Mephisto is imprisoned, in Diablo II.",
+      "Harrogath": "The barbarian city of the Lord of Destruction expansion (Diablo II), the starting point for Mount Arreat."
+    },
+    "explication": "Tristram returns in the sequels: its inhabitants are massacred after the hero leaves, and Diablo III opens with a star falling on its cathedral, near New Tristram.\n\nSource: https://fr.wikipedia.org/wiki/Diablo_(s%C3%A9rie_de_jeux_vid%C3%A9o)",
+    "astuce": "TRISTRAM is the old English name of Tristan, the tragic knight: a fitting village to sit above Hell."
+  },
+  {
+    "id": "88830c0e-eebf-4d2c-ab7b-05ffcd42cdae",
+    "statut": "traduite",
+    "enonce": "In which country and in what year was Supercell, the studio behind Clash of Clans and Clash Royale, founded?",
+    "reponse": "Finland, 2010",
+    "choix": [
+      "Finland, 2010",
+      "Sweden, 2003",
+      "Estonia, 2009",
+      "Norway, 2012"
+    ],
+    "notesParChoix": {
+      "Sweden, 2003": "Actually the founding of King (Candy Crush), not of Supercell.",
+      "Estonia, 2009": "Wrong country and date for Supercell.",
+      "Norway, 2012": "Wrong country and date for Supercell."
+    },
+    "explication": "Ilkka Paananen and five other former executives of the studio Sumea founded Supercell in May 2010 in a first office in Espoo; the studio later set up its headquarters in Helsinki, the neighboring city.\n\nSource: https://fr.wikipedia.org/wiki/Supercell_(entreprise)",
+    "astuce": "SuperCELL, like a CELL phone: Finnish, like Nokia, and launched in 2010."
+  },
+  {
+    "id": "278768da-bdec-4117-81af-96c0ce6a49f6",
+    "statut": "traduite",
+    "enonce": "In which life simulation video game series, synced to the console's clock, do players move in among anthropomorphic animals, in a village or, since the 2020 installment, on a desert island?",
+    "reponse": "Animal Crossing",
+    "choix": [
+      "Animal Crossing",
+      "The Sims",
+      "Stardew Valley",
+      "My Time at Portia"
+    ],
+    "notesParChoix": null,
+    "explication": "Since 2001, the Nintendo series has followed the console's clock and calendar; New Horizons is the first installment set on an island. Released in March 2020, in the middle of the first wave of COVID-19 lockdowns, it was a runaway commercial success, with many players finding a social and creative outlet in it during isolation.\n\nSource: https://fr.wikipedia.org/wiki/Animal_Crossing",
+    "astuce": null
+  },
+  {
+    "id": "872979d4-bcea-4f00-a1b4-8c4f9ff86e70",
+    "statut": "traduite",
+    "enonce": "Unsold cartridges of which 1982 video game, considered one of the worst ever, were buried in the New Mexico desert?",
+    "reponse": "E.T. the Extra-Terrestrial",
+    "choix": [
+      "E.T. the Extra-Terrestrial",
+      "Pitfall!",
+      "Yars' Revenge",
+      "Adventure"
+    ],
+    "notesParChoix": {
+      "Pitfall!": "An Activision hit released in 1982 on the Atari 2600, considered one of the first platform games.",
+      "Yars' Revenge": "A game by Howard Scott Warshaw, the author of E.T.: it's the best-selling original game on the Atari 2600.",
+      "Adventure": "An Atari action-adventure game released in 1980; its author, Warren Robinett, hid his name in a secret room."
+    },
+    "explication": "In 1983, Atari had its unsold stock buried in a landfill in Alamogordo; long taken for an urban legend, the burial was confirmed by archaeological digs in 2014.\n\nSource: https://fr.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(jeu_vid%C3%A9o)",
+    "astuce": "E.T. “phone home”… but his game ended up underground."
+  },
+  {
+    "id": "c20a76c5-bc21-4d47-a8bd-1c24923b10c0",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : les « plus de trois millions » sont vraisemblablement des ajouts à la liste de souhaits de Steam (le jeu le plus attendu), non des joueurs.",
+    "enonce": "Developed solo by Pole Greg Styczeń under the name Slavic Magic, which medieval management game entered early access on April 26, 2024?",
+    "reponse": "Manor Lords",
+    "choix": [
+      "Manor Lords",
+      "Kingdom Come: Deliverance II",
+      "Going Medieval",
+      "Foundation"
+    ],
+    "notesParChoix": {
+      "Kingdom Come: Deliverance II": "An RPG developed by the Czech studio Warhorse Studios, not by a Polish solo developer.",
+      "Going Medieval": "A medieval colony management game developed by the Serbian studio Foxy Voxel.",
+      "Foundation": "A medieval city-building game developed by the Quebec studio Polymorph Games."
+    },
+    "explication": "Its creator hoped for 14,000 additions to Steam wishlists: at its release, Manor Lords was the most anticipated game on the platform, with more than three million players.\n\nSource: https://fr.wikipedia.org/wiki/Manor_Lords",
+    "astuce": null
+  },
+  {
+    "id": "3a022e70-1f30-44f9-b8b2-9315b1e3500c",
+    "statut": "traduite",
+    "enonce": "Developed by Unknown Worlds Entertainment, on exactly what date did Subnautica officially leave early access?",
+    "reponse": "January 23, 2018",
+    "choix": [
+      "January 23, 2018",
+      "December 16, 2014",
+      "May 14, 2026",
+      "January 20, 2024"
+    ],
+    "notesParChoix": {
+      "December 16, 2014": "The date Subnautica entered early access on Steam, not its official release.",
+      "May 14, 2026": "The early access launch date of Subnautica 2, the game's sequel.",
+      "January 20, 2024": "Not an official date for anything related to Subnautica."
+    },
+    "explication": "Subnautica, developed by Unknown Worlds Entertainment, officially left early access on January 23, 2018, after an early access launch on December 16, 2014.\n\nSource: https://fr.wikipedia.org/wiki/Subnautica",
+    "astuce": null
+  },
+  {
+    "id": "379b841d-7f4c-48b8-96d6-efdeea5ea87f",
+    "statut": "traduite",
+    "enonce": "Developed by the Russian studio Battlestate Games, on exactly what date was Escape from Tarkov released in version 1.0, after years of early access?",
+    "reponse": "November 15, 2025",
+    "choix": [
+      "November 15, 2025",
+      "February 4, 2025",
+      "March 9, 2021",
+      "July 10, 2026"
+    ],
+    "notesParChoix": {
+      "February 4, 2025": "Release date of Kingdom Come: Deliverance II, a different game.",
+      "March 9, 2021": "The date Microsoft completed its acquisition of ZeniMax Media, unrelated.",
+      "July 10, 2026": "Release date of Palworld's version 1.0, another survival game."
+    },
+    "explication": "Released in alpha in 2016 and then in beta in 2017, Battlestate Games' game only reached version 1.0 on November 15, 2025, the day it arrived on Steam.\n\nSource: https://fr.wikipedia.org/wiki/Escape_from_Tarkov",
+    "astuce": null
+  },
+  {
+    "id": "da5ac23d-71b5-40fb-a63b-4ec3fd9e80f0",
+    "statut": "traduite",
+    "enonce": "Developed by the South Korean studio Round8 Studio for publisher Neowiz, which action game inspired by The Adventures of Pinocchio came out on September 19, 2023?",
+    "reponse": "Lies of P",
+    "choix": [
+      "Lies of P",
+      "Stellar Blade",
+      "Lost Ark",
+      "Elden Ring"
+    ],
+    "notesParChoix": {
+      "Stellar Blade": "A South Korean action game developed by Shift Up, released in 2024, not by Round8 Studio.",
+      "Lost Ark": "A South Korean MMORPG developed by Smilegate, with no connection to Round8 Studio.",
+      "Elden Ring": "A game developed by the Japanese studio FromSoftware, not a South Korean studio."
+    },
+    "explication": "The player takes on the role of Pinocchio, a puppet who wakes up in Krat, a city plunged into chaos, in search of his creator Geppetto. Before its release, the game had won three awards at Gamescom 2022, a first for a South Korean publisher.\n\nSource: https://fr.wikipedia.org/wiki/Lies_of_P",
+    "astuce": "Pinocchio's nose grows with every LIE: hence LIES of P."
+  }
+]

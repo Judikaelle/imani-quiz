@@ -1,0 +1,929 @@
+[
+  {
+    "id": "6c78dcf4-196c-436a-ab3a-466d61a85815",
+    "statut": "traduite",
+    "enonce": "In what year did Wolfgang Pauli receive the Nobel Prize in Physics for his exclusion principle?",
+    "reponse": "1945",
+    "choix": [
+      "1945",
+      "1925",
+      "1932",
+      "1954"
+    ],
+    "notesParChoix": {
+      "1925": "The year the exclusion principle was formulated, but not the year the Nobel Prize was awarded.",
+      "1932": "The year Chadwick discovered the neutron, unrelated to Pauli's Nobel.",
+      "1954": "The year of the Nobel awarded to Max Born and Walther Bothe, not to Pauli."
+    },
+    "explication": "The Pauli principle, which states that two identical fermions cannot occupy the same quantum state, was formulated in 1925; it earned him the Nobel in 1945, twenty years later.\n\nSource: https://fr.wikipedia.org/wiki/Wolfgang_Pauli",
+    "astuce": "Pauli's Nobel came the year World War II ended: 1945."
+  },
+  {
+    "id": "e48b34db-7c11-4d79-b6ab-19728e3c79b3",
+    "statut": "traduite",
+    "enonce": "In what year was the founding paper of special relativity, “On the Electrodynamics of Moving Bodies,” published?",
+    "reponse": "1905",
+    "choix": [
+      "1905",
+      "1915",
+      "1895",
+      "1921"
+    ],
+    "notesParChoix": {
+      "1915": "Ten years too late: that's the year of general relativity, which brings in gravitation.",
+      "1895": "Ten years too early: the paper doesn't exist yet.",
+      "1921": "Sixteen years too late: by then the theory had long been established."
+    },
+    "explication": "Submitted in June to the German journal Annalen der Physik, the paper appeared there in September. The qualifier “special” came only later, to distinguish this theory from general relativity.\n\nSource: https://fr.wikipedia.org/wiki/Sur_l%27%C3%A9lectrodynamique_des_corps_en_mouvement",
+    "astuce": null
+  },
+  {
+    "id": "884ba7f5-48d7-404a-b19b-72885fd76ca1",
+    "statut": "traduite",
+    "enonce": "In electricity, Kirchhoff's current law states that the sum of the currents entering a node is equal to what?",
+    "reponse": "The sum of the currents leaving it",
+    "choix": [
+      "The sum of the currents leaving it",
+      "The voltage times the node's resistance",
+      "The sum of the voltages around the loop",
+      "The current in the least resistive branch"
+    ],
+    "notesParChoix": {
+      "The voltage times the node's resistance": "A garbled formulation mixing Ohm's law with the current law, two separate laws.",
+      "The sum of the voltages around the loop": "Mix-up with the voltage law, Kirchhoff's other law: it deals with voltages, whose algebraic sum around a loop is zero.",
+      "The current in the least resistive branch": "The current divides among all the branches leaving the node, not just the least resistive one."
+    },
+    "explication": "This law expresses the conservation of electric charge: no charge can build up at any point in a circuit — not to be confused with the voltage law, which deals with voltages.\n\nSource: https://fr.wikipedia.org/wiki/Lois_de_Kirchhoff",
+    "astuce": "At a node, nothing is lost, nothing is created: whatever goes IN comes back OUT."
+  },
+  {
+    "id": "1e1eb020-5179-4daa-90c3-22bf8732715a",
+    "statut": "traduite",
+    "enonce": "Ernest Lawrence conceived the cyclotron, the first circular particle accelerator, in 1929. In what year did he receive the Nobel Prize in Physics for this invention?",
+    "reponse": "1939",
+    "choix": [
+      "1939",
+      "1929",
+      "1945",
+      "1950"
+    ],
+    "notesParChoix": {
+      "1929": "The 1929 Nobel Prize in Physics went to Louis de Broglie for the wave nature of electrons; Lawrence had only just conceived the cyclotron.",
+      "1945": "The 1945 Nobel Prize in Physics went to Wolfgang Pauli for his exclusion principle, unrelated to the cyclotron.",
+      "1950": "The 1950 Nobel Prize in Physics went to Cecil Powell for his photographic method of studying particles."
+    },
+    "explication": "Ernest Lawrence conceived the cyclotron in 1929, had it built starting in the fall of 1930, and received the Nobel Prize in Physics in 1939 for this invention and the research it made possible. Because of the war, he received his medal in Berkeley rather than in Stockholm.\n\nSource: https://fr.wikipedia.org/wiki/Ernest_Orlando_Lawrence",
+    "astuce": "Nobel 1939: exactly ten years after the 1929 cyclotron, and the year war broke out."
+  },
+  {
+    "id": "a6cd263a-79a7-4cd1-98d7-7bc38470959f",
+    "statut": "traduite",
+    "enonce": "Invented in 1981 at IBM by Binnig and Rohrer, which instrument images surfaces at the atomic scale using the current that flows between a tip and the surface?",
+    "reponse": "The scanning tunneling microscope",
+    "choix": [
+      "The scanning tunneling microscope",
+      "The scanning electron microscope",
+      "The atomic force microscope",
+      "The transmission electron microscope"
+    ],
+    "notesParChoix": {
+      "The scanning electron microscope": "An earlier instrument (1930s), working on a different principle (an electron beam).",
+      "The atomic force microscope": "Invented in 1985 by Binnig, Quate and Gerber, derived from the scanning tunneling microscope: its tip measures a force between atoms, not a current.",
+      "The transmission electron microscope": "Developed as early as 1931 by Max Knoll and Ernst Ruska: an electron beam passes through the sample. Ruska shared the 1986 Nobel with Binnig and Rohrer."
+    },
+    "explication": "This current crosses the thin gap between the tip and the surface by quantum tunneling, and drops very quickly as the distance grows: by keeping it constant, the relief can be mapped atom by atom. Binnig and Rohrer received the 1986 Nobel Prize in Physics, shared with Ernst Ruska, a pioneer of the electron microscope.\n\nSource: https://fr.wikipedia.org/wiki/Microscope_à_effet_tunnel",
+    "astuce": "The electron crosses its potential “mountain” as if through a TUNNEL."
+  },
+  {
+    "id": "08c2c7d0-a42b-4bad-b6cb-46a96f9626e2",
+    "statut": "traduite",
+    "enonce": "Irène and Frédéric Joliot-Curie discovered artificial radioactivity by bombarding aluminum with alpha particles. In which field did they receive the Nobel Prize for this discovery?",
+    "reponse": "Chemistry",
+    "choix": [
+      "Chemistry",
+      "Physics",
+      "Physiology or Medicine",
+      "Peace"
+    ],
+    "notesParChoix": {
+      "Physics": "This particular Nobel Prize was awarded to them in chemistry, as to Marie Curie in 1911, not in physics.",
+      "Physiology or Medicine": "No Nobel Prize in Medicine was awarded for this discovery of artificial radioactivity.",
+      "Peace": "Frédéric Joliot-Curie would chair the World Peace Council after the war, but neither of them received the Peace Prize: their 1935 prize is the one in chemistry."
+    },
+    "explication": "Irène and Frédéric Joliot-Curie discovered artificial radioactivity in 1934 and, as early as 1935, received the Nobel Prize in Chemistry for their synthesis of new radioactive elements. The 1935 Nobel Prize in Physics went to James Chadwick, for the discovery of the neutron.\n\nSource: https://fr.wikipedia.org/wiki/Irène_Joliot-Curie",
+    "astuce": null
+  },
+  {
+    "id": "817fec26-3efc-4bdb-842a-02c8ac20b7ae",
+    "statut": "traduite",
+    "enonce": "Isidor Rabi received the 1944 Nobel Prize in Physics for a resonance method for studying which property of atomic nuclei?",
+    "reponse": "Their magnetic properties",
+    "choix": [
+      "Their magnetic properties",
+      "Their total electric charge",
+      "Their radioactive half-life",
+      "Their exact mass by spectrometry"
+    ],
+    "notesParChoix": {
+      "Their total electric charge": "The charge of the nucleus was already known from Moseley's work, unrelated to Rabi's method.",
+      "Their radioactive half-life": "Half-life is measured by tracking decay, a method distinct from Rabi's resonance.",
+      "Their exact mass by spectrometry": "Mass spectrometry, developed by Aston and Thomson, is a different and earlier technique."
+    },
+    "explication": "Rabi's resonance method, developed in 1938, measures the magnetic properties of atomic nuclei and is the origin of nuclear magnetic resonance (NMR).\n\nSource: https://fr.wikipedia.org/wiki/Isidor_Isaac_Rabi",
+    "astuce": "Think of MRI: MAGNETIC Resonance Imaging, the heir to Rabi's method."
+  },
+  {
+    "id": "5be103f8-3088-40bd-93df-a0ae2815d67f",
+    "statut": "traduite",
+    "enonce": "Klaus von Klitzing discovered the quantum Hall effect in 1980, which earned him the Nobel Prize in Physics in what year?",
+    "reponse": "1985",
+    "choix": [
+      "1985",
+      "1980",
+      "1990",
+      "2000"
+    ],
+    "notesParChoix": {
+      "1980": "Five years separate the discovery (1980) and the award of the Nobel Prize (1985).",
+      "1990": "The 1990 Nobel went to Friedman, Kendall and Taylor for deep inelastic scattering.",
+      "2000": "The 2000 Nobel went to Alferov, Kroemer and Kilby for semiconductors and the integrated circuit."
+    },
+    "explication": "Klaus von Klitzing discovered the integer quantum Hall effect on the night of February 4–5, 1980, and received the Nobel Prize in Physics in 1985. The effect is so precise that it can serve as a standard for electrical resistance.\n\nSource: https://fr.wikipedia.org/wiki/Klaus_von_Klitzing",
+    "astuce": null
+  },
+  {
+    "id": "a03d4df2-2310-48a9-9cf7-03159c1de80f",
+    "statut": "traduite",
+    "enonce": "The anomalous advance of Mercury's perihelion, unexplained by Newtonian mechanics but explained by Einstein's general relativity, is about how many arcseconds per century?",
+    "reponse": "43 arcseconds per century",
+    "choix": [
+      "43 arcseconds per century",
+      "430 arcseconds per century",
+      "4.3 arcseconds per century",
+      "1 degree per century"
+    ],
+    "notesParChoix": {
+      "430 arcseconds per century": "This value is ten times too high compared with the anomaly actually measured.",
+      "4.3 arcseconds per century": "This value is ten times too low compared with the anomaly actually measured.",
+      "1 degree per century": "One degree equals 3,600 arcseconds, far more than the measured anomaly."
+    },
+    "explication": "Urbain Le Verrier had spotted the anomaly as early as 1859 and saw in it the trace of an unknown planet closer to the Sun, dubbed Vulcan, which was never found. General relativity, in 1915, accounts for it to within measurement precision.\n\nSource: https://fr.wikipedia.org/wiki/Tests_expérimentaux_de_la_relativité_générale",
+    "astuce": null
+  },
+  {
+    "id": "6cc9d97c-00de-490b-b78d-8cf90ced28c5",
+    "statut": "traduite",
+    "enonce": "The Meissner effect, discovered in 1933 by Walther Meissner and Robert Ochsenfeld, distinguishes a superconductor from a mere perfect conductor by what property?",
+    "reponse": "It actively expels the magnetic field from its interior",
+    "choix": [
+      "It actively expels the magnetic field from its interior",
+      "It conducts heat with no thermal resistance at all",
+      "It becomes permanently magnetic",
+      "It loses all apparent mass below a critical temperature"
+    ],
+    "notesParChoix": {
+      "It conducts heat with no thermal resistance at all": "The Meissner effect concerns the magnetic field, not the material's heat conduction.",
+      "It becomes permanently magnetic": "The superconductor repels the magnetic field; it doesn't itself become a permanent magnet.",
+      "It loses all apparent mass below a critical temperature": "A superconductor's mass stays unchanged; only its response to the magnetic field and its electrical resistance change."
+    },
+    "explication": "Cooled below its critical temperature in a magnetic field, a superconductor expels the field at the moment of transition, whereas a material with merely zero resistance would keep the field frozen inside it. Currents flowing at the surface cancel the field inside: this is called perfect diamagnetism.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Meissner",
+    "astuce": null
+  },
+  {
+    "id": "941aff95-0047-48e5-9cc2-4612e7d2e1d2",
+    "statut": "traduite",
+    "enonce": "The fine-structure constant, a dimensionless number that characterizes the strength of the electromagnetic interaction, is close to which fraction?",
+    "reponse": "1/137",
+    "choix": [
+      "1/137",
+      "1/1000",
+      "1/12",
+      "1/300,000"
+    ],
+    "notesParChoix": {
+      "1/1000": "This value is about seven times too small compared with the actual fine-structure constant.",
+      "1/12": "This value is more than ten times too large compared with the actual fine-structure constant.",
+      "1/300,000": "This figure rather evokes the speed of light in km/s, unrelated to this dimensionless constant."
+    },
+    "explication": "The fine-structure constant is about 1/137.036 (α⁻¹ ≈ 137.036); it measures the strength of the electromagnetic interaction between charged particles.\n\nSource: https://fr.wikipedia.org/wiki/Constante_de_structure_fine",
+    "astuce": null
+  },
+  {
+    "id": "f64635e5-91c7-4eba-9eda-3fdad917be02",
+    "statut": "traduite",
+    "enonce": "Wien's displacement law, formulated in 1893, relates the temperature of an ideal body that absorbs all the radiation it receives to which quantity of its radiation?",
+    "reponse": "The wavelength of its peak emission",
+    "choix": [
+      "The wavelength of its peak emission",
+      "The total power radiated per unit area",
+      "The minimum frequency of its emission spectrum",
+      "Its apparent refractive index"
+    ],
+    "notesParChoix": {
+      "The total power radiated per unit area": "That relationship, proportional to T⁴, is described by the Stefan–Boltzmann law, not Wien's law.",
+      "The minimum frequency of its emission spectrum": "Wien's law describes the emission peak of a black body, not a minimum frequency of the spectrum.",
+      "Its apparent refractive index": "The refractive index is a property of a transparent medium, unrelated to black-body radiation."
+    },
+    "explication": "The hotter a body, the more its emission peak shifts toward short wavelengths (λmax·T ≈ 2.898 × 10⁻³ m·K): the Sun, at 5,780 K, emits mostly around 500 nm, and our surroundings, at about 300 K, in the infrared, around 10 µm.\n\nSource: https://fr.wikipedia.org/wiki/Loi_du_d%C3%A9placement_de_Wien",
+    "astuce": "Red star, lukewarm; blue star, scorching: heat DISPLACES the wavelength peak."
+  },
+  {
+    "id": "1253aa16-c3a2-4c77-b139-4141fe94c6df",
+    "statut": "traduite",
+    "enonce": "The second is defined in terms of how many periods of the radiation emitted by the cesium-133 atom?",
+    "reponse": "9,192,631,770",
+    "choix": [
+      "9,192,631,770",
+      "1,000,000,000",
+      "6,834,682,611",
+      "299,792,458"
+    ],
+    "notesParChoix": {
+      "1,000,000,000": "A round billion, a made-up value unrelated to the actual definition.",
+      "6,834,682,611": "That is, rounded to the hertz, the frequency of the same hyperfine transition for rubidium-87: a secondary representation of the second, not its definition.",
+      "299,792,458": "That's the value in m/s of the speed of light, not the definition of the second."
+    },
+    "explication": "Since 1967, the second has been the duration of 9,192,631,770 periods of the radiation corresponding to the transition between the two hyperfine levels of the ground state of the cesium-133 atom. Since 2019, the definition has fixed the numerical value of this frequency, ΔνCs, expressed in hertz, at 9,192,631,770: the number hasn't changed.\n\nSource: https://fr.wikipedia.org/wiki/Système_international_d'unités",
+    "astuce": "The 6,834,682,611 trap is rubidium's frequency; cesium's tops nine billion."
+  },
+  {
+    "id": "7d4cf129-4946-4e69-b481-502640a6d077",
+    "statut": "traduite",
+    "enonce": "On December 12, 1901, between which two points did Guglielmo Marconi make the first transatlantic radio transmission?",
+    "reponse": "Newfoundland (Canada) and Cornwall (England)",
+    "choix": [
+      "Newfoundland (Canada) and Cornwall (England)",
+      "New York (United States) and London (England)",
+      "Paris (France) and New York (United States)",
+      "Lisbon (Portugal) and Rio de Janeiro (Brazil)"
+    ],
+    "notesParChoix": {
+      "New York (United States) and London (England)": "Neither one: the transmitter was in Cornwall, and Marconi, who first planned to receive at Cape Cod, Massachusetts, fell back on Newfoundland after storms damaged his equipment.",
+      "Paris (France) and New York (United States)": "A made-up route, unrelated to this historic transmission.",
+      "Lisbon (Portugal) and Rio de Janeiro (Brazil)": "A made-up route across the South Atlantic, not Marconi's."
+    },
+    "explication": "Marconi said he picked up, at Signal Hill in St. John's, Newfoundland (now part of Canada), the letter S in Morse code sent from Poldhu, in Cornwall. He and his assistant heard it through a telephone earpiece, and this reception is still debated. He would share the 1909 Nobel Prize in Physics with Ferdinand Braun.\n\nSource: https://fr.wikipedia.org/wiki/Guglielmo_Marconi",
+    "astuce": null
+  },
+  {
+    "id": "53ea28f0-64be-4f93-af83-f2f3c4def8c7",
+    "statut": "traduite",
+    "enonce": "On January 14, 2005, the European probe Huygens landed on which moon, a first for a landing in the outer Solar System?",
+    "reponse": "Titan",
+    "choix": [
+      "Titan",
+      "Enceladus",
+      "Europa",
+      "Triton"
+    ],
+    "notesParChoix": {
+      "Enceladus": "A moon of Saturn known for its ice geysers, but not the one Huygens reached.",
+      "Europa": "A moon of Jupiter with a subsurface ocean, never visited by a lander to date.",
+      "Triton": "Neptune's largest moon, never visited by a landing probe."
+    },
+    "explication": "Released from the Cassini spacecraft, Huygens descended for 2 hours and 27 minutes before landing on Titan, Saturn's largest moon and the only one in the Solar System with a dense atmosphere.\n\nSource: https://fr.wikipedia.org/wiki/Huygens_(sonde_spatiale)",
+    "astuce": "Huygens landed on the moon that Christiaan Huygens discovered in 1655: Titan."
+  },
+  {
+    "id": "0048ae2b-1339-485f-8eca-cf805541540b",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel dans l'astuce : Pluton n'était pas « le seul monde » jamais vu de près (Éris, Makémaké et d'autres ne l'ont jamais été) — seulement la seule des neuf planètes classiques.",
+    "enonce": "On July 14, 2015, the New Horizons probe made its closest flyby of which (former) planet of the Solar System?",
+    "reponse": "Pluto",
+    "choix": [
+      "Pluto",
+      "Neptune",
+      "Eris",
+      "Ceres"
+    ],
+    "notesParChoix": {
+      "Neptune": "New Horizons crossed Neptune's orbit along the way, but its target and close flyby were Pluto.",
+      "Eris": "A dwarf planet farther away and more massive than Pluto, never visited by a probe.",
+      "Ceres": "A dwarf planet in the asteroid belt, visited by the Dawn probe, not New Horizons."
+    },
+    "explication": "After nine and a half years of travel, New Horizons skimmed past Pluto at an altitude of about 12,500 km, delivering the first close-up images of this dwarf planet.\n\nSource: https://fr.wikipedia.org/wiki/New_Horizons",
+    "astuce": "New Horizons, bound for the Solar System's last frontier: the one world never seen up close."
+  },
+  {
+    "id": "1365bee9-a9ee-4d58-a0c9-ae68246010d2",
+    "statut": "traduite",
+    "enonce": "On October 14, 1947, which American test pilot was the first to verifiably break the sound barrier, aboard the Bell X-1?",
+    "reponse": "Chuck Yeager",
+    "choix": [
+      "Chuck Yeager",
+      "Neil Armstrong",
+      "John Glenn",
+      "Scott Crossfield"
+    ],
+    "notesParChoix": {
+      "Neil Armstrong": "Armstrong was a test pilot and then an astronaut, but he didn't make the first supersonic flight in 1947.",
+      "John Glenn": "Glenn is best known as the first American in orbit, in 1962, not in 1947.",
+      "Scott Crossfield": "Crossfield is famous for exceeding Mach 2 in 1953, several years after Yeager."
+    },
+    "explication": "On October 14, 1947, with broken ribs, Chuck Yeager latched his cockpit hatch using a piece of broomstick, then officially became the first pilot to break the sound barrier in flight, aboard the Bell X-1 named “Glamorous Glennis.”\n\nSource: https://fr.wikipedia.org/wiki/Chuck_Yeager",
+    "astuce": null
+  },
+  {
+    "id": "1a59bd85-cc04-46b5-827b-a7206a8f34b6",
+    "statut": "traduite",
+    "enonce": "On September 14, 2015, LIGO detected gravitational waves for the first time, coming from what type of cosmic event?",
+    "reponse": "The merger of two black holes",
+    "choix": [
+      "The merger of two black holes",
+      "A supernova explosion in the Milky Way",
+      "The collision of two neutron stars",
+      "A comet passing near the Sun"
+    ],
+    "notesParChoix": {
+      "A supernova explosion in the Milky Way": "No nearby galactic supernova was observed at that date; GW150914 came from a black hole merger.",
+      "The collision of two neutron stars": "This type of event (GW170817) would not be detected until 2017, separate from GW150914.",
+      "A comet passing near the Sun": "A Solar System phenomenon unrelated to the production of gravitational waves."
+    },
+    "explication": "The event GW150914, announced on February 11, 2016, is the merger of two black holes of about 36 and 29 solar masses: the final black hole weighs only 62, the equivalent of 3 solar masses having gone off as gravitational waves.\n\nSource: https://fr.wikipedia.org/wiki/GW150914",
+    "astuce": null
+  },
+  {
+    "id": "6cb58d64-7d25-4cf3-b0b5-bd0e3ba28b80",
+    "statut": "traduite",
+    "enonce": "On March 23, 1989, chemists Stanley Pons and Martin Fleischmann announced, through the press rather than a scientific publication, that they had achieved what controversial experiment?",
+    "reponse": "Nuclear fusion at room temperature",
+    "choix": [
+      "Nuclear fusion at room temperature",
+      "The creation of a stable transuranic element",
+      "Detection of a low-energy Higgs boson",
+      "Superconductivity at room temperature"
+    ],
+    "notesParChoix": {
+      "The creation of a stable transuranic element": "No such announcement was made on that date; transuranic elements remain unstable.",
+      "Detection of a low-energy Higgs boson": "The Higgs boson was not detected until 2012, at very high energy, at CERN's LHC.",
+      "Superconductivity at room temperature": "This feat has never been demonstrated reproducibly and belongs to a different field."
+    },
+    "explication": "The affair made the phrase “cold fusion” famous. Their setup, an electrolysis of heavy water with a palladium electrode, never gave a reproducible result; Nature had asked them to revise their paper, which was never sent back.\n\nSource: https://fr.wikipedia.org/wiki/Fusion_froide",
+    "astuce": null
+  },
+  {
+    "id": "22642312-ad87-4833-a3f4-9e0f000b519b",
+    "statut": "traduite",
+    "enonce": "On July 4, 2012, CERN announced the discovery of a particle consistent with the Higgs boson. Which two experiments observed it, each independently?",
+    "reponse": "ATLAS and CMS",
+    "choix": [
+      "ATLAS and CMS",
+      "LIGO and Virgo",
+      "IceCube and Super-Kamiokande",
+      "ALICE and LHCb"
+    ],
+    "notesParChoix": {
+      "LIGO and Virgo": "Gravitational-wave detectors, unrelated to the particle physics of the LHC.",
+      "IceCube and Super-Kamiokande": "Neutrino detectors, located in Antarctica and Japan respectively, separate from the LHC experiments.",
+      "ALICE and LHCb": "Two other very real LHC experiments, but specialized in quark-gluon plasma and b-quark physics, not in the Higgs discovery."
+    },
+    "explication": "These two independent LHC experiments — its two general-purpose detectors, with the same goals but different techniques — each observed, at a 5-sigma confidence level, a new boson with a mass of about 125–126 GeV, jointly confirming the discovery.\n\nSource: https://fr.wikipedia.org/wiki/Boson_de_Higgs",
+    "astuce": null
+  },
+  {
+    "id": "91d161b1-dab1-45cb-8311-390cc03bc646",
+    "statut": "traduite",
+    "enonce": "CERN's Large Hadron Collider (LHC), the world's largest particle accelerator, is about 27 km in circumference and lies mostly in which country?",
+    "reponse": "France",
+    "choix": [
+      "France",
+      "Switzerland",
+      "Germany",
+      "Italy"
+    ],
+    "notesParChoix": {
+      "Switzerland": "CERN is headquartered in Geneva, but most of the ring runs under the Pays de Gex, on the French side.",
+      "Germany": "The LHC straddles the French–Swiss border: Germany isn't involved.",
+      "Italy": "The LHC straddles the French–Swiss border: Italy isn't involved."
+    },
+    "explication": "Although CERN is headquartered in Switzerland, most of the LHC's circular tunnel runs under French territory, in the Pays de Gex, between Geneva and the Jura Mountains.\n\nSource: https://fr.wikipedia.org/wiki/Grand_collisionneur_de_hadrons",
+    "astuce": null
+  },
+  {
+    "id": "6847df77-ee4a-460d-93fd-e8bb66ea3092",
+    "statut": "traduite",
+    "enonce": "The farad, the SI unit of electrical capacitance, honors which scientist?",
+    "reponse": "Michael Faraday",
+    "choix": [
+      "Michael Faraday",
+      "Nikola Tesla",
+      "Alessandro Volta",
+      "Charles-Augustin de Coulomb"
+    ],
+    "notesParChoix": {
+      "Nikola Tesla": "Gave his name to the tesla, the unit of magnetic field, not to the farad.",
+      "Alessandro Volta": "Gave his name to the volt, the unit of voltage, not to the farad.",
+      "Charles-Augustin de Coulomb": "Gave his name to the coulomb, the unit of electric charge, not to the farad."
+    },
+    "explication": "Proposed in 1861 by Latimer Clark and Charles Bright, initially for a unit of electric charge, the name “farad” honors Michael Faraday's work in electricity.\n\nSource: https://fr.wikipedia.org/wiki/Farad",
+    "astuce": "The FARAD is Michael FARADay with his “ay” cut off."
+  },
+  {
+    "id": "b98c07b5-88b1-4028-a96b-08d75fc38b1e",
+    "statut": "traduite",
+    "enonce": "The 1927 Nobel Prize in Physics, awarded for the discovery of the Compton effect, was shared with another physicist, honored for an invention. Who is this second laureate?",
+    "reponse": "Charles Thomson Rees Wilson",
+    "choix": [
+      "Charles Thomson Rees Wilson",
+      "Ernest Rutherford",
+      "James Chadwick",
+      "Niels Bohr"
+    ],
+    "notesParChoix": {
+      "Ernest Rutherford": "Rutherford received the 1908 Nobel Prize in Chemistry, not the 1927 physics prize.",
+      "James Chadwick": "Chadwick received the 1935 Nobel Prize in Physics for discovering the neutron, not in 1927.",
+      "Niels Bohr": "Bohr received the 1922 Nobel Prize in Physics for his atomic model, not in 1927."
+    },
+    "explication": "In 1927, the Nobel Prize in Physics was shared between Arthur Compton (Compton effect) and C.T.R. Wilson (invention of the cloud chamber, which makes the tracks of charged particles visible).\n\nSource: https://fr.wikipedia.org/wiki/Prix_Nobel_de_physique",
+    "astuce": null
+  },
+  {
+    "id": "e3ed05a6-8070-428a-a6fb-7e165c845747",
+    "statut": "traduite",
+    "enonce": "The 1965 Nobel Prize in Physics, awarded for the foundations of quantum electrodynamics (QED), honored Richard Feynman, Julian Schwinger and which Japanese physicist?",
+    "reponse": "Sin-Itiro Tomonaga",
+    "choix": [
+      "Sin-Itiro Tomonaga",
+      "Hideki Yukawa",
+      "Leo Esaki",
+      "Makoto Kobayashi"
+    ],
+    "notesParChoix": {
+      "Hideki Yukawa": "Yukawa received the 1949 Nobel Prize in Physics for his theory of nuclear forces (the meson), not in 1965.",
+      "Leo Esaki": "Esaki received the 1973 Nobel Prize in Physics for tunneling in semiconductors.",
+      "Makoto Kobayashi": "Kobayashi received the 2008 Nobel Prize in Physics for CP violation."
+    },
+    "explication": "Tomonaga signed his name “Sin-Itiro,” following the official Japanese romanization, including for the Nobel; Hepburn romanization, closer to the pronunciation, writes Shin'ichirō.\n\nSource: https://fr.wikipedia.org/wiki/Sin-Itiro_Tomonaga",
+    "astuce": null
+  },
+  {
+    "id": "7e307850-458b-4fee-a461-7296bdb5fd04",
+    "statut": "traduite",
+    "enonce": "The international experimental reactor ITER, meant to demonstrate the feasibility of large-scale nuclear fusion, is under construction in which French town?",
+    "reponse": "Saint-Paul-lès-Durance",
+    "choix": [
+      "Saint-Paul-lès-Durance",
+      "Marcoule",
+      "La Hague",
+      "Fessenheim"
+    ],
+    "notesParChoix": {
+      "Marcoule": "Marcoule hosts French nuclear facilities, but not the international ITER project.",
+      "La Hague": "La Hague is home to a nuclear fuel reprocessing plant, unrelated to ITER.",
+      "Fessenheim": "Fessenheim is a nuclear fission power plant shut down in 2020, separate from the ITER fusion project."
+    },
+    "explication": "ITER (International Thermonuclear Experimental Reactor) is being built next to the CEA's Cadarache research center, in the town of Saint-Paul-lès-Durance, in the Bouches-du-Rhône department.\n\nSource: https://fr.wikipedia.org/wiki/ITER",
+    "astuce": "ITER, a feat of enDURANCE, begun in 2010 at Saint-Paul-lès-DURANCE."
+  },
+  {
+    "id": "8dcb8230-36f4-45b5-ab44-466b2e325831",
+    "statut": "traduite",
+    "enonce": "The third law of thermodynamics, formulated in the early 20th century, establishes that it is physically impossible to reach what in a finite number of steps?",
+    "reponse": "The absolute zero of temperature",
+    "choix": [
+      "The absolute zero of temperature",
+      "Perfect thermodynamic equilibrium",
+      "The maximum entropy of an isolated system",
+      "The speed of light in a vacuum"
+    ],
+    "notesParChoix": {
+      "Perfect thermodynamic equilibrium": "Thermodynamic equilibrium can be reached; it's absolute zero that stays out of reach under this law.",
+      "The maximum entropy of an isolated system": "Maximum entropy falls under the second law of thermodynamics, not the third.",
+      "The speed of light in a vacuum": "That limit belongs to special relativity, unrelated to the third law."
+    },
+    "explication": "Laid down by Walther Nernst from 1906 on, then reformulated by Max Planck in 1912, this law sets the entropy of a perfect crystal at 0 kelvin to zero; it follows that absolute zero can be approached but never reached.\n\nSource: https://fr.wikipedia.org/wiki/Troisi%C3%A8me_principe_de_la_thermodynamique",
+    "astuce": "Third law, an endless countdown: 3, 2, 1… and never absolute ZERO."
+  },
+  {
+    "id": "0fcc8394-59d5-44af-a6de-fa3bb0e07598",
+    "statut": "traduite",
+    "enonce": "The weber, an SI unit named after the German physicist Wilhelm Eduard Weber, measures what quantity?",
+    "reponse": "Magnetic flux",
+    "choix": [
+      "Magnetic flux",
+      "Magnetic flux density",
+      "Electrical capacitance",
+      "Electrical resistance"
+    ],
+    "notesParChoix": {
+      "Magnetic flux density": "That's what the tesla (weber per square meter) measures, a separate derived unit.",
+      "Electrical capacitance": "That's what the farad measures, an electrical quantity unrelated to magnetism.",
+      "Electrical resistance": "That's what the ohm measures, an electrical quantity different from magnetic flux."
+    },
+    "explication": "One weber is the flux that, passing through a single-turn circuit, induces an electromotive force of 1 volt in it if reduced to zero uniformly in 1 second.\n\nSource: https://fr.wikipedia.org/wiki/Weber_(unité)",
+    "astuce": "Weber for flux, tesla for its density: one tesla is one weber per square meter."
+  },
+  {
+    "id": "78b57b02-2fc8-4b1c-b863-fa6784ade334",
+    "statut": "traduite",
+    "enonce": "Marie Curie is the only person to have received two Nobel Prizes in two different scientific fields. Which ones?",
+    "reponse": "Physics (1903) and Chemistry (1911)",
+    "choix": [
+      "Physics (1903) and Chemistry (1911)",
+      "Physics (1903) and Physiology or Medicine (1911)",
+      "Chemistry (1903) and Physics (1911)",
+      "Physics (1911) and Chemistry (1921)"
+    ],
+    "notesParChoix": {
+      "Physics (1903) and Physiology or Medicine (1911)": "The second prize, in 1911, was in chemistry, not in physiology or medicine.",
+      "Chemistry (1903) and Physics (1911)": "Reverses the actual order: it was indeed physics in 1903, then chemistry in 1911.",
+      "Physics (1911) and Chemistry (1921)": "Wrong dates and order; the real years are 1903 and 1911."
+    },
+    "explication": "She shared the 1903 Nobel Prize in Physics with Pierre Curie and Henri Becquerel for their work on radioactivity, then alone received the 1911 Nobel Prize in Chemistry for the discovery of radium and polonium.\n\nSource: https://fr.wikipedia.org/wiki/Marie_Curie",
+    "astuce": "With Pierre in 1903: P for Physics; alone in 1911: chemistry."
+  },
+  {
+    "id": "7b033772-d780-4941-9f73-499ff6a537d2",
+    "statut": "traduite",
+    "enonce": "Of the three main types of radioactive radiation, which one consists of very energetic photons, with no mass and no electric charge?",
+    "reponse": "Gamma radiation",
+    "choix": [
+      "Gamma radiation",
+      "Alpha radiation",
+      "Beta-minus radiation",
+      "Beta-plus radiation"
+    ],
+    "notesParChoix": {
+      "Alpha radiation": "Made of helium-4 nuclei (two protons, two neutrons), so massive and positively charged.",
+      "Beta-minus radiation": "The emission of an electron along with an antineutrino, so a negatively charged particle.",
+      "Beta-plus radiation": "The emission of a positron along with a neutrino, so a positively charged particle."
+    },
+    "explication": "Unlike alpha radiation (helium nuclei) and beta radiation (electrons or positrons), gamma radiation is purely electromagnetic: it is also the most penetrating of the three, stopped only by several centimeters of lead.\n\nSource: https://fr.wikipedia.org/wiki/Radioactivité",
+    "astuce": null
+  },
+  {
+    "id": "bd0a98ec-03c2-4d68-aa47-46008ccc272b",
+    "statut": "traduite",
+    "enonce": "During World War I, Paul Langevin developed an ultrasonic transmitter-receiver to detect submarines, the forerunner of sonar. What phenomenon does it rely on?",
+    "reponse": "The piezoelectricity of quartz",
+    "choix": [
+      "The piezoelectricity of quartz",
+      "The radioactivity of radium",
+      "The photoelectricity of selenium",
+      "The thermoelectricity of bismuth"
+    ],
+    "notesParChoix": {
+      "The radioactivity of radium": "Pierre Curie discovered piezoelectricity with his brother Jacques, and radium with Marie Curie; only the former can emit and pick up ultrasound.",
+      "The photoelectricity of selenium": "Selenium turns light into an electrical signal; it neither emits nor picks up ultrasound.",
+      "The thermoelectricity of bismuth": "The thermoelectric effect draws a voltage from a temperature difference; it doesn't make a crystal vibrate."
+    },
+    "explication": "Discovered in 1880 by Jacques and Pierre Curie, piezoelectricity lets a quartz plate emit ultrasound into water and pick up its echo. Langevin put it to use from 1917 on, but his device became operational only after the war.\n\nSource: https://fr.wikipedia.org/wiki/Paul_Langevin",
+    "astuce": "PIEZO comes from the Greek piézô, to press: when pressed, QUARTZ becomes electrically charged."
+  },
+  {
+    "id": "62a41f58-65e9-49b7-ba36-4b54a71efc1a",
+    "statut": "traduite",
+    "enonce": "What is total internal reflection, the phenomenon behind optical fibers?",
+    "reponse": "Beyond a critical angle, a light ray is fully reflected",
+    "choix": [
+      "Beyond a critical angle, a light ray is fully reflected",
+      "A light ray is fully absorbed by an opaque material",
+      "A wave changes direction as it bends around a small obstacle",
+      "A light wave splits into colors as it passes through a prism"
+    ],
+    "notesParChoix": {
+      "A light ray is fully absorbed by an opaque material": "Describes absorption, a phenomenon distinct from total internal reflection.",
+      "A wave changes direction as it bends around a small obstacle": "That's diffraction, a different wave phenomenon.",
+      "A light wave splits into colors as it passes through a prism": "That's dispersion, linked to refraction, not to total reflection."
+    },
+    "explication": "It only happens when light travels toward a medium with a lower refractive index, from glass to air for example: beyond the critical angle, there is no longer any refracted ray. In an optical fiber, light thus reflects off the walls almost without loss, and travels long distances.\n\nSource: https://fr.wikipedia.org/wiki/Réflexion_totale",
+    "astuce": null
+  },
+  {
+    "id": "9245e06e-4801-44c7-9ff4-5c573da32a7f",
+    "statut": "traduite",
+    "enonce": "What causes the ocean tides on Earth?",
+    "reponse": "The Moon's and Sun's gravity",
+    "choix": [
+      "The Moon's and Sun's gravity",
+      "The wind",
+      "Earth's rotation alone",
+      "Ocean currents alone"
+    ],
+    "notesParChoix": {
+      "The wind": "It raises waves, but not the regular ebb and flow that follow the Moon.",
+      "Earth's rotation alone": "It carries each coast under the bulges of water caused by the Moon and the Sun, but on its own it creates none.",
+      "Ocean currents alone": "The great currents move water horizontally; they don't make the sea rise and fall in step with the Moon."
+    },
+    "explication": "The Moon, much closer than the Sun, has the dominant effect. When the Moon and the Sun are aligned (new and full moon), their effects add up and produce spring tides.\n\nSource: https://fr.wikipedia.org/wiki/Mar%C3%A9e",
+    "astuce": null
+  },
+  {
+    "id": "0b1bbc73-ee87-472d-8c35-0e930daf51e1",
+    "statut": "traduite",
+    "enonce": "What does Malus's law in optics, written I = I₀cos²θ, describe?",
+    "reponse": "The light transmitted by a polarizer, by its orientation",
+    "choix": [
+      "The light transmitted by a polarizer, by its orientation",
+      "The bending of a light ray as it changes medium",
+      "The dispersion of white light into a spectrum of colors",
+      "The intensity of a sound wave by distance from its source"
+    ],
+    "notesParChoix": {
+      "The bending of a light ray as it changes medium": "That's refraction, described by Snell's law, not Malus's law.",
+      "The dispersion of white light into a spectrum of colors": "Newton studied this phenomenon with a prism; it has nothing to do with Malus's law.",
+      "The intensity of a sound wave by distance from its source": "Belongs to acoustics, a field different from the optics of polarization."
+    },
+    "explication": "Established by Étienne-Louis Malus in the early 19th century, this law relates the intensity transmitted by a polarizer to the square of the cosine of the angle between the polarization of the incoming light and the polarizer's axis.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Malus",
+    "astuce": "Malus is Latin for “bad”: tilt the polarizer badly and less light gets through."
+  },
+  {
+    "id": "8bc01a2b-1943-4434-9862-902bdf7454eb",
+    "statut": "traduite",
+    "enonce": "What are the Fraunhofer lines, which the Bavarian optician observed in the spectrum of sunlight in 1814?",
+    "reponse": "Dark absorption lines revealing the Sun's atmospheric makeup",
+    "choix": [
+      "Dark absorption lines revealing the Sun's atmospheric makeup",
+      "Bright emission lines produced by the polar auroras",
+      "The visible bands of color in a rainbow",
+      "The interference fringes obtained with two slits"
+    ],
+    "notesParChoix": {
+      "Bright emission lines produced by the polar auroras": "Polar auroras produce a distinct light phenomenon, unrelated to the solar spectrum.",
+      "The visible bands of color in a rainbow": "A rainbow results from the dispersion of light in water droplets, a different phenomenon.",
+      "The interference fringes obtained with two slits": "That's the result of Young's experiment, unrelated to the Fraunhofer lines."
+    },
+    "explication": "Wollaston had glimpsed these dark bands as early as 1802; Fraunhofer cataloged 574 of them, which he published in 1817. Their meaning only emerged in 1859: Kirchhoff recognized in them the trace of chemical elements present in the Sun's upper layers, then he and Bunsen identified about thirty.\n\nSource: https://fr.wikipedia.org/wiki/Raies_de_Fraunhofer",
+    "astuce": null
+  },
+  {
+    "id": "a3090144-374b-407c-a96e-d16b57d2bf50",
+    "statut": "traduite",
+    "enonce": "What does Lenz's law state about the electric current induced by a changing magnetic field?",
+    "reponse": "By its effects, it always opposes the cause producing it",
+    "choix": [
+      "By its effects, it always opposes the cause producing it",
+      "It always reinforces its cause, amplifying the phenomenon",
+      "It is always proportional to the circuit's resistance",
+      "It depends on the rate of field change, never its direction"
+    ],
+    "notesParChoix": {
+      "It always reinforces its cause, amplifying the phenomenon": "The exact opposite of Lenz's law, which describes opposition, not amplification.",
+      "It is always proportional to the circuit's resistance": "False: by Ohm's law (U = R·I), for a given voltage, the greater the resistance, the weaker the current. Lenz's law, for its part, gives the direction of the current.",
+      "It depends on the rate of field change, never its direction": "False: the direction in which the field changes is precisely what determines the direction of the induced current, according to Lenz."
+    },
+    "explication": "Formulated by Heinrich Lenz in 1834, this law complements Faraday's law by specifying the direction of the induced current — expressed by the minus sign in the formula e = −dΦ/dt.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Lenz-Faraday",
+    "astuce": null
+  },
+  {
+    "id": "f1982925-29f8-489d-99a3-2f5f6a9bf031",
+    "statut": "traduite",
+    "enonce": "What was the first artificial satellite sent into space, by the USSR in 1957?",
+    "reponse": "Sputnik 1",
+    "choix": [
+      "Sputnik 1",
+      "Explorer 1",
+      "Vostok 1",
+      "Luna 1"
+    ],
+    "notesParChoix": null,
+    "explication": "This launch on October 4, 1957, set off the space race with the United States, in the middle of the Cold War — a simple radio beep sent from orbit was enough to cause a worldwide political shock.\n\nSource: https://fr.wikipedia.org/wiki/Spoutnik_1",
+    "astuce": "SPUTNIK meant “fellow traveler” in Russian before becoming the word for “satellite.”"
+  },
+  {
+    "id": "dee8aaa0-1c28-426f-9c2f-3b5153b6d005",
+    "statut": "traduite",
+    "enonce": "Which astronomer formulated the laws of planetary motion, in particular their elliptical orbits?",
+    "reponse": "Johannes Kepler",
+    "choix": [
+      "Johannes Kepler",
+      "Nicolaus Copernicus",
+      "Galileo",
+      "Tycho Brahe"
+    ],
+    "notesParChoix": null,
+    "explication": "In the early 17th century, Kepler relied on Tycho Brahe's precise observational records to show that the planets trace ellipses, not the perfect circles believed in since antiquity.\n\nSource: https://fr.wikipedia.org/wiki/Johannes_Kepler",
+    "astuce": null
+  },
+  {
+    "id": "9b8f3bd8-255c-4605-b8f4-7fd20c35e73d",
+    "statut": "traduite",
+    "enonce": "Which duo carried out the 1909 experiment at the University of Manchester in which alpha particles fired at a thin gold foil sometimes bounced back?",
+    "reponse": "Hans Geiger and Ernest Marsden",
+    "choix": [
+      "Hans Geiger and Ernest Marsden",
+      "Niels Bohr and Henry Moseley",
+      "John Cockcroft and Ernest Walton",
+      "Otto Hahn and Lise Meitner"
+    ],
+    "notesParChoix": {
+      "Niels Bohr and Henry Moseley": "Both passed through Rutherford's lab in Manchester, but are known for other work: the model of the atom for Bohr, X-rays for Moseley.",
+      "John Cockcroft and Ernest Walton": "This duo split lithium atoms in 1932 with their proton accelerator, which earned them the 1951 Nobel Prize in Physics.",
+      "Otto Hahn and Lise Meitner": "Former colleagues in Berlin, associated with the discovery of nuclear fission, which earned Hahn alone the 1944 Nobel Prize."
+    },
+    "explication": "The experiment was conducted under the direction of Ernest Rutherford: most particles passed through the gold, but a few were sharply deflected. The atom's positive charge must therefore sit in a tiny volume, the nucleus, which Rutherford described in 1911.\n\nSource: https://fr.wikipedia.org/wiki/Expérience_de_Rutherford",
+    "astuce": "The same GEIGER as the Geiger counter, assisted by the student Ernest Marsden."
+  },
+  {
+    "id": "046999d7-8d3e-4ec7-a61c-c1762e73b917",
+    "statut": "traduite",
+    "enonce": "What does Pascal's principle, the basis of hydraulic presses and brakes, state?",
+    "reponse": "A pressure change in a liquid is passed on fully everywhere",
+    "choix": [
+      "A pressure change in a liquid is passed on fully everywhere",
+      "An immersed body is pushed up by the weight it displaces",
+      "At fixed temperature, gas pressure and volume vary inversely",
+      "A moving fluid's pressure drops as its speed increases"
+    ],
+    "notesParChoix": {
+      "An immersed body is pushed up by the weight it displaces": "That's Archimedes' principle, a separate principle.",
+      "At fixed temperature, gas pressure and volume vary inversely": "That's Boyle's law, unrelated to Pascal's principle.",
+      "A moving fluid's pressure drops as its speed increases": "That's Bernoulli's principle, a separate principle."
+    },
+    "explication": "This principle, stated by Blaise Pascal, explains the full transmission of pressure within a confined incompressible fluid, used in hydraulic systems.\n\nSource: https://fr.wikipedia.org/wiki/Principe_de_Pascal",
+    "astuce": "Pascal's principle, all in P's: Pressure at one Point Passes in full to every Part."
+  },
+  {
+    "id": "df7e4167-4bea-4667-898e-7f73aab984cd",
+    "statut": "traduite",
+    "enonce": "What is the largest natural satellite of Jupiter, which is also the largest moon in the Solar System?",
+    "reponse": "Ganymede",
+    "choix": [
+      "Ganymede",
+      "Europa",
+      "Io",
+      "Callisto"
+    ],
+    "notesParChoix": null,
+    "explication": "Ganymede is even larger than the planet Mercury. It is also the only moon known to have its own magnetic field.\n\nSource: https://fr.wikipedia.org/wiki/Ganym%C3%A8de_(lune)",
+    "astuce": null
+  },
+  {
+    "id": "0f90224a-591e-4066-bb36-bcba0269f8e7",
+    "statut": "traduite",
+    "enonce": "What is the title of the major five-volume work in which Pierre-Simon Laplace, between 1799 and 1825, systematized the study of celestial motion inherited from Newton?",
+    "reponse": "Treatise on Celestial Mechanics",
+    "choix": [
+      "Treatise on Celestial Mechanics",
+      "Principia Mathematica",
+      "Exposition of the System of the World",
+      "Analytic Theory of Probabilities"
+    ],
+    "notesParChoix": {
+      "Principia Mathematica": "That's Isaac Newton's founding work (1687), not Laplace's.",
+      "Exposition of the System of the World": "A popular work also written by Laplace, but separate from his great five-volume technical treatise.",
+      "Analytic Theory of Probabilities": "Another major work by Laplace, but devoted to probability, not celestial mechanics."
+    },
+    "explication": "Published in five volumes between 1799 and 1825, this work translates Newton's geometric approach into a rigorous mathematical analysis of the motion of celestial bodies.\n\nSource: https://fr.wikipedia.org/wiki/Pierre-Simon_de_Laplace",
+    "astuce": null
+  },
+  {
+    "id": "b0aad2de-1546-4d47-b2a2-bfcd6ccb70d5",
+    "statut": "traduite",
+    "enonce": "Which physicist formulated, in the 19th century, a law stating that the heat given off by an electrical conductor is proportional to the square of the current flowing through it?",
+    "reponse": "James Prescott Joule",
+    "choix": [
+      "James Prescott Joule",
+      "André-Marie Ampère",
+      "Augustin Fresnel",
+      "Sadi Carnot"
+    ],
+    "notesParChoix": null,
+    "explication": "Joule discovered this heating in 1840: it has been called the Joule effect ever since. The unit of energy, the joule, is named in tribute to his foundational work on the links between heat, work and energy.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Joule",
+    "astuce": "Toasters and space heaters all warm up by the “JOULE effect.”"
+  },
+  {
+    "id": "500eec41-72a9-4d22-b958-4e045974b480",
+    "statut": "traduite",
+    "enonce": "Which physicist introduced in 1900 the idea that energy is emitted in discrete amounts (quanta)?",
+    "reponse": "Max Planck",
+    "choix": [
+      "Max Planck",
+      "Werner Heisenberg",
+      "Erwin Schrödinger",
+      "Wolfgang Pauli"
+    ],
+    "notesParChoix": {
+      "Werner Heisenberg": "German physicist born in 1901, a year after Planck's hypothesis: known for the uncertainty principle.",
+      "Erwin Schrödinger": "Austrian physicist: his wave-mechanics equation dates from 1926.",
+      "Wolfgang Pauli": "Austrian physicist born in 1900, the very year of Planck's hypothesis: known for the exclusion principle (Nobel 1945)."
+    },
+    "explication": "This German physicist, who was trying to account for black-body radiation, received the 1918 Nobel Prize in Physics for this discovery, which he himself initially regarded as a purely formal hypothesis rather than a physical reality.\n\nSource: https://fr.wikipedia.org/wiki/Max_Planck",
+    "astuce": "An energy quantum is h × frequency, and that h bears his name: PLANCK's constant."
+  },
+  {
+    "id": "e429b366-6321-4c54-b686-ab8a529e8b82",
+    "statut": "traduite",
+    "enonce": "Which physicist published, in 1687, the three laws of motion that underpin classical mechanics?",
+    "reponse": "Isaac Newton",
+    "choix": [
+      "Isaac Newton",
+      "Galileo",
+      "Johannes Kepler",
+      "René Descartes"
+    ],
+    "notesParChoix": null,
+    "explication": "Set out in the “Philosophiæ Naturalis Principia Mathematica,” these laws describe inertia, the relationship between force and acceleration, and the principle of action and reaction. They remained unchanged for more than two centuries, until relativity.\n\nSource: https://fr.wikipedia.org/wiki/Isaac_Newton",
+    "astuce": null
+  },
+  {
+    "id": "5188c57d-dec5-44ab-82d9-976dc88f0557",
+    "statut": "traduite",
+    "enonce": "Which physicist stated the principle of complementarity in quantum mechanics, according to which a particle can behave as a wave or as a particle depending on the experiment performed?",
+    "reponse": "Niels Bohr",
+    "choix": [
+      "Niels Bohr",
+      "Erwin Schrödinger",
+      "Paul Dirac",
+      "Louis de Broglie"
+    ],
+    "notesParChoix": {
+      "Erwin Schrödinger": "Austrian physicist, author of the wave equation that bears his name (1926) and of the famous cat (1935).",
+      "Paul Dirac": "British physicist, author of the relativistic equation of the electron (1928), which led him to predict antimatter.",
+      "Louis de Broglie": "French physicist who extended wave–particle duality to all matter (1924 thesis, Nobel 1929); complementarity is Bohr's."
+    },
+    "explication": "This principle was at the heart of the famous Bohr–Einstein debates on the interpretation of quantum physics in the 1920s and 1930s. Bohr made it his emblem: a yin-yang on his coat of arms, with the motto “Contraria sunt complementa,” opposites are complementary.\n\nSource: https://fr.wikipedia.org/wiki/Niels_Bohr",
+    "astuce": null
+  },
+  {
+    "id": "20846f67-1ee6-4b90-a672-58ccab8cae86",
+    "statut": "traduite",
+    "enonce": "Which German physicist received, in 1901, the very first Nobel Prize in Physics, for his discovery of X-rays?",
+    "reponse": "Wilhelm Röntgen",
+    "choix": [
+      "Wilhelm Röntgen",
+      "Max Planck",
+      "Albert Einstein",
+      "Heinrich Hertz"
+    ],
+    "notesParChoix": {
+      "Max Planck": "Planck received the 1918 Nobel Prize in Physics, not the 1901 one.",
+      "Albert Einstein": "Einstein received the 1921 Nobel Prize in Physics, for the photoelectric effect.",
+      "Heinrich Hertz": "Hertz, who died in 1894, never received a Nobel Prize; the prize didn't exist yet."
+    },
+    "explication": "Wilhelm Conrad Röntgen discovered these mysterious rays in 1895, naming them X like the unknown in mathematics, and in 1901 received the first Nobel Prize in Physics ever awarded.\n\nSource: https://fr.wikipedia.org/wiki/Wilhelm_Röntgen",
+    "astuce": "In German, X-rays are called “Röntgen rays,” after their discoverer."
+  },
+  {
+    "id": "56ec2291-b4f8-40a0-9e3b-7f016175f2f4",
+    "statut": "traduite",
+    "enonce": "Which Austrian physicist established the relationship between the entropy of a physical system and the number of its possible microscopic states?",
+    "reponse": "Ludwig Boltzmann",
+    "choix": [
+      "Ludwig Boltzmann",
+      "Ernst Mach",
+      "Erwin Schrödinger",
+      "Wolfgang Pauli"
+    ],
+    "notesParChoix": {
+      "Ernst Mach": "Austrian physicist of the Mach number, and Boltzmann's scientific opponent at the University of Vienna.",
+      "Erwin Schrödinger": "Austrian physicist of the wave equation of quantum mechanics (1926) and of the famous cat.",
+      "Wolfgang Pauli": "Vienna-born physicist, author of the exclusion principle (1925), 1945 Nobel Prize in Physics."
+    },
+    "explication": "This relationship, which Max Planck put in the form S = k log W around 1900, is engraved on Boltzmann's tomb in Vienna. It laid the foundations of statistical physics.\n\nSource: https://fr.wikipedia.org/wiki/Ludwig_Boltzmann",
+    "astuce": "In S = k log W, the k is called BOLTZMANN's constant: his signature is in the formula."
+  },
+  {
+    "id": "8e8d199c-5ce6-4b25-88de-1c011d55c4f7",
+    "statut": "traduite",
+    "enonce": "Which British physicist discovered electromagnetic induction in 1831, the principle behind modern electric generators?",
+    "reponse": "Michael Faraday",
+    "choix": [
+      "Michael Faraday",
+      "James Clerk Maxwell",
+      "William Thomson",
+      "Isaac Newton"
+    ],
+    "notesParChoix": {
+      "James Clerk Maxwell": "Born in 1831, the very year of the discovery; he would later put electromagnetism into equations (1865).",
+      "William Thomson": "The future Lord Kelvin was only seven in 1831; the absolute temperature scale bears his name.",
+      "Isaac Newton": "English physicist of universal gravitation (“Principia,” 1687), long before electromagnetism."
+    },
+    "explication": "Self-taught and from a modest background, he also originated the concept of the electromagnetic field.\n\nSource: https://fr.wikipedia.org/wiki/Michael_Faraday",
+    "astuce": null
+  },
+  {
+    "id": "05a3195c-4a81-46fd-88e9-2c734bf88bef",
+    "statut": "traduite",
+    "enonce": "Which Danish physicist proposed, in 1913, a model of the atom with electrons on defined orbits?",
+    "reponse": "Niels Bohr",
+    "choix": [
+      "Niels Bohr",
+      "Werner Heisenberg",
+      "Ernest Rutherford",
+      "Erwin Schrödinger"
+    ],
+    "notesParChoix": null,
+    "explication": "Bohr proposed that electrons circle the nucleus on stable orbits with well-defined energies, discrete rather than continuous values — a key step toward modern quantum mechanics, rewarded with the Nobel Prize in Physics in 1922.\n\nSource: https://fr.wikipedia.org/wiki/Niels_Bohr",
+    "astuce": "BOHR, like the electrons in ORBit around the nucleus."
+  },
+  {
+    "id": "fa18164a-9ee6-40a2-847e-851a9daa71e5",
+    "statut": "traduite",
+    "enonce": "Which Belgian physicist and priest proposed in 1931 that the Universe was born from a “primeval atom,” a hypothesis regarded as the first formulation of the Big Bang theory?",
+    "reponse": "Georges Lemaître",
+    "choix": [
+      "Georges Lemaître",
+      "Edwin Hubble",
+      "Albert Einstein",
+      "Alexander Friedmann"
+    ],
+    "notesParChoix": {
+      "Edwin Hubble": "An American astronomer, not a Belgian priest: this hypothesis isn't his.",
+      "Albert Einstein": "Born in Germany, neither Belgian nor a priest, and skeptical of this idea.",
+      "Alexander Friedmann": "Died in 1925, six years before this hypothesis."
+    },
+    "explication": "In a short letter published by Nature on May 9, 1931, Lemaître had the Universe start from a single quantum of energy, an unstable atom whose decay would have launched the expansion. When Lemaître told him about it, Einstein stopped him: in his view, the idea was too reminiscent of creation.\n\nSource: https://fr.wikipedia.org/wiki/Georges_Lema%C3%AEtre",
+    "astuce": null
+  }
+]

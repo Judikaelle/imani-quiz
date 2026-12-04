@@ -1,0 +1,929 @@
+[
+  {
+    "id": "1e2b1ff5-2bca-43e2-af5f-571470dbaeae",
+    "statut": "traduite",
+    "enonce": "Which theorem of number theory states that an integer p > 1 is prime if and only if (p − 1)! + 1 is divisible by p?",
+    "reponse": "Wilson's theorem",
+    "choix": [
+      "Wilson's theorem",
+      "Fermat's little theorem",
+      "Wolstenholme's theorem",
+      "Euclid's theorem"
+    ],
+    "notesParChoix": {
+      "Fermat's little theorem": "Concerns a^p-a and does not exactly characterize the prime numbers.",
+      "Wolstenholme's theorem": "Concerns a congruence on binomial coefficients, not the factorial.",
+      "Euclid's theorem": "States that there are infinitely many primes, without offering a way to recognize them."
+    },
+    "explication": "This theorem provides a primality test, but an inefficient one in practice, since computing the factorial becomes very costly for large numbers.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Wilson",
+    "astuce": null
+  },
+  {
+    "id": "f382f558-feba-479d-a110-0aac01bad1fe",
+    "statut": "traduite",
+    "enonce": "Which theorem of combinatorics states that in any sufficiently large complete graph whose edges are colored with two colors, there is always a monochromatic complete subgraph of a given size?",
+    "reponse": "Ramsey's theorem",
+    "choix": [
+      "Ramsey's theorem",
+      "The Erdős–Ko–Rado theorem",
+      "The Sylvester–Gallai theorem",
+      "Helly's theorem"
+    ],
+    "notesParChoix": {
+      "The Erdős–Ko–Rado theorem": "Concerns the maximum size of families of pairwise intersecting subsets.",
+      "The Sylvester–Gallai theorem": "A result in geometry: it doesn't color any edges of a graph.",
+      "Helly's theorem": "Also a result in geometry, with no graph and no coloring."
+    },
+    "explication": "This theorem formalizes the idea that complete disorder is impossible in a large enough structure: for example, among any 6 people, there are always 3 who all know one another or 3 who are mutual strangers.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Ramsey",
+    "astuce": null
+  },
+  {
+    "id": "8c31c24f-586a-4e8b-b464-426eddc75909",
+    "statut": "traduite",
+    "enonce": "Which theorem of algebraic geometry states that two projective plane curves of degrees m and n with no common component have exactly m × n intersection points, counted with multiplicity?",
+    "reponse": "Bézout's theorem",
+    "choix": [
+      "Bézout's theorem",
+      "Bézout's identity",
+      "Pick's theorem",
+      "Ptolemy's theorem"
+    ],
+    "notesParChoix": {
+      "Bézout's identity": "This result from number theory concerns the integer linear combinations equal to the GCD of two integers.",
+      "Pick's theorem": "This theorem computes the area of a polygon with integer vertices from the number of interior and boundary points.",
+      "Ptolemy's theorem": "This theorem relates the diagonals and sides of a quadrilateral inscribed in a circle."
+    },
+    "explication": "Conjectured by Maclaurin as early as 1720, it is named after Étienne Bézout, who proved it in 1764 for the case where all intersections are simple. It holds over an algebraically closed field; without counting multiplicities, the number of points is only bounded above by m × n.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Bézout",
+    "astuce": null
+  },
+  {
+    "id": "2d6a9da0-aadd-4bf6-be31-b3e306da74a3",
+    "statut": "traduite",
+    "enonce": "Which theorem of combinatorial geometry, posed as a problem in 1893, states that for any finite set of points in the plane, not all on one line, there is always a line passing through exactly two of them?",
+    "reponse": "The Sylvester–Gallai theorem",
+    "choix": [
+      "The Sylvester–Gallai theorem",
+      "Helly's theorem",
+      "Radon's theorem",
+      "Carathéodory's theorem"
+    ],
+    "notesParChoix": {
+      "Helly's theorem": "Concerns the nonempty intersection of convex sets, not the alignment of points.",
+      "Radon's theorem": "States that any set of d + 2 points in dimension d (four points in the plane) can be split into two parts whose convex hulls meet.",
+      "Carathéodory's theorem": "Concerns representing a point of a convex hull as a combination of other points."
+    },
+    "explication": "Posed by Sylvester in 1893 in the Educational Times, the question waited nearly half a century for its first published proof: Eberhard Melchior proved it in 1941 in an equivalent (dual) form, then Tibor Gallai published his own in 1944.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Sylvester-Gallai",
+    "astuce": "Two names, two points: Sylvester–Gallai is the line through exactly two of the points."
+  },
+  {
+    "id": "dc338865-0183-4bc7-a8b6-7438816ba06f",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : jeu sur le français « hélas », traduit avec sa glose faute d'équivalent anglais.",
+    "enonce": "Which theorem of convex geometry, proved in 1913 by an Austrian mathematician, states that in n-dimensional space, if every intersection of n+1 convex sets from a finite family is nonempty, then the intersection of the whole family is nonempty?",
+    "reponse": "Helly's theorem",
+    "choix": [
+      "Helly's theorem",
+      "Radon's theorem",
+      "Carathéodory's theorem",
+      "The Sylvester–Gallai theorem"
+    ],
+    "notesParChoix": {
+      "Radon's theorem": "Concerns partitioning a set of points, not directly the intersection of given convex sets.",
+      "Carathéodory's theorem": "Concerns the representation of points in a convex hull.",
+      "The Sylvester–Gallai theorem": "Concerns the alignment of points, not convex sets."
+    },
+    "explication": "Eduard Helly didn't publish his own proof until 1923: in the meantime, Johann Radon had published another in 1921, based on the lemma that bears his name. The result is a pillar of combinatorial convex geometry.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Helly",
+    "astuce": "Helly sounds like hélas, French for “alas”: alas, one more — in dimension n, check n+1, never n."
+  },
+  {
+    "id": "bdf1e8e0-1774-47ff-b216-84f25f68ea5b",
+    "statut": "traduite",
+    "enonce": "Which theorem of triangle geometry states that the nine-point circle (Euler's circle) is tangent to the incircle and to all three excircles?",
+    "reponse": "Feuerbach's theorem",
+    "choix": [
+      "Feuerbach's theorem",
+      "Morley's theorem",
+      "Napoleon's theorem",
+      "Varignon's theorem"
+    ],
+    "notesParChoix": {
+      "Morley's theorem": "This theorem states that the angle trisectors of a triangle always form an equilateral triangle.",
+      "Napoleon's theorem": "This theorem concerns the centers of equilateral triangles built on the sides of any triangle.",
+      "Varignon's theorem": "This theorem states that the midpoints of the sides of any quadrilateral form a parallelogram."
+    },
+    "explication": "The German geometer Karl Feuerbach published it in 1822; the four points of tangency are called the triangle's Feuerbach points.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Feuerbach",
+    "astuce": "Euler's circle leads to FEUERbach: EULER and FEUER have almost the same letters."
+  },
+  {
+    "id": "82b07f43-2b55-4063-93c9-84130998601d",
+    "statut": "traduite",
+    "enonce": "Which theorem of geometry gives the area of a polygon whose vertices are all points of a regular lattice, using only the number of interior points and of points on its boundary?",
+    "reponse": "Pick's theorem",
+    "choix": [
+      "Pick's theorem",
+      "Ceva's theorem",
+      "Varignon's theorem",
+      "Morley's theorem"
+    ],
+    "notesParChoix": {
+      "Ceva's theorem": "Concerns the concurrence of cevians in a triangle, not areas.",
+      "Varignon's theorem": "Concerns the parallelogram formed by the midpoints of a quadrilateral.",
+      "Morley's theorem": "Concerns the angle trisectors of a triangle."
+    },
+    "explication": "Stated by the Austrian Georg Pick in 1899, this theorem gives the formula A = i + b/2 − 1, where i is the number of interior points and b the number of boundary points.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Pick",
+    "astuce": "Like a hen PECKING grain on a grid: PICK's theorem counts the points to find the area."
+  },
+  {
+    "id": "72e9fe67-10da-4c55-bee0-79b17e22b04e",
+    "statut": "traduite",
+    "enonce": "Which theorem of geometry states that the centers of the equilateral triangles built outward on the sides of any triangle themselves form an equilateral triangle?",
+    "reponse": "Napoleon's theorem",
+    "choix": [
+      "Napoleon's theorem",
+      "Morley's theorem",
+      "Viviani's theorem",
+      "Varignon's theorem"
+    ],
+    "notesParChoix": {
+      "Morley's theorem": "Uses angle trisectors, not external equilateral triangles.",
+      "Viviani's theorem": "Concerns the sum of the distances from an interior point to the sides.",
+      "Varignon's theorem": "Concerns the midpoints of the sides of a quadrilateral."
+    },
+    "explication": "The theorem is traditionally attributed to Napoleon Bonaparte, but nothing proves he was its author: the statement appeared in 1825 in The Ladies' Diary, four years after his death.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Napoléon",
+    "astuce": null
+  },
+  {
+    "id": "b347d415-e778-4856-bfd4-42438abd9861",
+    "statut": "traduite",
+    "enonce": "Which theorem of geometry states that the midpoints of the sides of any quadrilateral (even a nonconvex one) always form a parallelogram?",
+    "reponse": "Varignon's theorem",
+    "choix": [
+      "Varignon's theorem",
+      "Morley's theorem",
+      "Ceva's theorem",
+      "The intercept theorem"
+    ],
+    "notesParChoix": {
+      "Morley's theorem": "Concerns the angle trisectors of a triangle, not a quadrilateral.",
+      "Ceva's theorem": "Concerns the concurrence of cevians in a triangle.",
+      "The intercept theorem": "Concerns the proportionality of segments cut by parallel lines."
+    },
+    "explication": "Due to Pierre Varignon, this theorem applies to any quadrilateral, including nonconvex or crossed ones — the resulting parallelogram is sometimes called the “Varignon parallelogram.”\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Varignon",
+    "astuce": null
+  },
+  {
+    "id": "0ddbb574-8932-4cd5-bcef-b472e9427aba",
+    "statut": "traduite",
+    "enonce": "Which theorem of geometry, attributed to a 2nd-century Greek astronomer, states that in a quadrilateral inscribed in a circle, the product of the lengths of the two diagonals equals the sum of the products of the lengths of the opposite sides?",
+    "reponse": "Ptolemy's theorem",
+    "choix": [
+      "Ptolemy's theorem",
+      "The Pythagorean theorem",
+      "The intercept theorem",
+      "Heron's formula"
+    ],
+    "notesParChoix": {
+      "The Pythagorean theorem": "Concerns the sides of a right triangle — a special case recovered for a rectangle.",
+      "The intercept theorem": "Concerns the proportionality of segments cut by parallel lines.",
+      "Heron's formula": "Computes a triangle's area from its three sides — a different subject."
+    },
+    "explication": "This theorem applies only to cyclic quadrilaterals (those that can be inscribed in a circle) and yields the Pythagorean theorem in the special case of a rectangle. Ptolemy used it to build his table of chords.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Ptolémée",
+    "astuce": null
+  },
+  {
+    "id": "f587cc0e-0275-4bf9-9aea-be8447f695e2",
+    "statut": "traduite",
+    "enonce": "Which theorem of geometry, discovered at the end of the 19th century, states that the intersection points of the adjacent angle trisectors of any triangle always form an equilateral triangle?",
+    "reponse": "Morley's theorem",
+    "choix": [
+      "Morley's theorem",
+      "Napoleon's theorem",
+      "Viviani's theorem",
+      "Varignon's theorem"
+    ],
+    "notesParChoix": {
+      "Napoleon's theorem": "No trisectors in that theorem.",
+      "Viviani's theorem": "It involves no angle trisectors.",
+      "Varignon's theorem": "It doesn't cut any angle into three."
+    },
+    "explication": "Colleagues found the result so beautiful that they nicknamed it “Morley's miracle”; Frank Morley had proposed a solution, but a rigorous proof came only later.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Morley",
+    "astuce": null
+  },
+  {
+    "id": "1d981e38-5516-43bf-b764-d0a941c584b3",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : jeu sur le français « vivre » (VIVIani), traduit avec sa glose faute d'équivalent anglais ; la française tutoyait en outre le joueur.",
+    "enonce": "Which theorem of geometry, due to a disciple of Galileo, states that for any point inside an equilateral triangle, the sum of the distances from that point to the three sides is constant?",
+    "reponse": "Viviani's theorem",
+    "choix": [
+      "Viviani's theorem",
+      "Pick's theorem",
+      "Napoleon's theorem",
+      "Morley's theorem"
+    ],
+    "notesParChoix": {
+      "Pick's theorem": "Concerns the area of a polygon with vertices on a lattice, not distances to the sides.",
+      "Napoleon's theorem": "Concerns equilateral triangles built on the sides of a triangle.",
+      "Morley's theorem": "Concerns the angle trisectors of a triangle."
+    },
+    "explication": "This constant equals the triangle's height. Proved by the Italian Vincenzo Viviani.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Viviani",
+    "astuce": "Wherever a point “lives” (vive, in French) in an equilateral triangle, Viviani gives the same sum."
+  },
+  {
+    "id": "79546db0-528e-48b7-9086-511bda0f0e0f",
+    "statut": "traduite",
+    "enonce": "Which theorem of geometry, published in 1678, gives the condition for three lines, each joining a vertex of a triangle to a point on the opposite side, to be concurrent?",
+    "reponse": "Ceva's theorem",
+    "choix": [
+      "Ceva's theorem",
+      "Menelaus's theorem",
+      "The intercept theorem",
+      "Napoleon's theorem"
+    ],
+    "notesParChoix": {
+      "Menelaus's theorem": "Deals with the collinearity of three points on the sides of a triangle, not the concurrence of cevians.",
+      "The intercept theorem": "Concerns the proportionality of segments cut by parallel lines.",
+      "Napoleon's theorem": "Concerns equilateral triangles built on the sides of a triangle."
+    },
+    "explication": "Giovanni Ceva published it in 1678: the three lines are concurrent if and only if the product of the three ratios of the segments they cut on the sides equals 1. Ibn Hud, king of Zaragoza, had already proved it in the 11th century. Menelaus's theorem, its dual, deals with collinearity rather than concurrence.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Ceva",
+    "astuce": "Lines from a vertex are called CEVIANS, after CEVA: the theorem says when they're concurrent."
+  },
+  {
+    "id": "ee4f1d44-6f86-43b7-88e4-b08a65b413b8",
+    "statut": "traduite",
+    "enonce": "Which theorem of geometry, named after an ancient Greek mathematician, gives the condition for three points lying on the sides (or their extensions) of a triangle to be collinear?",
+    "reponse": "Menelaus's theorem",
+    "choix": [
+      "Menelaus's theorem",
+      "Ceva's theorem",
+      "Varignon's theorem",
+      "Pappus's theorem"
+    ],
+    "notesParChoix": {
+      "Ceva's theorem": "It's named after Giovanni Ceva, a 17th-century Italian mathematician, not an ancient Greek.",
+      "Varignon's theorem": "It's named after Pierre Varignon (1654-1722), a French mathematician, not an ancient Greek.",
+      "Pappus's theorem": "Concerns the collinearity of points constructed from two lines and six points."
+    },
+    "explication": "Menelaus of Alexandria (1st–2nd century) proved it in his Sphaerica to derive a version valid on the sphere, which long remained the main formula of Arabic astronomy.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Ménélaüs",
+    "astuce": "MEN-elaus: three MEN standing on a triangle's sides, all lined up on one straight line."
+  },
+  {
+    "id": "d0b86020-277b-4800-b9aa-6b6a76c4ad38",
+    "statut": "traduite",
+    "enonce": "Which theorem of probability gives the probability of an event A given B from the probability of B given A?",
+    "reponse": "Bayes' theorem",
+    "choix": [
+      "Bayes' theorem",
+      "The law of large numbers",
+      "The central limit theorem",
+      "Chebyshev's inequality"
+    ],
+    "notesParChoix": {
+      "The law of large numbers": "It can't reverse a conditional probability.",
+      "The central limit theorem": "It says nothing about conditional probabilities.",
+      "Chebyshev's inequality": "Bounds the probability of deviating from the mean; has nothing to do with conditioning."
+    },
+    "explication": "Sent to the Royal Society by his friend Richard Price two years after the death of Thomas Bayes in 1761, this theorem of conditional probability underpins Bayesian inference.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Bayes",
+    "astuce": null
+  },
+  {
+    "id": "c40bab00-778b-415e-9795-97292ccabd7f",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : de Moivre avait démontré dès 1733 le cas binomial (théorème de de Moivre-Laplace), et la première preuve rigoureuse du cas général est de Lyapunov (1901) ; « démontré pour la première fois par Laplace en 1809 » se discute.",
+    "enonce": "Which theorem of probability states that the sum of a large number of independent, identically distributed random variables with finite variance tends to follow a normal distribution, whatever that distribution is?",
+    "reponse": "The central limit theorem",
+    "choix": [
+      "The central limit theorem",
+      "The law of large numbers",
+      "Bayes' theorem",
+      "Markov's inequality"
+    ],
+    "notesParChoix": {
+      "The law of large numbers": "Concerns the convergence of the mean to the expected value, not the shape of the limiting distribution.",
+      "Bayes' theorem": "Concerns conditional probabilities — a different subject.",
+      "Markov's inequality": "Bounds the probability that a nonnegative variable exceeds a given value."
+    },
+    "explication": "First proved by Laplace in 1809, it explains why the normal distribution (the bell curve) is everywhere in statistics: all it takes is for the summed variables to have finite variance.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_central_limite",
+    "astuce": null
+  },
+  {
+    "id": "12cde46c-726f-4142-8c3f-001d7b5096ba",
+    "statut": "traduite",
+    "enonce": "Which theorem of set theory states that if there is an injection from a set A into a set B and an injection from B into A, then there is a bijection between A and B?",
+    "reponse": "The Cantor–Bernstein theorem",
+    "choix": [
+      "The Cantor–Bernstein theorem",
+      "Cantor's theorem",
+      "The well-ordering theorem",
+      "Gödel's theorem"
+    ],
+    "notesParChoix": {
+      "Cantor's theorem": "States that a set always has strictly fewer elements than the set of its subsets.",
+      "The well-ordering theorem": "States that every set can be well-ordered.",
+      "Gödel's theorem": "States, in logic, that a consistent theory rich enough for arithmetic contains statements that can be neither proved nor disproved (incompleteness, 1931)."
+    },
+    "explication": "Also called the Schröder–Bernstein theorem, this result makes it possible to compare infinite cardinals without having to construct a bijection directly.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Cantor-Bernstein",
+    "astuce": "Two injections, one in each direction, for two names joined together: CANTOR–BERNSTEIN."
+  },
+  {
+    "id": "6a8cc6cf-a2d2-4877-9036-1bfe9d6e34b5",
+    "statut": "traduite",
+    "enonce": "Which theorem of group theory states that the order of every subgroup of a finite group divides the order of the group?",
+    "reponse": "Lagrange's theorem",
+    "choix": [
+      "Lagrange's theorem",
+      "The Sylow theorems",
+      "Cauchy's theorem",
+      "Galois's theorem"
+    ],
+    "notesParChoix": {
+      "The Sylow theorems": "They provide a partial converse (existence of subgroups whose order is a power of p), not this direct result.",
+      "Cauchy's theorem": "Guarantees an element of order p if p divides the order of the group.",
+      "Galois's theorem": "Concerns the correspondence between field extensions and Galois subgroups."
+    },
+    "explication": "This basic result of finite group theory is named after Joseph-Louis Lagrange; the Sylow theorems provide a partial converse.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Lagrange_sur_les_groupes",
+    "astuce": "LagRANGE ARRANGES the group in packets the size of the subgroup: so that size divides the total."
+  },
+  {
+    "id": "0ffcd138-1710-4f93-9f9a-395828dac401",
+    "statut": "a-adapter",
+    "raison": "Nom français différent de l'anglais : le théorème s'y appelle d'abord Picard-Lindelöf, Cauchy-Lipschitz n'étant qu'un second nom ; envisager « The Picard–Lindelöf theorem » en réponse, l'astuce à reprendre en conséquence.",
+    "enonce": "Which theorem guarantees that a differential equation y' = f(t, y), with f continuous and locally satisfying |f(t, a) − f(t, b)| ≤ k|a − b|, has a unique maximal solution satisfying a given initial condition?",
+    "reponse": "The Cauchy–Lipschitz theorem",
+    "choix": [
+      "The Cauchy–Lipschitz theorem",
+      "The Banach fixed-point theorem",
+      "Rolle's theorem",
+      "The intermediate value theorem"
+    ],
+    "notesParChoix": {
+      "The Banach fixed-point theorem": "This theorem guarantees a unique fixed point for a contraction mapping — a tool used to prove Cauchy–Lipschitz.",
+      "Rolle's theorem": "This theorem states that the derivative of a function vanishes between two points where it takes the same value.",
+      "The intermediate value theorem": "This theorem guarantees that a continuous function on an interval takes every value between f(a) and f(b)."
+    },
+    "explication": "Its strengthened version also shows that the solution depends continuously on the initial condition; it is sometimes called the Picard–Lindelöf theorem.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Cauchy-Lipschitz",
+    "astuce": "Cauchy's initial condition, Lipschitz's inequality: the theorem bears both names, Cauchy–Lipschitz."
+  },
+  {
+    "id": "66f48dd5-79cc-4598-ac77-46579d13802d",
+    "statut": "traduite",
+    "enonce": "Which theorem states that an odd prime p can be written as a² + b², with a and b integers, if and only if p is congruent to 1 modulo 4?",
+    "reponse": "Fermat's two-square theorem",
+    "choix": [
+      "Fermat's two-square theorem",
+      "Lagrange's four-square theorem",
+      "Fermat's little theorem",
+      "The prime number theorem"
+    ],
+    "notesParChoix": {
+      "Lagrange's four-square theorem": "It states that every natural number, unconditionally, is a sum of four squares; nothing about sums of two squares.",
+      "Fermat's little theorem": "This theorem states that a^p−a is divisible by p for p prime, unrelated to sums of squares.",
+      "The prime number theorem": "This theorem describes the asymptotic density of the primes, unrelated to sums of squares."
+    },
+    "explication": "For example, 17 = 1² + 4² and 97 = 9² + 4², since both numbers are congruent to 1 modulo 4; moreover, the decomposition is unique, up to the order of the terms.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_des_deux_carrés_de_Fermat",
+    "astuce": null
+  },
+  {
+    "id": "50fd0d33-d667-4096-9994-6f2ffe888e89",
+    "statut": "traduite",
+    "enonce": "Which theorem states that every continuous map from a closed disk to itself has at least one fixed point?",
+    "reponse": "The Brouwer fixed-point theorem",
+    "choix": [
+      "The Brouwer fixed-point theorem",
+      "The Banach fixed-point theorem",
+      "The Baire category theorem",
+      "The Stone–Weierstrass theorem"
+    ],
+    "notesParChoix": {
+      "The Banach fixed-point theorem": "This theorem guarantees a unique fixed point for a contraction mapping of a complete metric space.",
+      "The Baire category theorem": "This theorem concerns the density of countable intersections of dense open sets in a complete metric space.",
+      "The Stone–Weierstrass theorem": "This theorem concerns the uniform approximation of continuous functions by subalgebras."
+    },
+    "explication": "Brouwer proved it for the disk in 1909, then in every dimension in 1912, two years after Hadamard. It generalizes to any continuous map from a nonempty compact convex subset of a finite-dimensional Euclidean space to itself.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_du_point_fixe_de_Brouwer",
+    "astuce": "BROUWER, as in BREW: stir a cup of coffee, and some point of it ends up right where it started."
+  },
+  {
+    "id": "2040157d-684c-46a9-b971-740a6ab62fce",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : jeu sur le français « fermer » (FERMAT), traduit avec sa glose faute d'équivalent anglais.",
+    "enonce": "Which theorem states that for every prime p and every integer a, the number a^p − a is always divisible by p?",
+    "reponse": "Fermat's little theorem",
+    "choix": [
+      "Fermat's little theorem",
+      "Fermat's Last Theorem",
+      "Wilson's theorem",
+      "Euler's theorem"
+    ],
+    "notesParChoix": {
+      "Fermat's Last Theorem": "Concerns the absence of solutions in strictly positive integers to x^n+y^n=z^n for n>2 — a completely different subject.",
+      "Wilson's theorem": "Characterizes the primes via (p-1)!+1, not via a^p-a.",
+      "Euler's theorem": "Generalizes Fermat's little theorem to any modulus via Euler's totient function."
+    },
+    "explication": "Not to be confused with Fermat's Last Theorem (on x^n+y^n=z^n): Fermat's little theorem is a result of modular arithmetic, underlying primality tests and RSA encryption.\n\nSource: https://fr.wikipedia.org/wiki/Petit_théorème_de_Fermat",
+    "astuce": "Modulo p, a^p comes back to a: the loop closes (se FERME, in French) — FERMAT's little theorem."
+  },
+  {
+    "id": "b3e5e9dc-26bf-43fc-8342-6dc78fb4c6f7",
+    "statut": "traduite",
+    "enonce": "Which theorem, proved in 1824 by a Norwegian mathematician who died at just 26, established that there is no general formula “in radicals” for solving polynomial equations of degree 5 or higher?",
+    "reponse": "The Abel–Ruffini theorem",
+    "choix": [
+      "The Abel–Ruffini theorem",
+      "The fundamental theorem of algebra",
+      "Galois's theorem",
+      "Sturm's theorem"
+    ],
+    "notesParChoix": {
+      "The fundamental theorem of algebra": "Only states that every nonconstant polynomial has at least one complex root, without mentioning radicals.",
+      "Galois's theorem": "A more complete form, due to Galois around 1830: it says which equations are solvable by radicals, but it came after the 1824 proof.",
+      "Sturm's theorem": "Concerns counting the real roots of a polynomial in an interval."
+    },
+    "explication": "Stated as early as 1799 by the Italian Paolo Ruffini, the result was proved by Niels Henrik Abel (1802-1829); it ended centuries of searching for a formula like the one for quadratic equations. Évariste Galois would later give the exact criterion for equations solvable by radicals.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_d'Abel_(algèbre)",
+    "astuce": "Abel–RufFINI: it's FINIshed — no formula in radicals beyond degree 4."
+  },
+  {
+    "id": "bc0d3c1f-6678-4f8d-ba7e-ee7391e5ae61",
+    "statut": "traduite",
+    "enonce": "Which theorem, proved in 1909, established that for every integer k there is a number s such that every positive integer is the sum of at most s kth powers?",
+    "reponse": "The Hilbert–Waring theorem",
+    "choix": [
+      "The Hilbert–Waring theorem",
+      "Lagrange's four-square theorem",
+      "The prime number theorem",
+      "Catalan's conjecture"
+    ],
+    "notesParChoix": {
+      "Lagrange's four-square theorem": "This theorem is the special case k=2 with s=4, proved much earlier, in 1770.",
+      "The prime number theorem": "This theorem describes the asymptotic density of the primes, unrelated to kth powers.",
+      "Catalan's conjecture": "This number-theory conjecture, proved in 2002, concerns consecutive perfect powers."
+    },
+    "explication": "David Hilbert proved it in 1909, answering the problem posed by Edward Waring in 1770. The search for the smallest value of s for each k went on long afterward: for fourth powers, the value 19 was established only in 1986.\n\nSource: https://fr.wikipedia.org/wiki/Problème_de_Waring",
+    "astuce": null
+  },
+  {
+    "id": "d80073c2-dd40-43b7-9263-f4cc9ba883f3",
+    "statut": "traduite",
+    "enonce": "What honorary title is often given to Karl Weierstrass, who rigorously formalized (with the epsilon-delta definition) notions until then based on geometric intuition?",
+    "reponse": "The “father of modern analysis”",
+    "choix": [
+      "The “father of modern analysis”",
+      "The “prince of mathematicians”",
+      "The “father of algebra”",
+      "The “last universalist”"
+    ],
+    "notesParChoix": {
+      "The “prince of mathematicians”": "The traditional nickname of another mathematician; it says nothing about the rigor brought to analysis.",
+      "The “father of algebra”": "A title that belongs to others: it wasn't in algebra that Weierstrass imposed his rigor.",
+      "The “last universalist”": "A phrase that salutes the breadth of a body of work, not rigor in analysis; it doesn't refer to Weierstrass."
+    },
+    "explication": "His rigorous definition of continuity (for every positive ε, there exists a positive δ such that...) became the standard taught today, making it possible to prove unambiguously theorems previously accepted on intuition.\n\nSource: https://fr.wikipedia.org/wiki/Karl_Weierstrass",
+    "astuce": null
+  },
+  {
+    "id": "72f9df1f-309b-4fd6-aa73-cc951ba6a00b",
+    "statut": "traduite",
+    "enonce": "Which statement asserts that the number of primes less than x is asymptotically equivalent to x / ln(x) as x tends to infinity?",
+    "reponse": "The prime number theorem",
+    "choix": [
+      "The prime number theorem",
+      "Bertrand's postulate",
+      "Goldbach's conjecture",
+      "The Riemann hypothesis"
+    ],
+    "notesParChoix": {
+      "Bertrand's postulate": "Only guarantees at least one prime between n and 2n, a weaker result.",
+      "Goldbach's conjecture": "Concerns writing even numbers as the sum of two primes; still unproved.",
+      "The Riemann hypothesis": "It is connected to this result, but isn't its statement."
+    },
+    "explication": "Conjectured at the end of the 18th century by Gauss and Legendre, it was proved independently in 1896 by Jacques Hadamard and Charles-Jean de La Vallée Poussin. It quantifies how the primes “thin out” on the way to infinity, without giving their exact positions.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_des_nombres_premiers",
+    "astuce": null
+  },
+  {
+    "id": "3a554705-9bbc-43fc-89ff-6de5aac787bf",
+    "statut": "traduite",
+    "enonce": "Which statement, shown by Gödel (1938) and then Cohen (1963) to be undecidable from the usual axioms, asserts that no set has a cardinality (an infinite “size”) strictly between that of the natural numbers and that of the real numbers?",
+    "reponse": "The continuum hypothesis",
+    "choix": [
+      "The continuum hypothesis",
+      "The Riemann hypothesis",
+      "Russell's paradox",
+      "The Suslin hypothesis"
+    ],
+    "notesParChoix": {
+      "The Riemann hypothesis": "Another great problem of mathematics, but not about the size of infinities.",
+      "Russell's paradox": "Concerns “the set of all sets that are not members of themselves,” a contradiction in naive set theory discovered around 1901, not the size of infinities.",
+      "The Suslin hypothesis": "Concerns a characterization of the real line by its order properties; also independent of ZFC, but a different statement."
+    },
+    "explication": "Gödel showed that the continuum hypothesis could not be disproved from the ZFC axioms, and Cohen, with his forcing method, that it could not be proved from them either: it is therefore independent of these axioms.\n\nSource: https://fr.wikipedia.org/wiki/Hypothèse_du_continu",
+    "astuce": "The “continuum” is the real line: the continuum hypothesis is about the size of that infinity."
+  },
+  {
+    "id": "189b143e-b997-42c0-85e3-bf023237393a",
+    "statut": "traduite",
+    "enonce": "Which unsolved conjecture states that there are infinitely many primes p such that p + 2 is also prime?",
+    "reponse": "The twin prime conjecture",
+    "choix": [
+      "The twin prime conjecture",
+      "Goldbach's conjecture",
+      "Bertrand's postulate",
+      "Legendre's conjecture"
+    ],
+    "notesParChoix": {
+      "Goldbach's conjecture": "Concerns writing even numbers as the sum of two primes — a different subject.",
+      "Bertrand's postulate": "Guarantees a prime between n and 2n, a result already proved.",
+      "Legendre's conjecture": "Concerns the existence of a prime between two consecutive squares."
+    },
+    "explication": "In 2013, Zhang Yitang made a major breakthrough by proving that there are infinitely many pairs of consecutive primes whose gap is less than 70 million — later collaborative work (Polymath) brought this bound down to 246 in 2014, and 2026 preprints have lowered it further, but the gap of 2 targeted by the conjecture remains out of reach.\n\nSource: https://fr.wikipedia.org/wiki/Nombres_premiers_jumeaux",
+    "astuce": "TWIN primes come in pairs, two apart, like 11 and 13 or 17 and 19."
+  },
+  {
+    "id": "d93df90e-bc8d-468e-8986-0774fea2f47d",
+    "statut": "traduite",
+    "enonce": "Which famous 1742 conjecture, still unproved to this day despite its apparent simplicity, states that every even number greater than 2 is the sum of two primes?",
+    "reponse": "Goldbach's conjecture",
+    "choix": [
+      "Goldbach's conjecture",
+      "The Collatz conjecture",
+      "The Riemann hypothesis",
+      "The Poincaré conjecture"
+    ],
+    "notesParChoix": null,
+    "explication": "Verified by computer for every even number up to 4 × 10¹⁸, or four quintillion, it remains one of the oldest unsolved problems in mathematics.\n\nSource: https://fr.wikipedia.org/wiki/Conjecture_de_Goldbach",
+    "astuce": null
+  },
+  {
+    "id": "53d8febd-3053-45a2-ae6c-9fca609e3c2d",
+    "statut": "traduite",
+    "enonce": "Which mathematical discipline studies the collection, analysis and interpretation of numerical data?",
+    "reponse": "Statistics",
+    "choix": [
+      "Statistics",
+      "Algebra",
+      "Topology",
+      "Combinatorics"
+    ],
+    "notesParChoix": {
+      "Algebra": "It studies operations, equations and algebraic structures, not data collection.",
+      "Topology": "It studies the properties of shapes preserved under continuous deformation, like a mug and a torus: nothing to do with numerical data.",
+      "Combinatorics": "It counts and classifies arrangements of finite objects; useful to probability, it doesn't collect data."
+    },
+    "explication": "It is distinct from probability theory, which models chance theoretically, although the two disciplines are closely linked in practice.\n\nSource: https://fr.wikipedia.org/wiki/Statistique",
+    "astuce": "STATistics comes from German Statistik, knowledge for the STATEsman, who counts people and wealth."
+  },
+  {
+    "id": "33ce1d10-fb7a-494d-bcfe-34a6cbb0914c",
+    "statut": "traduite",
+    "enonce": "Which mathematical discipline studies shapes, sizes, relative positions and the properties of space?",
+    "reponse": "Geometry",
+    "choix": [
+      "Geometry",
+      "Arithmetic",
+      "Analysis",
+      "Logic"
+    ],
+    "notesParChoix": null,
+    "explication": "Its name comes from the Greek “geo” (earth) and “metron” (measure), reflecting its practical origins in land surveying in ancient Egypt. According to Herodotus, it was born there to remeasure the fields that the Nile had eaten away.\n\nSource: https://fr.wikipedia.org/wiki/G%C3%A9om%C3%A9trie",
+    "astuce": null
+  },
+  {
+    "id": "4357cbbf-4f47-4b68-aaa9-5fabcf8a9996",
+    "statut": "traduite",
+    "enonce": "What is the smallest pair of amicable numbers — two distinct numbers, each equal to the sum of the other's proper divisors — already cited in antiquity as known to the Pythagoreans?",
+    "reponse": "220 and 284",
+    "choix": [
+      "220 and 284",
+      "6 and 28",
+      "1,184 and 1,210",
+      "220 and 496"
+    ],
+    "notesParChoix": {
+      "6 and 28": "Each equals the sum of its own proper divisors: these are perfect numbers, not an amicable pair.",
+      "1,184 and 1,210": "Is indeed a pair of amicable numbers, but not the smallest known.",
+      "220 and 496": "496 is a perfect number, not 220's amicable partner."
+    },
+    "explication": "The proper divisors of 220 (1+2+4+5+10+11+20+22+44+55+110) add up to 284, and conversely the proper divisors of 284 add up to 220. Pythagoras is said to have defined a friend as “another I,” like 220 and 284.\n\nSource: https://fr.wikipedia.org/wiki/Nombres_amicaux",
+    "astuce": null
+  },
+  {
+    "id": "9c10fba4-bde4-4bf4-98b9-bed74c95d031",
+    "statut": "traduite",
+    "enonce": "What is the sum of the angles of a triangle, in degrees?",
+    "reponse": "180°",
+    "choix": [
+      "180°",
+      "360°",
+      "90°",
+      "270°"
+    ],
+    "notesParChoix": {
+      "360°": "That's the sum of the angles of a quadrilateral, not a triangle.",
+      "90°": "The measure of a single right angle, the one in a right triangle, not the sum of all three.",
+      "270°": "Three right angles: impossible in a plane triangle, possible on a sphere (a trirectangular triangle)."
+    },
+    "explication": "This property holds only in classical Euclidean geometry (on a flat plane) — on a curved surface like a sphere, the sum can exceed 180 degrees.\n\nSource: https://fr.wikipedia.org/wiki/Triangle",
+    "astuce": "Placed side by side, a triangle's three angles form a straight line: a straight angle, 180°."
+  },
+  {
+    "id": "edc7f72e-0a9a-4569-a9d2-b82621e90667",
+    "statut": "traduite",
+    "enonce": "What is the sum of the interior angles of any quadrilateral, such as a square or a rectangle?",
+    "reponse": "360°",
+    "choix": [
+      "360°",
+      "180°",
+      "270°",
+      "540°"
+    ],
+    "notesParChoix": null,
+    "explication": "This sum can be found by splitting any quadrilateral into two triangles, whose angles each total 180°.\n\nSource: https://fr.wikipedia.org/wiki/Quadrilat%C3%A8re",
+    "astuce": "Cut off a quadrilateral's four corners and put them together: they make a full turn, 360°."
+  },
+  {
+    "id": "ebd6d890-e684-40c3-99bd-2e361a854d3a",
+    "statut": "traduite",
+    "enonce": "What is the approximate value of the mathematical constant e, the base of natural logarithms and fundamental to exponential growth?",
+    "reponse": "About 2.718",
+    "choix": [
+      "About 2.718",
+      "About 3.14",
+      "About 1.618",
+      "About 1.414"
+    ],
+    "notesParChoix": null,
+    "explication": "This constant, discovered in connection with compound interest calculations, appears in countless areas of mathematics, physics and finance.\n\nSource: https://fr.wikipedia.org/wiki/E_(nombre)",
+    "astuce": "Remember 2.7, then 1828 twice: e = 2.718281828…"
+  },
+  {
+    "id": "1c77e98c-48d9-4ced-9856-b79940c22664",
+    "statut": "traduite",
+    "enonce": "What is the approximate value of the number pi (π)?",
+    "reponse": "3.14",
+    "choix": [
+      "3.14",
+      "2.71",
+      "1.62",
+      "3.41"
+    ],
+    "notesParChoix": null,
+    "explication": "Pi is an irrational number: its decimal digits never end and never fall into a repeating cycle — 314 trillion of them have been known since a computation run in 2025 on a single server, far more than any practical application needs.\n\nSource: https://fr.wikipedia.org/wiki/Pi",
+    "astuce": "π ≈ 3.14: Pi Day is March 14, or 3/14. The 3.41 trap would fall on March 41, which doesn't exist."
+  },
+  {
+    "id": "6d9ecc5c-ed4d-4f29-a1d3-c035286f5ffe",
+    "statut": "traduite",
+    "enonce": "By mathematical convention, what is the value of 0 factorial (0!)?",
+    "reponse": "1",
+    "choix": [
+      "1",
+      "0",
+      "Undefined",
+      "Infinity"
+    ],
+    "notesParChoix": {
+      "0": "The zero trap: 0! multiplies no numbers at all; it's an empty product, and an empty product equals 1.",
+      "Undefined": "Unlike 0/0, 0! is well defined: convention gives it the value 1.",
+      "Infinity": "Nothing tends to infinity here: 0! is a finite number, equal to 1."
+    },
+    "explication": "This convention, which may seem counterintuitive, keeps many combinatorial formulas consistent, notably those using binomial coefficients.\n\nSource: https://fr.wikipedia.org/wiki/Factorielle",
+    "astuce": "Walk down the staircase by dividing: 3! ÷ 3 = 2!, 2! ÷ 2 = 1!, then 1! ÷ 1 = 0! = 1."
+  },
+  {
+    "id": "5d8b1ae5-8370-4f6b-b95b-32681550c2e6",
+    "statut": "traduite",
+    "enonce": "Which daughter of the poet Lord Byron is considered the first programmer in history?",
+    "reponse": "Ada Lovelace",
+    "choix": [
+      "Ada Lovelace",
+      "Grace Hopper",
+      "Katherine Johnson",
+      "Hedy Lamarr"
+    ],
+    "notesParChoix": {
+      "Grace Hopper": "20th-century American computer scientist: first compiler in 1951, the COBOL language in 1959, a century after Ada Lovelace.",
+      "Katherine Johnson": "20th-century American NASA mathematician: she calculated the trajectories of the Mercury program flights.",
+      "Hedy Lamarr": "Austrian-born American actress and inventor: she co-invented a frequency-hopping transmission technique, not a program."
+    },
+    "explication": "In her 1843 notes on Charles Babbage's Analytical Engine, which was never completed, she described an algorithm for computing Bernoulli numbers: it is considered the first published computer program, a century before the first computers.\n\nSource: https://fr.wikipedia.org/wiki/Ada_Lovelace",
+    "astuce": "The father wrote verse, the daughter programs: the Ada language is named after Ada Lovelace."
+  },
+  {
+    "id": "7db7146e-10a4-4f1d-b21f-dcc26b697b5e",
+    "statut": "traduite",
+    "enonce": "Which function, presented in 1872, shocked the mathematical community of the time by being continuous at every point yet differentiable at none?",
+    "reponse": "The Weierstrass function",
+    "choix": [
+      "The Weierstrass function",
+      "The Dirichlet function",
+      "The Cantor function",
+      "The Peano curve"
+    ],
+    "notesParChoix": {
+      "The Dirichlet function": "Equals 1 on the rationals and 0 on the irrationals; it is continuous nowhere, not everywhere.",
+      "The Cantor function": "Continuous everywhere, but with zero derivative almost everywhere: it is differentiable almost everywhere, the opposite of what's asked.",
+      "The Peano curve": "It too is continuous and nowhere differentiable, but it's a curve that fills an entire square, described by Peano in 1890, eighteen years later."
+    },
+    "explication": "Defined as an infinite sum of trigonometric functions, this function contradicted the prevailing intuition that a continuous function had to be differentiable at least in places.\n\nSource: https://fr.wikipedia.org/wiki/Fonction_de_Weierstrass",
+    "astuce": "WeierSTRASS, like a Straße (a street) that zigzags at every scale: nowhere a tangent."
+  },
+  {
+    "id": "ce22dc29-375d-46a4-a211-130a763e7c76",
+    "statut": "traduite",
+    "enonce": "Which formula gives the asymptotic equivalent n! ∼ √(2πn) × (n/e)^n to approximate the factorial of large integers?",
+    "reponse": "Stirling's formula",
+    "choix": [
+      "Stirling's formula",
+      "Heron's formula",
+      "Brahmagupta's formula",
+      "Euler's identity"
+    ],
+    "notesParChoix": {
+      "Heron's formula": "A geometry formula, unrelated to the factorial.",
+      "Brahmagupta's formula": "Also a geometry formula, unrelated to the factorial.",
+      "Euler's identity": "A famous equation linking constants, unrelated to the factorial."
+    },
+    "explication": "Abraham de Moivre had established the formula up to a constant; James Stirling determined that this constant was exactly √(2π).\n\nSource: https://fr.wikipedia.org/wiki/Formule_de_Stirling",
+    "astuce": null
+  },
+  {
+    "id": "5b02d60c-6ded-48fe-8127-8e6f01fae557",
+    "statut": "traduite",
+    "enonce": "Which formula gives the area of a disk of radius r?",
+    "reponse": "πr²",
+    "choix": [
+      "πr²",
+      "2πr",
+      "πr",
+      "4πr²"
+    ],
+    "notesParChoix": {
+      "2πr": "That's the circumference of the circle, a length: without a square, the formula can't give an area.",
+      "πr": "Half the circumference of the circle: still a length, not an area.",
+      "4πr²": "That's the surface area of a sphere of radius r, four times that of a disk of the same radius."
+    },
+    "explication": "This formula, known since antiquity, is distinct from the one for the circumference of a circle (2πr), a frequent mix-up among students.\n\nSource: https://fr.wikipedia.org/wiki/Disque_(g%C3%A9om%C3%A9trie)",
+    "astuce": "An area is measured in m²: it needs an r², hence πr² for the disk."
+  },
+  {
+    "id": "e4d148c6-393f-4480-8bf8-f1dd4d2f6467",
+    "statut": "traduite",
+    "enonce": "Which formula gives the area of a quadrilateral inscribed in a circle from its four sides?",
+    "reponse": "Brahmagupta's formula",
+    "choix": [
+      "Brahmagupta's formula",
+      "Heron's formula",
+      "Ptolemy's theorem",
+      "Viviani's theorem"
+    ],
+    "notesParChoix": {
+      "Heron's formula": "It doesn't give the area of a quadrilateral.",
+      "Ptolemy's theorem": "Relates diagonals and sides; doesn't directly give the area.",
+      "Viviani's theorem": "It doesn't give the area of a quadrilateral."
+    },
+    "explication": "With s the semiperimeter and a, b, c, d the sides, the area is √((s−a)(s−b)(s−c)(s−d)); it is a special case of Bretschneider's formula, which also holds for a quadrilateral that cannot be inscribed in a circle.\n\nSource: https://fr.wikipedia.org/wiki/Formule_de_Brahmagupta",
+    "astuce": "Four sides, like the four faces of BRAHMA: BRAHMAgupta's formula."
+  },
+  {
+    "id": "8b0a68f1-4a19-4a52-9093-d586e368481e",
+    "statut": "traduite",
+    "enonce": "Which formula, known since antiquity, gives the area of a triangle from the lengths of its three sides alone, without knowing its height?",
+    "reponse": "Heron's formula",
+    "choix": [
+      "Heron's formula",
+      "Ptolemy's theorem",
+      "Brahmagupta's formula",
+      "Stewart's theorem"
+    ],
+    "notesParChoix": {
+      "Ptolemy's theorem": "Relates the diagonals and sides of a cyclic quadrilateral, not the area of a triangle.",
+      "Brahmagupta's formula": "Generalizes Heron to the area of a cyclic quadrilateral with four sides.",
+      "Stewart's theorem": "Relates the length of a cevian to the lengths of a triangle's sides."
+    },
+    "explication": "Heron of Alexandria proved it in the 1st century in his Metrica, but Archimedes already knew it. It uses the triangle's semiperimeter, and Brahmagupta's formula generalizes it to cyclic quadrilaterals.\n\nSource: https://fr.wikipedia.org/wiki/Formule_de_Héron",
+    "astuce": null
+  },
+  {
+    "id": "14e27ce4-75db-4ea6-8d8a-8dd4d568063f",
+    "statut": "traduite",
+    "enonce": "Which law states that, for a real quadratic form, the number of positive squares and the number of negative squares obtained by Gaussian reduction are invariant, regardless of the orthogonal basis chosen?",
+    "reponse": "Sylvester's law of inertia",
+    "choix": [
+      "Sylvester's law of inertia",
+      "The Cayley–Hamilton theorem",
+      "Lagrange's theorem",
+      "The spectral theorem"
+    ],
+    "notesParChoix": {
+      "The Cayley–Hamilton theorem": "This theorem states that every square matrix is annihilated by its own characteristic polynomial.",
+      "Lagrange's theorem": "This group-theory theorem states that the order of a subgroup divides the order of the finite group.",
+      "The spectral theorem": "This theorem guarantees that real symmetric matrices are diagonalizable in an orthonormal basis."
+    },
+    "explication": "This pair of invariant integers (p, q), called the signature of the quadratic form, means that two real forms are equivalent if and only if they have the same signature.\n\nSource: https://fr.wikipedia.org/wiki/Loi_d'inertie_de_Sylvester",
+    "astuce": "Sylvester's law of INERTIA: change the basis, and the numbers of + and – squares don't budge."
+  },
+  {
+    "id": "420ffed3-cec7-4a3b-94a2-139092445d1b",
+    "statut": "traduite",
+    "enonce": "Which mathematician translated and commented on Newton's Principia, helping spread it in France?",
+    "reponse": "Émilie du Châtelet",
+    "choix": [
+      "Émilie du Châtelet",
+      "Sophie Germain",
+      "Maria Gaetana Agnesi",
+      "Hypatia"
+    ],
+    "notesParChoix": {
+      "Sophie Germain": "French mathematician (1776-1831), known for her work on vibrating surfaces and on Fermat's Last Theorem; she didn't translate Newton.",
+      "Maria Gaetana Agnesi": "Italian mathematician (1718-1799), author of a treatise on analysis, the Instituzioni analitiche (1748); a curve bears her name, the “witch of Agnesi.”",
+      "Hypatia": "Greek philosopher and mathematician from Alexandria, murdered in 415: more than twelve centuries before the Principia (1687)."
+    },
+    "explication": "A French mathematician and physicist of the Enlightenment (1706-1749), Émilie du Châtelet produced the French translation of Newton's Principia that is still authoritative; she added an algebraic commentary, reviewed by Clairaut, which Voltaire, long her companion, judged “above the translation.” She was still working on it the night she gave birth, in 1749.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89milie_du_Ch%C3%A2telet",
+    "astuce": null
+  },
+  {
+    "id": "70c99499-94f3-45f6-ba9d-cfd8b1919c52",
+    "statut": "traduite",
+    "enonce": "Which American mathematician, whose story inspired the film Hidden Figures, calculated the trajectories of NASA's first space missions?",
+    "reponse": "Katherine Johnson",
+    "choix": [
+      "Katherine Johnson",
+      "Ada Lovelace",
+      "Grace Hopper",
+      "Margaret Hamilton"
+    ],
+    "notesParChoix": {
+      "Ada Lovelace": "19th-century Briton, Byron's daughter, considered the first programmer: a century before NASA.",
+      "Grace Hopper": "US Navy computer scientist: first compiler in 1951, the COBOL language in 1959, not NASA's trajectories.",
+      "Margaret Hamilton": "American computer scientist: at MIT she led Apollo's onboard software, not the trajectory calculations for the Mercury flights."
+    },
+    "explication": "Before his 1962 orbital flight, astronaut John Glenn, wary of computers, demanded that she redo the machine's trajectory calculations herself, by hand: without her go-ahead, he wasn't leaving.\n\nSource: https://fr.wikipedia.org/wiki/Katherine_Johnson",
+    "astuce": null
+  },
+  {
+    "id": "d70d75f6-30ec-410f-99dc-2721d2a44cc5",
+    "statut": "traduite",
+    "enonce": "Which mathematician and philosopher of ancient Alexandria, considered the first woman mathematician whose life is well documented by history, was murdered by a fanatical mob in 415?",
+    "reponse": "Hypatia",
+    "choix": [
+      "Hypatia",
+      "Theano of Croton",
+      "Pandrosion",
+      "Mary the Jewess"
+    ],
+    "notesParChoix": {
+      "Theano of Croton": "A mathematician of the Pythagorean school, much earlier and far less documented historically.",
+      "Pandrosion": "A Greek mathematician mentioned by Pappus, whose life is very poorly documented.",
+      "Mary the Jewess": "An alchemist who probably lived in Egypt in the 2nd–3rd centuries, not a mathematician."
+    },
+    "explication": "Daughter of the mathematician Theon of Alexandria, Hypatia taught Neoplatonist philosophy and mathematics; her violent death, amid religious tensions, made her a symbolic figure.\n\nSource: https://fr.wikipedia.org/wiki/Hypatie",
+    "astuce": null
+  },
+  {
+    "id": "d04b484d-2afe-4824-8563-c0e95405b155",
+    "statut": "traduite",
+    "enonce": "Which French mathematician, born in the late 18th century, had to correspond under a male pseudonym to be taken seriously, and made major contributions to number theory and the theory of elasticity?",
+    "reponse": "Sophie Germain",
+    "choix": [
+      "Sophie Germain",
+      "Émilie du Châtelet",
+      "Ada Lovelace",
+      "Sofia Kovalevskaya"
+    ],
+    "notesParChoix": null,
+    "explication": "Unable to enroll at the École Polytechnique, then closed to women, she corresponded with Gauss and Lagrange under the assumed name “Monsieur Le Blanc.”\n\nSource: https://fr.wikipedia.org/wiki/Sophie_Germain",
+    "astuce": null
+  },
+  {
+    "id": "96e53dda-822a-44e3-b1ca-3810faa5a2fb",
+    "statut": "traduite",
+    "enonce": "Which mathematician, whom Einstein called the greatest female mathematical genius since the higher education of women began, revolutionized abstract algebra?",
+    "reponse": "Emmy Noether",
+    "choix": [
+      "Emmy Noether",
+      "Sofia Kovalevskaya",
+      "Maryam Mirzakhani",
+      "Julia Robinson"
+    ],
+    "notesParChoix": null,
+    "explication": "Her theorem, now fundamental in theoretical physics, links a system's symmetries to conservation laws (like that of energy) — she had to teach without pay for years, since women could not officially qualify as university lecturers in Germany at the time.\n\nSource: https://fr.wikipedia.org/wiki/Emmy_Noether",
+    "astuce": null
+  },
+  {
+    "id": "3b6658dd-039d-4019-a8d4-372d4ae69aac",
+    "statut": "traduite",
+    "enonce": "Which mathematician, appointed professor in Sweden, was one of the very first women to hold a university chair in Europe?",
+    "reponse": "Sofia Kovalevskaya",
+    "choix": [
+      "Sofia Kovalevskaya",
+      "Émilie du Châtelet",
+      "Ada Lovelace",
+      "Emmy Noether"
+    ],
+    "notesParChoix": {
+      "Émilie du Châtelet": "French mathematician and physicist of the Enlightenment (1706-1749), translator of Newton's “Principia,” who died more than a century before the Stockholm chair.",
+      "Ada Lovelace": "British computing pioneer (1815-1852), author of the first published program, for Babbage's Analytical Engine; she died long before the Stockholm chair.",
+      "Emmy Noether": "German algebraist (1882-1935): at Göttingen, she first had to teach under Hilbert's name, the faculty refusing to appoint a woman professor, and then went into exile in the United States in 1933."
+    },
+    "explication": "Appointed full professor in Stockholm in 1889, she was the first woman to hold a chair at a European university since the Italians Laura Bassi and Maria Gaetana Agnesi, in the 18th century. She had to enter a sham marriage to be able to leave Russia and study abroad, since women weren't admitted to university there — her work in analysis and mechanics remains a reference.\n\nSource: https://fr.wikipedia.org/wiki/Sofia_Kovalevskaïa",
+    "astuce": null
+  }
+]

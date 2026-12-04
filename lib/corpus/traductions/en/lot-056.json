@@ -1,0 +1,892 @@
+[
+  {
+    "id": "decf31ec-216f-4355-a748-3118d5359721",
+    "statut": "traduite",
+    "enonce": "In cognitive psychology, what is the term for an expert reader's recognition of a written word without conscious effort?",
+    "reponse": "Automaticity",
+    "choix": [
+      "Automaticity",
+      "Metacognition",
+      "Joint attention",
+      "Phonological awareness"
+    ],
+    "notesParChoix": null,
+    "explication": "With practice, decoding becomes automatic: familiar words are no longer deciphered but recognized at once, which frees up attention and working memory for the meaning of sentences.\n\nSource: https://fr.wikipedia.org/wiki/Apprentissage_de_la_lecture",
+    "astuce": null
+  },
+  {
+    "id": "d7b1f7fb-d197-458a-8105-5d7112da155a",
+    "statut": "traduite",
+    "enonce": "In social psychology, what is the name for the tendency to put in less effort in a group than alone, which agricultural engineer Maximilien Ringelmann was already measuring in the late 19th century by having men pull alone, then together?",
+    "reponse": "Social loafing",
+    "choix": [
+      "Social loafing",
+      "Social facilitation",
+      "Groupthink",
+      "Group polarization"
+    ],
+    "notesParChoix": {
+      "Social facilitation": "It works the other way: a gain, not a drop.",
+      "Groupthink": "It concerns how a group makes decisions, not the effort each member puts in.",
+      "Group polarization": "It bears on the group's decisions, not on its members' effort."
+    },
+    "explication": "Ringelmann first put this drop down to a lack of coordination; the term “social loafing,” which sees it as a loss of motivation, was only proposed in 1979, by Bibb Latané.\n\nSource: https://fr.wikipedia.org/wiki/Paresse_sociale",
+    "astuce": "Many hands make light work — a little too light: that's social LOAFING."
+  },
+  {
+    "id": "948aa858-4d17-4a7e-bfab-ce1a2f12874a",
+    "statut": "traduite",
+    "enonce": "Judging how frequent or likely an event is by how easily examples come to mind describes which cognitive bias?",
+    "reponse": "The availability heuristic",
+    "choix": [
+      "The availability heuristic",
+      "Anchoring bias",
+      "The representativeness heuristic",
+      "Survivorship bias"
+    ],
+    "notesParChoix": {
+      "Anchoring bias": "Relying on the first value or piece of information received (the anchor) to make an estimate, even when it's irrelevant.",
+      "The representativeness heuristic": "Judging a probability by resemblance to a typical case, while forgetting the actual frequencies.",
+      "Survivorship bias": "Looking only at the cases that succeeded (the “survivors”) while forgetting all those that failed."
+    },
+    "explication": "For example, people overestimate the risk of a plane crash after seeing one on the news, because the example is mentally very accessible, not because the probability has changed.\n\nSource: https://fr.wikipedia.org/wiki/Heuristique_de_disponibilité",
+    "astuce": "What's readily AVAILABLE in memory seems frequent: it all comes down to AVAILABILITY."
+  },
+  {
+    "id": "2d319df4-2400-47f9-8629-e758494e5041",
+    "statut": "traduite",
+    "enonce": "Robert Sternberg's triarchic theory of intelligence, proposed in the mid-1980s, distinguishes analytical and creative intelligence from a third type of intelligence: which one?",
+    "reponse": "Practical intelligence",
+    "choix": [
+      "Practical intelligence",
+      "Emotional intelligence",
+      "Social intelligence",
+      "Fluid intelligence"
+    ],
+    "notesParChoix": {
+      "Emotional intelligence": "A notion popularized by Daniel Goleman; it isn't one of Sternberg's three components.",
+      "Social intelligence": "Defined by Edward Thorndike in 1920 as the ability to understand others and to act wisely toward them; it isn't Sternberg's third component.",
+      "Fluid intelligence": "A notion of Raymond Cattell's (1943), which he contrasts with crystallized intelligence."
+    },
+    "explication": "Practical, or contextual, intelligence makes it possible to adapt to one's environment, or to change it: a resourcefulness that IQ tests, centered on analytical intelligence, don't measure.\n\nSource: https://fr.wikipedia.org/wiki/Théorie_triarchique_de_l'intelligence",
+    "astuce": null
+  },
+  {
+    "id": "14deb24e-83cb-4aec-ba73-9521199c1aa1",
+    "statut": "traduite",
+    "enonce": "When a positive overall impression of someone (looks, likability...) favorably colors the judgment of unrelated qualities (competence, honesty), it is called:",
+    "reponse": "The halo effect",
+    "choix": [
+      "The halo effect",
+      "Anchoring bias",
+      "Confirmation bias",
+      "The mere-exposure effect"
+    ],
+    "notesParChoix": null,
+    "explication": "The halo effect explains, for example, why people judged physically attractive are statistically perceived as more competent, even though their appearance gives no basis for judging that.\n\nSource: https://fr.wikipedia.org/wiki/Effet_de_halo",
+    "astuce": "A HALO is a saint's ring of light: one quality lights up the whole person."
+  },
+  {
+    "id": "fa518fec-3106-4732-98e1-b14aab215785",
+    "statut": "traduite",
+    "enonce": "The fact that two phenomena change together (are correlated) does not prove:",
+    "reponse": "That one of them is the cause of the other",
+    "choix": [
+      "That one of them is the cause of the other",
+      "That they're measured over the same period",
+      "That they vary in the same or opposite direction",
+      "That a statistical relationship exists between them"
+    ],
+    "notesParChoix": null,
+    "explication": "A correlation can come from causation, reverse causation, a third common cause, or mere chance — on its own, it is never enough to prove a cause-and-effect link.\n\nSource: https://fr.wikipedia.org/wiki/Corrélation_n'implique_pas_causalité",
+    "astuce": "Stork effect: nests and births go together, yet neither causes the other — no stork brings babies."
+  },
+  {
+    "id": "f1deef01-3129-4baf-93b3-36af9cdb7062",
+    "statut": "traduite",
+    "enonce": "The statistical phenomenon whereby an extreme measurement tends to be followed by a less extreme one, for no particular reason, is called:",
+    "reponse": "Regression to the mean",
+    "choix": [
+      "Regression to the mean",
+      "Simpson's paradox",
+      "The law of small numbers",
+      "Selection bias"
+    ],
+    "notesParChoix": null,
+    "explication": "A student who got an exceptionally high grade statistically has a good chance of getting a more “normal” grade next — not from working less, but because the initial extreme owed a lot to luck.\n\nSource: https://fr.wikipedia.org/wiki/Régression_vers_la_moyenne",
+    "astuce": "Galton, 1886: children of very tall parents are less tall; they REGRESS toward the mean."
+  },
+  {
+    "id": "9dc1bad7-4a13-4b45-987d-6210217a7124",
+    "statut": "traduite",
+    "enonce": "What does the Dunning–Kruger effect describe?",
+    "reponse": "The least competent tend to overestimate their competence",
+    "choix": [
+      "The least competent tend to overestimate their competence",
+      "The most competent overrate themselves more than novices",
+      "Self-confidence always grows with actual experience",
+      "Novices ask for more help than experts do"
+    ],
+    "notesParChoix": {
+      "The most competent overrate themselves more than novices": "It's the reverse: in the 1999 study, the most competent people tended rather to underestimate themselves.",
+      "Self-confidence always grows with actual experience": "Precisely not: the least competent people are often the most confident.",
+      "Novices ask for more help than experts do": "Unrelated: the effect concerns how people judge their own level."
+    },
+    "explication": "Lacking competence in a field also deprives a person of the tools needed to correctly assess their own incompetence in that field.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Dunning-Kruger",
+    "astuce": null
+  },
+  {
+    "id": "80a3b347-bc7f-497f-bc3c-0756a678141c",
+    "statut": "traduite",
+    "enonce": "What does the von Restorff effect, often invoked in UX design, predict?",
+    "reponse": "A visually odd one out in a set is remembered better",
+    "choix": [
+      "A visually odd one out in a set is remembered better",
+      "The middle of a list is always remembered best",
+      "The more choices, the faster the decision",
+      "Elements close together are perceived as separate"
+    ],
+    "notesParChoix": {
+      "The middle of a list is always remembered best": "It's the reverse: according to the serial position effect, the beginning and end of a list are remembered better than its middle.",
+      "The more choices, the faster the decision": "Hick's law says the opposite: decision time grows with the number of choices.",
+      "Elements close together are perceived as separate": "The Gestalt law of proximity says the opposite: nearby elements are grouped together."
+    },
+    "explication": "Described in 1933 by Hedwig von Restorff, this “isolation effect” is why the call-to-action (CTA) button is set visually apart from the other buttons of an interface.\n\nSource: https://fr.wikipedia.org/wiki/Effet_von_Restorff",
+    "astuce": "Von RESTorff: what stands out from the REST stays in memory."
+  },
+  {
+    "id": "67d90efb-4e78-46f2-9bcb-c05626217b35",
+    "statut": "traduite",
+    "enonce": "What do the three letters of Paul and Margret Baltes's SOC model of successful aging stand for?",
+    "reponse": "Selection, Optimization, Compensation",
+    "choix": [
+      "Selection, Optimization, Compensation",
+      "Stability, Observation, Control",
+      "Stimulation, Organization, Cultivation",
+      "Strategy, Objective, Capacity"
+    ],
+    "notesParChoix": {
+      "Stability, Observation, Control": "Decoy with the right initials: the model mentions neither stability nor control.",
+      "Stimulation, Organization, Cultivation": "Decoy with the right initials: the model's C is compensating for losses, not cultivating growth.",
+      "Strategy, Objective, Capacity": "Decoy with the right initials: the S is selecting one's priorities, not a strategy."
+    },
+    "explication": "This model describes how people keep adapting in old age despite shrinking resources: they choose their priorities, focus their strengths on them, and compensate by other means for what declines.\n\nSource: https://en.wikipedia.org/wiki/Paul_Baltes",
+    "astuce": null
+  },
+  {
+    "id": "288f1bf5-6407-4551-ab9d-a06e87c8570a",
+    "statut": "traduite",
+    "enonce": "What does Hick's law, widely used in UX design, state?",
+    "reponse": "Decision time increases with the number of choices offered",
+    "choix": [
+      "Decision time increases with the number of choices offered",
+      "Nearby objects are perceived as a single group",
+      "The first and last items of a list are remembered best",
+      "Cognitive load decreases with repetition"
+    ],
+    "notesParChoix": {
+      "Nearby objects are perceived as a single group": "That's the law of proximity, one of the Gestalt laws (Gestalt psychology).",
+      "The first and last items of a list are remembered best": "Those are the primacy and recency effects: they concern memory, not decision time.",
+      "Cognitive load decreases with repetition": "That describes the effect of practice, which automates a task; Hick's law concerns the number of choices."
+    },
+    "explication": "The Hick–Hyman law, formulated by British psychologist William Edmund Hick (1952) and American Ray Hyman (1953), states that decision time grows with the logarithm of the number of choices: doubling the options lengthens that time without doubling it. In UX design, it's invoked to slim down menus.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Hick",
+    "astuce": "Hick's law: every extra option adds another HICcup of hesitation."
+  },
+  {
+    "id": "0aa07e51-bd0e-4d61-8627-95ffcc6fae85",
+    "statut": "traduite",
+    "enonce": "Which cognitive bias is the tendency to seek out and remember mainly information that supports one's preexisting beliefs?",
+    "reponse": "Confirmation bias",
+    "choix": [
+      "Confirmation bias",
+      "The halo effect",
+      "Anchoring bias",
+      "The Barnum effect"
+    ],
+    "notesParChoix": null,
+    "explication": "This bias, widely studied in cognitive psychology, partly explains why it is so hard to change someone's mind with facts that contradict their established opinions.\n\nSource: https://fr.wikipedia.org/wiki/Biais_de_confirmation",
+    "astuce": null
+  },
+  {
+    "id": "d1cbf21f-1ee8-455b-999e-100649c49dee",
+    "statut": "traduite",
+    "enonce": "Which cognitive bias makes a statement heard several times end up seeming more credible, whether it's accurate or not?",
+    "reponse": "The illusory truth effect",
+    "choix": [
+      "The illusory truth effect",
+      "The mere-exposure effect",
+      "The contrast effect",
+      "Anchoring bias"
+    ],
+    "notesParChoix": {
+      "The mere-exposure effect": "It says nothing about the truth attributed to a statement.",
+      "The contrast effect": "Nothing to do with repeating a statement.",
+      "Anchoring bias": "Nothing to do with repeating a statement."
+    },
+    "explication": "Repetition makes a statement easier to process, and that ease passes for a sign of truth: the effect works even on people who know the right answer.\n\nSource: https://fr.wikipedia.org/wiki/Effet_de_v%C3%A9rit%C3%A9_illusoire",
+    "astuce": null
+  },
+  {
+    "id": "a4bf0be3-c95a-4046-8d8e-a0747def2ee2",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : la note de Wilder Penfield dit que Hebb l'a rejoint à l'Institut neurologique de Montréal en 1936 ; c'est d'ordinaire 1937 (thèse à Harvard en 1936, puis une année auprès de Lashley) — à vérifier.",
+    "enonce": "Which researcher set out in 1949, in The Organization of Behavior, the principle of synaptic plasticity whereby neurons activated simultaneously and repeatedly see their connection strengthen?",
+    "reponse": "Donald Hebb",
+    "choix": [
+      "Donald Hebb",
+      "Karl Lashley",
+      "Roger Sperry",
+      "Wilder Penfield"
+    ],
+    "notesParChoix": {
+      "Karl Lashley": "American psychologist, Hebb's doctoral advisor at Harvard, known for his work on the engram.",
+      "Roger Sperry": "American neuropsychologist, 1981 Nobel Prize for his work on the two cerebral hemispheres.",
+      "Wilder Penfield": "US-born Canadian neurosurgeon, with whom Hebb worked in 1936 at the Montreal Neurological Institute."
+    },
+    "explication": "In it, Donald Hebb describes the “Hebbian synapse,” later summed up by the phrase “cells that fire together, wire together.” More than twenty years later, the discovery of long-term potentiation provided a biological counterpart, central to theories of memory.\n\nSource: https://fr.wikipedia.org/wiki/Donald_Hebb",
+    "astuce": "In HeBB, the two Bs stick together like two neurons that fire together and wire together."
+  },
+  {
+    "id": "ecf87aeb-a396-4293-91f3-07646b8cb6ea",
+    "statut": "traduite",
+    "enonce": "Which American researcher, a pioneer of the “life course” approach, published Children of the Great Depression in 1974?",
+    "reponse": "Glen Elder",
+    "choix": [
+      "Glen Elder",
+      "Erik Erikson",
+      "Urie Bronfenbrenner",
+      "Daniel Levinson"
+    ],
+    "notesParChoix": {
+      "Erik Erikson": "American psychoanalyst, but neither this book nor this approach is his.",
+      "Urie Bronfenbrenner": "American psychologist, but this book isn't his.",
+      "Daniel Levinson": "American psychologist who studied adulthood, but this book isn't his."
+    },
+    "explication": "In this book, Glen Elder follows Californian children born in the 1920s into middle age: the time and place in which one grows up shape a whole life, one of the principles of the life course.\n\nSource: https://en.wikipedia.org/wiki/Glen_Elder_(sociologist)",
+    "astuce": "An ELDER following lives into middle age: a name made for a life-course pioneer."
+  },
+  {
+    "id": "496b454d-120f-4ec5-a2f2-6ef2eecd7f3e",
+    "statut": "traduite",
+    "enonce": "What concept did a French psychoanalyst develop in the 1950s to explain psychosis, taking up and broadening an idea of Freud's?",
+    "reponse": "Foreclosure",
+    "choix": [
+      "Foreclosure",
+      "Repression",
+      "Sublimation",
+      "Transference"
+    ],
+    "notesParChoix": {
+      "Repression": "A Freudian concept: ideas incompatible with the ego are pushed back into the unconscious, from which they return. It's the mechanism of neurosis, to which Lacan opposes foreclosure.",
+      "Sublimation": "A Freudian concept: the drive is diverted from its sexual aim toward socially valued activities, such as art or intellectual work.",
+      "Transference": "The redirection onto another person — the analyst, in treatment — of feelings once felt toward the first loved figures, most often the parents."
+    },
+    "explication": "Coined by Jacques Lacan from Freud's Verwerfung (“rejection”), foreclosure is opposed to neurotic repression: a signifier — the Name-of-the-Father — never took effect for the subject, rather than being set aside after the fact.\n\nSource: https://fr.wikipedia.org/wiki/Forclusion_(psychanalyse)",
+    "astuce": "Foreclosure, from Old French forclore, “to shut out”: psychosis shuts out the Name-of-the-Father."
+  },
+  {
+    "id": "1f64d3c5-28b6-472f-99bd-9bddd637d8ef",
+    "statut": "traduite",
+    "enonce": "Which concept, developed by psychologist Leon Festinger, refers to the psychological discomfort felt when a person holds two contradictory beliefs or behaviors?",
+    "reponse": "Cognitive dissonance",
+    "choix": [
+      "Cognitive dissonance",
+      "Confirmation bias",
+      "The halo effect",
+      "Psychological reactance"
+    ],
+    "notesParChoix": null,
+    "explication": "To reduce this discomfort, people often change their beliefs rather than their behavior, a mechanism that explains, for example, why a smoker aware of the risks keeps playing down the danger rather than quitting.\n\nSource: https://fr.wikipedia.org/wiki/Dissonance_cognitive",
+    "astuce": "Dissonance, as in music: two beliefs that sound out of tune together."
+  },
+  {
+    "id": "020074a1-5dea-4b80-84b9-0511d7ce943b",
+    "statut": "traduite",
+    "enonce": "Which concept, theorized by psychologist Robert Zajonc, refers to the tendency to like a stimulus more for the sole reason that it has been encountered often, regardless of any reinforcement?",
+    "reponse": "The mere-exposure effect",
+    "choix": [
+      "The mere-exposure effect",
+      "The halo effect",
+      "The Pygmalion effect",
+      "Cognitive dissonance"
+    ],
+    "notesParChoix": {
+      "The halo effect": "A positive or negative overall impression influences the judgment of specific qualities.",
+      "The Pygmalion effect": "Another well-known effect in social psychology, but it doesn't hinge on the mere repetition of a stimulus.",
+      "Cognitive dissonance": "Psychological discomfort arising from holding contradictory beliefs or behaviors."
+    },
+    "explication": "Polish-born American psychologist Robert Zajonc (1923–2008) showed that mere repeated exposure to a stimulus — even without reinforcement — is enough to increase liking for it, a phenomenon he described in 1968 and named the “mere-exposure effect.” It's one of the mainsprings of advertising, which repeats the same slogan: seen often enough, it ends up liked.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Zajonc",
+    "astuce": null
+  },
+  {
+    "id": "255fca9a-8a0e-43e2-8cee-cd4b2dd52178",
+    "statut": "traduite",
+    "enonce": "Which American linguist and theorist developed the theory of generative grammar and the hypothesis of an innate “universal grammar” in humans?",
+    "reponse": "Noam Chomsky",
+    "choix": [
+      "Noam Chomsky",
+      "Leonard Bloomfield",
+      "Zellig Harris",
+      "Edward Sapir"
+    ],
+    "notesParChoix": {
+      "Leonard Bloomfield": "American linguist, father of behaviorist-inspired distributionalism (Language, 1933): his influence waned as Chomsky's generative grammar took hold.",
+      "Zellig Harris": "American linguist, a disciple of Bloomfield and Chomsky's teacher at the University of Pennsylvania: he developed distributional analysis, not universal grammar.",
+      "Edward Sapir": "American linguist and anthropologist behind the Sapir–Whorf hypothesis, according to which language shapes how we perceive the world: a relativism, not an innate universal grammar."
+    },
+    "explication": "With Syntactic Structures (1957), he founded generative grammar; in his view, children are born with a “universal grammar” common to all languages. He also became known as an engaged intellectual, a critic of American foreign policy.\n\nSource: https://fr.wikipedia.org/wiki/Noam_Chomsky",
+    "astuce": null
+  },
+  {
+    "id": "872a0009-8fc2-48f2-a4ec-132b7008e197",
+    "statut": "traduite",
+    "enonce": "Which physician founded psychoanalysis, theorizing the unconscious and repressed drives?",
+    "reponse": "Sigmund Freud",
+    "choix": [
+      "Sigmund Freud",
+      "Carl Gustav Jung",
+      "Alfred Adler",
+      "Jacques Lacan"
+    ],
+    "notesParChoix": {
+      "Carl Gustav Jung": "Swiss psychiatrist, one of Freud's first disciples, from whom he split to found analytical psychology.",
+      "Alfred Adler": "Viennese physician from Freud's circle; he broke with Freud in 1911 and founded individual psychology.",
+      "Jacques Lacan": "French psychiatrist and psychoanalyst born in 1901, who called for a “return to Freud” long after psychoanalysis was born."
+    },
+    "explication": "A neurologist by training, Freud developed psychoanalysis in Vienna in the late 19th century, relying notably on the interpretation of dreams and the method of free association to explore his patients' unconscious.\n\nSource: https://fr.wikipedia.org/wiki/Sigmund_Freud",
+    "astuce": null
+  },
+  {
+    "id": "b22f1c7b-add8-47c0-93c1-eeff19f94440",
+    "statut": "traduite",
+    "enonce": "Which French physician and social psychologist, author of The Crowd: A Study of the Popular Mind (1895), argued that individuals absorbed into a crowd lose their critical sense and become more suggestible, impulsive and susceptible to charismatic leaders?",
+    "reponse": "Gustave Le Bon",
+    "choix": [
+      "Gustave Le Bon",
+      "Gabriel Tarde",
+      "Émile Durkheim",
+      "Serge Moscovici"
+    ],
+    "notesParChoix": {
+      "Gabriel Tarde": "Le Bon's contemporary, author of The Laws of Imitation (1890); he too wrote about crowds (L'Opinion et la Foule, 1901), but not The Crowd.",
+      "Émile Durkheim": "Founder of French sociology, a critic of Le Bon's psychologizing approach to social facts.",
+      "Serge Moscovici": "A 20th-century social psychologist who revived Le Bon's ideas in The Age of the Crowd (1981), without being their original author."
+    },
+    "explication": "Gustave Le Bon (1841–1931) left a lasting mark on 20th-century political thought: in 1926, Mussolini said he had reread The Crowd “I don't know how many times.”\n\nSource: https://fr.wikipedia.org/wiki/Gustave_Le_Bon",
+    "astuce": null
+  },
+  {
+    "id": "062e656e-e6a2-4bf6-a829-e31f23f9526f",
+    "statut": "traduite",
+    "enonce": "Which neurosurgeon, by electrically stimulating the cortex of patients operated on under local anesthesia, mapped the body's sensory and motor areas, depicted as a “homunculus”?",
+    "reponse": "Wilder Penfield",
+    "choix": [
+      "Wilder Penfield",
+      "Paul Broca",
+      "Karl Lashley",
+      "Roger Sperry"
+    ],
+    "notesParChoix": null,
+    "explication": "In the 1930s and 1940s, Wilder Penfield mapped the sensorimotor cortex by electrically stimulating the brains of conscious epileptic patients during surgery, revealing that the cortical representation of the body is proportional to the functional importance of each area, not its actual size (Penfield and Rasmussen, The Cerebral Cortex of Man, 1950).\n\nSource: https://fr.wikipedia.org/wiki/Wilder_Penfield",
+    "astuce": "PENFIELD: a PEN mapping a FIELD — he drew the map of the cortex."
+  },
+  {
+    "id": "82e6cab2-bfb9-43d8-8c86-6b78d96ae665",
+    "statut": "traduite",
+    "enonce": "Which French neurologist, a professor at the Salpêtrière in the 19th century, studied hysteria through hypnosis and trained the young Sigmund Freud during a stay in Paris in 1885–1886?",
+    "reponse": "Jean-Martin Charcot",
+    "choix": [
+      "Jean-Martin Charcot",
+      "Pierre Janet",
+      "Théodule Ribot",
+      "Hippolyte Bernheim"
+    ],
+    "notesParChoix": {
+      "Pierre Janet": "Charcot's disciple, who entrusted him in 1889 — after Freud's stay — with the Salpêtrière's psychology laboratory; he coined the term “subconscious.”",
+      "Théodule Ribot": "Founder of French scientific psychology, Charcot's contemporary but with no direct link to Freud.",
+      "Hippolyte Bernheim": "Leader of the Nancy School, Charcot's rival on hypnosis; Freud visited him in Nancy in 1889, not in Paris."
+    },
+    "explication": "Charcot (1825–1893), who also gave his name to amyotrophic lateral sclerosis, “Charcot's disease,” turned his lessons at the Salpêtrière into veritable public demonstrations of hypnosis. Freud, his student from October 1885 to February 1886, obtained permission to translate some of his works into German.\n\nSource: https://fr.wikipedia.org/wiki/Jean-Martin_Charcot",
+    "astuce": null
+  },
+  {
+    "id": "3a3c6e9b-f280-44d5-9f44-17730175af4d",
+    "statut": "traduite",
+    "enonce": "Which neuropsychologist received the 1981 Nobel Prize in Physiology or Medicine for his work on the “split brain,” showing that the two cerebral hemispheres, once separated, can function independently?",
+    "reponse": "Roger Sperry",
+    "choix": [
+      "Roger Sperry",
+      "Antonio Damasio",
+      "Konrad Lorenz",
+      "Eric Kandel"
+    ],
+    "notesParChoix": {
+      "Antonio Damasio": "Contemporary neuroscientist known for his work on emotion and consciousness, with no Nobel for the split brain.",
+      "Konrad Lorenz": "Austrian ethologist, 1973 Nobel for his work on animal behavior (imprinting), a separate subject.",
+      "Eric Kandel": "Neuroscientist, 2000 Nobel for his work on the molecular basis of memory."
+    },
+    "explication": "Roger Sperry (1913–1994) received the 1981 Nobel Prize in Physiology or Medicine for his experiments on patients whose corpus callosum had been severed, demonstrating that each cerebral hemisphere can process information and respond almost autonomously.\n\nSource: https://fr.wikipedia.org/wiki/Roger_Sperry",
+    "astuce": "“SPlit brain” and “SPerry” start the same way: the split brain leads to Sperry."
+  },
+  {
+    "id": "26a876e2-bb86-41da-89c0-06ea16f69260",
+    "statut": "traduite",
+    "enonce": "Which physiologist and endocrinologist originated the concept of “general adaptation syndrome,” describing in 1936 the body's response to stress in three phases (alarm, resistance, exhaustion)?",
+    "reponse": "Hans Selye",
+    "choix": [
+      "Hans Selye",
+      "Walter Cannon",
+      "Richard Lazarus",
+      "Robert Yerkes"
+    ],
+    "notesParChoix": null,
+    "explication": "Starting from injections of ovarian extracts in rats, Hans Selye found that the most diverse insults (cold, injuries, poisonings) caused the same lesions; in 1936, in the journal Nature, he described this “general adaptation syndrome” in three phases (alarm, resistance, exhaustion), founding modern stress research. The “fight-or-flight” response, for its part, was described by Walter Cannon.\n\nSource: https://fr.wikipedia.org/wiki/Hans_Selye",
+    "astuce": null
+  },
+  {
+    "id": "e91b31ac-0434-493d-af36-33a56dc21c41",
+    "statut": "traduite",
+    "enonce": "Which transit map, drawn by Harry Beck without respecting real distances, became a model of legibility imitated around the world?",
+    "reponse": "The London Underground map",
+    "choix": [
+      "The London Underground map",
+      "The Paris Métro map",
+      "The New York City Subway map",
+      "The Tokyo subway map"
+    ],
+    "notesParChoix": {
+      "The Paris Métro map": "Beck did draw at least two versions of it, but uncommissioned, and they went nowhere."
+    },
+    "explication": "Beck drew it in his spare time, without a commission. Skeptical at first, London Transport trialed it in a small leaflet: the public took to it at once, and its principle is still in use.\n\nSource: https://fr.wikipedia.org/wiki/Plan_du_m%C3%A9tro_de_Londres",
+    "astuce": null
+  },
+  {
+    "id": "244a9de4-99bf-4c0c-b639-dd2768dcf661",
+    "statut": "traduite",
+    "enonce": "Which principle, drawn from experiments on capuchin monkeys, states that a high-probability behavior (like playing) can reinforce a low-probability behavior (like studying)?",
+    "reponse": "The Premack principle",
+    "choix": [
+      "The Premack principle",
+      "The law of effect",
+      "The differential reinforcement principle",
+      "The Yerkes–Dodson law"
+    ],
+    "notesParChoix": {
+      "The law of effect": "Formulated by Thorndike in 1911: a response followed by satisfaction tends to recur; it doesn't make one behavior the reinforcer of another.",
+      "The differential reinforcement principle": "An operant conditioning procedure — reinforcing one response and not another; it doesn't compare the probability of two behaviors.",
+      "The Yerkes–Dodson law": "Published in 1908, it links performance to level of arousal, not to reinforcement."
+    },
+    "explication": "Formulated by psychologist David Premack in the late 1950s, it makes reinforcement a relative notion: an activity can only reinforce another that is less probable than itself. It's also called “Grandma's rule”: finish your vegetables, and you'll get ice cream.\n\nSource: https://en.wikipedia.org/wiki/Premack's_principle",
+    "astuce": null
+  },
+  {
+    "id": "2dc27d3a-a010-4ea6-bec6-59e6b582e10a",
+    "statut": "traduite",
+    "enonce": "Which psychoanalyst theorized the concept of the “transitional object,” such as a security blanket or a stuffed toy, helping a child cope with separation from the mother?",
+    "reponse": "Donald Winnicott",
+    "choix": [
+      "Donald Winnicott",
+      "John Bowlby",
+      "Melanie Klein",
+      "René Spitz"
+    ],
+    "notesParChoix": {
+      "John Bowlby": "Attachment theorist, interested in the emotional bond between child and caregiver, not in a material object.",
+      "Melanie Klein": "Influenced Winnicott but did not theorize the transitional object herself.",
+      "René Spitz": "Studied the effects of emotional deprivation (hospitalism), unrelated to the transitional object."
+    },
+    "explication": "Donald Winnicott (1896–1971), a British pediatrician and psychoanalyst, theorized the transitional object: an object (stuffed toy, piece of cloth) into which the child invests part of the relationship with the mother, easing a gradual move toward independence.\n\nSource: https://fr.wikipedia.org/wiki/Donald_Winnicott",
+    "astuce": "WINNIcott, as in WINNIE-the-Pooh: the teddy bear, the security blanket — his transitional object."
+  },
+  {
+    "id": "c1b587b3-60bd-4759-9312-1b5d907e0394",
+    "statut": "traduite",
+    "enonce": "Which German-American psychoanalyst and sociologist, close to the Frankfurt School, wrote Escape from Freedom (1941), analyzing why some people flee freedom for authoritarian regimes?",
+    "reponse": "Erich Fromm",
+    "choix": [
+      "Erich Fromm",
+      "Herbert Marcuse",
+      "Theodor Adorno",
+      "Wilhelm Reich"
+    ],
+    "notesParChoix": {
+      "Herbert Marcuse": "Member of the Frankfurt School, author of One-Dimensional Man, not Escape from Freedom.",
+      "Theodor Adorno": "Theorist of the “culture industry” with Horkheimer, a different work from Fromm's.",
+      "Wilhelm Reich": "Heterodox Marxist psychoanalyst, theorist of orgone, distinct from Fromm."
+    },
+    "explication": "Fromm had left the Institute for Social Research, the home of the Frankfurt School, in 1939, and became an American citizen in 1940, a year before the book came out in New York.\n\nSource: https://fromm-online.org/en/life/important-dates/",
+    "astuce": "Its original title, Escape FROM Freedom, almost contains its author's name: FROMM."
+  },
+  {
+    "id": "6fb458ec-3a40-4546-9e29-4e35c4b0c499",
+    "statut": "traduite",
+    "enonce": "Which American psychiatrist, breaking with psychoanalysis, founded cognitive therapy by theorizing that biased automatic thoughts sustain depression?",
+    "reponse": "Aaron Beck",
+    "choix": [
+      "Aaron Beck",
+      "Albert Ellis",
+      "Martin Seligman",
+      "Carl Rogers"
+    ],
+    "notesParChoix": {
+      "Albert Ellis": "Founded rational emotive behavior therapy (REBT) a few years before Beck: a distinct cognitive approach.",
+      "Martin Seligman": "Theorist of learned helplessness and founder of positive psychology, not of cognitive therapy.",
+      "Carl Rogers": "Founder of the person-centered, nondirective approach, which doesn't target automatic thoughts."
+    },
+    "explication": "Aaron Beck (1921–2021), an American psychiatrist first trained in psychoanalysis, founded cognitive therapy after observing that depressed patients suffered from biased automatic thoughts, which targeted therapeutic work could change.\n\nSource: https://fr.wikipedia.org/wiki/Aaron_Beck",
+    "astuce": null
+  },
+  {
+    "id": "bbb6bbe0-ee3d-40ef-be92-927868f7dc78",
+    "statut": "traduite",
+    "enonce": "Which Austrian psychiatrist, a survivor of the Nazi concentration camps, founded logotherapy, an approach centered on the search for meaning as the essential driving force of existence?",
+    "reponse": "Viktor Frankl",
+    "choix": [
+      "Viktor Frankl",
+      "Bruno Bettelheim",
+      "Alfred Adler",
+      "Erich Fromm"
+    ],
+    "notesParChoix": {
+      "Bruno Bettelheim": "Austrian psychoanalyst also held in a camp, but known for his work on childhood autism.",
+      "Alfred Adler": "Austrian psychiatrist, founder of individual psychology, who died before World War II.",
+      "Erich Fromm": "German-American humanist psychoanalyst, author of Escape from Freedom."
+    },
+    "explication": "Viktor Frankl (1905–1997), a Viennese psychiatrist, developed logotherapy before the war. Deported in 1942 to Theresienstadt, then to Auschwitz and the Kaufering camp, he was liberated on April 27, 1945, and recounted those years in Man's Search for Meaning.\n\nSource: https://fr.wikipedia.org/wiki/Viktor_Frankl",
+    "astuce": null
+  },
+  {
+    "id": "3d9a88af-e382-4566-8a5f-63a021161ab2",
+    "statut": "traduite",
+    "enonce": "Which psychiatrist and psychoanalyst originated attachment theory, describing the early emotional bond between a child and their primary caregiver?",
+    "reponse": "John Bowlby",
+    "choix": [
+      "John Bowlby",
+      "Mary Ainsworth",
+      "Erik Erikson",
+      "Jean Piaget"
+    ],
+    "notesParChoix": {
+      "Mary Ainsworth": "Developmental psychologist and Bowlby's collaborator: her “Strange Situation” brought the attachment styles to light, but the foundations of the theory are his.",
+      "Erik Erikson": "German-American psychoanalyst, author of an eight-stage theory of psychosocial development.",
+      "Jean Piaget": "Swiss psychologist and epistemologist, theorist of the stages of intellectual development in children."
+    },
+    "explication": "His work drew notably on observing children separated from their parents during World War II.\n\nSource: https://fr.wikipedia.org/wiki/John_Bowlby",
+    "astuce": "Hear BOWL in BOWLby: a child attaches to whoever comforts, not to the bowl that gets filled."
+  },
+  {
+    "id": "cebf5f14-637f-476c-8f0a-bb9f27fad785",
+    "statut": "traduite",
+    "enonce": "Which psychiatrist, a former disciple of Freud until their split, developed the concepts of the collective unconscious and archetypes?",
+    "reponse": "Carl Gustav Jung",
+    "choix": [
+      "Carl Gustav Jung",
+      "Alfred Adler",
+      "Otto Rank",
+      "Sándor Ferenczi"
+    ],
+    "notesParChoix": null,
+    "explication": "Jung broke with Freud notably over the central place given to sexuality in psychoanalytic theory, developing instead the idea of a collective unconscious shared by all humanity, populated by universal symbols.\n\nSource: https://fr.wikipedia.org/wiki/Carl_Gustav_Jung",
+    "astuce": "Archetypes and the collective unconscious: a whole JUNGle of symbols."
+  },
+  {
+    "id": "71d3f405-48ea-4122-9486-99040ba804c9",
+    "statut": "traduite",
+    "enonce": "Which psychiatrist, theorist of the mirror stage, profoundly renewed psychoanalysis by rereading it through structural linguistics?",
+    "reponse": "Jacques Lacan",
+    "choix": [
+      "Jacques Lacan",
+      "Sigmund Freud",
+      "Carl Gustav Jung",
+      "Melanie Klein"
+    ],
+    "notesParChoix": {
+      "Sigmund Freud": "Austrian neurologist, founder of psychoanalysis; Lacan called for a “return to Freud.”",
+      "Carl Gustav Jung": "Swiss psychiatrist, Freud's disciple then dissident, founder of analytical psychology.",
+      "Melanie Klein": "Austrian-British psychoanalyst, a major figure of the British psychoanalytic movement."
+    },
+    "explication": "His famous claim that “the unconscious is structured like a language” left a lasting mark on 20th-century French thought, although his deliberately complex writing style remains notoriously hard to access.\n\nSource: https://fr.wikipedia.org/wiki/Jacques_Lacan",
+    "astuce": "At the MIRROR stage, the infant sees a whole self and thinks “I CAN”: LaCAN."
+  },
+  {
+    "id": "b97ed4e7-1c17-437c-a49b-991f97fd41a2",
+    "statut": "traduite",
+    "enonce": "Which psychologist created the mirror self-recognition test in 1970, on chimpanzees, since used to study self-awareness in animals?",
+    "reponse": "Gordon Gallup",
+    "choix": [
+      "Gordon Gallup",
+      "Jean Piaget",
+      "B.F. Skinner",
+      "Harry Harlow"
+    ],
+    "notesParChoix": null,
+    "explication": "The test consists of discreetly marking the face of a sleeping subject, then watching whether it touches the mark on seeing itself in a mirror. Only a few species pass it, including great apes, dolphins and magpies; human children manage it at around 18 months.\n\nSource: https://fr.wikipedia.org/wiki/Test_du_miroir",
+    "astuce": null
+  },
+  {
+    "id": "88beffba-f11c-46ee-a665-3190efe69985",
+    "statut": "traduite",
+    "enonce": "Which psychologist distinguished three leadership styles — authoritarian, democratic and laissez-faire — from experiments on group dynamics?",
+    "reponse": "Kurt Lewin",
+    "choix": [
+      "Kurt Lewin",
+      "Solomon Asch",
+      "Stanley Milgram",
+      "Muzafer Sherif"
+    ],
+    "notesParChoix": {
+      "Solomon Asch": "Studied conformity to group judgment, not leadership styles.",
+      "Stanley Milgram": "Studied obedience to authority, not group dynamics and leadership.",
+      "Muzafer Sherif": "Studied conflict between groups (the “Robbers Cave” experiment), not leadership styles."
+    },
+    "explication": "With his students Ronald Lippitt and Ralph White, Lewin in 1939 assigned groups of children building model airplanes to directive, participative or laissez-faire leaders: the style influenced both the work produced and satisfaction. He is also credited with the formula B = f(P, E): behavior depends on the person and their environment.\n\nSource: https://fr.wikipedia.org/wiki/Kurt_Lewin",
+    "astuce": null
+  },
+  {
+    "id": "c1d22259-50ae-4491-b87d-a2aafb834c4d",
+    "statut": "traduite",
+    "enonce": "Which psychologist developed the concept of “flow,” the state of total absorption in an activity in which a balance between perceived challenge and skills maximizes engagement?",
+    "reponse": "Mihaly Csikszentmihalyi",
+    "choix": [
+      "Mihaly Csikszentmihalyi",
+      "Martin Seligman",
+      "Ed Diener",
+      "Daniel Goleman"
+    ],
+    "notesParChoix": null,
+    "explication": "Born in 1934 in Fiume (now Rijeka) to a Hungarian diplomat father, and emigrating to the United States at 22, Mihaly Csikszentmihalyi set out flow in Flow: The Psychology of Optimal Experience (1990): clear goals, immediate feedback, a balance between challenge and skills. A central concept of positive psychology.\n\nSource: https://fr.wikipedia.org/wiki/Mihály_Csíkszentmihályi",
+    "astuce": "Csikszentmihalyi sounds roughly like “chick-SENT-me-HIGH”: flow, the state that gets one high."
+  },
+  {
+    "id": "9e5fd80a-359a-4729-8c98-ce5eb2faf02d",
+    "statut": "traduite",
+    "enonce": "Which psychologist developed the PEN model of personality, built around the dimensions of psychoticism, extraversion and neuroticism?",
+    "reponse": "Hans Eysenck",
+    "choix": [
+      "Hans Eysenck",
+      "Gordon Allport",
+      "Raymond Cattell",
+      "Julian Rotter"
+    ],
+    "notesParChoix": {
+      "Gordon Allport": "American psychologist behind the hierarchical theory of traits (cardinal, central, secondary), not the PEN model.",
+      "Raymond Cattell": "Psychologist of the “16 personality factors,” a model distinct from Eysenck's PEN.",
+      "Julian Rotter": "American psychologist behind the concept of locus of control, unrelated to the PEN model."
+    },
+    "explication": "Born in Berlin in 1916 and exiled to England in the 1930s, Eysenck formalized this three-dimensional model at the Institute of Psychiatry in London.\n\nSource: https://fr.wikipedia.org/wiki/Hans_Eysenck",
+    "astuce": null
+  },
+  {
+    "id": "8007ab6d-44d5-41d6-a4b1-0109c588dd68",
+    "statut": "traduite",
+    "enonce": "Which psychologist developed a theory of personality distinguishing cardinal traits, central traits and secondary traits?",
+    "reponse": "Gordon Allport",
+    "choix": [
+      "Gordon Allport",
+      "Hans Eysenck",
+      "Raymond Cattell",
+      "Carl Rogers"
+    ],
+    "notesParChoix": {
+      "Hans Eysenck": "German-British psychologist of the PEN model (psychoticism, extraversion, neuroticism), a different approach.",
+      "Raymond Cattell": "British-American psychologist of the “16 personality factors,” a theory distinct from Allport's.",
+      "Carl Rogers": "American humanistic psychologist of the person-centered approach, not a trait theorist."
+    },
+    "explication": "Allport set out this hierarchy of traits notably in Personality: A Psychological Interpretation (1937).\n\nSource: https://en.wikipedia.org/wiki/Gordon_Allport",
+    "astuce": "ALLport, as in ALL: for him, a cardinal trait dominates ALL of the personality."
+  },
+  {
+    "id": "a2b474f7-261a-4ac0-a87c-ae34896e8fa2",
+    "statut": "traduite",
+    "enonce": "Which psychologist formulated the “law of effect,” whereby a behavior followed by a satisfying consequence tends to be repeated, from experiments on cats shut in a “puzzle box”?",
+    "reponse": "Edward Thorndike",
+    "choix": [
+      "Edward Thorndike",
+      "B.F. Skinner",
+      "Ivan Pavlov",
+      "Wolfgang Köhler"
+    ],
+    "notesParChoix": {
+      "B.F. Skinner": "Extended Thorndike's law of effect into operant conditioning, with his Skinner box.",
+      "Ivan Pavlov": "Studied classical conditioning (the conditioned reflex), not trial-and-error learning.",
+      "Wolfgang Köhler": "Theorized, on the contrary, sudden learning through insight in chimpanzees, as opposed to trial and error."
+    },
+    "explication": "Thorndike drew from them the material for his 1898 thesis, Animal Intelligence: trial after trial, his cats got out of the cage faster and faster. He formulated the law in 1911.\n\nSource: https://fr.wikipedia.org/wiki/Edward_Thorndike",
+    "astuce": null
+  },
+  {
+    "id": "a59b0923-2947-49db-bd25-86c9dc14bcee",
+    "statut": "traduite",
+    "enonce": "Which psychologist devised the “selection task,” a four-card puzzle published in 1966 that most people get wrong by trying to confirm the rule rather than to falsify it?",
+    "reponse": "Peter Wason",
+    "choix": [
+      "Peter Wason",
+      "Daniel Kahneman",
+      "Leon Festinger",
+      "Solomon Asch"
+    ],
+    "notesParChoix": {
+      "Daniel Kahneman": "American-Israeli psychologist, 2002 Nobel Prize in economics, known for his work on cognitive biases with Amos Tversky.",
+      "Leon Festinger": "American psychologist, author of the theory of cognitive dissonance.",
+      "Solomon Asch": "Warsaw-born American psychologist, known for his conformity experiment in the early 1950s."
+    },
+    "explication": "Briton Peter Wason would present, for example, the cards D, K, 5 and 7, with the rule “if a card has a D on one side, it has a 5 on the other.” The D and the 7 must be turned over: a D behind the 7 would contradict the rule. Most people turn over the D and the 5, which cannot contradict it.\n\nSource: https://fr.wikipedia.org/wiki/T%C3%A2che_de_s%C3%A9lection_de_Wason",
+    "astuce": null
+  },
+  {
+    "id": "870c2af0-744c-44fa-baad-2bd7bc8fc1f9",
+    "statut": "traduite",
+    "enonce": "Which psychologist ran the “marshmallow test” at Stanford, measuring children's ability to delay gratification in order to get a bigger reward?",
+    "reponse": "Walter Mischel",
+    "choix": [
+      "Walter Mischel",
+      "Albert Bandura",
+      "Jerome Bruner",
+      "Jean Piaget"
+    ],
+    "notesParChoix": {
+      "Albert Bandura": "Also a Stanford professor, author of social learning theory and the Bobo doll experiment, not the marshmallow test.",
+      "Jerome Bruner": "Psychologist of cognitive development, theorist of scaffolding.",
+      "Jean Piaget": "Theorist of the stages of cognitive development, unrelated to delayed self-control."
+    },
+    "explication": "Walter Mischel (1930–2018), born in Vienna, ran his delay-of-gratification experiments at Stanford from the late 1960s; the 1972 one gave the test its name: left alone with a treat, children could eat it right away or wait to receive two. Follow-ups published in 1988 and 1990 showed a correlation between childhood patience and later success, which larger replications have since considerably qualified.\n\nSource: https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment",
+    "astuce": null
+  },
+  {
+    "id": "967e6982-3d3b-4678-a213-315c0c832df8",
+    "statut": "traduite",
+    "enonce": "Which psychologist created the WAIS and WISC intelligence scales, introducing the deviation IQ rather than an IQ based on mental age?",
+    "reponse": "David Wechsler",
+    "choix": [
+      "David Wechsler",
+      "Alfred Binet",
+      "Howard Gardner",
+      "Raymond Cattell"
+    ],
+    "notesParChoix": {
+      "Alfred Binet": "French pioneer of intelligence testing (Binet–Simon scale, 1905), based on the notion of mental age, long before the deviation IQ.",
+      "Howard Gardner": "Theorist of multiple intelligences, breaking with the idea of a single overall IQ.",
+      "Raymond Cattell": "Psychologist who distinguished fluid and crystallized intelligence, separate from the Wechsler scales."
+    },
+    "explication": "Born in Romania in 1896 and arriving in New York at age six, David Wechsler published the WISC for children in 1949, then the WAIS for adults in 1955. His IQ no longer relates mental age to actual age: it places each person relative to the average for their age, set at 100.\n\nSource: https://fr.wikipedia.org/wiki/David_Wechsler",
+    "astuce": "The W in WAIS and WISC is the W in Wechsler."
+  },
+  {
+    "id": "5afb6f27-d858-45a7-a5c0-02e11caa2ba7",
+    "statut": "traduite",
+    "enonce": "Which psychologist theorized the “zone of proximal development,” the gap between what a child can do alone and what the child can do with help from someone more advanced?",
+    "reponse": "Lev Vygotsky",
+    "choix": [
+      "Lev Vygotsky",
+      "Jean Piaget",
+      "Jerome Bruner",
+      "Henri Wallon"
+    ],
+    "notesParChoix": {
+      "Jean Piaget": "Vygotsky's contemporary, but this concept isn't his.",
+      "Jerome Bruner": "American psychologist, a generation younger: this concept isn't his.",
+      "Henri Wallon": "French psychologist, Vygotsky's contemporary, who stressed the role of emotions in development."
+    },
+    "explication": "Lev Vygotsky (1896–1934), a Soviet psychologist, theorized the zone of proximal development: the space between the tasks a child carries out alone and those the child manages with help from someone more competent — the foundation of social constructivist teaching.\n\nSource: https://fr.wikipedia.org/wiki/Lev_Vygotski",
+    "astuce": null
+  },
+  {
+    "id": "feea1091-b7e9-411c-9afe-796494d347d0",
+    "statut": "traduite",
+    "enonce": "Which German psychologist founded the world's first experimental psychology laboratory, in Leipzig, in 1879?",
+    "reponse": "Wilhelm Wundt",
+    "choix": [
+      "Wilhelm Wundt",
+      "William James",
+      "Ivan Pavlov",
+      "John B. Watson"
+    ],
+    "notesParChoix": null,
+    "explication": "That date conventionally marks the birth of psychology as an autonomous scientific discipline.\n\nSource: https://fr.wikipedia.org/wiki/Wilhelm_Wundt",
+    "astuce": null
+  },
+  {
+    "id": "d6fc8ef9-89bd-4841-b616-dc88e8fcbada",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : la première expérience publiée (1963), la plus connue, donne 65 % (26 sur 40) ; 62,5 % est le taux d'une variante (avec retour vocal) — à vérifier.",
+    "enonce": "Which American psychologist designed, in the 1960s, a famous experiment in which volunteers believed they were giving increasingly strong electric shocks to a stranger on command?",
+    "reponse": "Stanley Milgram",
+    "choix": [
+      "Stanley Milgram",
+      "Philip Zimbardo",
+      "Solomon Asch",
+      "Leon Festinger"
+    ],
+    "notesParChoix": null,
+    "explication": "In his first experiments, the best known, 62.5% of participants went all the way to the maximum 450-volt shock despite the victim's simulated complaints; other variants yielded much lower rates.\n\nSource: https://fr.wikipedia.org/wiki/Stanley_Milgram",
+    "astuce": null
+  },
+  {
+    "id": "efa36114-0d8b-4e26-b3a8-d7e32e8621fe",
+    "statut": "traduite",
+    "enonce": "Which American psychologist developed the hierarchy of needs, often depicted as a pyramid with physiological needs at the base and self-actualization at the top?",
+    "reponse": "Abraham Maslow",
+    "choix": [
+      "Abraham Maslow",
+      "Carl Rogers",
+      "B.F. Skinner",
+      "Albert Bandura"
+    ],
+    "notesParChoix": null,
+    "explication": "Maslow set out his hierarchy of needs as early as 1943, but never drew a pyramid: the first one appeared in 1960, from the pen of a consulting psychologist, Charles McDermid, ten years before Maslow's death.\n\nSource: https://en.wikipedia.org/wiki/Maslow%27s_hierarchy_of_needs",
+    "astuce": "MaSLOW contains SLOW: the pyramid of needs is climbed slowly, one level at a time."
+  },
+  {
+    "id": "59d67d12-8d5f-471c-92b2-8931f94fa09b",
+    "statut": "traduite",
+    "enonce": "Which American psychologist founded rational emotive therapy (now REBT) in the 1950s, one of the first cognitive-behavioral approaches, which targets irrational beliefs?",
+    "reponse": "Albert Ellis",
+    "choix": [
+      "Albert Ellis",
+      "Aaron Beck",
+      "B.F. Skinner",
+      "John B. Watson"
+    ],
+    "notesParChoix": {
+      "Aaron Beck": "Founded cognitive therapy a few years after Ellis, focusing on depression.",
+      "B.F. Skinner": "Founder of radical behaviorism and operant conditioning, with no cognitive dimension.",
+      "John B. Watson": "Historical founder of behaviorism, behind the Little Albert experiment, predating cognitive therapies."
+    },
+    "explication": "Albert Ellis (1913–2007) abandoned psychoanalysis around 1955 and formalized his “rational therapy” in 1957, later renamed rational emotive therapy, then REBT (Rational Emotive Behavior Therapy). It rests on the idea that it is not events but irrational beliefs about them that generate psychological suffering. This is the ABC model: the event (A) causes suffering only through the belief (B), which determines the consequence (C).\n\nSource: https://fr.wikipedia.org/wiki/Albert_Ellis",
+    "astuce": null
+  },
+  {
+    "id": "ca1a27a5-3b05-41a7-964f-a2a65dfc7eea",
+    "statut": "traduite",
+    "enonce": "Which American psychologist formalized the academic concept of “emotional intelligence” with John Mayer as early as 1990, before a 1995 bestseller popularized it?",
+    "reponse": "Peter Salovey",
+    "choix": [
+      "Peter Salovey",
+      "Daniel Goleman",
+      "Howard Gardner",
+      "Robert Sternberg"
+    ],
+    "notesParChoix": null,
+    "explication": "Salovey and Mayer define emotional intelligence as the ability to perceive, understand and regulate one's own emotions and those of others; Goleman, whose bestseller made the concept famous worldwide, is its popularizer rather than its inventor.\n\nSource: https://fr.wikipedia.org/wiki/Intelligence_%C3%A9motionnelle",
+    "astuce": "SaLOVEy contains LOVE: emotion is written into his name."
+  },
+  {
+    "id": "0aca507b-987a-434b-af04-510f6c0a9a3f",
+    "statut": "traduite",
+    "enonce": "Which American psychologist formalized, in 1966, the concept of “locus of control,” distinguishing people according to whether they attribute the events of their lives to internal or external causes?",
+    "reponse": "Julian Rotter",
+    "choix": [
+      "Julian Rotter",
+      "Albert Bandura",
+      "Martin Seligman",
+      "Walter Mischel"
+    ],
+    "notesParChoix": {
+      "Albert Bandura": "Another figure of social learning, known for the Bobo doll experiment and self-efficacy, not for locus of control.",
+      "Martin Seligman": "Psychologist of learned helplessness, then of positive psychology, not of locus of control.",
+      "Walter Mischel": "Psychologist of the marshmallow test on delayed gratification, a topic distinct from locus of control."
+    },
+    "explication": "Rotter laid the foundations of this concept in 1954, in his social learning theory, then formalized it in 1966 with his internal-external (I-E) scale.\n\nSource: https://fr.wikipedia.org/wiki/Lieu_de_ma%C3%AEtrise",
+    "astuce": "Bandura: self-efficacy; Seligman: learned helplessness; Rotter: locus of control."
+  }
+]

@@ -1,0 +1,896 @@
+[
+  {
+    "id": "06589c19-3022-4f1d-837b-284ba936d8ef",
+    "statut": "traduite",
+    "enonce": "Which one-day cycling race, held on the cobblestones of northern France, is nicknamed “the Hell of the North”?",
+    "reponse": "Paris-Roubaix",
+    "choix": [
+      "Paris-Roubaix",
+      "Liège-Bastogne-Liège",
+      "Milan-San Remo",
+      "The Tour of Flanders"
+    ],
+    "notesParChoix": null,
+    "explication": "One of the oldest cycling classics still raced, it crosses some thirty cobbled sectors that are especially punishing for riders and their equipment. Its nickname, though, comes from the war: in 1919, discovering the devastated North, the journalist Victor Breyer wrote, “Here, it really is the Hell of the North.”\n\nSource: https://fr.wikipedia.org/wiki/Paris-Roubaix",
+    "astuce": null
+  },
+  {
+    "id": "0f65a49e-566d-43d2-8a55-1895a25a4032",
+    "statut": "traduite",
+    "enonce": "Which Italian fencer holds the women's record for Olympic fencing titles, with six gold medals in foil?",
+    "reponse": "Valentina Vezzali",
+    "choix": [
+      "Valentina Vezzali",
+      "Elisa Di Francisca",
+      "Ilaria Salvatori",
+      "Giovanna Trillini"
+    ],
+    "notesParChoix": {
+      "Elisa Di Francisca": "Vezzali's teammate on the Italian team, an Olympic champion but with a lower total.",
+      "Ilaria Salvatori": "A top-level Italian fencer, without that tally of Olympic gold medals.",
+      "Giovanna Trillini": "A foil fencer from Jesi like Vezzali, four-time Olympic champion between 1992 and 2000: two titles fewer."
+    },
+    "explication": "Valentina Vezzali won six Olympic gold medals in foil between 1996 and 2012 (three consecutive individual titles and three team titles), an all-time record for women in fencing.\n\nSource: https://fr.wikipedia.org/wiki/Valentina_Vezzali",
+    "astuce": "Two Zs in VeZZali, like Zorro's signature at sword's point: six golds in foil."
+  },
+  {
+    "id": "f8c29ad7-bc27-4a07-bfb1-eddbb2d72978",
+    "statut": "traduite",
+    "enonce": "Which American athlete has held the women's 100 meters world record since 1988, at 10.49 seconds?",
+    "reponse": "Florence Griffith-Joyner",
+    "choix": [
+      "Florence Griffith-Joyner",
+      "Elaine Thompson-Herah",
+      "Shelly-Ann Fraser-Pryce",
+      "Marion Jones"
+    ],
+    "notesParChoix": {
+      "Elaine Thompson-Herah": "Second-fastest performer in history (10.54), but she never broke the record.",
+      "Shelly-Ann Fraser-Pryce": "Jamaican; her best time is 10.60.",
+      "Marion Jones": "Also American, but her best time is 10.65; her results from September 2000 onward were annulled for doping."
+    },
+    "explication": "Set in a quarterfinal in Indianapolis, the time remains disputed — a faulty wind gauge is suspected — but it was ratified; she also holds the 200 m record, at 21.34.\n\nSource: https://fr.wikipedia.org/wiki/Florence_Griffith-Joyner",
+    "astuce": null
+  },
+  {
+    "id": "88ce0b79-31e1-4abe-9cd1-06201f649f08",
+    "statut": "traduite",
+    "enonce": "Which athlete has held the women's 400 meters hurdles world record since the Paris 2024 Games, at 50.37 seconds?",
+    "reponse": "Sydney McLaughlin-Levrone",
+    "choix": [
+      "Sydney McLaughlin-Levrone",
+      "Dalilah Muhammad",
+      "Femke Bol",
+      "Shaunae Miller-Uibo"
+    ],
+    "notesParChoix": {
+      "Dalilah Muhammad": "A former 400 m hurdles world record holder, surpassed several times by McLaughlin-Levrone.",
+      "Femke Bol": "A great Dutch 400 m hurdles specialist, but never the holder of the event's world record.",
+      "Shaunae Miller-Uibo": "Olympic champion in the flat 400 m, not a 400 m hurdles specialist."
+    },
+    "explication": "On August 8, 2024, in the Olympic final at the Stade de France, she broke this record for the sixth time: in 2021 she had been the first woman under 52 seconds, then in 2022 the first under 51.\n\nSource: https://fr.wikipedia.org/wiki/Record_du_monde_du_400_mètres_haies",
+    "astuce": null
+  },
+  {
+    "id": "e9cfd025-777b-4e5e-ad19-d4fe971d6edf",
+    "statut": "traduite",
+    "enonce": "Which athlete became the most decorated Winter Olympian in history, men and women combined, in 2018, with 15 medals?",
+    "reponse": "Marit Bjørgen",
+    "choix": [
+      "Marit Bjørgen",
+      "Ireen Wüst",
+      "Stefania Belmondo",
+      "Claudia Pechstein"
+    ],
+    "notesParChoix": {
+      "Ireen Wüst": "A highly decorated Dutch speed skater, but below that total.",
+      "Stefania Belmondo": "An Italian cross-country skier with many medals, but far from Bjørgen's total.",
+      "Claudia Pechstein": "A highly decorated German speed skater, but below Bjørgen's record."
+    },
+    "explication": "A Norwegian cross-country skier, Bjørgen won 8 gold, 4 silver and 3 bronze medals between 2002 and 2018, overtaking her compatriot Bjørndalen, a biathlete. Her total remains the Winter Games record after Milan-Cortina 2026.\n\nSource: https://fr.wikipedia.org/wiki/Marit_Bj%C3%B8rgen",
+    "astuce": null
+  },
+  {
+    "id": "99322cb8-5b99-4e25-b8c2-f7f0784947c7",
+    "statut": "traduite",
+    "enonce": "Which Kenyan athlete has held the women's marathon world record since October 2024, at 2:09:56 in Chicago?",
+    "reponse": "Ruth Chepngetich",
+    "choix": [
+      "Ruth Chepngetich",
+      "Brigid Kosgei",
+      "Paula Radcliffe",
+      "Tigist Assefa"
+    ],
+    "notesParChoix": {
+      "Brigid Kosgei": "A former record holder (2:14:04, Chicago 2019), since surpassed.",
+      "Paula Radcliffe": "British, record holder from 2003 to 2019 (2:15:25 in London).",
+      "Tigist Assefa": "Ethiopian, record holder from 2023 to 2024 (2:11:53 in Berlin); she holds the record for a women-only race (2:15:41, London 2026)."
+    },
+    "explication": "Chepngetich became the first woman to run the marathon in under 2:10, nearly two minutes faster than Assefa's record. Banned for three years for doping in October 2025, she keeps this record: her positive test dates from March 2025.\n\nSource: https://fr.wikipedia.org/wiki/Ruth_Chepngetich",
+    "astuce": "CHepngetich, queen of CHicago: she has won there three times."
+  },
+  {
+    "id": "333b5524-3a9f-4954-946b-8b2b98852bae",
+    "statut": "traduite",
+    "enonce": "Which European club soccer competition, won most often by Real Madrid, is considered the pinnacle of club soccer?",
+    "reponse": "The Champions League",
+    "choix": [
+      "The Champions League",
+      "The UEFA Cup (now the Europa League)",
+      "The UEFA Super Cup",
+      "The Cup Winners' Cup"
+    ],
+    "notesParChoix": {
+      "The UEFA Cup (now the Europa League)": "Real Madrid won it twice (1985, 1986); the record belongs to Sevilla, with seven titles.",
+      "The UEFA Super Cup": "Real Madrid is also its most successful club (six wins), but it is only a yearly match between the winners of the Champions League and the Europa League, not the pinnacle of club soccer.",
+      "The Cup Winners' Cup": "Discontinued in 1999, it was never won by Real Madrid, a two-time finalist (1971, 1983); Barcelona holds the record, with four titles."
+    },
+    "explication": "Real Madrid holds the all-time record for wins in this competition, far ahead of every other European club: fifteen trophies, the latest in 2024, nine of them since it took the name Champions League in 1992 (AC Milan follows with seven).\n\nSource: https://fr.wikipedia.org/wiki/Ligue_des_champions_de_l%27UEFA",
+    "astuce": null
+  },
+  {
+    "id": "562c90c5-6374-480b-9eaf-343db85f3d2a",
+    "statut": "traduite",
+    "enonce": "Which cycling race, created in 1903, is considered the greatest in the world?",
+    "reponse": "The Tour de France",
+    "choix": [
+      "The Tour de France",
+      "The Giro d'Italia",
+      "The Vuelta",
+      "Paris-Roubaix"
+    ],
+    "notesParChoix": {
+      "The Giro d'Italia": "The Tour of Italy, created in 1909 by La Gazzetta dello Sport, is considered the second most important Grand Tour.",
+      "The Vuelta": "The Tour of Spain, launched in 1935 on the model of the Tour and the Giro, is the youngest of the three Grand Tours.",
+      "Paris-Roubaix": "A classic created in 1896: older than the Tour, but raced in a single day."
+    },
+    "explication": "Originally created to boost sales of the newspaper L'Auto, the Tour de France is one of the most watched sporting events in the world: the third, behind the FIFA World Cup and the Summer Olympics, which are held only every four years.\n\nSource: https://fr.wikipedia.org/wiki/Tour_de_France",
+    "astuce": null
+  },
+  {
+    "id": "31201e47-2e23-444a-b68c-037545e7768f",
+    "statut": "traduite",
+    "enonce": "Which NHL franchise holds the record for the most Stanley Cups won, with 24 titles?",
+    "reponse": "The Montreal Canadiens",
+    "choix": [
+      "The Montreal Canadiens",
+      "The Toronto Maple Leafs",
+      "The Detroit Red Wings",
+      "The Boston Bruins"
+    ],
+    "notesParChoix": {
+      "The Toronto Maple Leafs": "The second most successful franchise, with 13 Stanley Cups.",
+      "The Detroit Red Wings": "One of the NHL's historic franchises, with 11 Stanley Cups.",
+      "The Boston Bruins": "A historic NHL franchise, with 6 Stanley Cups, the latest in 2011."
+    },
+    "explication": "The Montreal Canadiens, founded in 1909, won 24 Stanley Cups, from 1916 to 1993, including five in a row from 1956 to 1960 — another record.\n\nSource: https://fr.wikipedia.org/wiki/Canadiens_de_Montr%C3%A9al",
+    "astuce": null
+  },
+  {
+    "id": "cf29f625-dc62-452b-873e-0b83cfa08929",
+    "statut": "traduite",
+    "enonce": "Which golfer holds the record for the most major championships won by a woman, with 15 titles between 1937 and 1958?",
+    "reponse": "Patty Berg",
+    "choix": [
+      "Patty Berg",
+      "Kathy Whitworth",
+      "Mickey Wright",
+      "Annika Sörenstam"
+    ],
+    "notesParChoix": {
+      "Kathy Whitworth": "Holds the record for most overall wins on the LPGA Tour, but only 6 majors.",
+      "Mickey Wright": "13 major titles in her career, second on the all-time women's list.",
+      "Annika Sörenstam": "10 major titles in her career, the dominant force in women's golf in the 2000s."
+    },
+    "explication": "Among other titles, she won the very first U.S. Women's Open, in 1946, and in 1950 was one of the founders of the LPGA, of which she became the first president.\n\nSource: https://fr.wikipedia.org/wiki/Patty_Berg",
+    "astuce": "Patty BERG: Berg means “mountain” in German, and she has a mountain of major titles."
+  },
+  {
+    "id": "7c555fe9-ed13-438c-9096-02db37d775ae",
+    "statut": "traduite",
+    "enonce": "Which gymnast was the first in history to score a perfect 10 at the Olympic Games, in 1976?",
+    "reponse": "Nadia Comăneci",
+    "choix": [
+      "Nadia Comăneci",
+      "Simone Biles",
+      "Larisa Latynina",
+      "Olga Korbut"
+    ],
+    "notesParChoix": {
+      "Simone Biles": "An American gymnast born in 1997: she wasn't born yet at the 1976 Games.",
+      "Larisa Latynina": "A Soviet gymnast with 18 Olympic medals, a record set in 1964 and broken by Michael Phelps in 2012, but this first 10 isn't hers.",
+      "Olga Korbut": "A Soviet gymnast nicknamed “the Sparrow from Minsk,” four-time Olympic champion, but this first 10 isn't hers."
+    },
+    "explication": "The Romanian was only fourteen, and the electronic scoreboard of the time, not even designed to display a perfect score, showed “1.00.”\n\nSource: https://fr.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+    "astuce": null
+  },
+  {
+    "id": "3871e1f9-e6b3-415c-a15a-e51052d7fcdc",
+    "statut": "traduite",
+    "enonce": "Which gymnast is the most decorated in the history of artistic gymnastics, Olympic Games and World Championships combined?",
+    "reponse": "Simone Biles",
+    "choix": [
+      "Simone Biles",
+      "Nadia Comăneci",
+      "Shannon Miller",
+      "Gabby Douglas"
+    ],
+    "notesParChoix": {
+      "Nadia Comăneci": "Romanian, the first gymnast to score a 10 at the Games (Montreal, 1976) and a five-time Olympic champion, but far from Biles's total.",
+      "Shannon Miller": "American, two-time all-around world champion (1993, 1994) and twice a gold medalist at the 1996 Atlanta Games: far fewer medals than Biles.",
+      "Gabby Douglas": "American, Olympic all-around champion in London in 2012, three-time Olympic gold medalist counting the team events."
+    },
+    "explication": "With 41 medals after the Paris 2024 Games (11 Olympic, 30 World Championships), the American Simone Biles holds the gymnastics medal record, men and women combined. Several skills bear her name because of their unprecedented difficulty.\n\nSource: https://fr.wikipedia.org/wiki/Simone_Biles",
+    "astuce": "Simone BILES PILES up medals: change one letter and the record is right there in her name."
+  },
+  {
+    "id": "15cd90ff-9a50-4055-a414-ed3bc8e27844",
+    "statut": "traduite",
+    "enonce": "Which international body, founded in 1904, governs soccer worldwide and organizes the World Cup?",
+    "reponse": "FIFA",
+    "choix": [
+      "FIFA",
+      "UEFA",
+      "The IOC",
+      "CAF"
+    ],
+    "notesParChoix": null,
+    "explication": "Its headquarters are in Zurich, Switzerland.\n\nSource: https://fr.wikipedia.org/wiki/F%C3%A9d%C3%A9ration_internationale_de_football_association",
+    "astuce": "FIFA: Fédération INTERNATIONALE de Football Association — the I takes in the whole world."
+  },
+  {
+    "id": "02aa4de1-aa45-4dff-949b-286ed6c0109d",
+    "statut": "traduite",
+    "enonce": "Which tennis player beat Bobby Riggs in 1973, in a match nicknamed “the Battle of the Sexes”?",
+    "reponse": "Billie Jean King",
+    "choix": [
+      "Billie Jean King",
+      "Margaret Court",
+      "Chris Evert",
+      "Martina Navratilova"
+    ],
+    "notesParChoix": {
+      "Margaret Court": "Margaret Court, on the contrary, lost to Riggs on May 13, 1973 (6-2, 6-1), four months before this match.",
+      "Chris Evert": "In 1973, Riggs faced only two women, Margaret Court and then Billie Jean King.",
+      "Martina Navratilova": "Martina Navratilova lost her own “battle,” in 1992 in Las Vegas, to Jimmy Connors."
+    },
+    "explication": "Riggs, a 55-year-old former champion, had beaten Margaret Court in May; Billie Jean King won 6-4, 6-3, 6-3 on September 20, 1973, at the Houston Astrodome. She founded the WTA, serving as its first president, and received the Presidential Medal of Freedom in 2009, notably for her advocacy for the rights of women and LGBT people.\n\nSources: https://fr.wikipedia.org/wiki/Bataille_des_sexes_(tennis) ; https://prologue.blogs.archives.gov/2023/06/21/looking-beyond-the-battle-of-the-sexes",
+    "astuce": "The KING of the 1973 Battle of the Sexes was a queen."
+  },
+  {
+    "id": "4a0030e9-7dbf-41c3-bad1-8f732d052174",
+    "statut": "traduite",
+    "enonce": "Which tennis player holds the all-time record, men and women combined, for the most Wimbledon singles titles, with nine wins?",
+    "reponse": "Martina Navratilova",
+    "choix": [
+      "Martina Navratilova",
+      "Serena Williams",
+      "Steffi Graf",
+      "Billie Jean King"
+    ],
+    "notesParChoix": {
+      "Serena Williams": "Seven-time Wimbledon singles champion, two titles fewer than Navratilova.",
+      "Steffi Graf": "Also a seven-time Wimbledon champion, level with Serena Williams.",
+      "Billie Jean King": "Six-time Wimbledon singles champion, three titles fewer than Navratilova."
+    },
+    "explication": "Navratilova won her nine Wimbledon singles titles between 1978 and 1990, a record no male or female player has matched since.\n\nSource: https://fr.wikipedia.org/wiki/Martina_Navratilova",
+    "astuce": null
+  },
+  {
+    "id": "362ff75f-9c93-47d1-8a22-909dea061453",
+    "statut": "traduite",
+    "enonce": "Which tennis player, winner of 23 Grand Slam singles titles, is considered one of the greatest of all time?",
+    "reponse": "Serena Williams",
+    "choix": [
+      "Serena Williams",
+      "Venus Williams",
+      "Steffi Graf",
+      "Chris Evert"
+    ],
+    "notesParChoix": {
+      "Venus Williams": "Serena's older sister: 7 Grand Slam singles titles (5 Wimbledon, 2 US Open), and 14 in doubles with her.",
+      "Steffi Graf": "German, 22 Grand Slam singles titles: the Open Era record, until Serena Williams surpassed her in 2017.",
+      "Chris Evert": "American, 18 Grand Slam singles titles, including 7 French Opens."
+    },
+    "explication": "The American Serena Williams won 23 Grand Slam singles titles between 1999 and 2017, the women's record of the Open Era: only Margaret Court has more (24). Often matched against her older sister Venus, she also won 14 Grand Slam doubles titles with her.\n\nSource: https://fr.wikipedia.org/wiki/Serena_Williams",
+    "astuce": null
+  },
+  {
+    "id": "a20b9a78-a0a0-45bc-bf0d-7c3b817a2fdd",
+    "statut": "traduite",
+    "enonce": "Which German kayaker won an Olympic gold medal at six different Games, from 1980 to 2004?",
+    "reponse": "Birgit Fischer",
+    "choix": [
+      "Birgit Fischer",
+      "Katrin Wagner-Augustin",
+      "Carolin Leonhardt",
+      "Josefa Idem"
+    ],
+    "notesParChoix": {
+      "Katrin Wagner-Augustin": "A German kayaker with four Olympic titles, but at only three Games (2000, 2004 and 2008).",
+      "Carolin Leonhardt": "A German kayaker, Olympic champion in the K-4 in 2004 alongside Fischer, then a silver medalist in 2012.",
+      "Josefa Idem": "A kayaker born in Germany who switched to Italian colors: eight Olympic appearances (1984-2012), but only one title, in 2000."
+    },
+    "explication": "Fischer has 12 Olympic medals in all, 8 of them gold: the first at 18 in Moscow, the last at 42 in Athens.\n\nSource: https://fr.wikipedia.org/wiki/Birgit_Fischer",
+    "astuce": "FISCHER means “fisherman” in German: a fitting name for a queen of the water."
+  },
+  {
+    "id": "bae5c812-4feb-41f0-ad37-a1f2b1552af7",
+    "statut": "traduite",
+    "enonce": "Which visually impaired American swimmer holds the all-time record for Paralympic medals, all sports combined, with 55 medals?",
+    "reponse": "Trischa Zorn",
+    "choix": [
+      "Trischa Zorn",
+      "Jessica Long",
+      "Mallory Weggemann",
+      "Anastasia Pagonis"
+    ],
+    "notesParChoix": {
+      "Jessica Long": "An American Paralympic swimmer who had both legs amputated: some thirty medals since 2004, far from Zorn's 55.",
+      "Mallory Weggemann": "An American Paralympic swimmer in the S7 class, a two-time Paralympic champion at the Tokyo Games.",
+      "Anastasia Pagonis": "A visually impaired American Paralympic swimmer (S11), champion in the 400 m freestyle at the Tokyo Games."
+    },
+    "explication": "Visually impaired from birth, Trischa Zorn swam at seven consecutive Paralympic Games, from 1980 to 2004, winning 41 titles. Her last medal, a bronze in the 100 m backstroke in Athens, came at age 40.\n\nSource: https://fr.wikipedia.org/wiki/Trischa_Zorn",
+    "astuce": null
+  },
+  {
+    "id": "23e18cad-9d4f-4ff1-93ec-20fc4b092097",
+    "statut": "traduite",
+    "enonce": "Which American swimmer, a multiple world record holder in the 800 and 1,500 meters freestyle, dominated distance swimming in the 2010s and 2020s?",
+    "reponse": "Katie Ledecky",
+    "choix": [
+      "Katie Ledecky",
+      "Missy Franklin",
+      "Simone Manuel",
+      "Rebecca Soni"
+    ],
+    "notesParChoix": null,
+    "explication": "Ledecky dominated the 800 and 1,500 meters freestyle for more than a decade — four straight Olympic titles in the 800 m, from 2012 to 2024 — with world records sometimes several seconds faster than her rivals' best times. In swimming, only Michael Phelps had won the same event at four straight Games before her.\n\nSource: https://fr.wikipedia.org/wiki/Katie_Ledecky",
+    "astuce": "LeDECky, like DECade: more than ten years ruling the 800 and 1,500 m freestyle."
+  },
+  {
+    "id": "5418532e-4ec6-41ba-b946-fe6ccc934e32",
+    "statut": "traduite",
+    "enonce": "Which swimmer holds the long-course world record in the 800 meters freestyle, set at 8:04.12 in May 2025?",
+    "reponse": "Katie Ledecky",
+    "choix": [
+      "Katie Ledecky",
+      "Janet Evans",
+      "Rebecca Adlington",
+      "Ariarne Titmus"
+    ],
+    "notesParChoix": {
+      "Janet Evans": "American, 800 m freestyle world record holder from 1988 to 2008 (8:16.22 in 1989), until Rebecca Adlington broke it.",
+      "Rebecca Adlington": "British, Olympic 800 m freestyle champion in 2008 in Beijing, where she broke the world record (8:14.10); Ledecky took it from her in 2013.",
+      "Ariarne Titmus": "Ledecky's Australian rival in the pool, without holding this world record."
+    },
+    "explication": "Olympic 800 m champion four times in a row, from 2012 to 2024, Ledecky also holds the 1,500 m freestyle world record and has dominated world distance swimming for more than a decade.\n\nSource: https://fr.wikipedia.org/wiki/Katie_Ledecky",
+    "astuce": null
+  },
+  {
+    "id": "2bd263fc-ceb9-4fa9-8ba2-99a967482f0f",
+    "statut": "traduite",
+    "enonce": "Which nation has won the Rugby World Cup four times, including back-to-back titles in 2019 and 2023?",
+    "reponse": "South Africa",
+    "choix": [
+      "South Africa",
+      "New Zealand",
+      "Australia",
+      "England"
+    ],
+    "notesParChoix": {
+      "New Zealand": "Three-time world champion (1987, 2011, 2015), now behind South Africa.",
+      "Australia": "Two-time world champion (1991, 1999), well behind South Africa.",
+      "England": "World champion only once, in 2003."
+    },
+    "explication": "In 2023 the Springboks became the first team to win four World Cups (1995, 2007, 2019, 2023), and the second to retain their title, after New Zealand (2011, 2015). In 1995, Nelson Mandela himself presented the first of these cups, wearing a Springboks jersey.\n\nSource: https://fr.wikipedia.org/wiki/Coupe_du_monde_de_rugby_%C3%A0_XV",
+    "astuce": null
+  },
+  {
+    "id": "2ca45bc8-d8f9-476c-bea1-247819f0098d",
+    "statut": "traduite",
+    "enonce": "Which nation holds the record for the most men's World Curling Championship titles, with 36?",
+    "reponse": "Canada",
+    "choix": [
+      "Canada",
+      "Sweden",
+      "The United States",
+      "Scotland"
+    ],
+    "notesParChoix": {
+      "Sweden": "The second most successful nation in men's curling, but very far behind Canada.",
+      "The United States": "Active in international curling, but with markedly fewer world titles.",
+      "Scotland": "The historic birthplace of curling, but without this record of modern world titles."
+    },
+    "explication": "Canada dominates men's world curling by a wide margin with 36 world championship titles, far ahead of Sweden, the second most successful nation.\n\nSource: https://fr.wikipedia.org/wiki/Championnats_du_monde_de_curling",
+    "astuce": null
+  },
+  {
+    "id": "f1714148-4001-435c-ba01-e389aab6e84f",
+    "statut": "traduite",
+    "enonce": "Which organization, founded in 1894, is responsible for organizing the Olympic Games?",
+    "reponse": "The IOC",
+    "choix": [
+      "The IOC",
+      "The UN",
+      "UNESCO",
+      "FIFA"
+    ],
+    "notesParChoix": null,
+    "explication": "The International Olympic Committee has its headquarters in Lausanne, Switzerland.\n\nSource: https://fr.wikipedia.org/wiki/Comit%C3%A9_international_olympique",
+    "astuce": null
+  },
+  {
+    "id": "3980c7fc-cbea-4715-b0ed-f60e0c917e7a",
+    "statut": "traduite",
+    "enonce": "Which beach volleyball pair won three consecutive Olympic gold medals, in 2004, 2008 and 2012?",
+    "reponse": "Kerri Walsh Jennings and Misty May-Treanor",
+    "choix": [
+      "Kerri Walsh Jennings and Misty May-Treanor",
+      "April Ross and Kerri Walsh Jennings",
+      "Sarah Pavan and Melissa Humana-Paredes",
+      "Larissa França and Juliana Felisberta"
+    ],
+    "notesParChoix": {
+      "April Ross and Kerri Walsh Jennings": "An American pair formed after 2012: bronze in Rio in 2016. In London, April Ross had lost the final, with Jennifer Kessy, to Walsh Jennings and May-Treanor.",
+      "Sarah Pavan and Melissa Humana-Paredes": "A Canadian pair, world champions in 2019, knocked out in the quarterfinals in Tokyo; Humana-Paredes would take silver in 2024 with Brandie Wilkerson.",
+      "Larissa França and Juliana Felisberta": "A Brazilian pair, world champions in 2011, bronze medalists in London in 2012."
+    },
+    "explication": "Kerri Walsh Jennings and Misty May-Treanor won Olympic gold in Athens 2004, Beijing 2008 and London 2012, a three-peat unique in beach volleyball.\n\nSource: https://fr.wikipedia.org/wiki/Kerri_Walsh",
+    "astuce": null
+  },
+  {
+    "id": "231b170f-f5e4-44ad-8cd3-291c7d632091",
+    "statut": "traduite",
+    "enonce": "Which Chinese diver became, at the Rio 2016 Games, the first athlete to win five Olympic diving titles, a record that still stands?",
+    "reponse": "Wu Minxia",
+    "choix": [
+      "Wu Minxia",
+      "Guo Jingjing",
+      "Fu Mingxia",
+      "Chen Ruolin"
+    ],
+    "notesParChoix": {
+      "Guo Jingjing": "A highly decorated Chinese diver, four Olympic gold medals, a lower total than Wu Minxia.",
+      "Fu Mingxia": "A Chinese diving pioneer of the 1990s, four Olympic titles in her career.",
+      "Chen Ruolin": "Also five Olympic titles (10 m in 2008 and 2012, synchronized 10 m in 2008, 2012 and 2016), but her fifth came on August 9, 2016, two days after Wu Minxia's."
+    },
+    "explication": "Wu Minxia won her fifth Olympic diving gold (synchronized 3 m, with Shi Tingmao) on August 7, 2016, in Rio, the first athlete to reach that total; Chen Ruolin joined her two days later, and no one has done better since.\n\nSource: https://fr.wikipedia.org/wiki/Wu_Minxia",
+    "astuce": "WU sounds like wǔ, “five” in Chinese: WU Minxia was the first to five Olympic diving titles."
+  },
+  {
+    "id": "eda730bc-72ab-46e1-bbcd-4abf7d1e0dc4",
+    "statut": "traduite",
+    "enonce": "Which national rugby union team, nicknamed the “All Blacks,” performs a haka before each of its matches?",
+    "reponse": "New Zealand",
+    "choix": [
+      "New Zealand",
+      "South Africa",
+      "Australia",
+      "Fiji"
+    ],
+    "notesParChoix": null,
+    "explication": "The best-known haka, “Ka Mate,” is a traditional Māori dance.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89quipe_de_Nouvelle-Z%C3%A9lande_de_rugby_%C3%A0_XV",
+    "astuce": null
+  },
+  {
+    "id": "a7d1a56f-0f49-4af9-aa6b-4f9b15721aea",
+    "statut": "traduite",
+    "enonce": "Which national team won its fifth women's World Handball Championship title in December 2025?",
+    "reponse": "Norway",
+    "choix": [
+      "Norway",
+      "France",
+      "Russia",
+      "Denmark"
+    ],
+    "notesParChoix": {
+      "France": "Three world titles (2003, 2017, 2023); defending champion in 2025, it was beaten in the semifinal by Germany and took bronze.",
+      "Russia": "Four titles under its own flag (2001, 2005, 2007, 2009), seven counting the three of the USSR (1982, 1986, 1990), whose record it inherited.",
+      "Denmark": "Only one world title, in 1997."
+    },
+    "explication": "Winners over Germany in the final (23-20) in Rotterdam, the Norwegians, already champions in 1999, 2011, 2015 and 2021, are for the international federation the only team with five titles, one more than Russia — which nevertheless has seven if the USSR's three, whose record it inherited, are added.\n\nSource: https://fr.wikipedia.org/wiki/Championnat_du_monde_féminin_de_handball",
+    "astuce": null
+  },
+  {
+    "id": "51078eb3-d03e-4fc9-a666-02311e1143fc",
+    "statut": "traduite",
+    "enonce": "Which national team holds the record for the most Olympic titles in women's volleyball, with four between 1968 and 1988?",
+    "reponse": "The Soviet Union",
+    "choix": [
+      "The Soviet Union",
+      "Japan",
+      "Cuba",
+      "China"
+    ],
+    "notesParChoix": {
+      "Japan": "Olympic champion in 1964 and 1976, with only two titles.",
+      "Cuba": "Three-time Olympic champion in a row, in 1992, 1996 and 2000: one title fewer than the USSR.",
+      "China": "Olympic champion in 1984, 2004 and 2016: three titles, one fewer than the USSR."
+    },
+    "explication": "The USSR won in 1968, 1972, 1980 and 1988, before the breakup of the Soviet bloc. In between, it lost the 1976 final to Japan and boycotted the 1984 Games.\n\nSource: https://fr.wikipedia.org/wiki/Volley-ball_aux_Jeux_olympiques",
+    "astuce": null
+  },
+  {
+    "id": "b5565590-0c36-4ceb-8a54-66728453e52f",
+    "statut": "traduite",
+    "enonce": "Which national team holds the record for the most Thomas Cup titles, badminton's men's team world championship, with 14?",
+    "reponse": "Indonesia",
+    "choix": [
+      "Indonesia",
+      "China",
+      "Malaysia",
+      "Denmark"
+    ],
+    "notesParChoix": {
+      "China": "The second most successful nation in the Thomas Cup, with 12 titles, the latest in 2026 against France.",
+      "Malaysia": "The first champion in history, in 1949 (as Malaya), but with only five titles.",
+      "Denmark": "The only non-Asian nation to win the Thomas Cup, just once, in 2016."
+    },
+    "explication": "Indonesia has won 14 Thomas Cup titles, the latest in 2020, making it the most successful nation in the competition's history.\n\nSource: https://fr.wikipedia.org/wiki/Championnat_du_monde_de_badminton_par_équipes_masculines",
+    "astuce": null
+  },
+  {
+    "id": "03993bf4-33e7-4a69-9252-c2bb5494ac46",
+    "statut": "traduite",
+    "enonce": "Which form of rugby grew out of a split in England in the late 19th century, when clubs in the North wanted to compensate their players?",
+    "reponse": "Rugby league",
+    "choix": [
+      "Rugby league",
+      "Rugby sevens",
+      "Beach rugby",
+      "Wheelchair rugby"
+    ],
+    "notesParChoix": null,
+    "explication": "This 1895 split stemmed from a disagreement over the professionalism of players. The new federation at first played fifteen-a-side: it only switched to thirteen players in 1906.\n\nSource: https://fr.wikipedia.org/wiki/Rugby_%C3%A0_XIII",
+    "astuce": null
+  },
+  {
+    "id": "1b8fa01c-dbb4-4af5-afab-4bb208628f1c",
+    "statut": "traduite",
+    "enonce": "Which team holds the record for the most Formula 1 World Constructors' Championship titles?",
+    "reponse": "Ferrari",
+    "choix": [
+      "Ferrari",
+      "McLaren",
+      "Williams",
+      "Mercedes"
+    ],
+    "notesParChoix": {
+      "McLaren": "The second most successful team in the constructors' standings, far behind Ferrari.",
+      "Williams": "Nine constructors' titles, the latest in 1997.",
+      "Mercedes": "Eight straight constructors' titles, from 2014 to 2021 (the record for consecutive titles), but far from Ferrari's total."
+    },
+    "explication": "The only team to have competed in every season since 1950, Ferrari won its first constructors' title in 1961 and, despite a long drought since 2008, remains the most successful team in history, with sixteen titles.\n\nSource: https://fr.wikipedia.org/wiki/Championnat_du_monde_de_Formule_1",
+    "astuce": null
+  },
+  {
+    "id": "64bfce69-adc3-4950-b5c5-ea6554840b9f",
+    "statut": "traduite",
+    "enonce": "Which women's combined track and field event is made up of seven disciplines?",
+    "reponse": "The heptathlon",
+    "choix": [
+      "The heptathlon",
+      "The decathlon",
+      "The pentathlon",
+      "The octathlon"
+    ],
+    "notesParChoix": {
+      "The decathlon": "Ten events: it's the men's outdoor combined event.",
+      "The pentathlon": "Five events: the Olympic forerunner of the heptathlon, now contested indoors by women.",
+      "The octathlon": "Eight events: a version contested mostly by young boys."
+    },
+    "explication": "It includes, among others, the 100 m hurdles, the javelin throw and the 800 m.\n\nSource: https://fr.wikipedia.org/wiki/Heptathlon",
+    "astuce": "HEPTAthlon like HEPTAgon: seven sides, seven events."
+  },
+  {
+    "id": "f9e8d521-979e-4318-a695-56789e02ad3b",
+    "statut": "traduite",
+    "enonce": "Which track and field event combines ten different disciplines spread over two days of competition?",
+    "reponse": "The decathlon",
+    "choix": [
+      "The decathlon",
+      "The heptathlon",
+      "The pentathlon",
+      "The triathlon"
+    ],
+    "notesParChoix": null,
+    "explication": "Since 1912, its Olympic champion has traditionally inherited the title of “the world's greatest athlete,” which King Gustav V of Sweden bestowed that year on Jim Thorpe.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9cathlon",
+    "astuce": "DECAthlon, from the Greek deka, “ten”: the same DECA as in DECAde or DECAliter."
+  },
+  {
+    "id": "9fef8af2-e03e-4439-b895-1b6c21ef7c98",
+    "statut": "traduite",
+    "enonce": "Which track and field event, considered the most prestigious, unofficially crowns the fastest man and woman in the world?",
+    "reponse": "The 100 meters",
+    "choix": [
+      "The 100 meters",
+      "The 200 meters",
+      "The 400 meters",
+      "The 60 meters"
+    ],
+    "notesParChoix": {
+      "The 200 meters": "A sprint with a bend, whose record Usain Bolt also holds (19.19, 2009); yet it's the 100 m that is called the blue-ribbon event.",
+      "The 400 meters": "A full lap of the track: a long sprint, not the race of pure speed.",
+      "The 60 meters": "Run mainly indoors, where it replaces the 100 m: indoor tracks almost never have 100 m of straight."
+    },
+    "explication": "The men's world record has belonged to Usain Bolt since 2009, at 9.58 seconds.\n\nSource: https://fr.wikipedia.org/wiki/100_mètres_(athlétisme)",
+    "astuce": null
+  },
+  {
+    "id": "315358ea-a5b0-4adc-9f89-4431c83a4063",
+    "statut": "traduite",
+    "enonce": "Which 42.195 km track and field event owes its name to a battle in ancient Greece?",
+    "reponse": "The marathon",
+    "choix": [
+      "The marathon",
+      "The half marathon",
+      "Cross-country",
+      "The 10,000 meters"
+    ],
+    "notesParChoix": null,
+    "explication": "Legend has it that a Greek messenger ran from Marathon to Athens to announce the victory over the Persians in 490 BC. The distance of 42.195 km, for its part, dates from the 1908 London Games: from Windsor Castle to the royal box.\n\nSource: https://fr.wikipedia.org/wiki/Marathon_(sport)",
+    "astuce": null
+  },
+  {
+    "id": "8afb3a7e-caf0-4ecb-94ed-76c64e14d8bd",
+    "statut": "traduite",
+    "enonce": "Which Olympic event, until the Paris 2024 Games, combined fencing, swimming, horse riding, shooting and running?",
+    "reponse": "Modern pentathlon",
+    "choix": [
+      "Modern pentathlon",
+      "Decathlon",
+      "Heptathlon",
+      "Biathlon"
+    ],
+    "notesParChoix": null,
+    "explication": "Created by Pierre de Coubertin for the 1912 Games, it has replaced riding with an obstacle course since 2025, which will make its Olympic debut in Los Angeles in 2028.\n\nSource: https://fr.wikipedia.org/wiki/Pentathlon_moderne",
+    "astuce": "Five sports, like the five sides of a PENTAgon: that's the modern PENTAthlon."
+  },
+  {
+    "id": "bde71a43-bc03-42b8-bf65-a247b1cd6a1b",
+    "statut": "traduite",
+    "enonce": "Which team holds the men's 4 × 100 meters relay world record, at 36.84 seconds, set in London in 2012?",
+    "reponse": "Jamaica",
+    "choix": [
+      "Jamaica",
+      "The United States",
+      "Great Britain",
+      "Canada"
+    ],
+    "notesParChoix": {
+      "The United States": "A historic sprinting nation, but without the 4 x 100 m relay world record.",
+      "Great Britain": "Olympic relay champion in 2004, without holding the world record.",
+      "Canada": "A competitive sprinting nation, far from the Jamaican record."
+    },
+    "explication": "The team of Nesta Carter, Michael Frater, Yohan Blake and Usain Bolt set this record at the 2012 London Olympics.\n\nSource: https://fr.wikipedia.org/wiki/4_%C3%97_100_m%C3%A8tres",
+    "astuce": null
+  },
+  {
+    "id": "454e7108-b702-4cdb-b509-63e420366e7c",
+    "statut": "traduite",
+    "enonce": "Which two NFL franchises share the record for the most Super Bowl titles, with six wins each?",
+    "reponse": "Pittsburgh Steelers and New England Patriots",
+    "choix": [
+      "Pittsburgh Steelers and New England Patriots",
+      "Dallas Cowboys and San Francisco 49ers",
+      "Green Bay Packers and New York Giants",
+      "Denver Broncos and Las Vegas Raiders"
+    ],
+    "notesParChoix": {
+      "Dallas Cowboys and San Francisco 49ers": "Each has won five Super Bowls, one short of the record.",
+      "Green Bay Packers and New York Giants": "Historic NFL franchises, with four Super Bowl titles each.",
+      "Denver Broncos and Las Vegas Raiders": "Three Super Bowls each (the Raiders won two as Oakland, one as Los Angeles): far from the record of six."
+    },
+    "explication": "The Steelers won their six titles between 1975 and 2009, the Patriots between 2002 and 2019, in the Tom Brady-Bill Belichick era. Beaten 29-13 by Seattle in Super Bowl LX, in February 2026, the Patriots missed the seventh title that would have given them the record outright.\n\nSource: https://fr.wikipedia.org/wiki/Super_Bowl",
+    "astuce": null
+  },
+  {
+    "id": "755188bc-6e9a-476d-8029-79445246a10f",
+    "statut": "traduite",
+    "enonce": "Which two franchises share the record for the most Indian Premier League (IPL) cricket titles, with five each?",
+    "reponse": "Mumbai Indians and Chennai Super Kings",
+    "choix": [
+      "Mumbai Indians and Chennai Super Kings",
+      "Kolkata Knight Riders and Royal Challengers Bengaluru",
+      "Sunrisers Hyderabad and Rajasthan Royals",
+      "Delhi Capitals and Punjab Kings"
+    ],
+    "notesParChoix": {
+      "Kolkata Knight Riders and Royal Challengers Bengaluru": "Three titles for Kolkata (2012, 2014, 2024), two for Bengaluru (2025, 2026): far from the five of MI and CSK.",
+      "Sunrisers Hyderabad and Rajasthan Royals": "Just one title each: Rajasthan in 2008, Hyderabad in 2016.",
+      "Delhi Capitals and Punjab Kings": "Never champions: Delhi lost the 2020 final, Punjab those of 2014 and 2025."
+    },
+    "explication": "Mumbai Indians (2013, 2015, 2017, 2019, 2020) and Chennai Super Kings (2010, 2011, 2018, 2021, 2023) have five titles each; the 2026 edition, won by Royal Challengers Bengaluru (their second title), changed nothing.\n\nSource: https://fr.wikipedia.org/wiki/Indian_Premier_League",
+    "astuce": null
+  },
+  {
+    "id": "dad676ac-d2fd-4609-8309-8ab47c4b4a10",
+    "statut": "traduite",
+    "enonce": "Which two cyclists share the record for overall wins at the Tour of Spain (Vuelta), with four victories each?",
+    "reponse": "Roberto Heras and Primož Roglič",
+    "choix": [
+      "Roberto Heras and Primož Roglič",
+      "Alberto Contador and Chris Froome",
+      "Tony Rominger and Alex Zülle",
+      "Bernard Hinault and Freddy Maertens"
+    ],
+    "notesParChoix": {
+      "Alberto Contador and Chris Froome": "Contador has three wins, Froome two: neither reaches four.",
+      "Tony Rominger and Alex Zülle": "Rominger has three wins, Zülle two (1996 and 1997).",
+      "Bernard Hinault and Freddy Maertens": "Hinault has two wins, Maertens just one (1977)."
+    },
+    "explication": "Roglič equaled Roberto Heras's record by winning the 2024 Vuelta, his fourth victory in the race.\n\nSource: https://fr.wikipedia.org/wiki/Tour_d%27Espagne",
+    "astuce": null
+  },
+  {
+    "id": "15dc02bd-efdc-4192-b840-7c6bc164acbd",
+    "statut": "traduite",
+    "enonce": "Which games, held right after the Olympic Games in the same city, bring together athletes with disabilities?",
+    "reponse": "The Paralympic Games",
+    "choix": [
+      "The Paralympic Games",
+      "The World Games",
+      "The Invictus Games",
+      "The Francophone Games"
+    ],
+    "notesParChoix": null,
+    "explication": "Their origins go back to a sports competition held in 1948 for wounded British veterans. The “para” in the name originally came from “paraplegic.”\n\nSource: https://fr.wikipedia.org/wiki/Jeux_paralympiques",
+    "astuce": "PARAlympics: para is now read as “beside” — the Games held beside the Olympics."
+  },
+  {
+    "id": "dfd08634-45a9-4c73-bf4f-3bf16d82f6a1",
+    "statut": "traduite",
+    "enonce": "Which three cyclists share the record for overall wins at the Tour of Italy (Giro), with five victories each?",
+    "reponse": "Alfredo Binda, Fausto Coppi and Eddy Merckx",
+    "choix": [
+      "Alfredo Binda, Fausto Coppi and Eddy Merckx",
+      "Gino Bartali, Fausto Coppi and Felice Gimondi",
+      "Fausto Coppi, Eddy Merckx and Bernard Hinault",
+      "Alfredo Binda, Gino Bartali and Jacques Anquetil"
+    ],
+    "notesParChoix": {
+      "Gino Bartali, Fausto Coppi and Felice Gimondi": "Bartali and Gimondi won only three Giros each.",
+      "Fausto Coppi, Eddy Merckx and Bernard Hinault": "Hinault won three Giros, short of the record of five victories.",
+      "Alfredo Binda, Gino Bartali and Jacques Anquetil": "Bartali and Anquetil won three and two Giros respectively."
+    },
+    "explication": "Binda won in 1925, 1927, 1928, 1929 and 1933, Coppi in 1940, 1947, 1949, 1952 and 1953, Merckx in 1968, 1970, 1972, 1973 and 1974. In 1930, the organizers even paid Binda not to start.\n\nSource: https://fr.wikipedia.org/wiki/Giro_d%27Italia",
+    "astuce": null
+  },
+  {
+    "id": "3b601c0f-e939-4c26-b6a6-b06b0c1d8326",
+    "statut": "traduite",
+    "enonce": "Who holds the all-time record (men and women combined) for the most Alpine Skiing World Cup wins?",
+    "reponse": "Mikaela Shiffrin",
+    "choix": [
+      "Mikaela Shiffrin",
+      "Lindsey Vonn",
+      "Ingemar Stenmark",
+      "Annemarie Moser-Pröll"
+    ],
+    "notesParChoix": {
+      "Lindsey Vonn": "An American with 84 wins: the women's record until Shiffrin passed her in 2023, but still behind Stenmark (86).",
+      "Ingemar Stenmark": "The Swede had held the all-time record since 1989 (86 wins), until Shiffrin passed him in March 2023.",
+      "Annemarie Moser-Pröll": "Austrian, the dominant force of the 1970s: 62 wins, very far from Shiffrin's total."
+    },
+    "explication": "Shiffrin broke Ingemar Stenmark's record (86 wins, the last in 1989) on March 11, 2023, by winning the slalom in Åre, Sweden: her 87th victory. She celebrated her 100th in February 2025 in Sestriere and has 110 at the end of the 2025-2026 season.\n\nSource: https://fr.wikipedia.org/wiki/Mikaela_Shiffrin",
+    "astuce": "SHIFFrin SHIFTed the record: past Stenmark's 86 World Cup wins, in 2023, and still counting."
+  },
+  {
+    "id": "867077b9-7a09-48b2-9b2b-5c222b1b494a",
+    "statut": "traduite",
+    "enonce": "Who holds the record for the most Olympic medals in equestrian sports, with 14 medals in dressage, 8 of them gold?",
+    "reponse": "Isabell Werth",
+    "choix": [
+      "Isabell Werth",
+      "Anky van Grunsven",
+      "Reiner Klimke",
+      "Nicole Uphoff"
+    ],
+    "notesParChoix": {
+      "Anky van Grunsven": "A Dutch rider, nine Olympic medals, including three consecutive individual dressage titles.",
+      "Reiner Klimke": "A legendary German rider, six Olympic gold medals in team and individual dressage.",
+      "Nicole Uphoff": "A German two-time Olympic individual dressage champion, in 1988 and 1992."
+    },
+    "explication": "A German rider, Isabell Werth won team gold at each of her seven Olympic appearances, from 1992 to 2024, plus one title and six silver medals in individual competition.\n\nSource: https://en.wikipedia.org/wiki/Isabell_Werth",
+    "astuce": null
+  },
+  {
+    "id": "addaf92a-6e53-4481-b383-8b040dbaa6e2",
+    "statut": "traduite",
+    "enonce": "Who became, in 2015, at 17 years and 166 days, the youngest driver in history to start a Formula 1 Grand Prix?",
+    "reponse": "Max Verstappen",
+    "choix": [
+      "Max Verstappen",
+      "Lando Norris",
+      "Jaime Alguersuari",
+      "Sebastian Vettel"
+    ],
+    "notesParChoix": {
+      "Lando Norris": "A British F1 driver, he made his debut at 19, well after Verstappen.",
+      "Jaime Alguersuari": "The former record holder for youngest debut (19), overtaken by Verstappen in 2015.",
+      "Sebastian Vettel": "The youngest F1 world champion in history (23), but not the youngest driver to debut."
+    },
+    "explication": "His early start led the FIA to require drivers to be 18 for a superlicense from 2016. Since June 2024, however, it can grant one at 17 to a driver deemed exceptional: the record is therefore no longer out of reach.\n\nSource: https://fr.wikipedia.org/wiki/Super_Licence_de_la_FIA",
+    "astuce": null
+  },
+  {
+    "id": "ec1e9846-59b6-4687-a037-731a08046c30",
+    "statut": "traduite",
+    "enonce": "According to legend, in which country was rugby born, when a pupil at the school that gave it its name picked up the ball with his hands during a soccer match, in 1823?",
+    "reponse": "England",
+    "choix": [
+      "England",
+      "France",
+      "Wales",
+      "Scotland"
+    ],
+    "notesParChoix": null,
+    "explication": "The legend points to William Webb Ellis, a pupil at Rugby School, in Warwickshire. It rests only on a testimony published more than half a century after the events, and no serious sports historian takes it into account.\n\nSource: https://fr.wikipedia.org/wiki/William_Webb_Ellis",
+    "astuce": "RUGBY is an English town: the sport bears the name of the school where it was supposedly born."
+  },
+  {
+    "id": "f557b8df-bee1-42d6-a205-7a758af31b12",
+    "statut": "traduite",
+    "enonce": "How often is the Rugby World Cup held?",
+    "reponse": "Every 4 years",
+    "choix": [
+      "Every 4 years",
+      "Every 2 years",
+      "Every 3 years",
+      "Every 5 years"
+    ],
+    "notesParChoix": null,
+    "explication": "The first edition took place in 1987, co-hosted by New Zealand and Australia.\n\nSource: https://fr.wikipedia.org/wiki/Coupe_du_monde_de_rugby_%C3%A0_XV",
+    "astuce": null
+  },
+  {
+    "id": "0b77eafd-db07-4e03-b7fc-ee444fe12b73",
+    "statut": "traduite",
+    "enonce": "How often are the Summer Olympic Games held?",
+    "reponse": "Every 4 years",
+    "choix": [
+      "Every 4 years",
+      "Every 2 years",
+      "Every 5 years",
+      "Every 3 years"
+    ],
+    "notesParChoix": null,
+    "explication": "This four-year cycle, called an Olympiad, has been broken only by the two world wars and, more recently, by the one-year postponement of the Tokyo 2020 Games due to the COVID-19 pandemic. Since 1994, the Summer and Winter Games have alternated, hence Games every two years.\n\nSource: https://fr.wikipedia.org/wiki/Jeux_olympiques",
+    "astuce": "The Summer Olympics come around every 4 years, like February 29."
+  },
+  {
+    "id": "2f8bb2e1-6c9d-49bf-83bf-c409680ffc2d",
+    "statut": "traduite",
+    "enonce": "Passed by the U.S. Congress in June 1930, as the recession was setting in, which law sharply raised tariffs on thousands of imported goods and set off a chain of trade retaliation, contributing, according to many economists, to the worsening of the Great Depression?",
+    "reponse": "The Smoot-Hawley Act",
+    "choix": [
+      "The Smoot-Hawley Act",
+      "The Glass-Steagall Act",
+      "The Wagner Act",
+      "The Volstead Act"
+    ],
+    "notesParChoix": {
+      "The Glass-Steagall Act": "A 1933 banking law under Roosevelt: it separated commercial banking from investment banking after the bank failures of the crisis, without touching tariffs.",
+      "The Wagner Act": "A 1935 law at the heart of the New Deal: it guaranteed American workers the right to unionize and bargain collectively.",
+      "The Volstead Act": "A 1919 law that implemented Prohibition of alcohol in the United States, ten years before the crisis."
+    },
+    "explication": "It is named after its two Republican sponsors, Senator Reed Smoot and Representative Willis Hawley. In response to the higher American tariffs, some twenty countries imposed high tariffs of their own over the next two years; world trade fell by more than 60% between 1929 and 1934, making the Smoot-Hawley Act one of the historic symbols of procyclical protectionist policies.\n\nSource: https://fr.wikipedia.org/wiki/Loi_Hawley-Smoot",
+    "astuce": null
+  },
+  {
+    "id": "30e4803e-db15-430f-8fdc-124c08f05ddc",
+    "statut": "traduite",
+    "enonce": "Author in 1948 of the textbook “Economics,” which popularized the “neoclassical synthesis” combining standard microeconomics and Keynesian macroeconomics, which economist became in 1970 the first American to receive the Nobel Prize in Economics?",
+    "reponse": "Paul Samuelson",
+    "choix": [
+      "Paul Samuelson",
+      "John Hicks",
+      "Milton Friedman",
+      "Simon Kuznets"
+    ],
+    "notesParChoix": null,
+    "explication": "Samuelson's textbook, one of the best-selling economics books in the world, spread widely the idea that neoclassical market theory and Keynesian stabilization policies are compatible; Samuelson received the Nobel Prize in Economics in 1970, the first awarded to an American.\n\nSource: https://fr.wikipedia.org/wiki/Paul_Samuelson",
+    "astuce": "SAMuelson, like Uncle SAM: the first American to receive the Nobel Prize in Economics, in 1970."
+  }
+]

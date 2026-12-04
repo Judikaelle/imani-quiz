@@ -1,0 +1,635 @@
+[
+  {
+    "id": "c12c308f-b368-46a0-bf6e-80669ca9b5b8",
+    "statut": "traduite",
+    "enonce": "Which 1925 Soviet film, directed by Sergei Eisenstein, is famous for its massacre scene on the Odessa Steps, now a benchmark of film editing?",
+    "reponse": "Battleship Potemkin",
+    "choix": ["Battleship Potemkin", "Man with a Movie Camera", "October", "The General Line"],
+    "notesParChoix": {
+      "Man with a Movie Camera": "An experimental Soviet film by Dziga Vertov (1929), with no actors and no script.",
+      "October": "Another Eisenstein film (1928), about the October Revolution, without the staircase scene.",
+      "The General Line": "Eisenstein's 1929 film about Soviet agricultural collectivization."
+    },
+    "explication": "Yet the massacre on those steps never happened: Eisenstein invented it to dramatize the repression of 1905, even though troops did fire on the crowd elsewhere in Odessa. The baby carriage tumbling down the stairs was borrowed by Brian De Palma in The Untouchables.\n\nSource: https://fr.wikipedia.org/wiki/Le_Cuirass%C3%A9_Potemkine",
+    "astuce": "Odessa's grand staircase is nicknamed the “POTEMKIN Stairs.”"
+  },
+  {
+    "id": "87d88c46-aecc-4537-bf4a-ab806ca0ff65",
+    "statut": "traduite",
+    "enonce": "Which film, dethroned in 1998, had until then held the record for worldwide box-office earnings, with more than $900 million?",
+    "reponse": "Jurassic Park",
+    "choix": ["Jurassic Park", "E.T. the Extra-Terrestrial", "Star Wars", "The Lion King"],
+    "notesParChoix": {
+      "E.T. the Extra-Terrestrial": "Steven Spielberg's film (1982), holder of the worldwide record from 1983 to 1993: it's the one Jurassic Park dethroned.",
+      "Star Wars": "George Lucas's film (1977), holder of the worldwide record from 1978 to 1983, before E.T.",
+      "The Lion King": "A 1994 Disney film, second behind Jurassic Park after its first run ($763.5 million), without ever taking the record."
+    },
+    "explication": "Released in 1993, Steven Spielberg's film earned some $912 million and held the record for five years, until the first film to cross the billion-dollar mark.\n\nSource: https://fr.wikipedia.org/wiki/Jurassic_Park_(film)",
+    "astuce": "JURASSIC PARK's dinosaurs devoured E.T.'s record: Spielberg dethroned himself."
+  },
+  {
+    "id": "2347dd4e-27b4-4d65-866d-2e754a506b82",
+    "statut": "traduite",
+    "enonce": "Which film, directed by James Cameron in 1997, long held the record as the biggest hit at the worldwide box office?",
+    "reponse": "Titanic",
+    "choix": ["Titanic", "Avatar", "Jurassic Park", "Star Wars"],
+    "notesParChoix": null,
+    "explication": "The film won 11 Oscars, tying the record set by Ben-Hur — it was dethroned at the worldwide box office by Avatar, directed by the same James Cameron in 2009.\n\nSource: https://fr.wikipedia.org/wiki/Titanic_(film,_1997)",
+    "astuce": "“I'm the king of the world!”: the line from Titanic, long king of the worldwide box office."
+  },
+  {
+    "id": "4b2f727b-1c99-4fa8-b79e-3025c4047f73",
+    "statut": "traduite",
+    "enonce": "Which film, released in 1968, features the computer HAL 9000?",
+    "reponse": "2001: A Space Odyssey",
+    "choix": ["2001: A Space Odyssey", "A Clockwork Orange", "The Shining", "Dr. Strangelove"],
+    "notesParChoix": {
+      "A Clockwork Orange": "Kubrick's dystopian film, released in 1971, adapted from Anthony Burgess's novel.",
+      "The Shining": "Kubrick's horror film, released in 1980, adapted from Stephen King's novel.",
+      "Dr. Strangelove": "Kubrick's satirical comedy about the nuclear threat, released in 1964."
+    },
+    "explication": "Released a year before humans first walked on the Moon, Stanley Kubrick's film impressed with such technical realism that some conspiracy theories accused Kubrick of helping fake the footage of the Apollo 11 mission. Shifted one place along the alphabet, the letters of HAL give IBM: pure coincidence, Clarke and Kubrick always insisted.\n\nSource: https://fr.wikipedia.org/wiki/2001,_l%27Odyss%C3%A9e_de_l%27espace",
+    "astuce": null
+  },
+  {
+    "id": "d253aa59-aa82-4a9e-ad58-98b9228a8c56",
+    "statut": "traduite",
+    "enonce": "Which multichannel digital sound format was launched in movie theaters in 1992 with “Batman Returns”?",
+    "reponse": "Dolby Digital",
+    "choix": ["Dolby Digital", "THX", "DTS", "SDDS"],
+    "notesParChoix": null,
+    "explication": "Designed for 35 mm prints, its encoding later spread to DVDs, Blu-rays and HD television; today's digital theaters, for their part, play 24-bit PCM sound.\n\nSource: https://fr.wikipedia.org/wiki/Dolby_Digital",
+    "astuce": "Dolby's logo is a double D, as in Dolby Digital."
+  },
+  {
+    "id": "f60e0012-e053-44f7-8674-7ec2b08f0cf6",
+    "statut": "traduite",
+    "enonce": "Which American comedian and TV host hosted the 98th Academy Awards, in March 2026, for the second year in a row?",
+    "reponse": "Conan O'Brien",
+    "choix": ["Conan O'Brien", "Jimmy Kimmel", "Jimmy Fallon", "Trevor Noah"],
+    "notesParChoix": {
+      "Jimmy Kimmel": "He hosted four ceremonies (2017, 2018, 2023 and 2024); in 2026, he only presented awards.",
+      "Jimmy Fallon": "An American late-night host who has never hosted the Oscars.",
+      "Trevor Noah": "A South African comedian, former host of The Daily Show, who has never hosted the Oscars."
+    },
+    "explication": "The ceremony was held on March 15, 2026, at the Dolby Theatre in Los Angeles; Conan O'Brien, a former late-night host, had already hosted the March 2025 ceremony, succeeding Jimmy Kimmel.\n\nSource: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": null
+  },
+  {
+    "id": "4b8f44fe-885e-432e-a0e1-8f8b9f28fd3c",
+    "statut": "traduite",
+    "enonce": "Which feature film became, in 2025, the first animated film to gross more than $2 billion worldwide?",
+    "reponse": "Ne Zha 2",
+    "choix": ["Ne Zha 2", "Frozen II", "Zootopia 2", "Inside Out 2"],
+    "notesParChoix": {
+      "Frozen II": "An American film (2019), far behind: about $1.45 billion.",
+      "Zootopia 2": "A Disney film released in late 2025 that became the highest-grossing Hollywood animated film, but stayed under $2 billion (about $1.87 billion).",
+      "Inside Out 2": "A 2024 Pixar film, record holder for animated films with about $1.7 billion, until Ne Zha 2 overtook it."
+    },
+    "explication": "Released in China on January 29, 2025, this Chinese animated film grossed more than $2.2 billion, becoming the highest-grossing animated film and the highest-grossing non-English-language film in history, and the first non-English-language feature to enter the worldwide top 5 across all categories.\n\nSource: https://en.wikipedia.org/wiki/Ne_Zha_2",
+    "astuce": null
+  },
+  {
+    "id": "3b5b1df2-feac-4351-ba29-d78aeefbadc4",
+    "statut": "traduite",
+    "enonce": "Which film manifesto, presented as a “vow of chastity,” imposes strict shooting rules (handheld camera, natural light, no added music…)?",
+    "reponse": "Dogme 95",
+    "choix": ["Dogme 95", "The French New Wave", "Free Cinema", "Cinéma vérité"],
+    "notesParChoix": {
+      "The French New Wave": "A French film movement born in the late 1950s (Godard, Truffaut, Rohmer…): a generation of filmmakers, not a manifesto with sworn rules.",
+      "Free Cinema": "A British documentary current of the mid-1950s (Lindsay Anderson, Karel Reisz, Tony Richardson), which filmed the working class without varnish.",
+      "Cinéma vérité": "The name given in France, around 1960, to direct cinema (“Chronicle of a Summer” by Jean Rouch and Edgar Morin, 1961): a documentary approach, with no list of sworn rules."
+    },
+    "explication": "Written in Copenhagen by Lars von Trier and Thomas Vinterberg and dated March 13, 1995, this manifesto aims to return to a cinema stripped of technical artifice; Festen (The Celebration, 1998) was the first film to bear its label.\n\nSource: https://fr.wikipedia.org/wiki/Dogme_95",
+    "astuce": "A vow of chastity, rules beyond debate: the vocabulary of the Church — that of DOGMA."
+  },
+  {
+    "id": "f5a5ef11-76fd-4faf-a163-e42e76af88a0",
+    "statut": "traduite",
+    "enonce": "Which French film movement of the late 1950s, led by young Cahiers du cinéma critics turned directors, upended the classic codes of cinema?",
+    "reponse": "The New Wave",
+    "choix": ["The New Wave", "Dogme 95", "Cinéma vérité", "Poetic realism"],
+    "notesParChoix": null,
+    "explication": "The movement favored shooting on real locations, low budgets and greater narrative freedom.\n\nSource: https://fr.wikipedia.org/wiki/Nouvelle_Vague",
+    "astuce": null
+  },
+  {
+    "id": "b9afce45-f71e-4d4b-8d93-5bab60fc08cb",
+    "statut": "traduite",
+    "enonce": "Which prize goes to the best film at the Berlin Film Festival, one of Europe's three major film festivals?",
+    "reponse": "The Golden Bear",
+    "choix": ["The Golden Bear", "The Golden Lion", "The Palme d'Or", "The Golden Leopard"],
+    "notesParChoix": null,
+    "explication": "The bear is the emblem of the city of Berlin, hence the choice of this symbol for the trophy.\n\nSource: https://fr.wikipedia.org/wiki/Ours_d%27or",
+    "astuce": "BERlin sounds like BÄR, German for “bear”: Berlin hands out a Golden Bear."
+  },
+  {
+    "id": "2c9607b9-8aac-4b73-b81a-2e43d94b5fee",
+    "statut": "traduite",
+    "enonce": "Which prize goes to the best film at the Venice Film Festival, the oldest film festival in the world?",
+    "reponse": "The Golden Lion",
+    "choix": ["The Golden Lion", "The Palme d'Or", "The Golden Bear", "The Golden Shell"],
+    "notesParChoix": null,
+    "explication": "The festival, founded in 1932, is held every year on the island of the Lido.\n\nSource: https://fr.wikipedia.org/wiki/Mostra_de_Venise",
+    "astuce": "Venice, city of the winged lion of St. Mark — no wonder its prize is the Golden Lion."
+  },
+  {
+    "id": "66b2d76e-afa0-423a-bdb7-f6de53fb6cb2",
+    "statut": "traduite",
+    "enonce": "Which director won the Palme d'Or twice, for “The White Ribbon” (2009) and “Amour” (2012)?",
+    "reponse": "Michael Haneke",
+    "choix": ["Michael Haneke", "Ken Loach", "Emir Kusturica", "Ruben Östlund"],
+    "notesParChoix": {
+      "Ken Loach": "A double Palme d'Or winner too, but for “The Wind That Shakes the Barley” (2006) and “I, Daniel Blake” (2016).",
+      "Emir Kusturica": "A double Palme d'Or winner too, but for “When Father Was Away on Business” (1985) and “Underground” (1995).",
+      "Ruben Östlund": "A double Palme d'Or winner, but for “The Square” (2017) and “Triangle of Sadness” (2022)."
+    },
+    "explication": "Michael Haneke belongs to a small circle of filmmakers who have won the Palme d'Or twice, with “The White Ribbon” in 2009 and then “Amour” in 2012.\n\nSource: https://fr.wikipedia.org/wiki/Michael_Haneke",
+    "astuce": null
+  },
+  {
+    "id": "abd10405-c2b9-4c71-8535-abfb587c2865",
+    "statut": "traduite",
+    "enonce": "Which director won the Oscar for Best Foreign Language Film in 2005 for “The Sea Inside” (Mar adentro), starring Javier Bardem?",
+    "reponse": "Alejandro Amenábar",
+    "choix": ["Alejandro Amenábar", "Pedro Almodóvar", "Guillermo del Toro", "Carlos Saura"],
+    "notesParChoix": {
+      "Pedro Almodóvar": "Didn't direct “The Sea Inside,” although he also won this Oscar (“All About My Mother,” 2000).",
+      "Guillermo del Toro": "A Mexican director: his “Pan's Labyrinth” was nominated for this Oscar in 2007, without winning.",
+      "Carlos Saura": "A renowned Spanish director, nominated three times for this Oscar, but never a winner."
+    },
+    "explication": "“The Sea Inside” (2004) recounts Ramón Sampedro's fight for the right to die with dignity. Born in Santiago, Chile, in 1972 and raised in Madrid, Alejandro Amenábar is a Spanish-Chilean filmmaker.\n\nSource: https://fr.wikipedia.org/wiki/Alejandro_Amenábar",
+    "astuce": "AmenáBAR, one letter away from MAR, Spanish for “sea”: the director of Mar adentro."
+  },
+  {
+    "id": "8dc31d61-00d5-4b65-8df0-f33c198e5af1",
+    "statut": "traduite",
+    "enonce": "Which director won the Oscar for Best Director in 2018 for “The Shape of Water,” a mix of romance and fantastical creature?",
+    "reponse": "Guillermo del Toro",
+    "choix": ["Guillermo del Toro", "Alfonso Cuarón", "Alejandro González Iñárritu", "Denis Villeneuve"],
+    "notesParChoix": {
+      "Alfonso Cuarón": "Also Mexican, he received this Oscar in 2014 (“Gravity”) and in 2019 (“Roma”).",
+      "Alejandro González Iñárritu": "Also Mexican, he won it two years running: 2015 (“Birdman”) and 2016 (“The Revenant”).",
+      "Denis Villeneuve": "The Québécois director was nominated only once, in 2017, for “Arrival,” without winning."
+    },
+    "explication": "Fascinated by monsters since childhood, Mexican director Guillermo del Toro also won the Golden Lion in Venice and the Oscar for Best Picture for this film. His friends and fellow countrymen Alfonso Cuarón and Alejandro González Iñárritu have also won this Oscar, in other years.\n\nSource: https://fr.wikipedia.org/wiki/Guillermo_del_Toro",
+    "astuce": null
+  },
+  {
+    "id": "b02254af-24fb-44cf-812c-636358695edb",
+    "statut": "traduite",
+    "enonce": "Which director won the Grand Prix at the Cannes Film Festival in 2018, then the Oscar for Best Adapted Screenplay in 2019, for “BlacKkKlansman”?",
+    "reponse": "Spike Lee",
+    "choix": ["Spike Lee", "John Singleton", "Steve McQueen", "Barry Jenkins"],
+    "notesParChoix": {
+      "John Singleton": "African American director of “Boyz n the Hood” (1991), nominated for that film for the Oscars for Best Director and Best Original Screenplay.",
+      "Steve McQueen": "A British director, Oscar winner for “12 Years a Slave,” not for this screenplay.",
+      "Barry Jenkins": "Director of “Moonlight”; in 2019, he was competing for the same Adapted Screenplay Oscar with “If Beale Street Could Talk.”"
+    },
+    "explication": "“BlacKkKlansman” earned Spike Lee the Grand Prix at Cannes in 2018 and then, in 2019, his first competitive Oscar (Best Adapted Screenplay, shared with his three co-writers): until then he had received only an honorary Oscar.\n\nSource: https://fr.wikipedia.org/wiki/Spike_Lee",
+    "astuce": null
+  },
+  {
+    "id": "43f068dd-bc3e-4756-804c-2dc29e3cf38f",
+    "statut": "traduite",
+    "enonce": "Which director received the Grand Prix at the 2025 Cannes Film Festival for a family drama that went on to win the Oscar for Best International Feature Film?",
+    "reponse": "Joachim Trier",
+    "choix": ["Joachim Trier", "Ruben Östlund", "Lars von Trier", "Thomas Vinterberg"],
+    "notesParChoix": {
+      "Ruben Östlund": "A Swedish director, double Palme d'Or winner (“The Square” in 2017, “Triangle of Sadness” in 2022), but not the 2025 Grand Prix winner.",
+      "Lars von Trier": "A Danish director, a distant relative of Joachim Trier: he did win the Grand Prix at Cannes, but in 1996, for “Breaking the Waves.”",
+      "Thomas Vinterberg": "A Danish director, co-founder of Dogme 95: he did win the Oscar for Best International Feature Film, but in 2021, with “Another Round.”"
+    },
+    "explication": "Joachim Trier received the Grand Prix at Cannes 2025 for “Sentimental Value,” which went on to win the Oscar for Best International Feature Film in 2026 for Norway.\n\nSource: https://fr.wikipedia.org/wiki/Valeur_sentimentale",
+    "astuce": null
+  },
+  {
+    "id": "18ccd058-5154-4177-b262-41d5a8e10de0",
+    "statut": "traduite",
+    "enonce": "Which German director won the Palme d'Or at the 1984 Cannes Film Festival for “Paris, Texas,” a road movie shot in the United States and carried by Harry Dean Stanton?",
+    "reponse": "Wim Wenders",
+    "choix": ["Wim Wenders", "Rainer Werner Fassbinder", "Werner Herzog", "Volker Schlöndorff"],
+    "notesParChoix": {
+      "Rainer Werner Fassbinder": "A prolific German director who died in 1982, before “Paris, Texas” came out.",
+      "Werner Herzog": "German director of “Aguirre” and “Fitzcarraldo,” not the maker of “Paris, Texas.”",
+      "Volker Schlöndorff": "German director of “The Tin Drum,” Palme d'Or 1979, but not “Paris, Texas.”"
+    },
+    "explication": "Wim Wenders won the 1984 Palme d'Or for “Paris, Texas,” a melancholy road movie shot in the United States with Harry Dean Stanton and Nastassja Kinski. Wenders even named his production company Road Movies, a co-producer of the film.\n\nSource: https://fr.wikipedia.org/wiki/Paris,_Texas",
+    "astuce": "WENDERS sounds like WANDERS: the director of the road movie."
+  },
+  {
+    "id": "416117b3-da01-4d9f-b7e4-5fda378800cd",
+    "statut": "traduite",
+    "enonce": "Which American director made “A Clockwork Orange,” “The Shining” and “Full Metal Jacket”?",
+    "reponse": "Stanley Kubrick",
+    "choix": ["Stanley Kubrick", "Steven Spielberg", "David Fincher", "Martin Scorsese"],
+    "notesParChoix": {
+      "Steven Spielberg": "Director of “Jaws” and “E.T.”; he made “A.I. Artificial Intelligence” (2001), a project Kubrick had long nurtured.",
+      "David Fincher": "Director of “Se7en” (1995) and “Fight Club” (1999), born in 1962: he was nine when “A Clockwork Orange” came out.",
+      "Martin Scorsese": "Director of “Taxi Driver” and “Goodfellas,” a New Yorker like Kubrick."
+    },
+    "explication": "Known for his extreme perfectionism, he often demanded several dozen takes of the same shot; the “more than a hundred takes” attributed to some scenes of “The Shining,” however, are disputed.\n\nSource: https://fr.wikipedia.org/wiki/Stanley_Kubrick",
+    "astuce": null
+  },
+  {
+    "id": "9299fe60-ce58-4742-9d67-d39739b4a44f",
+    "statut": "traduite",
+    "enonce": "Which American director won the 1990 Palme d'Or for “Wild at Heart,” starring Nicolas Cage and Laura Dern?",
+    "reponse": "David Lynch",
+    "choix": ["David Lynch", "Quentin Tarantino", "David Fincher", "Joel and Ethan Coen"],
+    "notesParChoix": {
+      "Quentin Tarantino": "An American director, Palme d'Or 1994 for “Pulp Fiction,” not 1990.",
+      "David Fincher": "An American director, in competition at Cannes in 2007 with “Zodiac,” but never a Palme d'Or winner.",
+      "Joel and Ethan Coen": "American directors, Palme d'Or 1991 for “Barton Fink,” not 1990."
+    },
+    "explication": "Adapted from a novel by Barry Gifford, this road movie, modestly received at first, has since been considered a classic, and remains one of Lynch's best-known films.\n\nSource: https://fr.wikipedia.org/wiki/Sailor_et_Lula",
+    "astuce": "Lula, Laura Dern and Lynch: in 1990, the Palme d'Or was spelled with an L."
+  },
+  {
+    "id": "a09fb0db-7568-4ebb-aaa9-255438b4a16b",
+    "statut": "traduite",
+    "enonce": "Which American director holds the record for the most Best Director Oscars won (four)?",
+    "reponse": "John Ford",
+    "choix": ["John Ford", "William Wyler", "Frank Capra", "Billy Wilder"],
+    "notesParChoix": {
+      "William Wyler": "Won 3 Best Director Oscars, notably for “Ben-Hur.”",
+      "Frank Capra": "Won 3 Best Director Oscars in the 1930s.",
+      "Billy Wilder": "Won 2 Best Director Oscars."
+    },
+    "explication": "John Ford won four Best Director Oscars, for “The Informer” (1935), “The Grapes of Wrath” (1940), “How Green Was My Valley” (1941) and “The Quiet Man” (1952).\n\nSource: https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director",
+    "astuce": "Just as a FORD has four wheels, John FORD has four Best Director Oscars."
+  },
+  {
+    "id": "60dcab89-96c2-4335-8a42-7f051022e50f",
+    "statut": "traduite",
+    "enonce": "Which American director is known for nonlinear, often violent films such as “Pulp Fiction” and “Kill Bill”?",
+    "reponse": "Quentin Tarantino",
+    "choix": ["Quentin Tarantino", "Martin Scorsese", "David Fincher", "Oliver Stone"],
+    "notesParChoix": {
+      "Martin Scorsese": "American director of “Taxi Driver” and “Goodfellas,” whom Tarantino counts among his role models.",
+      "David Fincher": "American director of “Se7en” and “Fight Club,” best known for his psychological thrillers.",
+      "Oliver Stone": "American director of “Platoon”; he made “Natural Born Killers” (1994) from a Tarantino script."
+    },
+    "explication": "A former video rental store clerk, Tarantino built an eclectic style steeped in references to Asian and Italian genre cinema, blending punchy dialogue and stylized graphic violence.\n\nSource: https://fr.wikipedia.org/wiki/Quentin_Tarantino",
+    "astuce": null
+  },
+  {
+    "id": "bacdde80-a3e5-4621-9c84-0c78ab3d12b3",
+    "statut": "traduite",
+    "enonce": "Which American director made “Fight Club,” “Se7en” and “The Social Network”?",
+    "reponse": "David Fincher",
+    "choix": ["David Fincher", "David Lynch", "Darren Aronofsky", "Christopher Nolan"],
+    "notesParChoix": {
+      "David Lynch": "American filmmaker of “Mulholland Drive” (2001) and the series “Twin Peaks.”",
+      "Darren Aronofsky": "American director of “Requiem for a Dream” and “Black Swan.”",
+      "Christopher Nolan": "British-American director of “Memento,” “Inception” and “Oppenheimer.”"
+    },
+    "explication": "Known for his perfectionism, Fincher piles up takes: more than seventy for some scenes of “Zodiac,” much to Jake Gyllenhaal's dismay, and ninety-nine for one scene of “The Social Network.”\n\nSource: https://fr.wikipedia.org/wiki/David_Fincher",
+    "astuce": "F as in Fight Club, F as in Fincher."
+  },
+  {
+    "id": "1491907d-630e-496f-9552-71d26b7a286c",
+    "statut": "traduite",
+    "enonce": "Which American director made “The Godfather” (1972), often cited among the greatest films in the history of cinema?",
+    "reponse": "Francis Ford Coppola",
+    "choix": ["Francis Ford Coppola", "Martin Scorsese", "Sidney Lumet", "William Friedkin"],
+    "notesParChoix": null,
+    "explication": "Coppola had to battle the Paramount studio to cast Marlon Brando and the young Al Pacino, both deemed risky by the producers — a gamble that nonetheless yielded two of the most celebrated performances in American cinema.\n\nSource: https://fr.wikipedia.org/wiki/Le_Parrain_(film)",
+    "astuce": "Coppola, like the coppola, Sicily's flat cap: just the thing to top The Godfather's mobsters."
+  },
+  {
+    "id": "0edbe6a4-bb9b-4014-95e5-820eb7cb51a9",
+    "statut": "traduite",
+    "enonce": "Which American director, a pioneer of modern narrative editing (close-ups, cross-cutting), made “The Birth of a Nation” in 1915, a film now decried for its racism but technically influential?",
+    "reponse": "D. W. Griffith",
+    "choix": ["D. W. Griffith", "Cecil B. DeMille", "Mack Sennett", "Thomas Edison"],
+    "notesParChoix": {
+      "Cecil B. DeMille": "American director of epics such as “The Ten Commandments,” who came to directing in 1914, six years after Griffith; not the maker of this film.",
+      "Mack Sennett": "Canadian-American producer of silent slapstick (Keystone Studios), not the maker of this film.",
+      "Thomas Edison": "American inventor and producer, a film pioneer but not the director of this film."
+    },
+    "explication": "In “The Birth of a Nation” (1915), D. W. Griffith codified narrative editing techniques (close-up, cross-cutting, wide shot) that remain fundamental, despite the film's openly racist content glorifying the Ku Klux Klan.\n\nSource: https://fr.wikipedia.org/wiki/Naissance_d'une_nation",
+    "astuce": "GRIFFITH sounds like GRIFFIN: a claw mark left for good on film editing."
+  },
+  {
+    "id": "de959ce0-dfd2-400b-ab09-6a092413d3c9",
+    "statut": "traduite",
+    "enonce": "Which American director, often associated with gangster films, made “Goodfellas,” “Casino” and “The Wolf of Wall Street”?",
+    "reponse": "Martin Scorsese",
+    "choix": ["Martin Scorsese", "Francis Ford Coppola", "Brian De Palma", "Michael Mann"],
+    "notesParChoix": null,
+    "explication": "After many nominations without a win, Scorsese finally won the Oscar for Best Director in 2007 for The Departed, recognition that much of the critical establishment considered long overdue.\n\nSource: https://fr.wikipedia.org/wiki/Martin_Scorsese",
+    "astuce": null
+  },
+  {
+    "id": "bcca7d64-e400-486f-8711-babaf2e1f43d",
+    "statut": "traduite",
+    "enonce": "Which British director made “Inception,” “Interstellar” and “The Dark Knight” trilogy?",
+    "reponse": "Christopher Nolan",
+    "choix": ["Christopher Nolan", "Ridley Scott", "Guy Ritchie", "Danny Boyle"],
+    "notesParChoix": null,
+    "explication": "Nolan is known for his attachment to practical effects rather than computer-generated imagery, and for stories that often play with time structure, as in “Memento,” told backwards.\n\nSource: https://fr.wikipedia.org/wiki/Christopher_Nolan",
+    "astuce": null
+  },
+  {
+    "id": "01609fd2-f260-4919-836f-62e4daaf1727",
+    "statut": "traduite",
+    "enonce": "Which Canadian director adapted Frank Herbert's science fiction novel “Dune” into two films released in 2021 and 2024?",
+    "reponse": "Denis Villeneuve",
+    "choix": ["Denis Villeneuve", "Ridley Scott", "Christopher Nolan", "Alfonso Cuarón"],
+    "notesParChoix": {
+      "Ridley Scott": "Directed the original “Blade Runner,” but not the 2021–2024 “Dune” films.",
+      "Christopher Nolan": "Maker of “Interstellar” and “Inception,” but not of “Dune.”",
+      "Alfonso Cuarón": "Mexican director of “Gravity” and “Roma,” not of “Dune.”"
+    },
+    "explication": "Denis Villeneuve directed “Dune” (2021), then “Dune: Part Two” (2024); a third installment, drawn from “Dune Messiah,” was shot in 2025. He had already explored science fiction with “Arrival” and “Blade Runner 2049.”\n\nSource: https://fr.wikipedia.org/wiki/Denis_Villeneuve",
+    "astuce": null
+  },
+  {
+    "id": "fd03f685-655d-4de2-bd39-dacdbd4f1a30",
+    "statut": "traduite",
+    "enonce": "Which Korean director won the Palme d'Or at Cannes and the Oscar for Best Picture in 2019–2020 for “Parasite”?",
+    "reponse": "Bong Joon-ho",
+    "choix": ["Bong Joon-ho", "Park Chan-wook", "Kim Ki-duk", "Lee Chang-dong"],
+    "notesParChoix": null,
+    "explication": "Parasite became the first non-English-language film to win the Oscar for Best Picture in the ceremony's entire history, a symbolic turning point for the worldwide recognition of non-Hollywood cinema.\n\nSource: https://fr.wikipedia.org/wiki/Bong_Joon-ho",
+    "astuce": null
+  },
+  {
+    "id": "ecc3bcee-0c4a-4f7d-995a-5289d1b0a5d0",
+    "statut": "traduite",
+    "enonce": "Which Danish director made “Melancholia” and “Dancer in the Dark,” Palme d'Or in 2000?",
+    "reponse": "Lars von Trier",
+    "choix": ["Lars von Trier", "Thomas Vinterberg", "Susanne Bier", "Nicolas Winding Refn"],
+    "notesParChoix": null,
+    "explication": "Born Lars Trier, he added the particle “von” to his name during his film studies, following the example of Erich von Stroheim.\n\nSource: https://fr.wikipedia.org/wiki/Lars_von_Trier",
+    "astuce": null
+  },
+  {
+    "id": "f5c20153-5767-49b2-8bb8-63e9bc8ccfa6",
+    "statut": "traduite",
+    "enonce": "Which director made “Star Wars” (1977), a franchise that revolutionized the movie merchandising industry?",
+    "reponse": "George Lucas",
+    "choix": ["George Lucas", "Steven Spielberg", "Ridley Scott", "John Carpenter"],
+    "notesParChoix": null,
+    "explication": "Rather than asking Fox for a higher fee, Lucas had secured the merchandising rights to the film — a bet that proved extraordinarily lucrative, generating billions of dollars over several decades.\n\nSource: https://fr.wikipedia.org/wiki/George_Lucas",
+    "astuce": "Star Wars was LUCrative for George LUCas."
+  },
+  {
+    "id": "1331febb-bc31-4262-b06c-fd303183a323",
+    "statut": "traduite",
+    "enonce": "Which French director and ethnologist, one of the founders of visual anthropology, is associated with the “cinéma vérité” movement through films like “Chronicle of a Summer” (1961)?",
+    "reponse": "Jean Rouch",
+    "choix": ["Jean Rouch", "Chris Marker", "Nicolas Philibert", "Raymond Depardon"],
+    "notesParChoix": {
+      "Chris Marker": "A filmmaker of the film essay (“La Jetée,” 1962); his “Le Joli Mai” (1963) draws on cinéma vérité, but he wasn't an ethnologist and didn't co-direct “Chronicle of a Summer.”",
+      "Nicolas Philibert": "A French director of more recent documentaries, such as “To Be and to Have” (2002).",
+      "Raymond Depardon": "A French photographer and documentary director, active mainly from the 1970s on."
+    },
+    "explication": "Jean Rouch, director and ethnologist, co-directed “Chronicle of a Summer” (1961) with Edgar Morin, a founding work of cinéma vérité that films reality in interaction with the camera itself: Parisians are asked “Are you happy?”\n\nSource: https://fr.wikipedia.org/wiki/Jean_Rouch",
+    "astuce": "An ethnologist of Niger, Jean Rouch filmed there all his life, and died there on the road in 2004."
+  },
+  {
+    "id": "763bd5d4-12cf-4f37-bd95-07f93c4b3845",
+    "statut": "traduite",
+    "enonce": "Which Italian director and writer, a controversial figure of politically engaged cinema, made “The Gospel According to St. Matthew” (1964) and was murdered in 1975?",
+    "reponse": "Pier Paolo Pasolini",
+    "choix": ["Pier Paolo Pasolini", "Bernardo Bertolucci", "Marco Bellocchio", "Ermanno Olmi"],
+    "notesParChoix": {
+      "Bernardo Bertolucci": "Italian director of “Last Tango in Paris” and “The Last Emperor,” who was Pasolini's assistant on “Accattone”; died in 2018.",
+      "Marco Bellocchio": "Italian director born in 1939, breakthrough with “Fists in the Pocket” (1965), maker of “Good Morning, Night” (2003).",
+      "Ermanno Olmi": "Italian director of “The Tree of Wooden Clogs,” Palme d'Or 1978; died in 2018."
+    },
+    "explication": "His last film, “Salò, or the 120 Days of Sodom,” came out the very year of his death: he was killed on the night of November 1–2, 1975, on the beach at Ostia, near Rome, in circumstances still debated.\n\nSource: https://fr.wikipedia.org/wiki/Pier_Paolo_Pasolini",
+    "astuce": "PASolini put Bach's St. Matthew PASsion into his Gospel."
+  },
+  {
+    "id": "a294d61a-ec0b-4436-b11c-5f47daaac042",
+    "statut": "traduite",
+    "enonce": "Which French-Polish director, who built a career in Hollywood before settling in France, made “Chinatown” and “The Pianist”?",
+    "reponse": "Roman Polanski",
+    "choix": ["Roman Polanski", "Krzysztof Kieślowski", "Andrzej Wajda", "Jerzy Skolimowski"],
+    "notesParChoix": null,
+    "explication": "The Pianist, inspired by the memoirs of Polish Jewish pianist Władysław Szpilman during the Nazi occupation of Warsaw, earned Polanski the Palme d'Or in 2002 and the Oscar for Best Director in 2003.\n\nSource: https://fr.wikipedia.org/wiki/Roman_Polanski",
+    "astuce": "Polanski's The Pianist, Palme d'Or: a triumph in three P's."
+  },
+  {
+    "id": "e721c01e-8824-4ef7-9112-f8538aa3f717",
+    "statut": "traduite",
+    "enonce": "Which French director made “The Rules of the Game” (1939), now considered one of the greatest films in the history of cinema?",
+    "reponse": "Jean Renoir",
+    "choix": ["Jean Renoir", "Marcel Carné", "Julien Duvivier", "René Clair"],
+    "notesParChoix": {
+      "Marcel Carné": "A great French filmmaker of the same era, but “The Rules of the Game” isn't his.",
+      "Julien Duvivier": "Another master of 1930s French cinema, with no part in this film.",
+      "René Clair": "A French filmmaker of the same generation, with no connection to “The Rules of the Game.”"
+    },
+    "explication": "A comedy of manners about the aristocracy, the upper bourgeoisie and their servants, the film was mostly poorly received in 1939; it was only hailed as a masterpiece after its restored version was screened at the Venice Film Festival in 1959.\n\nSource: https://fr.wikipedia.org/wiki/La_Règle_du_jeu",
+    "astuce": null
+  },
+  {
+    "id": "e5699f9b-630d-411c-8074-b7411d9ecf50",
+    "statut": "traduite",
+    "enonce": "Which French New Wave director, known for his “Six Moral Tales” cycle, made “My Night at Maud's” (1969)?",
+    "reponse": "Éric Rohmer",
+    "choix": ["Éric Rohmer", "François Truffaut", "Jean-Luc Godard", "Claude Chabrol"],
+    "notesParChoix": {
+      "François Truffaut": "A New Wave filmmaker too, but the “Moral Tales” aren't his.",
+      "Jean-Luc Godard": "Another New Wave figure, with no part in the “Moral Tales” cycle.",
+      "Claude Chabrol": "New Wave too, but he didn't direct “My Night at Maud's.”"
+    },
+    "explication": "Éric Rohmer directed “My Night at Maud's” (1969), the third installment of his “Six Moral Tales” cycle, nominated for the Oscar for Best Original Screenplay.\n\nSource: https://fr.wikipedia.org/wiki/Ma_nuit_chez_Maud",
+    "astuce": null
+  },
+  {
+    "id": "2e098191-1671-4905-b003-1838f2556cb3",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : jeu sur le français « jeunet », traduit avec sa glose faute d'équivalent anglais.",
+    "enonce": "Which French director made “Amélie” (2001) and co-directed “The City of Lost Children”?",
+    "reponse": "Jean-Pierre Jeunet",
+    "choix": ["Jean-Pierre Jeunet", "Luc Besson", "Jacques Audiard", "Cédric Klapisch"],
+    "notesParChoix": null,
+    "explication": "Amélie enjoyed international success rare for a French film, helping to lastingly popularize the tourist image of the Montmartre neighborhood in Paris. The City of Lost Children (1995), for its part, was co-signed with Marc Caro.\n\nSource: https://fr.wikipedia.org/wiki/Jean-Pierre_Jeunet",
+    "astuce": "JEUNET sounds like the French jeune, “young”: apt for the director of The City of Lost Children."
+  },
+  {
+    "id": "1c50300a-32d3-4a97-8107-f8554220e47e",
+    "statut": "traduite",
+    "enonce": "Which French director, a major figure of the New Wave, made “The 400 Blows” in 1959?",
+    "reponse": "François Truffaut",
+    "choix": ["François Truffaut", "Jean-Luc Godard", "Éric Rohmer", "Claude Chabrol"],
+    "notesParChoix": null,
+    "explication": "The largely autobiographical film — its hero, Antoine Doinel, is the young Truffaut's double — won him the Best Director prize at the Cannes Film Festival that same year.\n\nSource: https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Truffaut",
+    "astuce": null
+  },
+  {
+    "id": "4d454a1b-57aa-47cd-b34d-264ae83bd4f3",
+    "statut": "traduite",
+    "enonce": "Which French director, a pioneer of special effects and fantasy cinema, had France's first film studio built in Montreuil in 1897?",
+    "reponse": "Georges Méliès",
+    "choix": ["Georges Méliès", "Louis Lumière", "Ferdinand Zecca", "Émile Cohl"],
+    "notesParChoix": {
+      "Louis Lumière": "Inventor of the Cinématographe with his brother Auguste (1895); their films mostly capture real scenes.",
+      "Ferdinand Zecca": "Pathé's in-house filmmaker from 1900 on, known for The Story of a Crime (1901); the 1897 Montreuil studio is Méliès's.",
+      "Émile Cohl": "A pioneer of animated cartoons with Fantasmagorie (1908), eleven years after the Montreuil studio."
+    },
+    "explication": "A former professional magician and director of the Théâtre Robert-Houdin, he developed many tricks still used today, such as the dissolve and superimposition; he also made A Trip to the Moon (1902).\n\nSource: https://fr.wikipedia.org/wiki/Georges_M%C3%A9li%C3%A8s",
+    "astuce": "Méliès, the Magician of Montreuil: three M's for France's first film studio."
+  },
+  {
+    "id": "7f39caa0-d26d-49fd-a71e-d3dc9bad11cb",
+    "statut": "traduite",
+    "enonce": "Which Greek director, known for his contemplative long takes, won the 1998 Palme d'Or for “Eternity and a Day”?",
+    "reponse": "Theo Angelopoulos",
+    "choix": ["Theo Angelopoulos", "Costa-Gavras", "Yorgos Lanthimos", "Nikos Nikolaidis"],
+    "notesParChoix": {
+      "Costa-Gavras": "French-Greek filmmaker of “Z” (1969), also a Palme d'Or winner at Cannes, but in 1982 for “Missing.”",
+      "Yorgos Lanthimos": "Greek director of “The Lobster” (Jury Prize at Cannes in 2015) and “The Favourite.”",
+      "Nikos Nikolaidis": "A more marginal Greek director, never a Palme d'Or winner."
+    },
+    "explication": "The film follows the last days of Alexander, a writer who knows he is dying, played by Bruno Ganz. Angelopoulos conceived it after the deaths of two people close to him, including the actor Gian Maria Volonté, who died during the shooting of “Ulysses' Gaze.”\n\nSource: https://www.festival-cannes.com/2020/palme-d-or-les-annees-1990/",
+    "astuce": "It took an ANGEL to film Eternity: ANGELopoulos."
+  },
+  {
+    "id": "84454bfa-33f9-47ec-9373-c060cac6ddd7",
+    "statut": "traduite",
+    "enonce": "Which Italian director made “L'Avventura” (1960), the first part of a trilogy on incommunicability and alienation in the modern bourgeoisie?",
+    "reponse": "Michelangelo Antonioni",
+    "choix": ["Michelangelo Antonioni", "Federico Fellini", "Luchino Visconti", "Pier Paolo Pasolini"],
+    "notesParChoix": {
+      "Federico Fellini": "Director of “La Dolce Vita,” Palme d'Or at Cannes in 1960, the year “L'Avventura” received a jury prize there.",
+      "Luchino Visconti": "Director of “The Leopard,” not the maker of “L'Avventura.”",
+      "Pier Paolo Pasolini": "Italian director and poet, more provocative, not the maker of “L'Avventura.”"
+    },
+    "explication": "Michelangelo Antonioni directed “L'Avventura” (1960), which opens his trilogy on incommunicability with “La Notte” and “L'Eclisse,” marked by a contemplative pace that broke with classical storytelling.\n\nSource: https://fr.wikipedia.org/wiki/L'avventura",
+    "astuce": null
+  },
+  {
+    "id": "08e3c491-793d-4edb-9db7-e5496e4f4ca1",
+    "statut": "traduite",
+    "enonce": "Which Italian director made the Dollars Trilogy with Clint Eastwood, including “The Good, the Bad and the Ugly”?",
+    "reponse": "Sergio Leone",
+    "choix": ["Sergio Leone", "Federico Fellini", "Michelangelo Antonioni", "Bernardo Bertolucci"],
+    "notesParChoix": null,
+    "explication": "Leone reinvented the western, a genre until then dominated by Hollywood, by shooting it largely in Spain on a small budget — a style nicknamed the “spaghetti western” in reference to its Italian origin.\n\nSource: https://fr.wikipedia.org/wiki/Sergio_Leone",
+    "astuce": "LEONE is Italian for “lion”: Sergio Leone, the lion of the spaghetti western."
+  },
+  {
+    "id": "5d127578-b7ef-4eb8-93f0-d221db12fe33",
+    "statut": "traduite",
+    "enonce": "Which Italian director, maker of “La Dolce Vita” and “8½,” is one of the major figures of 20th-century Italian auteur cinema?",
+    "reponse": "Federico Fellini",
+    "choix": ["Federico Fellini", "Michelangelo Antonioni", "Vittorio De Sica", "Luchino Visconti"],
+    "notesParChoix": {
+      "Michelangelo Antonioni": "Another master of modern Italian cinema, maker of “L'Avventura” (1960) and “Blow-Up” (1966).",
+      "Vittorio De Sica": "A figure of Neorealism, director of “Bicycle Thieves” (1948).",
+      "Luchino Visconti": "Director of “The Leopard” (1963) and “Death in Venice” (1971)."
+    },
+    "explication": "The word “paparazzi” comes from the name of a photographer character in “La Dolce Vita” (1960).\n\nSource: https://fr.wikipedia.org/wiki/Federico_Fellini",
+    "astuce": null
+  },
+  {
+    "id": "fca0a3ee-dc59-49a3-9b9a-de4bf1c51b27",
+    "statut": "traduite",
+    "enonce": "Which Italian director, a major figure of Neorealism, made “Bicycle Thieves” (1948), shot with nonprofessional actors in the streets of Rome?",
+    "reponse": "Vittorio De Sica",
+    "choix": ["Vittorio De Sica", "Roberto Rossellini", "Luchino Visconti", "Federico Fellini"],
+    "notesParChoix": {
+      "Roberto Rossellini": "Another pioneer of Neorealism, but this film isn't his.",
+      "Luchino Visconti": "He too came out of Neorealism, but he didn't direct this film.",
+      "Federico Fellini": "An Italian filmmaker too, but he didn't move into directing until 1950."
+    },
+    "explication": "In 1952, a poll of filmmakers and critics by the British magazine Sight and Sound voted it the greatest film of all time.\n\nSource: https://fr.wikipedia.org/wiki/Le_Voleur_de_bicyclette",
+    "astuce": null
+  },
+  {
+    "id": "985cfd80-3db6-47bc-ada3-09090a8c656c",
+    "statut": "traduite",
+    "enonce": "Which Japanese director won the Oscar for Best Animated Feature in 2024 with “The Boy and the Heron”?",
+    "reponse": "Hayao Miyazaki",
+    "choix": ["Hayao Miyazaki", "Isao Takahata", "Mamoru Hosoda", "Makoto Shinkai"],
+    "notesParChoix": {
+      "Isao Takahata": "Co-founder of Ghibli, died in 2018; “The Tale of the Princess Kaguya” was only nominated for the Oscars.",
+      "Mamoru Hosoda": "Nominated for the 2019 Oscar for Best Animated Feature for “Mirai,” without winning.",
+      "Makoto Shinkai": "Director of “Your Name.” (2016) and “Suzume” (2022)."
+    },
+    "explication": "It is his second Oscar for Best Animated Feature, twenty-one years after “Spirited Away,” for which he had refused to collect the statuette in 2003 in protest against the Iraq War.\n\nSource: https://fr.wikipedia.org/wiki/Hayao_Miyazaki",
+    "astuce": null
+  },
+  {
+    "id": "3b1e4869-7344-4399-8b72-0bcd06ca31a7",
+    "statut": "traduite",
+    "enonce": "Which Japanese director made “Seven Samurai” and “Rashomon,” a major figure of world classic cinema?",
+    "reponse": "Akira Kurosawa",
+    "choix": ["Akira Kurosawa", "Yasujirō Ozu", "Kenji Mizoguchi", "Nagisa Ōshima"],
+    "notesParChoix": {
+      "Yasujirō Ozu": "Master of the family drama (“Tokyo Story,” 1953), another great name of classic Japanese cinema, but neither “Rashomon” nor “Seven Samurai.”",
+      "Kenji Mizoguchi": "Another master of classic Japanese cinema, maker of “Ugetsu” (1953), Silver Lion in Venice.",
+      "Nagisa Ōshima": "A filmmaker of a younger generation (born in 1932), known for “In the Realm of the Senses” (1976) and “Merry Christmas, Mr. Lawrence.”"
+    },
+    "explication": "Seven Samurai directly inspired the American western The Magnificent Seven, one example among many of Kurosawa's considerable influence on Western cinema, notably on George Lucas, who cites The Hidden Fortress as the main inspiration for Star Wars.\n\nSource: https://fr.wikipedia.org/wiki/Akira_Kurosawa",
+    "astuce": null
+  },
+  {
+    "id": "baf913c4-7ae8-43bf-8e8c-661bcc67ec47",
+    "statut": "traduite",
+    "enonce": "Which Soviet director adapted Stanisław Lem's science fiction novel “Solaris” in 1972?",
+    "reponse": "Andrei Tarkovsky",
+    "choix": ["Andrei Tarkovsky", "Sergei Eisenstein", "Andrei Konchalovsky", "Elem Klimov"],
+    "notesParChoix": {
+      "Sergei Eisenstein": "Soviet director of “Battleship Potemkin,” died in 1948, long before “Solaris.”",
+      "Andrei Konchalovsky": "Another Soviet director, a collaborator of Tarkovsky, but not the maker of “Solaris.”",
+      "Elem Klimov": "Soviet director of “Come and See” (1985), not of “Solaris.”"
+    },
+    "explication": "“Solaris” won the Grand Prix Spécial du Jury at the 1972 Cannes Film Festival. Tarkovsky wanted to give science fiction an emotional depth he found lacking in American films of the genre, which in his view focused too much on technical progress.\n\nSource: https://fr.wikipedia.org/wiki/Solaris_(film,_1972)",
+    "astuce": null
+  },
+  {
+    "id": "d236f9c4-372c-45e2-a23d-5b98c9ac3b4b",
+    "statut": "traduite",
+    "enonce": "Which Soviet director made “Man with a Movie Camera” (1929), an experimental documentary with no actors or intertitles, famous for its editing innovations?",
+    "reponse": "Dziga Vertov",
+    "choix": ["Dziga Vertov", "Sergei Eisenstein", "Vsevolod Pudovkin", "Alexander Dovzhenko"],
+    "notesParChoix": {
+      "Sergei Eisenstein": "A great Soviet theorist of editing too, but this film isn't his.",
+      "Vsevolod Pudovkin": "A Soviet filmmaker and editing theorist too, but this film isn't his.",
+      "Alexander Dovzhenko": "A Ukrainian Soviet filmmaker of the same era, but this film isn't his."
+    },
+    "explication": "A manifesto of the “Kino-Eye,” the film was shot by Mikhail Kaufman, Vertov's brother, and edited by Yelizaveta Svilova, his wife.\n\nSource: https://fr.wikipedia.org/wiki/L'Homme_à_la_caméra",
+    "astuce": "DZIGA, dziga, dziga: for Vertov, the sound of a camera crank turning."
+  },
+  {
+    "id": "dca06352-a001-4b26-8dfa-a08646b4ec06",
+    "statut": "traduite",
+    "enonce": "Which Swedish director, considered one of the greatest filmmakers of the 20th century, made “The Seventh Seal” and “Persona”?",
+    "reponse": "Ingmar Bergman",
+    "choix": ["Ingmar Bergman", "Roy Andersson", "Lasse Hallström", "Jan Troell"],
+    "notesParChoix": null,
+    "explication": "His contemplative style, obsessed with death, faith and the silence of God, left a deep mark on auteur cinema worldwide — the image of the Knight playing chess against Death, in The Seventh Seal, has become a cultural icon.\n\nSource: https://fr.wikipedia.org/wiki/Ingmar_Bergman",
+    "astuce": null
+  },
+  {
+    "id": "046acda3-83d4-4b15-b965-8faa5ae0c481",
+    "statut": "traduite",
+    "enonce": "Which Taiwanese director made “Brokeback Mountain” and “Life of Pi”?",
+    "reponse": "Ang Lee",
+    "choix": ["Ang Lee", "John Woo", "Wong Kar-wai", "Zhang Yimou"],
+    "notesParChoix": null,
+    "explication": "Ang Lee won the Oscar for Best Director twice, for “Brokeback Mountain” in 2006 and “Life of Pi” in 2013, two films with radically different visual and thematic worlds.\n\nSource: https://fr.wikipedia.org/wiki/Ang_Lee",
+    "astuce": null
+  },
+  {
+    "id": "3d643ef7-2606-4b7f-8603-cf3e3bbd2759",
+    "statut": "traduite",
+    "enonce": "Which director, known for vivid colors and themes of desire and identity, made “Talk to Her” and “Pain and Glory”?",
+    "reponse": "Pedro Almodóvar",
+    "choix": ["Pedro Almodóvar", "Alejandro Amenábar", "Guillermo del Toro", "Carlos Saura"],
+    "notesParChoix": {
+      "Alejandro Amenábar": "Spanish-Chilean director of “Thesis,” “The Others” and “The Sea Inside,” Oscar for Best Foreign Language Film.",
+      "Guillermo del Toro": "Mexican filmmaker of the fantastic (“Pan's Labyrinth,” “The Shape of Water”); Almodóvar in fact produced his “The Devil's Backbone.”",
+      "Carlos Saura": "A great name of Spanish cinema (1932–2023), maker of “Cría Cuervos” and “Carmen,” but of neither of these two films."
+    },
+    "explication": "A major figure of the Madrid Movida after the end of Francoism, Almodóvar built a body of work blending flamboyant melodrama and social satire, often centered on complex female characters. In “Pain and Glory” (2019), Antonio Banderas plays a filmmaker at the end of his career, a double of Almodóvar himself, and won the Best Actor award at Cannes for it.\n\nSource: https://fr.wikipedia.org/wiki/Pedro_Almod%C3%B3var",
+    "astuce": null
+  }
+]

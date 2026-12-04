@@ -1,0 +1,912 @@
+[
+  {
+    "id": "9c6e8ca2-ccfa-4f02-aefc-4575de545f68",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel dans l'astuce : Rome et le Vatican sont deux capitales européennes plus proches l'une de l'autre que Vienne et Bratislava.",
+    "enonce": "Vienna is the capital of which country?",
+    "reponse": "Austria",
+    "choix": [
+      "Austria",
+      "Hungary",
+      "Slovakia",
+      "Switzerland"
+    ],
+    "notesParChoix": null,
+    "explication": "Vienna is the capital of Austria (Europe).\n\nSource: https://www.wikidata.org/wiki/Q40#inverse",
+    "astuce": "Vienna, on the Danube: Austria. Bratislava, an hour away, is Europe's closest capital to another."
+  },
+  {
+    "id": "12442112-0a16-4469-af2c-126a6af8b148",
+    "statut": "traduite",
+    "enonce": "Vientiane is the capital of which country?",
+    "reponse": "Laos",
+    "choix": [
+      "Laos",
+      "Myanmar",
+      "Cambodia",
+      "Thailand"
+    ],
+    "notesParChoix": null,
+    "explication": "Vientiane is the capital of Laos (Asia).\n\nSource: https://www.wikidata.org/wiki/Q819#inverse",
+    "astuce": "Vientiane, on the Mekong: capital of Laos, Southeast Asia's only landlocked country."
+  },
+  {
+    "id": "8d23cd34-11a7-4977-827f-dcea4f916274",
+    "statut": "traduite",
+    "enonce": "Vilnius is the capital of which country?",
+    "reponse": "Lithuania",
+    "choix": [
+      "Lithuania",
+      "Belarus",
+      "Estonia",
+      "Latvia"
+    ],
+    "notesParChoix": null,
+    "explication": "Vilnius is the capital of Lithuania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q37#inverse",
+    "astuce": "Vilnius: Lithuania, which with Poland formed Europe's largest state in the 15th century."
+  },
+  {
+    "id": "7ecd6713-4e67-41ac-9c89-b5d79bb91b80",
+    "statut": "traduite",
+    "enonce": "Washington is the capital of which country?",
+    "reponse": "United States",
+    "choix": [
+      "United States",
+      "Australia",
+      "Canada",
+      "United Kingdom"
+    ],
+    "notesParChoix": null,
+    "explication": "Washington is the capital of the United States (North America).\n\nSource: https://www.wikidata.org/wiki/Q30#inverse",
+    "astuce": "Washington lies in no state: D.C. was carved out on purpose between Maryland and Virginia. USA."
+  },
+  {
+    "id": "71d4aa83-1e2a-4bee-a774-3fdefc9c4e00",
+    "statut": "traduite",
+    "enonce": "Wellington is the capital of which country?",
+    "reponse": "New Zealand",
+    "choix": [
+      "New Zealand",
+      "Australia",
+      "Fiji",
+      "Papua New Guinea"
+    ],
+    "notesParChoix": null,
+    "explication": "Wellington is the capital of New Zealand (Oceania).\n\nSource: https://www.wikidata.org/wiki/Q664#inverse",
+    "astuce": "Wellington, not Auckland: the world's southernmost capital, chosen for being mid-country."
+  },
+  {
+    "id": "5a14d32e-60fd-4458-bb35-71c794437698",
+    "statut": "traduite",
+    "enonce": "Windhoek is the capital of which country?",
+    "reponse": "Namibia",
+    "choix": [
+      "Namibia",
+      "Angola",
+      "Botswana",
+      "Zambia"
+    ],
+    "notesParChoix": null,
+    "explication": "Windhoek is the capital of Namibia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1030#inverse",
+    "astuce": "Windhoek, “windy corner” in Afrikaans: Namibia and its coastal desert."
+  },
+  {
+    "id": "a9c91412-72b7-4c08-aeac-6084ebbed6ba",
+    "statut": "traduite",
+    "enonce": "Yamoussoukro is the capital of which country?",
+    "reponse": "Ivory Coast",
+    "choix": [
+      "Ivory Coast",
+      "Burkina Faso",
+      "Guinea",
+      "Mali"
+    ],
+    "notesParChoix": null,
+    "explication": "Yamoussoukro is the birthplace of Félix Houphouët-Boigny, the country's first president, who made it the official capital in 1983. Wide avenues and palaces followed, but most ministries and embassies stayed in Abidjan, the great port on the Ébrié Lagoon, which remains the economic capital and by far the country's largest city.\n\nSource: https://www.wikidata.org/wiki/Q1008#inverse",
+    "astuce": "A St. Peter's of Rome in the middle of the IVORY COAST: the Yamoussoukro basilica is modeled on it."
+  },
+  {
+    "id": "8ee312d5-6c1d-490c-b9d2-c187741b3f69",
+    "statut": "traduite",
+    "enonce": "Yaoundé is the capital of which country?",
+    "reponse": "Cameroon",
+    "choix": [
+      "Cameroon",
+      "Central African Republic",
+      "Republic of the Congo",
+      "Chad"
+    ],
+    "notesParChoix": null,
+    "explication": "Yaoundé grew out of a German military post, Jaunde, founded in 1889 in the days of colonial Kamerun, on a plateau of hills more than 700 meters above sea level. Capital of Cameroon under French administration, it remained so at independence, in 1960. Douala, the great port on the Wouri estuary, is still the economic capital. And it was that river that named the country: struck by the abundance of shrimp, the Portuguese had called it Rio dos Camarões, the “river of shrimp.”\n\nSource: https://www.wikidata.org/wiki/Q1009#inverse",
+    "astuce": null
+  },
+  {
+    "id": "581df79a-ce2a-43ec-94a3-0136fcaa97ae",
+    "statut": "traduite",
+    "enonce": "Zagreb is the capital of which country?",
+    "reponse": "Croatia",
+    "choix": [
+      "Croatia",
+      "Bosnia and Herzegovina",
+      "Serbia",
+      "Slovenia"
+    ],
+    "notesParChoix": null,
+    "explication": "Zagreb is the capital of Croatia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q224#inverse",
+    "astuce": "Zagreb, on the Sava: Croatia, whose flag bears the red-and-white checkerboard."
+  },
+  {
+    "id": "c2bbf1ff-7d40-4001-99c7-8deb1e23bab7",
+    "statut": "traduite",
+    "enonce": "Against the rule of which sovereign did the popular revolt of the Sicilian Vespers break out in Palermo in 1282?",
+    "reponse": "Charles of Anjou",
+    "choix": [
+      "Charles of Anjou",
+      "Peter III of Aragon",
+      "Robert Guiscard",
+      "Frederick II Hohenstaufen"
+    ],
+    "notesParChoix": {
+      "Peter III of Aragon": "The ruler called to the throne of Sicily after the revolt, taking advantage of the Angevins' fall.",
+      "Robert Guiscard": "Norman leader who conquered southern Italy in the 11th century, long before the Vespers.",
+      "Frederick II Hohenstaufen": "Emperor and King of Sicily who died in 1250, before Angevin rule."
+    },
+    "explication": "On March 30, 1282, in Palermo, a riot against the Angevin occupiers escalated into a general uprising; Sicily then passed to the crown of Peter III of Aragon.\n\nSource: https://fr.wikipedia.org/wiki/Vêpres_siciliennes",
+    "astuce": null
+  },
+  {
+    "id": "3cd27518-b6e8-4ca7-93ce-ccfaf5636542",
+    "statut": "traduite",
+    "enonce": "In January 1077, which Holy Roman sovereign humbled himself for three days, dressed as a penitent, before Pope Gregory VII at Canossa Castle to have his excommunication lifted?",
+    "reponse": "Henry IV",
+    "choix": [
+      "Henry IV",
+      "Frederick Barbarossa",
+      "Otto I",
+      "Charles V"
+    ],
+    "notesParChoix": {
+      "Frederick Barbarossa": "12th-century German emperor who fought the Lombard League at Legnano in 1176.",
+      "Otto I": "The first Holy Roman Emperor, crowned in 962, more than a century before Canossa.",
+      "Charles V": "16th-century emperor, a contemporary of Luther, long after this dispute."
+    },
+    "explication": "Excommunicated by Gregory VII during the Investiture Controversy, Henry IV, then King of the Romans (he would not be crowned emperor until 1084), crossed the Alps in the dead of winter and waited three days outside Canossa Castle before obtaining the pope's pardon.\n\nSource: https://fr.wikipedia.org/wiki/Querelle_des_Investitures",
+    "astuce": "Two Henry IVs bowed to the Church: the King of France by abjuring, the emperor at Canossa."
+  },
+  {
+    "id": "a07b1ff6-2330-4583-80ff-4a12fdcf35dd",
+    "statut": "traduite",
+    "enonce": "At what place on the banks of the Thames did the King of England have to accept the demands of his rebel barons, on June 15, 1215?",
+    "reponse": "Runnymede",
+    "choix": [
+      "Runnymede",
+      "Windsor",
+      "Westminster",
+      "Oxford"
+    ],
+    "notesParChoix": {
+      "Windsor": "A neighboring town known for its royal castle: the charter places the meadow “between Windsor and Staines,” but the deal was not struck there.",
+      "Westminster": "Seat of royal power at the gates of London, a city the rebel barons had seized on May 17, 1215.",
+      "Oxford": "A town on the Thames where, in 1258, the barons imposed another reform of royal power, the Provisions of Oxford."
+    },
+    "explication": "It was in this meadow by the Thames that King John granted Magna Carta. He did not sign it: the charter was sealed with the Great Seal of the realm.\n\nSource: https://fr.wikipedia.org/wiki/Magna_Carta",
+    "astuce": "Runny-MEDE: mede is Middle English for “meadow,” and it was in an open meadow that the king gave in."
+  },
+  {
+    "id": "3baea461-636f-4479-bf6f-fe6b96da6bce",
+    "statut": "traduite",
+    "enonce": "In what year did Christopher Columbus first reach the Americas, with funding from the Catholic Monarchs of Spain?",
+    "reponse": "1492",
+    "choix": [
+      "1492",
+      "1498",
+      "1500",
+      "1485"
+    ],
+    "notesParChoix": {
+      "1485": "The year Columbus, his plan rejected by the King of Portugal, settled in Castile to win over the Catholic Monarchs.",
+      "1498": "The year of Columbus's third voyage: he then set foot on the American mainland for the first time, on the coast of present-day Venezuela.",
+      "1500": "The year Columbus, arrested on Hispaniola by an envoy of the Catholic Monarchs, was sent back to Spain."
+    },
+    "explication": "Convinced he had reached the Indies by sailing west, Columbus never knew that he had just discovered, for Europeans, a continent until then unknown to them.\n\nSource: https://fr.wikipedia.org/wiki/Christophe_Colomb",
+    "astuce": "It rhymes: “In fourteen hundred ninety-two, Columbus sailed the ocean blue” — 1492."
+  },
+  {
+    "id": "a1500a60-307e-4a22-93d0-7c29db6de1d3",
+    "statut": "traduite",
+    "enonce": "In what year did Constantinople fall to the Ottomans led by Mehmed II, conventionally marking the end of the Middle Ages?",
+    "reponse": "1453",
+    "choix": [
+      "1453",
+      "1492",
+      "1204",
+      "1517"
+    ],
+    "notesParChoix": {
+      "1204": "Two and a half centuries too early.",
+      "1492": "Almost forty years too late.",
+      "1517": "More than sixty years too late."
+    },
+    "explication": "On May 29, 1453, after a siege of nearly two months, the troops of Mehmed II captured Constantinople, ending the Byzantine Empire.\n\nSource: https://fr.wikipedia.org/wiki/Chute_de_Constantinople",
+    "astuce": null
+  },
+  {
+    "id": "cbab0c62-208d-4e43-9e82-2d875398b917",
+    "statut": "traduite",
+    "enonce": "In what year did Cyrus the Great take Babylon, ending the Neo-Babylonian Empire?",
+    "reponse": "539 BC",
+    "choix": [
+      "539 BC",
+      "550 BC",
+      "525 BC",
+      "530 BC"
+    ],
+    "notesParChoix": {
+      "550 BC": "The year Cyrus subdued Media, even before conquering Lydia and Babylon.",
+      "525 BC": "The year his son and successor Cambyses II conquered Egypt.",
+      "530 BC": "The year Cyrus died, nine years after taking Babylon."
+    },
+    "explication": "In 539 BC, the Persian army of Cyrus the Great took Babylon without much of a fight, bringing Mesopotamia into the Achaemenid Empire.\n\nSource: https://fr.wikipedia.org/wiki/Cyrus_le_Grand",
+    "astuce": null
+  },
+  {
+    "id": "442ce409-89b2-44b3-a4b2-0d4978162fd8",
+    "statut": "traduite",
+    "enonce": "In what year did Giuseppe Garibaldi lead the Expedition of the Thousand, conquering Sicily and southern Italy in the name of Italian unity?",
+    "reponse": "1860",
+    "choix": [
+      "1860",
+      "1848",
+      "1861",
+      "1870"
+    ],
+    "notesParChoix": {
+      "1848": "The year of the Springtime of Nations: the revolutions that broke out in Italy were crushed, and unity had to wait.",
+      "1861": "The year the unified Kingdom of Italy was officially proclaimed, the year after the expedition.",
+      "1870": "The year Rome was taken, completing Italian unification."
+    },
+    "explication": "In 1860, Garibaldi landed in Sicily with about a thousand volunteers (the “Redshirts”) and conquered the Kingdom of the Two Sicilies, a decisive step in the Risorgimento.\n\nSource: https://fr.wikipedia.org/wiki/Expédition_des_Mille",
+    "astuce": null
+  },
+  {
+    "id": "59d7c45f-7fd4-4cae-a074-5ca9912105d1",
+    "statut": "traduite",
+    "enonce": "In what year did Henry IV sign the Edict of Nantes, granting French Protestants a regulated freedom of worship?",
+    "reponse": "1598",
+    "choix": [
+      "1598",
+      "1572",
+      "1610",
+      "1685"
+    ],
+    "notesParChoix": {
+      "1572": "The year of the St. Bartholomew's Day massacre, more than a quarter century before the edict.",
+      "1610": "The year Henry IV was assassinated, twelve years after signing the edict.",
+      "1685": "The year Louis XIV revoked the Edict of Nantes with the Edict of Fontainebleau."
+    },
+    "explication": "In April 1598, Henry IV promulgated the Edict of Nantes, which ended thirty-six years of Wars of Religion by granting Protestants legal status and certain strongholds.\n\nSource: https://fr.wikipedia.org/wiki/Édit_de_Nantes",
+    "astuce": null
+  },
+  {
+    "id": "e559f49d-3a1d-45f8-a081-f779d1cc0db3",
+    "statut": "traduite",
+    "enonce": "In what year did John Calvin, in exile in Basel, publish the first edition of his Institutes of the Christian Religion?",
+    "reponse": "1536",
+    "choix": [
+      "1536",
+      "1517",
+      "1541",
+      "1555"
+    ],
+    "notesParChoix": {
+      "1517": "Nineteen years too early: Calvin, born in 1509, was then only a child.",
+      "1541": "The year Calvin settled for good in Geneva to organize the Reformed Church there.",
+      "1555": "The year his authority in Geneva stopped being contested, nearly twenty years after the first Institutes."
+    },
+    "explication": "Published in Latin in March 1536, the Institutes would be reworked by Calvin all his life: he translated it into French himself as early as 1541.\n\nSource: https://fr.wikipedia.org/wiki/Jean_Calvin",
+    "astuce": null
+  },
+  {
+    "id": "1250ecdd-1016-435a-b7c1-1ccf3743a194",
+    "statut": "traduite",
+    "enonce": "In what year did Joan of Arc force the English to lift the siege of Orléans, a turning point in the Hundred Years' War?",
+    "reponse": "1429",
+    "choix": [
+      "1429",
+      "1415",
+      "1431",
+      "1453"
+    ],
+    "notesParChoix": {
+      "1415": "Fourteen years too early.",
+      "1431": "Two years too late.",
+      "1453": "More than twenty years too late."
+    },
+    "explication": "In May 1429, Joan of Arc led the relief of Orléans, besieged by the English, a success that revived the cause of the dauphin Charles, crowned at Reims on July 17 of that year.\n\nSource: https://fr.wikipedia.org/wiki/Jeanne_d'Arc",
+    "astuce": "Fourteen twenty-NINE: Orléans freed, and the dauphin's star begins to SHINE."
+  },
+  {
+    "id": "b7300afb-8c34-4161-8e9a-6574ffd79917",
+    "statut": "traduite",
+    "enonce": "In what year did Louis XIV revoke the Edict of Nantes with the Edict of Fontainebleau, driving many French Protestants into exile?",
+    "reponse": "1685",
+    "choix": [
+      "1685",
+      "1598",
+      "1715",
+      "1661"
+    ],
+    "notesParChoix": {
+      "1598": "The year Henry IV signed the Edict of Nantes, 87 years earlier.",
+      "1661": "The year Louis XIV began ruling personally, after Mazarin's death.",
+      "1715": "The year Louis XIV died, thirty years after the revocation."
+    },
+    "explication": "In October 1685, Louis XIV signed the Edict of Fontainebleau, which revoked the Edict of Nantes and drove some 150,000 to 200,000 Huguenots into exile.\n\nSource: https://fr.wikipedia.org/wiki/Révocation_de_l'édit_de_Nantes",
+    "astuce": null
+  },
+  {
+    "id": "1a8ba7dc-c329-45a0-a103-b8263067fa05",
+    "statut": "traduite",
+    "enonce": "In what year did Marco Polo leave Venice on his famous journey to China, with his father and uncle?",
+    "reponse": "1271",
+    "choix": [
+      "1271",
+      "1291",
+      "1250",
+      "1298"
+    ],
+    "notesParChoix": {
+      "1250": "More than twenty years before Marco Polo actually set out.",
+      "1291": "Around 1291 or 1292 depending on the source: departure from China for the journey home, escorting a princess promised to a khan of Persia.",
+      "1298": "The year Marco Polo, imprisoned in Genoa, dictated the account of his travels."
+    },
+    "explication": "In 1271, Marco Polo, then about 17 years old, left Venice with his father and uncle on a journey that would take them all the way to the court of Kublai Khan.\n\nSource: https://fr.wikipedia.org/wiki/Marco_Polo",
+    "astuce": "1271: Marco Polo leaves at 17, and 71 is 17 backward."
+  },
+  {
+    "id": "d02687fd-fe65-4106-a13d-eabd06e9a736",
+    "statut": "traduite",
+    "enonce": "In what year did Martin Luther appear before the Diet of Worms, summoned by Charles V, and refuse to recant his writings?",
+    "reponse": "1521",
+    "choix": [
+      "1521",
+      "1517",
+      "1530",
+      "1545"
+    ],
+    "notesParChoix": {
+      "1517": "Too early: Charles V was not elected emperor until 1519.",
+      "1530": "The year of the Augsburg Confession, the founding text of institutional Lutheranism.",
+      "1545": "Too late: Luther died in 1546, a quarter century after Worms."
+    },
+    "explication": "In April 1521, ordered by Charles V to recant before the Diet of Worms, Luther refused and was placed under the imperial ban.\n\nSource: https://fr.wikipedia.org/wiki/Martin_Luther",
+    "astuce": "At Worms in fifteen twenty-ONE, of all his writings, Luther recanted NONE."
+  },
+  {
+    "id": "a9db7d2a-ca46-4737-8585-114cda1ffa2b",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : Marignan (1515) est la date-repère des écoliers français, inconnue d'un public anglophone.",
+    "enonce": "In what year did Martin Luther make public his 95 Theses against the sale of indulgences, the founding event of the Protestant Reformation?",
+    "reponse": "1517",
+    "choix": [
+      "1517",
+      "1521",
+      "1536",
+      "1555"
+    ],
+    "notesParChoix": {
+      "1521": "The year of the Diet of Worms, where Charles V placed Luther under the imperial ban.",
+      "1536": "The year of the first edition of Calvin's Institutes of the Christian Religion.",
+      "1555": "The year of the Peace of Augsburg, which organized coexistence between Catholics and Lutherans in the Empire."
+    },
+    "explication": "On October 31, 1517, Martin Luther made public his 95 Theses criticizing the practice of indulgences, a text that set off the Protestant Reformation.\n\nSource: https://fr.wikipedia.org/wiki/Martin_Luther",
+    "astuce": "Two years after Marignano (1515), Luther launches the Reformation: 1517."
+  },
+  {
+    "id": "9e667e33-3135-4d24-a667-e6dfda44e3fd",
+    "statut": "traduite",
+    "enonce": "In what year did Napoleon Bonaparte overthrow the Directory in the coup of 18 Brumaire?",
+    "reponse": "1799",
+    "choix": [
+      "1799",
+      "1804",
+      "1795",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1789": "The year the French Revolution began, ten years before 18 Brumaire.",
+      "1795": "The year the Directory was set up, four years before its fall.",
+      "1804": "The year Napoleon was proclaimed Emperor of the French, five years after the coup."
+    },
+    "explication": "On November 9, 1799 (18 Brumaire, Year VIII), Bonaparte overthrew the Directory and established the Consulate, marking the end of the French Revolution as it had begun ten years earlier.\n\nSource: https://fr.wikipedia.org/wiki/Coup_d'État_du_18_Brumaire",
+    "astuce": null
+  },
+  {
+    "id": "61fe38be-db71-456b-b6ba-78ff64f785d4",
+    "statut": "traduite",
+    "enonce": "In what year was Otto I crowned emperor by the pope, founding what would become the Holy Roman Empire?",
+    "reponse": "962",
+    "choix": [
+      "962",
+      "800",
+      "936",
+      "1077"
+    ],
+    "notesParChoix": {
+      "800": "The year Charlemagne was crowned emperor, more than a century and a half earlier.",
+      "936": "The year Otto I was crowned King of Germany, before his imperial coronation.",
+      "1077": "The year of the humiliation at Canossa, more than a century after Otto I."
+    },
+    "explication": "On February 2, 962, in Rome, Pope John XII crowned Otto I Emperor of the Romans, a title that would endure under the name of the Holy Roman Empire.\n\nSource: https://fr.wikipedia.org/wiki/Otton_Ier_(empereur_du_Saint-Empire)",
+    "astuce": "Otto was crowned emperor on 2/2/962: three 2s in the date."
+  },
+  {
+    "id": "b00b59fb-f3e5-461b-874d-caaa030a652b",
+    "statut": "traduite",
+    "enonce": "In what year did Peter the Great crush the army of King Charles XII of Sweden at the Battle of Poltava?",
+    "reponse": "1709",
+    "choix": [
+      "1709",
+      "1721",
+      "1700",
+      "1682"
+    ],
+    "notesParChoix": {
+      "1682": "The year Peter the Great became tsar, still a child.",
+      "1700": "The year the Great Northern War began, nine years before Poltava.",
+      "1721": "The year of the Treaty of Nystad, which formally ended the Great Northern War."
+    },
+    "explication": "On July 8, 1709 (Gregorian calendar), Peter the Great won a decisive victory at Poltava, in present-day Ukraine, that broke Swedish military power in Eastern Europe.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Poltava",
+    "astuce": "Poltava came in the year of the Great Frost: in 1709, the Swedes arrived weakened by the cold."
+  },
+  {
+    "id": "5e711f8a-7a6a-4265-96c9-c0386c0a1224",
+    "statut": "traduite",
+    "enonce": "In what year was Robespierre guillotined, the day after the 9 Thermidor that ended the Reign of Terror?",
+    "reponse": "1794",
+    "choix": [
+      "1794",
+      "1793",
+      "1799",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1789": "The year of the storming of the Bastille, at the very start of the French Revolution.",
+      "1793": "The year Louis XVI was executed and the Terror began, a year before Robespierre's fall.",
+      "1799": "The year of the coup of 18 Brumaire, which brought Napoleon Bonaparte to power."
+    },
+    "explication": "On July 28, 1794 (10 Thermidor, Year II), Robespierre was guillotined along with several of his supporters, the day after his downfall in the coup of 9 Thermidor.\n\nSource: https://fr.wikipedia.org/wiki/Maximilien_de_Robespierre",
+    "astuce": "The king falls in '93, the Incorruptible in '94: Robespierre is guillotined in 1794."
+  },
+  {
+    "id": "274f9c6a-bffd-4447-8c96-b05c81e9a3ed",
+    "statut": "traduite",
+    "enonce": "In what year did World War I begin?",
+    "reponse": "1914",
+    "choix": [
+      "1914",
+      "1917",
+      "1918",
+      "1912"
+    ],
+    "notesParChoix": null,
+    "explication": "Triggered by the assassination of Archduke Franz Ferdinand in Sarajevo, the war mobilized more than 60 million soldiers and caused about ten million military deaths and nine million civilian deaths before the armistice of 1918.\n\nSource: https://fr.wikipedia.org/wiki/Premi%C3%A8re_Guerre_mondiale",
+    "astuce": "The Great War is the “1914–18” war: it begins in 1914."
+  },
+  {
+    "id": "a9804bba-65ec-45a1-9d7c-e3b295cd0585",
+    "statut": "traduite",
+    "enonce": "In what year was the Battle of Marathon, where the Athenians repelled the first Persian invasion?",
+    "reponse": "490 BC",
+    "choix": [
+      "490 BC",
+      "480 BC",
+      "479 BC",
+      "431 BC"
+    ],
+    "notesParChoix": {
+      "480 BC": "That's the year of the Battle of Salamis, ten years later, during the second Persian invasion.",
+      "479 BC": "That's the year of the Battle of Plataea, which ended the Greco-Persian Wars.",
+      "431 BC": "That's the start of the Peloponnesian War, nearly 60 years later."
+    },
+    "explication": "The Battle of Marathon, in 490 BC, saw the Athenian hoplites (and their Plataean allies) repel the first Persian expedition of Darius I.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Marathon",
+    "astuce": null
+  },
+  {
+    "id": "35a0af93-7f1d-4f7d-8304-17e19d4b6541",
+    "statut": "traduite",
+    "enonce": "In what year did the Great Flood of the Seine hit Paris?",
+    "reponse": "1910",
+    "choix": [
+      "1910",
+      "1899",
+      "1906",
+      "1912"
+    ],
+    "notesParChoix": {
+      "1899": "Eleven years too early: no major Seine flood is recorded in Paris that year.",
+      "1906": "Four years too early: no major Seine flood is recorded in Paris that year.",
+      "1912": "Two years too late: after 1910, the next big flood in Paris was in January 1924 (7.32 m at Austerlitz)."
+    },
+    "explication": "On January 28, 1910, the Seine reached 8.62 meters on the gauge at the Pont d'Austerlitz, unseen since 1658, flooding entire neighborhoods of Paris for several weeks. A flood of that scale remains a major risk scenario studied by the authorities today.\n\nSource: https://fr.wikipedia.org/wiki/Crue_de_la_Seine_de_1910",
+    "astuce": "Nineteen-TEN: in about TEN days, the Seine invaded Paris."
+  },
+  {
+    "id": "6326ee19-a990-420f-b8ab-df55b3f79033",
+    "statut": "traduite",
+    "enonce": "In what year was the Bastille stormed?",
+    "reponse": "1789",
+    "choix": [
+      "1789",
+      "1799",
+      "1804",
+      "1792"
+    ],
+    "notesParChoix": {
+      "1792": "The year of the storming of the Tuileries (August 10) and the abolition of the monarchy (September 21, 1792).",
+      "1799": "The year of the coup of 18 Brumaire (November 9, 1799), by which Bonaparte ended the Directory, ten years after the storming of the Bastille.",
+      "1804": "The year of Napoleon I's coronation, on December 2, 1804, at Notre-Dame de Paris."
+    },
+    "explication": "This fortress-prison held only seven prisoners that day, but its storming became the symbol of the popular uprising against royal despotism. July 14 has been the national holiday only since 1880; the date also recalls the Fête de la Fédération, held on July 14, 1790, for the first anniversary of the storming.\n\nSource: https://fr.wikipedia.org/wiki/Prise_de_la_Bastille",
+    "astuce": null
+  },
+  {
+    "id": "10641f98-4b4a-45d2-adcc-60ff14737ed7",
+    "statut": "traduite",
+    "enonce": "In what year did the St. Bartholomew's Day massacre take place, in which several thousand Protestants were killed in Paris and the provinces?",
+    "reponse": "1572",
+    "choix": [
+      "1572",
+      "1598",
+      "1562",
+      "1610"
+    ],
+    "notesParChoix": {
+      "1562": "The year of the massacre of Wassy, which set off the first War of Religion, ten years earlier.",
+      "1598": "The year of the Edict of Nantes, which ended the Wars of Religion twenty-six years later.",
+      "1610": "The year Henry IV was assassinated, nearly forty years after the massacre."
+    },
+    "explication": "On the night of August 23 to 24, 1572, six days after the wedding of Henry of Navarre and Margaret of Valois, a massacre of Protestants broke out in Paris before spreading to other towns in the kingdom. The wedding has gone down in history as the “noces vermeilles,” the “crimson wedding.”\n\nSource: https://fr.wikipedia.org/wiki/Massacre_de_la_Saint-Barthélemy",
+    "astuce": null
+  },
+  {
+    "id": "8f77f3ea-f50a-40dc-93aa-e1249dc07c00",
+    "statut": "traduite",
+    "enonce": "To what year is the East–West Schism, which split the Roman Catholic Church and the Orthodox Church, dated?",
+    "reponse": "1054",
+    "choix": [
+      "1054",
+      "1204",
+      "800",
+      "1517"
+    ],
+    "notesParChoix": {
+      "800": "The year Charlemagne was crowned emperor, more than two centuries before the schism.",
+      "1204": "The year the Fourth Crusade sacked Constantinople: the break then became irreparable, but the schism is still dated to 1054.",
+      "1517": "The year of Luther's 95 Theses, which opened a different rift, within the Western Church."
+    },
+    "explication": "On July 16, 1054, Cardinal Humbert excommunicated the Patriarch of Constantinople, Michael Cerularius, the founding act of the schism between Rome and Constantinople, even though the break only became irreparable with the sack of 1204.\n\nSource: https://fr.wikipedia.org/wiki/Séparation_des_Églises_d'Orient_et_d'Occident",
+    "astuce": null
+  },
+  {
+    "id": "6c78f275-8713-4e6a-bffc-a52b49c30d88",
+    "statut": "traduite",
+    "enonce": "In what year was the German Empire proclaimed in the Hall of Mirrors at the Palace of Versailles?",
+    "reponse": "1871",
+    "choix": [
+      "1871",
+      "1870",
+      "1866",
+      "1848"
+    ],
+    "notesParChoix": {
+      "1848": "The year of the Springtime of Nations, which included a first, failed attempt at German unity.",
+      "1866": "The year of the Austro-Prussian War, an earlier step in German unification.",
+      "1870": "The year the Franco-Prussian War began and of the Battle of Sedan, a few months earlier."
+    },
+    "explication": "On January 18, 1871, in the midst of the Franco-Prussian War, the German Empire was proclaimed at Versailles, uniting the German states under the authority of the King of Prussia, Wilhelm I.\n\nSource: https://fr.wikipedia.org/wiki/Empire_allemand",
+    "astuce": "War in 1870, Empire in 1871: the German Empire was born of that war, the following year."
+  },
+  {
+    "id": "074c58fa-275d-4aaf-b9f9-cb55fa867536",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : Marignan (1515) est la date-repère des écoliers français, inconnue d'un public anglophone.",
+    "enonce": "In what year did Henry V's English army crush a French army that outnumbered it, at the Battle of Agincourt?",
+    "reponse": "1415",
+    "choix": [
+      "1415",
+      "1356",
+      "1429",
+      "1346"
+    ],
+    "notesParChoix": {
+      "1346": "The year of the Battle of Crécy, a major French defeat early in the Hundred Years' War.",
+      "1356": "The year of the Battle of Poitiers, another French defeat of the Hundred Years' War.",
+      "1429": "The year Joan of Arc lifted the siege of Orléans, turning the tide of the war."
+    },
+    "explication": "On October 25, 1415, despite being clearly outnumbered, the army of Henry V of England inflicted a disastrous defeat on the French knights at Agincourt.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_d'Azincourt",
+    "astuce": "Agincourt is Marignano (1515) minus a century: 1415."
+  },
+  {
+    "id": "9c3a7b28-9d48-444e-bac4-9efeac94bea7",
+    "statut": "traduite",
+    "enonce": "In what year was British explorer James Cook killed in a clash with Native Hawaiians in Hawaii?",
+    "reponse": "1779",
+    "choix": [
+      "1779",
+      "1768",
+      "1770",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1768": "The year he set out on his first great voyage of exploration in the Pacific.",
+      "1770": "The year Cook charted the east coast of Australia, on his first voyage.",
+      "1789": "The year of the French Revolution, ten years after Cook's death."
+    },
+    "explication": "On February 14, 1779, James Cook was killed at Kealakekua Bay, in Hawaii, in an altercation during his third voyage of exploration in the Pacific.\n\nSource: https://fr.wikipedia.org/wiki/James_Cook",
+    "astuce": "Cook dies on a 14th, ten years before July 14, 1789: February 14, 1779."
+  },
+  {
+    "id": "bf586963-9c81-44b0-ae3c-018caf930836",
+    "statut": "traduite",
+    "enonce": "In what year did the Battle of Ayacucho, won by General Antonio José de Sucre, seal South America's independence from Spain?",
+    "reponse": "1824",
+    "choix": [
+      "1824",
+      "1810",
+      "1898",
+      "1830"
+    ],
+    "notesParChoix": {
+      "1810": "The year many juntas formed in Spanish America, at the start of the wars of independence, fourteen years before Ayacucho.",
+      "1830": "The year Simón Bolívar died, six years after Ayacucho.",
+      "1898": "The year of the Spanish–American War, in which Spain lost Cuba, Puerto Rico and the Philippines."
+    },
+    "explication": "On December 9, 1824, in Peru, the pro-independence troops commanded by Sucre defeated the royalist army at Ayacucho and forced the viceroy to surrender: Spanish rule on the continent came to an end, even though the fortress of Callao did not surrender until January 1826.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_d'Ayacucho",
+    "astuce": null
+  },
+  {
+    "id": "98049231-55be-4695-b906-0428e28cd49d",
+    "statut": "traduite",
+    "enonce": "In what year did the French defeat at Sedan lead to the capture of Napoleon III and hasten the fall of the Second Empire?",
+    "reponse": "1870",
+    "choix": [
+      "1870",
+      "1871",
+      "1866",
+      "1873"
+    ],
+    "notesParChoix": {
+      "1866": "The year of the Austro-Prussian War, which weakened Austria before the Franco-Prussian conflict.",
+      "1871": "The year the German Empire was proclaimed and of the Paris Commune, the following year.",
+      "1873": "The year the last German occupation troops left France."
+    },
+    "explication": "On September 1, 1870, the French army was crushed at Sedan; the next day, it capitulated and Napoleon III was taken prisoner. The Republic was proclaimed in Paris on September 4.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Sedan",
+    "astuce": "Sedan belongs to what the French simply call “the War of 1870”: the year is in the name."
+  },
+  {
+    "id": "6c9c813d-70be-4315-8be7-85f9d1e712b9",
+    "statut": "traduite",
+    "enonce": "In what year did the Greek fleet, spurred on by Themistocles, defeat the Persian fleet at the Battle of Salamis?",
+    "reponse": "480 BC",
+    "choix": [
+      "480 BC",
+      "490 BC",
+      "479 BC",
+      "483 BC"
+    ],
+    "notesParChoix": {
+      "490 BC": "That's the year of the Battle of Marathon, ten years earlier, during the first Persian invasion.",
+      "479 BC": "That's the year of the Battle of Plataea, which followed Salamis and completed the Greek victory.",
+      "483 BC": "Around that year, Themistocles had the silver of the Laurium mines pay for the triremes that would win at Salamis."
+    },
+    "explication": "Lured by Themistocles into this strait, too narrow to maneuver in, the fleet of Xerxes I lost a great many ships there: it was the turning point of the Greco-Persian Wars, the same year as Thermopylae.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Salamine",
+    "astuce": null
+  },
+  {
+    "id": "fbc418e8-3621-4aeb-816b-a2c1d9a9d4ea",
+    "statut": "traduite",
+    "enonce": "In what year was the Ottoman fleet destroyed by a French, Russian and British coalition at the naval Battle of Navarino, during the Greek War of Independence?",
+    "reponse": "1827",
+    "choix": [
+      "1827",
+      "1821",
+      "1830",
+      "1815"
+    ],
+    "notesParChoix": {
+      "1815": "Six years before the Greek War of Independence even began.",
+      "1821": "The year the Greek War of Independence broke out, six years before Navarino.",
+      "1830": "The year Greek independence was internationally recognized."
+    },
+    "explication": "On October 20, 1827, in the Bay of Navarino, the Ottoman and Egyptian fleet was wiped out by a European coalition, hastening Greece's independence.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Navarin",
+    "astuce": null
+  },
+  {
+    "id": "52fa5733-1b83-459c-83c5-096b1a8e12d7",
+    "statut": "traduite",
+    "enonce": "In what year did the Seven Years' War end with a treaty in which France ceded, among other things, Canada to Great Britain?",
+    "reponse": "1763",
+    "choix": [
+      "1763",
+      "1756",
+      "1783",
+      "1713"
+    ],
+    "notesParChoix": {
+      "1713": "The year of the Treaties of Utrecht, half a century earlier.",
+      "1756": "The year the Seven Years' War began, seven years before it ended.",
+      "1783": "The year of the Treaty of Paris that recognized, for its part, the independence of the United States."
+    },
+    "explication": "Signed on February 10, 1763, the Treaty of Paris ended the Seven Years' War; in it, France lost most of its North American colonial empire to Great Britain.\n\nSource: https://fr.wikipedia.org/wiki/Guerre_de_Sept_Ans",
+    "astuce": "Seven Years' War: 1756 + 7 = 1763."
+  },
+  {
+    "id": "ce0b7c02-6b6d-485b-98c0-9b2f5c30c40b",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : question « facile » en France, pointue ailleurs, et les notes citent le PACS et Noël Mamère, peu connus hors de France.",
+    "enonce": "In what year was the law opening marriage to same-sex couples promulgated in France?",
+    "reponse": "2013",
+    "choix": [
+      "2013",
+      "1999",
+      "2004",
+      "2017"
+    ],
+    "notesParChoix": {
+      "1999": "1999 is the PACS, a civil union open to all couples under the law of November 15, 1999.",
+      "2004": "On June 5, 2004, Noël Mamère married two men in Bègles, but the courts annulled the marriage.",
+      "2017": "2017 is Germany: the Bundestag voted for marriage equality on June 30, 2017."
+    },
+    "explication": "Championed by Justice Minister Christiane Taubira, the law was promulgated on May 17, 2013, after months of debate and demonstrations; the first wedding was held in Montpellier on May 29. The PACS, open to all couples, had existed since 1999.\n\nSources: https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_en_France ; https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027414540",
+    "astuce": "May 17, 2013: the law was born on the International Day Against Homophobia and Transphobia."
+  },
+  {
+    "id": "3f6544d5-7487-4050-9cef-1e6d66188a78",
+    "statut": "traduite",
+    "enonce": "In what year did the Fourth Crusade, diverted from its original goal, sack Constantinople?",
+    "reponse": "1204",
+    "choix": [
+      "1204",
+      "1187",
+      "1453",
+      "1099"
+    ],
+    "notesParChoix": {
+      "1099": "The year the First Crusade took Jerusalem, a century earlier.",
+      "1187": "The year Saladin retook Jerusalem, unrelated to the sack of Constantinople.",
+      "1453": "The year the Ottomans took Constantinople, two and a half centuries later."
+    },
+    "explication": "In April 1204, the crusaders of the Fourth Crusade, originally bound for Egypt, took and plundered Constantinople, founding a short-lived Latin Empire in the East.\n\nSource: https://fr.wikipedia.org/wiki/Quatrième_croisade",
+    "astuce": "Fourth Crusade, a year ending in 4: 1204, the sack of Constantinople."
+  },
+  {
+    "id": "34046817-7a5d-447a-b558-778b4a0bed7d",
+    "statut": "traduite",
+    "enonce": "In what year did the Meiji Restoration end the shogunate in Japan and launch the country's rapid modernization?",
+    "reponse": "1868",
+    "choix": [
+      "1868",
+      "1853",
+      "1889",
+      "1905"
+    ],
+    "notesParChoix": {
+      "1853": "The year Commodore Perry arrived and forced Japan open, fifteen years before the restoration.",
+      "1889": "The year the Constitution of the Empire of Japan was promulgated, well into the Meiji era.",
+      "1905": "The year of Japan's victory over Russia, long after the restoration."
+    },
+    "explication": "On January 3, 1868, the Meiji Restoration returned effective power to the emperor, ended the Tokugawa shogunate and set Japan on a path of deep political and industrial modernization; the Meiji era, “enlightened rule,” was not proclaimed until October 1868.\n\nSource: https://fr.wikipedia.org/wiki/Restauration_de_Meiji",
+    "astuce": "Meiji, 1868: a century to the year before May '68, the emperor takes power back from the shogun."
+  },
+  {
+    "id": "424730e1-cb69-4f68-8d13-243794c3a2f0",
+    "statut": "traduite",
+    "enonce": "In what year was the Eiffel Tower inaugurated, for the Paris World's Fair?",
+    "reponse": "1889",
+    "choix": [
+      "1889",
+      "1900",
+      "1878",
+      "1855"
+    ],
+    "notesParChoix": {
+      "1855": "The year of the very first World's Fair held in Paris.",
+      "1878": "The year of an earlier World's Fair in Paris, before the tower was built.",
+      "1900": "The year of another World's Fair in Paris, during which the first metro line opened."
+    },
+    "explication": "Built in two years by Gustave Eiffel, the tower was inaugurated on March 31, 1889, for the World's Fair celebrating the centenary of the French Revolution.\n\nSource: https://fr.wikipedia.org/wiki/Tour_Eiffel",
+    "astuce": "1889 = 1789 + 100: the tower opened for the World's Fair marking the Revolution's centenary."
+  },
+  {
+    "id": "a6b076f2-2a02-41d5-a43d-3b2f43d55c49",
+    "statut": "traduite",
+    "enonce": "In what year was the Bill of Rights, which lastingly limited the English monarch's powers, adopted at the end of the Glorious Revolution?",
+    "reponse": "1689",
+    "choix": [
+      "1689",
+      "1649",
+      "1215",
+      "1707"
+    ],
+    "notesParChoix": {
+      "1215": "The year of Magna Carta, a very early check on English royal power, long before.",
+      "1649": "The year Charles I was executed, forty years before the Bill of Rights.",
+      "1707": "The year of the Act of Union between England and Scotland, forming Great Britain."
+    },
+    "explication": "In February 1689, at the end of the Glorious Revolution that had driven out James II, William III and Mary II accepted the Declaration of Right, which strictly limited royal power; Parliament made it law, the Bill of Rights, in December 1689.\n\nSource: https://fr.wikipedia.org/wiki/Charte_des_droits_de_1689",
+    "astuce": "Exactly a century apart: the Bill of Rights in 1689, the Declaration of the Rights of Man in 1789."
+  },
+  {
+    "id": "6f97d439-a504-4357-a9a9-3ab4b426d1c7",
+    "statut": "traduite",
+    "enonce": "In what year did the Continental Congress adopt the Declaration of Independence of the thirteen American colonies?",
+    "reponse": "1776",
+    "choix": [
+      "1776",
+      "1783",
+      "1789",
+      "1763"
+    ],
+    "notesParChoix": {
+      "1763": "The year of the Treaty of Paris that ended the Seven Years' War, before the American Revolution.",
+      "1783": "The year of the Treaty of Paris, which formally recognized American independence, seven years later.",
+      "1789": "The year George Washington took office as the first president, and the start of the French Revolution."
+    },
+    "explication": "Adopted on July 4, 1776, by the Continental Congress meeting in Philadelphia, the Declaration of Independence proclaimed the separation of the thirteen colonies from the British Crown.\n\nSource: https://fr.wikipedia.org/wiki/Déclaration_d'indépendance_des_États-Unis",
+    "astuce": "Thirteen colonies, thirteen years before 1789: 1776."
+  },
+  {
+    "id": "c40eb5a8-fee5-492e-a7c9-fd7990ac0c59",
+    "statut": "traduite",
+    "enonce": "In what year did the Roman Senate grant Octavian the title of Augustus, making him the first Roman emperor?",
+    "reponse": "27 BC",
+    "choix": [
+      "27 BC",
+      "31 BC",
+      "44 BC",
+      "AD 14"
+    ],
+    "notesParChoix": {
+      "31 BC": "The year of the Battle of Actium, which secured Octavian's victory without yet giving him that title.",
+      "44 BC": "The year Julius Caesar, his adoptive father, was assassinated.",
+      "AD 14": "The year Augustus died, after a reign of more than 40 years."
+    },
+    "explication": "On January 16, 27 BC, the Senate bestowed on him this unprecedented title, derived from the verb augere and translatable as “the most illustrious”; the date conventionally marks the beginning of the Roman Empire.\n\nSource: https://fr.wikipedia.org/wiki/Auguste",
+    "astuce": null
+  },
+  {
+    "id": "5a4ae5d9-6a78-4a66-a418-895085498b13",
+    "statut": "traduite",
+    "enonce": "In what year was Captain Alfred Dreyfus arrested and then convicted of treason, sparking an affair that would divide France?",
+    "reponse": "1894",
+    "choix": [
+      "1894",
+      "1898",
+      "1906",
+      "1871"
+    ],
+    "notesParChoix": {
+      "1871": "The year of the Paris Commune, more than twenty years before Dreyfus's arrest.",
+      "1898": "The year of Émile Zola's famous “J'accuse…!”, published at the height of the affair.",
+      "1906": "The year the Court of Cassation officially exonerated Dreyfus."
+    },
+    "explication": "Arrested in October 1894 and convicted in December of the same year for a crime he did not commit, Captain Dreyfus was deported to the penal colony on Devil's Island; he would not be fully exonerated until 1906.\n\nSource: https://fr.wikipedia.org/wiki/Affaire_Dreyfus",
+    "astuce": null
+  },
+  {
+    "id": "1e009934-79fd-47e3-a179-ecd6cf138e5a",
+    "statut": "traduite",
+    "enonce": "In what year did the Berlin Wall fall?",
+    "reponse": "1989",
+    "choix": [
+      "1989",
+      "1991",
+      "1985",
+      "1961"
+    ],
+    "notesParChoix": null,
+    "explication": "The fall of the Wall, on November 9, 1989, was hastened by a badly worded official announcement about the immediate opening of the borders — thousands of Berliners then rushed to the crossing points.\n\nSource: https://fr.wikipedia.org/wiki/Chute_du_mur_de_Berlin",
+    "astuce": "Same “89” as the Bastille, two centuries later: 1789 the prison falls, 1989 the wall falls."
+  }
+]

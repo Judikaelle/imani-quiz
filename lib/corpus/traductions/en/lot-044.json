@@ -1,0 +1,887 @@
+[
+  {
+    "id": "7f94cbd5-d572-4fe9-8d9e-4d88dafa0102",
+    "statut": "traduite",
+    "enonce": "Which French philosopher and writer wrote “The Second Sex,” a founding work of 20th-century feminism?",
+    "reponse": "Simone de Beauvoir",
+    "choix": [
+      "Simone de Beauvoir",
+      "Simone Weil",
+      "Colette",
+      "Marguerite Duras"
+    ],
+    "notesParChoix": {
+      "Simone Weil": "French humanist philosopher (1909–1943), but not the author of “The Second Sex.”",
+      "Colette": "French novelist, president of the Académie Goncourt from 1949, not a philosopher.",
+      "Marguerite Duras": "French novelist and filmmaker, winner of the 1984 Prix Goncourt for “The Lover.”"
+    },
+    "explication": "Published in 1949, the book popularized the phrase “One is not born, but rather becomes, a woman.”\n\nSource: https://fr.wikipedia.org/wiki/Simone_de_Beauvoir",
+    "astuce": null
+  },
+  {
+    "id": "afa6a132-e779-45b0-a344-aced5e53404e",
+    "statut": "traduite",
+    "enonce": "Which play by Beaumarchais, accepted by the Comédie-Française in 1781, was not staged until 1784 after several years of royal censorship?",
+    "reponse": "The Marriage of Figaro",
+    "choix": [
+      "The Marriage of Figaro",
+      "The Barber of Seville",
+      "The Guilty Mother",
+      "Eugénie"
+    ],
+    "notesParChoix": {
+      "The Barber of Seville": "An earlier Beaumarchais comedy (1775), not censored in the same way.",
+      "The Guilty Mother": "The third part of Beaumarchais's trilogy, first staged in 1792.",
+      "Eugénie": "Beaumarchais's first drama (1767), unrelated to Figaro."
+    },
+    "explication": "Louis XVI is said to have ruled: “This is detestable; it will never be performed.” Yet he gave in, and the play became the great theatrical hit of the century.\n\nSource: https://www.universalis.fr/encyclopedie/le-mariage-de-figaro/",
+    "astuce": null
+  },
+  {
+    "id": "d5cca70b-a427-4c83-b6cb-40444e0fd17e",
+    "statut": "traduite",
+    "enonce": "Which Bertolt Brecht play, written in exile in 1938–1939, follows a canteen woman pulling her wagon through the Thirty Years' War?",
+    "reponse": "Mother Courage and Her Children",
+    "choix": [
+      "Mother Courage and Her Children",
+      "The Good Person of Szechwan",
+      "Life of Galileo",
+      "The Threepenny Opera"
+    ],
+    "notesParChoix": {
+      "The Good Person of Szechwan": "A Brecht play from the same period (1938–1940), but set in China.",
+      "Life of Galileo": "A Brecht play written in 1938–1939, about Galileo's trial.",
+      "The Threepenny Opera": "An earlier Brecht play, first staged in 1928."
+    },
+    "explication": "Written in Scandinavia, where Brecht was living in exile, the play premiered in Zurich in 1941.\n\nSource: https://fr.wikipedia.org/wiki/Mère_Courage_et_ses_enfants",
+    "astuce": "It takes COURAGE to drag a wagon through thirty years of war: Mother Courage."
+  },
+  {
+    "id": "44dc9328-24e9-4899-a22e-cd07d8cbb88c",
+    "statut": "traduite",
+    "enonce": "Which 17th-century French writer is famous for fables featuring animals that carry a moral?",
+    "reponse": "Jean de La Fontaine",
+    "choix": [
+      "Jean de La Fontaine",
+      "Nicolas Boileau",
+      "Madame de La Fayette",
+      "Charles Perrault"
+    ],
+    "notesParChoix": {
+      "Nicolas Boileau": "Poet and critic, author of the Satires and “The Art of Poetry”; he left no collection of fables.",
+      "Madame de La Fayette": "Novelist, author of “The Princess of Clèves” (1678); her name resembles La Fontaine's, but she wrote no fables.",
+      "Charles Perrault": "Author of the 1697 tales (Cinderella, Little Red Riding Hood), each ending with a moral: tales, not fables."
+    },
+    "explication": "His “Fables,” published between 1668 and 1694, draw notably on Aesop and Phaedrus.\n\nSource: https://fr.wikipedia.org/wiki/Jean_de_La_Fontaine",
+    "astuce": null
+  },
+  {
+    "id": "4eb2ec38-26ba-480a-821f-b962f2b51e21",
+    "statut": "traduite",
+    "enonce": "Which American poet, secluded in the family home, saw only a handful of her nearly 1,800 poems published in her lifetime?",
+    "reponse": "Emily Dickinson",
+    "choix": [
+      "Emily Dickinson",
+      "Sylvia Plath",
+      "Edna St. Vincent Millay",
+      "Elizabeth Bishop"
+    ],
+    "notesParChoix": {
+      "Sylvia Plath": "20th-century American poet and novelist (1932–1963), author of “The Bell Jar.”",
+      "Edna St. Vincent Millay": "American poet (1892–1950), famous in her lifetime: Pulitzer Prize for Poetry in 1923.",
+      "Elizabeth Bishop": "American poet (1911–1979), Pulitzer Prize for Poetry in 1956; she lived in Brazil for many years."
+    },
+    "explication": "Secluded in Amherst, she saw only about ten of her some 1,800 poems published in her lifetime. Almost all of her work was discovered only after her death, in 1886, by her sister Lavinia, who found her booklets; the first collection, edited by Mabel Loomis Todd and Thomas Wentworth Higginson, came out in 1890.\n\nSource: https://fr.wikipedia.org/wiki/Emily_Dickinson",
+    "astuce": null
+  },
+  {
+    "id": "8ca9ba10-44bc-4739-ae0f-dc1dc0519539",
+    "statut": "traduite",
+    "enonce": "Which American poet and novelist, author of “The Bell Jar,” took her own life at 30 in 1963?",
+    "reponse": "Sylvia Plath",
+    "choix": [
+      "Sylvia Plath",
+      "Anne Sexton",
+      "Emily Dickinson",
+      "Elizabeth Bishop"
+    ],
+    "notesParChoix": {
+      "Anne Sexton": "A confessional poet Plath met in Robert Lowell's workshop; Pulitzer Prize in 1967, died in 1974.",
+      "Emily Dickinson": "The reclusive poet of Amherst, died in 1886: fewer than a dozen of her poems appeared in her lifetime.",
+      "Elizabeth Bishop": "Poet, winner of the Pulitzer Prize in 1956, died in 1979."
+    },
+    "explication": "Her only novel, largely autobiographical, depicts the depression and psychiatric confinement of its heroine — Plath was posthumously awarded the Pulitzer Prize for Poetry in 1982, a first for a collection published after its author's death.\n\nSource: https://fr.wikipedia.org/wiki/Sylvia_Plath",
+    "astuce": null
+  },
+  {
+    "id": "c0135ce9-1b0c-4886-b04f-c39bc31ba636",
+    "statut": "traduite",
+    "enonce": "Which Greek poet, who lived on the island of Lesbos around 600 BC, sang of love, notably between women, in poems that survive mostly as fragments?",
+    "reponse": "Sappho",
+    "choix": [
+      "Sappho",
+      "Corinna",
+      "Erinna",
+      "Praxilla"
+    ],
+    "notesParChoix": {
+      "Corinna": "Corinna was a poet from Tanagra, in Boeotia, on the Greek mainland, not from Lesbos.",
+      "Erinna": "Erinna, known for her poem “The Distaff,” came from the small island of Telos, in the Dodecanese.",
+      "Praxilla": "Praxilla was a poet from Sicyon, in the Peloponnese, in the 5th century BC, long after the days of Lesbos."
+    },
+    "explication": "The ancients knew nine books of her poems, arranged by the philologists of Alexandria; they have come down to us in tatters, quoted by other authors or recovered from papyri, and only the Ode to Aphrodite is complete. An epigram long attributed to Plato calls Sappho “the tenth Muse.”\n\nSources: https://fr.wikipedia.org/wiki/Sappho ; https://www.universalis.fr/encyclopedie/sappho/",
+    "astuce": "SAPPHO gave us the word “sapphic,” and her island, LESBOS, the word “lesbian.”"
+  },
+  {
+    "id": "f341f814-d361-4982-a22b-325f39741592",
+    "statut": "traduite",
+    "enonce": "Which African American novelist won the Nobel Prize in Literature in 1993?",
+    "reponse": "Toni Morrison",
+    "choix": [
+      "Toni Morrison",
+      "Maya Angelou",
+      "Alice Walker",
+      "Zora Neale Hurston"
+    ],
+    "notesParChoix": null,
+    "explication": "The eighth woman and the first African American woman to receive it, she was honored for novels “characterized by visionary force and poetic import.”\n\nSource: https://fr.wikipedia.org/wiki/Toni_Morrison",
+    "astuce": null
+  },
+  {
+    "id": "4148cda9-6768-47cd-b2d1-8c64daba6986",
+    "statut": "traduite",
+    "enonce": "Which English novelist began writing “Frankenstein” at just 18?",
+    "reponse": "Mary Shelley",
+    "choix": [
+      "Mary Shelley",
+      "Jane Austen",
+      "Emily Brontë",
+      "Ann Radcliffe"
+    ],
+    "notesParChoix": {
+      "Jane Austen": "A contemporary of Mary Shelley (1775–1817), author of “Pride and Prejudice” (1813); she even parodied the Gothic novel in “Northanger Abbey.”",
+      "Emily Brontë": "Author of “Wuthering Heights” (1847), born on July 30, 1818, a few months after “Frankenstein” was published.",
+      "Ann Radcliffe": "A pioneer of the Gothic novel (“The Mysteries of Udolpho,” 1794), she influenced Mary Shelley but did not write “Frankenstein.”"
+    },
+    "explication": "Born Mary Wollstonecraft Godwin, she began the novel in the summer of 1816, during a stay in Switzerland on the shores of Lake Geneva, after Lord Byron challenged the group to write a ghost story; it is now considered one of the very first science fiction novels in history.\n\nSource: https://fr.wikipedia.org/wiki/Mary_Shelley",
+    "astuce": null
+  },
+  {
+    "id": "3ff11dd4-fe4d-4870-b9b5-ac74a874ed80",
+    "statut": "traduite",
+    "enonce": "Which 19th-century English novelist wrote “Pride and Prejudice”?",
+    "reponse": "Jane Austen",
+    "choix": [
+      "Jane Austen",
+      "Charlotte Brontë",
+      "Mary Shelley",
+      "George Eliot"
+    ],
+    "notesParChoix": {
+      "Charlotte Brontë": "Author of “Jane Eyre” (1847); she cared little for “Pride and Prejudice,” in which she saw only “a carefully-fenced, highly-cultivated garden.”",
+      "Mary Shelley": "Author of “Frankenstein; or, The Modern Prometheus,” published anonymously in 1818, five years after “Pride and Prejudice.”",
+      "George Eliot": "Pen name of Mary Ann Evans, Victorian novelist of “Middlemarch” (1871–1872), born in 1819, two years after Jane Austen's death."
+    },
+    "explication": "First published anonymously, her novels, centered on the manners and marriages of the English landed gentry, are now considered among the most influential in English-language literature.\n\nSource: https://fr.wikipedia.org/wiki/Jane_Austen",
+    "astuce": "There's nothing AUSTERE about AUSTEN: her irony skewers the marriage race in “Pride and Prejudice.”"
+  },
+  {
+    "id": "77cfc676-cd7c-4490-9ccc-a50761ad004d",
+    "statut": "traduite",
+    "enonce": "Which English novelist wrote “The Tenant of Wildfell Hall” (1848)?",
+    "reponse": "Anne Brontë",
+    "choix": [
+      "Anne Brontë",
+      "Charlotte Brontë",
+      "Emily Brontë",
+      "Elizabeth Gaskell"
+    ],
+    "notesParChoix": {
+      "Charlotte Brontë": "The eldest sister, author of “Jane Eyre” (1847).",
+      "Emily Brontë": "The middle sister, author of “Wuthering Heights” (1847).",
+      "Elizabeth Gaskell": "A contemporary English novelist, Charlotte Brontë's biographer."
+    },
+    "explication": "Anne, the youngest of the three Brontë sisters, published this novel in June 1848 under the pseudonym Acton Bell; it denounces alcoholism and the ruin of a marriage.\n\nSource: https://fr.wikipedia.org/wiki/Anne_Brontë",
+    "astuce": null
+  },
+  {
+    "id": "d48ed91d-eb3f-4e5b-a09b-2e0cd9c085eb",
+    "statut": "traduite",
+    "enonce": "Which British novelist, a leading figure of the Bloomsbury Group, wrote “Mrs Dalloway” (1925) and “To the Lighthouse” (1927)?",
+    "reponse": "Virginia Woolf",
+    "choix": [
+      "Virginia Woolf",
+      "Katherine Mansfield",
+      "Vita Sackville-West",
+      "Dorothy Richardson"
+    ],
+    "notesParChoix": {
+      "Katherine Mansfield": "A contemporary New Zealand short-story writer, close to Woolf but not the author of these novels.",
+      "Vita Sackville-West": "A writer and friend of Virginia Woolf, author of separate works.",
+      "Dorothy Richardson": "Also a British novelist, but these two novels are not hers."
+    },
+    "explication": "Virginia Woolf explores the stream of consciousness in these novels, landmarks of British literary modernism.\n\nSource: https://fr.wikipedia.org/wiki/Virginia_Woolf",
+    "astuce": null
+  },
+  {
+    "id": "2a6cb0f5-5992-458f-a975-af2520bd72c4",
+    "statut": "traduite",
+    "enonce": "Which novelist, in “Wide Sargasso Sea” (1966), imagines the earlier life of the “madwoman” locked in the attic in Charlotte Brontë's “Jane Eyre”?",
+    "reponse": "Jean Rhys",
+    "choix": [
+      "Jean Rhys",
+      "Daphne du Maurier",
+      "Angela Carter",
+      "Muriel Spark"
+    ],
+    "notesParChoix": {
+      "Daphne du Maurier": "British novelist whose “Rebecca” (1938), inspired by Charlotte Brontë, recalls “Jane Eyre”: a young bride haunted by the memory of the first wife. But this novel is not hers.",
+      "Angela Carter": "British novelist, author of retold fairy tales, but not of this novel.",
+      "Muriel Spark": "Scottish novelist, author of “The Prime of Miss Jean Brodie” (1961), a different world."
+    },
+    "explication": "The central character, Antoinette Cosway, will become the secluded “Bertha Mason” of Brontë's novel.\n\nSource: https://fr.wikipedia.org/wiki/La_Prisonnière_des_Sargasses",
+    "astuce": "Jean is the Scottish form of Jane: Jean Rhys wrote what came before “Jane Eyre.”"
+  },
+  {
+    "id": "e51d35ab-ac07-492b-a7e0-43a3a0079e50",
+    "statut": "traduite",
+    "enonce": "Which British writer, born in Persia and raised in Southern Rhodesia, won the Nobel Prize in Literature in 2007 at almost 88?",
+    "reponse": "Doris Lessing",
+    "choix": [
+      "Doris Lessing",
+      "Iris Murdoch",
+      "Muriel Spark",
+      "A. S. Byatt"
+    ],
+    "notesParChoix": {
+      "Iris Murdoch": "British novelist and philosopher, never a Nobel laureate in literature.",
+      "Muriel Spark": "Scottish novelist, born in Edinburgh, never a Nobel laureate.",
+      "A. S. Byatt": "English novelist, born in Sheffield, never a Nobel laureate."
+    },
+    "explication": "Born in Kermanshah in 1919, Doris Lessing then became the oldest winner of the Nobel Prize in Literature.\n\nSource: https://fr.wikipedia.org/wiki/Doris_Lessing",
+    "astuce": null
+  },
+  {
+    "id": "7708bc7e-e3d1-4aa0-9b66-2418745f4f37",
+    "statut": "traduite",
+    "enonce": "Which Canadian writer became, in 2013, the first author known mainly for short stories to win the Nobel Prize in Literature?",
+    "reponse": "Alice Munro",
+    "choix": [
+      "Alice Munro",
+      "Margaret Atwood",
+      "Carol Shields",
+      "Mavis Gallant"
+    ],
+    "notesParChoix": {
+      "Margaret Atwood": "Renowned Canadian novelist, author of “The Handmaid's Tale,” never a Nobel laureate.",
+      "Carol Shields": "American-born Canadian novelist, author of “The Stone Diaries” (Pulitzer Prize 1995), never a Nobel laureate.",
+      "Mavis Gallant": "Canadian short-story writer who settled in Paris, never a Nobel laureate."
+    },
+    "explication": "The Swedish Academy hailed her as the “master of the contemporary short story.”\n\nSource: https://fr.wikipedia.org/wiki/Alice_Munro",
+    "astuce": "ALICE in Wonderland; Alice Munro in SHORT-STORY land."
+  },
+  {
+    "id": "3e303e57-67af-4775-b735-c87be8489d8a",
+    "statut": "traduite",
+    "enonce": "Which French writer won the 2022 Nobel Prize in Literature, praised for the courage with which she explores personal memory, notably in “A Man's Place” (1983)?",
+    "reponse": "Annie Ernaux",
+    "choix": [
+      "Annie Ernaux",
+      "Marguerite Duras",
+      "Nathalie Sarraute",
+      "Maryse Condé"
+    ],
+    "notesParChoix": {
+      "Marguerite Duras": "A major French novelist, never a Nobel laureate in literature.",
+      "Nathalie Sarraute": "A pioneer of the Nouveau Roman, never a Nobel laureate in literature.",
+      "Maryse Condé": "Guadeloupean novelist (“Segu”), winner in 2018 of the New Academy Prize, a one-off “alternative Nobel,” but never of the Nobel Prize."
+    },
+    "explication": "“A Man's Place,” about her father, won the Prix Renaudot in 1984 and launched her “flat writing.” In 2022, Annie Ernaux became the first French woman to win the Nobel Prize in Literature.\n\nSource: https://fr.wikipedia.org/wiki/Annie_Ernaux",
+    "astuce": null
+  },
+  {
+    "id": "096e4df3-b467-4993-97be-b1358d9bc55b",
+    "statut": "a-adapter",
+    "raison": "Œuvre française peu connue hors de France (« Tropismes », Nouveau Roman) : question difficile à jouer pour un public anglophone.",
+    "enonce": "Which French writer, with the collection “Tropisms” published in 1939, is considered a pioneer of the Nouveau Roman?",
+    "reponse": "Nathalie Sarraute",
+    "choix": [
+      "Nathalie Sarraute",
+      "Marguerite Duras",
+      "Simone de Beauvoir",
+      "Françoise Sagan"
+    ],
+    "notesParChoix": {
+      "Marguerite Duras": "A novelist associated with innovative writing, but not the author of “Tropisms.”",
+      "Simone de Beauvoir": "Existentialist philosopher and novelist, a stranger to the Nouveau Roman movement.",
+      "Françoise Sagan": "A novelist famous for “Bonjour Tristesse” (1954), in a very different, classical style."
+    },
+    "explication": "“Tropisms” explores brief inner psychological movements; the work heralds the Nouveau Roman of the 1950s and 1960s. Turned down by Gallimard and by Grasset, the collection was recognized only fifteen years after its publication.\n\nSource: https://fr.wikipedia.org/wiki/Nathalie_Sarraute",
+    "astuce": null
+  },
+  {
+    "id": "1db8312e-14a8-49fc-b8ec-715dd4211bc4",
+    "statut": "traduite",
+    "enonce": "Which South African writer, winner of the 1991 Nobel Prize in Literature, is known for works denouncing apartheid?",
+    "reponse": "Nadine Gordimer",
+    "choix": [
+      "Nadine Gordimer",
+      "Doris Lessing",
+      "J. M. Coetzee",
+      "Toni Morrison"
+    ],
+    "notesParChoix": null,
+    "explication": "An anti-apartheid activist, she saw several of her books banned in South Africa; her Nobel came in 1991, the year the last apartheid laws were abolished.\n\nSource: https://fr.wikipedia.org/wiki/Nadine_Gordimer",
+    "astuce": null
+  },
+  {
+    "id": "7173937b-8788-46b1-beb6-c3ddb549ada1",
+    "statut": "traduite",
+    "enonce": "Who wrote the “Harry Potter” saga, one of the best-selling book series in history?",
+    "reponse": "J. K. Rowling",
+    "choix": [
+      "J. K. Rowling",
+      "Suzanne Collins",
+      "Philip Pullman",
+      "Cassandra Clare"
+    ],
+    "notesParChoix": null,
+    "explication": "The manuscript of the first book was rejected by a dozen publishers before being accepted — the complete saga has since sold more than 600 million copies worldwide.\n\nSource: https://fr.wikipedia.org/wiki/J._K._Rowling",
+    "astuce": null
+  },
+  {
+    "id": "92819ac1-4a73-474e-8589-16938c6cad9c",
+    "statut": "traduite",
+    "enonce": "Who became, in 1909, the first woman to win the Nobel Prize in Literature?",
+    "reponse": "Selma Lagerlöf",
+    "choix": [
+      "Selma Lagerlöf",
+      "Sigrid Undset",
+      "Pearl S. Buck",
+      "Nelly Sachs"
+    ],
+    "notesParChoix": null,
+    "explication": "The Nobel committee praised the lofty idealism, vivid imagination and spiritual perception of her writings, without naming any work; the most famous remains “The Wonderful Adventures of Nils” (1906–1907).\n\nSource: https://fr.wikipedia.org/wiki/Selma_Lagerl%C3%B6f",
+    "astuce": "LAGERlöf means “laurel leaf” in Swedish: the first woman LAUREATE had the laurel in her name."
+  },
+  {
+    "id": "153483b5-3e9f-46a5-bf62-f2093258dd01",
+    "statut": "traduite",
+    "enonce": "Who won the 2006 Prix Goncourt for “The Kindly Ones,” a first-person account by an SS officer?",
+    "reponse": "Jonathan Littell",
+    "choix": [
+      "Jonathan Littell",
+      "Amin Maalouf",
+      "Andreï Makine",
+      "Yasmina Reza"
+    ],
+    "notesParChoix": {
+      "Amin Maalouf": "French-Lebanese writer, winner of the 1993 Goncourt for “The Rock of Tanios.”",
+      "Andreï Makine": "Russian-born writer naturalized French, winner of the 1995 Goncourt for “Dreams of My Russian Summers.”",
+      "Yasmina Reza": "French playwright and novelist, never a winner of the Prix Goncourt."
+    },
+    "explication": "Born in New York in 1967, Littell wrote the novel directly in French and obtained French nationality in 2007.\n\nSource: https://fr.wikipedia.org/wiki/Jonathan_Littell",
+    "astuce": "Nothing LITTLE about Littell: “The Kindly Ones” runs to some 900 pages."
+  },
+  {
+    "id": "811bd81e-efd4-4f45-9c49-ef15d8510ad5",
+    "statut": "traduite",
+    "enonce": "Who, with “The Erasers” (1953) and “Jealousy” (1957), ranks among the leaders of the Nouveau Roman?",
+    "reponse": "Alain Robbe-Grillet",
+    "choix": [
+      "Alain Robbe-Grillet",
+      "Michel Butor",
+      "Claude Simon",
+      "Nathalie Sarraute"
+    ],
+    "notesParChoix": {
+      "Michel Butor": "Another figure of the Nouveau Roman (“Second Thoughts”), but not the author of these two novels.",
+      "Claude Simon": "A Nouveau Roman novelist, Nobel Prize 1985, but he did not write these works.",
+      "Nathalie Sarraute": "A pioneer of the movement with “Tropisms,” but the author of different novels."
+    },
+    "explication": "Robbe-Grillet theorized the movement in the essay “For a New Novel” (1963) and became its best-known figure.\n\nSource: https://fr.wikipedia.org/wiki/Alain_Robbe-Grillet",
+    "astuce": "A jalousie is also a slatted blind, almost a GRILLE: the one in Robbe-GRILLET."
+  },
+  {
+    "id": "8637abcc-2ebb-40c8-b1c4-e75b9bb5a995",
+    "statut": "traduite",
+    "enonce": "By what other title, attested as early as late antiquity, is Apuleius's “Metamorphoses,” a Latin novel in eleven books, known?",
+    "reponse": "The Golden Ass",
+    "choix": [
+      "The Golden Ass",
+      "The Satyricon",
+      "Daphnis and Chloe",
+      "The Aethiopica"
+    ],
+    "notesParChoix": {
+      "The Satyricon": "A satirical Latin novel attributed to Petronius, a separate work.",
+      "Daphnis and Chloe": "A Greek pastoral novel attributed to Longus, a different world.",
+      "The Aethiopica": "A Greek adventure novel attributed to Heliodorus, a different world."
+    },
+    "explication": "Its hero, Lucius, is accidentally turned into a donkey; the title “Asinus aureus” appears in Saint Augustine, whereas the manuscripts read “Metamorphoseon libri XI.”\n\nSource: https://fr.wikipedia.org/wiki/Métamorphoses_(Apulée)",
+    "astuce": null
+  },
+  {
+    "id": "a76d17ec-7497-4e52-b6d9-9bf390d7921e",
+    "statut": "a-adapter",
+    "raison": "Auteur et œuvre peu connus hors de France, et les trois pièges (Bison Ravi, Hugo Hachebuisson, Sally Mara) ne parlent qu'à un public francophone.",
+    "enonce": "Under what pseudonym did Boris Vian publish the novel “I Spit on Your Graves” in 1946?",
+    "reponse": "Vernon Sullivan",
+    "choix": [
+      "Vernon Sullivan",
+      "Bison Ravi",
+      "Hugo Hachebuisson",
+      "Sally Mara"
+    ],
+    "notesParChoix": {
+      "Bison Ravi": "An anagram of “Boris Vian” that the author used to sign other texts.",
+      "Hugo Hachebuisson": "Another occasional pseudonym of Boris Vian, unrelated to this novel.",
+      "Sally Mara": "A fictitious writer invented by Raymond Queneau, also supposedly translated, for “We Always Treat Women Too Well” (1947)."
+    },
+    "explication": "Boris Vian claimed to have merely translated this noir novel by a fictitious American author, Vernon Sullivan.\n\nSource: https://fr.wikipedia.org/wiki/J'irai_cracher_sur_vos_tombes",
+    "astuce": null
+  },
+  {
+    "id": "a3058b26-1f07-410f-af76-7e19c99be1ce",
+    "statut": "traduite",
+    "enonce": "Under what pseudonym did Charlotte Brontë publish “Jane Eyre” in 1847?",
+    "reponse": "Currer Bell",
+    "choix": [
+      "Currer Bell",
+      "Ellis Bell",
+      "Acton Bell",
+      "George Eliot"
+    ],
+    "notesParChoix": {
+      "Ellis Bell": "The pseudonym of Emily Brontë, who signed “Wuthering Heights” with it.",
+      "Acton Bell": "The pseudonym of Anne Brontë, who signed “Agnes Grey” with it.",
+      "George Eliot": "The pseudonym of Mary Ann Evans, author of “Middlemarch.”"
+    },
+    "explication": "Her sisters Emily and Anne signed as Ellis and Acton Bell. In 1850, Charlotte explained these ambiguous first names, neither plainly masculine nor admitting to being women: the three sisters feared critics' prejudice against women writers.\n\nSource: https://www.gutenberg.org/ebooks/771",
+    "astuce": "Currer has the C of Charlotte, as Ellis has the E of Emily and Acton the A of Anne."
+  },
+  {
+    "id": "daacd32f-488e-4a6d-9ac0-67735aae32f8",
+    "statut": "traduite",
+    "enonce": "How many digits does the largest known prime number, discovered in 2024, have?",
+    "reponse": "About 41 million",
+    "choix": [
+      "About 41 million",
+      "About 25 million",
+      "About 13 million",
+      "About 100 million"
+    ],
+    "notesParChoix": {
+      "About 25 million": "That's the size of the previous record, 2^82,589,933 − 1 (24,862,048 digits), found in 2018.",
+      "About 13 million": "That's the size of 2^43,112,609 − 1 (12,978,189 digits), discovered in 2008.",
+      "About 100 million": "No known prime reaches 100 million digits: the record has 41 million."
+    },
+    "explication": "It is 2^136,279,841 − 1, a Mersenne number with 41,024,320 digits. Luke Durant found it in October 2024 for the GIMPS project, on graphics processors rented in the cloud: for the first time in 28 years, the record did not come from a personal computer.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Mersenne_premier",
+    "astuce": null
+  },
+  {
+    "id": "95b78719-5516-425a-8e9c-e429881eb81a",
+    "statut": "traduite",
+    "enonce": "What is 15% of 200?",
+    "reponse": "30",
+    "choix": [
+      "30",
+      "20",
+      "15",
+      "45"
+    ],
+    "notesParChoix": null,
+    "explication": "To calculate a percentage, multiply the number by the percentage divided by 100: 200 × 0.15 = 30. Mentally, it's even simpler: 10% of 200 is 20, and 5% is half that, 10; 30 in all.\n\nSource: https://fr.wikipedia.org/wiki/Pourcentage",
+    "astuce": null
+  },
+  {
+    "id": "fce9b4d3-7ab7-4edf-8744-4761144c697c",
+    "statut": "traduite",
+    "enonce": "What is the mathematical operation that is the inverse of addition called?",
+    "reponse": "Subtraction",
+    "choix": [
+      "Subtraction",
+      "Multiplication",
+      "Division",
+      "Exponentiation"
+    ],
+    "notesParChoix": null,
+    "explication": "Subtracting means finding what must be added: 7 − 4 = 3 because 4 + 3 = 7. With signed numbers, subtracting even amounts to adding the opposite.\n\nSource: https://fr.wikipedia.org/wiki/Soustraction",
+    "astuce": null
+  },
+  {
+    "id": "f273965b-0724-4c42-846c-92992fb37121",
+    "statut": "traduite",
+    "enonce": "What is the mathematical operation that is the inverse of multiplication called?",
+    "reponse": "Division",
+    "choix": [
+      "Division",
+      "Subtraction",
+      "Addition",
+      "Exponentiation"
+    ],
+    "notesParChoix": null,
+    "explication": "Dividing by a number is exactly the same as multiplying by its reciprocal — so dividing by 2 is equivalent to multiplying by 0.5.\n\nSource: https://fr.wikipedia.org/wiki/Division_(math%C3%A9matiques)",
+    "astuce": null
+  },
+  {
+    "id": "61782319-b4dd-4625-a3b3-c849b95753a1",
+    "statut": "traduite",
+    "enonce": "What is the branch of mathematics that studies the properties of objects preserved under continuous deformation, without tearing or gluing?",
+    "reponse": "Topology",
+    "choix": [
+      "Topology",
+      "Differential geometry",
+      "Linear algebra",
+      "Graph theory"
+    ],
+    "notesParChoix": {
+      "Differential geometry": "Studies curves and surfaces with calculus: lengths and curvature, which a deformation changes.",
+      "Linear algebra": "Studies vector spaces and linear maps: vectors, matrices, systems of equations.",
+      "Graph theory": "Studies networks of vertices joined by edges, with no notion of continuous deformation."
+    },
+    "explication": "In this discipline, a coffee mug and a donut are considered equivalent because one can be continuously deformed into the other without ever piercing or cutting it: each has just one hole.\n\nSource: https://fr.wikipedia.org/wiki/Topologie",
+    "astuce": null
+  },
+  {
+    "id": "0611625b-a1bc-4089-975b-9adb293f98ac",
+    "statut": "traduite",
+    "enonce": "What is the unsolved conjecture stating that repeatedly applying the rule “halve if even, triple and add one if odd” to any positive starting integer always ends up reaching 1?",
+    "reponse": "The Collatz conjecture",
+    "choix": [
+      "The Collatz conjecture",
+      "Goldbach's conjecture",
+      "The twin prime conjecture",
+      "Bertrand's postulate"
+    ],
+    "notesParChoix": {
+      "Goldbach's conjecture": "Concerns writing even numbers as the sum of two primes, a different subject.",
+      "The twin prime conjecture": "Concerns the infinity of pairs of primes that differ by 2.",
+      "Bertrand's postulate": "Guarantees there is a prime between n and 2n, and has already been proved."
+    },
+    "explication": "Verified by computer for a huge number of starting values, this conjecture, also known as the Syracuse problem, still lacks a general proof despite its deceptively simple statement. That other name comes from Syracuse University in the United States, where the puzzle circulated; its values rise and fall like a hailstone before dropping back to 1.\n\nSource: https://fr.wikipedia.org/wiki/Conjecture_de_Syracuse",
+    "astuce": null
+  },
+  {
+    "id": "44565160-c340-4712-b2c1-872861a37a53",
+    "statut": "traduite",
+    "enonce": "What is the name of the constant 0.123456789101112131415..., formed by writing all the natural numbers in a row after the decimal point, and proved transcendental by Kurt Mahler in 1937?",
+    "reponse": "The Champernowne constant",
+    "choix": [
+      "The Champernowne constant",
+      "Liouville's constant",
+      "Khinchin's constant",
+      "Apéry's constant"
+    ],
+    "notesParChoix": {
+      "Liouville's constant": "Built differently: a 1 in the decimal places of factorial rank (1, 2, 6, 24…), 0s elsewhere. Liouville published it in 1851, after proving in 1844 that transcendental numbers exist.",
+      "Khinchin's constant": "Concerns the geometric mean of the partial quotients of a continued fraction, a different construction.",
+      "Apéry's constant": "Is the value of the Riemann zeta function at 3, proved irrational by Roger Apéry in 1978."
+    },
+    "explication": "Introduced in 1933 by D. G. Champernowne, this constant is also “normal” in base 10: all digit strings of the same length appear in it with the same asymptotic frequency.\n\nSource: https://fr.wikipedia.org/wiki/Constante_de_Champernowne",
+    "astuce": null
+  },
+  {
+    "id": "274ceea8-f399-45ee-9a9b-f160ca1f7d8e",
+    "statut": "traduite",
+    "enonce": "What is the representation of a very large or very small number as a decimal number between 1 and 10 (10 excluded), multiplied by a power of 10, called?",
+    "reponse": "Scientific notation",
+    "choix": [
+      "Scientific notation",
+      "Binary notation",
+      "Decimal notation",
+      "Polish notation"
+    ],
+    "notesParChoix": null,
+    "explication": "This notation, widely used in science, makes it possible to write compactly numbers such as the Earth–Sun distance or the size of an atom. The roughly 150,000,000 km between the Earth and the Sun are thus written 1.5 × 10⁸ km.\n\nSource: https://fr.wikipedia.org/wiki/Notation_scientifique",
+    "astuce": null
+  },
+  {
+    "id": "f5b7b6f3-f260-427a-8023-6152a8c12072",
+    "statut": "a-adapter",
+    "raison": "Question sur un terme scolaire français (« courbe représentative ») : en anglais, la réponse attendue serait « graph », que l'explication donne comme second nom.",
+    "enonce": "What is the graphical representation of a mathematical function on a coordinate system called?",
+    "reponse": "A curve",
+    "choix": [
+      "A curve",
+      "A histogram",
+      "A diagram",
+      "A vector"
+    ],
+    "notesParChoix": null,
+    "explication": "In French, one speaks of the function's “representative curve”: the set of points with coordinates (x, f(x)), which mathematicians also call its graph.\n\nSource: https://fr.wikipedia.org/wiki/Graphe_d'une_fonction",
+    "astuce": null
+  },
+  {
+    "id": "f6fd34a0-8691-435e-b80f-1dfeee6c0a9c",
+    "statut": "traduite",
+    "enonce": "What is the famous unsolved mathematical problem about the distribution of a function's zeros, for which the Clay Institute offers a one-million-dollar prize?",
+    "reponse": "The Riemann hypothesis",
+    "choix": [
+      "The Riemann hypothesis",
+      "Goldbach's conjecture",
+      "The P versus NP problem",
+      "The Hodge conjecture"
+    ],
+    "notesParChoix": null,
+    "explication": "Formulated by Bernhard Riemann in 1859, it states that the “nontrivial” zeros of the zeta function all have a real part equal to 1/2; proving it would shed light on the distribution of prime numbers.\n\nSource: https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_de_Riemann",
+    "astuce": null
+  },
+  {
+    "id": "18bf0bcf-c31d-4b38-b743-f3be358c3eda",
+    "statut": "traduite",
+    "enonce": "What is the name of the group of French mathematicians, founded in the 1930s under a collective pseudonym, that set out to rebuild modern mathematics on rigorous, axiomatic foundations?",
+    "reponse": "The Bourbaki group",
+    "choix": [
+      "The Bourbaki group",
+      "The Göttingen school",
+      "The Vienna Circle",
+      "The Henri Poincaré Institute"
+    ],
+    "notesParChoix": null,
+    "explication": "The name “Nicolas Bourbaki” is a collective pseudonym chosen by its founders, referring to a 19th-century French general with no real connection to mathematics. It comes from a hoax: in 1923, at the École normale, a student disguised as a bearded scholar had proved a fake “Bourbaki's theorem.”\n\nSource: https://fr.wikipedia.org/wiki/Nicolas_Bourbaki",
+    "astuce": null
+  },
+  {
+    "id": "3c9b8dfb-832d-4138-9b9e-043693bfb829",
+    "statut": "traduite",
+    "enonce": "What is the statistical paradox in which a trend observed separately in several groups of data reverses when the groups are combined into a single set?",
+    "reponse": "Simpson's paradox",
+    "choix": [
+      "Simpson's paradox",
+      "The Monty Hall paradox",
+      "The birthday paradox",
+      "Braess's paradox"
+    ],
+    "notesParChoix": {
+      "The Monty Hall paradox": "Concerns the optimal strategy for choosing a door, a completely different subject.",
+      "The birthday paradox": "Concerns the probability of shared birthdays within a group.",
+      "Braess's paradox": "Describes how adding a road to a network can paradoxically increase overall travel time."
+    },
+    "explication": "A classic example concerns two medical treatments for kidney stones: one treatment can be better for small stones and for large stones taken separately, yet worse once the data are pooled, because of a hidden variable (here the size of the stones: it had mostly been given for large ones, which are harder to treat).\n\nSource: https://fr.wikipedia.org/wiki/Paradoxe_de_Simpson",
+    "astuce": null
+  },
+  {
+    "id": "850db970-03ae-4857-8999-073f1fda3ed1",
+    "statut": "traduite",
+    "enonce": "What is the name of the method, published in 1872, that rigorously constructs the real numbers by splitting the rational numbers into two sets separated by the value sought?",
+    "reponse": "A Dedekind cut",
+    "choix": [
+      "A Dedekind cut",
+      "A Cauchy sequence",
+      "A Cantor set",
+      "A Liouville number"
+    ],
+    "notesParChoix": {
+      "A Cauchy sequence": "Another (equivalent) way of constructing the reals, due to Méray (1869) and Cantor (set out in 1872), based on the convergence of sequences rather than on a partition.",
+      "A Cantor set": "A fractal built by successively removing thirds of a segment, a different subject.",
+      "A Liouville number": "A transcendental real number very closely approximated by rationals (Liouville, 1844): a type of number, not a construction of the reals."
+    },
+    "explication": "For example, the cut representing √2 separates the positive rationals whose square exceeds 2 from all the others — thus filling the “gaps” left by the rational numbers alone.\n\nSource: https://fr.wikipedia.org/wiki/Coupure_de_Dedekind",
+    "astuce": null
+  },
+  {
+    "id": "c902f34d-cecd-4f49-9996-a9674a45ea47",
+    "statut": "traduite",
+    "enonce": "What is the counterintuitive result that, in a group of at least 23 people, there is a better than even chance that two of them share the same birthday?",
+    "reponse": "The birthday paradox",
+    "choix": [
+      "The birthday paradox",
+      "The Monty Hall paradox",
+      "Simpson's paradox",
+      "Zeno's paradox"
+    ],
+    "notesParChoix": null,
+    "explication": "This result is surprising because it isn't about the probability that one specific date is shared, but about any coincidence among all the possible pairs in the group, which are far more numerous than intuition suggests.\n\nSource: https://fr.wikipedia.org/wiki/Paradoxe_des_anniversaires",
+    "astuce": null
+  },
+  {
+    "id": "b2eb0cd0-fe26-4248-b956-94f91e3a54dc",
+    "statut": "traduite",
+    "enonce": "What is the number system that uses only two digits, 0 and 1, and underlies how computers work?",
+    "reponse": "The binary system",
+    "choix": [
+      "The binary system",
+      "The decimal system",
+      "The hexadecimal system",
+      "The octal system"
+    ],
+    "notesParChoix": null,
+    "explication": "Each binary digit, or “bit,” corresponds to a simple electrical state (current on or off), which makes it the natural language of electronic circuits.\n\nSource: https://fr.wikipedia.org/wiki/Syst%C3%A8me_binaire",
+    "astuce": "BINARY, from Latin bini, “two”: two digits, like the two wheels of a BIcycle."
+  },
+  {
+    "id": "16a41880-5a79-467c-a9fa-642285b547e3",
+    "statut": "traduite",
+    "enonce": "What is the theorem stating that every integer greater than 1 can be written in a unique way as a product of prime numbers?",
+    "reponse": "The fundamental theorem of arithmetic",
+    "choix": [
+      "The fundamental theorem of arithmetic",
+      "Fermat's little theorem",
+      "Gödel's incompleteness theorem",
+      "Bézout's theorem"
+    ],
+    "notesParChoix": null,
+    "explication": "This factorization is unique, but finding it takes an extremely long time when the number is the product of two very large primes: the security of RSA encryption rests on that difficulty.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_fondamental_de_l%27arithm%C3%A9tique",
+    "astuce": "Primes are the FOUNDATIONS of every integer: hence the FUNDAMENTAL theorem."
+  },
+  {
+    "id": "bc006bf4-8f6b-4089-9c8d-7cbeda33185f",
+    "statut": "traduite",
+    "enonce": "What is the theorem, proved by Briton Andrew Wiles in 1994 after more than 350 years of research, stating that the equation x^n + y^n = z^n has no positive integer solutions for n greater than 2?",
+    "reponse": "Fermat's Last Theorem",
+    "choix": [
+      "Fermat's Last Theorem",
+      "Gödel's theorem",
+      "The Poincaré conjecture",
+      "The four color theorem"
+    ],
+    "notesParChoix": null,
+    "explication": "In the margin of his copy of Diophantus's “Arithmetica,” Pierre de Fermat had noted that he had discovered “a truly marvelous proof of this, which this margin is too narrow to contain” — a proof never found: most mathematicians believe he was mistaken.\n\nSource: https://fr.wikipedia.org/wiki/Dernier_th%C3%A9or%C3%A8me_de_Fermat",
+    "astuce": "The LAST of Fermat's claims to remain unproven: hence the name “Last Theorem.”"
+  },
+  {
+    "id": "5be48bc1-63a0-4611-9996-3fc6aad8c25d",
+    "statut": "traduite",
+    "enonce": "What is the triangle formed by stacking binomial coefficients in successive rows, to which a 17th-century mathematician devoted an entire treatise?",
+    "reponse": "Pascal's triangle",
+    "choix": [
+      "Pascal's triangle",
+      "The Sierpiński triangle",
+      "Leibniz's harmonic triangle",
+      "Floyd's triangle"
+    ],
+    "notesParChoix": {
+      "The Sierpiński triangle": "A fractal described by Wacław Sierpiński in 1915; it appears when the odd numbers of Pascal's triangle are colored in.",
+      "Leibniz's harmonic triangle": "A table of unit fractions in which each term is the sum of the two terms just below it: a cousin of Pascal's triangle, not the binomial coefficients themselves.",
+      "Floyd's triangle": "The integers 1, 2, 3… arranged row by row, named after the computer scientist Robert Floyd: a programming exercise, not binomial coefficients."
+    },
+    "explication": "Each number in it is the sum of the two numbers just above it. Blaise Pascal devoted his “Treatise on the Arithmetical Triangle” (1654) to it, but the structure was known to Chinese and Persian mathematicians long before him; in Italy, it is called Tartaglia's triangle.\n\nSource: https://fr.wikipedia.org/wiki/Triangle_de_Pascal",
+    "astuce": null
+  },
+  {
+    "id": "a2830b01-3eaa-4fff-b06e-83a7987fe329",
+    "statut": "traduite",
+    "enonce": "What are the numbers 1, 3, 6, 10, 15… called, obtained by stacking rows of 1, 2, 3, 4, 5… dots?",
+    "reponse": "Triangular numbers",
+    "choix": [
+      "Triangular numbers",
+      "Pentagonal numbers",
+      "Perfect squares",
+      "Prime numbers"
+    ],
+    "notesParChoix": {
+      "Pentagonal numbers": "Correspond to dots stacked in the shape of a pentagon, a different construction.",
+      "Perfect squares": "Correspond to dots arranged in a square, like 1, 4, 9, 16.",
+      "Prime numbers": "Have nothing to do with a geometric arrangement of dots."
+    },
+    "explication": "These rows form a triangle, hence the name; the nth one equals n(n+1)/2, the sum of the integers from 1 to n.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_triangulaire",
+    "astuce": "In pool, the 15 balls are racked in a TRIANGLE: 15 is a TRIANGULAR number."
+  },
+  {
+    "id": "976c62d7-46bf-476f-870c-bbc6c5917592",
+    "statut": "traduite",
+    "enonce": "What are numbers of the form 2^(2^n) + 1 called, of which only the first five (n = 0 to 4) are known today to be prime, although the mathematician who gave them his name believed them all to be prime?",
+    "reponse": "Fermat numbers",
+    "choix": [
+      "Fermat numbers",
+      "Mersenne numbers",
+      "Carmichael numbers",
+      "Sophie Germain primes"
+    ],
+    "notesParChoix": {
+      "Mersenne numbers": "Are of the form 2^p−1, a different construction.",
+      "Carmichael numbers": "Are composite numbers that behave like primes with respect to Fermat's little theorem.",
+      "Sophie Germain primes": "Are primes p such that 2p+1 is also prime."
+    },
+    "explication": "Fermat wrongly conjectured that all these numbers were prime; as early as 1732, Euler showed that the sixth (n=5) was not, by factoring it.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Fermat",
+    "astuce": "Mersenne is Minus one (2^p − 1); the “plus one” of 2^(2^n) + 1 is Fermat."
+  },
+  {
+    "id": "c4d3178f-f1c5-4838-b8ca-8069c7e9019a",
+    "statut": "traduite",
+    "enonce": "What are the figurate numbers in the sequence 1, 5, 12, 22, 35, 51… called?",
+    "reponse": "Pentagonal numbers",
+    "choix": [
+      "Pentagonal numbers",
+      "Triangular numbers",
+      "Hexagonal numbers",
+      "Catalan numbers"
+    ],
+    "notesParChoix": {
+      "Triangular numbers": "Correspond to dots stacked in a triangle, a three-sided figure.",
+      "Hexagonal numbers": "Correspond to dots stacked in a hexagon, a six-sided figure.",
+      "Catalan numbers": "Count combinatorial objects such as ways of parenthesizing, unrelated to any geometric stacking."
+    },
+    "explication": "The nth one equals n(3n − 1)/2: each is obtained from the previous one by adding 4, 7, 10… dots, on nested five-sided figures that share a vertex. Euler came across them again in his pentagonal number theorem, on integer partitions.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_pentagonal",
+    "astuce": "1, then 5: the figure's 5 vertices — PENTA, “five” in Greek, hence PENTAgonal numbers."
+  },
+  {
+    "id": "e146ca9c-96d2-42b0-bab9-db835a9baf05",
+    "statut": "traduite",
+    "enonce": "What are prime numbers of the form 2^p − 1, where p is itself prime, called?",
+    "reponse": "Mersenne primes",
+    "choix": [
+      "Mersenne primes",
+      "Fermat primes",
+      "Twin primes",
+      "Sophie Germain primes"
+    ],
+    "notesParChoix": {
+      "Fermat primes": "Are of the form 2^(2^n)+1; only five are known to be prime (F0 to F4).",
+      "Twin primes": "Refers to pairs of primes that differ by 2, not to a particular algebraic form.",
+      "Sophie Germain primes": "Are primes p such that 2p+1 is also prime."
+    },
+    "explication": "They are named after the French monk and mathematician Marin Mersenne (17th century). They have a fast primality test of their own: that's why the collaborative GIMPS project hunts for them.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Mersenne_premier",
+    "astuce": "M for MERSENNE, M for MINUS: his numbers are 2^p − 1."
+  },
+  {
+    "id": "655d3232-010e-4fc3-8647-bc0d672f59e0",
+    "statut": "traduite",
+    "enonce": "What is an angle measuring strictly less than 90° called?",
+    "reponse": "An acute angle",
+    "choix": [
+      "An acute angle",
+      "An obtuse angle",
+      "A right angle",
+      "A reflex angle"
+    ],
+    "notesParChoix": {
+      "An obtuse angle": "Between 90° and 180°.",
+      "A right angle": "Exactly 90°: its sides are perpendicular.",
+      "A reflex angle": "Larger than a straight angle, so beyond 180°."
+    },
+    "explication": "The three angles of an equilateral triangle, each 60°, are therefore all acute angles.\n\nSource: https://fr.wikipedia.org/wiki/Angle_aigu",
+    "astuce": "ACUTE means sharp: an acute angle comes to a point, under 90°."
+  },
+  {
+    "id": "0c0cd0b1-6c32-4da0-9da8-8bf6b5d0c706",
+    "statut": "traduite",
+    "enonce": "What is an angle measuring more than 90° but less than 180° called?",
+    "reponse": "An obtuse angle",
+    "choix": [
+      "An obtuse angle",
+      "An acute angle",
+      "A right angle",
+      "A straight angle"
+    ],
+    "notesParChoix": null,
+    "explication": "An angle of exactly 180°, for its part, is called a straight angle, forming a straight line.\n\nSource: https://fr.wikipedia.org/wiki/Angle_obtus",
+    "astuce": "Obtuse, from Latin obtusus, “blunted”: past 90°, the angle opens up and no longer pricks."
+  },
+  {
+    "id": "f1021bbf-d6f4-4346-b29f-bf6c5d7b3073",
+    "statut": "traduite",
+    "enonce": "What is an angle measuring exactly 90 degrees called?",
+    "reponse": "A right angle",
+    "choix": [
+      "A right angle",
+      "An acute angle",
+      "An obtuse angle",
+      "A straight angle"
+    ],
+    "notesParChoix": null,
+    "explication": "It is a quarter turn, half a straight angle: its two sides are perpendicular, and it is marked with a small square at its vertex.\n\nSource: https://fr.wikipedia.org/wiki/Angle_droit",
+    "astuce": "RIGHT angle, from Latin rectus, “upright”: a post planted UPRIGHT makes 90° with the ground."
+  }
+]

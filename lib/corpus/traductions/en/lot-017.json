@@ -1,0 +1,931 @@
+[
+  {
+    "id": "67415c07-9dc7-4564-9532-c721846cc484",
+    "statut": "traduite",
+    "enonce": "In Edward Tylor's work, what is the name for a custom or belief that persists by force of habit despite a society's overall evolution — like a bonesetter alongside a doctor?",
+    "reponse": "Survival",
+    "choix": [
+      "Survival",
+      "Diffusion",
+      "Psychic unity",
+      "Ethnocentrism"
+    ],
+    "notesParChoix": {
+      "Diffusion": "The rival thesis to Tylor's evolutionism: cultural traits pass from one society to another through borrowing.",
+      "Psychic unity": "An idea, championed notably by Adolf Bastian, of the same human mind everywhere: it explains resemblances, not what persists.",
+      "Ethnocentrism": "The tendency to judge other cultures by the yardstick of one's own; a notion introduced by William Graham Sumner in the early 20th century."
+    },
+    "explication": "In “Primitive Culture” (1871), Tylor calls “survivals” the customs, beliefs, or practices that a society keeps by force of habit after it has changed: for him, they are witnesses to an older state of culture.\n\nSource: https://en.wikipedia.org/wiki/Edward_Burnett_Tylor",
+    "astuce": null
+  },
+  {
+    "id": "61e6d658-2888-46ff-821b-086f10e41b94",
+    "statut": "traduite",
+    "enonce": "Among the Azande of Central Africa, which oracle — in which a hen was made to swallow a preparation, the answer being read in its survival or death — settled witchcraft accusations and disputes?",
+    "reponse": "The poison oracle",
+    "choix": [
+      "The poison oracle",
+      "The termite oracle",
+      "The rubbing-board oracle",
+      "Divination by knucklebones"
+    ],
+    "notesParChoix": {
+      "The termite oracle": "Another Azande oracle, open to all, women and children included: two branches were stuck into a termite mound, and one looked to see which the termites had eaten.",
+      "The rubbing-board oracle": "Another Azande oracle, the cheapest but the least reliable: two pieces of wood rubbed together, which either stick or slide.",
+      "Divination by knucklebones": "Practiced in many cultures, it involves neither a fowl nor a poison."
+    },
+    "explication": "Benge, a plant poison, was given to a hen: the answer was read in its death or survival, and a second hen sometimes had to give the opposite result to confirm the verdict. It was the most powerful of the Azande oracles, reserved for men. Evans-Pritchard, who described it in 1937, saw it as part of a coherent system of thought.\n\nSource: https://en.wikipedia.org/wiki/Azande_witchcraft",
+    "astuce": null
+  },
+  {
+    "id": "d833d209-c7e3-4a5d-b120-93bc3b18eea4",
+    "statut": "traduite",
+    "enonce": "Among the Trobriand Islanders studied by Malinowski, which belief about conception shapes the matrilineal kinship system, in which the maternal uncle — not the father — holds legal authority over the child?",
+    "reponse": "The father makes no biological contribution",
+    "choix": [
+      "The father makes no biological contribution",
+      "The child's blood comes from the father alone",
+      "Conception requires a clan chief's rite",
+      "The blood tie passes through breast milk"
+    ],
+    "notesParChoix": {
+      "The child's blood comes from the father alone": "It's the reverse: according to Malinowski, the mother alone builds the child's body.",
+      "Conception requires a clan chief's rite": "No chief is involved: for the Trobrianders, an ancestral spirit of the lineage enters the woman."
+    },
+    "explication": "Malinowski calls it “the most important factor in the social organization of the Trobrianders”: the mother alone would build the child's body. This ignorance of paternity, which he called absolute, was disputed as early as 1918, then in 1931 by a magistrate posted to the Trobriands.\n\nSource: https://www.persee.fr/doc/rfsoc_0035-2969_2002_num_43_4_5539",
+    "astuce": null
+  },
+  {
+    "id": "1f90f5d7-e6c2-44e4-9583-62dad45d095c",
+    "statut": "traduite",
+    "enonce": "Among which people of Pakistan did the Norwegian anthropologist Fredrik Barth carry out the fieldwork for his doctoral thesis, published in 1959?",
+    "reponse": "The Pashtuns",
+    "choix": [
+      "The Pashtuns",
+      "The Kalash",
+      "The Burusho",
+      "The Hazaras"
+    ],
+    "notesParChoix": {
+      "The Kalash": "A small people of Chitral, in northwestern Pakistan, speaking an Indo-Aryan language; Barth did not do his thesis there.",
+      "The Burusho": "A people of the Hunza Valley, in northern Pakistan, who speak Burushaski; this was not Barth's field.",
+      "The Hazaras": "A Persian-speaking people, mostly Afghan but also present in Pakistan, notably in Quetta; this was not Barth's field."
+    },
+    "explication": "Barth did this fieldwork in the Swat Valley, in northern Pakistan, among the Pathans, another name for the Pashtuns, for a thesis completed at Cambridge under Edmund Leach; it was published in 1959 as “Political Leadership among Swat Pathans.”\n\nSource: https://en.wikipedia.org/wiki/Fredrik_Barth",
+    "astuce": null
+  },
+  {
+    "id": "849fdd6b-a9c9-4b8f-b8ac-df648724f3e2",
+    "statut": "traduite",
+    "enonce": "What is the name of the near-universal ban in human societies on sexual relations between close members of the same family, studied notably by Claude Lévi-Strauss?",
+    "reponse": "The incest prohibition",
+    "choix": [
+      "The incest prohibition",
+      "Exogamy",
+      "A food taboo",
+      "Totemism"
+    ],
+    "notesParChoix": {
+      "Exogamy": "A marriage rule requiring people to take a spouse from outside their group: for Lévi-Strauss, the incest prohibition drives it, but it is not the prohibition itself.",
+      "A food taboo": "A ban on certain foods, not on relations between relatives.",
+      "Totemism": "An established bond between a clan and an animal or plant, its totem."
+    },
+    "explication": "Lévi-Strauss sees it as the fundamental rule that forces human groups to exchange their members and thus to create social alliances between families.\n\nSource: https://fr.wikipedia.org/wiki/Prohibition_de_l%27inceste",
+    "astuce": null
+  },
+  {
+    "id": "a79a85c4-0112-44db-8358-0f7c1bb54a76",
+    "statut": "traduite",
+    "enonce": "What is the name of the ethnographic research method that consists of living for a long time in the society studied and taking part in its daily life, a method popularized by a stay in the Trobriand Islands during World War I?",
+    "reponse": "Participant observation",
+    "choix": [
+      "Participant observation",
+      "Ethnomethodology",
+      "Thick description",
+      "Cultural relativism"
+    ],
+    "notesParChoix": {
+      "Ethnomethodology": "A school founded by Harold Garfinkel that studies the everyday methods of common sense — not a fieldwork method as such.",
+      "Thick description": "A method of ethnographic writing theorized by Clifford Geertz, later than and distinct from participant observation.",
+      "Cultural relativism": "A methodological principle championed by Franz Boas, according to which each culture must be judged by its own standards — distinct from a fieldwork method."
+    },
+    "explication": "Participant observation, popularized by Bronisław Malinowski during his fieldwork in the Trobriand Islands during World War I, has the ethnologist live immersed for a long period in the society studied while taking part in its daily life, breaking with the “armchair” anthropology practiced until then.\n\nSource: https://fr.wikipedia.org/wiki/Bronis%C5%82aw_Malinowski",
+    "astuce": null
+  },
+  {
+    "id": "81acef97-8db3-41c3-b5cc-505e79f8f1fd",
+    "statut": "traduite",
+    "enonce": "What are the kinship terminology systems — one a matrilineal variant, the other patrilineal — marked by a “skewing” of generations that uses a single term for relatives of different ages on the side opposite the line of descent?",
+    "reponse": "The Crow and Omaha systems",
+    "choix": [
+      "The Crow and Omaha systems",
+      "The Eskimo and Hawaiian systems",
+      "The Iroquois and Sudanese systems",
+      "The bifurcate collateral and lineal systems"
+    ],
+    "notesParChoix": {
+      "The Eskimo and Hawaiian systems": "Two other types in Morgan's classification, with no skewing: the Hawaiian system distinguishes only sex and generation.",
+      "The Iroquois and Sudanese systems": "Two other Morgan types: the Iroquois separates parallel and cross cousins, the Sudanese gives a term of its own to nearly every relative.",
+      "The bifurcate collateral and lineal systems": "“Bifurcate collateral” is another name for the Sudanese system, the most descriptive one: nothing like a skewing of generations."
+    },
+    "explication": "Named after two North American peoples, the Crow (matrilineal variant) and Omaha (patrilineal variant) systems ignore generations on one side of the family: among the Omaha, the mother's brother and his son are called by the same term.\n\nSource: https://en.wikipedia.org/wiki/Kinship_terminology",
+    "astuce": null
+  },
+  {
+    "id": "07ef5cd3-1f9f-44a1-b891-cc0c120562b5",
+    "statut": "traduite",
+    "enonce": "What is the name of the competitive gift-giving ceremony observed by Franz Boas among the Kwakiutl of the Pacific Northwest Coast, where massive distributions of goods — or even their destruction — publicly establish rank and status?",
+    "reponse": "The potlatch",
+    "choix": [
+      "The potlatch",
+      "The kula",
+      "The moka",
+      "The Sun Dance"
+    ],
+    "notesParChoix": {
+      "The kula": "A circuit of ceremonial exchange of shell necklaces and armbands among the islands of eastern Papua New Guinea, described by Malinowski in 1922.",
+      "The moka": "Also a competitive ceremonial exchange, but in Papua New Guinea, around Mount Hagen: prestige is won by giving back more pigs than one received.",
+      "The Sun Dance": "A religious ritual of the Plains Indians, held each year at the summer solstice; it is nothing like competitive gift-giving."
+    },
+    "explication": "The word potlatch comes from Chinook Jargon, where it evokes giving. Boas first interpreted the Kwakiutl potlatch as an investment at interest; in its agonistic forms, it becomes a rivalry for prestige through massive gifts, or even through the destruction of ceremonial coppers. This people, whom Boas called the Kwakiutl, is known today as the Kwakwaka'wakw.\n\nSource: https://www.persee.fr/doc/hom_0439-4216_1986_num_26_100_368658",
+    "astuce": null
+  },
+  {
+    "id": "e8f10bbd-e201-4068-8a0b-2235d7b71799",
+    "statut": "traduite",
+    "enonce": "In a 1934 lecture, what did Marcel Mauss call the ways — learned and specific to each society — of swimming, walking, or sleeping?",
+    "reponse": "Techniques of the body",
+    "choix": [
+      "Techniques of the body",
+      "Proxemics",
+      "Kinesics",
+      "Body schema"
+    ],
+    "notesParChoix": {
+      "Proxemics": "The word did not yet exist in 1934: another anthropologist coined it some thirty years later.",
+      "Kinesics": "The word did not yet exist in 1934: it appeared in 1952, in the work of another researcher.",
+      "Body schema": "A notion from neurology: the representation each person has of their own body, not habits learned in society."
+    },
+    "explication": "For Mauss, these gestures are learned: they are passed on through education and imitation, and are at once biological, psychological, and social.\n\nSource: https://fr.wikipedia.org/wiki/Les_Techniques_du_corps",
+    "astuce": null
+  },
+  {
+    "id": "3f0ecb98-3cc3-4d09-a46f-85c5de0ac3f3",
+    "statut": "traduite",
+    "enonce": "In “Political Systems of Highland Burma” (1954), which anthropologist describes among the Kachin of Burma a dynamic oscillation between an egalitarian “republican” system (gumlao) and an aristocratic system borrowed from the Shan (gumsa)?",
+    "reponse": "Edmund Leach",
+    "choix": [
+      "Edmund Leach",
+      "Raymond Firth",
+      "Max Gluckman",
+      "Meyer Fortes"
+    ],
+    "notesParChoix": {
+      "Raymond Firth": "A New Zealand ethnologist, Leach's teacher at the London School of Economics and his thesis supervisor; he is known for his study of Tikopia, in Polynesia, not of the Kachin.",
+      "Max Gluckman": "A South African anthropologist, founder of the Manchester School and specialist in the Lozi of southern Africa; Leach attacked him in the introduction added to the 1964 reissue.",
+      "Meyer Fortes": "A South African anthropologist at Cambridge, specialist in the Tallensi of Ghana, who co-edited “African Political Systems” (1940) with Evans-Pritchard: a similar title, but not the Kachin."
+    },
+    "explication": "A former officer who led Kachin troops during the war, Edmund Leach broke with the static models of classical functionalism and analyzed Kachin social structure as an unstable equilibrium oscillating between the gumlao and gumsa poles.\n\nSource: https://www.timeshighereducation.com/books/speaking-volumes-edmund-leachs-political-systems-of-highland-burma/160494.article",
+    "astuce": null
+  },
+  {
+    "id": "ff3256d8-035f-4c83-a8ca-8208907198e8",
+    "statut": "traduite",
+    "enonce": "In “The Mountain People” (1972), how does an anthropologist describe the society of the Ik of Uganda, forcibly displaced from their traditional hunting grounds?",
+    "reponse": "Extreme individualism, even neglecting their own children",
+    "choix": [
+      "Extreme individualism, even neglecting their own children",
+      "Exemplary collective resistance to famine via ritual sharing",
+      "Their cosmology kept wholly intact despite settling down",
+      "A peaceful regrouping around a new messianic cult"
+    ],
+    "notesParChoix": null,
+    "explication": "A witness to the famine of 1965–1966, the anthropologist paints a people driven to radical selfishness to survive, with no concern for others, not even for their children. This portrait is disputed: the linguist Bernd Heine, among the Ik in 1983, found many inaccuracies in it, and a 2020 study measured their generosity as average by world standards.\n\nSource: https://en.wikipedia.org/wiki/Ik_people",
+    "astuce": null
+  },
+  {
+    "id": "b393031a-926a-4c83-93ba-8dca4384fcbd",
+    "statut": "traduite",
+    "enonce": "From which language does the word “shaman” come — the name behind shamanism, studied notably in Siberia, where it refers to a ritual specialist who enters an altered state of consciousness to travel in the spirit world?",
+    "reponse": "Tungusic",
+    "choix": [
+      "Tungusic",
+      "Turkic",
+      "Arabic",
+      "Quechua"
+    ],
+    "notesParChoix": {
+      "Turkic": "Turkic languages use another word for the shaman: kam.",
+      "Arabic": "No connection: the word passed from Tungusic into Russian, then into the languages of Europe.",
+      "Quechua": "A language of the Andes: the word was applied there by extension, without coming from it."
+    },
+    "explication": "The term is thought to come from Evenki saman (“one who knows,” or “to stir, to dance”), a Tungusic language of eastern Siberia, before anthropologists extended it to comparable ritual practices on other continents.\n\nSource: https://fr.wikipedia.org/wiki/Chamanisme",
+    "astuce": null
+  },
+  {
+    "id": "4d9e8252-5d70-41aa-b5b9-f7398571f7a9",
+    "statut": "traduite",
+    "enonce": "Which anthropologist formulated the theory of “Amerindian perspectivism,” according to which many Amazonian peoples attribute a subject's point of view to animals and spirits?",
+    "reponse": "Eduardo Viveiros de Castro",
+    "choix": [
+      "Eduardo Viveiros de Castro",
+      "Philippe Descola",
+      "Bruno Latour",
+      "Tim Ingold"
+    ],
+    "notesParChoix": {
+      "Philippe Descola": "A French anthropologist, a student of Lévi-Strauss, known for his four “modes of identification” (animism, totemism, analogism, naturalism): he discusses perspectivism but did not formulate it.",
+      "Bruno Latour": "A French sociologist and philosopher of science, close to this current, but perspectivism is not his.",
+      "Tim Ingold": "A British anthropologist at the University of Aberdeen, whose fieldwork was among the Sámi of Finland, not in Amazonia."
+    },
+    "explication": "A Brazilian anthropologist, Viveiros de Castro, like Philippe Descola and Bruno Latour, challenges the universality of the nature/culture divide; his “multinaturalism” reverses the Western scheme — one nature, many cultures — by positing a shared culture and multiple natures depending on the point of view. For many Amazonian peoples, the animal thus sees the human as an animal: hence “Le Regard du jaguar” (“The Jaguar's Gaze”), the title of one of his books.\n\nSource: https://fr.wikipedia.org/wiki/Eduardo_Viveiros_de_Castro",
+    "astuce": null
+  },
+  {
+    "id": "02c2ab1a-22d6-41bd-9483-66fff059f32d",
+    "statut": "traduite",
+    "enonce": "Which anthropologist theorized the “gift” and the “counter-gift” to explain social exchange in traditional societies, in his “Essay on the Gift” (1925)?",
+    "reponse": "Marcel Mauss",
+    "choix": [
+      "Marcel Mauss",
+      "Claude Lévi-Strauss",
+      "Bronisław Malinowski",
+      "Franz Boas"
+    ],
+    "notesParChoix": null,
+    "explication": "Mauss shows that in many societies a gift is never free: it creates an obligation to receive and then to give back, and so weaves social bonds. He explains the obligation to give back through the Maori “hau,” the spirit of the thing given. The idea has since been taken up in fields as varied as economics and the anthropology of sport.\n\nSource: https://fr.wikipedia.org/wiki/Marcel_Mauss",
+    "astuce": null
+  },
+  {
+    "id": "1640e169-e018-4afa-b953-1e9525962610",
+    "statut": "traduite",
+    "enonce": "Which anthropologist studied the cognitive and social consequences of the shift from orality to writing, showing in particular the Christian Church's influence on the transformation of kinship and marriage systems in Europe?",
+    "reponse": "Jack Goody",
+    "choix": [
+      "Jack Goody",
+      "Ernest Gellner",
+      "Fredrik Barth",
+      "Louis Dumont"
+    ],
+    "notesParChoix": {
+      "Ernest Gellner": "Also a British anthropologist, but this work on writing is not his.",
+      "Fredrik Barth": "A Norwegian anthropologist, with no central work on the cognitive effects of writing.",
+      "Louis Dumont": "A French anthropologist, with no part in this work on writing."
+    },
+    "explication": "Jack Goody (1919–2015), British anthropologist. In “The Domestication of the Savage Mind,” he shows that writing, which arranges words into lists and then lists into tables, transforms thought; in “The Development of the Family and Marriage in Europe,” he links the extension of marriage prohibitions, from the 4th century on, to the Church's concerns over land.\n\nSource: https://fr.wikipedia.org/wiki/Jack_Goody",
+    "astuce": null
+  },
+  {
+    "id": "6bd84cef-042f-4f87-943b-543c006350de",
+    "statut": "traduite",
+    "enonce": "Which Austrian-born American anthropologist, in “Europe and the People Without History” (1982), criticized the idea that non-European societies had stayed outside world history, showing their active role in global processes such as the slave trade?",
+    "reponse": "Eric Wolf",
+    "choix": [
+      "Eric Wolf",
+      "Marshall Sahlins",
+      "Maurice Godelier",
+      "David Graeber"
+    ],
+    "notesParChoix": {
+      "Marshall Sahlins": "The anthropologist of hunter-gatherer affluence, a theme distinct from Wolf's global history.",
+      "Maurice Godelier": "A French Marxist anthropologist, whose fieldwork was among the Baruya of New Guinea; not the author of this book.",
+      "David Graeber": "The American anthropologist of “Debt: The First 5,000 Years,” a theme different from Wolf's."
+    },
+    "explication": "Born in Vienna in 1923 and a refugee in the United States from 1940, Wolf retraces in this book the history of the world since 1400 using Marxist concepts; he was first known for his studies of Latin American peasants.\n\nSource: https://fr.wikipedia.org/wiki/Eric_Wolf",
+    "astuce": null
+  },
+  {
+    "id": "fb43c2af-a270-4d41-9bf9-fbcb11945a8b",
+    "statut": "traduite",
+    "enonce": "Which 19th-century American anthropologist, a pioneer of the comparative study of kinship systems, theorized in “Ancient Society” (1877) a universal evolution of human societies from “savagery” to “civilization”?",
+    "reponse": "Lewis Henry Morgan",
+    "choix": [
+      "Lewis Henry Morgan",
+      "Edward Tylor",
+      "Franz Boas",
+      "James Frazer"
+    ],
+    "notesParChoix": {
+      "Edward Tylor": "A British anthropologist, not an American one: “Ancient Society” is not his.",
+      "Franz Boas": "Born in 1858, he was not yet twenty when “Ancient Society” came out.",
+      "James Frazer": "A Scottish anthropologist, not an American one: “Ancient Society” is not his."
+    },
+    "explication": "A lawyer in Rochester, he first studied the neighboring Iroquois, then kinship on a worldwide scale, through a questionnaire sent to missions and embassies. Friedrich Engels made “Ancient Society” the basis of “The Origin of the Family, Private Property and the State” (1884).\n\nSource: https://fr.wikipedia.org/wiki/Lewis_Henry_Morgan",
+    "astuce": null
+  },
+  {
+    "id": "f7b02584-38f2-4544-b7dd-fb98ac906e78",
+    "statut": "traduite",
+    "enonce": "Which American anthropologist, known for his essay on cockfighting in Bali, theorized an interpretive anthropology based on the “thick description” of cultural practices?",
+    "reponse": "Clifford Geertz",
+    "choix": [
+      "Clifford Geertz",
+      "Marshall Sahlins",
+      "Victor Turner",
+      "Marc Augé"
+    ],
+    "notesParChoix": {
+      "Marshall Sahlins": "Also an American anthropologist, but thick description is not his.",
+      "Victor Turner": "A British anthropologist: thick description is not his.",
+      "Marc Augé": "A French anthropologist: thick description is not his."
+    },
+    "explication": "Clifford Geertz (1926–2006) borrowed the notion of thick description from the philosopher Gilbert Ryle; his essay on cockfighting, “Deep Play,” appears in “The Interpretation of Cultures” (1973). His first fieldwork, from 1952 on, was in Java and Bali.\n\nSource: https://fr.wikipedia.org/wiki/Clifford_Geertz",
+    "astuce": null
+  },
+  {
+    "id": "a808f939-1e2b-4235-9918-8c32ddc8155d",
+    "statut": "traduite",
+    "enonce": "Which American anthropologist, founder of “cultural materialism,” explains in “Cows, Pigs, Wars, and Witches” the sacred status of the cow in India by its economic value (plowing, milk, dung) rather than by strictly religious motives?",
+    "reponse": "Marvin Harris",
+    "choix": [
+      "Marvin Harris",
+      "Julian Steward",
+      "Leslie White",
+      "Eric Wolf"
+    ],
+    "notesParChoix": {
+      "Julian Steward": "An American anthropologist known for developing cultural ecology, another approach to the relationship between culture and environment.",
+      "Leslie White": "An American anthropologist, a leading figure of neoevolutionism and cultural evolution.",
+      "Eric Wolf": "An anthropologist known for his studies of Latin American peasantries and his Marxist perspectives."
+    },
+    "explication": "According to Marvin Harris, the taboo on eating beef in India answers above all to an economic and ecological rationale: a living bovine is worth more than a dead one.\n\nSource: https://en.wikipedia.org/wiki/Marvin_Harris",
+    "astuce": null
+  },
+  {
+    "id": "b3241162-ddcd-41d8-a3fd-c7124d991793",
+    "statut": "traduite",
+    "enonce": "Which American anthropologist, a student of Ruth Benedict, coined the controversial concept of the “culture of poverty” from his studies of poor families in Tepoztlán and then Mexico City?",
+    "reponse": "Oscar Lewis",
+    "choix": [
+      "Oscar Lewis",
+      "Robert Redfield",
+      "William Foote Whyte",
+      "Michael Harrington"
+    ],
+    "notesParChoix": {
+      "Robert Redfield": "A Chicago anthropologist, the first to study Tepoztlán (from 1926); he gave us the notion of the “folk society.”",
+      "William Foote Whyte": "An American sociologist, author of Street Corner Society (1943), a study conducted in an Italian neighborhood of Boston.",
+      "Michael Harrington": "An American socialist essayist: he popularized the phrase in The Other America (1962) without having coined it."
+    },
+    "explication": "Oscar Lewis first restudied Tepoztlán (1951) to challenge the harmonious picture Robert Redfield had given of it; he then developed the notion of the “culture of poverty” in Five Families (1959) and The Children of Sanchez (1961).\n\nSource: https://www.universalis.fr/encyclopedie/oscar-lewis/",
+    "astuce": null
+  },
+  {
+    "id": "bbc55383-a2c1-4d6f-9bf8-7b22ef3f9119",
+    "statut": "traduite",
+    "enonce": "Which British anthropologist wrote “The Golden Bough,” a vast comparative synthesis on the magic, religion, and myths of societies around the world, published from 1890 on?",
+    "reponse": "James Frazer",
+    "choix": [
+      "James Frazer",
+      "Edward Tylor",
+      "Lewis Henry Morgan",
+      "Bronisław Malinowski"
+    ],
+    "notesParChoix": {
+      "Edward Tylor": "An earlier British anthropologist, but “The Golden Bough” is not his.",
+      "Lewis Henry Morgan": "An American anthropologist, not a British one: “The Golden Bough” is not his.",
+      "Bronisław Malinowski": "An anthropologist of a younger generation: “The Golden Bough” is not his."
+    },
+    "explication": "A Scot, James George Frazer (1854–1941) published the first edition of “The Golden Bough” in 1890; the third runs to twelve volumes (1911–1915). In it he compiles facts drawn from his reading or reported by correspondents: diplomats, missionaries, colonial administrators.\n\nSource: https://fr.wikipedia.org/wiki/James_George_Frazer",
+    "astuce": null
+  },
+  {
+    "id": "92c9c638-a6a7-4287-92ff-606f278df1b7",
+    "statut": "traduite",
+    "enonce": "Which British anthropologist, drawing on Durkheimian sociology, founded structural functionalism, analyzing social institutions by the function they serve in maintaining the overall structure of society?",
+    "reponse": "Alfred Radcliffe-Brown",
+    "choix": [
+      "Alfred Radcliffe-Brown",
+      "Bronisław Malinowski",
+      "Edward Evans-Pritchard",
+      "Meyer Fortes"
+    ],
+    "notesParChoix": {
+      "Bronisław Malinowski": "Founder of a functionalism centered on individual needs, closer to psychology than to Durkheimian social structure.",
+      "Edward Evans-Pritchard": "Trained under Seligman and Malinowski, he later applied Radcliffe-Brown's ideas to the Nuer, without being the founder of structural functionalism.",
+      "Meyer Fortes": "An anthropologist of African kinship who extended structural functionalism without originating it."
+    },
+    "explication": "After fieldwork in the Andaman Islands from 1906, Alfred Radcliffe-Brown (1881–1955) derived his notion of function from Durkheim: an institution's contribution to maintaining the social structure, as opposed to Malinowski's functionalism, more oriented toward psychology.\n\nSource: https://fr.wikipedia.org/wiki/Alfred_Reginald_Radcliffe-Brown",
+    "astuce": null
+  },
+  {
+    "id": "ca3f43f3-a7a3-4f14-9196-8970bcd877d3",
+    "statut": "traduite",
+    "enonce": "Which British anthropologist, drawing on his fieldwork among the Ndembu of Zambia, theorized “communitas,” the egalitarian social bond experienced together by the participants in a rite of passage?",
+    "reponse": "Victor Turner",
+    "choix": [
+      "Victor Turner",
+      "Arnold van Gennep",
+      "Edward Evans-Pritchard",
+      "Mary Douglas"
+    ],
+    "notesParChoix": {
+      "Arnold van Gennep": "Communitas is not his work.",
+      "Edward Evans-Pritchard": "Also a British anthropologist, but communitas is not his.",
+      "Mary Douglas": "Also a British anthropologist, but communitas is not hers."
+    },
+    "explication": "Victor Turner (1920–1983), born in Glasgow, developed communitas in “The Ritual Process” (1969).\n\nSource: https://en.wikipedia.org/wiki/Communitas",
+    "astuce": null
+  },
+  {
+    "id": "b6ef78e9-b844-4f80-9f77-482e804c0850",
+    "statut": "traduite",
+    "enonce": "Which British anthropologist, a student of Malinowski, wrote pioneering studies of witchcraft and oracles among the Azande (1937) and of the political organization of the Nuer (1940), peoples of present-day South Sudan?",
+    "reponse": "Edward Evans-Pritchard",
+    "choix": [
+      "Edward Evans-Pritchard",
+      "Alfred Radcliffe-Brown",
+      "Meyer Fortes",
+      "Victor Turner"
+    ],
+    "notesParChoix": {
+      "Alfred Radcliffe-Brown": "Founder of British structural functionalism, with no fieldwork of his own among the Nuer or the Azande.",
+      "Meyer Fortes": "Co-edited “African Political Systems” with Evans-Pritchard, but his own fieldwork was among the Tallensi of Ghana.",
+      "Victor Turner": "Did his fieldwork among the Ndembu of Zambia, not among the Nuer or Azande of Sudan."
+    },
+    "explication": "Trained at the London School of Economics, mainly by Seligman, he did his first fieldwork among the Azande, from which he drew his thesis as early as 1927; his Nuer trilogy and “African Political Systems,” co-edited with Meyer Fortes, became classics of British social anthropology.\n\nSource: https://fr.wikipedia.org/wiki/Edward_Evan_Evans-Pritchard",
+    "astuce": null
+  },
+  {
+    "id": "45030209-abcb-47c9-9793-cee1ecc6b735",
+    "statut": "traduite",
+    "enonce": "Which British-American anthropologist published in 1961 a now-classic study of the Mbuti of the Ituri Forest, in what is now the Democratic Republic of the Congo?",
+    "reponse": "Colin Turnbull",
+    "choix": [
+      "Colin Turnbull",
+      "Napoleon Chagnon",
+      "Edward Evans-Pritchard",
+      "Meyer Fortes"
+    ],
+    "notesParChoix": {
+      "Napoleon Chagnon": "An American anthropologist specializing in the Yanomami of Amazonia, with no connection to the Mbuti of Central Africa.",
+      "Edward Evans-Pritchard": "A specialist in the Nuer and Azande of Sudan, a region and peoples distinct from the Mbuti of the Ituri.",
+      "Meyer Fortes": "An anthropologist of kinship among the Tallensi of Ghana, with no connection to the study of the Mbuti."
+    },
+    "explication": "Colin Turnbull (1924–1994), a British anthropologist who became an American citizen, discovered the Ituri Forest in 1951 and studied the Mbuti there; he drew from it “The Forest People” (1961), translated into French as “Le Peuple de la forêt” (1963).\n\nSource: https://fr.wikipedia.org/wiki/Colin_Turnbull",
+    "astuce": null
+  },
+  {
+    "id": "313b1492-ad4c-49c9-983a-37233522796f",
+    "statut": "traduite",
+    "enonce": "Which French anthropologist and sociologist theorized the concept of the “colonial situation” to analyze relations of domination in Africa, and is credited, along with Alfred Sauvy, with coining the phrase “Third World”?",
+    "reponse": "Georges Balandier",
+    "choix": [
+      "Georges Balandier",
+      "Maurice Godelier",
+      "Marc Augé",
+      "Claude Lévi-Strauss"
+    ],
+    "notesParChoix": {
+      "Maurice Godelier": "A French Marxist anthropologist, specialist in the economy and kinship of New Guinea, with no connection to the phrase “Third World.”",
+      "Marc Augé": "A French anthropologist of non-places and supermodernity, of a later generation than Balandier.",
+      "Claude Lévi-Strauss": "The founder of structuralism, a specialist in myths and kinship, with no connection to the concept of the colonial situation."
+    },
+    "explication": "Georges Balandier (1920–2016), a French anthropologist and sociologist, theorized the concept of the “colonial situation” in 1951 to analyze the dynamics of domination in Africa. He is also credited, along with the demographer Alfred Sauvy, with the phrase “Third World” (“tiers-monde”), which became central to the vocabulary of decolonization: Sauvy used it first, in L'Observateur of August 14, 1952, and Balandier took it up in 1956 when presenting the INED volume “Le Tiers Monde.” The phrase echoes the Third Estate of the French Revolution.\n\nSource: https://fr.wikipedia.org/wiki/Georges_Balandier",
+    "astuce": null
+  },
+  {
+    "id": "6d2bd0a9-afb7-41b5-b8c9-cb7a6e570cad",
+    "statut": "traduite",
+    "enonce": "Which anthropologist and systems theorist developed the concept of the “double bind” in communication?",
+    "reponse": "Gregory Bateson",
+    "choix": [
+      "Gregory Bateson",
+      "Erving Goffman",
+      "Franz Boas",
+      "Claude Lévi-Strauss"
+    ],
+    "notesParChoix": {
+      "Erving Goffman": "An American-Canadian sociologist of the second Chicago School, author of “The Presentation of Self in Everyday Life” and “Stigma.”",
+      "Franz Boas": "A German-born American anthropologist, founding father of American cultural anthropology and of cultural relativism.",
+      "Claude Lévi-Strauss": "A French anthropologist, a founding figure of structuralism and author of “Tristes Tropiques” (1955)."
+    },
+    "explication": "With Donald Jackson, Jay Haley, and John Weakland, he set it out in 1956, the year he became an American citizen, in “Toward a Theory of Schizophrenia”: two contradictory injunctions trap the person who receives them, whatever that person does.\n\nSource: https://fr.wikipedia.org/wiki/Gregory_Bateson",
+    "astuce": null
+  },
+  {
+    "id": "600637e5-1951-49bc-85ec-49e213bc6171",
+    "statut": "traduite",
+    "enonce": "Which French anthropologist coined the concept of the “non-place” in 1992 to describe spaces of transit and consumption (airports, highways, supermarkets)?",
+    "reponse": "Marc Augé",
+    "choix": [
+      "Marc Augé",
+      "Philippe Descola",
+      "Georges Balandier",
+      "Maurice Godelier"
+    ],
+    "notesParChoix": {
+      "Philippe Descola": "A French anthropologist of ontologies (animism, totemism, analogism, naturalism), a theme distinct from non-places.",
+      "Georges Balandier": "The theorist of the “colonial situation” and co-originator of the phrase “Third World,” with no connection to non-places.",
+      "Maurice Godelier": "A Marxist anthropologist of economy and kinship, with fieldwork in New Guinea: a distinct theme."
+    },
+    "explication": "In “Non-Places: Introduction to an Anthropology of Supermodernity” (1992), Marc Augé (1935–2023), already the author of “In the Metro,” contrasts the place, charged with identity, relationships, and history, with the non-place: a space of passage where people remain anonymous.\n\nSource: https://fr.wikipedia.org/wiki/Non-lieu_(anthropologie)",
+    "astuce": null
+  },
+  {
+    "id": "7ba2a45a-cfe0-405e-8093-d77bed73879c",
+    "statut": "traduite",
+    "enonce": "Which French anthropologist distinguishes, in “Beyond Nature and Culture” (2005), four ontologies: animism, totemism, analogism, and naturalism?",
+    "reponse": "Philippe Descola",
+    "choix": [
+      "Philippe Descola",
+      "Marc Augé",
+      "Claude Lévi-Strauss",
+      "Maurice Godelier"
+    ],
+    "notesParChoix": {
+      "Marc Augé": "The theorist of non-places and supermodernity, a theme distinct from Descola's four ontologies.",
+      "Claude Lévi-Strauss": "Theorized totemism as a classificatory system, but without the fourfold typology of ontologies later developed by his student Descola.",
+      "Maurice Godelier": "A Marxist anthropologist of economy and kinship, a theme distinct from Descola's ontological typology."
+    },
+    "explication": "A student of Claude Lévi-Strauss, who supervised his thesis on the Achuar of the Ecuadorian Amazon, Philippe Descola held the chair of anthropology of nature at the Collège de France from 2000 to 2019. His book is a cornerstone of anthropology's “ontological turn.”\n\nSource: https://fr.wikipedia.org/wiki/Philippe_Descola",
+    "astuce": null
+  },
+  {
+    "id": "cbe911da-8a93-4d00-9a34-5c6871894089",
+    "statut": "traduite",
+    "enonce": "Which French Marxist anthropologist spent seven years of fieldwork among the Baruya of New Guinea, combining structural analysis and historical materialism to study the economy, kinship, and power of “primitive” societies?",
+    "reponse": "Maurice Godelier",
+    "choix": [
+      "Maurice Godelier",
+      "Pierre Clastres",
+      "Marshall Sahlins",
+      "Georges Balandier"
+    ],
+    "notesParChoix": {
+      "Pierre Clastres": "A French anthropologist, but his fieldwork was in South America, not among the Baruya.",
+      "Marshall Sahlins": "An American anthropologist, with no fieldwork among the Baruya.",
+      "Georges Balandier": "A French anthropologist whose fieldwork was in Africa, not among the Baruya."
+    },
+    "explication": "Maurice Godelier (born 1934) drew from this fieldwork a now-classic monograph, “The Making of Great Men” (1982), on power and male domination among the Baruya, who made a currency of salt.\n\nSource: https://fr.wikipedia.org/wiki/Maurice_Godelier",
+    "astuce": null
+  },
+  {
+    "id": "ee67e08b-ca06-43b0-8a9f-a6743ae3c5f0",
+    "statut": "traduite",
+    "enonce": "Which New Zealand anthropologist, a founder of economic anthropology and Malinowski's successor at the London School of Economics, devoted some ten books to the Polynesian island of Tikopia, starting in 1928?",
+    "reponse": "Raymond Firth",
+    "choix": [
+      "Raymond Firth",
+      "Derek Freeman",
+      "Marshall Sahlins",
+      "Douglas Oliver"
+    ],
+    "notesParChoix": null,
+    "explication": "First trained in economics, Firth drew from his research on Tikopia a series of very detailed monographs, the first of which, We, the Tikopia (1936), remains the most famous.\n\nSource: https://www.berose.fr/article1941.html",
+    "astuce": null
+  },
+  {
+    "id": "2bd203ea-1aee-486e-b6f5-f8f2259df9b6",
+    "statut": "traduite",
+    "enonce": "Which anthropologist, a figure of the Occupy Wall Street movement, published “Debt: The First 5,000 Years” in 2011, challenging the classic economic story that money was born to replace barter?",
+    "reponse": "David Graeber",
+    "choix": [
+      "David Graeber",
+      "Marshall Sahlins",
+      "Karl Polanyi",
+      "Maurice Godelier"
+    ],
+    "notesParChoix": {
+      "Marshall Sahlins": "An American anthropologist of the Pacific and of the economy of “primitive” societies (“Stone Age Economics”); he supervised Graeber's thesis and co-wrote “On Kings” (2017) with him, but not “Debt.”",
+      "Karl Polanyi": "An Austro-Hungarian economist and economic anthropologist, author of “The Great Transformation,” earlier than Graeber.",
+      "Maurice Godelier": "A French Marxist economic anthropologist, specialist in the Baruya, with no connection to the book on debt."
+    },
+    "explication": "David Graeber (1961–2020), an American anthropologist and a figure of the Occupy Wall Street movement, published “Debt: The First 5,000 Years” in 2011, which challenges the classic economic story of money arising to overcome barter by showing that systems of debt and credit came first historically. Occupy's slogan, “We are the 99%,” is often attributed to him.\n\nSource: https://fr.wikipedia.org/wiki/David_Graeber",
+    "astuce": null
+  },
+  {
+    "id": "3c2ea528-8829-4c2c-b5af-3b82b52a162e",
+    "statut": "traduite",
+    "enonce": "Which anthropologist, founder of “the Manchester School,” paved the way for “situational analysis” with his article “Analysis of a Social Situation in Modern Zululand” (1940)?",
+    "reponse": "Max Gluckman",
+    "choix": [
+      "Max Gluckman",
+      "Victor Turner",
+      "Meyer Fortes",
+      "Isaac Schapera"
+    ],
+    "notesParChoix": {
+      "Victor Turner": "A British anthropologist, Gluckman's student at Manchester: he developed situational analysis among the Ndembu, but neither founded the school nor wrote this 1940 text.",
+      "Meyer Fortes": "A South African-born anthropologist, a professor at Cambridge, known for his work on the Tallensi of Ghana.",
+      "Isaac Schapera": "A South African-born anthropologist, specialist in the Tswana (“A Handbook of Tswana Law and Custom,” 1938); he did not found the Manchester School."
+    },
+    "explication": "After fieldwork in Zululand from 1936 to 1938, Max Gluckman published this article in 1940, nicknamed “the Bridge” because it starts from the opening of a bridge in 1938: in it he puts forward the notion of the “social situation,” which would inspire the situational analysis of Clyde Mitchell and Victor Turner. A professor at Manchester in 1949, he founded a school there focused on case studies and the analysis of conflict in an Africa undergoing colonial change.\n\nSource: https://shs.cairn.info/revue-geneses-2008-3-page-119?lang=fr",
+    "astuce": null
+  },
+  {
+    "id": "e2229bc3-2d4e-4330-8006-f10bbda00f9f",
+    "statut": "traduite",
+    "enonce": "Which anthropologist, the first holder of a chair of anthropology at Oxford, proposed in 1871 one of the first anthropological definitions of culture and theorized animism as the oldest form of religious belief?",
+    "reponse": "Edward Tylor",
+    "choix": [
+      "Edward Tylor",
+      "James Frazer",
+      "Lewis Henry Morgan",
+      "Franz Boas"
+    ],
+    "notesParChoix": {
+      "James Frazer": "Born in 1854, he was only seventeen in 1871: this definition is not his.",
+      "Lewis Henry Morgan": "An American anthropologist: neither the Oxford chair nor this 1871 definition is his.",
+      "Franz Boas": "Born in 1858, he was only thirteen in 1871."
+    },
+    "explication": "For him, culture is a “complex whole which includes knowledge, belief, art, morals, law, custom” and any other habit acquired in society; he sets it out in “Primitive Culture,” his major work.\n\nSource: https://fr.wikipedia.org/wiki/Edward_Tylor",
+    "astuce": null
+  },
+  {
+    "id": "a0ac5bbc-9e58-4ded-8e62-957b76a43721",
+    "statut": "traduite",
+    "enonce": "Which anthropologist, often regarded as the father of modern American anthropology, compared the skulls of immigrants' children with those of their parents to challenge the racialist theories of his time?",
+    "reponse": "Franz Boas",
+    "choix": [
+      "Franz Boas",
+      "Bronisław Malinowski",
+      "Claude Lévi-Strauss",
+      "Marshall Sahlins"
+    ],
+    "notesParChoix": {
+      "Bronisław Malinowski": "A Polish anthropologist, a pioneer of participant observation in the field.",
+      "Claude Lévi-Strauss": "A French anthropologist, author of Tristes Tropiques (1955).",
+      "Marshall Sahlins": "An American anthropologist born in 1930, a specialist in Pacific societies: far too late to have founded the discipline."
+    },
+    "explication": "Born in Germany in 1858 and settled in the United States, he trained a generation of American anthropologists, including Margaret Mead and Ruth Benedict.\n\nSource: https://fr.wikipedia.org/wiki/Franz_Boas",
+    "astuce": null
+  },
+  {
+    "id": "a0f6a197-26db-4d7c-b8e9-aac47a24e504",
+    "statut": "traduite",
+    "enonce": "Which anthropologist, a specialist in kinship among the Tallensi of Ghana, co-edited with Evans-Pritchard the founding collective volume “African Political Systems” (1940), which classifies forms of African political organization?",
+    "reponse": "Meyer Fortes",
+    "choix": [
+      "Meyer Fortes",
+      "Alfred Radcliffe-Brown",
+      "Bronisław Malinowski",
+      "Georges Balandier"
+    ],
+    "notesParChoix": {
+      "Alfred Radcliffe-Brown": "He wrote the preface to “African Political Systems” but was not its co-editor; his structural functionalism inspired Fortes and Evans-Pritchard.",
+      "Bronisław Malinowski": "Trained Fortes and Evans-Pritchard at the LSE, but was not the co-editor of “African Political Systems.”",
+      "Georges Balandier": "A French anthropologist of colonial Africa, of the next generation, with no connection to this 1940 British volume."
+    },
+    "explication": "With a preface by Radcliffe-Brown, the book sorts the eight societies studied into two groups: those with centralized government, like the Zulu, and “stateless societies,” like the Tallensi. Born in South Africa in 1906, Fortes made his career in England, rising to the chair of social anthropology at Cambridge.\n\nSource: https://archive.org/details/AfricanPoliticalSystems",
+    "astuce": null
+  },
+  {
+    "id": "a6bcd99c-ff1d-4718-8fbf-a8b36eec0797",
+    "statut": "traduite",
+    "enonce": "Which anthropologist, a specialist in the Pacific, argued in “Stone Age Economics” (1972) that hunter-gatherers, far from living in destitution, easily met limited needs?",
+    "reponse": "Marshall Sahlins",
+    "choix": [
+      "Marshall Sahlins",
+      "Claude Lévi-Strauss",
+      "Maurice Godelier",
+      "Pierre Clastres"
+    ],
+    "notesParChoix": {
+      "Claude Lévi-Strauss": "The founder of structuralism, a specialist in myths and kinship, with no thesis on the affluence of hunter-gatherer societies.",
+      "Maurice Godelier": "A French Marxist anthropologist of economics, with fieldwork among the Baruya of New Guinea: a thesis distinct from Sahlins's.",
+      "Pierre Clastres": "A French anthropologist of societies “against the state,” a specialist in South America: he wrote the preface to the book's French edition, but the thesis is Sahlins's."
+    },
+    "explication": "In “Stone Age Economics” (1972), the American Marshall Sahlins makes hunter-gatherers “the original affluent society”: affluence can be reached by producing much, but just as well by desiring little.\n\nSource: https://fr.wikipedia.org/wiki/Âge_de_pierre,_âge_d'abondance",
+    "astuce": null
+  },
+  {
+    "id": "e4a68c33-6cd0-408d-9a8e-3006f9814526",
+    "statut": "traduite",
+    "enonce": "Which Yanomami shaman co-wrote “The Falling Sky” (2010) with the ethnologist Bruce Albert, telling his life story and defending his people's forest?",
+    "reponse": "Davi Kopenawa",
+    "choix": [
+      "Davi Kopenawa",
+      "Raoni Metuktire",
+      "Ailton Krenak",
+      "Mário Juruna"
+    ],
+    "notesParChoix": {
+      "Raoni Metuktire": "A chief of the Kayapo people, not Yanomami.",
+      "Ailton Krenak": "Also an Indigenous writer from Brazil, but he is not Yanomami.",
+      "Mário Juruna": "A Xavante chief, not Yanomami."
+    },
+    "explication": "He heads the Yanomami association Hutukara, with which he received the Right Livelihood Award in 2019, often called the “alternative Nobel Prize.”\n\nSource: https://fr.wikipedia.org/wiki/Davi_Kopenawa",
+    "astuce": null
+  },
+  {
+    "id": "59e98652-19ae-47dc-b55b-edcb60321813",
+    "statut": "traduite",
+    "enonce": "Which researcher drew from his studies in Yucatán, begun in 1930, the theory of the “folk-urban continuum” (“The Folk Culture of Yucatan,” 1941), running from the isolated traditional society to the heterogeneous city?",
+    "reponse": "Robert Redfield",
+    "choix": [
+      "Robert Redfield",
+      "Robert Park",
+      "Oscar Lewis",
+      "Alfonso Villa Rojas"
+    ],
+    "notesParChoix": {
+      "Robert Park": "An American sociologist of the Chicago School and Redfield's father-in-law, who suggested to him the idea of the folk society, but did not carry out these studies.",
+      "Oscar Lewis": "An American anthropologist who restudied Tepoztlán (1951), challenging Redfield's view; known for the “culture of poverty.”",
+      "Alfonso Villa Rojas": "A Mexican anthropologist, a schoolteacher trained by Redfield in Yucatán and co-author with him of “Chan Kom: A Maya Village” (1934)."
+    },
+    "explication": "By comparing a tribal community, a peasant village, a provincial town, and the capital Mérida, Robert Redfield built a hypothetical continuum based on the size, isolation, and homogeneity of the societies studied.\n\nSource: https://www.encyclopedia.com/people/social-sciences-and-law/anthropology-biographies/robert-redfield",
+    "astuce": null
+  },
+  {
+    "id": "2104bb4c-1ace-4d63-9f91-c60f145fd4a5",
+    "statut": "traduite",
+    "enonce": "Which concept, put forward in 1966 at the “Man the Hunter” symposium, describes hunter-gatherer societies, which meet limited material needs by spending 3 to 5 hours a day getting food?",
+    "reponse": "The “original affluent society”",
+    "choix": [
+      "The “original affluent society”",
+      "The “domestic mode of production”",
+      "The “minimal subsistence economy”",
+      "“Primitive communism”"
+    ],
+    "notesParChoix": {
+      "The “domestic mode of production”": "Another concept of Sahlins's, in the same 1972 book: production organized by households, which produce below their capacity.",
+      "The “minimal subsistence economy”": "This is the very image the concept sets out to refute: hunter-gatherers struggling constantly not to starve.",
+      "“Primitive communism”": "A notion of Marx and Engels, in the 19th century: the organization of the first human societies, not affluence born of limited needs."
+    },
+    "explication": "The concept is the work of the American anthropologist Marshall Sahlins, who took it up again in 1972 in “Stone Age Economics”: by desiring little, hunter-gatherers secured plenty of leisure, far from the image of a life on the brink of starvation.\n\nSource: https://fr.wikipedia.org/wiki/Âge_de_pierre,_âge_d'abondance",
+    "astuce": null
+  },
+  {
+    "id": "8a909e07-dce2-40a7-b4b7-d0e11a8b0ab4",
+    "statut": "traduite",
+    "enonce": "Which 1922 documentary by Robert Flaherty, shot among the Inuit of Inukjuak, staged a hunt with a harpoon rather than a rifle and a half-igloo opened up for the camera?",
+    "reponse": "Nanook of the North",
+    "choix": [
+      "Nanook of the North",
+      "Grass: A Nation's Battle for Life",
+      "Man of Aran",
+      "Tabu"
+    ],
+    "notesParChoix": {
+      "Grass: A Nation's Battle for Life": "A 1925 documentary by Merian C. Cooper and Ernest Schoedsack about the seasonal migration of the Bakhtiari, in Persia.",
+      "Man of Aran": "Another Flaherty film, released in 1934 and shot on the Aran Islands, in Ireland; it too was partly staged.",
+      "Tabu": "A 1931 film directed by F. W. Murnau in the South Seas, co-written with Flaherty."
+    },
+    "explication": "Released in France as “Nanouk l'Esquimau,” financed by the fur trader Revillon Frères, and often presented as the first feature-length documentary, the film stars Allakariallak, renamed “Nanook,” who in fact hunted with a rifle and already knew the gramophone he pretends to discover.\n\nSource: https://publicdomainreview.org/collection/nanook-of-the-north/",
+    "astuce": null
+  },
+  {
+    "id": "4af71451-7b92-4ef7-92f5-ff2b55d22938",
+    "statut": "traduite",
+    "enonce": "What is the title of the 1988 book in which a British anthropologist, drawing on Melanesian fieldwork, criticizes the use of Western categories like the “individual” and proposes the notion of the “dividual” person, made up of multiple relationships?",
+    "reponse": "The Gender of the Gift",
+    "choix": [
+      "The Gender of the Gift",
+      "Partial Connections",
+      "After Nature",
+      "Reproducing the Future"
+    ],
+    "notesParChoix": {
+      "Partial Connections": "An essay by Strathern published in 1991, on how societies forge connections and on comparison: three years after “The Gender of the Gift.”",
+      "After Nature": "A book by Strathern published in 1992, devoted to English kinship in the late 20th century, not to Melanesia.",
+      "Reproducing the Future": "A collection by Strathern published in 1992 on kinship and new reproductive technologies."
+    },
+    "explication": "Marilyn Strathern shows that gender is defined differently in Papua New Guinea than in the United Kingdom, and that the Melanesian person is conceived as a composite of social relationships rather than as an autonomous individual.\n\nSource: https://en.wikipedia.org/wiki/Marilyn_Strathern",
+    "astuce": null
+  },
+  {
+    "id": "41498a01-7741-4227-acd5-a41339b67f84",
+    "statut": "traduite",
+    "enonce": "What is the title of the book on Japanese culture that Ruth Benedict wrote in 1946 without ever going there — using “anthropology at a distance” based on literature, the press, and films — in the context of the Pacific War?",
+    "reponse": "The Chrysanthemum and the Sword",
+    "choix": [
+      "The Chrysanthemum and the Sword",
+      "Patterns of Culture",
+      "Race: Science and Politics",
+      "Bushido: The Soul of Japan"
+    ],
+    "notesParChoix": {
+      "Patterns of Culture": "Benedict's most famous book, but from 1934: it compares the Kwakiutl, the Zuñi, and the Dobu, not Japan.",
+      "Race: Science and Politics": "Also a book by Benedict, published in 1940 against pseudoscientific racism; it does not deal with Japan.",
+      "Bushido: The Soul of Japan": "Written directly in English by the Japanese author Nitobe Inazō and published in 1899, it presents the ethics of the samurai; Benedict did not write it."
+    },
+    "explication": "Commissioned to better understand the Japanese enemy, this study recommended, among other things, keeping the emperor in the event of surrender; it remains a classic despite the later upheavals in Japanese society. Its title contrasts the two faces it attributes to the Japanese: the chrysanthemum of the aesthete and the sword of the warrior.\n\nSource: https://fr.wikipedia.org/wiki/Ruth_Benedict",
+    "astuce": null
+  },
+  {
+    "id": "bf9a0420-bc7e-40d5-b00b-24f3b1b8f10e",
+    "statut": "traduite",
+    "enonce": "What is the title of the doctoral thesis, published in 1949, in which a French anthropologist, with the help of the mathematician André Weil, develops a theory of alliance distinguishing “restricted” and “generalized” exchange of women between kin groups?",
+    "reponse": "The Elementary Structures of Kinship",
+    "choix": [
+      "The Elementary Structures of Kinship",
+      "The Savage Mind",
+      "Tristes Tropiques",
+      "Structural Anthropology"
+    ],
+    "notesParChoix": {
+      "The Savage Mind": "An essay published in 1962, thirteen years after the thesis.",
+      "Tristes Tropiques": "A book published in 1955, six years after the thesis.",
+      "Structural Anthropology": "A collection of articles published in 1958."
+    },
+    "explication": "Defended at the Sorbonne in 1948 and published the following year, this thesis contains an appendix in which André Weil shows that marriage rules follow a mathematical group structure.\n\nSource: https://fr.wikipedia.org/wiki/Les_Structures_élémentaires_de_la_parenté",
+    "astuce": null
+  },
+  {
+    "id": "8a8bfbab-1f03-435c-b73e-729b683d53f4",
+    "statut": "traduite",
+    "enonce": "Which French ethnographer theorized, in “The Rites of Passage” (1909), the three-phase structure of the rituals that accompany changes in social status (birth, initiation, marriage, death)?",
+    "reponse": "Arnold van Gennep",
+    "choix": [
+      "Arnold van Gennep",
+      "Marcel Mauss",
+      "Georges Balandier",
+      "Claude Lévi-Strauss"
+    ],
+    "notesParChoix": {
+      "Marcel Mauss": "The theorist of gift and counter-gift, a contemporary of van Gennep but without the theory of the three ritual phases.",
+      "Georges Balandier": "A 20th-century French anthropologist, a specialist in the colonial situation, later than van Gennep.",
+      "Claude Lévi-Strauss": "The founder of structuralism, interested in myths and kinship, not directly in the three phases of rites."
+    },
+    "explication": "Arnold van Gennep (1873–1957), a French ethnographer, theorized in “The Rites of Passage” (1909) the three-phase structure — separation, margin (liminal), aggregation — common to rituals marking changes in social status, a theory later deepened by Victor Turner.\n\nSource: https://fr.wikipedia.org/wiki/Arnold_van_Gennep",
+    "astuce": null
+  },
+  {
+    "id": "bb0a6b8f-2bff-4fbb-b626-fdeb80ea51c1",
+    "statut": "traduite",
+    "enonce": "Which ethnologist and psychoanalyst, often regarded as the founder of ethnopsychiatry, developed the notion of “complementarist ethnopsychoanalysis,” linking psychoanalysis and cultural anthropology?",
+    "reponse": "Georges Devereux",
+    "choix": [
+      "Georges Devereux",
+      "Roger Bastide",
+      "Tobie Nathan",
+      "Bruno Bettelheim"
+    ],
+    "notesParChoix": {
+      "Roger Bastide": "A French sociologist and anthropologist, a specialist in Brazil, who helped Devereux join the École pratique des hautes études.",
+      "Tobie Nathan": "A Cairo-born French psychologist, a student of Devereux (who supervised his thesis) and a figure of ethnopsychiatry in France.",
+      "Bruno Bettelheim": "An Austrian-born psychoanalyst, known for “The Empty Fortress,” on autism, and “The Uses of Enchantment,” on fairy tales."
+    },
+    "explication": "Born in 1908 in Lugoj, then a Hungarian town, Georges Devereux lived among the Mohave of California, who, he said, helped him understand Freud better; his ashes were transferred to their land.\n\nSource: https://fr.wikipedia.org/wiki/Georges_Devereux",
+    "astuce": null
+  },
+  {
+    "id": "5c65e0f1-5db0-4d09-8f3d-aaede1322c7c",
+    "statut": "traduite",
+    "enonce": "Which French ethnologist, who led expeditions to Dogon country (Mali) for more than fifteen years, recorded the words of the old blind hunter Ogotemmêli in the book “Dieu d'eau” (1948)?",
+    "reponse": "Marcel Griaule",
+    "choix": [
+      "Marcel Griaule",
+      "Michel Leiris",
+      "Germaine Dieterlen",
+      "Jean Rouch"
+    ],
+    "notesParChoix": {
+      "Michel Leiris": "Secretary-archivist of the Dakar–Djibouti expedition led by Griaule, he drew “Phantom Africa” from it and published “La Langue secrète des Dogons de Sanga” in 1948 — not “Dieu d'eau.”",
+      "Germaine Dieterlen": "A close collaborator of Griaule among the Dogon, she co-wrote “The Pale Fox” (1965) with him, but “Dieu d'eau” is his alone.",
+      "Jean Rouch": "An ethnologist and filmmaker, a student of Griaule, he filmed the Dogon Sigui ceremonies (1967–1974), but did not record Ogotemmêli's words."
+    },
+    "explication": "From October 20 to December 2, 1946, in Sanga, the old blind man Ogotemmêli, a former hunter, talked with Marcel Griaule about the Dogon creation myths. Published at the end of 1948, “Dieu d'eau” (in English, “Conversations with Ogotemmêli”) became a worldwide bestseller, despite criticism from many ethnologists.\n\nSource: https://www.universalis.fr/encyclopedie/dieu-d-eau/",
+    "astuce": null
+  },
+  {
+    "id": "df6bd4c6-7c64-43c3-91b0-460002d79313",
+    "statut": "traduite",
+    "enonce": "Which ethnologist, head of the 1934–1935 Franco-Belgian expedition to Easter Island, established that its famous monolithic statues were the work of its inhabitants' Polynesian ancestors, not of a vanished civilization?",
+    "reponse": "Alfred Métraux",
+    "choix": [
+      "Alfred Métraux",
+      "Thor Heyerdahl",
+      "Katherine Routledge",
+      "Paul Rivet"
+    ],
+    "notesParChoix": null,
+    "explication": "Alfred Métraux worked there with the Belgian art historian Henri Lavachery. Métraux's synthesis, published in 1940, remains the reference work on Rapa Nui culture.\n\nSource: https://www.universalis.fr/encyclopedie/ile-de-paques/4-de-memoire-de-pascuan/",
+    "astuce": null
+  },
+  {
+    "id": "c8430193-abc5-4fcc-9799-255adccf6987",
+    "statut": "traduite",
+    "enonce": "Which American physician-anthropologist, co-founder of the NGO Partners In Health, applied the notion of “structural violence” to health to analyze, notably in Haiti, how social inequalities shape the distribution of disease?",
+    "reponse": "Paul Farmer",
+    "choix": [
+      "Paul Farmer",
+      "Arthur Kleinman",
+      "Didier Fassin",
+      "Nancy Scheper-Hughes"
+    ],
+    "notesParChoix": null,
+    "explication": "The notion comes from Johan Galtung and the liberation theologians; Farmer made it a clinical tool in Cange, on Haiti's Central Plateau, where Partners In Health was born in 1987: AIDS and tuberculosis strike first those whom the social order leaves exposed.\n\nSource: https://en.wikipedia.org/wiki/Paul_Farmer",
+    "astuce": null
+  },
+  {
+    "id": "ba7ca0b4-d9b7-4f48-a188-b88b75538aa2",
+    "statut": "traduite",
+    "enonce": "Which anthropology book, published in 1961, presents the Mbuti of the Ituri Forest (present-day DRC) as a relatively harmonious society, in symbiosis with its environment?",
+    "reponse": "The Forest People",
+    "choix": [
+      "The Forest People",
+      "The Mountain People",
+      "The Human Cycle",
+      "Wayward Servants"
+    ],
+    "notesParChoix": {
+      "The Mountain People": "A later book by the same author on the Ik of Uganda, whom he depicts as driven to selfishness by famine.",
+      "The Human Cycle": "A semi-autobiographical work by the same author, published in 1983.",
+      "Wayward Servants": "A scholarly, expanded version of his thesis on these same Mbuti, published in 1965."
+    },
+    "explication": "Its author depicts the Mbuti in an intimate, trusting relationship with the forest, which they regard as a benevolent being; the book, translated into French as Le Peuple de la forêt, contrasts sharply with his later study of the Ik.\n\nSource: https://en.wikipedia.org/wiki/The_Forest_People",
+    "astuce": null
+  }
+]

@@ -1,0 +1,823 @@
+[
+  {
+    "id": "b091396d-43d9-4c27-a8ce-8175e051e439",
+    "statut": "traduite",
+    "enonce": "Which Italian city is traditionally said to be built on seven hills?",
+    "reponse": "Rome",
+    "choix": [
+      "Rome",
+      "Milan",
+      "Naples",
+      "Turin"
+    ],
+    "notesParChoix": null,
+    "explication": "These seven hills (including the Palatine and the Capitoline) were home to the first settlements that, according to legend, founded the city in 753 BC.\n\nSource: https://fr.wikipedia.org/wiki/Rome",
+    "astuce": "“Rome wasn't built in a day”: it was built on seven hills."
+  },
+  {
+    "id": "39276d3d-a913-4fb6-a669-8dfa27eeedb8",
+    "statut": "traduite",
+    "enonce": "Which Italian city, built on more than 100 islets separated by canals, is threatened by rising waters?",
+    "reponse": "Venice",
+    "choix": [
+      "Venice",
+      "Genoa",
+      "Naples",
+      "Trieste"
+    ],
+    "notesParChoix": {
+      "Genoa": "A major port in Liguria, built on dry land along its gulf, sheltered by mountains: no islets, no lagoon.",
+      "Naples": "Built on hills along its bay, between Vesuvius and the Phlegraean Fields: its big risk is volcanic.",
+      "Trieste": "An Adriatic port like Venice, but built on the coast, at the foot of the mountains, near the Slovenian border."
+    },
+    "explication": "Built on wooden piles driven into the mud, the city is sinking while the sea rises. The MOSE system of mobile barriers, operational since 2020, tries to protect it from the repeated floods known as “acqua alta,” which are becoming more frequent with climate change.\n\nSource: https://fr.wikipedia.org/wiki/Venise",
+    "astuce": null
+  },
+  {
+    "id": "e9e995ef-6515-4d82-94f1-545e71e7ac4e",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : dans la note de Bichkek, la ville s'est appelée Frounzé de 1926 à 1991 (elle a repris le nom de Bichkek en février 1991), non jusqu'en 1992.",
+    "enonce": "Which city, formerly Akmolinsk, Tselinograd and then Akmola, was called Nur-Sultan from 2019 to 2022?",
+    "reponse": "Astana",
+    "choix": [
+      "Astana",
+      "Almaty",
+      "Bishkek",
+      "Dushanbe"
+    ],
+    "notesParChoix": {
+      "Almaty": "It was called Verny, then Alma-Ata until 1993.",
+      "Bishkek": "It was called Frunze, from 1926 to 1992.",
+      "Dushanbe": "It was called Stalinabad, from 1929 to 1961."
+    },
+    "explication": "Tselinograd, “the city of the virgin lands,” recalled the great farming campaign Khrushchev launched in the steppe; Nur-Sultan honored President Nazarbayev, who had just resigned. The city took back its name in 2022.\n\nSource: https://fr.wikipedia.org/wiki/Astana",
+    "astuce": "ASTANA means “the capital”: its name says what it became in 1998."
+  },
+  {
+    "id": "b3e13aed-e89f-491b-b0c5-6d2fb049f4af",
+    "statut": "traduite",
+    "enonce": "Which city, the most populous in Myanmar (Burma), was the country's capital until the military junta began moving the government to a new city in 2005?",
+    "reponse": "Yangon",
+    "choix": [
+      "Yangon",
+      "Mandalay",
+      "Naypyidaw",
+      "Bagan"
+    ],
+    "notesParChoix": {
+      "Mandalay": "The country's second city and a royal capital founded in 1857, but never the capital of independent Burma.",
+      "Naypyidaw": "A new city built by the junta in the center of the country: it's the one that replaced Yangon as capital.",
+      "Bagan": "Capital of the Pagan Kingdom from the 9th to the 13th century, rich in thousands of monuments, but never a modern capital."
+    },
+    "explication": "Capital of British and then independent Burma from 1853, Yangon saw the government leave in November 2005 for Naypyidaw, 322 km to the north; Naypyidaw has only officially been the capital since March 27, 2006.\n\nSource: https://fr.wikipedia.org/wiki/Rangoun",
+    "astuce": "Yangon, once RANGoon, lost its RANK as capital in 2005, not its rank as the largest city."
+  },
+  {
+    "id": "582d42d8-1ad2-4a80-8ac4-b098c1bb35f4",
+    "statut": "traduite",
+    "enonce": "Which city, less populous than Zurich or Geneva, serves as the capital of Switzerland?",
+    "reponse": "Bern",
+    "choix": [
+      "Bern",
+      "Lausanne",
+      "Basel",
+      "Lucerne"
+    ],
+    "notesParChoix": {
+      "Lausanne": "Seat of the Federal Supreme Court, placed outside Bern out of federalism, and the country's fourth city: more populous than Bern, but not the seat of government.",
+      "Basel": "Switzerland's third city, more populous than Bern; it wasn't in the running in 1848, when the seat of the authorities had to be chosen.",
+      "Lucerne": "A candidate in 1848 for its central location, passed over in favor of Bern; it was promised the Federal Insurance Court."
+    },
+    "explication": "Bern is not officially the capital: Switzerland designates none, and since 1848 Bern has held the title of “federal city,” seat of the government and Parliament. The two chambers chose it over Zurich and Lucerne on November 28, 1848, for its central location, its proximity to French-speaking Switzerland, and military considerations.\n\nSource: https://fr.wikipedia.org/wiki/Berne",
+    "astuce": null
+  },
+  {
+    "id": "270de938-66e5-4450-bd76-62ae126c31f1",
+    "statut": "traduite",
+    "enonce": "Which city, a mere Ottoman town of about 30,000 inhabitants at the start of the 20th century, became the capital of Turkey in 1923?",
+    "reponse": "Ankara",
+    "choix": [
+      "Ankara",
+      "Istanbul",
+      "Izmir",
+      "Bursa"
+    ],
+    "notesParChoix": null,
+    "explication": "Chosen by Mustafa Kemal Atatürk in 1923 for its more central and strategic location than Istanbul, then deemed too exposed and associated with the fallen Ottoman Empire.\n\nSource: https://fr.wikipedia.org/wiki/Ankara",
+    "astuce": "ANKARA is the old ANGORA of long-haired goats and cats: a small town made capital in 1923."
+  },
+  {
+    "id": "67016712-55a0-4e92-8294-bb6512e72353",
+    "statut": "traduite",
+    "enonce": "Which city, seat of the Supreme Court, is the constitutional capital of Bolivia, while La Paz is the seat of government?",
+    "reponse": "Sucre",
+    "choix": [
+      "Sucre",
+      "Santa Cruz de la Sierra",
+      "Cochabamba",
+      "Potosí"
+    ],
+    "notesParChoix": {
+      "Santa Cruz de la Sierra": "Bolivia's most populous city, but with no capital status.",
+      "Cochabamba": "A large Bolivian city known for its temperate climate, not a capital.",
+      "Potosí": "A former colonial mining city, famous for the silver of Cerro Rico, with no capital status."
+    },
+    "explication": "Sucre, at an altitude of about 2,800 meters, has been Bolivia's constitutional and historic capital since independence, but since 1898 La Paz has held most of the executive and legislative institutions.\n\nSource: https://fr.wikipedia.org/wiki/Sucre_(Bolivie)",
+    "astuce": "BOLIVia owes its name to BOLÍVar, and its capital to Bolívar's right-hand man, Marshal Sucre."
+  },
+  {
+    "id": "32b13a63-6758-4d5c-acf2-db0ba6dd37ab",
+    "statut": "traduite",
+    "enonce": "Which city, seat of Parliament, is the legislative capital of South Africa, alongside Pretoria (administrative capital) and Bloemfontein (judicial capital)?",
+    "reponse": "Cape Town",
+    "choix": [
+      "Cape Town",
+      "Johannesburg",
+      "Durban",
+      "Port Elizabeth"
+    ],
+    "notesParChoix": {
+      "Johannesburg": "The country's largest city and economic capital, capital of Gauteng province and seat of the Constitutional Court, but not a national capital.",
+      "Durban": "A major South African port, with no capital status.",
+      "Port Elizabeth": "A major port in the Eastern Cape, officially renamed Gqeberha in 2021, with no capital status."
+    },
+    "explication": "This unusual division of powers among three cities goes back to a compromise struck when the Union of South Africa was formed in 1910, between the former rival colonies.\n\nSource: https://fr.wikipedia.org/wiki/Le_Cap",
+    "astuce": "Cape Town, “Capitol” Town: that's where Parliament votes the laws."
+  },
+  {
+    "id": "d4277af2-e663-41eb-9ce6-231345a36412",
+    "statut": "traduite",
+    "enonce": "Which Canadian island in Lake Huron, at 2,766 km², is considered the largest lake island (an island in a lake) in the world?",
+    "reponse": "Manitoulin Island",
+    "choix": [
+      "Manitoulin Island",
+      "Prince Edward Island",
+      "Vancouver Island",
+      "Newfoundland"
+    ],
+    "notesParChoix": {
+      "Prince Edward Island": "An island province of Canada, but out at sea, not in a lake.",
+      "Vancouver Island": "A large island off Canada's Pacific coast, not in a lake.",
+      "Newfoundland": "A large island in the Canadian Atlantic, not in a lake."
+    },
+    "explication": "Located in Ontario, Manitoulin Island itself holds several lakes, including Lake Manitou, which in turn contains small islands — a lake-in-an-island-in-a-lake arrangement that is fairly unique in the world.\n\nSource: https://fr.wikipedia.org/wiki/%C3%8Ele_Manitoulin",
+    "astuce": null
+  },
+  {
+    "id": "51409557-16a2-4f26-874b-d1f61cab951b",
+    "statut": "traduite",
+    "enonce": "Which Caribbean island is shared by two countries, Haiti to the west and the Dominican Republic to the east?",
+    "reponse": "Hispaniola",
+    "choix": [
+      "Hispaniola",
+      "Cuba",
+      "Jamaica",
+      "Puerto Rico"
+    ],
+    "notesParChoix": {
+      "Cuba": "The largest island in the Antilles, belonging to a single country: Cuba.",
+      "Jamaica": "An island in the Greater Antilles south of Cuba, a single sovereign state since its independence in 1962.",
+      "Puerto Rico": "An island in the Greater Antilles attached to the United States, as an unincorporated territory: no border divides it."
+    },
+    "explication": "It is the only island in the Greater Antilles shared by two sovereign states. Columbus named it Hispaniola, “the Spanish one,” in 1492; in 1697, Spain recognized French rule over its western part: hence French-speaking Haiti to the west and Spanish-speaking Dominican Republic to the east. It isn't the only one in the Caribbean: in the Lesser Antilles, Saint Martin is shared between France and the Netherlands.\n\nSource: https://fr.wikipedia.org/wiki/Hispaniola",
+    "astuce": null
+  },
+  {
+    "id": "2c64a3f3-7a0b-414a-9528-74cc0ce95eeb",
+    "statut": "traduite",
+    "enonce": "Which Mediterranean island, a former British colony, gave its name to the smallest member state of the European Union?",
+    "reponse": "Malta",
+    "choix": [
+      "Malta",
+      "Cyprus",
+      "Sicily",
+      "Sardinia"
+    ],
+    "notesParChoix": null,
+    "explication": "At 316 km², Malta is the smallest state in the European Union, by area as well as by population. Yet its archipelago occupies a strategic position between Europe and North Africa, which made it coveted by many powers over the centuries.\n\nSource: https://fr.wikipedia.org/wiki/Malte",
+    "astuce": "Malta would fit nearly thirty times into Cyprus: the smallest in the Union is Malta."
+  },
+  {
+    "id": "e7116923-3393-4983-ab59-16166c77034c",
+    "statut": "traduite",
+    "enonce": "Which island, the largest in the world, is an autonomous territory of Denmark, mostly covered in ice?",
+    "reponse": "Greenland",
+    "choix": [
+      "Greenland",
+      "Iceland",
+      "New Guinea",
+      "Borneo"
+    ],
+    "notesParChoix": null,
+    "explication": "Despite its immense area, nearly four times that of mainland France, Greenland has only about 56,000 inhabitants, concentrated on the ice-free coasts.\n\nSource: https://fr.wikipedia.org/wiki/Groenland",
+    "astuce": "A “green land” four-fifths white with ice: GREENland is badly named."
+  },
+  {
+    "id": "283ad0d5-9d65-4997-b6da-dda35e6388cc",
+    "statut": "traduite",
+    "enonce": "Which two countries share the longest land border in the world?",
+    "reponse": "Canada and the United States",
+    "choix": [
+      "Canada and the United States",
+      "Russia and China",
+      "Brazil and Bolivia",
+      "China and Kazakhstan"
+    ],
+    "notesParChoix": null,
+    "explication": "About 8,891 km long in two sections, south of Canada and along Alaska, this border is also reputed to be the longest undefended border in the world.\n\nSource: https://fr.wikipedia.org/wiki/Fronti%C3%A8re_entre_le_Canada_et_les_%C3%89tats-Unis",
+    "astuce": null
+  },
+  {
+    "id": "511a7b89-505a-4da9-8ae0-98392c023ffb",
+    "statut": "traduite",
+    "enonce": "Quito is the capital of which country?",
+    "reponse": "Ecuador",
+    "choix": [
+      "Ecuador",
+      "Colombia",
+      "Paraguay",
+      "Peru"
+    ],
+    "notesParChoix": null,
+    "explication": "Quito is the capital of Ecuador (South America).\n\nSource: https://www.wikidata.org/wiki/Q736#inverse",
+    "astuce": "Quito sits at 2,850 m, almost exactly on the line that names the country: Ecuador, the equator."
+  },
+  {
+    "id": "0b303e68-74fe-4e88-8d23-11b03b09f31f",
+    "statut": "traduite",
+    "enonce": "Rabat is the capital of which country?",
+    "reponse": "Morocco",
+    "choix": [
+      "Morocco",
+      "Algeria",
+      "Mauritania",
+      "Tunisia"
+    ],
+    "notesParChoix": null,
+    "explication": "Rabat stretches along the Atlantic coast, at the mouth of the Bou Regreg, facing Salé. It has been the capital of Morocco since the French protectorate, in 1912: the royal palace, Parliament and the ministries sit there. Its medina, its Kasbah of the Udayas and its modern city have been listed together as a UNESCO World Heritage Site since 2012.\n\nSource: https://www.wikidata.org/wiki/Q1028#inverse",
+    "astuce": "Rabat comes from ribat, a fortified post: capital of Morocco, while Casablanca is its metropolis."
+  },
+  {
+    "id": "77599243-1d04-4c1c-a1e4-7f6eef95b25a",
+    "statut": "traduite",
+    "enonce": "Reykjavik is the capital of which country?",
+    "reponse": "Iceland",
+    "choix": [
+      "Iceland",
+      "Denmark",
+      "Finland",
+      "Norway"
+    ],
+    "notesParChoix": null,
+    "explication": "Reykjavik is the capital of Iceland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q189#inverse",
+    "astuce": "Reykjavik means “smoky bay”: steam from hot springs that the Vikings took for smoke. Iceland."
+  },
+  {
+    "id": "d8cdbc63-21cf-4023-825b-603530240b9b",
+    "statut": "traduite",
+    "enonce": "Riga is the capital of which country?",
+    "reponse": "Latvia",
+    "choix": [
+      "Latvia",
+      "Belarus",
+      "Estonia",
+      "Lithuania"
+    ],
+    "notesParChoix": null,
+    "explication": "Founded in 1201 by Bishop Albert of Buxhoeveden at the mouth of the Daugava, Riga became a major Hanseatic city on the Baltic. Today it is the largest city of the three Baltic states, and its center, rich in Art Nouveau buildings, is a UNESCO World Heritage Site.\n\nSource: https://www.wikidata.org/wiki/Q211#inverse",
+    "astuce": "Riga, the middle one: Estonia to the north, Latvia in the center, Lithuania to the south."
+  },
+  {
+    "id": "e38cd5a3-a925-45cb-9853-8b352add9bc7",
+    "statut": "traduite",
+    "enonce": "Riyadh is the capital of which country?",
+    "reponse": "Saudi Arabia",
+    "choix": [
+      "Saudi Arabia",
+      "Kuwait",
+      "Qatar",
+      "United Arab Emirates"
+    ],
+    "notesParChoix": null,
+    "explication": "Riyadh is the capital of Saudi Arabia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q851#inverse",
+    "astuce": "Riyadh, in the heart of the Najd plateau: Saudi Arabia, whose holy city Mecca isn't the capital."
+  },
+  {
+    "id": "79e15b6f-8d2b-4915-b569-cd3df709410b",
+    "statut": "traduite",
+    "enonce": "Rome is the capital of which country?",
+    "reponse": "Italy",
+    "choix": [
+      "Italy",
+      "Spain",
+      "Greece",
+      "Portugal"
+    ],
+    "notesParChoix": null,
+    "explication": "Rome is the capital of Italy (Europe).\n\nSource: https://www.wikidata.org/wiki/Q38#inverse",
+    "astuce": "Rome: Italy, whose capital contains another country, the Vatican."
+  },
+  {
+    "id": "177fddaa-0f54-4901-97f3-ecd0c259a88d",
+    "statut": "traduite",
+    "enonce": "Stretching over more than 140,000 km² across Brazil, Bolivia and Paraguay, what is the largest tropical wetland in the world?",
+    "reponse": "Pantanal",
+    "choix": [
+      "Pantanal",
+      "Okavango Delta",
+      "Sundarbans",
+      "The Sudd"
+    ],
+    "notesParChoix": {
+      "Okavango Delta": "A vast wetland in Botswana, but much smaller (~15,000 km²).",
+      "Sundarbans": "The largest mangrove forest in the world, but far less extensive than the Pantanal.",
+      "The Sudd": "A large wetland in South Sudan, very variable in size (about 30,000 km² on average, more than 130,000 km² in flood): less extensive than the Pantanal."
+    },
+    "explication": "The Pantanal, the largest tropical wetland in the world (140,000 to 195,000 km² depending on the estimate), surpasses the other great tropical wetlands, including the Okavango Delta in Botswana and the Sundarbans in South Asia. Without the word “tropical,” the title is contested, notably by the Hudson Bay Lowlands in Canada.\n\nSource: https://fr.wikipedia.org/wiki/Pantanal",
+    "astuce": "Pantanal comes from Portuguese pântano, “swamp”: the wetland carries the swamp in its name."
+  },
+  {
+    "id": "2ff454c1-b792-49be-8c72-7d75bdc0847f",
+    "statut": "traduite",
+    "enonce": "San Marino is the capital of which country?",
+    "reponse": "San Marino",
+    "choix": [
+      "San Marino",
+      "Andorra",
+      "Malta",
+      "Monaco"
+    ],
+    "notesParChoix": null,
+    "explication": "San Marino, perched on Mount Titano, is the capital of the republic of the same name, landlocked within Italy between Emilia-Romagna and the Marche. With 61 km² and some 34,000 inhabitants, it is the third-smallest state in Europe, after Vatican City and Monaco.\n\nSource: https://www.wikidata.org/wiki/Q238#inverse",
+    "astuce": "City and country share a name: San Marino, the oldest republic in the world, said to date from 301."
+  },
+  {
+    "id": "99ef113f-ae9c-43db-ac05-818b11c808df",
+    "statut": "traduite",
+    "enonce": "San José is the capital of which country?",
+    "reponse": "Costa Rica",
+    "choix": [
+      "Costa Rica",
+      "Honduras",
+      "Nicaragua",
+      "Panama"
+    ],
+    "notesParChoix": null,
+    "explication": "San José is the capital of Costa Rica (North America).\n\nSource: https://www.wikidata.org/wiki/Q800#inverse",
+    "astuce": "San José: Costa Rica, which abolished its army in 1948 and has never brought it back."
+  },
+  {
+    "id": "b992603c-fa94-4e91-80c2-24911dac6056",
+    "statut": "traduite",
+    "enonce": "Santiago is the capital of which country?",
+    "reponse": "Chile",
+    "choix": [
+      "Chile",
+      "Argentina",
+      "Bolivia",
+      "Peru"
+    ],
+    "notesParChoix": null,
+    "explication": "Santiago is the capital of Chile (South America).\n\nSource: https://www.wikidata.org/wiki/Q298#inverse",
+    "astuce": "Santiago, at the foot of the Andes: Chile, that long ribbon between the cordillera and the Pacific."
+  },
+  {
+    "id": "cd5e311e-b723-41c2-9998-f554e933edc2",
+    "statut": "traduite",
+    "enonce": "Sarajevo is the capital of which country?",
+    "reponse": "Bosnia and Herzegovina",
+    "choix": [
+      "Bosnia and Herzegovina",
+      "Croatia",
+      "Montenegro",
+      "Serbia"
+    ],
+    "notesParChoix": null,
+    "explication": "Sarajevo is the capital of Bosnia and Herzegovina (Europe).\n\nSource: https://www.wikidata.org/wiki/Q225#inverse",
+    "astuce": "Sarajevo: Bosnia and Herzegovina, where the 1914 assassination set off World War I."
+  },
+  {
+    "id": "700114bb-d8fd-4fa8-9b1f-c95e0d5f91c5",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : dans la note de Shanghai, le classement de l'ONU de 2025 la place cinquième (29,6 millions), derrière New Delhi, et non sixième.",
+    "enonce": "According to the UN report published in November 2025, which urban area is the most populous in the world, with nearly 42 million inhabitants?",
+    "reponse": "Jakarta",
+    "choix": [
+      "Jakarta",
+      "Tokyo",
+      "Dhaka",
+      "Shanghai"
+    ],
+    "notesParChoix": {
+      "Tokyo": "Long the top of the UN ranking, the urban area fell to third place in 2025, with about 33 million inhabitants.",
+      "Dhaka": "Second in 2025 according to the UN (36.6 million inhabitants), it is expected to become the world's largest urban area by 2050.",
+      "Shanghai": "Nearly 30 million inhabitants: only sixth in the UN ranking in 2025."
+    },
+    "explication": "For its 2025 report, the UN adopted a method harmonized across countries for delimiting cities: Jakarta comes out ahead of Dhaka and Tokyo, which topped the previous rankings and is now third with 33 million inhabitants.\n\nSource: https://fr.wikipedia.org/wiki/Jakarta",
+    "astuce": null
+  },
+  {
+    "id": "9c1e18dc-89b3-4fc5-8adc-2463767be8e3",
+    "statut": "traduite",
+    "enonce": "According to UN estimates, which country is the most populous in the world?",
+    "reponse": "India",
+    "choix": [
+      "India",
+      "China",
+      "The United States",
+      "Indonesia"
+    ],
+    "notesParChoix": {
+      "China": "Long the most populous, it was overtaken by India in 2023; its population has been falling since 2022.",
+      "The United States": "The third most populous country, with some 340 million inhabitants.",
+      "Indonesia": "The fourth most populous country, with nearly 290 million inhabitants."
+    },
+    "explication": "According to UN estimates, India overtook China in spring 2023 with more than 1.4 billion inhabitants, while China's population had begun to decline.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9mographie_de_l%27Inde",
+    "astuce": null
+  },
+  {
+    "id": "f56b4436-8311-45bd-92de-e14483722569",
+    "statut": "traduite",
+    "enonce": "According to official Chinese measurements published in 2012, including branches and sections since destroyed, what is the total length of the Great Wall of China?",
+    "reponse": "About 21,200 km",
+    "choix": [
+      "About 21,200 km",
+      "About 8,850 km",
+      "About 3,500 km",
+      "About 50,000 km"
+    ],
+    "notesParChoix": {
+      "About 8,850 km": "A real figure, but it comes from a 2009 study limited to the remains of a single dynasty.",
+      "About 3,500 km": "An underestimate matching no official Chinese study.",
+      "About 50,000 km": "Too high a figure, never adopted by the Chinese authorities."
+    },
+    "explication": "This estimate of 21,196 km, the first definitive figure published by China, includes all the sections built since antiquity by various dynasties, including stretches that have since disappeared. A more restrictive 2009 study, limited to the remains of a single dynasty, put forward about 8,850 km.\n\nSource: https://fr.wikipedia.org/wiki/Grande_Muraille_de_Chine",
+    "astuce": "All sections counted, the Great Wall would go more than HALFWAY around the Earth at the equator."
+  },
+  {
+    "id": "d19bc6e4-fb2d-4ffa-b7fa-b62d138f8dcc",
+    "statut": "traduite",
+    "enonce": "Singapore is the capital of which country?",
+    "reponse": "Singapore",
+    "choix": [
+      "Singapore",
+      "Brunei",
+      "Indonesia",
+      "Malaysia"
+    ],
+    "notesParChoix": null,
+    "explication": "Singapore is the capital of Singapore (Asia).\n\nSource: https://www.wikidata.org/wiki/Q334#inverse",
+    "astuce": "Singapore is a city-state: the whole island is the country, there's no other city to name."
+  },
+  {
+    "id": "061c7fc6-bd2a-4931-b238-036f40d7cc11",
+    "statut": "traduite",
+    "enonce": "Located in the Arabika Massif in Abkhazia, which cave became in 2004 the first natural cave explored beyond a depth of 2,000 meters?",
+    "reponse": "Krubera-Voronya Cave",
+    "choix": [
+      "Krubera-Voronya Cave",
+      "Veryovkina Cave",
+      "Lamprechtsofen Cave",
+      "Sarma Cave"
+    ],
+    "notesParChoix": {
+      "Veryovkina Cave": "Its neighbor and rival: explored beyond 2,000 m only in August 2017, it has since contested Krubera-Voronya's depth record.",
+      "Lamprechtsofen Cave": "An Austrian cave, deep but far behind the Abkhazian caves.",
+      "Sarma Cave": "Another cave in the Arabika Massif, deep but less so than its two neighbors."
+    },
+    "explication": "In 2004, a Ukrainian team passed the −2,000-meter mark there for the first time in history. Since 2017, the neighboring Veryovkina Cave has contested its depth record: in August 2024, Krubera-Voronya was remeasured at 2,224 m and Veryovkina brought down to 2,209 m, but some specialist lists still put the latter first. Its second name, Voronya, “of the crows,” comes from the crows nesting in its entrance shaft.\n\nSource: https://fr.wikipedia.org/wiki/Krubera-Voronja",
+    "astuce": null
+  },
+  {
+    "id": "7183a1c1-84d6-48d2-926c-7b3c63dea922",
+    "statut": "traduite",
+    "enonce": "Located about 2,688 km from any land, what is the name of the point in the South Pacific considered the planet's oceanic pole of inaccessibility?",
+    "reponse": "Point Nemo",
+    "choix": [
+      "Point Nemo",
+      "South Magnetic Pole",
+      "Mariana Trench",
+      "Easter Island"
+    ],
+    "notesParChoix": {
+      "South Magnetic Pole": "The point where Earth's magnetic field is vertical, unrelated to distance from land.",
+      "Mariana Trench": "The deepest point in the oceans, but not the farthest from any land.",
+      "Easter Island": "An inhabited land relatively close to Point Nemo, but not the point itself."
+    },
+    "explication": "Calculated in 1992 by the geodesist Hrvoje Lukatela, this point is so isolated that the astronauts aboard the International Space Station, orbiting 400 km up, are often the nearest humans.\n\nSource: https://fr.wikipedia.org/wiki/Point_Nemo",
+    "astuce": "NEMO means “nobody” in Latin: the point in the ocean where there's nobody."
+  },
+  {
+    "id": "800c3332-db6a-4a31-b40e-a710734b101a",
+    "statut": "traduite",
+    "enonce": "Lying between 2,248 and 2,648 meters above sea level, which Asian capital ranks among the highest in the world?",
+    "reponse": "Thimphu",
+    "choix": [
+      "Thimphu",
+      "Kathmandu",
+      "Ulaanbaatar",
+      "Naypyidaw"
+    ],
+    "notesParChoix": {
+      "Kathmandu": "Capital of Nepal, about 1,400 m above sea level, much lower.",
+      "Ulaanbaatar": "The Mongolian capital, about 1,350 m above sea level.",
+      "Naypyidaw": "Capital of Myanmar, only about a hundred meters above sea level."
+    },
+    "explication": "The capital of Bhutan, Thimphu is terraced over a steep slope in a Himalayan valley, which explains this range of altitude.\n\nSource: https://fr.wikipedia.org/wiki/Thimphou",
+    "astuce": null
+  },
+  {
+    "id": "c378a77b-43d1-42f1-841f-f04f7ddcba7d",
+    "statut": "traduite",
+    "enonce": "Located at 78°13' north latitude, which town is the northernmost settlement in the world with more than 1,000 inhabitants?",
+    "reponse": "Longyearbyen",
+    "choix": [
+      "Longyearbyen",
+      "Tromsø",
+      "Murmansk",
+      "Reykjavik"
+    ],
+    "notesParChoix": {
+      "Tromsø": "A major town in Norway's Far North, but located at only about 69°40' N.",
+      "Murmansk": "The largest city north of the Arctic Circle by population, but at about 69°N.",
+      "Reykjavik": "The Icelandic capital, at about 64°N, much less far north."
+    },
+    "explication": "The administrative center of the Norwegian archipelago of Svalbard, Longyearbyen has nothing farther north but scientific or military stations, with no real local population.\n\nSource: https://fr.wikipedia.org/wiki/Longyearbyen",
+    "astuce": "Hear LONG YEAR in Longyearbyen: its polar night lasts nearly four months."
+  },
+  {
+    "id": "f8e96611-e335-4986-84db-b1c507839493",
+    "statut": "traduite",
+    "enonce": "Located at about 54°48' south latitude, which Argentine city is generally considered the southernmost city in the world?",
+    "reponse": "Ushuaia",
+    "choix": [
+      "Ushuaia",
+      "Punta Arenas",
+      "Puerto Williams",
+      "Río Gallegos"
+    ],
+    "notesParChoix": {
+      "Punta Arenas": "A Chilean city on the Strait of Magellan, more populous but slightly farther north.",
+      "Puerto Williams": "Chilean and a little farther south; Chile has classed it as a “city” since 2019, but it remains too small to be one by the UN definition.",
+      "Río Gallegos": "An Argentine city in Patagonia, clearly farther north."
+    },
+    "explication": "Puerto Williams, in Chile, is a little farther south, and Chile has classed it as a “city” since 2019; but with about 2,000 inhabitants, it falls far short of the 50,000 that make a city by the UN definition, while Ushuaia has more than 80,000.\n\nSource: https://fr.wikipedia.org/wiki/Ushuaia",
+    "astuce": null
+  },
+  {
+    "id": "61a36443-5939-47d7-aade-ab36f4214720",
+    "statut": "traduite",
+    "enonce": "Skopje is the capital of which country?",
+    "reponse": "North Macedonia",
+    "choix": [
+      "North Macedonia",
+      "Albania",
+      "Bulgaria",
+      "Serbia"
+    ],
+    "notesParChoix": null,
+    "explication": "Skopje is the capital of North Macedonia, in the Balkans, on the Vardar. The country was called “Macedonia” at its independence, in 1991, but Greece, which has its own region of Macedonia, disputed the name: the Prespa Agreement had it add “North” in 2019. Largely razed by an earthquake in 1963, the city was rebuilt, partly to plans by the Japanese architect Kenzo Tange.\n\nSource: https://www.wikidata.org/wiki/Q221#inverse",
+    "astuce": "Mother Teresa, from an Albanian family, was born in Skopje: not in Albania, in North Macedonia."
+  },
+  {
+    "id": "6e624ae7-8f15-4d4a-acc9-1200a8098709",
+    "statut": "traduite",
+    "enonce": "Sofia is the capital of which country?",
+    "reponse": "Bulgaria",
+    "choix": [
+      "Bulgaria",
+      "North Macedonia",
+      "Romania",
+      "Serbia"
+    ],
+    "notesParChoix": null,
+    "explication": "Sofia is the capital of Bulgaria (Europe).\n\nSource: https://www.wikidata.org/wiki/Q219#inverse",
+    "astuce": "Sofia takes its name from its Saint Sophia basilica: Bulgaria."
+  },
+  {
+    "id": "2db2080d-d6f4-4ced-92b7-702ff43e59b7",
+    "statut": "traduite",
+    "enonce": "Stockholm is the capital of which country?",
+    "reponse": "Sweden",
+    "choix": [
+      "Sweden",
+      "Denmark",
+      "Finland",
+      "Norway"
+    ],
+    "notesParChoix": null,
+    "explication": "Stockholm is the capital of Sweden (Europe).\n\nSource: https://www.wikidata.org/wiki/Q34#inverse",
+    "astuce": "Stockholm sits on fourteen islands between Lake Mälaren and the Baltic: a “city on water.” Sweden."
+  },
+  {
+    "id": "cf5c8525-6eaf-48bc-89d1-94a1d785b24a",
+    "statut": "traduite",
+    "enonce": "Seoul is the capital of which country?",
+    "reponse": "South Korea",
+    "choix": [
+      "South Korea",
+      "North Korea",
+      "Japan",
+      "Taiwan"
+    ],
+    "notesParChoix": null,
+    "explication": "Seoul is the capital of South Korea (Asia).\n\nSource: https://www.wikidata.org/wiki/Q884#inverse",
+    "astuce": "Seoul, on the Han River: South Korea. Pyongyang is in the north."
+  },
+  {
+    "id": "a007d017-dac9-4e09-9c64-1c2d01cbbcc5",
+    "statut": "traduite",
+    "enonce": "Tashkent is the capital of which country?",
+    "reponse": "Uzbekistan",
+    "choix": [
+      "Uzbekistan",
+      "Kyrgyzstan",
+      "Tajikistan",
+      "Turkmenistan"
+    ],
+    "notesParChoix": null,
+    "explication": "Tashkent is the capital of Uzbekistan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q265#inverse",
+    "astuce": "Tashkent, “the stone city”: Uzbekistan, on the Silk Road."
+  },
+  {
+    "id": "2946afb3-2708-4209-aad3-7514b14b7f03",
+    "statut": "traduite",
+    "enonce": "Taipei is the capital of which country?",
+    "reponse": "Taiwan",
+    "choix": [
+      "Taiwan",
+      "Japan",
+      "Philippines",
+      "People's Republic of China"
+    ],
+    "notesParChoix": null,
+    "explication": "Taipei is the capital of Taiwan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q865#inverse",
+    "astuce": "Taipei: “north of Taiwan,” as Tainan is the south. Bei means north, as in Beijing."
+  },
+  {
+    "id": "12c7e012-ebec-4ef3-8dd5-9254358c206d",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel dans l'astuce : les Danois n'ont pas fondé Tallinn, ils ont pris en 1219 une place déjà habitée et y ont bâti leur château — d'où « Taani linn » ; l'astuce, trop longue en français, a été resserrée.",
+    "enonce": "Tallinn is the capital of which country?",
+    "reponse": "Estonia",
+    "choix": [
+      "Estonia",
+      "Finland",
+      "Latvia",
+      "Lithuania"
+    ],
+    "notesParChoix": null,
+    "explication": "Tallinn is the capital of Estonia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q191#inverse",
+    "astuce": "Tallinn, “Danish town”: Danes founded it. Northernmost Baltic capital, facing Helsinki. Estonia."
+  },
+  {
+    "id": "67fefc4e-ece8-4053-9033-3e8985a5abf7",
+    "statut": "traduite",
+    "enonce": "Tbilisi is the capital of which country?",
+    "reponse": "Georgia",
+    "choix": [
+      "Georgia",
+      "Armenia",
+      "Azerbaijan",
+      "Turkey"
+    ],
+    "notesParChoix": null,
+    "explication": "Tbilisi is the capital of Georgia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q230#inverse",
+    "astuce": "Tbilisi comes from tbili, “warm”: the city grew up around its hot springs. Georgia."
+  },
+  {
+    "id": "24214fe7-a246-4f83-ae4b-e346de7e1022",
+    "statut": "traduite",
+    "enonce": "Thimphu is the capital of which country?",
+    "reponse": "Bhutan",
+    "choix": [
+      "Bhutan",
+      "Bahrain",
+      "India",
+      "People's Republic of China"
+    ],
+    "notesParChoix": null,
+    "explication": "Nestled at about 2,300 m in a Himalayan valley, Thimphu has only officially been the capital of Bhutan since 1961. It has just over a hundred thousand inhabitants and not a single traffic light: at the main intersection, a police officer directs traffic by hand. The country calls itself Druk Yul, “the Land of the Thunder Dragon,” hence the dragon on its flag.\n\nSource: https://www.wikidata.org/wiki/Q917#inverse",
+    "astuce": "Thimphu, capital of the country that measures its Gross National Happiness: Bhutan."
+  },
+  {
+    "id": "19fd601c-e90b-479b-977c-35b89738291a",
+    "statut": "traduite",
+    "enonce": "Tirana is the capital of which country?",
+    "reponse": "Albania",
+    "choix": [
+      "Albania",
+      "Kosovo",
+      "North Macedonia",
+      "Montenegro"
+    ],
+    "notesParChoix": null,
+    "explication": "Tirana is the capital of Albania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q222#inverse",
+    "astuce": "Tirana, capital of the land of eagles: Shqipëria, Albania, and its double-headed eagle."
+  },
+  {
+    "id": "f234e731-9e20-4635-aec3-3050a395cfb8",
+    "statut": "traduite",
+    "enonce": "Tokyo is the capital of which country?",
+    "reponse": "Japan",
+    "choix": [
+      "Japan",
+      "South Korea",
+      "Taiwan",
+      "Thailand"
+    ],
+    "notesParChoix": null,
+    "explication": "Tokyo is the capital of Japan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q17#inverse",
+    "astuce": "Tokyo, “eastern capital”: to = east, kyo = capital; Kyoto, the old capital, flips them. Japan."
+  },
+  {
+    "id": "6aa7e0f6-6798-4084-a9d8-470b6b7c4f4d",
+    "statut": "traduite",
+    "enonce": "Tripoli is the capital of which country?",
+    "reponse": "Libya",
+    "choix": [
+      "Libya",
+      "Algeria",
+      "Tunisia",
+      "Egypt"
+    ],
+    "notesParChoix": null,
+    "explication": "Tripoli is the capital of Libya (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1016#inverse",
+    "astuce": "Tripoli, Greek for “three cities”: Libya. Another is in Lebanon; this one's on the Libyan coast."
+  },
+  {
+    "id": "e8ac0a98-895a-4908-969b-5aa0d333f1ef",
+    "statut": "traduite",
+    "enonce": "Tunis is the capital of which country?",
+    "reponse": "Tunisia",
+    "choix": [
+      "Tunisia",
+      "Algeria",
+      "Libya",
+      "Morocco"
+    ],
+    "notesParChoix": null,
+    "explication": "Tunis is the capital of Tunisia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q948#inverse",
+    "astuce": "Tunis: Tunisia, with Carthage in its suburbs."
+  },
+  {
+    "id": "14b5c152-5e41-4f9f-a8ee-b3e7c7cb31d6",
+    "statut": "traduite",
+    "enonce": "Tehran is the capital of which country?",
+    "reponse": "Iran",
+    "choix": [
+      "Iran",
+      "Afghanistan",
+      "Iraq",
+      "Turkmenistan"
+    ],
+    "notesParChoix": null,
+    "explication": "Tehran is the capital of Iran (Asia).\n\nSource: https://www.wikidata.org/wiki/Q794#inverse",
+    "astuce": "Tehran backs onto the Alborz, whose snowy peaks close off the city's northern horizon. Iran."
+  },
+  {
+    "id": "e1391136-8c26-41e7-8a2c-2f8dec63b9f1",
+    "statut": "traduite",
+    "enonce": "Vaduz is the capital of which country?",
+    "reponse": "Liechtenstein",
+    "choix": [
+      "Liechtenstein",
+      "Andorra",
+      "Monaco",
+      "San Marino"
+    ],
+    "notesParChoix": null,
+    "explication": "Vaduz, with some 6,000 inhabitants, lies at the foot of the castle where the princely family lives, on the bank of the Rhine that separates the country from Switzerland. It isn't even the largest municipality in Liechtenstein: Schaan is bigger.\n\nSource: https://www.wikidata.org/wiki/Q347#inverse",
+    "astuce": "Vaduz: Liechtenstein, between Switzerland and Austria, one of only two doubly landlocked countries."
+  },
+  {
+    "id": "e15bc738-7857-4b6f-8276-670f1162fe13",
+    "statut": "traduite",
+    "enonce": "Warsaw is the capital of which country?",
+    "reponse": "Poland",
+    "choix": [
+      "Poland",
+      "Lithuania",
+      "Czechia",
+      "Ukraine"
+    ],
+    "notesParChoix": null,
+    "explication": "Warsaw is the capital of Poland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q36#inverse",
+    "astuce": "Warsaw was over 80% razed in 1944, then rebuilt as it was from 18th-century paintings. Poland."
+  },
+  {
+    "id": "5e0ca7dd-2dee-450b-9cd1-9cd9df8bcf38",
+    "statut": "traduite",
+    "enonce": "Vatican City is the capital of which country?",
+    "reponse": "Vatican City",
+    "choix": [
+      "Vatican City",
+      "Italy",
+      "Monaco",
+      "San Marino"
+    ],
+    "notesParChoix": null,
+    "explication": "Vatican City is the capital of Vatican City (Europe).\n\nSource: https://www.wikidata.org/wiki/Q237#inverse",
+    "astuce": "Vatican City is a city-state: the city is the country, like Monaco or Singapore."
+  }
+]

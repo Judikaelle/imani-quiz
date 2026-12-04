@@ -1,0 +1,927 @@
+[
+  {
+    "id": "e237f2b8-49d5-485b-b630-91506c44275c",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : Pierre Richard et les comédies de Francis Veber sont peu connus hors de France.",
+    "enonce": "Which French actor, known for his comic roles alongside Gérard Depardieu, played François Pignon in ComDads and The Fugitives?",
+    "reponse": "Pierre Richard",
+    "choix": [
+      "Pierre Richard",
+      "Jean Reno",
+      "Christian Clavier",
+      "Thierry Lhermitte"
+    ],
+    "notesParChoix": null,
+    "explication": "This on-screen duo with Gérard Depardieu, put together by director Francis Veber, left a lasting mark on 1980s French comedy, playing on endearing clumsiness and a comic physical contrast.\n\nSource: https://fr.wikipedia.org/wiki/Pierre_Richard",
+    "astuce": null
+  },
+  {
+    "id": "b0cc5116-6ebb-442c-93ed-4bce30841c9a",
+    "statut": "a-adapter",
+    "raison": "Fait douteux : la note sur Gregory Peck (« proposé par les producteurs, qui lui préférèrent Lancaster ») est confuse et contredit l'explication, où Lombardo propose Lancaster.",
+    "enonce": "Which actor plays the Prince of Salina in the Luchino Visconti film that won the Palme d'Or at the 1963 Cannes Film Festival?",
+    "reponse": "Burt Lancaster",
+    "choix": [
+      "Burt Lancaster",
+      "Gregory Peck",
+      "Spencer Tracy",
+      "Laurence Olivier"
+    ],
+    "notesParChoix": {
+      "Gregory Peck": "Put forward by the producers for the role of the prince, who preferred Burt Lancaster to him.",
+      "Spencer Tracy": "Approached by Visconti for the role of the prince, he was not chosen.",
+      "Laurence Olivier": "British actor Visconti reportedly would have preferred for the role; the producers chose Burt Lancaster."
+    },
+    "explication": "Visconti reportedly would have preferred Laurence Olivier or the Soviet actor Nikolai Cherkasov, but it was the American Burt Lancaster, suggested by producer Goffredo Lombardo, who played the Prince of Salina in The Leopard, opposite Alain Delon and Claudia Cardinale.\n\nSource: https://fr.wikipedia.org/wiki/Le_Guépard_(film)",
+    "astuce": "To play a prince, a dynasty's name: LANCASTER, like the royal House of Lancaster."
+  },
+  {
+    "id": "01352413-c38c-4c43-a062-11fa782d0add",
+    "statut": "traduite",
+    "enonce": "Which Irish actor won the 2024 Oscar for Best Actor for his portrayal of physicist Robert Oppenheimer?",
+    "reponse": "Cillian Murphy",
+    "choix": [
+      "Cillian Murphy",
+      "Bradley Cooper",
+      "Paul Giamatti",
+      "Colman Domingo"
+    ],
+    "notesParChoix": {
+      "Bradley Cooper": "American actor nominated in 2024 for Maestro; did not win.",
+      "Paul Giamatti": "American actor nominated in 2024 for The Holdovers; did not win.",
+      "Colman Domingo": "American actor nominated in 2024 for Rustin; did not win."
+    },
+    "explication": "Cillian Murphy won the 2024 Oscar for Best Actor for his portrayal of Robert Oppenheimer in Christopher Nolan's film of the same name.\n\nSource: https://fr.wikipedia.org/wiki/96e_cérémonie_des_Oscars",
+    "astuce": "MURPHY is the most common surname in Ireland: it's hard to get more Irish than Cillian Murphy."
+  },
+  {
+    "id": "15dee5a0-58dc-4fd3-a116-58415a5975d0",
+    "statut": "traduite",
+    "enonce": "Which actor, a former child star of the 1980s (Indiana Jones and the Temple of Doom), won the 2023 Oscar for Best Supporting Actor for Everything Everywhere All at Once?",
+    "reponse": "Ke Huy Quan",
+    "choix": [
+      "Ke Huy Quan",
+      "Brian Tyree Henry",
+      "Barry Keoghan",
+      "Judd Hirsch"
+    ],
+    "notesParChoix": {
+      "Brian Tyree Henry": "American actor also nominated for Best Supporting Actor in 2023, for Causeway; did not win.",
+      "Barry Keoghan": "Irish actor nominated for Best Supporting Actor in 2023, for The Banshees of Inisherin; did not win.",
+      "Judd Hirsch": "American actor also nominated for Best Supporting Actor in 2023, for The Fabelmans; did not win."
+    },
+    "explication": "Ke Huy Quan, discovered as a child in Indiana Jones and the Temple of Doom (1984), where he plays Short Round, and then shut out of Hollywood for years, made a triumphant comeback by winning the 2023 Oscar for Best Supporting Actor for Everything Everywhere All at Once.\n\nSource: https://fr.wikipedia.org/wiki/Ke_Huy_Quan",
+    "astuce": null
+  },
+  {
+    "id": "aefe49b5-3843-4bd7-88cb-87e5c24e4a44",
+    "statut": "traduite",
+    "enonce": "Which actor, honored for The Father in 2021, became at 83 the oldest winner of an acting Oscar in history?",
+    "reponse": "Anthony Hopkins",
+    "choix": [
+      "Anthony Hopkins",
+      "Christopher Plummer",
+      "Henry Fonda",
+      "Jack Palance"
+    ],
+    "notesParChoix": {
+      "Christopher Plummer": "Held the previous record at 82 (Best Supporting Actor for Beginners in 2012).",
+      "Henry Fonda": "Was 76 when he won his Oscar for On Golden Pond in 1982.",
+      "Jack Palance": "Was 73 when he won his Best Supporting Actor Oscar for City Slickers in 1992."
+    },
+    "explication": "Born on December 31, 1937, he received his second Best Actor Oscar on April 25, 2021, in his absence. He dethroned Christopher Plummer, who won at 82 in 2012 for a supporting role.\n\nSource: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees",
+    "astuce": "In The Father, the old man is named ANTHONY, like the actor who plays him, Anthony Hopkins."
+  },
+  {
+    "id": "4d8facd8-c9b6-4f78-a20c-ad9ba7207e4a",
+    "statut": "traduite",
+    "enonce": "Which filmmaker directed Jaws, Close Encounters of the Third Kind and the first four Indiana Jones films?",
+    "reponse": "Steven Spielberg",
+    "choix": [
+      "Steven Spielberg",
+      "George Lucas",
+      "James Cameron",
+      "Robert Zemeckis"
+    ],
+    "notesParChoix": {
+      "George Lucas": "The creator of Star Wars came up with and wrote the Indiana Jones saga, but it was his friend Spielberg who directed it.",
+      "James Cameron": "Canadian filmmaker behind The Terminator, Titanic and Avatar.",
+      "Robert Zemeckis": "Director of Back to the Future, which Spielberg produced, and of Forrest Gump."
+    },
+    "explication": "Spielberg has directed family blockbusters as well as demanding historical dramas such as Schindler's List, making him one of the most versatile and most bankable directors in film history.\n\nSource: https://fr.wikipedia.org/wiki/Steven_Spielberg",
+    "astuce": null
+  },
+  {
+    "id": "78d8f8e3-45f7-4c11-bd7c-b41a0f7e1c7a",
+    "statut": "traduite",
+    "enonce": "Which Indian filmmaker, creator of The Apu Trilogy (1955–1959), brought Indian art cinema to international attention and received an honorary Oscar in 1992?",
+    "reponse": "Satyajit Ray",
+    "choix": [
+      "Satyajit Ray",
+      "Guru Dutt",
+      "Mira Nair",
+      "Shyam Benegal"
+    ],
+    "notesParChoix": {
+      "Guru Dutt": "Indian director and actor, notably of Pyaasa (1957), a contemporary of Ray.",
+      "Mira Nair": "A more recent Indian director, notably of Salaam Bombay! (1988).",
+      "Shyam Benegal": "Indian director of “parallel cinema,” who came after Satyajit Ray."
+    },
+    "explication": "The first part of the trilogy, Pather Panchali (1955), received the Best Human Document award at Cannes in 1956. Hospitalized in Calcutta, Ray received his honorary Oscar a few weeks before his death on April 23, 1992.\n\nSource: https://fr.wikipedia.org/wiki/Satyajit_Ray",
+    "astuce": "A name that seems destined: RAY, a beam of light that put Indian cinema in the spotlight."
+  },
+  {
+    "id": "801741ec-3f6b-4e07-99a7-8e7fd32c6f30",
+    "statut": "traduite",
+    "enonce": "Which filmmaker, known for his highly stylized visual aesthetic, directed In the Mood for Love (2000) and Fallen Angels?",
+    "reponse": "Wong Kar-wai",
+    "choix": [
+      "Wong Kar-wai",
+      "John Woo",
+      "Ang Lee",
+      "Zhang Yimou"
+    ],
+    "notesParChoix": {
+      "John Woo": "Hong Kong director of action films (A Better Tomorrow, Face/Off), not of In the Mood for Love.",
+      "Ang Lee": "Taiwanese director (Crouching Tiger, Hidden Dragon) with a very different style.",
+      "Zhang Yimou": "Chinese director (Raise the Red Lantern, Hero), not of In the Mood for Love."
+    },
+    "explication": "Wong Kar-wai made In the Mood for Love (2000), a film emblematic of his elegant, melancholy visual style.\n\nSource: https://fr.wikipedia.org/wiki/Wong_Kar-wai",
+    "astuce": null
+  },
+  {
+    "id": "46442ad4-e85e-493c-8715-790544b69bdd",
+    "statut": "traduite",
+    "enonce": "Which co-founder of the Cinémathèque française (1936) is remembered for saving many films from destruction, notably by hiding them during the German Occupation?",
+    "reponse": "Henri Langlois",
+    "choix": [
+      "Henri Langlois",
+      "André Bazin",
+      "Georges Sadoul",
+      "Jean Mitry"
+    ],
+    "notesParChoix": {
+      "André Bazin": "French critic and theorist, co-founder of Cahiers du cinéma, not of the Cinémathèque.",
+      "Georges Sadoul": "French film historian and author of reference works, not a founder of the Cinémathèque.",
+      "Jean Mitry": "French filmmaker and theorist who co-founded the Cinémathèque alongside Langlois, but is less associated with saving films."
+    },
+    "explication": "Henri Langlois, who stored his reels even in the family bathtub, co-founded the Cinémathèque française in 1936 and made his name by hiding prints of films threatened with destruction by the occupiers during World War II.\n\nSource: https://fr.wikipedia.org/wiki/Henri_Langlois",
+    "astuce": null
+  },
+  {
+    "id": "a523addb-78f9-4ff5-b0e6-9beebc41a8cb",
+    "statut": "a-adapter",
+    "raison": "Question sur le doublage français : référence que seul un public français comprend.",
+    "enonce": "Which voice actor has, since the 1980s, been the regular French voice of Harrison Ford and Danny Glover?",
+    "reponse": "Richard Darbois",
+    "choix": [
+      "Richard Darbois",
+      "Patrick Poivey",
+      "Bernard Tiphaine",
+      "Jacques Frantz"
+    ],
+    "notesParChoix": {
+      "Patrick Poivey": "The longtime French voice of Bruce Willis, notably in the Die Hard saga.",
+      "Bernard Tiphaine": "The regular French voice of Christopher Walken and Chuck Norris, not of Ford or Glover.",
+      "Jacques Frantz": "The regular French voice of Robert De Niro and Mel Gibson, not of Ford or Glover."
+    },
+    "explication": "Richard Darbois has dubbed Harrison Ford since Blade Runner (1982) and Danny Glover since The Color Purple (1985), including Roger Murtaugh in Lethal Weapon; he is also the Genie in Aladdin and Buzz Lightyear in Toy Story.\n\nSource: https://fr.wikipedia.org/wiki/Richard_Darbois",
+    "astuce": null
+  },
+  {
+    "id": "62dd580b-7c28-49d3-add9-ebd3e72f5186",
+    "statut": "traduite",
+    "enonce": "Which 1929 French surrealist short film, co-written by Luis Buñuel and the painter Salvador Dalí, is famous for its opening scene showing an eye being slit with a razor?",
+    "reponse": "Un Chien Andalou",
+    "choix": [
+      "Un Chien Andalou",
+      "L'Âge d'Or",
+      "The Seashell and the Clergyman",
+      "The Blood of a Poet"
+    ],
+    "notesParChoix": {
+      "L'Âge d'Or": "Another Buñuel film, also co-written with Dalí, but released in 1930, an hour long, and without the slit-eye scene.",
+      "The Seashell and the Clergyman": "French surrealist film by Germaine Dulac (1928), from a screenplay by Antonin Artaud, without Buñuel or Dalí.",
+      "The Blood of a Poet": "Film by Jean Cocteau, shot in 1930 and released in 1932, without Buñuel or Dalí."
+    },
+    "explication": "Un Chien Andalou (1929), co-written by Luis Buñuel and Salvador Dalí, is a manifesto of surrealist cinema, famous for its montage of shocking images with no logical narrative. The film was born of two dreams: a razor blade slicing an eye (Buñuel's) and a hand crawling with ants (Dalí's).\n\nSource: https://fr.wikipedia.org/wiki/Un_chien_andalou",
+    "astuce": null
+  },
+  {
+    "id": "b44e84e4-5f16-4c78-b901-967ddb09bd17",
+    "statut": "traduite",
+    "enonce": "Which cinematographer, a regular collaborator of the Coen brothers, won the Oscar for Best Cinematography for Blade Runner 2049 (2018) and then 1917 (2020)?",
+    "reponse": "Roger Deakins",
+    "choix": [
+      "Roger Deakins",
+      "Emmanuel Lubezki",
+      "Janusz Kamiński",
+      "Hoyte van Hoytema"
+    ],
+    "notesParChoix": {
+      "Emmanuel Lubezki": "Mexican cinematographer who won three Oscars in a row, for Gravity, Birdman and The Revenant.",
+      "Janusz Kamiński": "Polish cinematographer, Steven Spielberg's usual collaborator.",
+      "Hoyte van Hoytema": "Dutch cinematographer who worked with Christopher Nolan on Interstellar and Dunkirk."
+    },
+    "explication": "Deakins lit a dozen Coen brothers films, from Barton Fink (1991) to Hail, Caesar! (2016); his Oscar for Blade Runner 2049 came on his fourteenth nomination, after thirteen losses, including The Shawshank Redemption, Fargo and No Country for Old Men.\n\nSource: https://fr.wikipedia.org/wiki/Roger_Deakins",
+    "astuce": null
+  },
+  {
+    "id": "ddc4d526-8c82-4b32-a222-ad3be1647c80",
+    "statut": "traduite",
+    "enonce": "Which film won the 2010 Oscars for Best Cinematography, Best Art Direction and Best Visual Effects?",
+    "reponse": "Avatar",
+    "choix": [
+      "Avatar",
+      "The Hurt Locker",
+      "District 9",
+      "Star Trek"
+    ],
+    "notesParChoix": {
+      "The Hurt Locker": "Nominated nine times at the same ceremony, it won none of these three Oscars.",
+      "District 9": "Nominated for Best Visual Effects, it went home without a single statuette.",
+      "Star Trek": "Nominated for Best Visual Effects, it won only the Oscar for Best Makeup."
+    },
+    "explication": "Nominated nine times, the film won only these three statuettes, all technical: the Oscar for Best Picture eluded it.\n\nSource: https://fr.wikipedia.org/wiki/Avatar_(film,_2009)",
+    "astuce": null
+  },
+  {
+    "id": "48442f88-6ada-4815-a1b8-9332efb90643",
+    "statut": "traduite",
+    "enonce": "Which film won the Oscar for Best Picture in 2024, at the 96th ceremony?",
+    "reponse": "Oppenheimer",
+    "choix": [
+      "Oppenheimer",
+      "Barbie",
+      "Killers of the Flower Moon",
+      "Poor Things"
+    ],
+    "notesParChoix": {
+      "Barbie": "Greta Gerwig's film, released the same year: a huge commercial hit, but it did not win Best Picture.",
+      "Killers of the Flower Moon": "Martin Scorsese's film released in 2023, nominated but did not win in 2024.",
+      "Poor Things": "Yorgos Lanthimos's film won several technical and acting Oscars in 2024, but not Best Picture."
+    },
+    "explication": "Oppenheimer (2023), Christopher Nolan's biopic of physicist Robert Oppenheimer, won the Oscar for Best Picture in 2024, among seven statuettes in all, including Best Director for Nolan.\n\nSource: https://fr.wikipedia.org/wiki/96e_cérémonie_des_Oscars",
+    "astuce": "The “father of the atomic bomb” blew up the awards: Oppenheimer, Best Picture at the 2024 Oscars."
+  },
+  {
+    "id": "45f9c020-d132-468b-9429-321d0c949b0a",
+    "statut": "traduite",
+    "enonce": "Which film won the Oscar for Best International Feature Film in 2026, after receiving the Grand Prix at the 2025 Cannes Film Festival?",
+    "reponse": "Sentimental Value",
+    "choix": [
+      "Sentimental Value",
+      "It Was Just an Accident",
+      "The Zone of Interest",
+      "Anatomy of a Fall"
+    ],
+    "notesParChoix": {
+      "It Was Just an Accident": "Film by Iran's Jafar Panahi, 2025 Palme d'Or winner; submitted by France, it was nominated for the 2026 International Feature Oscar but did not win.",
+      "The Zone of Interest": "British film by Jonathan Glazer, Grand Prix at Cannes 2023 and Oscar for Best International Feature Film in 2024, not 2026.",
+      "Anatomy of a Fall": "French film by Justine Triet, 2023 Palme d'Or winner; in 2024 it won the Oscar for Best Original Screenplay, not International Feature."
+    },
+    "explication": "Sentimental Value (Affeksjonsverdi), a Norwegian film by Joachim Trier, won the Oscar for Best International Feature Film on March 15, 2026 — a first for Norway — a few months after receiving the Grand Prix at the 2025 Cannes Film Festival.\n\nSource: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": null
+  },
+  {
+    "id": "5a04a1de-878c-4d4b-9717-fd7fa1120f82",
+    "statut": "traduite",
+    "enonce": "Which film won Best Picture at the 98th Academy Awards, on March 15, 2026?",
+    "reponse": "One Battle After Another",
+    "choix": [
+      "One Battle After Another",
+      "Sinners",
+      "Hamnet",
+      "KPop Demon Hunters"
+    ],
+    "notesParChoix": {
+      "Sinners": "Ryan Coogler's film, an all-time record 16 nominations, went home with four Oscars including Best Actor (Michael B. Jordan), but not Best Picture.",
+      "Hamnet": "The film won Jessie Buckley the Oscar for Best Actress, but not Best Picture.",
+      "KPop Demon Hunters": "Winner of the 2026 Oscar for Best Animated Feature, not Best Picture."
+    },
+    "explication": "Paul Thomas Anderson's One Battle After Another won Best Picture at the 98th Academy Awards, on March 15, 2026, beating Sinners among others. It went home with six statuettes, including Best Director.\n\nSource: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": "Long empty-handed, Paul Thomas Anderson finally wins: one Oscar after another."
+  },
+  {
+    "id": "edc4c11b-22a7-42de-b1a0-9e1c9ca917c9",
+    "statut": "traduite",
+    "enonce": "Which 1920 German film, directed by Robert Wiene, is considered the founding work of German Expressionist cinema, with its painted sets full of warped, angular shapes?",
+    "reponse": "The Cabinet of Dr. Caligari",
+    "choix": [
+      "The Cabinet of Dr. Caligari",
+      "Nosferatu",
+      "Metropolis",
+      "The Golem"
+    ],
+    "notesParChoix": {
+      "Nosferatu": "Also a German Expressionist film, but not by Robert Wiene.",
+      "Metropolis": "Also a German silent film, but not by Robert Wiene.",
+      "The Golem": "German fantasy film by Paul Wegener (1920), about a creature made of clay."
+    },
+    "explication": "Its shadows and streaks of light are painted directly onto the sets: painted canvases that producer Erich Pommer said he chose first and foremost because they cost far less than built sets.\n\nSource: https://fr.wikipedia.org/wiki/Le_Cabinet_du_docteur_Caligari",
+    "astuce": null
+  },
+  {
+    "id": "4ca37740-fc4a-409b-ab9a-cca383216194",
+    "statut": "traduite",
+    "enonce": "Which 1927 American film starring Al Jolson is considered the first feature film to include synchronized spoken and sung scenes, marking the dawn of talking pictures?",
+    "reponse": "The Jazz Singer",
+    "choix": [
+      "The Jazz Singer",
+      "Singin' in the Rain",
+      "King Kong",
+      "The Kid"
+    ],
+    "notesParChoix": {
+      "Singin' in the Rain": "A 1952 musical that tells, with hindsight, the story of this very transition to sound.",
+      "King Kong": "American film from 1933, with sound but later than The Jazz Singer.",
+      "The Kid": "Charlie Chaplin silent film (1921), from before the arrival of sound."
+    },
+    "explication": "The Jazz Singer (1927), starring Al Jolson, mixes classic silent scenes with synchronized spoken and sung sequences, symbolically marking the start of the talkie era in Hollywood. Jolson exclaims in it: “Wait a minute, you ain't heard nothin' yet!”\n\nSource: https://fr.wikipedia.org/wiki/Le_Chanteur_de_jazz",
+    "astuce": null
+  },
+  {
+    "id": "a3e30c90-b532-42a8-8c87-6dec5c806d3a",
+    "statut": "traduite",
+    "enonce": "Which 1941 American film, directed by and starring Orson Welles, is regularly cited by critics as one of the greatest films in the history of cinema?",
+    "reponse": "Citizen Kane",
+    "choix": [
+      "Citizen Kane",
+      "Casablanca",
+      "Vertigo",
+      "The Godfather"
+    ],
+    "notesParChoix": {
+      "Casablanca": "Michael Curtiz film released in 1942, starring Humphrey Bogart and Ingrid Bergman: Welles isn't in it.",
+      "Vertigo": "Alfred Hitchcock film (1958) that took the top spot in the Sight and Sound poll from Citizen Kane in 2012.",
+      "The Godfather": "Francis Ford Coppola film released in 1972, starring Marlon Brando and Al Pacino."
+    },
+    "explication": "The film is partly inspired by the life of newspaper magnate William Randolph Hearst, who tried to prevent its release.\n\nSource: https://fr.wikipedia.org/wiki/Citizen_Kane",
+    "astuce": null
+  },
+  {
+    "id": "85591a7f-96b8-4e84-8fce-19d252a95f27",
+    "statut": "traduite",
+    "enonce": "Which 1942 American film starring Humphrey Bogart and Ingrid Bergman is famous for the cult line “Play it again, Sam,” even though it is never spoken in exactly those words?",
+    "reponse": "Casablanca",
+    "choix": [
+      "Casablanca",
+      "Gone with the Wind",
+      "Citizen Kane",
+      "Notorious"
+    ],
+    "notesParChoix": {
+      "Gone with the Wind": "Victor Fleming film released in 1939, starring Clark Gable and Vivien Leigh.",
+      "Citizen Kane": "Orson Welles film released in 1941, with neither Bogart nor Bergman.",
+      "Notorious": "Alfred Hitchcock film released in 1946: Ingrid Bergman stars opposite Cary Grant, not Bogart."
+    },
+    "explication": "In the film, Ilsa says: “Play it, Sam. Play As Time Goes By.” Casablanca won the Oscar for Best Picture in 1944, on a budget of just over a million dollars, modest for Warner.\n\nSource: https://fr.wikipedia.org/wiki/Casablanca_(film)",
+    "astuce": null
+  },
+  {
+    "id": "7c5d5d30-3826-41b8-98ae-f0dfe8837241",
+    "statut": "traduite",
+    "enonce": "Which American film remains, to this day and once grosses are adjusted for inflation, the biggest commercial success in film history?",
+    "reponse": "Gone with the Wind",
+    "choix": [
+      "Gone with the Wind",
+      "Titanic",
+      "Avatar",
+      "Casablanca"
+    ],
+    "notesParChoix": {
+      "Titanic": "It held the record for raw grosses for twelve years, but once inflation is factored in, Gone with the Wind comes out ahead.",
+      "Avatar": "More than $2.9 billion in raw grosses, but once inflation is factored in, Gone with the Wind comes out ahead.",
+      "Casablanca": "A 1942 classic crowned with the Oscar for Best Picture: immense prestige, but not this box-office record."
+    },
+    "explication": "Released in 1939 and adapted from Margaret Mitchell's novel, it went through three successive directors and a budget considered colossal at the time.\n\nSource: https://fr.wikipedia.org/wiki/Autant_en_emporte_le_vent_(film)",
+    "astuce": "Adjusted for inflation, every rival's box-office record is GONE with the Wind."
+  },
+  {
+    "id": "66e57de8-89a2-4968-a04d-f1c9cecb8197",
+    "statut": "traduite",
+    "enonce": "Which American film, winner of the Palme d'Or in 2024 and then the Oscar for Best Picture in 2025, tells the story of a stripper who marries the son of a Russian oligarch?",
+    "reponse": "Anora",
+    "choix": [
+      "Anora",
+      "The Florida Project",
+      "Uncut Gems",
+      "Pretty Woman"
+    ],
+    "notesParChoix": {
+      "The Florida Project": "An earlier Sean Baker film (2017), shown at Cannes in the Directors' Fortnight, outside the competition for the Palme.",
+      "Uncut Gems": "A film by the Safdie brothers (2019), not by Sean Baker.",
+      "Pretty Woman": "1990 romantic comedy starring Julia Roberts, unrelated to Sean Baker."
+    },
+    "explication": "Anora received the Palme d'Or on May 25, 2024, then five Oscars in 2025 including Best Picture, becoming one of the few films to win both honors.\n\nSource: https://fr.wikipedia.org/wiki/Anora_(film)",
+    "astuce": null
+  },
+  {
+    "id": "2bf65c80-4b09-4dd3-992d-56d1e5d68e5b",
+    "statut": "traduite",
+    "enonce": "Which 2008 Pixar animated film features a robot left alone on Earth after humanity has left?",
+    "reponse": "WALL-E",
+    "choix": [
+      "WALL-E",
+      "Inside Out",
+      "Up",
+      "Ratatouille"
+    ],
+    "notesParChoix": null,
+    "explication": "The first half hour of the film contains almost no dialogue, a bold storytelling gamble for a family film aimed at a very wide audience, praised by critics for pulling it off despite the commercial risk.\n\nSource: https://fr.wikipedia.org/wiki/WALL-E",
+    "astuce": "WALL-E stands for Waste Allocation Load Lifter, Earth-Class: a trash compactor."
+  },
+  {
+    "id": "317d15c7-b94c-4c32-981f-034517a36f27",
+    "statut": "traduite",
+    "enonce": "Which 2004 American animated film, directed by Robert Zemeckis and starring Tom Hanks, is the first feature film made entirely with performance capture?",
+    "reponse": "The Polar Express",
+    "choix": [
+      "The Polar Express",
+      "Beowulf",
+      "Avatar",
+      "A Christmas Carol"
+    ],
+    "notesParChoix": {
+      "Beowulf": "Another performance-capture film by Robert Zemeckis, but released in 2007, after The Polar Express.",
+      "Avatar": "James Cameron film (2009) that pushed performance capture further, but came later.",
+      "A Christmas Carol": "Another Zemeckis performance-capture film, released in 2009, later still."
+    },
+    "explication": "Robert Zemeckis's The Polar Express (2004), with Tom Hanks in several roles, is recognized by Guinness World Records as the first film made entirely with performance capture: the actors' movements, faces included, are recorded and then transferred into computer-generated images.\n\nSource: https://fr.wikipedia.org/wiki/Le_P%C3%B4le_express",
+    "astuce": "The Polar Express is performance capture's locomotive: Beowulf and Scrooge follow as its cars."
+  },
+  {
+    "id": "a3bb4406-1be3-4bf5-a5e6-cfbab109cb9a",
+    "statut": "traduite",
+    "enonce": "Which American animated film, a cultural and musical phenomenon of 2025, won the Oscar for Best Animated Feature in 2026?",
+    "reponse": "KPop Demon Hunters",
+    "choix": [
+      "KPop Demon Hunters",
+      "Zootopia 2",
+      "Elio",
+      "The Bad Guys 2"
+    ],
+    "notesParChoix": {
+      "Zootopia 2": "Disney sequel released in 2025, a big commercial hit, but it did not win the 2026 Oscar.",
+      "Elio": "Pixar animated film released in 2025; it did not win the 2026 Oscar for Best Animated Feature.",
+      "The Bad Guys 2": "Animated sequel released in 2025; it did not win the 2026 Oscar."
+    },
+    "explication": "Produced by Sony Pictures Animation and streamed by Netflix, the film also won the Oscar for Best Original Song the same night, for “Golden.”\n\nSource: https://fr.wikipedia.org/wiki/KPop_Demon_Hunters",
+    "astuce": null
+  },
+  {
+    "id": "ec62579c-a806-4a17-bb78-f70f5927a1ec",
+    "statut": "traduite",
+    "enonce": "Which French animated film, directed by Sylvain Chomet, features a grandmother and her cyclist grandson?",
+    "reponse": "The Triplets of Belleville",
+    "choix": [
+      "The Triplets of Belleville",
+      "Kirikou and the Sorceress",
+      "Persepolis",
+      "My Life as a Zucchini"
+    ],
+    "notesParChoix": null,
+    "explication": "This almost dialogue-free film was nominated for two Oscars in 2004: Best Animated Feature, and Best Original Song for “Belleville Rendez-vous.”\n\nSource: https://fr.wikipedia.org/wiki/Les_Triplettes_de_Belleville",
+    "astuce": "A TRIPLET is also a three-seat bicycle: the right title for a film about a cyclist."
+  },
+  {
+    "id": "25a2b8dd-5ee3-4080-9e61-52e158192874",
+    "statut": "traduite",
+    "enonce": "Which William Friedkin horror film, released in 1973, features a young girl possessed by a demon?",
+    "reponse": "The Exorcist",
+    "choix": [
+      "The Exorcist",
+      "Rosemary's Baby",
+      "The Omen",
+      "The Amityville Horror"
+    ],
+    "notesParChoix": null,
+    "explication": "Possessed, little Regan spews green vomit and turns her head all the way around. When it came out in theaters, the film provoked such violent reactions — fainting, vomiting — that some theaters arranged for ambulances.\n\nSource: https://en.wikipedia.org/wiki/The_Exorcist_(film)",
+    "astuce": null
+  },
+  {
+    "id": "4615d093-9d42-4682-9695-42a721325a78",
+    "statut": "traduite",
+    "enonce": "Which horror film released in 1960 is famous for its shower murder scene?",
+    "reponse": "Psycho",
+    "choix": [
+      "Psycho",
+      "The Birds",
+      "Vertigo",
+      "Rear Window"
+    ],
+    "notesParChoix": {
+      "The Birds": "Hitchcock, 1963: birds attack the residents of Bodega Bay, a small town in California.",
+      "Vertigo": "Hitchcock, 1958: a detective with a fear of heights, played by James Stewart, opposite Kim Novak.",
+      "Rear Window": "Hitchcock, 1954: James Stewart, a photographer laid up with a leg in a cast, spies on his neighbors."
+    },
+    "explication": "Alfred Hitchcock's film kills off its star, Janet Leigh, three quarters of an hour in: to preserve the surprise — latecomers would have waited for her in vain — Hitchcock required theaters to admit no one after the screening had started, when audiences usually walked in mid-film. The rule added to the film's promotional success.\n\nSource: https://fr.wikipedia.org/wiki/Psychose_(film,_1960)",
+    "astuce": null
+  },
+  {
+    "id": "98e9b025-c58c-41d5-bb4d-7fc59889115c",
+    "statut": "traduite",
+    "enonce": "Which 1975 film, directed by Miloš Forman, won the five major Oscars (picture, director, actor, actress, screenplay)?",
+    "reponse": "One Flew Over the Cuckoo's Nest",
+    "choix": [
+      "One Flew Over the Cuckoo's Nest",
+      "The Godfather",
+      "Rocky",
+      "Network"
+    ],
+    "notesParChoix": {
+      "The Godfather": "Francis Ford Coppola film (1972): Best Picture, Actor and Screenplay, but neither Director nor Actress.",
+      "Rocky": "John G. Avildsen film (1976): Best Picture and Director, but neither Actor nor Actress.",
+      "Network": "Sidney Lumet film (1976): Actor, Actress and Screenplay, but neither Best Picture nor Director."
+    },
+    "explication": "This film, with Jack Nicholson in the lead role, was only the second in history to pull off this Oscars “grand slam,” a feat only three films in all have achieved to date.\n\nSource: https://fr.wikipedia.org/wiki/Vol_au-dessus_d%27un_nid_de_coucou_(film)",
+    "astuce": "Five golden eggs in the cuckoo's NEST: Forman's five major Oscars."
+  },
+  {
+    "id": "2bbab6d4-c555-45ed-8a15-b476509454fb",
+    "statut": "traduite",
+    "enonce": "Which 2008 film starring Robert Downey Jr. launched the Marvel Cinematic Universe (MCU)?",
+    "reponse": "Iron Man",
+    "choix": [
+      "Iron Man",
+      "Guardians of the Galaxy",
+      "Captain America: The First Avenger",
+      "Thor"
+    ],
+    "notesParChoix": {
+      "Guardians of the Galaxy": "Released in 2014, well after the MCU was launched.",
+      "Captain America: The First Avenger": "Released in 2011, three years after Iron Man.",
+      "Thor": "Also released in 2011; not the first MCU film."
+    },
+    "explication": "Released on April 30, 2008 in France (May 2 in the United States), Jon Favreau's Iron Man laid the first stone of the MCU, which now spans several dozen films. After the credits, Nick Fury is already telling Tony Stark he's part of “a bigger universe.”\n\nSource: https://fr.wikipedia.org/wiki/Iron_Man_(film,_2008)",
+    "astuce": null
+  },
+  {
+    "id": "8590ad86-dd3c-48b3-9965-77ee7d8a3e41",
+    "statut": "traduite",
+    "enonce": "Which Barry Jenkins film, about a gay Black boy growing up in Miami, received the Oscar for Best Picture in 2017, after La La Land was announced by mistake?",
+    "reponse": "Moonlight",
+    "choix": [
+      "Moonlight",
+      "Fences",
+      "Hidden Figures",
+      "Manchester by the Sea"
+    ],
+    "notesParChoix": {
+      "Fences": "Denzel Washington's film, nominated the same year; Viola Davis won the Oscar for Best Supporting Actress for it.",
+      "Hidden Figures": "Theodore Melfi's film about Black women mathematicians at NASA, nominated for Best Picture in 2017 but did not win.",
+      "Manchester by the Sea": "Kenneth Lonergan's film, nominated the same year; Casey Affleck won the Oscar for Best Actor for it."
+    },
+    "explication": "Adapted from In Moonlight Black Boys Look Blue, a play by Tarell Alvin McCraney, the film follows Chiron at three ages, played by three actors. The mistake came from an envelope: Warren Beatty and Faye Dunaway had been handed the one for Best Actress, Emma Stone for La La Land. Mahershala Ali became the first Muslim actor to win an Oscar for this film.\n\nSources: https://fr.wikipedia.org/wiki/Moonlight_(film,_2016) ; https://www.aljazeera.com/amp/features/2017/2/27/moonlight-wins-best-picture-oscar-after-onstage-gaffe",
+    "astuce": "MOONLIGHT: in the end, the moon outshone La La Land's “City of Stars.”"
+  },
+  {
+    "id": "9d96bffe-7f7e-452f-afcc-901e737e02cf",
+    "statut": "traduite",
+    "enonce": "Which Chen Kaige film, joint winner of the 1993 Palme d'Or with The Piano, remains to this day the only Chinese film to have won it?",
+    "reponse": "Farewell My Concubine",
+    "choix": [
+      "Farewell My Concubine",
+      "Raise the Red Lantern",
+      "Curse of the Golden Flower",
+      "Hero"
+    ],
+    "notesParChoix": {
+      "Raise the Red Lantern": "Chinese film by Zhang Yimou (1991), Oscar-nominated but without a Palme d'Or.",
+      "Curse of the Golden Flower": "Zhang Yimou film (2006), without a Palme d'Or.",
+      "Hero": "Zhang Yimou martial arts film (2002), without a Palme d'Or."
+    },
+    "explication": "A Hong Kong and Chinese co-production, the film follows two Peking opera actors from the 1920s to the Cultural Revolution. Other Chinese films have won prizes at Cannes, such as Zhang Yimou's To Live, Grand Jury Prize in 1994, but no other has won the Palme.\n\nSource: https://fr.wikipedia.org/wiki/Adieu_ma_concubine_(film)",
+    "astuce": null
+  },
+  {
+    "id": "5eb2b100-1de5-46f1-b10c-2ef3bf5173f8",
+    "statut": "traduite",
+    "enonce": "Which Jonathan Glazer film, about Auschwitz commandant Rudolf Höss and his family living right next to the camp, won the Oscar for Best International Feature Film in 2024?",
+    "reponse": "The Zone of Interest",
+    "choix": [
+      "The Zone of Interest",
+      "Anatomy of a Fall",
+      "Society of the Snow",
+      "Perfect Days"
+    ],
+    "notesParChoix": {
+      "Anatomy of a Fall": "French film by Justine Triet, 2023 Palme d'Or winner: absent from the international feature category, it won the Oscar for Best Original Screenplay in 2024.",
+      "Society of the Snow": "Spanish film by J. A. Bayona, nominated for Best International Feature Film in 2024; did not win.",
+      "Perfect Days": "German-Japanese film by Wim Wenders, nominated for Best International Feature Film in 2024; did not win."
+    },
+    "explication": "Jonathan Glazer's The Zone of Interest (2023), a chilling drama about the daily life of the Auschwitz commandant's family, won the Oscar for Best International Feature Film in 2024, a first for the United Kingdom in this category.\n\nSource: https://fr.wikipedia.org/wiki/La_Zone_d'intérêt",
+    "astuce": "The “zone of interest” is the area around Auschwitz where the Höss family lives."
+  },
+  {
+    "id": "0a9e12e3-e397-4d54-8566-a4987f76cf41",
+    "statut": "traduite",
+    "enonce": "Which Ryan Coogler film, released in 2025, set a new record at the 2026 Oscars with 16 nominations, beating the old record shared by All About Eve, Titanic and La La Land?",
+    "reponse": "Sinners",
+    "choix": [
+      "Sinners",
+      "One Battle After Another",
+      "Wicked: For Good",
+      "Avatar: Fire and Ash"
+    ],
+    "notesParChoix": {
+      "One Battle After Another": "Paul Thomas Anderson's film, 2026 Best Picture winner, but with fewer nominations than Sinners.",
+      "Wicked: For Good": "Sequel to the musical film Wicked, released in 2025, which received no Oscar nominations.",
+      "Avatar: Fire and Ash": "Third installment of the Avatar saga, released in 2025, not nominated in nearly as many categories."
+    },
+    "explication": "Ryan Coogler's Sinners (2025) earned 16 nominations at the 2026 Oscars, an all-time record beating the 14 nominations previously shared by All About Eve, Titanic and La La Land.\n\nSource: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": "SINNERS racked up 16 Oscar nominations: like committing 16 sins at once."
+  },
+  {
+    "id": "d2d6d051-2925-4efe-9fbf-619562563ca5",
+    "statut": "traduite",
+    "enonce": "Which 1982 Steven Spielberg film tells of the friendship between a young boy and an alien stranded on Earth?",
+    "reponse": "E.T. the Extra-Terrestrial",
+    "choix": [
+      "E.T. the Extra-Terrestrial",
+      "Close Encounters of the Third Kind",
+      "War of the Worlds",
+      "Super 8"
+    ],
+    "notesParChoix": null,
+    "explication": "The scene in which Elliott's bike flies across the Moon became the logo of Amblin Entertainment, the production company Spielberg co-founded.\n\nSource: https://fr.wikipedia.org/wiki/Amblin_Entertainment",
+    "astuce": "E.T. phone home: stranded on Earth, E.T. thinks only of getting back home."
+  },
+  {
+    "id": "1b69388f-3c71-4292-941e-379ea4b4cfdb",
+    "statut": "traduite",
+    "enonce": "Which 1993 Steven Spielberg film, adapted from Michael Crichton's novel, features an amusement park filled with dinosaurs brought back to life through genetic engineering?",
+    "reponse": "Jurassic Park",
+    "choix": [
+      "Jurassic Park",
+      "King Kong",
+      "Godzilla",
+      "War of the Worlds"
+    ],
+    "notesParChoix": null,
+    "explication": "The film pioneered digital effects combined with life-size animatronics: ILM's computer-generated images are used for wide shots, Stan Winston's animatronics for close-ups.\n\nSource: https://fr.wikipedia.org/wiki/Jurassic_Park_(film)",
+    "astuce": null
+  },
+  {
+    "id": "91bd01b8-6d3f-4e1f-babf-ac620cec08a7",
+    "statut": "traduite",
+    "enonce": "Which 2019 Sam Mendes war film appears to be shot in a single continuous take, save for one cut?",
+    "reponse": "1917",
+    "choix": [
+      "1917",
+      "Dunkirk",
+      "Black Hawk Down",
+      "Saving Private Ryan"
+    ],
+    "notesParChoix": {
+      "Dunkirk": "Christopher Nolan war film (2017), with editing split across several timelines.",
+      "Black Hawk Down": "Ridley Scott war film (2001), conventionally edited, not one continuous take.",
+      "Saving Private Ryan": "Spielberg war film (1998), famous for its opening scene but not a single continuous take."
+    },
+    "explication": "Sam Mendes's 1917 (2019), shot by Roger Deakins, strings together long takes joined invisibly: a single cut, when the hero loses consciousness, splits it into two apparent long continuous shots.\n\nSource: https://fr.wikipedia.org/wiki/1917_(film)",
+    "astuce": null
+  },
+  {
+    "id": "98b65b84-7118-473f-8e00-cfa6951dce18",
+    "statut": "traduite",
+    "enonce": "Which 1927 German science fiction film, directed by Fritz Lang, depicts a futuristic city divided between an elite living on the surface and exploited workers underground?",
+    "reponse": "Metropolis",
+    "choix": [
+      "Metropolis",
+      "Nosferatu",
+      "M",
+      "The Cabinet of Dr. Caligari"
+    ],
+    "notesParChoix": {
+      "Nosferatu": "Another German Expressionist film, by Murnau (1922), about a vampire, not a futuristic city.",
+      "M": "A thriller by Fritz Lang himself (1931), about a child murderer, not sci-fi.",
+      "The Cabinet of Dr. Caligari": "Expressionist film by Robert Wiene (1920), not by Fritz Lang."
+    },
+    "explication": "Fritz Lang's Metropolis (1927), made on a budget colossal for its time, became in 2001 the first film inscribed on UNESCO's Memory of the World International Register.\n\nSource: https://fr.wikipedia.org/wiki/Metropolis_(film,_1927)",
+    "astuce": "A METROPOLIS is a huge city: Fritz Lang's title already holds its giant city."
+  },
+  {
+    "id": "409a821f-6b18-4d9b-86c3-67b40e7dc379",
+    "statut": "traduite",
+    "enonce": "Which film by Iranian director Jafar Panahi won the Palme d'Or at the 2025 Cannes Film Festival?",
+    "reponse": "It Was Just an Accident",
+    "choix": [
+      "It Was Just an Accident",
+      "Sirāt",
+      "Sentimental Value",
+      "Sound of Falling"
+    ],
+    "notesParChoix": {
+      "Sirāt": "The film received the Jury Prize (shared) at Cannes 2025, not the Palme d'Or.",
+      "Sentimental Value": "Norwegian film by Joachim Trier, winner of the Grand Prix at Cannes 2025, not the Palme d'Or.",
+      "Sound of Falling": "The film received the Jury Prize (shared) at Cannes 2025, not the Palme d'Or."
+    },
+    "explication": "Jafar Panahi won the 2025 Palme d'Or for It Was Just an Accident, after years of being banned from making films and from leaving Iran. It all starts with a dog run over at night and a breakdown: a mechanic thinks he recognizes his former torturer by the squeak of a prosthetic leg.\n\nSource: https://fr.wikipedia.org/wiki/Jafar_Panahi",
+    "astuce": null
+  },
+  {
+    "id": "77949daa-831c-4865-93f3-d2c3d38d2e2e",
+    "statut": "traduite",
+    "enonce": "Which film holds, as of October 2026, the record for the biggest worldwide box-office hit (grosses not adjusted for inflation)?",
+    "reponse": "Avengers: Endgame",
+    "choix": [
+      "Avengers: Endgame",
+      "Avatar",
+      "Titanic",
+      "Avatar: The Way of Water"
+    ],
+    "notesParChoix": {
+      "Avatar": "Record holder from 2010 to 2019, then from 2021 to 2026: now second, by a narrow margin.",
+      "Titanic": "Record holder from 1998 to 2010, before being overtaken by Avatar, also by James Cameron.",
+      "Avatar: The Way of Water": "The Avatar sequel released in 2022, far behind the first two."
+    },
+    "explication": "Avengers: Endgame (2019) retook the lead in early October 2026 thanks to a theatrical re-release, with about $2.93 billion in worldwide grosses: a few million more than Avatar. The two films have been trading this record since 2019.\n\nSource: https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+    "astuce": null
+  },
+  {
+    "id": "7afe236e-d59c-4916-b49f-efd83a6aca7a",
+    "statut": "traduite",
+    "enonce": "Which 1922 German Expressionist film is an unauthorized adaptation of Bram Stoker's Dracula that landed its producers in court?",
+    "reponse": "Nosferatu",
+    "choix": [
+      "Nosferatu",
+      "The Cabinet of Dr. Caligari",
+      "Metropolis",
+      "M"
+    ],
+    "notesParChoix": {
+      "The Cabinet of Dr. Caligari": "Expressionist film by Robert Wiene (1920), about a hypnotist, not a vampire.",
+      "Metropolis": "Science fiction film by Fritz Lang (1927), not an adaptation of Dracula.",
+      "M": "Fritz Lang thriller (1931) about a child murderer."
+    },
+    "explication": "Having failed to obtain the rights to Bram Stoker's novel, F. W. Murnau's Nosferatu (1922) changed the characters' names; the author's widow nevertheless won a court order to destroy the prints, several of which survived.\n\nSource: https://fr.wikipedia.org/wiki/Nosferatu_le_vampire",
+    "astuce": null
+  },
+  {
+    "id": "1d7193d5-62c8-42cf-b880-2b5fb48c4b74",
+    "statut": "traduite",
+    "enonce": "Which 2001 French film, directed by Jean-Pierre Jeunet, tells the little adventures of a young Parisian waitress who decides to quietly improve the lives of the people around her?",
+    "reponse": "Amélie",
+    "choix": [
+      "Amélie",
+      "Delicatessen",
+      "The City of Lost Children",
+      "A Very Long Engagement"
+    ],
+    "notesParChoix": null,
+    "explication": "The story takes place in the Montmartre district of Paris, where Amélie works as a waitress at the Café des 2 Moulins; the chairs of this real café were regularly stolen after the film came out.\n\nSource: https://fr.wikipedia.org/wiki/Le_Fabuleux_Destin_d%27Am%C3%A9lie_Poulain",
+    "astuce": "AMÉLIE sounds like AMELIORATE, “to improve”: her name spells out her mission."
+  },
+  {
+    "id": "d3cbabe1-d007-43df-adaa-2f178e16dd39",
+    "statut": "traduite",
+    "enonce": "Which 2024 French film, adapted from Alexandre Dumas's novel and starring Pierre Niney, sold more than nine million tickets in France?",
+    "reponse": "The Count of Monte Cristo",
+    "choix": [
+      "The Count of Monte Cristo",
+      "The Three Musketeers: D'Artagnan",
+      "Cyrano de Bergerac",
+      "The Hunchback of Notre-Dame"
+    ],
+    "notesParChoix": {
+      "The Three Musketeers: D'Artagnan": "Another successful French literary adaptation (2023), starring François Civil, but it sold fewer tickets than Monte Cristo.",
+      "Cyrano de Bergerac": "A stage play, and not by Dumas.",
+      "The Hunchback of Notre-Dame": "A novel, but not by Dumas."
+    },
+    "explication": "It outdid the version starring Jean Marais (7.8 million tickets) and entered the top 20 most-watched French films in theaters.\n\nSource: https://fr.wikipedia.org/wiki/Le_Comte_de_Monte-Cristo_(film,_2024)",
+    "astuce": null
+  },
+  {
+    "id": "383fa8cb-a839-4fe3-a246-1a6534b0cc79",
+    "statut": "traduite",
+    "enonce": "Which French film, directed by Justine Triet and awarded the Palme d'Or in 2023, features a writer suspected of killing her husband?",
+    "reponse": "Anatomy of a Fall",
+    "choix": [
+      "Anatomy of a Fall",
+      "Sibyl",
+      "Age of Panic",
+      "In Bed with Victoria"
+    ],
+    "notesParChoix": {
+      "Sibyl": "Justine Triet's previous film (2019), selected at Cannes but won no prize.",
+      "Age of Panic": "Justine Triet's first feature (2013), released well before her Cannes recognition.",
+      "In Bed with Victoria": "Another Justine Triet film (2016), starring Virginie Efira, won no prize at Cannes."
+    },
+    "explication": "Anatomy of a Fall, carried by Sandra Hüller, won the 2023 Palme d'Or and then the Oscar for Best Original Screenplay in 2024.\n\nSource: https://fr.wikipedia.org/wiki/Anatomie_d'une_chute",
+    "astuce": "The FALL is the husband's, found dead below the chalet: the trial dissects its anatomy."
+  },
+  {
+    "id": "5803e91d-76a2-400e-a277-20751c397c17",
+    "statut": "traduite",
+    "enonce": "Which French film, shot under the German Occupation and released in 1945, directed by Marcel Carné from a screenplay by Jacques Prévert, is often cited as a high point of French cinema?",
+    "reponse": "Children of Paradise",
+    "choix": [
+      "Children of Paradise",
+      "Daybreak",
+      "Port of Shadows",
+      "The Rules of the Game"
+    ],
+    "notesParChoix": {
+      "Daybreak": "Another Marcel Carné film (1939), starring Jean Gabin, from before the war.",
+      "Port of Shadows": "Carné film from 1938, also starring Jean Gabin.",
+      "The Rules of the Game": "Jean Renoir film (1939), not by Marcel Carné."
+    },
+    "explication": "Children of Paradise (1945), shot in difficult conditions under the Occupation, is often called the ultimate masterpiece of French cinema; François Truffaut, long harsh toward Carné, told him in 1984 that he would give all twenty-three of his films to have made that one. The “paradise” of the title is the gallery, the cheapest seats in the theater.\n\nSource: https://fr.wikipedia.org/wiki/Les_Enfants_du_paradis",
+    "astuce": "After the hell of the Occupation, paradise: Children of Paradise came out in 1945."
+  },
+  {
+    "id": "2c8d9bf0-8b29-45a7-bb3a-23617c6ac3be",
+    "statut": "traduite",
+    "enonce": "Which 1927 American silent film won the first Oscar for Best Picture, in 1929?",
+    "reponse": "Wings",
+    "choix": [
+      "Wings",
+      "The Jazz Singer",
+      "City Lights",
+      "Metropolis"
+    ],
+    "notesParChoix": {
+      "The Jazz Singer": "A 1927 film partly spoken and sung: at the first ceremony, it earned Warner Bros. an honorary Oscar as a pioneer of sound, not Best Picture.",
+      "City Lights": "Charlie Chaplin film released in 1931, too late for the first ceremony, which honored films from 1927–1928.",
+      "Metropolis": "A 1927 silent film, but German, directed by Fritz Lang: absent from the first ceremony's list of winners."
+    },
+    "explication": "This film about World War I pilots won the first Oscar for Best Picture, presented on May 16, 1929 at a ceremony that was still largely low-key compared with the media event it would become. Sunrise received a separate award, for Best Unique and Artistic Production, given out that year only.\n\nSource: https://fr.wikipedia.org/wiki/Les_Ailes_(film,_1927)",
+    "astuce": "Wings, a film about aviators, took off first: the very first Oscar for Best Picture."
+  },
+  {
+    "id": "94852123-1e38-4278-b020-9c0b4107718f",
+    "statut": "traduite",
+    "enonce": "Which French silent film, released in 1902, is famous for its image of a rocket lodged in the eye of the Moon?",
+    "reponse": "A Trip to the Moon",
+    "choix": [
+      "A Trip to the Moon",
+      "The Arrival of a Train at La Ciotat",
+      "Workers Leaving the Lumière Factory",
+      "The Man with the Rubber Head"
+    ],
+    "notesParChoix": {
+      "The Arrival of a Train at La Ciotat": "A view shot by Louis Lumière in the summer of 1895: a train pulling into a station, with no tricks and no rocket.",
+      "Workers Leaving the Lumière Factory": "Louis Lumière film released in 1895: the factory staff leaving work.",
+      "The Man with the Rubber Head": "Another Méliès trick film, released in 1901: a head inflated with bellows until it explodes."
+    },
+    "explication": "Considered one of the very first science fiction films in history, this short by Méliès, a pioneer of special effects and camera tricks, had a strong influence on the visual imagination of the budding fantasy cinema.\n\nSource: https://fr.wikipedia.org/wiki/Le_Voyage_dans_la_Lune",
+    "astuce": null
+  },
+  {
+    "id": "36214351-71ec-4a15-be03-f800ec964d6a",
+    "statut": "traduite",
+    "enonce": "Which Damien Chazelle musical, released in 2016 and starring Ryan Gosling, pays tribute to classic Hollywood musicals?",
+    "reponse": "La La Land",
+    "choix": [
+      "La La Land",
+      "Whiplash",
+      "Molly's Game",
+      "Babylon"
+    ],
+    "notesParChoix": {
+      "Whiplash": "Damien Chazelle film released in 2014: a young jazz drummer up against a tyrannical teacher. A drama, not a musical.",
+      "Molly's Game": "Aaron Sorkin film (2017) starring Jessica Chastain, about a woman who ran high-stakes poker games.",
+      "Babylon": "Damien Chazelle film released in 2022, starring Brad Pitt and Margot Robbie, about Hollywood during the shift from silent films to talkies."
+    },
+    "explication": "The film was at the center of one of the most memorable blunders in Oscars history in 2017, briefly announced by mistake as Best Picture before the error was corrected live in favor of Moonlight. Its title is American slang for Los Angeles and for the land of dreamers cut off from reality.\n\nSource: https://fr.wikipedia.org/wiki/La_La_Land",
+    "astuce": "La La Land: LA as in Los Angeles, and “la la la” as in a song — Hollywood as a musical."
+  },
+  {
+    "id": "c3e5cd03-3bbb-470c-9043-5000a94af4fd",
+    "statut": "traduite",
+    "enonce": "Which 2024 Jacques Audiard musical earned a collective Best Actress award for its four lead actresses at the Cannes Film Festival?",
+    "reponse": "Emilia Pérez",
+    "choix": [
+      "Emilia Pérez",
+      "Anatomy of a Fall",
+      "The Second Act",
+      "A Family"
+    ],
+    "notesParChoix": {
+      "Anatomy of a Fall": "French film by Justine Triet, Palme d'Or winner the year before, in 2023.",
+      "The Second Act": "French film by Quentin Dupieux, opening film of Cannes 2024, with no collective acting award.",
+      "A Family": "Documentary by Christine Angot released in 2024, shown at the Berlinale, not at Cannes."
+    },
+    "explication": "The award was shared by Zoe Saldaña, Karla Sofía Gascón, Selena Gomez and Adriana Paz, and the film also took home the Jury Prize.\n\nSource: https://fr.wikipedia.org/wiki/Emilia_Pérez",
+    "astuce": null
+  },
+  {
+    "id": "1aa72504-7fd0-4e53-8ee7-47748e84f952",
+    "statut": "traduite",
+    "enonce": "Which French musical by Jacques Demy, starring Catherine Deneuve, sung from start to finish and crowned with the Grand Prix at the 1964 Cannes Film Festival, is set against the backdrop of the Algerian War?",
+    "reponse": "The Umbrellas of Cherbourg",
+    "choix": [
+      "The Umbrellas of Cherbourg",
+      "The Young Girls of Rochefort",
+      "Donkey Skin",
+      "A Room in Town"
+    ],
+    "notesParChoix": {
+      "The Young Girls of Rochefort": "Another Jacques Demy musical (1967), without a Palme d'Or.",
+      "Donkey Skin": "Jacques Demy film from 1970, starring Catherine Deneuve, a fairy tale not sung all the way through.",
+      "A Room in Town": "Also sung from start to finish, but released in 1982: a drama set against strikes in Nantes in 1955, without Catherine Deneuve, who had turned down the role."
+    },
+    "explication": "Jacques Demy's The Umbrellas of Cherbourg (1964), in which every line of dialogue is sung to music by Michel Legrand, won the Grand Prix at the 1964 Cannes Film Festival: from 1964 to 1974, the festival's top award bore that name instead of the Palme d'Or.\n\nSource: https://fr.wikipedia.org/wiki/Les_Parapluies_de_Cherbourg",
+    "astuce": "Under The Umbrellas of Cherbourg, it rains songs: everything is sung."
+  }
+]

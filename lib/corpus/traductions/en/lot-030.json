@@ -1,0 +1,813 @@
+[
+  {
+    "id": "6044f7b1-2aef-4bd1-92f8-415d8ed5d940",
+    "statut": "traduite",
+    "enonce": "What is the capital of Monaco?",
+    "reponse": "Monaco",
+    "choix": [
+      "Monaco",
+      "Fontvieille",
+      "La Condamine",
+      "Monte Carlo"
+    ],
+    "notesParChoix": null,
+    "explication": "Monaco is the capital of Monaco (Europe).\n\nSource: https://www.wikidata.org/wiki/Q235",
+    "astuce": "Monaco is a city-state: the city is the country, there's nothing else to name."
+  },
+  {
+    "id": "790dcb58-6774-48c3-aeea-06a3be9902d3",
+    "statut": "traduite",
+    "enonce": "What is the capital of Singapore?",
+    "reponse": "Singapore",
+    "choix": [
+      "Singapore",
+      "Batam",
+      "Johor Bahru",
+      "Kuala Lumpur"
+    ],
+    "notesParChoix": null,
+    "explication": "Singapore is the capital of Singapore (Asia).\n\nSource: https://www.wikidata.org/wiki/Q334",
+    "astuce": "Singapore is a city-state: the whole island is the country, there's no other city to name."
+  },
+  {
+    "id": "36f847da-cb03-4dc1-9769-3e60dc75a0c5",
+    "statut": "traduite",
+    "enonce": "What is the capital of Albania?",
+    "reponse": "Tirana",
+    "choix": [
+      "Tirana",
+      "Durrës",
+      "Shkodër",
+      "Vlorë"
+    ],
+    "notesParChoix": null,
+    "explication": "Tirana is the capital of Albania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q222",
+    "astuce": "Tirana, capital of the land of eagles: Shqipëria, Albania, and its double-headed eagle."
+  },
+  {
+    "id": "6dbca250-f7f4-4e23-b72c-89560a0144c4",
+    "statut": "traduite",
+    "enonce": "What is the capital of Germany?",
+    "reponse": "Berlin",
+    "choix": [
+      "Berlin",
+      "Munich",
+      "Frankfurt",
+      "Hamburg"
+    ],
+    "notesParChoix": {
+      "Munich": "Capital of Bavaria, the country's third-largest city after Berlin and Hamburg.",
+      "Frankfurt": "Seat of the European Central Bank; in 1949, Bonn was chosen over it as capital of West Germany.",
+      "Hamburg": "Germany's second-largest city and its leading port, but not its capital."
+    },
+    "explication": "Capital of reunified Germany since October 3, 1990 — the Bundestag and the Chancellery did not return until 1999 —, the city was long divided by the Wall between East and West sectors. Its bear, the city's emblem, did not give it its name: “Berlin” is thought to come from a Slavic word for a marsh.\n\nSource: https://fr.wikipedia.org/wiki/Berlin",
+    "astuce": null
+  },
+  {
+    "id": "149f856a-5d40-461a-a73c-3f74e45c38bf",
+    "statut": "traduite",
+    "enonce": "What is the capital of Australia?",
+    "reponse": "Canberra",
+    "choix": [
+      "Canberra",
+      "Sydney",
+      "Melbourne",
+      "Perth"
+    ],
+    "notesParChoix": {
+      "Sydney": "Capital of the state of New South Wales; its rivalry with Melbourne gave rise to Canberra.",
+      "Melbourne": "Capital of the state of Victoria; it hosted the federal Parliament from 1901 to 1927, while Canberra was being built.",
+      "Perth": "Capital of the state of Western Australia."
+    },
+    "explication": "Canberra was built from scratch in the early 20th century as a political compromise between Sydney and Melbourne, which were both vying for the status of capital.\n\nSource: https://fr.wikipedia.org/wiki/Canberra",
+    "astuce": null
+  },
+  {
+    "id": "32ecfcaf-121e-405e-9dff-03d073292da0",
+    "statut": "traduite",
+    "enonce": "What is the capital of Spain?",
+    "reponse": "Madrid",
+    "choix": [
+      "Madrid",
+      "Barcelona",
+      "Seville",
+      "Valencia"
+    ],
+    "notesParChoix": null,
+    "explication": "Located in the very center of the Iberian Peninsula, it is one of the highest European capitals, at more than 650 meters above sea level. On its Puerta del Sol, a plaque marks kilometer zero of the Spanish roads.\n\nSource: https://fr.wikipedia.org/wiki/Madrid",
+    "astuce": null
+  },
+  {
+    "id": "ad5c9180-034d-463c-9665-6ffb759adcf0",
+    "statut": "traduite",
+    "enonce": "What is the capital of India?",
+    "reponse": "New Delhi",
+    "choix": [
+      "New Delhi",
+      "Bengaluru",
+      "Mumbai",
+      "Kolkata"
+    ],
+    "notesParChoix": null,
+    "explication": "New Delhi is the capital of India (Asia).\n\nSource: https://www.wikidata.org/wiki/Q668",
+    "astuce": "New Delhi is the district the British built inside Delhi: India's capital is the new city."
+  },
+  {
+    "id": "d3dce00b-66ef-457b-9af4-2fa2aa4530f8",
+    "statut": "traduite",
+    "enonce": "What is the capital of Italy?",
+    "reponse": "Rome",
+    "choix": [
+      "Rome",
+      "Milan",
+      "Naples",
+      "Turin"
+    ],
+    "notesParChoix": null,
+    "explication": "Rome is the capital of Italy (Europe).\n\nSource: https://www.wikidata.org/wiki/Q38",
+    "astuce": "Rome: Italy, whose capital contains another country, the Vatican."
+  },
+  {
+    "id": "518f5f79-94f6-41bd-b8a8-d646b5356619",
+    "statut": "traduite",
+    "enonce": "What is the capital of Ukraine?",
+    "reponse": "Kyiv",
+    "choix": [
+      "Kyiv",
+      "Kharkiv",
+      "Lviv",
+      "Odesa"
+    ],
+    "notesParChoix": null,
+    "explication": "Kyiv is the capital of Ukraine (Europe).\n\nSource: https://www.wikidata.org/wiki/Q212",
+    "astuce": "Kyiv, on the Dnieper: Kievan Rus', the shared cradle claimed by both Ukraine and Russia."
+  },
+  {
+    "id": "a9499354-759b-4738-8a3a-b0e3df0b67bf",
+    "statut": "traduite",
+    "enonce": "What is the capital of Egypt?",
+    "reponse": "Cairo",
+    "choix": [
+      "Cairo",
+      "Alexandria",
+      "Giza",
+      "Luxor"
+    ],
+    "notesParChoix": null,
+    "explication": "Cairo is the capital of Egypt (Africa).\n\nSource: https://www.wikidata.org/wiki/Q79",
+    "astuce": "Cairo, al-Qāhira, “the Victorious”: Africa's largest city, set on the Nile. Egypt."
+  },
+  {
+    "id": "1ca3ce51-0db8-4f39-8588-8b1855d75467",
+    "statut": "traduite",
+    "enonce": "What is the capital of Belgium?",
+    "reponse": "Brussels",
+    "choix": [
+      "Brussels",
+      "Antwerp",
+      "Ghent",
+      "Liège"
+    ],
+    "notesParChoix": null,
+    "explication": "Brussels is the capital of Belgium (Europe).\n\nSource: https://www.wikidata.org/wiki/Q31",
+    "astuce": "Brussels: the capital of Belgium, and the seat of the European institutions as well."
+  },
+  {
+    "id": "c9c97c67-fbaf-4ba2-a854-4bcb41e0f67b",
+    "statut": "traduite",
+    "enonce": "What is the capital of Finland?",
+    "reponse": "Helsinki",
+    "choix": [
+      "Helsinki",
+      "Espoo",
+      "Tampere",
+      "Turku"
+    ],
+    "notesParChoix": null,
+    "explication": "Helsinki is the capital of Finland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q33",
+    "astuce": "Helsinki faces Tallinn, eighty kilometers to the south: Finland."
+  },
+  {
+    "id": "4758f183-26d9-4107-9c81-b52f621ee814",
+    "statut": "traduite",
+    "enonce": "What is the capital of France?",
+    "reponse": "Paris",
+    "choix": [
+      "Paris",
+      "Brussels",
+      "Lyon",
+      "Marseille"
+    ],
+    "notesParChoix": null,
+    "explication": "Paris is the capital of France (Europe).\n\nSource: https://www.wikidata.org/wiki/Q142",
+    "astuce": "Paris, from the Parisii, the Gaulish tribe that settled on the Île de la Cité."
+  },
+  {
+    "id": "ec828bec-6be1-43f9-a455-59ccf43b83c0",
+    "statut": "traduite",
+    "enonce": "What is the capital of Greece?",
+    "reponse": "Athens",
+    "choix": [
+      "Athens",
+      "Heraklion",
+      "Patras",
+      "Thessaloniki"
+    ],
+    "notesParChoix": null,
+    "explication": "Athens is the capital of Greece (Europe).\n\nSource: https://www.wikidata.org/wiki/Q41",
+    "astuce": "Athens is named for Athena, who won the city from Poseidon with the gift of the olive tree: Greece."
+  },
+  {
+    "id": "42f953dc-4621-44e6-9ed6-508a7cac6fad",
+    "statut": "traduite",
+    "enonce": "What is the capital of Norway?",
+    "reponse": "Oslo",
+    "choix": [
+      "Oslo",
+      "Bergen",
+      "Stavanger",
+      "Trondheim"
+    ],
+    "notesParChoix": null,
+    "explication": "Oslo is the capital of Norway (Europe).\n\nSource: https://www.wikidata.org/wiki/Q20",
+    "astuce": "Oslo was called Christiania for three centuries before taking back its own name in 1925: Norway."
+  },
+  {
+    "id": "5973f7e5-d99a-4093-9c2f-862a082a833d",
+    "statut": "traduite",
+    "enonce": "What is the capital of Poland?",
+    "reponse": "Warsaw",
+    "choix": [
+      "Warsaw",
+      "Kraków",
+      "Gdańsk",
+      "Wrocław"
+    ],
+    "notesParChoix": null,
+    "explication": "Warsaw is the capital of Poland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q36",
+    "astuce": "Warsaw, over 80% razed in 1944, was rebuilt as it was from 18th-century paintings. Poland."
+  },
+  {
+    "id": "e4405d42-44ce-41b6-962d-81dd5dbb90c9",
+    "statut": "traduite",
+    "enonce": "What is the capital of Russia?",
+    "reponse": "Moscow",
+    "choix": [
+      "Moscow",
+      "Yekaterinburg",
+      "Novosibirsk",
+      "Saint Petersburg"
+    ],
+    "notesParChoix": null,
+    "explication": "Moscow is the capital of Russia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q159",
+    "astuce": "Moscow, on the Moskva, the river that gives the city its name: Russia."
+  },
+  {
+    "id": "0e1ab68b-4787-4f60-9731-07355d4d7840",
+    "statut": "traduite",
+    "enonce": "What is the capital of Switzerland?",
+    "reponse": "Bern",
+    "choix": [
+      "Bern",
+      "Basel",
+      "Geneva",
+      "Zurich"
+    ],
+    "notesParChoix": null,
+    "explication": "Bern is the capital of Switzerland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q39",
+    "astuce": "Not Zurich, not Geneva: Bern, the bear city (Bär), chosen because it dominated no one."
+  },
+  {
+    "id": "6671b102-5179-4937-b343-0d4821c11e39",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'explication range le pays en « (Europe) », alors qu'Ankara est en Anatolie, donc en Asie, comme 97 % de la Turquie.",
+    "enonce": "What is the capital of Turkey?",
+    "reponse": "Ankara",
+    "choix": [
+      "Ankara",
+      "Antalya",
+      "Istanbul",
+      "Izmir"
+    ],
+    "notesParChoix": null,
+    "explication": "Ankara is the capital of Turkey (Europe).\n\nSource: https://www.wikidata.org/wiki/Q43",
+    "astuce": "Atatürk moved the capital from Istanbul to Ankara, in Anatolia: Turkish, no longer Ottoman."
+  },
+  {
+    "id": "2967eab7-6787-4185-9315-398348820771",
+    "statut": "traduite",
+    "enonce": "What is the capital of the People's Republic of China?",
+    "reponse": "Beijing",
+    "choix": [
+      "Beijing",
+      "Guangzhou",
+      "Hong Kong",
+      "Shanghai"
+    ],
+    "notesParChoix": null,
+    "explication": "Beijing is the capital of the People's Republic of China (Asia).\n\nSource: https://www.wikidata.org/wiki/Q148",
+    "astuce": "Beijing, “the northern capital,” as opposed to Nanjing, “the southern capital.”"
+  },
+  {
+    "id": "49d074bd-9928-42e0-8d1b-0d9223422085",
+    "statut": "traduite",
+    "enonce": "What is the capital of the United States?",
+    "reponse": "Washington",
+    "choix": [
+      "Washington",
+      "Chicago",
+      "Los Angeles",
+      "New York"
+    ],
+    "notesParChoix": null,
+    "explication": "Washington is the capital of the United States (North America).\n\nSource: https://www.wikidata.org/wiki/Q30",
+    "astuce": "Washington is in no state: D.C. was carved out between Maryland and Virginia to belong to no one."
+  },
+  {
+    "id": "ede348cb-28eb-476d-8cfd-f3100cb9718f",
+    "statut": "traduite",
+    "enonce": "What is the capital of Brazil?",
+    "reponse": "Brasília",
+    "choix": [
+      "Brasília",
+      "Rio de Janeiro",
+      "Salvador",
+      "São Paulo"
+    ],
+    "notesParChoix": null,
+    "explication": "Brasília is the capital of Brazil (South America).\n\nSource: https://www.wikidata.org/wiki/Q155",
+    "astuce": "Brasília, built from nothing in four years, inland, so the coast would stop holding it all: Brazil."
+  },
+  {
+    "id": "d47b2752-4010-48af-9dd7-41fc943c4da1",
+    "statut": "traduite",
+    "enonce": "What is the capital of Canada?",
+    "reponse": "Ottawa",
+    "choix": [
+      "Ottawa",
+      "Toronto",
+      "Montreal",
+      "Vancouver"
+    ],
+    "notesParChoix": null,
+    "explication": "Chosen in 1857 by Queen Victoria, on the advice of colonial leaders, notably for its position on the boundary between English-speaking Upper Canada and French-speaking Lower Canada, far from the American border.\n\nSource: https://fr.wikipedia.org/wiki/Ottawa",
+    "astuce": null
+  },
+  {
+    "id": "56563b25-bbc7-4fe1-90ce-fc0caa7d4ece",
+    "statut": "traduite",
+    "enonce": "What is the capital of Chile?",
+    "reponse": "Santiago",
+    "choix": [
+      "Santiago",
+      "Antofagasta",
+      "Concepción",
+      "Valparaíso"
+    ],
+    "notesParChoix": null,
+    "explication": "Santiago is the capital of Chile (South America).\n\nSource: https://www.wikidata.org/wiki/Q298",
+    "astuce": "Santiago, at the foot of the Andes: Chile, that long ribbon between the cordillera and the Pacific."
+  },
+  {
+    "id": "76c2bfb4-7f14-47a6-ac7c-3c600e4afcd5",
+    "statut": "traduite",
+    "enonce": "What is the capital of Japan?",
+    "reponse": "Tokyo",
+    "choix": [
+      "Tokyo",
+      "Kyoto",
+      "Osaka",
+      "Yokohama"
+    ],
+    "notesParChoix": null,
+    "explication": "Kyoto, often mistaken for it, was the imperial capital until 1868: that year, Emperor Meiji chose Edo as his residence, and the city took the name Tokyo.\n\nSource: https://fr.wikipedia.org/wiki/Tokyo",
+    "astuce": "Tokyo means “eastern capital”: the capital is right there in its name."
+  },
+  {
+    "id": "dbacd6bf-6720-4514-a858-b46881bf30e3",
+    "statut": "traduite",
+    "enonce": "What is the capital of Mexico?",
+    "reponse": "Mexico City",
+    "choix": [
+      "Mexico City",
+      "Guadalajara",
+      "Monterrey",
+      "Puebla"
+    ],
+    "notesParChoix": null,
+    "explication": "Mexico City is the capital of Mexico (North America).\n\nSource: https://www.wikidata.org/wiki/Q96",
+    "astuce": "Mexico City stands on the drained lake of Tenochtitlan: the Aztec capital became Mexico's."
+  },
+  {
+    "id": "d5cb8240-997f-432c-8177-76feb2a140e9",
+    "statut": "traduite",
+    "enonce": "What is the capital of the United Kingdom?",
+    "reponse": "London",
+    "choix": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Edinburgh"
+    ],
+    "notesParChoix": null,
+    "explication": "London is the capital of the United Kingdom (Europe).\n\nSource: https://www.wikidata.org/wiki/Q145",
+    "astuce": "The UK's capital, not just England's: Edinburgh, Cardiff and Belfast have their own assemblies."
+  },
+  {
+    "id": "844d743c-4371-412c-9252-8ac167e8a7ee",
+    "statut": "traduite",
+    "enonce": "What is the capital of the Vatican?",
+    "reponse": "Vatican City",
+    "choix": [
+      "Vatican City",
+      "Assisi",
+      "Florence",
+      "Rome"
+    ],
+    "notesParChoix": null,
+    "explication": "Vatican City is the capital of Vatican City (Europe).\n\nSource: https://www.wikidata.org/wiki/Q237",
+    "astuce": "Vatican City is a city-state: the city is the country, there's nothing else to name."
+  },
+  {
+    "id": "6c50943d-b440-49bb-8949-49ab136af3a3",
+    "statut": "traduite",
+    "enonce": "What is the world's second-largest island, shared between two countries, at about 775,000 km²?",
+    "reponse": "New Guinea",
+    "choix": [
+      "New Guinea",
+      "Borneo",
+      "Madagascar",
+      "Sumatra"
+    ],
+    "notesParChoix": {
+      "Borneo": "The world's 3rd-largest island (~743,000 km²), shared among three countries.",
+      "Madagascar": "The world's 4th-largest island (~587,000 km²), off the coast of Africa.",
+      "Sumatra": "The world's 6th-largest island (~473,000 km²), entirely Indonesian."
+    },
+    "explication": "Only Greenland is larger. The western half of the island forms Indonesian provinces, while the eastern half has made up most of the independent state of Papua New Guinea since 1975.\n\nSource: https://fr.wikipedia.org/wiki/Nouvelle-Guin%C3%A9e",
+    "astuce": null
+  },
+  {
+    "id": "dbb50c0d-fde8-4384-ae4c-344e580750e9",
+    "statut": "traduite",
+    "enonce": "What is the currency of India?",
+    "reponse": "rupee",
+    "choix": [
+      "rupee",
+      "afghani",
+      "diram",
+      "renminbi"
+    ],
+    "notesParChoix": null,
+    "explication": "The currency of India is the Indian rupee.\n\nSource: https://www.wikidata.org/wiki/Q668",
+    "astuce": "India has the rupee, like Pakistan, Nepal and Sri Lanka: it's the currency of the subcontinent."
+  },
+  {
+    "id": "4ae42266-bd14-4b27-9239-fef13359e33b",
+    "statut": "traduite",
+    "enonce": "What is the currency of Turkey?",
+    "reponse": "lira",
+    "choix": [
+      "lira",
+      "dinar",
+      "dram",
+      "lari"
+    ],
+    "notesParChoix": null,
+    "explication": "The currency of Turkey is the Turkish lira.\n\nSource: https://www.wikidata.org/wiki/Q43",
+    "astuce": "Turkey has the lira — as Italy once did — and not the euro or the dinar."
+  },
+  {
+    "id": "e0e94f70-d5bb-4ac1-8eac-f7ee1940f8cb",
+    "statut": "traduite",
+    "enonce": "What is the currency of the United Kingdom?",
+    "reponse": "pound",
+    "choix": [
+      "pound",
+      "dollar",
+      "euro",
+      "ruble"
+    ],
+    "notesParChoix": null,
+    "explication": "The currency of the United Kingdom is the pound sterling.\n\nSource: https://www.wikidata.org/wiki/Q145",
+    "astuce": "The UK kept the pound sterling and turned down the euro, long before leaving the Union."
+  },
+  {
+    "id": "8850c6cc-2f85-4fc7-9cc9-0a550567e8b1",
+    "statut": "traduite",
+    "enonce": "What is the world's largest peninsula, with an area of about 3.1 million km²?",
+    "reponse": "The Arabian Peninsula",
+    "choix": [
+      "The Arabian Peninsula",
+      "The Indochinese Peninsula",
+      "The Iberian Peninsula",
+      "The Kamchatka Peninsula"
+    ],
+    "notesParChoix": {
+      "The Indochinese Peninsula": "A large peninsula in Southeast Asia, but much smaller.",
+      "The Iberian Peninsula": "A peninsula in southwestern Europe (Spain, Portugal), much smaller.",
+      "The Kamchatka Peninsula": "A volcanic peninsula in the Russian Far East, much smaller."
+    },
+    "explication": "The Arabian Peninsula comprises Saudi Arabia, Yemen, Oman, the United Arab Emirates, Qatar, Kuwait and Bahrain. It is bordered by the Red Sea, the Persian Gulf and the Arabian Sea.\n\nSource: https://fr.wikipedia.org/wiki/P%C3%A9ninsule_arabique",
+    "astuce": null
+  },
+  {
+    "id": "dcbbe0a8-15cf-40f3-8577-49b208c66dbf",
+    "statut": "traduite",
+    "enonce": "What is the largest island in the Mediterranean Sea, at about 25,700 km², belonging to Italy and dominated by the active volcano Mount Etna?",
+    "reponse": "Sicily",
+    "choix": [
+      "Sicily",
+      "Sardinia",
+      "Cyprus",
+      "Crete"
+    ],
+    "notesParChoix": {
+      "Sardinia": "The 2nd-largest island in the Mediterranean (~24,000 km²), also Italian.",
+      "Cyprus": "The 3rd-largest island in the Mediterranean, an independent island nation.",
+      "Crete": "Greece's largest island, but smaller than Sicily."
+    },
+    "explication": "Separated from the Italian peninsula by the Strait of Messina, Sicily has been an autonomous region with special status within the Italian Republic since 1946.\n\nSource: https://fr.wikipedia.org/wiki/Sicile",
+    "astuce": null
+  },
+  {
+    "id": "aa31f30e-6fdb-4b9d-b10b-90fe0278f0de",
+    "statut": "traduite",
+    "enonce": "What is the most populous city in South America?",
+    "reponse": "São Paulo",
+    "choix": [
+      "São Paulo",
+      "Buenos Aires",
+      "Rio de Janeiro",
+      "Bogotá"
+    ],
+    "notesParChoix": {
+      "Buenos Aires": "Capital of Argentina: about 3 million inhabitants in the city, 16 million in the metro area — fewer than São Paulo either way.",
+      "Rio de Janeiro": "Brazil's second-largest city: 6.2 million inhabitants in the 2022 census, versus 11.45 million for São Paulo.",
+      "Bogotá": "Capital of Colombia: just over 10 million inhabitants including its metro area, half as many as São Paulo."
+    },
+    "explication": "This Brazilian megacity, the country's economic engine, has nearly 12 million inhabitants within city limits and more than 21 million in its metropolitan area.\n\nSource: https://fr.wikipedia.org/wiki/S%C3%A3o_Paulo",
+    "astuce": "Rio gets the postcard, São Paulo the anthill."
+  },
+  {
+    "id": "e738beb6-bd2f-4770-8079-24ebd749dc2e",
+    "statut": "traduite",
+    "enonce": "What is Australia's most populous city, metropolitan area included, even though it is not the national capital?",
+    "reponse": "Sydney",
+    "choix": [
+      "Sydney",
+      "Melbourne",
+      "Brisbane",
+      "Perth"
+    ],
+    "notesParChoix": {
+      "Melbourne": "The country's second-largest metro area; it only overtakes Sydney in a statistical boundary that attaches neighboring Melton to it.",
+      "Brisbane": "Capital of Queensland, the country's third-largest metro area.",
+      "Perth": "Capital of Western Australia, the country's fourth-largest metro area."
+    },
+    "explication": "Metropolitan area included (“Greater Sydney”), Sydney remains the country's most populous city; Melbourne only pulls ahead in an Australian Bureau of Statistics boundary that attaches neighboring Melton to it. Melbourne's historic rival for the title of capital, Sydney ultimately had to leave that honor to Canberra, chosen as a compromise between the two cities.\n\nSource: https://en.wikipedia.org/wiki/List_of_cities_in_Australia_by_population",
+    "astuce": null
+  },
+  {
+    "id": "ccc53fda-a1bd-4ae0-9d24-894d3e5e0529",
+    "statut": "traduite",
+    "enonce": "What is Turkey's most populous city, straddling Europe and Asia?",
+    "reponse": "Istanbul",
+    "choix": [
+      "Istanbul",
+      "Ankara",
+      "Izmir",
+      "Antalya"
+    ],
+    "notesParChoix": null,
+    "explication": "Although it is the country's most populous and historically best-known city, it is not the capital of Turkey, which has been Ankara since 1923.\n\nSource: https://fr.wikipedia.org/wiki/Istanbul",
+    "astuce": "To Greeks, Istanbul is still Polis, simply “the City”: THE city of Turkey."
+  },
+  {
+    "id": "c66fcafd-7684-4d41-b74b-53b8edd4d201",
+    "statut": "traduite",
+    "enonce": "Which Russian exclave on the Baltic Sea, wedged between Poland and Lithuania, is separated from the rest of Russian territory by several hundred kilometers?",
+    "reponse": "Kaliningrad Oblast",
+    "choix": [
+      "Kaliningrad Oblast",
+      "Crimea",
+      "Belgorod Oblast",
+      "Republic of Karelia"
+    ],
+    "notesParChoix": {
+      "Crimea": "A peninsula annexed by Russia in 2014, linked to Russian territory by a bridge.",
+      "Belgorod Oblast": "A Russian region bordering Ukraine, contiguous with the rest of the country.",
+      "Republic of Karelia": "A Russian region bordering Finland, contiguous with the rest of the country."
+    },
+    "explication": "Formerly German Königsberg, taken by the Red Army in 1945 and then annexed by the USSR in 1946, Kaliningrad is now separated from the rest of Russia by two countries: by road or rail, the route crosses Lithuania and then Belarus.\n\nSource: https://fr.wikipedia.org/wiki/Kaliningrad_(oblast)",
+    "astuce": null
+  },
+  {
+    "id": "7d1447a6-905d-47bb-9de0-8ec542eee82a",
+    "statut": "traduite",
+    "enonce": "Which border is the longest continuous (unbroken) land border between two countries in the world?",
+    "reponse": "Kazakhstan–Russia border",
+    "choix": [
+      "Kazakhstan–Russia border",
+      "Canada–United States border",
+      "China–Mongolia border",
+      "Argentina–Chile border"
+    ],
+    "notesParChoix": {
+      "Canada–United States border": "Longer in total (~8,891 km), but split into two separate sections.",
+      "China–Mongolia border": "About 4,630 km, shorter.",
+      "Argentina–Chile border": "About 5,300 km along the Andes, shorter than this one."
+    },
+    "explication": "The border between Canada and the United States is longer in total (about 8,891 km), but it is split into two distinct sections (including the Alaska one) and is therefore not continuous. The Kazakhstan–Russia border measures, depending on the survey, from 6,846 to 7,644 km: more, in any case, than the longest Canada–US section (about 6,400 km).\n\nSource: https://fr.wikipedia.org/wiki/Frontière_entre_le_Kazakhstan_et_la_Russie",
+    "astuce": null
+  },
+  {
+    "id": "1022ab55-1e02-4c28-a394-45d093d43c53",
+    "statut": "traduite",
+    "enonce": "Which railway, linking Xining to Lhasa and crossing the Tanggula Pass at 5,072 meters, is the highest railway in the world?",
+    "reponse": "The Qinghai–Tibet Railway",
+    "choix": [
+      "The Qinghai–Tibet Railway",
+      "The Trans-Siberian Railway",
+      "The Peruvian Andes railway",
+      "The Salta–Antofagasta line"
+    ],
+    "notesParChoix": {
+      "The Trans-Siberian Railway": "The world's longest line (~9,289 km), but at a modest altitude.",
+      "The Peruvian Andes railway": "A Peruvian line that climbs high, but not as high as the Tibet line.",
+      "The Salta–Antofagasta line": "An Andean line linking Argentina to Chile, at high altitude but lower."
+    },
+    "explication": "Opened in 2006, this line, nearly 2,000 km long, has oxygen systems in its cars to make up for the extreme altitude. Its Tanggula Pass station, at 5,068 meters, is itself the highest railway station in the world.\n\nSource: https://en.wikipedia.org/wiki/Qinghai%E2%80%93Tibet_railway",
+    "astuce": "The world's highest train runs on the “Roof of the World”: the Qinghai–Tibet line."
+  },
+  {
+    "id": "1b0477cb-b33c-4777-84fd-720c1e33586d",
+    "statut": "traduite",
+    "enonce": "Which sea of the Mediterranean, bordered by Italy, Greece and Albania, opens to the north onto the Adriatic through the Strait of Otranto?",
+    "reponse": "The Ionian Sea",
+    "choix": [
+      "The Ionian Sea",
+      "The Aegean Sea",
+      "The Tyrrhenian Sea",
+      "The Ligurian Sea"
+    ],
+    "notesParChoix": null,
+    "explication": "It holds some of the deepest points in the entire Mediterranean Sea, exceeding 5,000 meters in places.\n\nSource: https://fr.wikipedia.org/wiki/Mer_Ionienne",
+    "astuce": "Corfu, Kefalonia, Zakynthos: the Ionian Islands dot the sea of the same name, west of Greece."
+  },
+  {
+    "id": "940161c9-59cb-4f29-8885-c2559128f854",
+    "statut": "traduite",
+    "enonce": "Which sea is actually a salt lake, the largest inland body of water in the world?",
+    "reponse": "The Caspian Sea",
+    "choix": [
+      "The Caspian Sea",
+      "The Dead Sea",
+      "Lake Baikal",
+      "The Aral Sea"
+    ],
+    "notesParChoix": {
+      "The Dead Sea": "Also a salt lake, but only about 810 km²: hundreds of times smaller than the Caspian.",
+      "Lake Baikal": "The deepest lake in the world and the largest reserve of liquid fresh water, but fresh water, and only about 31,700 km².",
+      "The Aral Sea": "Another salt lake called a “sea,” which covered 67,500 km² in 1960 before losing nearly 90% of its area."
+    },
+    "explication": "Although salty and often called a “sea,” the Caspian is entirely surrounded by land and geographically classified as a lake — its area is comparable to that of Germany.\n\nSource: https://fr.wikipedia.org/wiki/Mer_Caspienne",
+    "astuce": null
+  },
+  {
+    "id": "a12f5391-2a8d-474b-9752-74ecd47211d5",
+    "statut": "traduite",
+    "enonce": "Which sea separates the Korean Peninsula from the Japanese archipelago?",
+    "reponse": "The Sea of Japan",
+    "choix": [
+      "The Sea of Japan",
+      "The East China Sea",
+      "The Yellow Sea",
+      "The Sea of Okhotsk"
+    ],
+    "notesParChoix": {
+      "The East China Sea": "It lies farther southwest, between China, Taiwan and Kyushu; it connects with the Sea of Japan through the Korea Strait.",
+      "The Yellow Sea": "It separates the Korean Peninsula from China, to the west.",
+      "The Sea of Okhotsk": "It lies north of Japan, between Hokkaido, Sakhalin, Kamchatka and the Kuril Islands."
+    },
+    "explication": "Its name is the subject of a lingering diplomatic dispute, with South Korea preferring the name “East Sea.”\n\nSource: https://fr.wikipedia.org/wiki/Mer_du_Japon",
+    "astuce": null
+  },
+  {
+    "id": "11b232b9-8283-4f99-9384-7c2ea1685880",
+    "statut": "traduite",
+    "enonce": "Which sea separates the European continent from North Africa?",
+    "reponse": "The Mediterranean Sea",
+    "choix": [
+      "The Mediterranean Sea",
+      "The Red Sea",
+      "The Black Sea",
+      "The Baltic Sea"
+    ],
+    "notesParChoix": null,
+    "explication": "The cradle of many ancient civilizations (Greek, Roman, Phoenician, Egyptian), it remains today a major and perilous migration route.\n\nSource: https://fr.wikipedia.org/wiki/Mer_M%C3%A9diterran%C3%A9e",
+    "astuce": "Mediterranean = “in the middle of the lands” (medi-terranea), between Europe and North Africa."
+  },
+  {
+    "id": "02e7773a-2d0f-4915-927e-cc26123fd0f3",
+    "statut": "traduite",
+    "enonce": "Which Chinese municipality, directly under the central government and covering an area comparable to Austria, is often wrongly presented as the “largest city in the world,” with nearly 32 million inhabitants?",
+    "reponse": "Chongqing",
+    "choix": [
+      "Chongqing",
+      "Shanghai",
+      "Beijing",
+      "Guangzhou"
+    ],
+    "notesParChoix": {
+      "Shanghai": "Generally considered China's largest city: about 25 million inhabitants, on a territory thirteen times smaller than Chongqing's.",
+      "Beijing": "Capital of China, nearly 22 million inhabitants.",
+      "Guangzhou": "A major metropolis in southern China, about 19 million inhabitants."
+    },
+    "explication": "That figure includes a vast rural population spread across a huge administrative territory: Chongqing's dense urban core actually has only about ten million inhabitants, comparable to other major Chinese cities.\n\nSource: https://fr.wikipedia.org/wiki/Chongqing",
+    "astuce": null
+  },
+  {
+    "id": "21862fba-4ca9-4425-b374-f7424e0e3351",
+    "statut": "traduite",
+    "enonce": "Which Asian metropolis, a former British colony handed back to China in 1997, is a major global financial center?",
+    "reponse": "Hong Kong",
+    "choix": [
+      "Hong Kong",
+      "Singapore",
+      "Shanghai",
+      "Taipei"
+    ],
+    "notesParChoix": null,
+    "explication": "Under the “one country, two systems” principle, Hong Kong kept after the 1997 handover an economic and legal system distinct from that of mainland China (common law, its own currency); the 2020 national security law has, however, eroded this autonomy. The date comes from a lease: the New Territories had been leased for 99 years in 1898, and London returned all of Hong Kong when it expired. Singapore, the other financial hub, has been independent since 1965.\n\nSource: https://fr.wikipedia.org/wiki/Hong_Kong",
+    "astuce": null
+  },
+  {
+    "id": "e6ba51a7-c111-4f62-be6c-441e73efbce3",
+    "statut": "traduite",
+    "enonce": "Which rocky desert region, straddling China and Mongolia, is known for its dinosaur fossil finds?",
+    "reponse": "The Gobi Desert",
+    "choix": [
+      "The Gobi Desert",
+      "The Taklamakan Desert",
+      "The Negev Desert",
+      "The Thar Desert"
+    ],
+    "notesParChoix": null,
+    "explication": "This cold desert, where temperatures can drop well below zero in winter, yielded a nest of fossilized eggs in 1923, proof that dinosaurs laid eggs; its Nemegt Basin is nicknamed the “Valley of Dragons.”\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9sert_de_Gobi",
+    "astuce": "As if the GOBI had GOBBLED up dinosaurs and eggs, only to give them back as fossils."
+  },
+  {
+    "id": "79a26983-453b-4abf-8a11-08b6afa8434b",
+    "statut": "traduite",
+    "enonce": "Which autonomous republic, an exclave of Azerbaijan separated from the rest of the country by Armenian territory, also shares borders with Iran and Turkey?",
+    "reponse": "Nakhchivan",
+    "choix": [
+      "Nakhchivan",
+      "Nagorno-Karabakh",
+      "Adjara",
+      "South Ossetia"
+    ],
+    "notesParChoix": {
+      "Nagorno-Karabakh": "A mountainous region enclosed within Azerbaijan, long held by Armenian separatists and fully retaken by Baku in 2023: it is not separated from the country.",
+      "Adjara": "An autonomous region of Georgia, on the Black Sea, unrelated to this configuration.",
+      "South Ossetia": "A separatist territory of Georgia, unrelated to Azerbaijan."
+    },
+    "explication": "Nakhchivan is separated from the rest of Azerbaijan by a strip of Armenian territory. Its short border with Turkey, only a few kilometers long, carries considerable geopolitical weight.\n\nSource: https://fr.wikipedia.org/wiki/Nakhitchevan",
+    "astuce": null
+  },
+  {
+    "id": "02c64c44-c6c6-4db3-b95b-16a969664011",
+    "statut": "traduite",
+    "enonce": "Which vast body of salt water in northern Canada, sometimes classified as an inland sea rather than a mere bay, covers more than 800,000 km² and freezes almost entirely every winter?",
+    "reponse": "Hudson Bay",
+    "choix": [
+      "Hudson Bay",
+      "Baffin Bay",
+      "James Bay",
+      "The Gulf of St. Lawrence"
+    ],
+    "notesParChoix": {
+      "Baffin Bay": "A body of water between Greenland and Baffin Island, smaller (about 690,000 km²).",
+      "James Bay": "The southern extension of Hudson Bay, but much smaller.",
+      "The Gulf of St. Lawrence": "A gulf in eastern Canada, nowhere near the size of Hudson Bay."
+    },
+    "explication": "Hudson Bay is bordered by Manitoba, Ontario, Quebec and Nunavut. Despite its size, it is shallow (125 m on average); its rivers feed it fresh water, which lowers its surface salinity. Ice forms there as early as October and lasts until June. It is named after the explorer Henry Hudson, who was trapped in its ice in 1610.\n\nSource: https://fr.wikipedia.org/wiki/Baie_d%27Hudson",
+    "astuce": null
+  },
+  {
+    "id": "b8e217bd-7dd1-472a-93cd-e3a594e370fd",
+    "statut": "traduite",
+    "enonce": "Which South American city, at more than 3,600 meters above sea level, is said to be the highest capital in the world?",
+    "reponse": "La Paz (Bolivia)",
+    "choix": [
+      "La Paz (Bolivia)",
+      "Quito (Ecuador)",
+      "Bogotá (Colombia)",
+      "Lima (Peru)"
+    ],
+    "notesParChoix": null,
+    "explication": "Seat of the Bolivian government, La Paz is nonetheless not the country's constitutional capital. Its center lies at 3,650 m, at the bottom of a basin overlooked by El Alto, on the Altiplano, at 4,000 m.\n\nSource: https://fr.wikipedia.org/wiki/La_Paz",
+    "astuce": null
+  }
+]

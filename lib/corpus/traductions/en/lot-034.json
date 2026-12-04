@@ -1,0 +1,894 @@
+[
+  {
+    "id": "7a159b6e-7c08-4c51-a7ad-7e769b6f8f22",
+    "statut": "traduite",
+    "enonce": "Which Athenian lawgiver, elected archon in 594 BC, abolished debt slavery and reformed the institutions of Athens?",
+    "reponse": "Solon",
+    "choix": [
+      "Solon",
+      "Draco",
+      "Cleisthenes",
+      "Pericles"
+    ],
+    "notesParChoix": {
+      "Draco": "An earlier Athenian lawgiver (7th century BC), known for an extremely harsh penal code.",
+      "Cleisthenes": "An Athenian reformer of the late 6th century BC, considered the father of Athenian democracy.",
+      "Pericles": "An Athenian statesman of the 5th century BC, more than a century after Solon."
+    },
+    "explication": "Elected archon in 594–593 BC, Solon put an end to debt slavery (the seisachtheia) and laid the groundwork for the reforms that would lead to Athenian democracy.\n\nSource: https://fr.wikipedia.org/wiki/Solon",
+    "astuce": "SOLon SOLved the debt crisis: with him, debt bondage in Athens was over."
+  },
+  {
+    "id": "e5ad30b0-49a0-43ee-8945-08c7d6340d94",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : Wat Tyler, blessé par Walworth et l'écuyer, n'est pas « achevé » sur place ; porté à l'hôpital Saint-Barthélemy, il en est tiré et décapité sur l'ordre du maire.",
+    "enonce": "Which leader of the English Peasants' Revolt of 1381 was killed by the Mayor of London during a meeting with the young King Richard II at Smithfield?",
+    "reponse": "Wat Tyler",
+    "choix": [
+      "Wat Tyler",
+      "Guillaume Cale",
+      "Jack Cade",
+      "Robert Kett"
+    ],
+    "notesParChoix": {
+      "Guillaume Cale": "Leader of the French Jacquerie of 1358, unrelated to the English revolt.",
+      "Jack Cade": "Leader of a later English popular revolt, in 1450, under Henry VI.",
+      "Robert Kett": "Leader of an English peasant revolt of 1549, during the reign of Edward VI."
+    },
+    "explication": "In June 1381, at a meeting with Richard II at Smithfield, Wat Tyler was wounded by the Mayor of London, William Walworth, then finished off by a royal squire; his death broke the revolt's momentum.\n\nSource: https://fr.wikipedia.org/wiki/Wat_Tyler",
+    "astuce": null
+  },
+  {
+    "id": "76c7ac2f-a90a-4c26-8e81-aa6731cfde48",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : elle repose sur le proverbe français « En mai, fais ce qu'il te plaît », inconnu en anglais ; traduite avec sa glose faute de mieux.",
+    "enonce": "Which French social movement, which started at the University of Nanterre, combined massive workers' strikes with student protest?",
+    "reponse": "May 68",
+    "choix": [
+      "May 68",
+      "The Popular Front",
+      "The Paris Commune",
+      "The Trente Glorieuses"
+    ],
+    "notesParChoix": null,
+    "explication": "This movement, one of the largest general strikes in French history, profoundly transformed the country's social mores and relationships.\n\nSource: https://fr.wikipedia.org/wiki/Mai_68",
+    "astuce": "A French proverb says “In May, do as you please”: in '68, students and workers took it at its word."
+  },
+  {
+    "id": "391b8a10-0bf4-43ca-b3bf-6e59c3453b18",
+    "statut": "traduite",
+    "enonce": "Which ancient defensive wall, built by the Romans in the north of present-day England, marked the frontier against the Caledonian tribes?",
+    "reponse": "Hadrian's Wall",
+    "choix": [
+      "Hadrian's Wall",
+      "The Antonine Wall",
+      "The Germanic Limes",
+      "The Great Wall of China"
+    ],
+    "notesParChoix": {
+      "The Antonine Wall": "Built in the early 140s by Antoninus Pius, Hadrian's successor, farther north, in present-day Scotland, between the Forth and the Clyde; abandoned after 160.",
+      "The Germanic Limes": "The Empire's fortified frontier against the Germanic tribes, from the mouth of the Rhine to the Danube: on the continent, not in Britain.",
+      "The Great Wall of China": "Chinese fortifications built and rebuilt from the 3rd century BC to the 17th century against the peoples of the north: nothing Roman about it."
+    },
+    "explication": "Begun around 122 under Emperor Hadrian and about 118 km long, it marked the northern limit of the Roman Empire in Britain; it is now a UNESCO World Heritage Site.\n\nSource: https://fr.wikipedia.org/wiki/Mur_d%27Hadrien",
+    "astuce": null
+  },
+  {
+    "id": "ca8b40f1-6488-472f-b3a3-9afaa7a71f81",
+    "statut": "traduite",
+    "enonce": "Which German physician founded the Institute for Sexual Science in Berlin in 1919, which the Nazis ransacked in May 1933 before its library was burned in public?",
+    "reponse": "Magnus Hirschfeld",
+    "choix": [
+      "Magnus Hirschfeld",
+      "Richard von Krafft-Ebing",
+      "Wilhelm Reich",
+      "Sigmund Freud"
+    ],
+    "notesParChoix": {
+      "Richard von Krafft-Ebing": "Richard von Krafft-Ebing, author of Psychopathia Sexualis in 1886, died in 1902, long before 1919.",
+      "Wilhelm Reich": "Wilhelm Reich, an Austrian psychoanalyst, is known for The Function of the Orgasm and his orgone theory, not for this institute.",
+      "Sigmund Freud": "Sigmund Freud, the founder of psychoanalysis, practiced his entire career in Vienna before going into exile in London in 1938."
+    },
+    "explication": "As early as 1897, Magnus Hirschfeld had co-founded the Scientific-Humanitarian Committee, which called for the repeal of Paragraph 175, the article punishing male homosexuality in Germany. Abroad in May 1933, Magnus Hirschfeld saw the destruction of the Institute on a newsreel, in a Paris movie theater, and died in exile in Nice in 1935.\n\nSources: https://fr.wikipedia.org/wiki/Institut_de_sexologie ; https://daily.jstor.org/90-years-on-the-destruction-of-the-institute-of-sexual-science",
+    "astuce": "HIRSCHFELD means “stag's field” in German: a stag that never returned to Berlin after 1933."
+  },
+  {
+    "id": "4e44bb79-2d98-4909-8ae1-5be2ad56017b",
+    "statut": "traduite",
+    "enonce": "Which navigator reached the Americas on behalf of the Spanish Crown, commanding the Santa María, the Pinta and the Niña?",
+    "reponse": "Christopher Columbus",
+    "choix": [
+      "Christopher Columbus",
+      "Vasco da Gama",
+      "Ferdinand Magellan",
+      "Amerigo Vespucci"
+    ],
+    "notesParChoix": {
+      "Vasco da Gama": "A Portuguese navigator, in the service of the King of Portugal, not Spain; he never reached the Americas.",
+      "Ferdinand Magellan": "A Portuguese navigator who entered Spain's service: he sailed along South America from 1519, bound for the Moluccas, and died in the Philippines in 1521.",
+      "Amerigo Vespucci": "A Florentine navigator whose first name was used in 1507 to christen the New World “America”; his voyages came after those of Columbus."
+    },
+    "explication": "Columbus thought he had reached the Indies by sailing west, hence the name “Indians” given to the local peoples — he would never realize that he had discovered a continent unknown to Europeans.\n\nSource: https://fr.wikipedia.org/wiki/Christophe_Colomb",
+    "astuce": null
+  },
+  {
+    "id": "6d28e13e-06fc-4117-b914-19e1830d6fd6",
+    "statut": "traduite",
+    "enonce": "Which navigator is the central figure of The Lusiads, the epic poem Luís de Camões published in 1572?",
+    "reponse": "Vasco da Gama",
+    "choix": [
+      "Vasco da Gama",
+      "Christopher Columbus",
+      "Ferdinand Magellan",
+      "Bartolomeu Dias"
+    ],
+    "notesParChoix": {
+      "Christopher Columbus": "A Genoese navigator in the service of the Catholic Monarchs: he reached America in 1492, whereas the poem celebrates the Portuguese discoveries.",
+      "Ferdinand Magellan": "A Portuguese navigator who entered the service of Castile, killed in the Philippines in 1521 during the expedition that made the first circumnavigation.",
+      "Bartolomeu Dias": "The first European to round the Cape of Good Hope, in 1488, he never reached India, the route to which is the subject of the poem."
+    },
+    "explication": "Composed mostly in Portuguese Asia, the poem celebrates the 1497–1498 voyage in which Vasco da Gama opened the sea route to the Indies by sailing around Africa; its title refers to the Portuguese themselves, descendants of the Lusitanians.\n\nSource: https://fr.wikipedia.org/wiki/Les_Lusiades",
+    "astuce": null
+  },
+  {
+    "id": "e728fae9-8a5b-4fe2-8f46-0033aee84e4f",
+    "statut": "traduite",
+    "enonce": "Which Florentine navigator and cartographer indirectly gave his first name to the American continent?",
+    "reponse": "Amerigo Vespucci",
+    "choix": [
+      "Amerigo Vespucci",
+      "Christopher Columbus",
+      "John Cabot",
+      "Ferdinand Magellan"
+    ],
+    "notesParChoix": null,
+    "explication": "Unlike Columbus, Vespucci understood that this was a continent separate from Asia — a German cartographer then proposed naming these lands “America” in his honor.\n\nSource: https://fr.wikipedia.org/wiki/Amerigo_Vespucci",
+    "astuce": "AMERIgo gave AMERIca: his Latinized first name, made feminine like Europa, Asia or Africa."
+  },
+  {
+    "id": "d7b45c78-05a8-42d8-b90f-257ca1873a04",
+    "statut": "traduite",
+    "enonce": "Which Portuguese navigator led the first expedition to sail around the world, completed in 1522?",
+    "reponse": "Ferdinand Magellan",
+    "choix": [
+      "Ferdinand Magellan",
+      "Vasco da Gama",
+      "Christopher Columbus",
+      "Jacques Cartier"
+    ],
+    "notesParChoix": null,
+    "explication": "Though Portuguese, Magellan was then sailing for the Spanish Crown. He died in the Philippines in 1521, before the end of the voyage: of the five ships that set out, only the Victoria completed the circumnavigation, returning in 1522 with eighteen men aboard out of the 237 who had left.\n\nSource: https://fr.wikipedia.org/wiki/Fernand_de_Magellan",
+    "astuce": "The first voyage around the world sailed through a strait named for its leader: MAGELLAN."
+  },
+  {
+    "id": "3dd4c568-6748-4912-8c8e-541274395037",
+    "statut": "traduite",
+    "enonce": "Which 155 km structure, built by the GDR, completely encircled the western part of a city cut in two?",
+    "reponse": "The Berlin Wall",
+    "choix": [
+      "The Berlin Wall",
+      "The Iron Curtain",
+      "The Maginot Line",
+      "Hadrian's Wall"
+    ],
+    "notesParChoix": {
+      "The Iron Curtain": "An image made famous by Churchill in 1946 for the division of Europe between East and West: a border on the scale of a continent, not a structure around a city.",
+      "The Maginot Line": "A line of fortifications built by France from 1928 to 1940, mainly facing Germany.",
+      "Hadrian's Wall": "A Roman fortification built from 122 onward across the north of present-day England."
+    },
+    "explication": "Put up starting on the night of August 12–13, 1961 — an “anti-fascist rampart” to the GDR, the “wall of shame” to the West — it separated West Berlin from East Berlin for more than twenty-eight years. Its fall on November 9, 1989, after the premature announcement of new travel regulations, became the symbol of the end of the Cold War in Europe.\n\nSource: https://fr.wikipedia.org/wiki/Mur_de_Berlin",
+    "astuce": null
+  },
+  {
+    "id": "5e498943-c207-4507-a5c5-7a94a6084d0e",
+    "statut": "traduite",
+    "enonce": "Which structure, erected in 1961 by the German Democratic Republic, cut a city in two for 28 years?",
+    "reponse": "The Berlin Wall",
+    "choix": [
+      "The Berlin Wall",
+      "The Iron Curtain",
+      "The Maginot Line",
+      "The Atlantic Wall"
+    ],
+    "notesParChoix": {
+      "The Iron Curtain": "An image popularized by Churchill in 1946 for the division of all of Europe between East and West; the Berlin Wall became its symbol.",
+      "The Maginot Line": "Fortifications built by France in the 1930s along its border with Germany.",
+      "The Atlantic Wall": "Coastal fortifications built by Nazi Germany from 1942 to 1944, from Norway to the Spanish border."
+    },
+    "explication": "Officially presented by the GDR as an “anti-fascist protection rampart,” this wall was in reality meant to stop the mass exodus of its population to the more prosperous West. Put up in August 1961, it fell on November 9, 1989.\n\nSource: https://fr.wikipedia.org/wiki/Mur_de_Berlin",
+    "astuce": null
+  },
+  {
+    "id": "a7d0086f-8b67-48d0-947d-8fc018c55247",
+    "statut": "traduite",
+    "enonce": "Which pope declared null and void, as early as August 1215, the Magna Carta that the rebel barons had just imposed on the King of England?",
+    "reponse": "Innocent III",
+    "choix": [
+      "Innocent III",
+      "Gregory VII",
+      "Boniface VIII",
+      "Urban II"
+    ],
+    "notesParChoix": {
+      "Gregory VII": "Pope from 1073 to 1085, architect of the Gregorian Reform, more than a century before Magna Carta.",
+      "Boniface VIII": "Pope from 1294 to 1303, author of the bull Unam Sanctam (1302): nearly a century too late.",
+      "Urban II": "Pope from 1088 to 1099, who launched the First Crusade with his call at Clermont in 1095."
+    },
+    "explication": "The King of England then held his kingdom as a fief of the Holy See: his overlord, Innocent III, condemned this agreement, “wrung from the king by violence and threats,” in a bull of August 24, 1215, and released him from his oath. The charter survived nonetheless: it was reissued as early as November 1216, in the name of the young Henry III.\n\nSource: https://fr.wikipedia.org/wiki/Magna_Carta",
+    "astuce": "Pope INNOCENT III found Magna Carta guilty: he declared it null and void."
+  },
+  {
+    "id": "fbcb304e-8302-4cfb-a3d3-924caab71b92",
+    "statut": "traduite",
+    "enonce": "Which pope left Rome to attend the imperial coronation held on December 2, 1804, at Notre-Dame de Paris?",
+    "reponse": "Pius VII",
+    "choix": [
+      "Pius VII",
+      "Pius VI",
+      "Leo XII",
+      "Gregory XVI"
+    ],
+    "notesParChoix": {
+      "Pius VI": "His predecessor, who died a prisoner in Valence in 1799.",
+      "Leo XII": "His successor, not elected until 1823.",
+      "Gregory XVI": "Pope from 1831 to 1846, long after the coronation."
+    },
+    "explication": "He agreed to come, against the advice of his Curia, in an attempt to obtain the repeal of the Organic Articles, promulgated by France without his consent in 1802; he returned to Rome in May 1805 without having gotten his way.\n\nSource: https://fr.wikipedia.org/wiki/Pie_VII",
+    "astuce": null
+  },
+  {
+    "id": "dfb9e3cd-bf54-4975-89f0-1465be5ad6ea",
+    "statut": "traduite",
+    "enonce": "Which country was the first in the world to open civil marriage to same-sex couples, in 2001?",
+    "reponse": "The Netherlands",
+    "choix": [
+      "The Netherlands",
+      "Belgium",
+      "Denmark",
+      "Canada"
+    ],
+    "notesParChoix": {
+      "Belgium": "Belgium followed two years later: its law took effect on June 1, 2003.",
+      "Denmark": "Denmark created the first registered partnership in 1989, but did not open marriage until 2012.",
+      "Canada": "Canada opened marriage nationwide in July 2005, after several provinces had done so from 2003."
+    },
+    "explication": "The law took effect on April 1, 2001, and Job Cohen, then mayor of Amsterdam, married four couples just after midnight. Belgium followed in 2003, Canada in 2005. Denmark had been the first, back in 1989, to create a registered partnership for these couples.\n\nSources: https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_aux_Pays-Bas ; https://www.wsls.com/news/world/2026/04/01/amsterdam-celebrates-25-years-since-the-worlds-first-same-sex-weddings/",
+    "astuce": "Effective April 1, 2001: this first same-sex marriage was no April Fools' joke."
+  },
+  {
+    "id": "0d14d6c2-4676-41bf-8f67-3753989cb02c",
+    "statut": "traduite",
+    "enonce": "Which self-governing country was the first in the world to give all women the right to vote in national elections, in 1893?",
+    "reponse": "New Zealand",
+    "choix": [
+      "New Zealand",
+      "Finland",
+      "Norway",
+      "Australia"
+    ],
+    "notesParChoix": null,
+    "explication": "It would take several decades for most of the major Western democracies to follow this example, with France not granting this right until 1944.\n\nSource: https://fr.wikipedia.org/wiki/Droit_de_vote_des_femmes_en_Nouvelle-Z%C3%A9lande",
+    "astuce": null
+  },
+  {
+    "id": "cdb57fe6-26f3-4b4e-863a-4abfaad027e3",
+    "statut": "traduite",
+    "enonce": "Which Egyptian pharaoh concluded with the Hittites, around 1259 BC, one of the oldest known peace treaties in history?",
+    "reponse": "Ramesses II",
+    "choix": [
+      "Ramesses II",
+      "Tutankhamun",
+      "Akhenaten",
+      "Thutmose III"
+    ],
+    "notesParChoix": null,
+    "explication": "Concluded with the Hittite king Hattusili III some fifteen years after the Battle of Kadesh, this treaty has come down to us in both an Egyptian and a Hittite version; a copy of it is on display at United Nations headquarters in New York.\n\nSource: https://fr.wikipedia.org/wiki/Traité_de_paix_égypto-hittite",
+    "astuce": null
+  },
+  {
+    "id": "78a7b1c1-cee0-46cd-9f90-e7ee30c1a4c8",
+    "statut": "traduite",
+    "enonce": "Which Egyptian pharaoh, whose nearly intact tomb was discovered in 1922 by Howard Carter, became famous despite a short reign?",
+    "reponse": "Tutankhamun",
+    "choix": [
+      "Tutankhamun",
+      "Ramesses II",
+      "Akhenaten",
+      "Khufu"
+    ],
+    "notesParChoix": {
+      "Ramesses II": "His exceptionally long reign of sixty-six years is the very opposite of a short one.",
+      "Akhenaten": "The pharaoh of the cult of Aten, whose reform Tutankhamun abandoned to restore the cult of Amun.",
+      "Khufu": "A Fourth Dynasty king, more than a thousand years earlier, credited with the Great Pyramid of Giza."
+    },
+    "explication": "Dead at around 18 or 19, this pharaoh, little regarded in his own time, owes his modern fame to his tomb: entered twice by robbers shortly after the burial, then forgotten, it yielded a nearly intact treasure in 1922.\n\nSource: https://fr.wikipedia.org/wiki/Toutankhamon",
+    "astuce": "King TUT's tomb was found almost unTOUCHed: nearly intact."
+  },
+  {
+    "id": "cf88cd3a-4a9f-4d22-a6fe-b66e169a1a05",
+    "statut": "traduite",
+    "enonce": "Which Chinese philosopher, born according to tradition in 551 BC, founded an ethical and political system of thought centered on rites that would have a lasting influence on China and East Asia?",
+    "reponse": "Confucius",
+    "choix": [
+      "Confucius",
+      "Laozi",
+      "Mencius",
+      "Sun Tzu"
+    ],
+    "notesParChoix": {
+      "Laozi": "A supposed contemporary of Confucius, older according to tradition, but the source of a distinct school of thought.",
+      "Mencius": "A Confucian philosopher born about a century after Confucius's death.",
+      "Sun Tzu": "A general from roughly the same era: his thinking concerns military strategy, not morality."
+    },
+    "explication": "Confucius, who died in 479 BC, is known to us mainly through the Analects, a collection of his sayings compiled by second-generation disciples.\n\nSource: https://fr.wikipedia.org/wiki/Confucius",
+    "astuce": null
+  },
+  {
+    "id": "21e0cc12-6e3a-4065-ad68-19fdf3e67fd1",
+    "statut": "traduite",
+    "enonce": "Which French Enlightenment philosopher theorized the separation of powers (executive, legislative, judicial) in The Spirit of the Laws (1748)?",
+    "reponse": "Montesquieu",
+    "choix": [
+      "Montesquieu",
+      "Voltaire",
+      "Rousseau",
+      "Diderot"
+    ],
+    "notesParChoix": null,
+    "explication": "This theory, summed up in his formula “power checks power,” profoundly influenced the Constitution of the United States as well as those of many modern democracies. Rousseau, for his part, would publish The Social Contract in 1762.\n\nSource: https://fr.wikipedia.org/wiki/Montesquieu",
+    "astuce": null
+  },
+  {
+    "id": "ecfb353a-1ead-449f-a089-765fb4b5cb07",
+    "statut": "traduite",
+    "enonce": "Which program of reforms did Franklin D. Roosevelt launch from 1933 to pull the United States out of the economic crisis?",
+    "reponse": "The New Deal",
+    "choix": [
+      "The New Deal",
+      "The Square Deal",
+      "The Fair Deal",
+      "The Great Society"
+    ],
+    "notesParChoix": {
+      "The Square Deal": "Theodore Roosevelt's program, not Franklin's.",
+      "The Fair Deal": "Harry Truman's program, presented in 1949.",
+      "The Great Society": "Lyndon B. Johnson's program, in the 1960s."
+    },
+    "explication": "Promised as early as the 1932 campaign as “a new deal for the American people,” it opened in 1933 with the “Hundred Days,” a barrage of laws affecting banking, agriculture and industry.\n\nSource: https://fr.wikipedia.org/wiki/New_Deal",
+    "astuce": null
+  },
+  {
+    "id": "a30dd37b-ab8f-453d-a6a8-943cac59b59a",
+    "statut": "traduite",
+    "enonce": "Which U.S. president bought Louisiana from France in 1803?",
+    "reponse": "Thomas Jefferson",
+    "choix": [
+      "Thomas Jefferson",
+      "James Monroe",
+      "James Madison",
+      "John Adams"
+    ],
+    "notesParChoix": {
+      "James Monroe": "Sent to Paris by Jefferson, he signed the treaty with Robert Livingston in 1803; he did not become president until 1817.",
+      "James Madison": "Jefferson's secretary of state in 1803; he did not succeed him as president until 1809.",
+      "John Adams": "President from 1797 to 1801: it was his successor, Jefferson, who bought Louisiana."
+    },
+    "explication": "At first Jefferson only wanted to buy New Orleans; Bonaparte, giving up on his American empire, offered all of Louisiana to his envoys Monroe and Livingston for 15 million dollars, and the country doubled in size.\n\nSource: https://fr.wikipedia.org/wiki/Vente_de_la_Louisiane",
+    "astuce": "JEFFERSON is carved on Mount Rushmore, on Louisiana land that he bought himself."
+  },
+  {
+    "id": "ca37fa5b-5cba-4f61-ba7b-08a48b180dce",
+    "statut": "traduite",
+    "enonce": "Which Anglo-Saxon king defeated the Danish Vikings and unified much of England in the 9th century, after hiding in the Somerset marshes following a defeat?",
+    "reponse": "Alfred the Great",
+    "choix": [
+      "Alfred the Great",
+      "William the Conqueror",
+      "Edward the Confessor",
+      "Harold II"
+    ],
+    "notesParChoix": null,
+    "explication": "Caught off guard by the Danes at Chippenham in January 878, Alfred fell back to Athelney, in the Somerset marshes, then defeated the Viking leader Guthrum at Edington the same year; he went on to promote education and the translation of Latin texts into Old English.\n\nSource: https://fr.wikipedia.org/wiki/Alfred_le_Grand",
+    "astuce": "Alfred hides in the marshes, then makes a GREAT comeback."
+  },
+  {
+    "id": "df7da6d6-8df9-4c18-892c-c139a56f962c",
+    "statut": "traduite",
+    "enonce": "Which King of England broke with the Catholic Church in 1534 to found the Church of England, after failing to get the pope to annul his marriage?",
+    "reponse": "Henry VIII",
+    "choix": [
+      "Henry VIII",
+      "Edward VI",
+      "James I",
+      "Charles I"
+    ],
+    "notesParChoix": null,
+    "explication": "This king, known for having six successive wives, thus placed the English monarch, rather than the pope, at the head of the national Church.\n\nSource: https://fr.wikipedia.org/wiki/Henri_VIII",
+    "astuce": null
+  },
+  {
+    "id": "03215096-c93e-4f4d-8e9b-bd58180d0f3f",
+    "statut": "traduite",
+    "enonce": "Which King of England was forced by his barons to sign Magna Carta in 1215?",
+    "reponse": "King John",
+    "choix": [
+      "King John",
+      "Richard the Lionheart",
+      "Henry II",
+      "Edward I"
+    ],
+    "notesParChoix": null,
+    "explication": "This text, which limited royal power through a written agreement, is considered an ancestor of modern constitutions and of habeas corpus.\n\nSource: https://fr.wikipedia.org/wiki/Jean_sans_Terre",
+    "astuce": "John LACKLAND soon lacked full power too: his barons forced Magna Carta on him."
+  },
+  {
+    "id": "39933c30-4499-462d-9686-c0b254343925",
+    "statut": "traduite",
+    "enonce": "Which King of France turned his father's small hunting château at Versailles into an immense palace, where he installed the court in 1682?",
+    "reponse": "Louis XIV",
+    "choix": [
+      "Louis XIV",
+      "Louis XVI",
+      "Francis I",
+      "Henry IV"
+    ],
+    "notesParChoix": {
+      "Louis XVI": "The last of the three kings to live at Versailles: the court and the government left it on October 6, 1789.",
+      "Francis I": "The builder king of the Renaissance, at Chambord and Fontainebleau, more than a century before Versailles.",
+      "Henry IV": "Louis XIV's grandfather, assassinated in 1610: it was his son Louis XIII who had the Versailles hunting lodge built, in 1623."
+    },
+    "explication": "Louis XIII had a hunting lodge built at Versailles in 1623, replaced between 1631 and 1633 by a small château of brick and stone. Louis XIV kept it and, from the 1660s, wrapped it in a palace enlarged by Le Vau and then Hardouin-Mansart, where the court and the government settled on May 6, 1682.\n\nSource: https://fr.wikipedia.org/wiki/Ch%C3%A2teau_de_Versailles",
+    "astuce": null
+  },
+  {
+    "id": "1358ba0b-ea1b-4de2-abb8-2b2a8938ce66",
+    "statut": "traduite",
+    "enonce": "Which King of France won the Battle of Bouvines in 1214, a major victory over a coalition led by the Holy Roman Emperor?",
+    "reponse": "Philip Augustus",
+    "choix": [
+      "Philip Augustus",
+      "Louis IX",
+      "Philip the Fair",
+      "Louis VII"
+    ],
+    "notesParChoix": {
+      "Louis IX": "His grandson, born in 1214, the very year of Bouvines: he did not reign until 1226.",
+      "Philip the Fair": "King of France in the late 13th and early 14th centuries.",
+      "Louis VII": "Philip Augustus's father, king before him, in the 12th century."
+    },
+    "explication": "On July 27, 1214, at Bouvines, Philip Augustus defeated a coalition bringing together Emperor Otto IV, the Count of Flanders and the King of England, lastingly strengthening Capetian royal power.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Bouvines",
+    "astuce": "Against an emperor, it took an “Augustus”: at Bouvines, Philip Augustus beat Otto IV."
+  },
+  {
+    "id": "2183eab5-11a4-460e-bbf9-c9ff61ef2b37",
+    "statut": "traduite",
+    "enonce": "Which King of France was guillotined in January 1793 during the French Revolution?",
+    "reponse": "Louis XVI",
+    "choix": [
+      "Louis XVI",
+      "Louis XV",
+      "Louis XVIII",
+      "Charles X"
+    ],
+    "notesParChoix": null,
+    "explication": "Overthrown on August 10, 1792, then tried by the National Convention under the name “Louis Capet,” he was guillotined on January 21, 1793, on the Place de la Révolution (today's Place de la Concorde), four months after the abolition of the monarchy. His younger brothers, Louis XVIII and Charles X, would reign after Napoleon; Louis XV was his grandfather.\n\nSource: https://fr.wikipedia.org/wiki/Louis_XVI",
+    "astuce": null
+  },
+  {
+    "id": "02afa7fb-21b7-4220-9171-ad08d5280dc4",
+    "statut": "traduite",
+    "enonce": "Which King of France, who reigned for 72 years, was nicknamed the “Sun King”?",
+    "reponse": "Louis XIV",
+    "choix": [
+      "Louis XIV",
+      "Louis XV",
+      "Louis XIII",
+      "Francis I"
+    ],
+    "notesParChoix": null,
+    "explication": "His reign, the longest in French history (1643–1715), began when he was only 4; it was marked by the height of absolute monarchy and the construction of the Palace of Versailles.\n\nSource: https://fr.wikipedia.org/wiki/Louis_XIV",
+    "astuce": null
+  },
+  {
+    "id": "c61f3e45-caf1-453b-bb39-6e53afa81fd4",
+    "statut": "traduite",
+    "enonce": "Which King of France, known as “the Beloved,” reigned for most of the 18th century before the Revolution?",
+    "reponse": "Louis XV",
+    "choix": [
+      "Louis XV",
+      "Louis XIV",
+      "Louis XVI",
+      "Louis XIII"
+    ],
+    "notesParChoix": null,
+    "explication": "King at five, on the death of Louis XIV in 1715, he reigned until 1774. “Beloved” at the start of his reign, he ended it deeply unpopular in Paris, where his death was greeted with joyful celebrations.\n\nSource: https://fr.wikipedia.org/wiki/Louis_XV",
+    "astuce": "Louis XV took the throne in 17-FIFTEEN: his number is right there in the date."
+  },
+  {
+    "id": "4d60ea70-599b-45cd-b066-71ec2d4f1aaf",
+    "statut": "traduite",
+    "enonce": "Which King of Hungary died in 1526 at the Battle of Mohács, a defeat that handed much of his kingdom over to the Ottomans?",
+    "reponse": "Louis II Jagiellon",
+    "choix": [
+      "Louis II Jagiellon",
+      "Matthias Corvinus",
+      "Stephen Báthory",
+      "Sigismund of Luxembourg"
+    ],
+    "notesParChoix": {
+      "Matthias Corvinus": "Renaissance King of Hungary, who died in 1490, several decades before Mohács.",
+      "Stephen Báthory": "A Prince of Transylvania who became King of Poland in the late 16th century.",
+      "Sigismund of Luxembourg": "King of Hungary defeated by the Ottomans at Nicopolis in 1396, long before Mohács."
+    },
+    "explication": "On August 29, 1526, at Mohács, the Hungarian army was crushed by the Ottomans, and King Louis II Jagiellon died while fleeing the battlefield; the defeat led to the lasting partition of the Kingdom of Hungary.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Mohács_(1526)",
+    "astuce": null
+  },
+  {
+    "id": "efb09e14-257c-4dd8-8d75-936683958f4a",
+    "statut": "traduite",
+    "enonce": "Which King of Macedon, a pupil of Aristotle, conquered an empire stretching as far as India in the 4th century BC?",
+    "reponse": "Alexander the Great",
+    "choix": [
+      "Alexander the Great",
+      "Philip II",
+      "Darius III",
+      "Ptolemy I"
+    ],
+    "notesParChoix": null,
+    "explication": "Dead at just 32, he never lost a single battle in a decade of military campaigns.\n\nSource: https://fr.wikipedia.org/wiki/Alexandre_le_Grand",
+    "astuce": null
+  },
+  {
+    "id": "16da8867-cb79-400f-84dd-455eb80d4b1c",
+    "statut": "traduite",
+    "enonce": "Which King of the Franks was crowned “Emperor of the Romans” by the pope in the year 800?",
+    "reponse": "Charlemagne",
+    "choix": [
+      "Charlemagne",
+      "Clovis",
+      "Charles Martel",
+      "Pepin the Short"
+    ],
+    "notesParChoix": null,
+    "explication": "This coronation by Pope Leo III on Christmas Day in the year 800 symbolically revived the Western Roman Empire, which had vanished three centuries earlier, under Christian Frankish authority.\n\nSource: https://fr.wikipedia.org/wiki/Charlemagne",
+    "astuce": "From Short to Great: Pepin the Short was a king; his son Charles the Great, Charlemagne, an emperor."
+  },
+  {
+    "id": "41813e4e-25ab-42f8-83b1-a7b56ef7238b",
+    "statut": "traduite",
+    "enonce": "Which Persian king launched the first invasion of Greece, repelled by the Athenians at Marathon?",
+    "reponse": "Darius I",
+    "choix": [
+      "Darius I",
+      "Xerxes I",
+      "Cyrus the Great",
+      "Artaxerxes I"
+    ],
+    "notesParChoix": {
+      "Xerxes I": "His son, who led the second Persian invasion ten years later, defeated at Salamis.",
+      "Cyrus the Great": "Founder of the Persian Empire, who died around 530 BC, some forty years before Marathon.",
+      "Artaxerxes I": "The son of Xerxes I, he did not take the throne until 465 BC, twenty-five years after Marathon."
+    },
+    "explication": "Darius I sent a punitive expedition against Athens and Eretria, which was crushed at Marathon in 490 BC; he died while preparing his revenge.\n\nSource: https://fr.wikipedia.org/wiki/Darius_Ier",
+    "astuce": "D before X, as in the alphabet: Marathon for Darius, then Salamis for his son Xerxes."
+  },
+  {
+    "id": "a4431dce-3e1c-4d59-964e-6a6e936a20bf",
+    "statut": "traduite",
+    "enonce": "Which Persian king had his army cross the Hellespont on a bridge of boats to invade Greece, before being defeated at Salamis?",
+    "reponse": "Xerxes I",
+    "choix": [
+      "Xerxes I",
+      "Darius I",
+      "Cyrus the Great",
+      "Cambyses II"
+    ],
+    "notesParChoix": {
+      "Darius I": "His father, defeated at Marathon in 490 BC during the first Persian invasion.",
+      "Cyrus the Great": "Founder of the Achaemenid Persian Empire, who died in 530 BC, long before the Greco-Persian Wars.",
+      "Cambyses II": "Son of Cyrus and conqueror of Egypt, he reigned before Darius I, not during the Greco-Persian Wars."
+    },
+    "explication": "The son of Darius I, Xerxes I led the second Persian invasion of Greece starting in 480 BC; his fleet was destroyed at Salamis that same year.\n\nSource: https://fr.wikipedia.org/wiki/Xerxès_Ier",
+    "astuce": null
+  },
+  {
+    "id": "618da779-854f-436c-9e12-8d4237401929",
+    "statut": "traduite",
+    "enonce": "Which ruler completed the unification of China in 221 BC and proclaimed himself “First Emperor”?",
+    "reponse": "Qin Shi Huang",
+    "choix": [
+      "Qin Shi Huang",
+      "Liu Bang",
+      "Emperor Wu of Han",
+      "Kublai Khan"
+    ],
+    "notesParChoix": {
+      "Liu Bang": "Founder of the Han dynasty, which succeeded the Qin dynasty a few years later.",
+      "Emperor Wu of Han": "A Han emperor of the 2nd century BC, several generations after Qin Shi Huang.",
+      "Kublai Khan": "The Mongol emperor who founded the Yuan dynasty in China, in the 13th century AD."
+    },
+    "explication": "In 221 BC, Ying Zheng, King of Qin, completed the conquest of the last Warring States and took the title Shi Huangdi, “First August Sovereign”: history remembers him as Qin Shi Huang, “First Emperor of Qin.” Among other things, he had the Terracotta Army built.\n\nSource: https://fr.wikipedia.org/wiki/Qin_Shi_Huang",
+    "astuce": "The name CHINA may come from QIN: fitting for the King of Qin who unified it, Qin Shi Huang."
+  },
+  {
+    "id": "7baad187-c229-47d0-bf82-67cde62fccf1",
+    "statut": "traduite",
+    "enonce": "Which Frankish ruler had the Palatine Chapel built in Aachen, where he was buried?",
+    "reponse": "Charlemagne",
+    "choix": [
+      "Charlemagne",
+      "Pepin the Short",
+      "Louis the Pious",
+      "Clovis"
+    ],
+    "notesParChoix": {
+      "Pepin the Short": "Charlemagne's father: he had a castle at Aachen, but the Palatine Chapel is his son's work.",
+      "Louis the Pious": "Charlemagne's son, crowned by him at Aachen in 813: he inherited the chapel, he did not build it.",
+      "Clovis": "A Merovingian king who died in 511, nearly three centuries before the chapel."
+    },
+    "explication": "Begun around 792 and consecrated in 804, it was part of the palace where Charlemagne, the initiator of the Carolingian Renaissance, most often resided from 790 onward. Kings were crowned there for six centuries; it is now part of the cathedral.\n\nSource: https://fr.wikipedia.org/wiki/Chapelle_palatine_d%27Aix-la-Chapelle",
+    "astuce": null
+  },
+  {
+    "id": "b609d4be-8b9a-414c-80ab-83efb6389610",
+    "statut": "traduite",
+    "enonce": "Which Inca ruler, proclaimed emperor around 1438, launched the great expansion that turned the kingdom of Cusco into a vast empire?",
+    "reponse": "Pachacuti",
+    "choix": [
+      "Pachacuti",
+      "Atahualpa",
+      "Huayna Capac",
+      "Manco Capac"
+    ],
+    "notesParChoix": {
+      "Atahualpa": "The last emperor of the independent Inca Empire, captured and then executed by Pizarro's Spaniards in 1533.",
+      "Huayna Capac": "Pachacuti's grandson, he reigned from the late 15th century until his death, between 1525 and 1528.",
+      "Manco Capac": "The mythical ancestor of the Incas, founder of their dynasty in Cusco according to legend."
+    },
+    "explication": "According to tradition, he had just driven back the Chancas, who were attacking Cusco; he is also credited with Cusco's Temple of the Sun and the fortress of Sacsayhuamán.\n\nSource: https://fr.wikipedia.org/wiki/Pachacutec",
+    "astuce": "Pachacuti, “the transformer”: he transformed the kingdom of Cusco into an empire."
+  },
+  {
+    "id": "b11cb451-fae7-4dda-9331-180323a6a4c1",
+    "statut": "traduite",
+    "enonce": "Which ruler reigned over Tenochtitlan when the conquistador Hernán Cortés was received there, in November 1519?",
+    "reponse": "Moctezuma II",
+    "choix": [
+      "Moctezuma II",
+      "Cuauhtémoc",
+      "Cuitláhuac",
+      "Atahualpa"
+    ],
+    "notesParChoix": {
+      "Cuauhtémoc": "The last ruler of Tenochtitlan: he reigned during the siege of 1521, and Cortés had him executed in 1525.",
+      "Cuitláhuac": "Moctezuma's brother, who succeeded him in 1520 and died of smallpox a few months later.",
+      "Atahualpa": "The Inca ruler captured by Francisco Pizarro in November 1532: the other great empire brought down by the conquistadors."
+    },
+    "explication": "Moctezuma II welcomed Cortés on November 8, 1519, on the causeway leading to the city and lodged the Spaniards in his palace, before becoming their prisoner there; he died on June 29, 1520, in obscure circumstances, on the eve of the Noche Triste.\n\nSource: https://fr.wikipedia.org/wiki/Moctezuma_II",
+    "astuce": "Traveler's diarrhea in Mexico is called “MONTEZUMA's revenge,” after the ruler who received Cortés."
+  },
+  {
+    "id": "c5bb4e3b-300d-4a9a-8f09-38e083063524",
+    "statut": "traduite",
+    "enonce": "Which sultan retook Jerusalem from the Crusaders in 1187, prompting the launch of the Third Crusade?",
+    "reponse": "Saladin",
+    "choix": [
+      "Saladin",
+      "Baybars",
+      "Nur ad-Din",
+      "Mehmed II"
+    ],
+    "notesParChoix": {
+      "Baybars": "A Mamluk sultan of the 13th century, a little later than Saladin.",
+      "Nur ad-Din": "Ruler of Syria and Saladin's mentor, who died in 1174, before the recapture of Jerusalem.",
+      "Mehmed II": "The Ottoman sultan who took Constantinople in 1453, several centuries later."
+    },
+    "explication": "In 1187, after his victory at Hattin, Saladin besieged and then retook Jerusalem, ending 88 years of Crusader rule over the city.\n\nSource: https://fr.wikipedia.org/wiki/Saladin",
+    "astuce": null
+  },
+  {
+    "id": "d5a9a9cb-58fb-4fde-bf6d-7f9403f4a26d",
+    "statut": "traduite",
+    "enonce": "Which Ottoman sultan failed to take Vienna in the siege of 1529, marking the western limit of Ottoman expansion in Central Europe?",
+    "reponse": "Suleiman the Magnificent",
+    "choix": [
+      "Suleiman the Magnificent",
+      "Bayezid I",
+      "Mehmed II",
+      "Selim I"
+    ],
+    "notesParChoix": {
+      "Bayezid I": "A sultan of the late 14th century, who died in 1403, more than a century before this siege.",
+      "Mehmed II": "A 15th-century sultan, who died in 1481, nearly half a century before this siege.",
+      "Selim I": "Suleiman's father, who died in 1520, nine years before this siege."
+    },
+    "explication": "From September 27 to October 14, 1529, Suleiman the Magnificent's army besieged Vienna without managing to take it before winter; the failure lastingly fixed the border between the Ottoman and Habsburg worlds.\n\nSource: https://fr.wikipedia.org/wiki/Siège_de_Vienne_(1529)",
+    "astuce": null
+  },
+  {
+    "id": "ae8bdc00-e2f0-4a0c-91e9-e5746b8722ff",
+    "statut": "traduite",
+    "enonce": "Which Ottoman sultan crushed, in 1396 near Nicopolis, a great European crusade led by the King of Hungary, Sigismund of Luxembourg?",
+    "reponse": "Bayezid I",
+    "choix": [
+      "Bayezid I",
+      "Mehmed II",
+      "Suleiman the Magnificent",
+      "Osman I"
+    ],
+    "notesParChoix": {
+      "Mehmed II": "The Ottoman sultan who took Constantinople in 1453, nearly sixty years after Nicopolis.",
+      "Suleiman the Magnificent": "A 16th-century sultan, victor at Mohács in 1526 and besieger of Vienna in 1529.",
+      "Osman I": "The legendary founder of the Ottoman dynasty around 1299, long before Nicopolis."
+    },
+    "explication": "On September 25, 1396 (the 28th according to other sources), Bayezid I, nicknamed “the Thunderbolt,” crushed a crusader army whose vanguard was formed by the French knights of John of Nevers, the future John the Fearless. This defeat brought the great crusades of Western Europe to an end.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Nicopolis",
+    "astuce": null
+  },
+  {
+    "id": "64b83f4b-38ec-4637-9536-3d4866f43063",
+    "statut": "traduite",
+    "enonce": "Which Roman senator, a close friend of Julius Caesar, is remembered for taking part in his assassination in 44 BC?",
+    "reponse": "Marcus Junius Brutus",
+    "choix": [
+      "Marcus Junius Brutus",
+      "Mark Antony",
+      "Cicero",
+      "Pompey"
+    ],
+    "notesParChoix": {
+      "Mark Antony": "A loyal follower of Caesar, he was spared by the conspirators at Brutus's request, and later defeated him at Philippi.",
+      "Cicero": "The conspirators kept their plan from him, fearing his caution would hold them back.",
+      "Pompey": "Caesar's rival, he had died in Egypt back in 48 BC, four years before the Ides of March."
+    },
+    "explication": "According to Suetonius, who reports it as hearsay, Caesar is said to have cried out to him in Greek, “You too, my child?”; passed into Latin as “Tu quoque, mi fili,” the phrase has become emblematic of betrayal in the West.\n\nSource: https://fr.wikipedia.org/wiki/Marcus_Junius_Brutus",
+    "astuce": "“Et tu, Brute?”: in Shakespeare, Caesar dies calling out to Brutus."
+  },
+  {
+    "id": "02f206c2-7028-46b0-b3e6-3231d2e25c77",
+    "statut": "traduite",
+    "enonce": "Which secret agreement, concluded in 1916 between France and the United Kingdom, set out, in the midst of World War I, a division of influence over the Arab territories of the Ottoman Empire?",
+    "reponse": "The Sykes–Picot Agreement",
+    "choix": [
+      "The Sykes–Picot Agreement",
+      "The Balfour Declaration",
+      "The Treaty of Sèvres",
+      "The Treaty of Lausanne"
+    ],
+    "notesParChoix": {
+      "The Balfour Declaration": "A British statement of 1917 in favor of a Jewish national home in Palestine, separate from this agreement.",
+      "The Treaty of Sèvres": "The 1920 treaty that officially dismembered the defeated Ottoman Empire.",
+      "The Treaty of Lausanne": "The 1923 treaty that set the borders of modern Turkey, replacing the Treaty of Sèvres."
+    },
+    "explication": "Negotiated in secret and signed in May 1916, the Sykes–Picot Agreement, named after the Briton Mark Sykes and the Frenchman François Georges-Picot, provided for dividing the Ottoman Empire's Arab provinces into French and British zones of influence.\n\nSource: https://fr.wikipedia.org/wiki/Accords_Sykes-Picot",
+    "astuce": null
+  },
+  {
+    "id": "bfe48596-0834-492b-92f6-ae79e1a54095",
+    "statut": "traduite",
+    "enonce": "Which 1420 treaty, signed by King Charles VI of France under the influence of the Duke of Burgundy, made King Henry V of England heir to the French crown at the Dauphin's expense?",
+    "reponse": "The Treaty of Troyes",
+    "choix": [
+      "The Treaty of Troyes",
+      "The Treaty of Brétigny",
+      "The Treaty of Picquigny",
+      "The Treaty of Arras"
+    ],
+    "notesParChoix": {
+      "The Treaty of Brétigny": "A 1360 agreement that suspended the Hundred Years' War: it was there that Edward III gave up his claim to the French crown.",
+      "The Treaty of Picquigny": "A 1475 agreement between Louis XI and Edward IV, ending an English campaign.",
+      "The Treaty of Arras": "A 1435 agreement that reconciled Charles VII and the Duke of Burgundy."
+    },
+    "explication": "Signed on May 21, 1420, in Troyes under the influence of the Duke of Burgundy, Philip the Good, the treaty disinherited the Dauphin Charles in favor of Henry V of England, who was meant to unite the two crowns.\n\nSource: https://fr.wikipedia.org/wiki/Traité_de_Troyes",
+    "astuce": "Like the horse at TROY, the Treaty of TROYES let the English enemy inside the walls."
+  },
+  {
+    "id": "244e4dee-f235-4ee5-a12b-b10b4799f7f7",
+    "statut": "traduite",
+    "enonce": "Which 1648 treaty ended the Thirty Years' War in Europe?",
+    "reponse": "The Peace of Westphalia",
+    "choix": [
+      "The Peace of Westphalia",
+      "The Treaty of Utrecht",
+      "The Treaty of Tilsit",
+      "The Peace of Augsburg"
+    ],
+    "notesParChoix": null,
+    "explication": "Signed in Münster and Osnabrück, the treaties of Westphalia ended one of the deadliest conflicts in European history, which had begun thirty years earlier, in 1618. They are often seen as the birth certificate of the modern system of sovereign states, a reading that some historians now consider overstated. The Peace of Augsburg, for its part, dates from 1555.\n\nSource: https://fr.wikipedia.org/wiki/Paix_de_Westphalie",
+    "astuce": null
+  },
+  {
+    "id": "348e8056-3d33-4871-a62b-52122e6960d4",
+    "statut": "traduite",
+    "enonce": "Which 1783 treaty officially ended the American Revolutionary War, with Great Britain recognizing the independence of the United States?",
+    "reponse": "The Treaty of Paris",
+    "choix": [
+      "The Treaty of Paris",
+      "The Treaty of Versailles",
+      "The Treaty of Ghent",
+      "The Declaration of Independence"
+    ],
+    "notesParChoix": {
+      "The Treaty of Versailles": "Signed the same day, September 3, 1783, but between Great Britain on one side and France and Spain on the other: it does not contain the recognition of the United States. Nothing to do with the 1919 treaty.",
+      "The Treaty of Ghent": "Signed in 1814, it ended the Anglo-American War of 1812.",
+      "The Declaration of Independence": "Adopted on July 4, 1776, it proclaimed the independence that Great Britain only recognized in 1783; it is not a treaty."
+    },
+    "explication": "Signed on September 3, 1783, between the United States and Great Britain, it also set the new nation's borders as far as the Mississippi. The same day, at Versailles, Great Britain signed peace with France and Spain: nothing to do with the Treaty of Versailles of 1919.\n\nSource: https://fr.wikipedia.org/wiki/Trait%C3%A9_de_Paris_(1783)",
+    "astuce": "Franklin, the toast of the salons, signed in Paris in 1783 the peace recognizing the United States."
+  },
+  {
+    "id": "b75e2e21-82e6-4785-bf58-6e58b7411e00",
+    "statut": "traduite",
+    "enonce": "Which 1842 treaty, ending the First Opium War, notably ceded the island of Hong Kong to Great Britain?",
+    "reponse": "The Treaty of Nanking",
+    "choix": [
+      "The Treaty of Nanking",
+      "The Treaty of Tientsin",
+      "The Treaty of Shimonoseki",
+      "The Treaty of Portsmouth"
+    ],
+    "notesParChoix": {
+      "The Treaty of Tientsin": "A treaty of 1858, at the end of the Second Opium War: later.",
+      "The Treaty of Shimonoseki": "The 1895 treaty that ended the Sino-Japanese War, unrelated to opium.",
+      "The Treaty of Portsmouth": "The 1905 treaty that ended the Russo-Japanese War."
+    },
+    "explication": "Signed on August 29, 1842, the Treaty of Nanking ended the First Opium War, ceded Hong Kong Island to the United Kingdom and opened five Chinese ports to British trade.\n\nSource: https://fr.wikipedia.org/wiki/Première_guerre_de_l'opium",
+    "astuce": null
+  },
+  {
+    "id": "c4305363-326a-4719-800e-56bf8da8d12a",
+    "statut": "traduite",
+    "enonce": "Which 1919 treaty officially ended the state of war between Germany and the Allies after World War I?",
+    "reponse": "The Treaty of Versailles",
+    "choix": [
+      "The Treaty of Versailles",
+      "The Treaty of Sèvres",
+      "The Treaty of Saint-Germain",
+      "The Armistice of Compiègne"
+    ],
+    "notesParChoix": {
+      "The Treaty of Sèvres": "Signed in 1920 with the Ottoman Empire, it does not concern Germany.",
+      "The Treaty of Saint-Germain": "Also signed in 1919, but with a defeated power other than Germany.",
+      "The Armistice of Compiègne": "Signed on November 11, 1918, it silenced the guns without ending the state of war."
+    },
+    "explication": "Signed on June 28, 1919, in the Hall of Mirrors — the very place where the German Empire had been proclaimed in 1871 — this treaty imposed heavy reparations on Germany, conditions often cited among the causes of World War II.\n\nSource: https://fr.wikipedia.org/wiki/Traité_de_Versailles_(1919)",
+    "astuce": null
+  },
+  {
+    "id": "39afa564-05cb-4618-880c-34a3eff81b8f",
+    "statut": "traduite",
+    "enonce": "Which 911 treaty, concluded between King Charles the Simple and the Viking leader Rollo, founded the Duchy of Normandy?",
+    "reponse": "The Treaty of Saint-Clair-sur-Epte",
+    "choix": [
+      "The Treaty of Saint-Clair-sur-Epte",
+      "The Treaty of Verdun",
+      "The Treaty of Meerssen",
+      "The Treaty of Ribemont"
+    ],
+    "notesParChoix": {
+      "The Treaty of Verdun": "The treaty of 843 that divided the Carolingian Empire among Charlemagne's grandsons.",
+      "The Treaty of Meerssen": "The treaty of 870 that redivided Lotharingia between West and East Francia.",
+      "The Treaty of Ribemont": "The treaty of 880: the kings of West Francia ceded their share of Lotharingia to Louis the Younger in return for his neutrality. No land was given to the Vikings."
+    },
+    "explication": "In 911, Charles the Simple ceded to Rollo a territory around Rouen in exchange for his conversion and his loyalty, laying the foundations of the Duchy of Normandy. The Epte still separates Normandy from Île-de-France.\n\nSource: https://fr.wikipedia.org/wiki/Rollon",
+    "astuce": "Rollo receives the lands “between the EPTE and the sea” at the Treaty of Saint-Clair-sur-EPTE."
+  },
+  {
+    "id": "fdadf248-25cb-4cbe-93d6-2ffc05ed2167",
+    "statut": "traduite",
+    "enonce": "Which treaty, signed in 1659, ended the war between France and Spain and provided for the marriage of Louis XIV to the Infanta Maria Theresa?",
+    "reponse": "The Treaty of the Pyrenees",
+    "choix": [
+      "The Treaty of the Pyrenees",
+      "The Treaty of Nijmegen",
+      "The Treaty of Utrecht",
+      "The Treaty of Aix-la-Chapelle"
+    ],
+    "notesParChoix": {
+      "The Treaty of Nijmegen": "Also signed under Louis XIV, but nearly twenty years later.",
+      "The Treaty of Utrecht": "Much later, and it ended a different war.",
+      "The Treaty of Aix-la-Chapelle": "Nine years later: it ended another war between France and Spain."
+    },
+    "explication": "Negotiated by Mazarin, it was signed on November 7 on Pheasant Island, in the middle of the Bidasoa; France notably gained Roussillon and Artois.\n\nSource: https://fr.wikipedia.org/wiki/Trait%C3%A9_des_Pyr%C3%A9n%C3%A9es",
+    "astuce": "Signed at the foot of the Pyrenees, on Pheasant Island, which switches countries every six months."
+  }
+]
