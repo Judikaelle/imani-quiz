@@ -3,7 +3,7 @@
 export const pages = {
   aPropos: {
     titre: "À propos",
-    accroche: "Imani Quizz est un projet open source, fait pour s'amuser et pour apprendre.",
+    accroche: "Imani Quiz est un projet open source, fait pour s'amuser et pour apprendre.",
     raisons: {
       amuser: {
         titre: "Pour s'amuser",

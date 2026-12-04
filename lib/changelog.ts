@@ -144,8 +144,22 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.92.3",
+    date: "2026-12-04",
+    heure: "12:06",
+    pousseur: "Pierre",
+    title: "Imani Quiz, avec un seul z",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le jeu s’écrit Imani Quiz, avec un seul z**, comme son domaine, imaniquiz.co&nbsp;: l’onglet du navigateur, l’écran de connexion, le tuto, la page «&nbsp;À propos&nbsp;» et la trappe de la Battle Royale.",
+      },
+    ],
+  },
+  {
     version: "0.92.2",
     date: "2026-12-04",
+    heure: "12:05",
     pousseur: "Pierre",
     title: "La surveillance, et le debug trié",
     entries: [

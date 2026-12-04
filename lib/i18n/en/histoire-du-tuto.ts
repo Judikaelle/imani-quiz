@@ -15,7 +15,7 @@ export const histoireDuTuto: NonNullable<NonNullable<Traduction["multi"]>["tuto"
   secondes: (s: number) => `${s} s`,
   principe: {
     carteSavoir: `<b>What you know counts. <span class="tt-o">What you think you know</span> does too.</b>`,
-    salut: `Hi! Imani Quizz is a general-knowledge quiz, <b>in real time, against other players</b>. But it has <span class="o">a twist</span>.`,
+    salut: `Hi! Imani Quiz is a general-knowledge quiz, <b>in real time, against other players</b>. But it has <span class="o">a twist</span>.`,
     cartePropositions: `<b>Four choices. <span class="tt-o">Only one</span> is right.</b>`,
     propositions: "First, like in any quiz: you read the question and pick <b>your answer</b> from the choices.",
     carteConfiance: `<b>And you, <span class="tt-m">how sure are you</span>?</b>`,
