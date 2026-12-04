@@ -1,0 +1,802 @@
+[
+  {
+    "id": "5ca0fc03-c6ce-4952-873b-d586894fc967",
+    "statut": "traduite",
+    "enonce": "Amman is the capital of which country?",
+    "reponse": "Jordan",
+    "choix": [
+      "Jordan",
+      "Saudi Arabia",
+      "Iraq",
+      "Syria"
+    ],
+    "notesParChoix": null,
+    "explication": "Amman is the capital of Jordan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q810#inverse",
+    "astuce": "Amman: Jordan, named for the Jordan River on its western border."
+  },
+  {
+    "id": "4a873830-9766-49de-a1b2-ecb06a4998c8",
+    "statut": "traduite",
+    "enonce": "Andorra la Vella is the capital of which country?",
+    "reponse": "Andorra",
+    "choix": [
+      "Andorra",
+      "Liechtenstein",
+      "Monaco",
+      "San Marino"
+    ],
+    "notesParChoix": null,
+    "explication": "Andorra la Vella (its name in Catalan, the official language) is the capital of the Principality of Andorra, tucked in the Pyrenees between France and Spain. The principality has two co-princes: the Bishop of Urgell, in Spain, and the President of the French Republic.\n\nSource: https://www.wikidata.org/wiki/Q228#inverse",
+    "astuce": "Andorra la Vella, above 1,000 m: the highest capital in Europe."
+  },
+  {
+    "id": "45ec2c22-9e75-4023-9814-66acbf0562e9",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'explication range le pays en « (Europe) », alors qu'Ankara est en Anatolie, donc en Asie, comme 97 % de la Turquie.",
+    "enonce": "Ankara is the capital of which country?",
+    "reponse": "Turkey",
+    "choix": [
+      "Turkey",
+      "Azerbaijan",
+      "Greece",
+      "Iran"
+    ],
+    "notesParChoix": null,
+    "explication": "Ankara is the capital of Turkey (Europe).\n\nSource: https://www.wikidata.org/wiki/Q43#inverse",
+    "astuce": "Atatürk moved the capital from Istanbul to Ankara, in Anatolia: Turkish, no longer Ottoman."
+  },
+  {
+    "id": "8282b043-ce78-42ff-a6a7-9ebdf492de5e",
+    "statut": "traduite",
+    "enonce": "Antananarivo is the capital of which country?",
+    "reponse": "Madagascar",
+    "choix": [
+      "Madagascar",
+      "Comoros",
+      "Mauritius",
+      "Mozambique"
+    ],
+    "notesParChoix": null,
+    "explication": "Antananarivo is the capital of Madagascar (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1019#inverse",
+    "astuce": "Antananarivo, “city of the thousand,” for the thousand warriors garrisoned there: Madagascar."
+  },
+  {
+    "id": "aaf397d0-d79d-4b8a-b662-39dc0960e1d0",
+    "statut": "traduite",
+    "enonce": "After Everest, what is the world's second-highest mountain, rising to 8,611 meters on the border between China and Pakistan?",
+    "reponse": "K2",
+    "choix": [
+      "K2",
+      "Kangchenjunga",
+      "Lhotse",
+      "Nanga Parbat"
+    ],
+    "notesParChoix": {
+      "Kangchenjunga": "The world's 3rd-highest mountain (8,586 m), on the Nepal–India border.",
+      "Lhotse": "The world's 4th-highest mountain (8,516 m), Everest's next-door neighbor.",
+      "Nanga Parbat": "The world's 9th-highest mountain (8,126 m), in Pakistan."
+    },
+    "explication": "Located in the Karakoram range, K2 is nicknamed the “Savage Mountain”: it is reputed to be far harder and more dangerous to climb than Everest, despite being slightly lower.\n\nSource: https://fr.wikipedia.org/wiki/K2",
+    "astuce": "K2: K for Karakoram, and the 2 fits nicely: it's the world's second-highest peak."
+  },
+  {
+    "id": "8023c7e9-bf43-4932-b11b-3f1e7c4b6331",
+    "statut": "traduite",
+    "enonce": "Asmara is the capital of which country?",
+    "reponse": "Eritrea",
+    "choix": [
+      "Eritrea",
+      "Djibouti",
+      "Sudan",
+      "Ethiopia"
+    ],
+    "notesParChoix": null,
+    "explication": "Asmara is the capital of Eritrea (Africa).\n\nSource: https://www.wikidata.org/wiki/Q986#inverse",
+    "astuce": "Asmara: Eritrea, from Greek erythros, “red,” like the Red Sea along its coast."
+  },
+  {
+    "id": "8f9a6836-b2f0-40af-a2f1-32b983a3f0de",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'explication range le pays en « (Europe) », alors qu'Astana et l'essentiel du Kazakhstan sont en Asie centrale.",
+    "enonce": "Astana is the capital of which country?",
+    "reponse": "Kazakhstan",
+    "choix": [
+      "Kazakhstan",
+      "Kyrgyzstan",
+      "Mongolia",
+      "Uzbekistan"
+    ],
+    "notesParChoix": null,
+    "explication": "Astana is the capital of Kazakhstan (Europe).\n\nSource: https://www.wikidata.org/wiki/Q232#inverse",
+    "astuce": "Astana just means “capital” in Kazakh. The city was renamed five times; Kazakhstan, never."
+  },
+  {
+    "id": "9d173a4d-6e42-401d-b698-d09a5d2deb80",
+    "statut": "traduite",
+    "enonce": "Asunción is the capital of which country?",
+    "reponse": "Paraguay",
+    "choix": [
+      "Paraguay",
+      "Argentina",
+      "Brazil",
+      "Ecuador"
+    ],
+    "notesParChoix": null,
+    "explication": "Asunción is the capital of Paraguay (South America).\n\nSource: https://www.wikidata.org/wiki/Q733#inverse",
+    "astuce": "Asunción, on the Paraguay River: the country is named after its river."
+  },
+  {
+    "id": "759b0677-f76e-494e-937e-884fcb8f076a",
+    "statut": "traduite",
+    "enonce": "Athens is the capital of which country?",
+    "reponse": "Greece",
+    "choix": [
+      "Greece",
+      "Albania",
+      "Bulgaria",
+      "Cyprus"
+    ],
+    "notesParChoix": null,
+    "explication": "Athens is the capital of Greece (Europe).\n\nSource: https://www.wikidata.org/wiki/Q41#inverse",
+    "astuce": "Athens is named for Athena, who won the city from Poseidon with the gift of the olive tree: Greece."
+  },
+  {
+    "id": "e2e80bb8-26c5-4af0-b895-98f3d3aa992a",
+    "statut": "traduite",
+    "enonce": "At about 11,300 km², what is the smallest country in mainland Africa?",
+    "reponse": "The Gambia",
+    "choix": [
+      "The Gambia",
+      "Guinea-Bissau",
+      "Sierra Leone",
+      "Togo"
+    ],
+    "notesParChoix": {
+      "Guinea-Bissau": "About 36,000 km², considerably larger than The Gambia.",
+      "Sierra Leone": "About 72,000 km².",
+      "Togo": "About 56,800 km²."
+    },
+    "explication": "The Gambia is a narrow strip of land on either side of the river of the same name, almost entirely surrounded by Senegal.\n\nSource: https://fr.wikipedia.org/wiki/Gambie",
+    "astuce": "The Gambia is a sliver of land hugging its river: mainland Africa's smallest country."
+  },
+  {
+    "id": "1afc779c-e5cf-49e6-8bf5-d434d662bcb3",
+    "statut": "traduite",
+    "enonce": "At about 9.98 million km², what is the world's second-largest country by area, after Russia?",
+    "reponse": "Canada",
+    "choix": [
+      "Canada",
+      "United States",
+      "China",
+      "Brazil"
+    ],
+    "notesParChoix": {
+      "United States": "About 9.83 million km², slightly smaller than Canada.",
+      "China": "About 9.6 million km²: third or fourth in the world, depending on whether US coastal and territorial waters are counted.",
+      "Brazil": "South America's largest country, but only 5th in the world, at 8.5 million km²."
+    },
+    "explication": "Canada narrowly beats the United States and China, whose exact ranking varies slightly depending on whether certain territorial waters are counted. It owes its 2nd place to its fresh water: on land area alone, China and the United States would both surpass it.\n\nSource: https://fr.wikipedia.org/wiki/Canada",
+    "astuce": "The world's two largest countries are both cold giants: Russia, then Canada."
+  },
+  {
+    "id": "8da28315-df43-4a81-aa73-118a7bde4d9f",
+    "statut": "traduite",
+    "enonce": "Along with Uzbekistan, what is the only other country in the world surrounded entirely by countries that are themselves landlocked (“doubly landlocked”)?",
+    "reponse": "Liechtenstein",
+    "choix": [
+      "Liechtenstein",
+      "Andorra",
+      "Luxembourg",
+      "Kosovo"
+    ],
+    "notesParChoix": {
+      "Andorra": "Landlocked between France and Spain, but both of those countries have a coastline.",
+      "Luxembourg": "Landlocked between three countries that all have a coastline.",
+      "Kosovo": "A Balkan state whose neighbors have access to the sea."
+    },
+    "explication": "Liechtenstein and Uzbekistan are the only two doubly landlocked countries in the world: their direct neighbors (Switzerland and Austria for one; four Central Asian countries and Afghanistan for the other) have no coastline themselves.\n\nSource: https://fr.wikipedia.org/wiki/Liechtenstein",
+    "astuce": "UzbekiSTAN, LiechtenSTEIN: nearly the same ending, and two borders to cross to reach the sea."
+  },
+  {
+    "id": "09b0f188-9acb-428f-9b9a-b1eea553938c",
+    "statut": "traduite",
+    "enonce": "With more than 10 million people in its metropolitan area, which city is the most populous in Nigeria, even though it has no longer been the capital since 1991?",
+    "reponse": "Lagos",
+    "choix": [
+      "Lagos",
+      "Abuja",
+      "Kano",
+      "Ibadan"
+    ],
+    "notesParChoix": {
+      "Abuja": "Nigeria's federal capital since 1991, but far less populous than Lagos.",
+      "Kano": "A major city in northern Nigeria, well behind Lagos in population.",
+      "Ibadan": "A major city in southwestern Nigeria, but far behind Lagos."
+    },
+    "explication": "The Nigerian government moved the capital to Abuja in 1991, partly to slow the already considerable population growth of Lagos.\n\nSource: https://fr.wikipedia.org/wiki/Lagos",
+    "astuce": "Abuja governs, Lagos teems: the capital moved out, but the crowds stayed in Lagos."
+  },
+  {
+    "id": "0276061b-6c43-4f96-a6ae-18c75a358d1f",
+    "statut": "traduite",
+    "enonce": "With an estimated original diameter of 250 to 300 km, which South African astrobleme, more than two billion years old, is the largest known meteorite impact crater on Earth?",
+    "reponse": "Vredefort Dome",
+    "choix": [
+      "Vredefort Dome",
+      "Chicxulub crater",
+      "Sudbury Basin",
+      "Manicouagan crater"
+    ],
+    "notesParChoix": {
+      "Chicxulub crater": "A Mexican crater linked to the extinction of the dinosaurs, about 180 km across.",
+      "Sudbury Basin": "A Canadian impact structure (Ontario), among the largest and oldest known, but smaller than Vredefort.",
+      "Manicouagan crater": "A Quebec crater easily recognized by its ring-shaped lake, but only about a hundred km across."
+    },
+    "explication": "Heavily eroded over time, the Vredefort Dome is now visible only as a partial ring of hills, straddling the Free State and North West provinces; the site has been a UNESCO World Heritage Site since 2005.\n\nSource: https://fr.wikipedia.org/wiki/Dôme_de_Vredefort",
+    "astuce": "VREDEfort, Afrikaans for “fort of peace”: a calm name for the largest known impact crater."
+  },
+  {
+    "id": "20a150a4-36e1-440a-8358-99f6e049d04a",
+    "statut": "traduite",
+    "enonce": "At about 6,700 km long, which African river is traditionally cited as the longest in the world, a title the Amazon disputes depending on how it is measured?",
+    "reponse": "Nile",
+    "choix": [
+      "Nile",
+      "Congo",
+      "Niger",
+      "Zambezi"
+    ],
+    "notesParChoix": {
+      "Congo": "The deepest river in the world, but much shorter (about 4,700 km).",
+      "Niger": "Africa's third-longest river, about 4,200 km.",
+      "Zambezi": "A great river of southern Africa, but only about 2,700 km long."
+    },
+    "explication": "The ranking depends heavily on the starting point chosen for each river: according to the most recent studies, the Amazon may actually be slightly longer than the Nile.\n\nSource: https://fr.wikipedia.org/wiki/Nil",
+    "astuce": "The NILE, mile after mile: the river traditionally cited as the world's longest."
+  },
+  {
+    "id": "6fc10772-2809-46c9-aa4f-c85cf1a04967",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel dans l'astuce : la « ville ronde » a été fondée en 762 par al-Mansur, grand-père de Haroun al-Rachid, qui n'y a que régné.",
+    "enonce": "Baghdad is the capital of which country?",
+    "reponse": "Iraq",
+    "choix": [
+      "Iraq",
+      "Iran",
+      "Jordan",
+      "Syria"
+    ],
+    "notesParChoix": null,
+    "explication": "Baghdad is the capital of Iraq (Asia).\n\nSource: https://www.wikidata.org/wiki/Q796#inverse",
+    "astuce": "Baghdad, on the Tigris: the Abbasid capital, the “Round City” of Harun al-Rashid. Iraq."
+  },
+  {
+    "id": "42442458-6f01-4631-84d2-7550b8afe877",
+    "statut": "traduite",
+    "enonce": "Baku is the capital of which country?",
+    "reponse": "Azerbaijan",
+    "choix": [
+      "Azerbaijan",
+      "Armenia",
+      "Georgia",
+      "Turkmenistan"
+    ],
+    "notesParChoix": null,
+    "explication": "Baku is the capital of Azerbaijan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q227#inverse",
+    "astuce": "Baku, on the Caspian: Azerbaijan, “land of fire,” where oil seeped up and burned in the open."
+  },
+  {
+    "id": "266a14da-33ef-4fa9-bc02-de437dacddbd",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel dans l'astuce : il n'y a pas d'« empire de Tombouctou » ; c'est l'empire du Mali (puis l'empire songhaï) qui tenait Tombouctou — « heir to the Mali Empire » serait juste.",
+    "enonce": "Bamako is the capital of which country?",
+    "reponse": "Mali",
+    "choix": [
+      "Mali",
+      "Burkina Faso",
+      "Ivory Coast",
+      "Senegal"
+    ],
+    "notesParChoix": null,
+    "explication": "Bamako is the capital of Mali (Africa).\n\nSource: https://www.wikidata.org/wiki/Q912#inverse",
+    "astuce": "Bamako, on the Niger: Mali, heir to the empire of Timbuktu."
+  },
+  {
+    "id": "71909341-c00f-4bc3-bac8-13a1b0080b21",
+    "statut": "traduite",
+    "enonce": "Bangkok is the capital of which country?",
+    "reponse": "Thailand",
+    "choix": [
+      "Thailand",
+      "Cambodia",
+      "Laos",
+      "Vietnam"
+    ],
+    "notesParChoix": null,
+    "explication": "Bangkok is the capital of Thailand (Asia).\n\nSource: https://www.wikidata.org/wiki/Q869#inverse",
+    "astuce": "Bangkok has the world's longest ceremonial name; locals say Krung Thep, “City of Angels.” Thailand."
+  },
+  {
+    "id": "473f392b-75ef-4310-9449-f3d0f8c26f12",
+    "statut": "traduite",
+    "enonce": "Bangui is the capital of which country?",
+    "reponse": "Central African Republic",
+    "choix": [
+      "Central African Republic",
+      "Cameroon",
+      "Republic of the Congo",
+      "Chad"
+    ],
+    "notesParChoix": null,
+    "explication": "Bangui is the capital of the Central African Republic (Africa).\n\nSource: https://www.wikidata.org/wiki/Q929#inverse",
+    "astuce": "Bangui, on the Ubangi: the Central African Republic, at the continent's geographic heart."
+  },
+  {
+    "id": "ecb822f2-5c48-43eb-8fb8-b8dfd01f835e",
+    "statut": "traduite",
+    "enonce": "Banjul is the capital of which country?",
+    "reponse": "The Gambia",
+    "choix": [
+      "The Gambia",
+      "Central African Republic",
+      "Republic of the Congo",
+      "Senegal"
+    ],
+    "notesParChoix": null,
+    "explication": "Built by the British in 1816 on St. Mary's Island, at the mouth of the Gambia River, as an outpost against the slave trade, the city was called Bathurst until 1973. It is one of Africa's smallest capitals: the city proper has barely more than 30,000 inhabitants, with most of the population living in the neighboring urban area.\n\nSource: https://www.wikidata.org/wiki/Q1005#inverse",
+    "astuce": "Banjul: The Gambia, a strip of land along its river, enclosed by Senegal except on the sea side."
+  },
+  {
+    "id": "04e40d8e-4c1c-45b7-9a75-e43521d486f3",
+    "statut": "traduite",
+    "enonce": "Belgrade is the capital of which country?",
+    "reponse": "Serbia",
+    "choix": [
+      "Serbia",
+      "Bosnia and Herzegovina",
+      "Croatia",
+      "Montenegro"
+    ],
+    "notesParChoix": null,
+    "explication": "Belgrade is the capital of Serbia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q403#inverse",
+    "astuce": "Belgrade, Beograd, “the white city”: where the Sava meets the Danube, in the heart of Serbia."
+  },
+  {
+    "id": "2e6a684e-3695-4dc6-aa6b-a03a79dc463f",
+    "statut": "traduite",
+    "enonce": "Berlin is the capital of which country?",
+    "reponse": "Germany",
+    "choix": [
+      "Germany",
+      "Austria",
+      "Netherlands",
+      "Poland"
+    ],
+    "notesParChoix": null,
+    "explication": "Berlin is the capital of Germany (Europe).\n\nSource: https://www.wikidata.org/wiki/Q183#inverse",
+    "astuce": "Berlin became the capital of reunified Germany in 1990, after forty years of Bonn."
+  },
+  {
+    "id": "61741fed-64eb-47b0-995b-0ac100455dfe",
+    "statut": "traduite",
+    "enonce": "Bern is the capital of which country?",
+    "reponse": "Switzerland",
+    "choix": [
+      "Switzerland",
+      "Austria",
+      "Belgium",
+      "Luxembourg"
+    ],
+    "notesParChoix": null,
+    "explication": "Bern is the capital of Switzerland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q39#inverse",
+    "astuce": "Not Zurich, not Geneva: Bern, the bear city (Bär), chosen because it dominated no one. Switzerland."
+  },
+  {
+    "id": "fc17e9da-dd05-4d19-990a-cffc69c81f40",
+    "statut": "traduite",
+    "enonce": "Beirut is the capital of which country?",
+    "reponse": "Lebanon",
+    "choix": [
+      "Lebanon",
+      "Cyprus",
+      "Jordan",
+      "Syria"
+    ],
+    "notesParChoix": null,
+    "explication": "Beirut is the capital of Lebanon (Asia).\n\nSource: https://www.wikidata.org/wiki/Q822#inverse",
+    "astuce": "Beirut: Lebanon, named for the snows of Mount Lebanon — laban, “white.”"
+  },
+  {
+    "id": "f27fb207-1666-40a0-8419-e28e571dcbee",
+    "statut": "traduite",
+    "enonce": "Bishkek is the capital of which country?",
+    "reponse": "Kyrgyzstan",
+    "choix": [
+      "Kyrgyzstan",
+      "Kazakhstan",
+      "Uzbekistan",
+      "Tajikistan"
+    ],
+    "notesParChoix": null,
+    "explication": "Bishkek is the capital of Kyrgyzstan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q813#inverse",
+    "astuce": "Bishkek: mountainous Kyrgyzstan, not to be confused with vast, flat Kazakhstan."
+  },
+  {
+    "id": "b17b1611-a2e2-4398-85fb-ea9198a59de5",
+    "statut": "a-adapter",
+    "raison": "Astuce hors sujet (elle parle de la Norvège et de l'Union européenne), traduite telle quelle : à réécrire pour Bissau.",
+    "enonce": "Bissau is the capital of which country?",
+    "reponse": "Guinea-Bissau",
+    "choix": [
+      "Guinea-Bissau",
+      "The Gambia",
+      "Guinea",
+      "Senegal"
+    ],
+    "notesParChoix": null,
+    "explication": "Bissau is the capital of Guinea-Bissau (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1007#inverse",
+    "astuce": "Norway voted no in two referendums, 1972 and 1994: it's in the European Economic Area, not the EU."
+  },
+  {
+    "id": "86e96cd0-67d1-4d4a-86cc-6de9d60509e4",
+    "statut": "traduite",
+    "enonce": "Bogotá is the capital of which country?",
+    "reponse": "Colombia",
+    "choix": [
+      "Colombia",
+      "Panama",
+      "Venezuela",
+      "Ecuador"
+    ],
+    "notesParChoix": null,
+    "explication": "Bogotá is the capital of Colombia (South America).\n\nSource: https://www.wikidata.org/wiki/Q739#inverse",
+    "astuce": "Bogotá sits at 2,640 m on a high Andean plateau: Colombia, named for Christopher Columbus."
+  },
+  {
+    "id": "53dbc36d-a092-4315-b277-f6a57ca1feb6",
+    "statut": "traduite",
+    "enonce": "Brasília is the capital of which country?",
+    "reponse": "Brazil",
+    "choix": [
+      "Brazil",
+      "Argentina",
+      "Colombia",
+      "Portugal"
+    ],
+    "notesParChoix": null,
+    "explication": "Brasília is the capital of Brazil (South America).\n\nSource: https://www.wikidata.org/wiki/Q155#inverse",
+    "astuce": "Brasília, built from nothing in four years, inland, so the coast would stop holding it all: Brazil."
+  },
+  {
+    "id": "2e75312f-e4ef-477b-bb28-5cef86a18468",
+    "statut": "traduite",
+    "enonce": "Bratislava is the capital of which country?",
+    "reponse": "Slovakia",
+    "choix": [
+      "Slovakia",
+      "Austria",
+      "Hungary",
+      "Czech Republic"
+    ],
+    "notesParChoix": null,
+    "explication": "Bratislava is the capital of Slovakia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q214#inverse",
+    "astuce": "Bratislava and Vienna, some 60 km apart, are Europe's two closest capitals: Slovakia."
+  },
+  {
+    "id": "bf6d3dd7-1cad-4a08-93b5-f9342bd66b7a",
+    "statut": "traduite",
+    "enonce": "Brazzaville is the capital of which country?",
+    "reponse": "Republic of the Congo",
+    "choix": [
+      "Republic of the Congo",
+      "Cameroon",
+      "Gabon",
+      "Central African Republic"
+    ],
+    "notesParChoix": null,
+    "explication": "The city was born in 1880, when explorer Pierre Savorgnan de Brazza obtained a treaty from King Makoko placing the right bank of the Congo River under French protection. The capital of French Equatorial Africa, it became the capital of Free France in 1940. It faces Kinshasa, capital of the other Congo, the Democratic Republic, on the opposite bank.\n\nSource: https://www.wikidata.org/wiki/Q971#inverse",
+    "astuce": "Brazzaville is named for Savorgnan de Brazza: it's the French Congo, not the Belgian one."
+  },
+  {
+    "id": "be0a5f46-618c-4ca0-bed2-407c81d93ae3",
+    "statut": "traduite",
+    "enonce": "Brussels is the capital of which country?",
+    "reponse": "Belgium",
+    "choix": [
+      "Belgium",
+      "France",
+      "Luxembourg",
+      "Netherlands"
+    ],
+    "notesParChoix": null,
+    "explication": "Brussels is the capital of Belgium (Europe).\n\nSource: https://www.wikidata.org/wiki/Q31#inverse",
+    "astuce": "Brussels: the capital of Belgium, and the seat of the European institutions as well."
+  },
+  {
+    "id": "994ddca8-4cb9-4325-9bcf-57742d09fe13",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel dans l'astuce : la Moldavie, voisine et proposée en piège, est elle aussi de langue latine (roumanophone) ; « seul pays latin de la région » est faux.",
+    "enonce": "Bucharest is the capital of which country?",
+    "reponse": "Romania",
+    "choix": [
+      "Romania",
+      "Bulgaria",
+      "Hungary",
+      "Moldova"
+    ],
+    "notesParChoix": null,
+    "explication": "Bucharest is the capital of Romania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q218#inverse",
+    "astuce": "Bucharest: Romania, the region's only Latin country, surrounded by Slavic languages and Hungarian."
+  },
+  {
+    "id": "2c9d517a-ad60-40f0-bb77-3af0555868a9",
+    "statut": "traduite",
+    "enonce": "Budapest is the capital of which country?",
+    "reponse": "Hungary",
+    "choix": [
+      "Hungary",
+      "Austria",
+      "Romania",
+      "Slovakia"
+    ],
+    "notesParChoix": null,
+    "explication": "Budapest is the capital of Hungary (Europe).\n\nSource: https://www.wikidata.org/wiki/Q28#inverse",
+    "astuce": "Budapest is two cities, Buda on the hills and Pest on the plain, joined in 1873. Hungary."
+  },
+  {
+    "id": "1d04dc73-41c4-4769-9d6c-21747af319d3",
+    "statut": "traduite",
+    "enonce": "Buenos Aires is the capital of which country?",
+    "reponse": "Argentina",
+    "choix": [
+      "Argentina",
+      "Chile",
+      "Paraguay",
+      "Uruguay"
+    ],
+    "notesParChoix": null,
+    "explication": "Buenos Aires is the capital of Argentina (South America).\n\nSource: https://www.wikidata.org/wiki/Q414#inverse",
+    "astuce": "Buenos Aires: Our Lady of “Good Air,” patron of sailors, on the Río de la Plata. Argentina."
+  },
+  {
+    "id": "967c69db-985b-419a-be31-2974f0db762a",
+    "statut": "traduite",
+    "enonce": "Canberra is the capital of which country?",
+    "reponse": "Australia",
+    "choix": [
+      "Australia",
+      "South Africa",
+      "Canada",
+      "New Zealand"
+    ],
+    "notesParChoix": null,
+    "explication": "Canberra is the capital of Australia (Oceania).\n\nSource: https://www.wikidata.org/wiki/Q408#inverse",
+    "astuce": "Sydney and Melbourne both claimed it, so Australia built Canberra in between, much closer to Sydney."
+  },
+  {
+    "id": "b242ec6e-a08d-4822-a41e-fdba31c6eaa9",
+    "statut": "traduite",
+    "enonce": "Caracas is the capital of which country?",
+    "reponse": "Venezuela",
+    "choix": [
+      "Venezuela",
+      "Colombia",
+      "Guyana",
+      "Ecuador"
+    ],
+    "notesParChoix": null,
+    "explication": "Caracas is the capital of Venezuela (South America).\n\nSource: https://www.wikidata.org/wiki/Q717#inverse",
+    "astuce": "Caracas: Venezuela, “little Venice,” which the Spanish saw in the stilt houses of Lake Maracaibo."
+  },
+  {
+    "id": "1c390e8d-9fe4-4f77-9c00-f4444f6adda9",
+    "statut": "traduite",
+    "enonce": "Chișinău is the capital of which country?",
+    "reponse": "Moldova",
+    "choix": [
+      "Moldova",
+      "Belarus",
+      "Romania",
+      "Ukraine"
+    ],
+    "notesParChoix": null,
+    "explication": "Chișinău is the capital of Moldova (Europe).\n\nSource: https://www.wikidata.org/wiki/Q217#inverse",
+    "astuce": "Chișinău: Moldova, wedged between Romania and Ukraine, Romanian-speaking without being Romania."
+  },
+  {
+    "id": "71b6c29c-9f7c-4b57-bf6f-cce9540830fb",
+    "statut": "traduite",
+    "enonce": "What is the informal name for the vast, sparsely populated desert region that covers Australia's interior?",
+    "reponse": "The Outback",
+    "choix": [
+      "The Outback",
+      "The bush",
+      "The savanna",
+      "The Northern Territory"
+    ],
+    "notesParChoix": {
+      "The bush": "The bush means the wild country beyond the towns; the Outback begins farther out, drier and more remote.",
+      "The savanna": "A tropical landscape of grasses and scattered trees: a type of environment, not the name of Australia's interior.",
+      "The Northern Territory": "An official subdivision of Australia, with Darwin as its capital, largely in the Outback: an administrative name, not a nickname."
+    },
+    "explication": "This region covers most of Australia's territory but is home to only a tiny fraction of its population, which is overwhelmingly concentrated along the coasts.\n\nSource: https://fr.wikipedia.org/wiki/Outback_australien",
+    "astuce": "OUTBACK, the land “out back”: the hinterland, behind the cities on the coast."
+  },
+  {
+    "id": "206bf5be-aec1-4af4-ade9-d5ecff89ef59",
+    "statut": "traduite",
+    "enonce": "Conakry is the capital of which country?",
+    "reponse": "Guinea",
+    "choix": [
+      "Guinea",
+      "Guinea-Bissau",
+      "Sierra Leone",
+      "Senegal"
+    ],
+    "notesParChoix": null,
+    "explication": "Conakry spreads over the Kaloum Peninsula, jutting into the Atlantic, and over the small island of Tombo, where it began. The capital of French Guinea from the 1890s, it remained the country's capital at independence: in 1958, Guinea was the only French colony to vote “no” in General de Gaulle's referendum, and it became independent right away, led by Ahmed Sékou Touré.\n\nSource: https://www.wikidata.org/wiki/Q1006#inverse",
+    "astuce": "Bissau is the capital of Guinea-BISSAU; Conakry, of plain Guinea."
+  },
+  {
+    "id": "487ffbcd-59b1-480f-ae0a-6c1107536ee5",
+    "statut": "traduite",
+    "enonce": "Rising to 2,228 meters, what is the highest peak in mainland Australia?",
+    "reponse": "Mount Kosciuszko",
+    "choix": [
+      "Mount Kosciuszko",
+      "Mount Bartle Frere",
+      "Mount Bogong",
+      "Mount Townsend"
+    ],
+    "notesParChoix": {
+      "Mount Bartle Frere": "Queensland's highest peak, at 1,611 m.",
+      "Mount Bogong": "The highest point in the state of Victoria, at 1,986 m, in the Victorian Alps.",
+      "Mount Townsend": "Mainland Australia's second-highest peak (2,209 m), 3.7 km north of Kosciuszko: until 1909, it officially bore the name Kosciusko."
+    },
+    "explication": "Located in the Australian Alps, in New South Wales, Mount Kosciuszko is the roof of mainland Australia, but a modest summit: Australia is the world's lowest continent, with an average elevation of 330 meters. Mawson Peak (2,745 m), on Heard Island, an Australian territory, is higher, and Messner's list of the Seven Summits prefers Puncak Jaya (4,884 m), in New Guinea.\n\nSource: https://fr.wikipedia.org/wiki/Mont_Kosciuszko",
+    "astuce": "Polish explorer Strzelecki named Australia's highest peak after a Polish hero: Kosciuszko."
+  },
+  {
+    "id": "66a7db82-7f58-491f-9cd2-63809d71591b",
+    "statut": "traduite",
+    "enonce": "Rising to about a hundred meters, what is the tallest sand dune in Europe?",
+    "reponse": "Dune of Pilat",
+    "choix": [
+      "Dune of Pilat",
+      "Råbjerg Mile",
+      "Bolonia Dune",
+      "Maspalomas Dunes"
+    ],
+    "notesParChoix": {
+      "Råbjerg Mile": "Northern Europe's largest moving dune, in Denmark, but only about forty meters high.",
+      "Bolonia Dune": "A dune on Spain's Atlantic coast, near Cádiz, just over 30 meters high.",
+      "Maspalomas Dunes": "Dunes on Gran Canaria (Spain), lower than the Pilat."
+    },
+    "explication": "Its height has dropped by about ten meters since the early 20th century, as the dune slowly migrates inland under the effect of wind and erosion.\n\nSource: https://fr.wikipedia.org/wiki/Dune_du_Pilat",
+    "astuce": "PILAT, from Gascon pilàt, from Latin pila, “heap”: the tallest heap of sand in Europe."
+  },
+  {
+    "id": "ae5d65e9-0049-42b4-93af-8602319c1906",
+    "statut": "traduite",
+    "enonce": "Dhaka is the capital of which country?",
+    "reponse": "Bangladesh",
+    "choix": [
+      "Bangladesh",
+      "Myanmar",
+      "India",
+      "Nepal"
+    ],
+    "notesParChoix": null,
+    "explication": "Dhaka is the capital of Bangladesh (Asia).\n\nSource: https://www.wikidata.org/wiki/Q902#inverse",
+    "astuce": "Dhaka, on the Ganges delta: Bangladesh, “land of Bengal,” which split from Pakistan in 1971."
+  },
+  {
+    "id": "82a74c4d-ab17-41ce-9cce-d297beaa1dbc",
+    "statut": "traduite",
+    "enonce": "Dakar is the capital of which country?",
+    "reponse": "Senegal",
+    "choix": [
+      "Senegal",
+      "Guinea",
+      "Mali",
+      "Mauritania"
+    ],
+    "notesParChoix": null,
+    "explication": "Dakar is the capital of Senegal (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1041#inverse",
+    "astuce": "Dakar, on the Cap-Vert Peninsula, the westernmost point of mainland Africa. Senegal."
+  },
+  {
+    "id": "c04f632d-cf1a-4ea2-ba39-faa5024dc2ea",
+    "statut": "traduite",
+    "enonce": "Damascus is the capital of which country?",
+    "reponse": "Syria",
+    "choix": [
+      "Syria",
+      "Iraq",
+      "Jordan",
+      "Lebanon"
+    ],
+    "notesParChoix": null,
+    "explication": "Damascus is the capital of Syria (Asia).\n\nSource: https://www.wikidata.org/wiki/Q858#inverse",
+    "astuce": "Damascus is one of the oldest continuously inhabited cities in the world: Syria."
+  },
+  {
+    "id": "29e241f6-70b1-470c-ba64-dbc2b19e0a16",
+    "statut": "traduite",
+    "enonce": "Where in the United States, whose lowest point lies 86 meters below sea level, was the highest air temperature ever measured on Earth (56.7 °C) recorded in 1913, even though some climatologists still dispute the record?",
+    "reponse": "Death Valley",
+    "choix": [
+      "Death Valley",
+      "The Sonoran Desert",
+      "The Imperial Valley",
+      "The Great Salt Lake Basin"
+    ],
+    "notesParChoix": {
+      "The Sonoran Desert": "A large hot desert in Arizona, California and northern Mexico, but Death Valley is not part of it: it belongs to the Mojave Desert, farther north.",
+      "The Imperial Valley": "An irrigated farming plain in Southern California, almost entirely below sea level (−72 m at the edge of the Salton Sea), but not where the record was set.",
+      "The Great Salt Lake Basin": "A basin in Utah, at a much higher elevation: the lake sits at 1,280 m."
+    },
+    "explication": "The 56.7 °C record was measured on July 10, 1913, at Furnace Creek, then called Greenland Ranch, 54 m below sea level; the World Meteorological Organization still recognizes it. Death Valley, in California's Mojave Desert, is also home to the lowest point in North America: Badwater, 86 m below sea level.\n\nSource: https://fr.wikipedia.org/wiki/Vall%C3%A9e_de_la_Mort",
+    "astuce": "Heat to DIE for: the 56.7 °C record belongs to DEATH Valley."
+  },
+  {
+    "id": "87c7e270-5e5b-4cbb-b139-38721a9e6fde",
+    "statut": "traduite",
+    "enonce": "Djibouti is the capital of which country?",
+    "reponse": "Djibouti",
+    "choix": [
+      "Djibouti",
+      "Somalia",
+      "Eritrea",
+      "Ethiopia"
+    ],
+    "notesParChoix": null,
+    "explication": "Djibouti is the capital of Djibouti (Africa).\n\nSource: https://www.wikidata.org/wiki/Q977#inverse",
+    "astuce": "Djibouti: the city and the country share a name, like Kuwait, Panama or Singapore."
+  },
+  {
+    "id": "2a1e8e8f-de32-4f21-bbde-cd0a03a24a53",
+    "statut": "traduite",
+    "enonce": "Dushanbe is the capital of which country?",
+    "reponse": "Tajikistan",
+    "choix": [
+      "Tajikistan",
+      "Afghanistan",
+      "Kyrgyzstan",
+      "Uzbekistan"
+    ],
+    "notesParChoix": null,
+    "explication": "Dushanbe is the capital of Tajikistan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q863#inverse",
+    "astuce": "Dushanbe means “Monday” in Persian: the city grew out of a Monday market. Tajikistan."
+  },
+  {
+    "id": "4e1c247c-9ca1-4f85-9ad4-8ca3a3c7156f",
+    "statut": "traduite",
+    "enonce": "Dublin is the capital of which country?",
+    "reponse": "Ireland",
+    "choix": [
+      "Ireland",
+      "Iceland",
+      "Netherlands",
+      "United Kingdom"
+    ],
+    "notesParChoix": null,
+    "explication": "Dublin is the capital of Ireland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q27#inverse",
+    "astuce": "Dublin, from Irish dubh linn, “black pool”: the dark pool on the Liffey. Ireland."
+  },
+  {
+    "id": "a359fce8-d44a-4d24-9d00-4993d2476632",
+    "statut": "traduite",
+    "enonce": "Yerevan is the capital of which country?",
+    "reponse": "Armenia",
+    "choix": [
+      "Armenia",
+      "Azerbaijan",
+      "Georgia",
+      "Turkey"
+    ],
+    "notesParChoix": null,
+    "explication": "Yerevan is the capital of Armenia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q399#inverse",
+    "astuce": "Yerevan, founded in 782 BC, is one of the oldest inhabited cities in the world: Armenia."
+  }
+]

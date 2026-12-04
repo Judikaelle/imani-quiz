@@ -1,0 +1,760 @@
+[
+  {
+    "id": "fbe88109-a0c3-4223-b44e-4d1e7e43e959",
+    "statut": "traduite",
+    "enonce": "Gaborone is the capital of which country?",
+    "reponse": "Botswana",
+    "choix": [
+      "Botswana",
+      "Namibia",
+      "Zambia",
+      "Zimbabwe"
+    ],
+    "notesParChoix": null,
+    "explication": "Gaborone is the capital of Botswana (Africa).\n\nSource: https://www.wikidata.org/wiki/Q963#inverse",
+    "astuce": "Gaborone: Botswana, most of which is covered by the Kalahari Desert."
+  },
+  {
+    "id": "c14bbfec-427a-4468-8bb0-f74c11ed6309",
+    "statut": "traduite",
+    "enonce": "Gitega is the capital of which country?",
+    "reponse": "Burundi",
+    "choix": [
+      "Burundi",
+      "Rwanda",
+      "Tanzania",
+      "Democratic Republic of the Congo"
+    ],
+    "notesParChoix": null,
+    "explication": "Seven kilometers from Gitega, in the center of the country, the Gishora sanctuary keeps Burundi's sacred drums, whose ritual dance has been on UNESCO's Intangible Cultural Heritage list since 2014. Bujumbura, on the shores of Lake Tanganyika and the capital since independence in 1962, remains the country's economic capital and largest city.\n\nSource: https://www.wikidata.org/wiki/Q967#inverse",
+    "astuce": "In 2019, Gitega took the title of political capital from Bujumbura: this is Burundi."
+  },
+  {
+    "id": "88f27a9d-0248-4c9e-97c1-1aa0749bd687",
+    "statut": "traduite",
+    "enonce": "Hanoi is the capital of which country?",
+    "reponse": "Vietnam",
+    "choix": [
+      "Vietnam",
+      "Cambodia",
+      "Laos",
+      "Thailand"
+    ],
+    "notesParChoix": null,
+    "explication": "Hanoi is the capital of Vietnam (Asia).\n\nSource: https://www.wikidata.org/wiki/Q881#inverse",
+    "astuce": "Hanoi, “inside the river,” in a bend of the Red River: Vietnam. Ho Chi Minh City is in the south."
+  },
+  {
+    "id": "ea2adda9-4ccf-4731-9f30-5df77449ef67",
+    "statut": "traduite",
+    "enonce": "Harare is the capital of which country?",
+    "reponse": "Zimbabwe",
+    "choix": [
+      "Zimbabwe",
+      "Botswana",
+      "Mozambique",
+      "Zambia"
+    ],
+    "notesParChoix": null,
+    "explication": "Harare is the capital of Zimbabwe (Africa).\n\nSource: https://www.wikidata.org/wiki/Q954#inverse",
+    "astuce": "Harare: Zimbabwe, named after the stone ruins of Great Zimbabwe."
+  },
+  {
+    "id": "33d1887d-c0d2-4ed1-85b4-e419a9d7c2bc",
+    "statut": "traduite",
+    "enonce": "Helsinki is the capital of which country?",
+    "reponse": "Finland",
+    "choix": [
+      "Finland",
+      "Estonia",
+      "Norway",
+      "Sweden"
+    ],
+    "notesParChoix": null,
+    "explication": "Helsinki is the capital of Finland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q33#inverse",
+    "astuce": "Helsinki faces Tallinn, eighty kilometers to the south: Finland."
+  },
+  {
+    "id": "c4f0998c-43ea-4838-a756-26f7d2689291",
+    "statut": "traduite",
+    "enonce": "Islamabad is the capital of which country?",
+    "reponse": "Pakistan",
+    "choix": [
+      "Pakistan",
+      "Afghanistan",
+      "Bangladesh",
+      "India"
+    ],
+    "notesParChoix": null,
+    "explication": "Islamabad is the capital of Pakistan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q843#inverse",
+    "astuce": "Islamabad was built from scratch in the 1960s, next to Rawalpindi, to replace Karachi: Pakistan."
+  },
+  {
+    "id": "2dbabe5e-b2a5-403f-867b-e38fb5ef9731",
+    "statut": "traduite",
+    "enonce": "Jakarta is the capital of which country?",
+    "reponse": "Indonesia",
+    "choix": [
+      "Indonesia",
+      "Brunei",
+      "Malaysia",
+      "Philippines"
+    ],
+    "notesParChoix": null,
+    "explication": "Jakarta is the capital of Indonesia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q252#inverse",
+    "astuce": "Jakarta, on Java: Indonesia, the world's largest archipelago and most populous Muslim country."
+  },
+  {
+    "id": "7880c1ec-1d8b-4464-b291-51b052d49442",
+    "statut": "traduite",
+    "enonce": "Jerusalem is the capital of which country?",
+    "reponse": "Israel",
+    "choix": [
+      "Israel",
+      "Cyprus",
+      "Jordan",
+      "Lebanon"
+    ],
+    "notesParChoix": null,
+    "explication": "Jerusalem is the capital of Israel (Asia).\n\nSource: https://www.wikidata.org/wiki/Q801#inverse",
+    "astuce": "Israel proclaims Jerusalem its capital; most embassies stay in Tel Aviv, for lack of recognition."
+  },
+  {
+    "id": "be325314-b5d8-4abe-8045-761b46085c6a",
+    "statut": "traduite",
+    "enonce": "Kabul is the capital of which country?",
+    "reponse": "Afghanistan",
+    "choix": [
+      "Afghanistan",
+      "Iran",
+      "Pakistan",
+      "Tajikistan"
+    ],
+    "notesParChoix": null,
+    "explication": "Kabul is the capital of Afghanistan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q889#inverse",
+    "astuce": "Kabul, in a valley at 1,800 meters, commanding the passes into India: Afghanistan."
+  },
+  {
+    "id": "5a529828-d249-43f2-a8c9-c0d1bbd8c6b6",
+    "statut": "traduite",
+    "enonce": "Kampala is the capital of which country?",
+    "reponse": "Uganda",
+    "choix": [
+      "Uganda",
+      "Rwanda",
+      "Tanzania",
+      "Democratic Republic of the Congo"
+    ],
+    "notesParChoix": null,
+    "explication": "Kampala is the capital of Uganda (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1036#inverse",
+    "astuce": "Kampala is built on hills by Lake Victoria: Uganda."
+  },
+  {
+    "id": "175dfd46-16a2-491e-9550-686e637496c3",
+    "statut": "traduite",
+    "enonce": "Kathmandu is the capital of which country?",
+    "reponse": "Nepal",
+    "choix": [
+      "Nepal",
+      "Bangladesh",
+      "Bhutan",
+      "India"
+    ],
+    "notesParChoix": null,
+    "explication": "The name Kathmandu is said to come from the Kasthamandap, “the wooden shelter,” a pavilion that tradition says was carved from a single tree; it collapsed in the April 2015 earthquake, which killed nearly 9,000 people in Nepal. The city lies in a valley about 1,400 m above sea level, the starting point for most expeditions to Everest; seven groups of temples and palaces in the valley are UNESCO World Heritage Sites.\n\nSource: https://www.wikidata.org/wiki/Q837#inverse",
+    "astuce": "Kathmandu, capital of the only country whose flag isn't rectangular: two triangles, Nepal."
+  },
+  {
+    "id": "1ada52e2-7287-431c-98d8-d1ba46a83c39",
+    "statut": "traduite",
+    "enonce": "Khartoum is the capital of which country?",
+    "reponse": "Sudan",
+    "choix": [
+      "Sudan",
+      "Chad",
+      "Egypt",
+      "Eritrea"
+    ],
+    "notesParChoix": null,
+    "explication": "Khartoum is the capital of Sudan (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1049#inverse",
+    "astuce": "Khartoum, “the elephant's trunk”: the spit of land where the White Nile meets the Blue. Sudan."
+  },
+  {
+    "id": "4e0a8749-ace4-4dc5-9d80-d5dfa1094ca6",
+    "statut": "traduite",
+    "enonce": "Kyiv is the capital of which country?",
+    "reponse": "Ukraine",
+    "choix": [
+      "Ukraine",
+      "Belarus",
+      "Poland",
+      "Russia"
+    ],
+    "notesParChoix": null,
+    "explication": "Kyiv is the capital of Ukraine (Europe).\n\nSource: https://www.wikidata.org/wiki/Q212#inverse",
+    "astuce": "Kyiv, on the Dnieper: Kievan Rus', the shared cradle claimed by both Ukraine and Russia."
+  },
+  {
+    "id": "491008dd-a207-488b-aee5-6bfd165593f4",
+    "statut": "traduite",
+    "enonce": "Kigali is the capital of which country?",
+    "reponse": "Rwanda",
+    "choix": [
+      "Rwanda",
+      "Burundi",
+      "Uganda",
+      "Tanzania"
+    ],
+    "notesParChoix": null,
+    "explication": "Kigali is the capital of Rwanda (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1037#inverse",
+    "astuce": "Kigali, on its hills: Rwanda, “the land of a thousand hills.”"
+  },
+  {
+    "id": "e459cdad-ae7d-4961-ab17-0ce62ff2c0dd",
+    "statut": "traduite",
+    "enonce": "Kinshasa is the capital of which country?",
+    "reponse": "Democratic Republic of the Congo",
+    "choix": [
+      "Democratic Republic of the Congo",
+      "Angola",
+      "Uganda",
+      "Republic of the Congo"
+    ],
+    "notesParChoix": null,
+    "explication": "Founded in 1881 by the explorer Henry Morton Stanley as Léopoldville, in honor of King Leopold II of the Belgians, the city took the name Kinshasa in 1966. With more than fifteen million inhabitants by estimates, it is the largest French-speaking city in the world, ahead of Paris.\n\nSource: https://www.wikidata.org/wiki/Q974#inverse",
+    "astuce": "Facing Brazzaville across the river: Kinshasa, the giant, capital of the DRC."
+  },
+  {
+    "id": "4fb2a311-441b-403d-b68f-7b7ae416cc7b",
+    "statut": "traduite",
+    "enonce": "Kuwait City is the capital of which country?",
+    "reponse": "Kuwait",
+    "choix": [
+      "Kuwait",
+      "Saudi Arabia",
+      "Iraq",
+      "Iran"
+    ],
+    "notesParChoix": null,
+    "explication": "Kuwait City is the capital of Kuwait (Asia).\n\nSource: https://www.wikidata.org/wiki/Q817#inverse",
+    "astuce": "Kuwait: city and country share a name, like San Marino, Djibouti, Panama or Singapore."
+  },
+  {
+    "id": "42a8636d-6745-4828-bc7d-484f224e1398",
+    "statut": "traduite",
+    "enonce": "Kuala Lumpur is the capital of which country?",
+    "reponse": "Malaysia",
+    "choix": [
+      "Malaysia",
+      "Brunei",
+      "Indonesia",
+      "Singapore"
+    ],
+    "notesParChoix": null,
+    "explication": "Kuala Lumpur is the capital of Malaysia, on the Malay Peninsula. It grew out of a tin miners' camp around 1857. Its Petronas Twin Towers (452 m) were the tallest in the world from 1998 to 2004. The federal government began moving in 1999 to Putrajaya, a nearby new town, but Kuala Lumpur remains the official capital.\n\nSource: https://www.wikidata.org/wiki/Q833#inverse",
+    "astuce": "Kuala Lumpur, “muddy confluence” in Malay: the city was born where two rivers meet."
+  },
+  {
+    "id": "0e9362e3-c3e0-49b8-9748-d1b95c085228",
+    "statut": "traduite",
+    "enonce": "Havana is the capital of which country?",
+    "reponse": "Cuba",
+    "choix": [
+      "Cuba",
+      "Costa Rica",
+      "United Kingdom",
+      "United States"
+    ],
+    "notesParChoix": null,
+    "explication": "Havana is the capital of Cuba (North America).\n\nSource: https://www.wikidata.org/wiki/Q241#inverse",
+    "astuce": "Havana, La Habana: the port that sheltered Spain's galleons before the crossing. Cuba."
+  },
+  {
+    "id": "5719a102-8964-4d30-9981-910c087fc274",
+    "statut": "traduite",
+    "enonce": "Valletta is the capital of which country?",
+    "reponse": "Malta",
+    "choix": [
+      "Malta",
+      "Cyprus",
+      "Italy",
+      "Tunisia"
+    ],
+    "notesParChoix": null,
+    "explication": "Valletta is the capital of Malta (Europe).\n\nSource: https://www.wikidata.org/wiki/Q233#inverse",
+    "astuce": "Valletta is named after Grand Master Jean de Valette, who withstood the 1565 siege: Malta."
+  },
+  {
+    "id": "040a086e-b848-475c-9c47-29ceac80a0d1",
+    "statut": "traduite",
+    "enonce": "Cairo is the capital of which country?",
+    "reponse": "Egypt",
+    "choix": [
+      "Egypt",
+      "Jordan",
+      "Libya",
+      "Sudan"
+    ],
+    "notesParChoix": null,
+    "explication": "Cairo is the capital of Egypt (Africa).\n\nSource: https://www.wikidata.org/wiki/Q79#inverse",
+    "astuce": "Cairo, al-Qāhira, “the Victorious”: Africa's largest city, set on the Nile."
+  },
+  {
+    "id": "9dd0d8d3-1189-4769-9e8d-25aead0b3287",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'OCDE compte 38 membres depuis l'entrée du Costa Rica en 2021, non 36.",
+    "enonce": "Which of these countries is not a member of the OECD?",
+    "reponse": "Russia",
+    "choix": [
+      "Russia",
+      "France",
+      "Turkey",
+      "United States"
+    ],
+    "notesParChoix": null,
+    "explication": "Russia is not a member of the OECD, unlike France, the United States and Turkey. The organization has 36 member states.\n\nSource: https://www.wikidata.org/wiki/Q159",
+    "astuce": "Russia's OECD accession, under discussion since 2007, was suspended in 2014: it isn't a member."
+  },
+  {
+    "id": "0dcddf55-08b1-4799-a7e5-1ade837ad45f",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'OCDE compte 38 membres depuis l'entrée du Costa Rica en 2021, non 36.",
+    "enonce": "Which of these countries is not a member of the OECD?",
+    "reponse": "India",
+    "choix": [
+      "India",
+      "Germany",
+      "Italy",
+      "Japan"
+    ],
+    "notesParChoix": null,
+    "explication": "India is not a member of the OECD, unlike Japan, Italy and Germany. The organization has 36 member states.\n\nSource: https://www.wikidata.org/wiki/Q668",
+    "astuce": "The OECD brings together high-income economies: for all its weight, India is not a member."
+  },
+  {
+    "id": "b2a0d37d-cc79-4697-83d3-fc315d5c6203",
+    "statut": "traduite",
+    "enonce": "Which of these countries is not a member of the OECD?",
+    "reponse": "China",
+    "choix": [
+      "China",
+      "Australia",
+      "Finland",
+      "Mexico"
+    ],
+    "notesParChoix": null,
+    "explication": "Founded in 1961 to succeed the OEEC, which had distributed Marshall Plan aid, the OECD brings together market economies: Australia, Finland and Mexico are members, the People's Republic of China is not. The organization has had 38 member countries since Colombia joined in 2020 and Costa Rica in 2021; others, including Brazil, Argentina and Indonesia, are in talks to join.\n\nSource: https://www.wikidata.org/wiki/Q148",
+    "astuce": "The OECD, the “rich countries' club”: China, the world's No. 2 economy, is only a partner."
+  },
+  {
+    "id": "2764c7df-f1da-4a7c-baa6-68e2cea6945e",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'OCDE compte 38 membres depuis l'entrée du Costa Rica en 2021, non 36.",
+    "enonce": "Which of these countries is not a member of the OECD?",
+    "reponse": "Egypt",
+    "choix": [
+      "Egypt",
+      "Canada",
+      "Spain",
+      "United Kingdom"
+    ],
+    "notesParChoix": null,
+    "explication": "Egypt is not a member of the OECD, unlike Canada, Spain and the United Kingdom. The organization has 36 member states.\n\nSource: https://www.wikidata.org/wiki/Q79",
+    "astuce": "The OECD brings together high-income economies: Egypt, despite its size, is not a member."
+  },
+  {
+    "id": "4b62453e-4a1f-4b7d-a348-636f37134ac1",
+    "statut": "traduite",
+    "enonce": "Which of these countries is not a member of NATO?",
+    "reponse": "Argentina",
+    "choix": [
+      "Argentina",
+      "Montenegro",
+      "Slovakia",
+      "Turkey"
+    ],
+    "notesParChoix": null,
+    "explication": "Argentina is not a member of NATO, unlike Slovakia, Turkey and Montenegro. The organization has 32 member states.\n\nSource: https://www.wikidata.org/wiki/Q159",
+    "astuce": "NATO is the North Atlantic: Argentina is in the Southern Hemisphere, and isn't a member."
+  },
+  {
+    "id": "14bf9d98-941b-485b-88aa-e17fe3742e81",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'OTAN compte 32 membres depuis 2024 (Finlande en 2023, Suède en 2024), non 30 — la Finlande, proposée comme membre, n'était même pas dans les 30.",
+    "enonce": "Which of these countries is not a member of NATO?",
+    "reponse": "Ukraine",
+    "choix": [
+      "Ukraine",
+      "Germany",
+      "Finland",
+      "Italy"
+    ],
+    "notesParChoix": null,
+    "explication": "Ukraine is not a member of NATO, unlike Italy, Germany and Finland. The organization has 30 member states.\n\nSource: https://www.wikidata.org/wiki/Q212",
+    "astuce": "Ukraine is applying to join NATO — which presupposes, precisely, that it isn't a member."
+  },
+  {
+    "id": "49ab2c6e-d6ca-4c8f-b5a3-26aac4a4b2bd",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'OTAN compte 32 membres depuis 2024 (Finlande en 2023, Suède en 2024), non 30.",
+    "enonce": "Which of these countries is not a member of NATO?",
+    "reponse": "Switzerland",
+    "choix": [
+      "Switzerland",
+      "Canada",
+      "Spain",
+      "United Kingdom"
+    ],
+    "notesParChoix": null,
+    "explication": "Switzerland is not a member of NATO, unlike Canada, Spain and the United Kingdom. The organization has 30 member states.\n\nSource: https://www.wikidata.org/wiki/Q39",
+    "astuce": "Switzerland has been neutral since 1815: not in NATO, and until 2002 not even in the UN."
+  },
+  {
+    "id": "6a828a17-8f1d-4cb1-b3d0-2c1997cea855",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'OMC compte 166 membres depuis 2024 (Comores et Timor oriental), non 164 ; et ses membres ne sont pas tous des États (l'UE, Hong Kong, Taïwan…).",
+    "enonce": "Which of these countries is not a member of the World Trade Organization?",
+    "reponse": "Iran",
+    "choix": [
+      "Iran",
+      "Angola",
+      "Guinea",
+      "Haiti"
+    ],
+    "notesParChoix": null,
+    "explication": "Iran is not a member of the World Trade Organization, unlike Angola, Haiti and Guinea. The organization has 164 member states.\n\nSource: https://www.wikidata.org/wiki/Q794",
+    "astuce": "Iran has sought WTO membership since 1996 without success: an observer, not a member."
+  },
+  {
+    "id": "5afcff6b-90b4-4880-b618-f7dd144e0999",
+    "statut": "traduite",
+    "enonce": "Which of these countries is not a member of the European Union?",
+    "reponse": "Turkey",
+    "choix": [
+      "Turkey",
+      "Bulgaria",
+      "Cyprus",
+      "Malta"
+    ],
+    "notesParChoix": null,
+    "explication": "Turkey is not a member of the European Union, unlike Malta, Bulgaria and Cyprus. The organization has 27 member states.\n\nSource: https://www.wikidata.org/wiki/Q43",
+    "astuce": "Turkey has been a candidate since 1999 and negotiating since 2005: a candidate, so not a member."
+  },
+  {
+    "id": "af2276f8-cecb-4261-8adf-9dedaeaf2641",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'UE compte 27 États membres, non 26. Et l'astuce française est hors sujet (elle parle de Bissau et de la Guinée-Bissau) : remplacée par une astuce sur les référendums norvégiens de 1972 et 1994, à relire.",
+    "enonce": "Which of these countries is not a member of the European Union?",
+    "reponse": "Norway",
+    "choix": [
+      "Norway",
+      "Estonia",
+      "Finland",
+      "Poland"
+    ],
+    "notesParChoix": null,
+    "explication": "Norway is not a member of the European Union, unlike Estonia, Finland and Poland. The organization has 26 member states.\n\nSource: https://www.wikidata.org/wiki/Q20",
+    "astuce": "Norwegians voted against joining twice, in 1972 and 1994: Norway stays outside the EU."
+  },
+  {
+    "id": "99af301a-322a-4ea5-affa-e80c87c06c28",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : l'Union européenne compte 27 États membres depuis le Brexit (2020), non 26.",
+    "enonce": "Which of these countries is not a member of the European Union?",
+    "reponse": "Ukraine",
+    "choix": [
+      "Ukraine",
+      "Austria",
+      "Portugal",
+      "Sweden"
+    ],
+    "notesParChoix": null,
+    "explication": "Ukraine is not a member of the European Union, unlike Austria, Portugal and Sweden. The organization has 26 member states.\n\nSource: https://www.wikidata.org/wiki/Q212",
+    "astuce": "Ukraine has been a candidate since 2022: a candidate, so not yet a member."
+  },
+  {
+    "id": "c0d3ac1b-8741-4845-adef-9883eca8a807",
+    "statut": "traduite",
+    "enonce": "Which of these countries is not a member of the G20?",
+    "reponse": "Spain",
+    "choix": [
+      "Spain",
+      "Saudi Arabia",
+      "Indonesia",
+      "Turkey"
+    ],
+    "notesParChoix": null,
+    "explication": "Spain is not a member of the G20, unlike Saudi Arabia, Indonesia and Turkey. The organization has 19 member states.\n\nSource: https://www.wikidata.org/wiki/Q29",
+    "astuce": "A permanent guest, but not a member: Spain has a seat at the G20 without belonging to it."
+  },
+  {
+    "id": "2fbb6f9b-2d46-4a2f-b494-9980a4324d35",
+    "statut": "traduite",
+    "enonce": "Which of these countries is not a member of the G20?",
+    "reponse": "Poland",
+    "choix": [
+      "Poland",
+      "Germany",
+      "India",
+      "Mexico"
+    ],
+    "notesParChoix": null,
+    "explication": "Poland is not a member of the G20, unlike Germany, India and Mexico. The organization has 19 member states.\n\nSource: https://www.wikidata.org/wiki/Q36",
+    "astuce": "The EU is a full G20 member: Poland is represented through it, with no seat of its own."
+  },
+  {
+    "id": "a98e66e3-6e2f-4f02-b250-06d6d137beb5",
+    "statut": "traduite",
+    "enonce": "Which of these countries is not a member of the G20?",
+    "reponse": "Norway",
+    "choix": [
+      "Norway",
+      "Italy",
+      "Japan",
+      "Russia"
+    ],
+    "notesParChoix": null,
+    "explication": "Norway is not a member of the G20, unlike Russia, Japan and Italy. The organization has 19 member states.\n\nSource: https://www.wikidata.org/wiki/Q20",
+    "astuce": "Norway is rich but small: the G20 gathers the twenty largest economies, and it isn't one."
+  },
+  {
+    "id": "106d4de9-7498-4bee-87db-4dbc075f706e",
+    "statut": "traduite",
+    "enonce": "Which of these countries is not a member of the G20?",
+    "reponse": "Egypt",
+    "choix": [
+      "Egypt",
+      "Australia",
+      "Canada",
+      "China"
+    ],
+    "notesParChoix": null,
+    "explication": "Egypt is not a member of the G20, unlike the People's Republic of China, Australia and Canada. The organization has 19 member states.\n\nSource: https://www.wikidata.org/wiki/Q79",
+    "astuce": "The G20's only African members: South Africa and, since 2023, the African Union. Not Egypt."
+  },
+  {
+    "id": "24d42e4f-22a2-4365-98da-4d3817de2bf3",
+    "statut": "traduite",
+    "enonce": "Lima is the capital of which country?",
+    "reponse": "Peru",
+    "choix": [
+      "Peru",
+      "Bolivia",
+      "Chile",
+      "Ecuador"
+    ],
+    "notesParChoix": null,
+    "explication": "Founded in 1535 by Francisco Pizarro as the “City of Kings,” Lima became the capital of the Viceroyalty of Peru, from which Spain then governed almost all of its possessions in South America. Built on a coast where it almost never rains, it has some ten million people in its metropolitan area, making it one of the largest cities in the world in a desert zone.\n\nSource: https://www.wikidata.org/wiki/Q419#inverse",
+    "astuce": "Pizarro built Lima, in Peru, on the coast rather than in the Andes: the sea linked it to Spain."
+  },
+  {
+    "id": "79de7e54-d90a-4e3f-8b24-a35507023d37",
+    "statut": "traduite",
+    "enonce": "Lisbon is the capital of which country?",
+    "reponse": "Portugal",
+    "choix": [
+      "Portugal",
+      "Brazil",
+      "Spain",
+      "Morocco"
+    ],
+    "notesParChoix": null,
+    "explication": "Lisbon is the capital of Portugal (Europe).\n\nSource: https://www.wikidata.org/wiki/Q45#inverse",
+    "astuce": "Lisbon, on the Tagus, the westernmost capital of mainland Europe: Portugal."
+  },
+  {
+    "id": "31f49b82-ba0c-4c1d-9886-9c843129cf80",
+    "statut": "traduite",
+    "enonce": "Ljubljana is the capital of which country?",
+    "reponse": "Slovenia",
+    "choix": [
+      "Slovenia",
+      "Austria",
+      "Croatia",
+      "Slovakia"
+    ],
+    "notesParChoix": null,
+    "explication": "Ljubljana is the capital of Slovenia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q215#inverse",
+    "astuce": "Ljubljana has a dragon on its coat of arms and its bridge: Slovenia, between Alps and Adriatic."
+  },
+  {
+    "id": "51dc8aa3-96f9-448a-b698-de928b594478",
+    "statut": "traduite",
+    "enonce": "Lomé is the capital of which country?",
+    "reponse": "Togo",
+    "choix": [
+      "Togo",
+      "Burkina Faso",
+      "Benin",
+      "Ghana"
+    ],
+    "notesParChoix": null,
+    "explication": "Lomé is the capital of Togo (Africa).\n\nSource: https://www.wikidata.org/wiki/Q945#inverse",
+    "astuce": "Lomé, on the Gulf of Guinea: Togo, a narrow strip squeezed between Ghana and Benin."
+  },
+  {
+    "id": "61e3b77c-9f48-4aba-a3b2-31eeecef6f60",
+    "statut": "traduite",
+    "enonce": "London is the capital of which country?",
+    "reponse": "United Kingdom",
+    "choix": [
+      "United Kingdom",
+      "Australia",
+      "Canada",
+      "Ireland"
+    ],
+    "notesParChoix": null,
+    "explication": "London is the capital of the United Kingdom (Europe).\n\nSource: https://www.wikidata.org/wiki/Q145#inverse",
+    "astuce": "The UK's capital, not just England's: Edinburgh, Cardiff and Belfast have their own assemblies."
+  },
+  {
+    "id": "a4b803b2-5cb6-4982-a86b-5a83e329b9ee",
+    "statut": "traduite",
+    "enonce": "Luanda is the capital of which country?",
+    "reponse": "Angola",
+    "choix": [
+      "Angola",
+      "Mozambique",
+      "Namibia",
+      "Zambia"
+    ],
+    "notesParChoix": null,
+    "explication": "Luanda is the capital of Angola (Africa).\n\nSource: https://www.wikidata.org/wiki/Q916#inverse",
+    "astuce": "Luanda, on the Atlantic: Angola, Portuguese-speaking, long Portugal's richest colony."
+  },
+  {
+    "id": "16255d93-b801-4677-abd4-dd23634721d4",
+    "statut": "traduite",
+    "enonce": "Lusaka is the capital of which country?",
+    "reponse": "Zambia",
+    "choix": [
+      "Zambia",
+      "Botswana",
+      "Mozambique",
+      "Namibia"
+    ],
+    "notesParChoix": null,
+    "explication": "Lusaka is the capital of Zambia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q953#inverse",
+    "astuce": "Lusaka: Zambia takes its name from the Zambezi, the river of Victoria Falls."
+  },
+  {
+    "id": "8211505e-2801-4ec2-9ba7-5deb5dcee7fb",
+    "statut": "traduite",
+    "enonce": "Luxembourg is the capital of which country?",
+    "reponse": "Luxembourg",
+    "choix": [
+      "Luxembourg",
+      "Andorra",
+      "Belgium",
+      "Liechtenstein"
+    ],
+    "notesParChoix": null,
+    "explication": "Luxembourg is the capital of Luxembourg (Europe).\n\nSource: https://www.wikidata.org/wiki/Q32#inverse",
+    "astuce": "Luxembourg: the city and the country share a name, like Monaco or Djibouti."
+  },
+  {
+    "id": "f31556a6-2d40-418e-ad0a-a137f507cee1",
+    "statut": "traduite",
+    "enonce": "Madrid is the capital of which country?",
+    "reponse": "Spain",
+    "choix": [
+      "Spain",
+      "Italy",
+      "Morocco",
+      "Portugal"
+    ],
+    "notesParChoix": null,
+    "explication": "Madrid is the capital of Spain (Europe).\n\nSource: https://www.wikidata.org/wiki/Q29#inverse",
+    "astuce": "Madrid, at the country's geometric center, chosen by Philip II for exactly that reason: Spain."
+  },
+  {
+    "id": "defdd78b-7969-4bd0-a53f-97c0820236ce",
+    "statut": "traduite",
+    "enonce": "Manama is the capital of which country?",
+    "reponse": "Bahrain",
+    "choix": [
+      "Bahrain",
+      "Saudi Arabia",
+      "Iran",
+      "Kuwait"
+    ],
+    "notesParChoix": null,
+    "explication": "Bahrain is an archipelago of some thirty natural islands in the Persian Gulf, and Manama spreads across the northeastern tip of the largest one. A former center of pearl diving, the country has been linked to Saudi Arabia since 1986 by the King Fahd Causeway, about 25 kilometers long.\n\nSource: https://www.wikidata.org/wiki/Q398#inverse",
+    "astuce": "Bahrain means “the two seas” in Arabic: a country of islands, with Manama on the largest."
+  },
+  {
+    "id": "e8005a8a-350b-4a49-89ed-f600ed2c12ed",
+    "statut": "traduite",
+    "enonce": "Manila is the capital of which country?",
+    "reponse": "Philippines",
+    "choix": [
+      "Philippines",
+      "Indonesia",
+      "Malaysia",
+      "Vietnam"
+    ],
+    "notesParChoix": null,
+    "explication": "Manila is the capital of the Philippines (Asia).\n\nSource: https://www.wikidata.org/wiki/Q928#inverse",
+    "astuce": "Manila: the Philippines, named after Philip II of Spain."
+  },
+  {
+    "id": "602b37c1-3cc9-489e-a979-cbafe764e1bc",
+    "statut": "traduite",
+    "enonce": "Maputo is the capital of which country?",
+    "reponse": "Mozambique",
+    "choix": [
+      "Mozambique",
+      "Comoros",
+      "Malawi",
+      "Zambia"
+    ],
+    "notesParChoix": null,
+    "explication": "Maputo is the capital of Mozambique (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1029#inverse",
+    "astuce": "Maputo, on the Indian Ocean: Mozambique, Portuguese-speaking, between South Africa and Tanzania."
+  },
+  {
+    "id": "e3c924b8-6a49-441b-9b62-e3a76f251aa4",
+    "statut": "traduite",
+    "enonce": "Mexico City is the capital of which country?",
+    "reponse": "Mexico",
+    "choix": [
+      "Mexico",
+      "Colombia",
+      "Guatemala",
+      "Peru"
+    ],
+    "notesParChoix": null,
+    "explication": "Mexico City is the capital of Mexico (North America).\n\nSource: https://www.wikidata.org/wiki/Q96#inverse",
+    "astuce": "Mexico City stands on the drained lake of Tenochtitlan: the Aztec capital became Mexico's."
+  },
+  {
+    "id": "5003c55c-993b-476d-a5fb-3d9d8c807b84",
+    "statut": "traduite",
+    "enonce": "Minsk is the capital of which country?",
+    "reponse": "Belarus",
+    "choix": [
+      "Belarus",
+      "Latvia",
+      "Lithuania",
+      "Ukraine"
+    ],
+    "notesParChoix": null,
+    "explication": "Minsk is the capital of Belarus (Europe).\n\nSource: https://www.wikidata.org/wiki/Q184#inverse",
+    "astuce": "Minsk: Belarus, “White Russia” — bela means white."
+  },
+  {
+    "id": "102963b0-ada7-4059-9a3a-33afabe6b8c9",
+    "statut": "traduite",
+    "enonce": "Mogadishu is the capital of which country?",
+    "reponse": "Somalia",
+    "choix": [
+      "Somalia",
+      "Djibouti",
+      "Kenya",
+      "Ethiopia"
+    ],
+    "notesParChoix": null,
+    "explication": "Mogadishu is the capital of Somalia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1045#inverse",
+    "astuce": "Mogadishu, on the Indian Ocean, at the tip of the Horn of Africa: Somalia."
+  }
+]

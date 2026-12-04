@@ -1,0 +1,781 @@
+[
+  {
+    "id": "ab98fe6b-a073-4cbb-89cb-45d08682e582",
+    "statut": "traduite",
+    "enonce": "Which salt lake in Djibouti, 155 meters below sea level, is the lowest point in Africa and one of the saltiest bodies of water in the world?",
+    "reponse": "Lake Assal",
+    "choix": [
+      "Lake Assal",
+      "Lake Turkana",
+      "Lake Natron",
+      "Lake Abbe"
+    ],
+    "notesParChoix": {
+      "Lake Turkana": "The world's largest permanent desert lake, in Kenya, but nowhere near as salty.",
+      "Lake Natron": "A highly alkaline lake in Tanzania, known for its red waters.",
+      "Lake Abbe": "A lake on the Djibouti–Ethiopia border, known for its limestone chimneys."
+    },
+    "explication": "With a salinity of about 348 grams per liter, Lake Assal is even saltier than the Dead Sea. It lies in a volcanic depression linked to the East African Rift.\n\nSource: https://fr.wikipedia.org/wiki/Lac_Assal",
+    "astuce": "Say ASSAL fast and you get “a salt” lake, briny and sunk at Africa's lowest point."
+  },
+  {
+    "id": "09899647-7b3b-43c5-9029-30f4a405d7a6",
+    "statut": "traduite",
+    "enonce": "Which tropical forest in Central Africa is the second largest in the world, after the Amazon rainforest?",
+    "reponse": "Congo Basin Forest",
+    "choix": [
+      "Congo Basin Forest",
+      "Daintree Forest",
+      "Mekong Forest",
+      "Guinean Forest"
+    ],
+    "notesParChoix": {
+      "Daintree Forest": "A very ancient Australian rainforest, but far smaller (about 1,200 km²).",
+      "Mekong Forest": "A Southeast Asian forest area, smaller and more fragmented.",
+      "Guinean Forest": "A forest zone in West Africa, much smaller."
+    },
+    "explication": "This forest is shared by six Central African countries and plays a major role as a carbon sink on a global scale. Counting all forest types, it covers more than 268 million hectares, including more than 170 million of dense rainforest.\n\nSource: https://fr.wikipedia.org/wiki/Forêt_du_bassin_du_Congo",
+    "astuce": "The Congo, second twice: its river (by flow) after the Amazon, its forest after the Amazon's."
+  },
+  {
+    "id": "97755bcc-1479-4f67-8df7-d6e85811258b",
+    "statut": "traduite",
+    "enonce": "Which microstate is landlocked between France and Spain?",
+    "reponse": "Andorra",
+    "choix": [
+      "Andorra",
+      "Monaco",
+      "Liechtenstein",
+      "San Marino"
+    ],
+    "notesParChoix": {
+      "Monaco": "A principality on the French Riviera, surrounded by France and the Mediterranean.",
+      "Liechtenstein": "An Alpine principality, between Switzerland and Austria.",
+      "San Marino": "A republic landlocked within Italy."
+    },
+    "explication": "Rare in geopolitics, this principality has two joint heads of state, its co-princes: the President of the French Republic and the Catalan Bishop of Urgell.\n\nSource: https://fr.wikipedia.org/wiki/Andorre",
+    "astuce": "ANDorra, as in AND: wedged between France AND Spain."
+  },
+  {
+    "id": "934b5b1a-0b47-457c-af9b-fd7d53aab152",
+    "statut": "traduite",
+    "enonce": "Which ocean borders East Africa, the Arabian Peninsula, and Australia?",
+    "reponse": "The Indian Ocean",
+    "choix": [
+      "The Indian Ocean",
+      "The Pacific Ocean",
+      "The Atlantic Ocean",
+      "The Arctic Ocean"
+    ],
+    "notesParChoix": {
+      "The Pacific Ocean": "The largest ocean: it washes eastern Australia, but not Africa.",
+      "The Atlantic Ocean": "The second-largest ocean: it borders western Africa, not Australia.",
+      "The Arctic Ocean": "The smallest ocean, around the North Pole: it touches neither Africa nor Australia."
+    },
+    "explication": "The world's third-largest ocean, it is crossed by major shipping routes linking the Middle East, Africa and Asia.\n\nSource: https://fr.wikipedia.org/wiki/Oc%C3%A9an_Indien",
+    "astuce": "INDIA juts out into its waters: it gave its name to the INDIAN Ocean."
+  },
+  {
+    "id": "d9e58c0b-55d3-4de3-8418-54d3bd2192df",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Japan",
+    "choix": [
+      "Japan",
+      "Bangladesh",
+      "South Korea",
+      "Palau"
+    ],
+    "notesParChoix": null,
+    "explication": "The red disc (the “Hinomaru”) represents the rising sun — Japan is, after all, nicknamed “the Land of the Rising Sun.”\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_du_Japon",
+    "astuce": "Japan calls itself NIHON, “origin of the sun”: its flag shows nothing but that sun."
+  },
+  {
+    "id": "98512793-2248-498c-8779-7774fc1f7c94",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Brazil",
+    "choix": [
+      "Brazil",
+      "Jamaica",
+      "Gabon",
+      "Guyana"
+    ],
+    "notesParChoix": {
+      "Jamaica": "A yellow saltire between green and black triangles, with no globe or motto.",
+      "Gabon": "Three horizontal stripes: green, yellow and blue.",
+      "Guyana": "A green field crossed by a yellow arrowhead and a red triangle."
+    },
+    "explication": "The starry globe in the center reproduces the sky over Rio de Janeiro on the morning of November 15, 1889, the day the Republic was proclaimed; each star represents a state, or the Federal District.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_du_Br%C3%A9sil",
+    "astuce": "The motto ORDEM E PROGRESSO is in Portuguese, the language of Brazil."
+  },
+  {
+    "id": "2d0c06af-e91d-4ab3-98b5-7494d6c61f97",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Canada",
+    "choix": [
+      "Canada",
+      "Peru",
+      "Austria",
+      "Lebanon"
+    ],
+    "notesParChoix": null,
+    "explication": "Adopted only in 1965, the flag with the eleven-pointed maple leaf replaced the Canadian Red Ensign, which bore the British Union Jack in its corner.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_du_Canada",
+    "astuce": "A red maple leaf: it's Canada, the land of maple syrup."
+  },
+  {
+    "id": "e6dc9e92-9163-457c-891e-bdea1437296d",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "South Africa",
+    "choix": [
+      "South Africa",
+      "Kenya",
+      "Eswatini",
+      "Botswana"
+    ],
+    "notesParChoix": null,
+    "explication": "Adopted in 1994 at the end of apartheid, it is one of the few national flags in the world with six official colors.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_de_l%27Afrique_du_Sud",
+    "astuce": "Six colors for the “Rainbow Nation”: South Africa."
+  },
+  {
+    "id": "2a81f611-7dc4-4c0a-ab52-13403de0a8fd",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Switzerland",
+    "choix": [
+      "Switzerland",
+      "Denmark",
+      "Georgia",
+      "Tonga"
+    ],
+    "notesParChoix": null,
+    "explication": "Along with the Vatican's, it is one of only two square national flags in the world; its rectangular version is the Swiss civil ensign, flown at sea.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_de_la_Suisse",
+    "astuce": "Red square, white cross: SWITZERLAND. The Red Cross flag is its reverse, in tribute to the country."
+  },
+  {
+    "id": "ca340663-7a71-4420-b726-4809f1f8732a",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Mexico",
+    "choix": [
+      "Mexico",
+      "Italy",
+      "Hungary",
+      "Bangladesh"
+    ],
+    "notesParChoix": null,
+    "explication": "The central emblem, an eagle devouring a snake while perched on a cactus, illustrates an Aztec founding legend.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_du_Mexique",
+    "astuce": "A CACTUS in the middle of the flag? No doubt about it, you're in Mexico."
+  },
+  {
+    "id": "8a6daf9a-b7a1-427f-87a6-e2cc3582900d",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Norway",
+    "choix": [
+      "Norway",
+      "Iceland",
+      "Luxembourg",
+      "Thailand"
+    ],
+    "notesParChoix": {
+      "Iceland": "A red cross edged in white on a blue field: Norway's colors, reversed.",
+      "Luxembourg": "Three horizontal stripes, red, white and light blue, with no cross.",
+      "Thailand": "Five horizontal stripes, red, white, blue, white, red, with no cross."
+    },
+    "explication": "The “Scandinavian” cross, offset toward the hoist, is a design shared by several Nordic countries, inherited from the Danish flag.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_de_la_Norv%C3%A8ge",
+    "astuce": "Blue field like ICEland's ice: Iceland. Red field with a blue cross: Norway."
+  },
+  {
+    "id": "993fb4df-631c-4c5f-b5be-d65df30fc1d5",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "United States",
+    "choix": [
+      "United States",
+      "Chile",
+      "Malaysia",
+      "Uruguay"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of the United States (North America).\n\nSource: https://www.wikidata.org/wiki/Q30",
+    "astuce": "Fifty stars for today's states, thirteen stripes for the founding colonies: the United States."
+  },
+  {
+    "id": "1a8a527d-2e11-4ac6-bb22-9fb90543af99",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "France",
+    "choix": [
+      "France",
+      "Belgium",
+      "Italy",
+      "Mexico"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of France (Europe).\n\nSource: https://www.wikidata.org/wiki/Q142",
+    "astuce": "Blue-white-red vertical stripes: the king's white set between the blue and red of Paris."
+  },
+  {
+    "id": "b96ae824-fc24-409d-b006-9d7dcc5fc584",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Turkey",
+    "choix": [
+      "Turkey",
+      "Azerbaijan",
+      "Pakistan",
+      "Tunisia"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Turkey (Europe).\n\nSource: https://www.wikidata.org/wiki/Q43",
+    "astuce": "Red, white crescent and star near the hoist: Turkey. Tunisia's sit in a centered white disc."
+  },
+  {
+    "id": "1cb6b01c-dfef-4181-b56d-c8d9bb77f41e",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Russia",
+    "choix": [
+      "Russia",
+      "Croatia",
+      "Serbia",
+      "Slovakia"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Russia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q159",
+    "astuce": "White-blue-red stripes, France's colors lying down: Peter the Great brought them from Holland."
+  },
+  {
+    "id": "24f66806-a18c-4dd2-b1c9-17ecaa09a529",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Italy",
+    "choix": [
+      "Italy",
+      "Belgium",
+      "France",
+      "Mexico"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Italy (Europe).\n\nSource: https://www.wikidata.org/wiki/Q38",
+    "astuce": "Green, white, red vertical stripes. Ireland has the same layout, with orange instead of red."
+  },
+  {
+    "id": "f5a868af-0196-47d4-a72a-d730d3c4788b",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Germany",
+    "choix": [
+      "Germany",
+      "Angola",
+      "Belgium",
+      "Uganda"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Germany (Europe).\n\nSource: https://www.wikidata.org/wiki/Q183",
+    "astuce": "Black-red-gold horizontal stripes: Germany. Belgium has the same colors, standing up."
+  },
+  {
+    "id": "e31a0d34-1b3f-4943-ab1f-e8669a3a36a1",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Finland",
+    "choix": [
+      "Finland",
+      "Iceland",
+      "Norway",
+      "Sweden"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Finland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q33",
+    "astuce": "Blue cross on white: the Scandinavian cross, the blue of lakes on snow. Finland."
+  },
+  {
+    "id": "6d5540a9-1fd4-4869-a19d-d5dd4f17f2b1",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "China",
+    "choix": [
+      "China",
+      "Morocco",
+      "Somalia",
+      "Vietnam"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of the People's Republic of China (Asia).\n\nSource: https://www.wikidata.org/wiki/Q148",
+    "astuce": "Red field, one big yellow star and four small ones in an arc: Vietnam has just one, centered."
+  },
+  {
+    "id": "0042042a-804e-42a1-92fd-84726591d4ab",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Australia",
+    "choix": [
+      "Australia",
+      "Brazil",
+      "New Zealand",
+      "United Kingdom"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Australia (Oceania).\n\nSource: https://www.wikidata.org/wiki/Q408",
+    "astuce": "Union Jack, Southern Cross, and a big seven-pointed star: six states plus the territories."
+  },
+  {
+    "id": "a45fd2fb-423f-4986-9932-5b8e0deb29ea",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Spain",
+    "choix": [
+      "Spain",
+      "South Africa",
+      "Portugal",
+      "Zimbabwe"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Spain (Europe).\n\nSource: https://www.wikidata.org/wiki/Q29",
+    "astuce": "Red-yellow-red, the yellow twice as wide, with the arms toward the hoist: Spain."
+  },
+  {
+    "id": "8f34e667-9b20-4ea1-936b-30dd634ebcc0",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "United Kingdom",
+    "choix": [
+      "United Kingdom",
+      "Australia",
+      "Fiji",
+      "New Zealand"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of the United Kingdom (Europe).\n\nSource: https://www.wikidata.org/wiki/Q145",
+    "astuce": "Union Jack: crosses of St. George, St. Andrew, St. Patrick (England, Scotland, Ireland): the UK."
+  },
+  {
+    "id": "d077a5e1-7104-4ada-885b-f68017be79be",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Poland",
+    "choix": [
+      "Poland",
+      "Indonesia",
+      "Malta",
+      "Singapore"
+    ],
+    "notesParChoix": null,
+    "explication": "The white and red come from the country's coat of arms, a white eagle on a red shield. The two-color flag was adopted in 1919, shortly after independence was restored. Since 2004, May 2 has been Polish Flag Day.\n\nSource: https://www.wikidata.org/wiki/Q36",
+    "astuce": "White on top and red below: Poland. Flip it, and it's Indonesia or Monaco."
+  },
+  {
+    "id": "57505920-3937-404b-92a5-fdeec7414dbc",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Egypt",
+    "choix": [
+      "Egypt",
+      "Iraq",
+      "Sudan",
+      "Syria"
+    ],
+    "notesParChoix": null,
+    "explication": "Adopted in 1984, Egypt's flag has three horizontal stripes, most often read this way: red for the period before the 1952 revolution, white for that revolution, carried out without bloodshed, and black for the end of oppression. The golden eagle in the center sets it apart from its cousins: Iraq writes “Allahu akbar” in green on the same stripes, Yemen leaves them bare, and Sudan adds a green triangle at the hoist.\n\nSource: https://www.wikidata.org/wiki/Q79",
+    "astuce": "The golden eagle in the center is Saladin's, sultan of Egypt at the time of the Crusades."
+  },
+  {
+    "id": "46958804-e164-4455-b973-a19ee066d14c",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Ukraine",
+    "choix": [
+      "Ukraine",
+      "Albania",
+      "Poland",
+      "Switzerland"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Ukraine (Europe).\n\nSource: https://www.wikidata.org/wiki/Q212",
+    "astuce": "Two horizontal stripes, blue over yellow: the sky over wheat fields. Ukraine."
+  },
+  {
+    "id": "5d9444de-cc83-4e4b-9e47-aa4f2b4786b3",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Belgium",
+    "choix": [
+      "Belgium",
+      "Germany",
+      "France",
+      "Italy"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Belgium (Europe).\n\nSource: https://www.wikidata.org/wiki/Q31",
+    "astuce": "Black-yellow-red vertical stripes: Belgium. Germany has the same colors, lying down."
+  },
+  {
+    "id": "9a22d4f7-1a48-426c-b388-0d3f3ca873dd",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Israel",
+    "choix": [
+      "Israel",
+      "Argentina",
+      "Greece",
+      "Uruguay"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Israel (Asia).\n\nSource: https://www.wikidata.org/wiki/Q801",
+    "astuce": "Two blue stripes on white, as on a prayer shawl, with the Star of David in the center: Israel."
+  },
+  {
+    "id": "5f2c6659-5250-4a4b-a375-a74c8705d795",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Greece",
+    "choix": [
+      "Greece",
+      "Argentina",
+      "Israel",
+      "Switzerland"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Greece (Europe).\n\nSource: https://www.wikidata.org/wiki/Q41",
+    "astuce": "Nine stripes for the nine syllables of the cry for independence, and a white cross: Greece."
+  },
+  {
+    "id": "c8c54e27-edc2-4d69-bd80-764f48ab20fe",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Chile",
+    "choix": [
+      "Chile",
+      "Malaysia",
+      "Uruguay",
+      "United States"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Chile (South America).\n\nSource: https://www.wikidata.org/wiki/Q298",
+    "astuce": "Blue canton with a white star, white and red bands: Chile. Texas puts its blue full height."
+  },
+  {
+    "id": "8b342138-6ddc-4298-9cde-b06276046080",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Albania",
+    "choix": [
+      "Albania",
+      "Belgium",
+      "Switzerland",
+      "Ukraine"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Albania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q222",
+    "astuce": "Red field, a lone black double-headed eagle in the center: Albania, the land of eagles."
+  },
+  {
+    "id": "2d6ba16a-882a-4336-b1da-3991f8c18925",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Iran",
+    "choix": [
+      "Iran",
+      "Iraq",
+      "Jordan",
+      "Syria"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Iran (Asia).\n\nSource: https://www.wikidata.org/wiki/Q794",
+    "astuce": "Green-white-red, red emblem, and a calligraphy frieze along the stripes: Allahu akbar, 22 times."
+  },
+  {
+    "id": "66f4143e-c352-46fb-907f-23ff75225fbc",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Algeria",
+    "choix": [
+      "Algeria",
+      "Azerbaijan",
+      "Pakistan",
+      "Turkey"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Algeria (Africa).\n\nSource: https://www.wikidata.org/wiki/Q262",
+    "astuce": "Green and white split vertically, a red crescent and star straddling both: Algeria."
+  },
+  {
+    "id": "78fdd88a-9112-4e97-a632-df3540ac1e78",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Argentina",
+    "choix": [
+      "Argentina",
+      "Greece",
+      "Israel",
+      "Uruguay"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Argentina (South America).\n\nSource: https://www.wikidata.org/wiki/Q414",
+    "astuce": "Sky blue, white, sky blue, with the Sun of May and its human face in the center: Argentina."
+  },
+  {
+    "id": "f4d71f22-3ab0-4d87-b361-2e00df52e56e",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Austria",
+    "choix": [
+      "Austria",
+      "Canada",
+      "Latvia",
+      "Peru"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Austria (Europe).\n\nSource: https://www.wikidata.org/wiki/Q40",
+    "astuce": "Red-white-red horizontal: Austria. Latvia has the same idea, in a dark red with unequal stripes."
+  },
+  {
+    "id": "bb729ea8-3e00-4f69-97d6-c4663df863ba",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Portugal",
+    "choix": [
+      "Portugal",
+      "South Africa",
+      "Spain",
+      "Zimbabwe"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Portugal (Europe).\n\nSource: https://www.wikidata.org/wiki/Q45",
+    "astuce": "Green and red, an armillary sphere and shield at the seam: Portugal and its navigators' tool."
+  },
+  {
+    "id": "c8b5ce9b-8deb-4aec-97ec-3adb86233b35",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Sweden",
+    "choix": [
+      "Sweden",
+      "Finland",
+      "Iceland",
+      "Norway"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Sweden (Europe).\n\nSource: https://www.wikidata.org/wiki/Q34",
+    "astuce": "Yellow cross on blue: the Scandinavian cross, in the colors of the royal arms. Sweden."
+  },
+  {
+    "id": "3422f613-2cda-4644-9001-d6867a700e9d",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Vietnam",
+    "choix": [
+      "Vietnam",
+      "Morocco",
+      "Somalia",
+      "China"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Vietnam (Asia).\n\nSource: https://www.wikidata.org/wiki/Q881",
+    "astuce": "Red field, one yellow five-pointed star in the center: Vietnam. China has five, four of them small."
+  },
+  {
+    "id": "21991dfa-f008-4d5f-8544-4a666798c5cf",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Pakistan",
+    "choix": [
+      "Pakistan",
+      "Algeria",
+      "Azerbaijan",
+      "Bangladesh"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Pakistan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q843",
+    "astuce": "Crescent and star on green, with a white band at the hoist: the white is for non-Muslim minorities."
+  },
+  {
+    "id": "2fbc5a92-4a64-4bcb-ba9c-b30cab866c57",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Croatia",
+    "choix": [
+      "Croatia",
+      "Russia",
+      "Serbia",
+      "Slovakia"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Croatia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q224",
+    "astuce": "Red-white-blue, with a red and white checkerboard in the center: the Croatian šahovnica."
+  },
+  {
+    "id": "4d78177c-1b70-464c-beab-1bdfed38b9fb",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Iceland",
+    "choix": [
+      "Iceland",
+      "Finland",
+      "Norway",
+      "Sweden"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Iceland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q189",
+    "astuce": "Blue field, red cross edged in white: the Scandinavian cross in Norway's colors, reversed. Iceland."
+  },
+  {
+    "id": "aacfb30d-6758-46fa-8d71-192c49deadf4",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Czechia",
+    "choix": [
+      "Czechia",
+      "Croatia",
+      "Estonia",
+      "Iceland"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Czechia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q213",
+    "astuce": "White over red, with a blue wedge from the hoist: Czechia. Without the triangle, it'd be Poland."
+  },
+  {
+    "id": "befba5e1-f939-4281-9698-fbd76ffd3a5e",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : dans l'astuce, les quatre petites croix du drapeau géorgien sont des croix de Bolnissi, pas des croix de saint Georges ; seule la grande l'est.",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Georgia",
+    "choix": [
+      "Georgia",
+      "Dominica",
+      "Greece",
+      "Switzerland"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Georgia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q230",
+    "astuce": "One large red cross and four small ones on white: St. George's cross, five times. Georgia."
+  },
+  {
+    "id": "0c68a844-74be-4940-b028-90a7fd18e101",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Ethiopia",
+    "choix": [
+      "Ethiopia",
+      "Bolivia",
+      "Ghana",
+      "Lithuania"
+    ],
+    "notesParChoix": null,
+    "explication": "Ethiopia's green, yellow and red — it is one of only two African countries never colonized, along with Liberia, setting aside the Italian occupation of 1936 to 1941 — became the Pan-African colors: Ghana took them up at independence in 1957, and many other countries followed. The blue disc and its radiant five-pointed star were added in 1996; the star stands for the equality and unity of the country's peoples.\n\nSource: https://www.wikidata.org/wiki/Q115",
+    "astuce": "Green on top, a star on a blue disc: Ethiopia. Bolivia and Ghana put red on top."
+  },
+  {
+    "id": "3ba36894-36b5-4d80-911c-bf3b6541364a",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Romania",
+    "choix": [
+      "Romania",
+      "Colombia",
+      "Moldova",
+      "Venezuela"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Romania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q218",
+    "astuce": "Blue-yellow-red vertical stripes: Romania. Chad has the same colors, with a darker blue."
+  },
+  {
+    "id": "0366ea27-f611-4c61-afeb-3933bf4ab7ac",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Bosnia and Herzegovina",
+    "choix": [
+      "Bosnia and Herzegovina",
+      "Ireland",
+      "Slovakia",
+      "Vatican City"
+    ],
+    "notesParChoix": null,
+    "explication": "With no agreement among Bosniak, Serb and Croat officials, this flag was imposed in 1998 by the international High Representative, Carlos Westendorp: it avoids any symbol specific to one of the three peoples. The yellow triangle evokes both the country's shape and its three constituent peoples; the blue field and white stars refer to Europe. The stars, lined up along the diagonal, are cut off at the top and bottom: they are meant to continue endlessly.\n\nSource: https://www.wikidata.org/wiki/Q225",
+    "astuce": "A yellow triangle, the country's shape, lined with European stars cut off: Bosnia and Herzegovina."
+  },
+  {
+    "id": "18647821-0f0a-40fe-bcef-082c1ab5300a",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Ireland",
+    "choix": [
+      "Ireland",
+      "France",
+      "Italy",
+      "Mexico"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Ireland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q27",
+    "astuce": "Green for Catholics, orange for Protestants, white for peace. Italy has red instead of orange."
+  },
+  {
+    "id": "774e06dc-1510-4ab8-95f1-01ae5ce98492",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Slovakia",
+    "choix": [
+      "Slovakia",
+      "Croatia",
+      "Russia",
+      "Serbia"
+    ],
+    "notesParChoix": null,
+    "explication": "This is the flag of Slovakia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q214",
+    "astuce": "White-blue-red, with a double cross on three hills: Slovakia. Russia has the stripes, but no shield."
+  },
+  {
+    "id": "01bd2159-6061-4ffa-b1d4-4ba6c770d95c",
+    "statut": "traduite",
+    "enonce": "Which Central American country is crossed by a major interoceanic canal, completed in 1914, linking the Atlantic to the Pacific?",
+    "reponse": "Panama",
+    "choix": [
+      "Panama",
+      "Costa Rica",
+      "Nicaragua",
+      "Honduras"
+    ],
+    "notesParChoix": null,
+    "explication": "The canal spares ships a detour of several weeks around Cape Horn, at the southern tip of South America — the United States kept control of it until 1999, when it was fully handed back to Panama.\n\nSource: https://fr.wikipedia.org/wiki/Canal_de_Panama",
+    "astuce": "“A man, a plan, a canal: Panama”: a palindrome reads both ways, as ships cross ocean to ocean."
+  },
+  {
+    "id": "1a4c3edc-1ad6-439d-948d-bcd0db795b61",
+    "statut": "traduite",
+    "enonce": "Which South American country has a capital that was entirely planned and built in the 1950s and '60s, inland rather than on the coast?",
+    "reponse": "Brazil",
+    "choix": [
+      "Brazil",
+      "Argentina",
+      "Chile",
+      "Colombia"
+    ],
+    "notesParChoix": null,
+    "explication": "Brasília replaced Rio de Janeiro as the capital in 1960. It was designed by urban planner Lúcio Costa — on a cross-shaped plan, often compared to an airplane — and architect Oscar Niemeyer, to spur the development of the country's interior.\n\nSource: https://fr.wikipedia.org/wiki/Bras%C3%ADlia",
+    "astuce": "BRASília, the capital drawn deep inland, bears its country's name: Brasil, as Brazilians spell it."
+  },
+  {
+    "id": "fe9ff3c7-90be-4c69-a6cf-b7e3c140b52f",
+    "statut": "traduite",
+    "enonce": "Which country is the most populous of all landlocked countries?",
+    "reponse": "Ethiopia",
+    "choix": [
+      "Ethiopia",
+      "Uganda",
+      "Afghanistan",
+      "Nepal"
+    ],
+    "notesParChoix": {
+      "Uganda": "Landlocked too, but less than half as populous.",
+      "Afghanistan": "Landlocked too, but far less populous.",
+      "Nepal": "Landlocked too, but about a quarter as populous."
+    },
+    "explication": "Ethiopia lost its entire Red Sea coastline in 1993, when Eritrea became independent.\n\nSource: https://fr.wikipedia.org/wiki/Pays_sans_littoral",
+    "astuce": "Ethiopia: over 120 million people, nearly twice France's population, and not a meter of coast."
+  }
+]
