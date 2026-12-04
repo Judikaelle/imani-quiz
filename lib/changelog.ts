@@ -147,7 +147,7 @@ export const CHANGELOG: Release[] = [
     version: "0.92.2",
     date: "2026-12-04",
     pousseur: "Pierre",
-    title: "La surveillance",
+    title: "La surveillance, et le debug trié",
     entries: [
       {
         kind: "ajout",
@@ -160,6 +160,10 @@ export const CHANGELOG: Release[] = [
       {
         kind: "ajout",
         text: "**Outillage — un premier lot de questions en anglais**, en pilote&nbsp;: quarante questions vérifiées, dans un fichier du dépôt et pas encore dans le jeu. Trente-huit traduites, deux à adapter&nbsp;; les astuces bâties sur un mot français sont réécrites, pas traduites.",
+      },
+      {
+        kind: "changement",
+        text: "**Outillage — le debug fait le tri**&nbsp;: «&nbsp;Éprouver&nbsp;» part (les pièces du reveal du duel et le barème ne servaient plus), et «&nbsp;Système&nbsp;» se fond dans la Surveillance, qui s’ouvre désormais en arrivant — avec le journal détaillé des erreurs sous ses graphiques, et le nombre de signalements à traiter. Le brouilleur de réseau, le diagnostic de manette et un autocollant à décoller vont dans un petit onglet «&nbsp;Outils&nbsp;». Les anciennes adresses mènent toujours quelque part.",
       },
     ],
   },

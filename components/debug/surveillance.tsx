@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { VERSION } from "@/lib/changelog";
 import type { JourDErreurs, JourDeFrequentation, SanteDUneBase, Surveillance } from "@/lib/surveillance/donnees";
 import { BoutonTesterLAlerte } from "./bouton-tester-l-alerte";
@@ -132,7 +133,7 @@ function Jauge({ valeur, projection, quota }: { valeur: number; projection: numb
   );
 }
 
-export function SurveillancePanel({ donnees, url }: { donnees: Surveillance; url: string }) {
+export function SurveillancePanel({ donnees, url, aTraiter }: { donnees: Surveillance; url: string; aTraiter: number }) {
   const { sante, frequentation, erreurs, consommation, alertesBranchees } = donnees;
   const jours = frequentation.map((f) => f.jour);
   const somme = (cle: keyof Omit<JourDeFrequentation, "jour">) => frequentation.reduce((s, f) => s + f[cle], 0);
@@ -147,19 +148,28 @@ export function SurveillancePanel({ donnees, url }: { donnees: Surveillance; url
           {sante.ok ? "Tout répond" : "Quelque chose ne répond plus"}
         </h2>
         <p className="mb-3 text-xs text-muted-foreground">Relevé à l’ouverture de cette page. Le même que lit le service de surveillance externe.</p>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           <Carte titre="Version servie">
             <p className="text-2xl font-black tabular-nums">{VERSION}</p>
             <p className="text-xs text-muted-foreground">région {sante.region}</p>
           </Carte>
           <Base nom="Base de jeu" base={sante.jeu} />
           <Base nom="Base de questions" base={sante.questions} />
+          <Carte titre="Signalements" ton={aTraiter > 0 ? "var(--candy-gold)" : undefined}>
+            <p className="flex items-center gap-2 text-2xl font-black tabular-nums">
+              <Voyant ok={aTraiter === 0} attente={aTraiter > 0} />
+              {aTraiter}
+            </p>
+            <Link href="/debug?onglet=signalements" className="text-xs font-bold text-[var(--candy-magic)] underline">
+              à traiter · ouvrir la liste ›
+            </Link>
+          </Carte>
           <Carte titre="Pannes du serveur" ton={pannesDuJour > 0 ? "var(--candy-lose)" : undefined}>
             <p className="flex items-center gap-2 text-2xl font-black tabular-nums">
               <Voyant ok={pannesDuJour === 0} />
-              {pannesDuJour} aujourd’hui
+              {pannesDuJour}
             </p>
-            <p className="text-xs text-muted-foreground">{sommeErreurs("serveur")} sur 14 jours</p>
+            <p className="text-xs text-muted-foreground">aujourd’hui · {sommeErreurs("serveur")} sur 14 jours</p>
           </Carte>
         </div>
       </section>
@@ -187,7 +197,7 @@ export function SurveillancePanel({ donnees, url }: { donnees: Surveillance; url
       <section>
         <h2 className="mb-1 text-xl font-black">Ce qui casse</h2>
         <p className="mb-3 text-xs text-muted-foreground">
-          Les erreurs du journal, par jour et par origine. Le détail de chacune est dans l’onglet Système.
+          Les erreurs du journal, par jour et par origine. Le détail de chacune est plus bas, dans « Erreurs remontées ».
         </p>
         <div className="candy-panel grid items-center gap-6 px-5 py-4 lg:grid-cols-2">
           {sommeErreurs("serveur") + sommeErreurs("navigateur") === 0 ? (

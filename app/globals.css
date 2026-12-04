@@ -688,19 +688,6 @@ button:not(:disabled),
   }
 }
 
-@keyframes duel-shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-0.25rem);
-  }
-  75% {
-    transform: translateX(0.25rem);
-  }
-}
-
 /* LA FIN DU TEMPS SE HACHURE, et ne se dit plus seulement en rouge : un motif
    fixe, lisible en niveaux de gris et sans mouvement — le clignotement de
    `.duel-pulse`, lui, s'arrête sous mouvement réduit. Posé au dernier quart
@@ -720,26 +707,6 @@ button:not(:disabled),
   }
   50% {
     opacity: 0.45;
-  }
-}
-
-/* The question card taking the stage: rises, comes into focus, settles. The
-   blur is what separates it from a plain fade — it reads as something being
-   brought forward rather than switched on. */
-@keyframes duel-curtain {
-  0% {
-    opacity: 0;
-    transform: translateY(2.25rem) scale(0.94);
-    filter: blur(10px);
-  }
-  55% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
   }
 }
 
@@ -789,10 +756,6 @@ button:not(:disabled),
   }
 }
 
-.duel-curtain {
-  animation: duel-curtain 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 .duel-from-left {
   animation: duel-from-left 0.95s cubic-bezier(0.22, 1.15, 0.36, 1) both;
 }
@@ -837,22 +800,8 @@ button:not(:disabled),
   }
 }
 
-/* The flash the title card lands on. */
-@keyframes duel-flash {
-  0% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
 .duel-stinger {
   animation: duel-stinger var(--duel-stinger-duree, 2.4s) var(--duel-stinger-courbe, cubic-bezier(0.16, 1, 0.3, 1)) both;
-}
-
-.duel-flash {
-  animation: duel-flash 0.7s ease-out both;
 }
 
 /* Points floating off the score as they're banked. */
@@ -1098,10 +1047,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   animation: duel-pop var(--duel-pop-duree, 0.4s) var(--duel-pop-courbe, ease-out);
 }
 
-.duel-shake {
-  animation: duel-shake 0.3s ease-in-out;
-}
-
 .duel-pulse {
   animation: duel-pulse var(--duel-pulse-duree, 1.4s) var(--duel-pulse-courbe, ease-in-out) infinite;
 }
@@ -1245,9 +1190,7 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .duel-rise,
   .duel-pop,
-  .duel-shake,
   .duel-pulse,
-  .duel-curtain,
   .duel-from-left,
   .duel-from-right,
   .duel-slam,
@@ -1267,7 +1210,6 @@ html[data-arrivee="aucune"] .ui-arrivee { animation: none; }
   .duel-wash i,
   .duel-wash::after,
   .duel-wobble,
-  .duel-flash,
   .duel-capsule {
     animation: none;
   }

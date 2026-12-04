@@ -77,7 +77,6 @@ export const ECRANS_TRADUITS: readonly string[] = [
   "components/quiz/bilan-panels.tsx",
   "components/quiz/calibration-panel.tsx",
   "components/quiz/choix-de-l-arrivee.tsx",
-  "components/quiz/choix-du-rythme.tsx",
   "components/quiz/crans.tsx",
   "components/quiz/duel-menu.tsx",
   "components/quiz/duel-stage.tsx",

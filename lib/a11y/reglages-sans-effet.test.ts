@@ -11,9 +11,9 @@ import { describe, it } from "node:test";
  * 4 octobre 2026 ; ni le récapitulatif du Multijoueur ni la trappe de la
  * royale ne le lisent — la seconde est réglée par le serveur pour toute la
  * table. Qui cherchait plus de temps le trouvait, le réglait, et rien ne
- * bougeait (audit d'accessibilité du 20 novembre 2026). Il reste au Banc
- * d'essai et dans l'onglet Animations du mode debug, où le projecteur du
- * duel tourne encore.
+ * bougeait (audit d'accessibilité du 20 novembre 2026). Il a vécu encore
+ * dans les pièces du reveal du debug, jusqu'à leur retrait le 4 décembre
+ * 2026 : il ne règle plus rien nulle part.
  */
 const racine = join(import.meta.dirname, "..", "..");
 const lire = (f: string) => readFileSync(join(racine, f), "utf8");
@@ -23,8 +23,4 @@ describe("les Options ne proposent que des réglages qui agissent", () => {
     assert.doesNotMatch(lire("components/quiz/options/sections.tsx"), /ChoixDuRythme/);
   });
 
-  it("le gardent au debug, où il règle le projecteur qu'on regarde", () => {
-    assert.match(lire("components/debug/animations-panel.tsx"), /<ChoixDuRythme/);
-    assert.doesNotMatch(lire("components/quiz/choix-du-rythme.tsx"), /même réglage que dans les Options/);
-  });
 });

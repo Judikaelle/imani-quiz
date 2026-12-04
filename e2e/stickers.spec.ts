@@ -4,12 +4,13 @@ import { seConnecter } from "./parcours";
 /**
  * Les stickers se décollent à la souris, comme un autocollant.
  *
- * L'outil « Les pièces du reveal » du debug monte un vrai sticker, décollable,
- * hors de toute partie : c'est là qu'on tire dessus.
+ * Debug › Outils monte un vrai sticker, décollable, hors de toute partie :
+ * c'est là qu'on tire dessus. Il vivait dans « Les pièces du reveal »,
+ * retirées avec l'onglet Éprouver le 4 décembre 2026.
  */
 async function ouvrirLesPieces(page: Page) {
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=eprouver&outil=pieces");
+  await page.goto("/debug?onglet=outils");
   const sticker = page.locator('[data-bloc="stickers"]');
   await expect(sticker).toBeVisible({ timeout: 20_000 });
   // Qu'il ait fini d'arriver : pendant son entrée il est agrandi, et un coin
