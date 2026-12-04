@@ -158,6 +158,10 @@ export const CHANGELOG: Release[] = [
         kind: "ajout",
         text: "**Outillage — tout le corpus traduit en anglais, hors du jeu**&nbsp;: les 3&nbsp;238 questions vérifiées, en 65 lots, dont 3&nbsp;104 prêtes et 134 à adapter (jeux de mots, références surtout françaises, astuces à réécrire, faits douteux). Quatre traducteurs en même temps font un lot de cinquante par minute environ. Les traducteurs ont aussi relevé des erreurs dans des questions «&nbsp;vérifiées&nbsp;» en français — effectifs de l’OCDE, de l’OTAN, de l’UE et de l’OMC périmés, une quarantaine de dates et de chiffres à reprendre, deux astuces interverties —, rassemblées pour être corrigées.",
       },
+      {
+        kind: "ajout",
+        text: "**Outillage — les traductions rangées dans la base de questions**&nbsp;: une table à part, une ligne par question et par langue, que la question supprimée emporte avec elle. Les 3&nbsp;238 questions y sont en anglais&nbsp;; le jeu ne les montre pas encore. `npm run traductions:importer -- en` les y reverse après une retouche de lot, à blanc d’abord.",
+      },
     ],
   },
   {

@@ -3,6 +3,7 @@ import { CHRONO_ACTUEL } from "@/lib/duel/chrono";
 import {
   index,
   integer,
+  primaryKey,
   sqliteTable,
   text,
   uniqueIndex,
@@ -146,6 +147,48 @@ export const quizQuestion = sqliteTable(
     // document_type_type_id above.
     index("quiz_question_fact_check").on(t.factCheck),
   ],
+);
+
+/**
+ * Une question dans une autre langue que le français.
+ *
+ * À part de `quiz_question`, et non en colonnes de plus : le français reste
+ * la source, retouchée depuis Debug › Corpus, et chaque langue la suit sans
+ * l'alourdir. Une ligne par question et par langue ; la question supprimée
+ * emporte ses traductions.
+ *
+ * `a-adapter` dit que le texte existe mais ne tient pas tel quel dans cette
+ * langue — jeu de mots, référence surtout française, astuce à réécrire, fait
+ * douteux recopié fidèlement — et `raison` dit pourquoi. Le jeu ne doit
+ * servir que les `traduite`.
+ *
+ * Écrites par `npm run traductions:importer` depuis lib/corpus/traductions/
+ * (4 décembre 2026 : les 3 238 questions vérifiées, en anglais).
+ */
+export const questionTraduction = sqliteTable(
+  "question_traduction",
+  {
+    questionId: text("question_id")
+      .notNull()
+      .references(() => quizQuestion.id, { onDelete: "cascade" }),
+    langue: text("langue").notNull(),
+    statut: text("statut", { enum: ["traduite", "a-adapter"] }).notNull(),
+    raison: text("raison"),
+    question: text("question").notNull(),
+    // Même ordre que le français : la bonne d'abord.
+    choices: text("choices", { mode: "json" }).$type<string[] | null>(),
+    answer: text("answer").notNull(),
+    // Clés = les mauvaises propositions dans CETTE langue.
+    choiceNotes: text("choice_notes", { mode: "json" }).$type<Record<string, string> | null>(),
+    explanation: text("explanation"),
+    mnemonic: text("mnemonic"),
+    // Le fichier d'où vient la ligne (« lot-017 »), pour la retrouver.
+    lot: text("lot").notNull(),
+    majLe: integer("maj_le", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [primaryKey({ columns: [t.questionId, t.langue] })],
 );
 
 // A completed round (10 questions) — `theme` is the entity_type slug filter
