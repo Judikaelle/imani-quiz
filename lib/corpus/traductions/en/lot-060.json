@@ -1,0 +1,898 @@
+[
+  {
+    "id": "84cb77e9-6e8a-4c69-9811-409c26097949",
+    "statut": "traduite",
+    "enonce": "How many times has Real Madrid been crowned European club champion?",
+    "reponse": "15 times",
+    "choix": [
+      "15 times",
+      "7 times",
+      "6 times",
+      "5 times"
+    ],
+    "notesParChoix": {
+      "7 times": "AC Milan's total, the second most successful club in the competition.",
+      "6 times": "The total of Bayern Munich or Liverpool, far behind Real Madrid.",
+      "5 times": "FC Barcelona's total: one of the most decorated clubs, but far from the record."
+    },
+    "explication": "Real Madrid won its 15th title in 2024, well ahead of AC Milan, second on the honor roll with 7 titles.\n\nSource: https://fr.wikipedia.org/wiki/Real_Madrid_Club_de_F%C3%BAtbol",
+    "astuce": "A rugby union XV fields 15 players: one for each of Real Madrid's European Cups."
+  },
+  {
+    "id": "528c31cb-e6f2-49ae-a1e9-ae0bbfb74949",
+    "statut": "traduite",
+    "enonce": "What is the Major League Baseball single-season home run record, set in 2001?",
+    "reponse": "73",
+    "choix": [
+      "73",
+      "70",
+      "76",
+      "61"
+    ],
+    "notesParChoix": {
+      "70": "Mark McGwire's former record (1998), surpassed by Bonds in 2001.",
+      "76": "A total no one has ever reached in the major leagues: the record remains Bonds's 73.",
+      "61": "Roger Maris's long-standing former record, set in 1961."
+    },
+    "explication": "Barry Bonds hit those 73 home runs in 2001, beating Mark McGwire's previous record (70, 1998); his name was later caught up in the BALCO doping scandal.\n\nSource: https://fr.wikipedia.org/wiki/Barry_Bonds",
+    "astuce": null
+  },
+  {
+    "id": "deffa277-516f-4290-b967-e25e523a4f2b",
+    "statut": "traduite",
+    "enonce": "How many players make up a basketball team on the court?",
+    "reponse": "5",
+    "choix": [
+      "5",
+      "6",
+      "7",
+      "11"
+    ],
+    "notesParChoix": null,
+    "explication": "Each basketball team has five players on the court at a time, with a number of substitutes on the bench that can vary by competition.\n\nSource: https://fr.wikipedia.org/wiki/Basket-ball",
+    "astuce": "Basketball = 5 players, like the 5 fingers that palm the ball one-handed for a dunk."
+  },
+  {
+    "id": "1f2ee3b1-c206-443a-a283-bdc72ea2b711",
+    "statut": "traduite",
+    "enonce": "How many players make up a soccer team on the field, goalkeeper included?",
+    "reponse": "11",
+    "choix": [
+      "11",
+      "10",
+      "12",
+      "9"
+    ],
+    "notesParChoix": null,
+    "explication": "A team has at most 11 players, one of whom is the goalkeeper; under Law 3 of the IFAB Laws of the Game, a match may not, in principle, start or continue if a team has fewer than seven players.\n\nSource: https://www.theifab.com/fr/laws/latest/the-players/",
+    "astuce": "11 players in soccer: two 1s side by side (11), like two goalposts planted next to each other."
+  },
+  {
+    "id": "e4f82473-57cd-4e7f-944d-c50993f78f35",
+    "statut": "traduite",
+    "enonce": "How many gold medals did Michael Phelps win at the 2008 Beijing Olympics alone, a record for a single Games?",
+    "reponse": "8",
+    "choix": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    "notesParChoix": {
+      "7": "That was the record he broke in Beijing, not his own total.",
+      "6": "His tally of titles in Athens in 2004, not in Beijing.",
+      "9": "He was entered in only eight events in Beijing: a ninth title was impossible."
+    },
+    "explication": "In Beijing, Phelps won every event he entered, including three relays, setting seven world records along the way: he thus surpassed Mark Spitz's seven titles at the 1972 Games.\n\nSource: https://fr.wikipedia.org/wiki/Michael_Phelps",
+    "astuce": "The Games opened on 8/8/08 at 8:08 p.m., 8 being lucky in China: Phelps won EIGHT golds there."
+  },
+  {
+    "id": "9bd02e25-b27d-4584-a02c-93fc3684dbe7",
+    "statut": "traduite",
+    "enonce": "How many Olympic medals (gold, silver, bronze) did Norwegian biathlete Ole Einar Bjørndalen win in his career?",
+    "reponse": "14",
+    "choix": [
+      "14",
+      "11",
+      "17",
+      "9"
+    ],
+    "notesParChoix": {
+      "11": "Too few: by 2014, he had already passed the 12 medals of cross-country skier Bjørn Dæhlie, the record at the time.",
+      "17": "No one has that many at the Winter Games: the record, Marit Bjørgen's, is 15.",
+      "9": "Fewer than his gold and silver medals alone (8 + 4 = 12)."
+    },
+    "explication": "The fourteenth, the relay bronze from Sochi 2014, was only awarded to him after the fact, following the disqualification of the Russian relay team for doping. Only his compatriot Marit Bjørgen, a cross-country skier, has done better at the Winter Games, with 15 medals.\n\nSource: https://fr.wikipedia.org/wiki/Ole_Einar_Bj%C3%B8rndalen",
+    "astuce": "8 gold, 4 silver, 2 bronze: halved at each step down the podium, 14 in all."
+  },
+  {
+    "id": "835c03f5-200d-4f27-873e-a631ee5fd8c8",
+    "statut": "traduite",
+    "enonce": "How many Olympic medals did Simone Biles win in total at Rio 2016, Tokyo 2020 and Paris 2024, 7 of them gold?",
+    "reponse": "11",
+    "choix": [
+      "11",
+      "7",
+      "14",
+      "9"
+    ],
+    "notesParChoix": {
+      "7": "Matches only her gold medals, without counting silver and bronze.",
+      "14": "Overestimates her actual Olympic medal total.",
+      "9": "Underestimates her actual Olympic medal total."
+    },
+    "explication": "Biles won 7 gold, 2 silver and 2 bronze medals. That is still well short of the 18 Olympic medals of Soviet gymnast Larisa Latynina.\n\nSource: https://fr.wikipedia.org/wiki/Simone_Biles",
+    "astuce": "From Rio to Paris, Simone Biles won one medal per player on a soccer team: 11."
+  },
+  {
+    "id": "d05d40aa-2438-489e-ab72-735392166e71",
+    "statut": "traduite",
+    "enonce": "How many Grand Slam singles titles did Australia's Margaret Court win, a record among women?",
+    "reponse": "24",
+    "choix": [
+      "24",
+      "22",
+      "26",
+      "23"
+    ],
+    "notesParChoix": {
+      "22": "Two titles short of her total.",
+      "26": "Two too many: her total stops at 24.",
+      "23": "One title short of her total."
+    },
+    "explication": "Between 1960 and 1973, she won the Australian Open 11 times, the French Open and the US Open 5 times each, and Wimbledon 3 times; 13 of those titles came before the Open Era, which began in 1968.\n\nSource: https://fr.wikipedia.org/wiki/Margaret_Smith_Court",
+    "astuce": "Margaret Court has as many Grand Slam singles titles as a day has hours: 24."
+  },
+  {
+    "id": "5d86acb7-e399-4c35-968a-d7d13ce6b3a5",
+    "statut": "traduite",
+    "enonce": "How many Olympic titles had Teddy Riner won in total, individual and team events combined, by the end of the Paris 2024 Games?",
+    "reponse": "5 titles",
+    "choix": [
+      "5 titles",
+      "3 titles",
+      "4 titles",
+      "6 titles"
+    ],
+    "notesParChoix": {
+      "3 titles": "The count of his individual titles alone (London 2012, Rio 2016, Paris 2024), without his two mixed team titles.",
+      "4 titles": "The count of someone who forgets one of his two mixed team titles, in Tokyo in 2021 or in Paris in 2024.",
+      "6 titles": "Riner has seven Olympic medals, but two are bronze (Beijing 2008, Tokyo 2021): the golds come to five."
+    },
+    "explication": "Riner was crowned individual Olympic champion in 2012, 2016 and 2024, and team champion in 2021 (Tokyo) and 2024 (Paris).\n\nSource: https://fr.wikipedia.org/wiki/Teddy_Riner",
+    "astuce": "Riner, a handful of gold: five fingers, five Olympic titles."
+  },
+  {
+    "id": "1ba03b52-5ce2-4ff7-a9b4-0cdc5cac8198",
+    "statut": "traduite",
+    "enonce": "What is the name of the men's team golf competition held every two years between Europe and the United States?",
+    "reponse": "The Ryder Cup",
+    "choix": [
+      "The Ryder Cup",
+      "The Presidents Cup",
+      "The Solheim Cup",
+      "The World Cup of Golf"
+    ],
+    "notesParChoix": null,
+    "explication": "Created in 1927, it originally pitted the United States against Great Britain, before being expanded to all of Europe in 1979. Its women's counterpart, the Solheim Cup, also pits Europe against the United States; the Presidents Cup, for its part, pits the United States against the rest of the world, excluding Europe.\n\nSource: https://fr.wikipedia.org/wiki/Ryder_Cup",
+    "astuce": null
+  },
+  {
+    "id": "2879abce-9c21-4bff-9245-1205e0fbbee3",
+    "statut": "traduite",
+    "enonce": "What is the name of the famous triathlon format that combines a 3.8 km swim, a 180 km bike ride and a full marathon?",
+    "reponse": "The Ironman",
+    "choix": [
+      "The Ironman",
+      "The Super Triathlon",
+      "The Grand Raid",
+      "The Ultraman"
+    ],
+    "notesParChoix": null,
+    "explication": "The first Ironman was held on February 18, 1978, in Honolulu, on the island of Oahu; in 1981, the race moved to Kona, on the island of Hawaii (the Big Island), the historic site of the world championship.\n\nSource: https://fr.wikipedia.org/wiki/Ironman",
+    "astuce": null
+  },
+  {
+    "id": "5a7e4813-0faf-4eb5-9105-9081412667f2",
+    "statut": "traduite",
+    "enonce": "What is the name of the distinctive jersey worn by the leader of the Tour de France general classification?",
+    "reponse": "The yellow jersey",
+    "choix": [
+      "The yellow jersey",
+      "The green jersey",
+      "The polka-dot jersey",
+      "The white jersey"
+    ],
+    "notesParChoix": {
+      "The green jersey": "Rewards the leader of the points classification, created in 1953 and often won by a sprinter.",
+      "The polka-dot jersey": "White with red dots since 1975, it marks out the best climber (King of the Mountains).",
+      "The white jersey": "Worn by the best young rider in the general classification, aged 25 or under that year."
+    },
+    "explication": "Its color was reportedly chosen in reference to the yellow paper of the newspaper L'Auto, which organized the Tour when it was created.\n\nSource: https://fr.wikipedia.org/wiki/Maillot_jaune",
+    "astuce": null
+  },
+  {
+    "id": "472643e9-e7c4-42fd-a4a6-782a5bba3dcb",
+    "statut": "traduite",
+    "enonce": "In baseball, what is the name of a hit that lets the batter circle all the bases and score a run directly?",
+    "reponse": "A home run",
+    "choix": [
+      "A home run",
+      "A strike",
+      "A walk",
+      "A double play"
+    ],
+    "notesParChoix": {
+      "A strike": "A pitch counted against the batter, who swings and misses or lets a ball in the zone go by: on the third strike, the batter is out.",
+      "A walk": "Base on balls: after four pitches outside the zone, the batter is awarded first base without having hit.",
+      "A double play": "A defensive play that retires two offensive players on a single play: a gain for the defense, not for the batter."
+    },
+    "explication": "In Quebec French, it is also called a « coup de circuit ».\n\nSource: https://fr.wikipedia.org/wiki/Coup_de_circuit",
+    "astuce": "HOME run = straight back HOME without stopping: all the way around the bases on a single hit."
+  },
+  {
+    "id": "ddb95c74-1e0c-40c3-a36f-b0d3b5cdca12",
+    "statut": "traduite",
+    "enonce": "In tennis vocabulary, what is the score of 40–40 in a game called?",
+    "reponse": "Deuce",
+    "choix": [
+      "Deuce",
+      "Tiebreak",
+      "Advantage",
+      "Let"
+    ],
+    "notesParChoix": null,
+    "explication": "The next point gives the “advantage” to whoever wins it; lose the following point, and the score goes back to deuce. In French, this score is called « égalité ».\n\nSource: https://fr.wikipedia.org/wiki/Vocabulaire_du_tennis",
+    "astuce": "DEUCE comes from Old French deus, “two”: from deuce, it takes TWO points in a row to win the game."
+  },
+  {
+    "id": "f074ab48-47c8-4d94-88a7-42234b748698",
+    "statut": "traduite",
+    "enonce": "In tennis, what is it called when a player wins all four majors (Australian Open, French Open, Wimbledon, US Open) in the same calendar year?",
+    "reponse": "The Grand Slam",
+    "choix": [
+      "The Grand Slam",
+      "The Golden Slam",
+      "The Triple Crown",
+      "The Masters"
+    ],
+    "notesParChoix": {
+      "The Golden Slam": "The “Golden Slam” also requires the Olympic gold medal in the same year."
+    },
+    "explication": "Among men, only Don Budge (1938) and Rod Laver (1962, 1969) have done it in singles: Budge, and Laver in 1962, were amateurs, and only the 1969 Grand Slam dates from the Open Era.\n\nSource: https://fr.wikipedia.org/wiki/Grand_Chelem_(tennis)",
+    "astuce": "Grand Slam, as in bridge: taking every trick — here, all 4 majors in the same year."
+  },
+  {
+    "id": "e0787577-d3df-469c-9f75-a0975fdd3d55",
+    "statut": "traduite",
+    "enonce": "What is boxing traditionally nicknamed?",
+    "reponse": "The noble art",
+    "choix": [
+      "The noble art",
+      "The street sport",
+      "The art of the fist",
+      "The sport of kings"
+    ],
+    "notesParChoix": null,
+    "explication": "The expression has become dated. The modern rules, which make gloves mandatory, bear the name of an aristocrat, the Marquess of Queensberry, who sponsored them in the 1860s.\n\nSource: https://fr.wikipedia.org/wiki/Boxe_anglaise",
+    "astuce": "The sport of KINGS is horse racing; boxing is merely a NOBLE art."
+  },
+  {
+    "id": "1086721a-2576-477b-a498-4bbc488a60ea",
+    "statut": "traduite",
+    "enonce": "In which present-day country did the ancient Olympic Games originate?",
+    "reponse": "Greece",
+    "choix": [
+      "Greece",
+      "Italy",
+      "Egypt",
+      "Turkey"
+    ],
+    "notesParChoix": null,
+    "explication": "According to tradition, the first Games date back to 776 BC, at Olympia, in honor of Zeus — a sacred truce then guaranteed athletes and visitors safe passage to Olympia, without suspending the wars between Greek city-states.\n\nSource: https://fr.wikipedia.org/wiki/Jeux_olympiques_antiques",
+    "astuce": "OLYMPic Games, games of OLYMPia: the place in Greece where the flame is still lit."
+  },
+  {
+    "id": "c2cd9952-30da-4bde-b15c-38aa6c7d55d2",
+    "statut": "traduite",
+    "enonce": "In which sport did France's men's team become, in 2017, the first team in history to win six world championship titles (1995, 2001, 2009, 2011, 2015, 2017)?",
+    "reponse": "Handball",
+    "choix": [
+      "Handball",
+      "Volleyball",
+      "Water polo",
+      "Ice hockey"
+    ],
+    "notesParChoix": null,
+    "explication": "France's men's handball team, nicknamed “Les Experts,” dominated the sport worldwide for nearly two decades, piling up world, European and Olympic titles with a continuity rarely seen in elite sport.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89quipe_de_France_masculine_de_handball",
+    "astuce": "Six world titles, more than the fingers on one HAND: fitting for HANDball."
+  },
+  {
+    "id": "6dd5fccb-1c11-463a-9846-274da60e21b2",
+    "statut": "traduite",
+    "enonce": "In which sport is Brazil the most successful nation, with five World Cup wins?",
+    "reponse": "Soccer",
+    "choix": [
+      "Soccer",
+      "Volleyball",
+      "Basketball",
+      "Rugby"
+    ],
+    "notesParChoix": {
+      "Volleyball": "A great volleyball nation, Brazil has three men's world titles in the sport (2002, 2006, 2010); the USSR has six.",
+      "Basketball": "Brazil has been world champion twice in the sport, in 1959 and 1963.",
+      "Rugby": "Brazil has never won the Rugby World Cup."
+    },
+    "explication": "Brazil is the only country to have played in every edition of the FIFA World Cup since it began in 1930, winning the trophy in 1958, 1962, 1970, 1994 and 2002.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89quipe_du_Br%C3%A9sil_de_football",
+    "astuce": null
+  },
+  {
+    "id": "6a56cf2f-cf4f-40ca-ac4c-946bc7cb12bb",
+    "statut": "traduite",
+    "enonce": "In which Olympic sport do athletes compete with the épée, the foil or the saber?",
+    "reponse": "Fencing",
+    "choix": [
+      "Fencing",
+      "Taekwondo",
+      "Kendo",
+      "Weightlifting"
+    ],
+    "notesParChoix": {
+      "Taekwondo": "A Korean martial art, Olympic since 2000, practiced without weapons, with feet and fists.",
+      "Kendo": "Japanese sword fencing, shown only as a demonstration at the 1964 Tokyo Games: it is not an Olympic sport.",
+      "Weightlifting": "An Olympic strength sport in which weights are lifted overhead: no weapons."
+    },
+    "explication": "Each of the three weapons has its own rules: in foil and épée, only the tip counts, while in saber, hits made with the edge of the blade are also valid.\n\nSource: https://fr.wikipedia.org/wiki/Escrime",
+    "astuce": null
+  },
+  {
+    "id": "61504536-4992-4d73-b574-dfe064cd0e11",
+    "statut": "traduite",
+    "enonce": "In which Olympic sport do athletes move with their backs to the direction of travel, with one or two oars each depending on the event?",
+    "reponse": "Rowing",
+    "choix": [
+      "Rowing",
+      "Sailing",
+      "Canoeing and kayaking",
+      "Water skiing"
+    ],
+    "notesParChoix": {
+      "Sailing": "The boat moves thanks to the wind in its sails, not the power of oars.",
+      "Canoeing and kayaking": "Paddlers face forward: a single-bladed paddle in a canoe, a double-bladed one in a kayak.",
+      "Water skiing": "The skier is towed by a motorboat: no oars, no paddle."
+    },
+    "explication": "In rowing, rowers sit with their backs to the direction of travel and handle either a single oar held in both hands (sweep) or two oars, one in each hand (sculling), unlike canoeing and kayaking, where paddlers face forward and use a paddle.\n\nSource: https://fr.wikipedia.org/wiki/Aviron_(sport)",
+    "astuce": "Paddles are for those who face forward; OARS are for those who ROW backward."
+  },
+  {
+    "id": "6fe5b1ed-c45b-42cd-a31e-a58391e63e65",
+    "statut": "traduite",
+    "enonce": "In a best-of-five-sets tennis match (men's Grand Slam), how many sets does a player need to win?",
+    "reponse": "3",
+    "choix": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "notesParChoix": null,
+    "explication": "This long format, reserved for men at Grand Slam tournaments, can produce marathon matches lasting several hours — the record is held by a match of 11 hours and 5 minutes at Wimbledon in 2010.\n\nSource: https://fr.wikipedia.org/wiki/Tennis",
+    "astuce": "Best of five means winning a majority of the five: three sets, however long it takes."
+  },
+  {
+    "id": "cb728035-f2ff-4ee6-9a54-56983f36d355",
+    "statut": "traduite",
+    "enonce": "In 2017, which American boxer took his professional record to 50 wins in 50 fights, without a single loss?",
+    "reponse": "Floyd Mayweather",
+    "choix": [
+      "Floyd Mayweather",
+      "Rocky Marciano",
+      "Sugar Ray Robinson",
+      "Muhammad Ali"
+    ],
+    "notesParChoix": {
+      "Rocky Marciano": "Also unbeaten over his career, but with a lower total of 49 wins.",
+      "Sugar Ray Robinson": "Considered one of the greatest boxers in history, but suffered defeats.",
+      "Muhammad Ali": "Three-time world heavyweight champion, but lost several fights over his career."
+    },
+    "explication": "His 50th win, on August 26, 2017, against MMA star Conor McGregor, took him past Rocky Marciano's 49–0.\n\nSource: https://fr.wikipedia.org/wiki/Floyd_Mayweather,_Jr.",
+    "astuce": null
+  },
+  {
+    "id": "4535ee4f-34cf-427a-9a1f-feb8a51dc3bc",
+    "statut": "traduite",
+    "enonce": "In what year were the first modern Olympic Games held, in Athens?",
+    "reponse": "1896",
+    "choix": [
+      "1896",
+      "1900",
+      "1908",
+      "1924"
+    ],
+    "notesParChoix": {
+      "1900": "The second Games of the modern era, in Paris, as part of the World's Fair; women took part for the first time.",
+      "1908": "The fourth Games, in London, which hosted them in place of Rome after the 1906 eruption of Vesuvius.",
+      "1924": "The Games of the VIII Olympiad, again in Paris, a century before those of 2024."
+    },
+    "explication": "These Games brought together between 176 and 241 athletes from 13 or 14 nations, depending on the count.\n\nSource: https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_1896",
+    "astuce": "Atlanta 1996 celebrated the centennial of the modern Games: the first, in Athens, date from 1896."
+  },
+  {
+    "id": "34b72e1b-d8a3-437e-a88d-b5dd49c4c143",
+    "statut": "traduite",
+    "enonce": "Excluding stoppage time and extra time, how long does a professional soccer match last?",
+    "reponse": "90 minutes",
+    "choix": [
+      "90 minutes",
+      "80 minutes",
+      "100 minutes",
+      "60 minutes"
+    ],
+    "notesParChoix": null,
+    "explication": "That time is divided into two 45-minute halves, plus a variable amount of stoppage time decided by the referee to make up for interruptions in play. Rugby, for its part, is played in two 40-minute halves, or 80 minutes.\n\nSource: https://fr.wikipedia.org/wiki/Football",
+    "astuce": null
+  },
+  {
+    "id": "81e08581-e872-43fd-aee3-cbba9559f588",
+    "statut": "traduite",
+    "enonce": "At which tournament did Serena Williams, about two months pregnant, win her last Grand Slam singles title?",
+    "reponse": "The 2017 Australian Open",
+    "choix": [
+      "The 2017 Australian Open",
+      "The 2017 French Open",
+      "Wimbledon 2016",
+      "The 2017 US Open"
+    ],
+    "notesParChoix": {
+      "The 2017 French Open": "Serena Williams did not play that edition, being already pregnant.",
+      "Wimbledon 2016": "She won her 22nd Grand Slam title there, not her last.",
+      "The 2017 US Open": "She did not take part in that edition because of her pregnancy and then giving birth."
+    },
+    "explication": "She beat her sister Venus in the final in Melbourne on January 28, 2017: this 23rd Grand Slam singles title, an Open Era record, would be her last. Her pregnancy was not announced until April.\n\nSource: https://fr.wikipedia.org/wiki/Serena_Williams",
+    "astuce": null
+  },
+  {
+    "id": "99a36d7a-d96a-4a8e-b114-77ba60ea9315",
+    "statut": "traduite",
+    "enonce": "Which Frenchman won the soccer World Cup as captain of Les Bleus in 1998, then as their head coach in 2018?",
+    "reponse": "Didier Deschamps",
+    "choix": [
+      "Didier Deschamps",
+      "Laurent Blanc",
+      "Zinedine Zidane",
+      "Marcel Desailly"
+    ],
+    "notesParChoix": {
+      "Laurent Blanc": "1998 world champion as a sweeper, then head coach of Les Bleus from 2010 to 2012.",
+      "Zinedine Zidane": "1998 world champion as a player; head coach of Les Bleus only since July 2026, after Deschamps.",
+      "Marcel Desailly": "1998 world champion, sent off in the final; he never coached Les Bleus."
+    },
+    "explication": "He is the third man to win the World Cup as a player and then as a head coach, after Brazil's Mário Zagallo and Germany's Franz Beckenbauer. He left Les Bleus after the 2026 World Cup, at the end of fourteen years in charge.\n\nSource: https://fr.wikipedia.org/wiki/Didier_Deschamps",
+    "astuce": "DesCHAMPS: twice a world CHAMP."
+  },
+  {
+    "id": "3c395a3d-0f1d-42ac-a176-740e388546a8",
+    "statut": "traduite",
+    "enonce": "Which athlete broke the men's half marathon world record in March 2026, running 57:20 in Lisbon?",
+    "reponse": "Jacob Kiplimo",
+    "choix": [
+      "Jacob Kiplimo",
+      "Kelvin Kiptum",
+      "Kibiwott Kandie",
+      "Yomif Kejelcha"
+    ],
+    "notesParChoix": {
+      "Kelvin Kiptum": "Kenyan, marathon world record holder (2:00:35 in Chicago in 2023, broken in April 2026), died in February 2024; he never held the half marathon record.",
+      "Kibiwott Kandie": "Kenyan, half marathon world record holder at 57:32 in Valencia in 2020, beaten by Kiplimo in Lisbon in 2021.",
+      "Yomif Kejelcha": "Ethiopian, half marathon record holder at 57:30 (Valencia, 2024): Kiplimo took the record back from him in March 2026, before Kejelcha regained it in August in Buenos Aires (56:51)."
+    },
+    "explication": "On March 8, 2026, in Lisbon, where he had already broken the record in 2021 (57:31), Jacob Kiplimo took the world record back from Yomif Kejelcha (57:30 in Valencia in 2024) with a 57:20; his 56:42 in Barcelona in 2025 had not been ratified. Kejelcha took it back from him as early as August 23, 2026, in Buenos Aires, in 56:51.\n\nSource: https://worldathletics.org/competitions/world-athletics-label-road-races/news/world-half-marathon-record-buenos-aires-2026-yomif-kejelcha",
+    "astuce": null
+  },
+  {
+    "id": "552d76d9-f3ac-41c6-928d-fa87d68e8de5",
+    "statut": "traduite",
+    "enonce": "Which athlete set the new marathon world record of 1:59:30 in London in April 2026?",
+    "reponse": "Sabastian Sawe",
+    "choix": [
+      "Sabastian Sawe",
+      "Kelvin Kiptum",
+      "Eliud Kipchoge",
+      "Kenenisa Bekele"
+    ],
+    "notesParChoix": {
+      "Kelvin Kiptum": "Former record holder (2:00:35, Chicago 2023), died in February 2024.",
+      "Eliud Kipchoge": "Two-time Olympic champion; he held the official record (2:01:09 in Berlin in 2022), but his 1:59:40 from 2019 was not ratified.",
+      "Kenenisa Bekele": "Ethiopian distance-running legend, 2 seconds off the marathon world record in Berlin in 2019, without ever breaking it."
+    },
+    "explication": "On April 26, 2026, Kenya's Sabastian Sawe became the first person to run a marathon in under two hours in an official race, 65 seconds faster than Kelvin Kiptum's record. Eliud Kipchoge's 1:59:40 in Vienna in 2019 had not been ratified.\n\nSource: https://fr.wikipedia.org/wiki/Sabastian_Sawe",
+    "astuce": null
+  },
+  {
+    "id": "3f38a648-de4e-492d-b27f-ba880071434c",
+    "statut": "traduite",
+    "enonce": "Which American athlete has held the men's long jump world record since 1991, with 8.95 m set in Tokyo?",
+    "reponse": "Mike Powell",
+    "choix": [
+      "Mike Powell",
+      "Carl Lewis",
+      "Bob Beamon",
+      "Jesse Owens"
+    ],
+    "notesParChoix": {
+      "Carl Lewis": "Beaten by Powell in that same competition at the 1991 World Championships in Tokyo.",
+      "Bob Beamon": "Former record holder (8.90 m, 1968), surpassed by Powell in 1991.",
+      "Jesse Owens": "A 1930s legend: long jump world record holder in 1935 with 8.13 m, a mark that stood until 1960, but far from Powell's 8.95 m."
+    },
+    "explication": "Powell made this leap in a famous duel with Carl Lewis at the 1991 World Championships in Tokyo, ending, by five centimeters, one of the oldest records in track and field: Bob Beamon's 8.90 m in Mexico City in 1968.\n\nSource: https://fr.wikipedia.org/wiki/Records_du_monde_d%27athl%C3%A9tisme",
+    "astuce": null
+  },
+  {
+    "id": "06b2d698-11da-4cf3-984f-4eb021d539cc",
+    "statut": "traduite",
+    "enonce": "Which American athlete has held the men's 110 m hurdles world record since June 2026, with a time of 12.75 seconds set in Eugene?",
+    "reponse": "Ja'Kobe Tharp",
+    "choix": [
+      "Ja'Kobe Tharp",
+      "Aries Merritt",
+      "Grant Holloway",
+      "Dayron Robles"
+    ],
+    "notesParChoix": {
+      "Aries Merritt": "World record holder from 2012 to June 2026 (12.80), beaten by five hundredths by Tharp.",
+      "Grant Holloway": "Multiple world champion in the 110 m hurdles, without ever holding the event's world record.",
+      "Dayron Robles": "Cuban 2008 Olympic 110 m hurdles champion, world record holder (12.87) from 2008 to 2012, before Merritt."
+    },
+    "explication": "Ja'Kobe Tharp, a 20-year-old college athlete, ran the 110 m hurdles in 12.75 on June 10, 2026, at Hayward Field (Eugene), in a collegiate semifinal, improving by five hundredths on Aries Merritt's record, which dated from 2012.\n\nSource: https://fr.wikipedia.org/wiki/Record_du_monde_du_110_mètres_haies",
+    "astuce": null
+  },
+  {
+    "id": "40cf7d57-15d1-46a6-a5b0-97f9b6ec73c7",
+    "statut": "traduite",
+    "enonce": "Which athlete has held the triple jump world record since 1995, with 18.29 m set in Gothenburg?",
+    "reponse": "Jonathan Edwards",
+    "choix": [
+      "Jonathan Edwards",
+      "Willie Banks",
+      "Kenny Harrison",
+      "Christian Taylor"
+    ],
+    "notesParChoix": {
+      "Willie Banks": "Former triple jump record holder in the 1980s, surpassed since 1995.",
+      "Kenny Harrison": "1996 Olympic champion, never reached Edwards's mark.",
+      "Christian Taylor": "Four-time triple jump world champion (2011, 2015, 2017, 2019); his best jump, 18.21 m, is the second-best in history, 8 cm short of Edwards's record."
+    },
+    "explication": "Edwards set this record at the 1995 World Championships in Gothenburg, breaking the world record twice in two jumps (18.16 m, then 18.29 m): a mark that has gone unbeaten for more than thirty years.\n\nSource: https://fr.wikipedia.org/wiki/Records_du_monde_d%27athl%C3%A9tisme",
+    "astuce": null
+  },
+  {
+    "id": "3303dada-15d7-4625-8b19-40011f7f120a",
+    "statut": "traduite",
+    "enonce": "Which athlete has held the decathlon world record since 2018, with 9,126 points scored in Talence?",
+    "reponse": "Kevin Mayer",
+    "choix": [
+      "Kevin Mayer",
+      "Roman Šebrle",
+      "Ashton Eaton",
+      "Romain Barras"
+    ],
+    "notesParChoix": {
+      "Roman Šebrle": "Former decathlon record holder (2001), surpassed by Eaton and then Mayer, among others.",
+      "Ashton Eaton": "Two-time Olympic decathlon champion, the record holder before Kevin Mayer.",
+      "Romain Barras": "French decathlete, European champion, but never world record holder."
+    },
+    "explication": "Mayer broke Ashton Eaton's world record (9,045 points) at the 2018 Décastar in Talence, becoming the first Frenchman to hold the decathlon world record.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9cathlon",
+    "astuce": null
+  },
+  {
+    "id": "884f426d-5d97-4c84-937b-4ca8108b31ea",
+    "statut": "traduite",
+    "enonce": "Which athlete holds the record for Olympic medals, seven in all, in the event that long combined fencing, swimming, riding, shooting and running?",
+    "reponse": "Pavel Lednyov",
+    "choix": [
+      "Pavel Lednyov",
+      "András Balczó",
+      "Boris Onishchenko",
+      "Daniele Masala"
+    ],
+    "notesParChoix": {
+      "András Balczó": "Three-time Hungarian Olympic modern pentathlon champion, with fewer medals in total.",
+      "Boris Onishchenko": "Soviet pentathlete who became infamous for a cheating scandal at the 1976 Olympics.",
+      "Daniele Masala": "Italian Olympic champion in 1984, individual and team, then team silver in 1988."
+    },
+    "explication": "From 1968 to 1980, the Soviet Pavel Lednyov won an individual medal at every Games (three bronzes, one silver) and three team medals, two of them gold — without ever winning the individual title.\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_médaillés_olympiques_en_pentathlon_moderne",
+    "astuce": null
+  },
+  {
+    "id": "7def26c8-2e2a-4fe1-98b2-391eaf768693",
+    "statut": "traduite",
+    "enonce": "Which athlete holds the 100 m world record, set in Berlin in 2009 in 9.58 seconds?",
+    "reponse": "Usain Bolt",
+    "choix": [
+      "Usain Bolt",
+      "Tyson Gay",
+      "Yohan Blake",
+      "Justin Gatlin"
+    ],
+    "notesParChoix": {
+      "Tyson Gay": "American, 9.69 in Shanghai in 2009: the second-fastest time in history, tied with Yohan Blake.",
+      "Yohan Blake": "Also Jamaican, 9.69 in Lausanne in 2012, and 2011 world 100 m champion after Bolt's false start.",
+      "Justin Gatlin": "American, 2004 Olympic 100 m champion and 2017 world champion, ahead of Bolt."
+    },
+    "explication": "Nicknamed “Lightning Bolt,” he won eight Olympic gold medals in his career, utterly dominating world sprinting over 100 and 200 meters for nearly a decade.\n\nSource: https://fr.wikipedia.org/wiki/Usain_Bolt",
+    "astuce": "To BOLT means to dash off: Usain Bolt lives up to his name."
+  },
+  {
+    "id": "384bbb9e-bc91-4706-98f0-91ff846507b9",
+    "statut": "traduite",
+    "enonce": "Which athlete holds the men's shot put world record, with 23.56 m set in May 2023 in Los Angeles?",
+    "reponse": "Ryan Crouser",
+    "choix": [
+      "Ryan Crouser",
+      "Randy Barnes",
+      "Tomas Walsh",
+      "Joe Kovacs"
+    ],
+    "notesParChoix": {
+      "Randy Barnes": "Former world record holder (23.12 m in 1990), since surpassed by Crouser.",
+      "Tomas Walsh": "New Zealand shot put world champion, without holding this record.",
+      "Joe Kovacs": "Crouser's direct rival on the international circuit, without this record."
+    },
+    "explication": "American Ryan Crouser, who in 2021 had erased Randy Barnes's 31-year-old record, raised it to 23.56 m on May 27, 2023, at a meet in Los Angeles, the city where Barnes had set his in 1990.\n\nSource: https://fr.wikipedia.org/wiki/Record_du_monde_du_lancer_du_poids",
+    "astuce": null
+  },
+  {
+    "id": "b434de22-a01a-4904-9555-a3dbc39f20c2",
+    "statut": "traduite",
+    "enonce": "Which athlete became, in the final at the 2021 Tokyo Games, the first man to run the 400 m hurdles in under 46 seconds, in 45.94?",
+    "reponse": "Karsten Warholm",
+    "choix": [
+      "Karsten Warholm",
+      "Kevin Young",
+      "Edwin Moses",
+      "Rai Benjamin"
+    ],
+    "notesParChoix": {
+      "Kevin Young": "First man under 47 seconds (46.78 at the 1992 Barcelona Games), a record that fell in 2021.",
+      "Edwin Moses": "Unbeaten from 1977 to 1987 (122 straight wins), but never under 47 seconds: 47.02 at best.",
+      "Rai Benjamin": "Second in that Tokyo final in 46.17, also under the old world record."
+    },
+    "explication": "That day, Warholm shattered his own world record (46.70); Rai Benjamin, second in 46.17, also went under it. This record stood until August 27, 2026, when Brazil's Alison dos Santos ran 45.80 in Zurich.\n\nSource: https://fr.wikipedia.org/wiki/400_m%C3%A8tres_haies",
+    "astuce": null
+  },
+  {
+    "id": "007d1b42-ea67-41fc-b199-7175e89eb495",
+    "statut": "traduite",
+    "enonce": "Which Kenyan athlete has held the 800 m world record since 2012, with a time of 1:40.91 set at the London Olympics?",
+    "reponse": "David Rudisha",
+    "choix": [
+      "David Rudisha",
+      "Wilson Kipketer",
+      "Sebastian Coe",
+      "Emmanuel Wanyonyi"
+    ],
+    "notesParChoix": {
+      "Wilson Kipketer": "Former 800 m record holder (1997), surpassed by Rudisha in 2012.",
+      "Sebastian Coe": "800 m record holder in the 1980s, long since beaten.",
+      "Emmanuel Wanyonyi": "Young Kenyan 800 m talent, has not broken the world record."
+    },
+    "explication": "Rudisha led the entire race from the front, an extremely rare feat at this distance, to run the only 800 m ever under 1:41.\n\nSource: https://fr.wikipedia.org/wiki/Records_du_monde_d%27athl%C3%A9tisme",
+    "astuce": "Rudisha: the only man under 1:41, and he led the race from the first meter to the last."
+  },
+  {
+    "id": "a4dac37c-8f01-4886-9ec4-26621e0774ce",
+    "statut": "traduite",
+    "enonce": "Which Soviet athlete has held the men's hammer throw world record since 1986, with 86.74 m set in Stuttgart?",
+    "reponse": "Yuriy Sedykh",
+    "choix": [
+      "Yuriy Sedykh",
+      "Ivan Tsikhan",
+      "Sergey Litvinov",
+      "Krisztián Pars"
+    ],
+    "notesParChoix": {
+      "Ivan Tsikhan": "The Belarusian threw 86.73 m in 2005, one centimeter short of the record, without ever breaking it.",
+      "Sergey Litvinov": "Sedykh's great Soviet rival did hold the record (84.14 m in 1983), but Sedykh took it back from him in 1984.",
+      "Krisztián Pars": "Hungarian 2012 Olympic hammer champion, without this record."
+    },
+    "explication": "Yuriy Sedykh threw 86.74 m on August 30, 1986, in Stuttgart, in the final of the European Championships: the sixth world record of his career. It still stood in 2026, forty years later.\n\nSource: https://fr.wikipedia.org/wiki/Record_du_monde_du_lancer_du_marteau",
+    "astuce": null
+  },
+  {
+    "id": "20e93a9f-3bb9-4575-8f1f-841645f7f91d",
+    "statut": "traduite",
+    "enonce": "Which South African athlete holds the men's 400 m world record, set in 43.03 seconds at the 2016 Rio Olympics?",
+    "reponse": "Wayde van Niekerk",
+    "choix": [
+      "Wayde van Niekerk",
+      "Michael Johnson",
+      "Jeremy Wariner",
+      "Butch Reynolds"
+    ],
+    "notesParChoix": {
+      "Michael Johnson": "Former record holder (43.18, 1999), beaten by van Niekerk in 2016.",
+      "Jeremy Wariner": "2004 Olympic 400 m champion, but never held the world record.",
+      "Butch Reynolds": "World record holder from 1988 to 1999 (43.29), dethroned by Michael Johnson."
+    },
+    "explication": "Van Niekerk improved on the 43.18 held since 1999 by Michael Johnson, running out of lane 8, a position considered a disadvantage.\n\nSource: https://fr.wikipedia.org/wiki/Record_du_monde_du_400_m%C3%A8tres",
+    "astuce": null
+  },
+  {
+    "id": "384cfddb-0ecf-4239-b327-70924fe762ff",
+    "statut": "traduite",
+    "enonce": "Which Czechoslovak athlete won the 5,000 m, the 10,000 m and the marathon at the 1952 Helsinki Games, a triple that remains unique in Olympic history?",
+    "reponse": "Emil Zátopek",
+    "choix": [
+      "Emil Zátopek",
+      "Stanislav Jungwirth",
+      "Jan Železný",
+      "Roman Šebrle"
+    ],
+    "notesParChoix": {
+      "Stanislav Jungwirth": "Czechoslovak 1,500 m runner and friend of Zátopek, whose selection for Helsinki was secured by Zátopek's threat not to go without him; he did not reach the final there.",
+      "Jan Železný": "Czech javelin thrower, also a three-time Olympic champion, but at three different Games (1992, 1996, 2000).",
+      "Roman Šebrle": "Czech decathlete, 2004 Olympic champion in Athens, half a century after Helsinki."
+    },
+    "explication": "Nicknamed the “Czech Locomotive,” Zátopek first won the 10,000 m, then the 5,000 m, and finally the marathon, a race he had never run before in his life. No athlete has repeated this triple since.\n\nSource: https://fr.wikipedia.org/wiki/Emil_Z%C3%A1topek",
+    "astuce": null
+  },
+  {
+    "id": "3b6a8fe3-2893-4693-b7c6-96696b966457",
+    "statut": "traduite",
+    "enonce": "Which American basketball player holds the record for most NBA championships won as a player, with 11 rings?",
+    "reponse": "Bill Russell",
+    "choix": [
+      "Bill Russell",
+      "Michael Jordan",
+      "Kareem Abdul-Jabbar",
+      "Magic Johnson"
+    ],
+    "notesParChoix": {
+      "Michael Jordan": "Six-time NBA champion with the Chicago Bulls, far from Russell's 11 titles.",
+      "Kareem Abdul-Jabbar": "Six-time NBA champion (Milwaukee, then the Lakers), the league's all-time leading scorer until LeBron James passed him in 2023.",
+      "Magic Johnson": "Five-time NBA champion with the Lakers in the 1980s."
+    },
+    "explication": "Bill Russell won 11 NBA titles with the Celtics between 1957 and 1969, including eight in a row from 1959 to 1966. Only his teammate Sam Jones (10 titles) came close; outside the Celtics of that era, no one has gone beyond seven titles (Robert Horry).\n\nSource: https://fr.wikipedia.org/wiki/Bill_Russell",
+    "astuce": "Bill Russell has more rings than fingers: 11 NBA titles."
+  },
+  {
+    "id": "5b8d88f0-86d6-490f-8913-feb55e926bd1",
+    "statut": "traduite",
+    "enonce": "Which biathlete holds the record for most big crystal globes (overall World Cup title), with seven won between 2012 and 2018?",
+    "reponse": "Martin Fourcade",
+    "choix": [
+      "Martin Fourcade",
+      "Ole Einar Bjørndalen",
+      "Johannes Thingnes Bø",
+      "Quentin Fillon Maillet"
+    ],
+    "notesParChoix": {
+      "Ole Einar Bjørndalen": "Norwegian, six big crystal globes (1998, 2003, 2005, 2006, 2008 and 2009): his was the record Fourcade erased in 2018.",
+      "Johannes Thingnes Bø": "Norwegian, five big globes (2019, 2020, 2021, 2023 and 2024) before retiring in the spring of 2025.",
+      "Quentin Fillon Maillet": "French biathlete, a single big crystal globe, won in 2022."
+    },
+    "explication": "Martin Fourcade won seven consecutive big crystal globes between 2012 and 2018, an all-time record in the Biathlon World Cup.\n\nSource: https://fr.wikipedia.org/wiki/Martin_Fourcade",
+    "astuce": null
+  },
+  {
+    "id": "f26ba505-153a-42ae-84c5-850cec2ca36a",
+    "statut": "traduite",
+    "enonce": "Which American boxer became, in 1986, the youngest world heavyweight champion in history?",
+    "reponse": "Mike Tyson",
+    "choix": [
+      "Mike Tyson",
+      "Muhammad Ali",
+      "George Foreman",
+      "Evander Holyfield"
+    ],
+    "notesParChoix": null,
+    "explication": "He was only 20 years old when he beat Trevor Berbick.\n\nSource: https://fr.wikipedia.org/wiki/Mike_Tyson",
+    "astuce": "His nickname says it all: “KID Dynamite,” the kid of the heavyweights, is Mike Tyson."
+  },
+  {
+    "id": "845785c0-ef3d-4a41-9650-b11346289704",
+    "statut": "traduite",
+    "enonce": "Which American boxer, a three-time world heavyweight champion, became known for his opposition to the Vietnam War as much as for his feats in the ring?",
+    "reponse": "Muhammad Ali",
+    "choix": [
+      "Muhammad Ali",
+      "Mike Tyson",
+      "George Foreman",
+      "Joe Frazier"
+    ],
+    "notesParChoix": {
+      "Mike Tyson": "Youngest world heavyweight champion, at 20 in 1986: a different generation.",
+      "George Foreman": "Champion beaten by Ali in Kinshasa in 1974, by KO in the 8th round.",
+      "Joe Frazier": "The first to beat Ali as a professional, in 1971 at Madison Square Garden."
+    },
+    "explication": "Having refused to be drafted for the Vietnam War on religious and political grounds, Ali was stripped of his title and banned from boxing for more than three years, before a triumphant return to the ring.\n\nSource: https://fr.wikipedia.org/wiki/Mohamed_Ali",
+    "astuce": null
+  },
+  {
+    "id": "77fc9609-6c67-4795-88b2-38297657834b",
+    "statut": "traduite",
+    "enonce": "Which horse, in 2018, became the most recent winner of the American Triple Crown of horse racing (Kentucky Derby, Preakness Stakes, Belmont Stakes)?",
+    "reponse": "Justify",
+    "choix": [
+      "Justify",
+      "American Pharoah",
+      "Secretariat",
+      "Affirmed"
+    ],
+    "notesParChoix": {
+      "American Pharoah": "The previous Triple Crown winner, in 2015.",
+      "Secretariat": "Legendary 1973 winner, famous for his record margin in the Belmont Stakes.",
+      "Affirmed": "The last horse before American Pharoah to achieve the feat, in 1978."
+    },
+    "explication": "In 2018, Justify became the thirteenth horse in history to win the American Triple Crown, and remains the most recent to date.\n\nSource: https://fr.wikipedia.org/wiki/Triple_couronne_(plat)",
+    "astuce": null
+  },
+  {
+    "id": "32ba96a2-debf-4ff6-9eaf-40c28116e593",
+    "statut": "traduite",
+    "enonce": "Which fighter holds the record for most consecutive UFC title defenses, with 11 successful defenses between 2013 and 2017?",
+    "reponse": "Demetrious Johnson",
+    "choix": [
+      "Demetrious Johnson",
+      "Anderson Silva",
+      "Jon Jones",
+      "Georges St-Pierre"
+    ],
+    "notesParChoix": {
+      "Anderson Silva": "Former record holder with 10 consecutive defenses, surpassed by Johnson in 2017.",
+      "Jon Jones": "Historically dominant in the light heavyweight division, but without this consecutive-defense record.",
+      "Georges St-Pierre": "Quebec-born UFC legend, nine consecutive defenses in his career."
+    },
+    "explication": "Nicknamed “Mighty Mouse,” Demetrious Johnson defended his flyweight title eleven consecutive times between 2013 and 2017, a record that still stands in the UFC.\n\nSource: https://fr.wikipedia.org/wiki/Demetrious_Johnson",
+    "astuce": null
+  },
+  {
+    "id": "794861c3-3b62-4a64-a87e-a2645e954ff8",
+    "statut": "traduite",
+    "enonce": "Which cyclist set the individual pursuit (4,000 m) track world record in October 2024, in 3:59.153?",
+    "reponse": "Jonathan Milan",
+    "choix": [
+      "Jonathan Milan",
+      "Filippo Ganna",
+      "Chris Boardman",
+      "Bradley Wiggins"
+    ],
+    "notesParChoix": {
+      "Filippo Ganna": "World record holder since 2022 (3:59.636), beaten on the same October 2024 day by Josh Charlton and then by Milan.",
+      "Chris Boardman": "1992 Olympic pursuit champion and world record holder from 1996 to 2011, in 4:11.114.",
+      "Bradley Wiggins": "Two-time Olympic pursuit champion (2004, 2008) and Hour record holder in 2015, but never pursuit world record holder."
+    },
+    "explication": "Jonathan Milan set it on October 18, 2024, in the final of the World Championships in Ballerup, Denmark, a few hours after Josh Charlton had broken Filippo Ganna's record (3:59.636, 2022) in qualifying (3:59.304).\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_records_du_monde_de_cyclisme_sur_piste",
+    "astuce": null
+  },
+  {
+    "id": "d7a5347f-7229-45ad-8cb1-88f15ee47d89",
+    "statut": "traduite",
+    "enonce": "Which American cyclist, winner of seven Tours de France between 1999 and 2005, was stripped of all seven titles for doping in 2012?",
+    "reponse": "Lance Armstrong",
+    "choix": [
+      "Lance Armstrong",
+      "Greg LeMond",
+      "Floyd Landis",
+      "Tyler Hamilton"
+    ],
+    "notesParChoix": null,
+    "explication": "The International Cycling Union (UCI) upheld the findings of the U.S. Anti-Doping Agency and erased all his results since August 1998, without awarding his Tours to other riders.\n\nSource: https://fr.wikipedia.org/wiki/Lance_Armstrong",
+    "astuce": "ARMSTRONG, “strong arm”: plenty of strength… and doped."
+  },
+  {
+    "id": "df6f26e8-e25a-442e-b58f-db111093f3e5",
+    "statut": "traduite",
+    "enonce": "Which Belgian cyclist, nicknamed “the Cannibal,” won five Tours de France in the 1960s and 1970s?",
+    "reponse": "Eddy Merckx",
+    "choix": [
+      "Eddy Merckx",
+      "Jacques Anquetil",
+      "Bernard Hinault",
+      "Miguel Induráin"
+    ],
+    "notesParChoix": null,
+    "explication": "Many observers consider him the greatest cyclist of all time.\n\nSource: https://fr.wikipedia.org/wiki/Eddy_Merckx",
+    "astuce": null
+  }
+]

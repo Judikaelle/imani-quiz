@@ -1,0 +1,877 @@
+[
+  {
+    "id": "0ba6fdec-e0fd-49ad-9b7f-91b04bd4da4f",
+    "statut": "traduite",
+    "enonce": "Which German philosopher and sociologist, a member of the Frankfurt School, developed the concept of the “culture industry” with Max Horkheimer?",
+    "reponse": "Theodor Adorno",
+    "choix": [
+      "Theodor Adorno",
+      "Jürgen Habermas",
+      "Herbert Marcuse",
+      "Walter Benjamin"
+    ],
+    "notesParChoix": null,
+    "explication": "Adorno and Horkheimer criticized mass cultural production (film, radio, popular music) as a tool that standardizes tastes and neutralizes the public's critical spirit, a thesis developed in exile in the United States during World War II. Adorno was himself a composer.\n\nSource: https://fr.wikipedia.org/wiki/Theodor_W._Adorno",
+    "astuce": "Adorno despised jazz, in his eyes a pure product of the culture industry."
+  },
+  {
+    "id": "4b5d935d-9066-4d72-b8cc-4ffd4b52a033",
+    "statut": "traduite",
+    "enonce": "Which German philosopher and economist co-wrote The Communist Manifesto (1848) and financed part of his co-author's work?",
+    "reponse": "Friedrich Engels",
+    "choix": [
+      "Friedrich Engels",
+      "Ferdinand Lassalle",
+      "Karl Kautsky",
+      "Eduard Bernstein"
+    ],
+    "notesParChoix": {
+      "Ferdinand Lassalle": "Founder in 1863 of the General German Workers' Association, he had often hostile relations with Marx and Engels.",
+      "Karl Kautsky": "Engels's secretary, then one of his executors, he became the guardian of Marxist orthodoxy.",
+      "Eduard Bernstein": "Close to Engels, with whom he worked on editing Marx's writings, he later theorized “revisionism.”"
+    },
+    "explication": "His co-author was Karl Marx: to help him, Engels worked in his father's firm in Manchester. Capital, on the other hand, is Marx's work alone: Engels published its volumes II and III after Marx's death, from his drafts.\n\nSource: https://fr.wikipedia.org/wiki/Friedrich_Engels",
+    "astuce": "Engel is German for “angel”: Friedrich Engels was the guardian angel who kept Marx afloat."
+  },
+  {
+    "id": "bc41fc5e-d9fc-48b6-97db-dfa93e39a44f",
+    "statut": "traduite",
+    "enonce": "Which French philosopher published The Will to Knowledge in 1976, the first volume of a History of Sexuality?",
+    "reponse": "Michel Foucault",
+    "choix": [
+      "Michel Foucault",
+      "Gilles Deleuze",
+      "Roland Barthes",
+      "Guy Hocquenghem"
+    ],
+    "notesParChoix": {
+      "Gilles Deleuze": "Co-author with Félix Guattari of Anti-Oedipus (1972), a critique of psychoanalysis, with no History of Sexuality.",
+      "Roland Barthes": "Semiologist, author of Mythologies (1957) and A Lover's Discourse: Fragments (1977), not of this history.",
+      "Guy Hocquenghem": "A leading figure of the FHAR (Homosexual Front for Revolutionary Action), author of Homosexual Desire in 1972, four years before this book."
+    },
+    "explication": "In it, Michel Foucault argues that the 19th century turned the homosexual into a type of person, whereas before only acts had been condemned: “The sodomite had been a temporary aberration; the homosexual was now a species.” After his death in June 1984, his partner Daniel Defert founded the association AIDES.\n\nSources: https://fr.wikipedia.org/wiki/Histoire_de_la_sexualité ; https://www.college-de-france.fr/sites/default/files/media/document/2025-06/Michel%20Foucault%20%E2%80%93%20Bibliographie.pdf",
+    "astuce": "A year after Discipline and Punish, Foucault tracks power all the way into sex."
+  },
+  {
+    "id": "02c7fb77-fe73-4a45-8ea2-b18f4434a290",
+    "statut": "traduite",
+    "enonce": "Which French philosopher theorized the “disciplinary society” and “biopower” to analyze the mechanisms of surveillance and social control?",
+    "reponse": "Michel Foucault",
+    "choix": [
+      "Michel Foucault",
+      "Pierre Bourdieu",
+      "Gilles Deleuze",
+      "Jacques Derrida"
+    ],
+    "notesParChoix": null,
+    "explication": "His book Discipline and Punish (1975), subtitled The Birth of the Prison, shows how discipline spreads beyond the prison to the school, the army, and the factory.\n\nSource: https://fr.wikipedia.org/wiki/Michel_Foucault",
+    "astuce": null
+  },
+  {
+    "id": "11aa35b2-7d97-4858-b204-d91859fce135",
+    "statut": "traduite",
+    "enonce": "Which German-American philosopher of the Frankfurt School, author of One-Dimensional Man, strongly influenced the student movements of 1968?",
+    "reponse": "Herbert Marcuse",
+    "choix": [
+      "Herbert Marcuse",
+      "Max Horkheimer",
+      "Theodor Adorno",
+      "Jürgen Habermas"
+    ],
+    "notesParChoix": null,
+    "explication": "In it, he criticizes the way advanced industrial societies neutralize all critical thought.\n\nSource: https://fr.wikipedia.org/wiki/Herbert_Marcuse",
+    "astuce": "Marx, Mao, Marcuse: the “three Ms” brandished by the students of 1968."
+  },
+  {
+    "id": "3e20d0e4-903b-4701-b5d0-d85d83a7ed57",
+    "statut": "traduite",
+    "enonce": "Which Roman philosopher, a consul condemned for treason by the Ostrogothic king Theodoric, wrote The Consolation of Philosophy in prison while awaiting execution?",
+    "reponse": "Boethius",
+    "choix": [
+      "Boethius",
+      "Cassiodorus",
+      "Symmachus",
+      "Isidore of Seville"
+    ],
+    "notesParChoix": {
+      "Cassiodorus": "A contemporary of Boethius and a senior official under Theodoric, he was never condemned: he ended his life at the monastery of Vivarium, which he had founded.",
+      "Symmachus": "Boethius's father-in-law and consul in 485, he too was put to death on Theodoric's orders, shortly after him; but he did not write The Consolation of Philosophy.",
+      "Isidore of Seville": "Bishop of Seville from 601 to 636, author of the Etymologies: he lived nearly a century after Boethius, in Visigothic Spain."
+    },
+    "explication": "Accused of plotting against Theodoric the Great, Boethius wrote The Consolation of Philosophy around 524 while imprisoned in Pavia, before being executed; the work, a dialogue between himself and Lady Philosophy, would deeply influence medieval thought, and Lorenzo Valla saw Boethius as “the last of the Romans and the first of the scholastics.”\n\nSource: https://fr.wikipedia.org/wiki/Boèce",
+    "astuce": null
+  },
+  {
+    "id": "308ead75-55f1-4626-bc55-32dcb0542663",
+    "statut": "traduite",
+    "enonce": "Which philosopher held that bodies and minds have no real causal action on one another, God being the only true cause of every event and creatures merely its “occasional causes”?",
+    "reponse": "Nicolas Malebranche",
+    "choix": [
+      "Nicolas Malebranche",
+      "Antoine Arnauld",
+      "Pierre Gassendi",
+      "Nicholas of Cusa"
+    ],
+    "notesParChoix": {
+      "Antoine Arnauld": "A Cartesian of Port-Royal, he carried on a long polemic with Malebranche, whose theses he rejected.",
+      "Pierre Gassendi": "Provençal scientist and philosopher, an atomist and opponent of Descartes, whose Meditations he criticized.",
+      "Nicholas of Cusa": "A 15th-century German cardinal and philosopher, the thinker of “learned ignorance,” long before the Cartesian debate on causes."
+    },
+    "explication": "An Oratorian and a Cartesian, Malebranche developed the doctrine of occasionalism, according to which God alone truly acts, creatures merely providing the occasion for his intervention; he also held that we know eternal truths through a “vision in God.”\n\nSource: https://fr.wikipedia.org/wiki/Nicolas_Malebranche",
+    "astuce": "In MaleBRANCHE, every BRANCH of what happens grows from one trunk: God, the only true cause."
+  },
+  {
+    "id": "bebac4d1-d854-442b-b3f9-5289e8e44b74",
+    "statut": "traduite",
+    "enonce": "Which utilitarian philosopher laid the philosophical foundations of the anti-speciesist movement in Animal Liberation (1975), denouncing “speciesism” as a prejudice favoring the interests of one's own species?",
+    "reponse": "Peter Singer",
+    "choix": [
+      "Peter Singer",
+      "Tom Regan",
+      "Jeremy Bentham",
+      "Peter Unger"
+    ],
+    "notesParChoix": null,
+    "explication": "Singer did not invent the word: it was the psychologist Richard Ryder who coined “speciesism” in 1970, and Animal Liberation popularized it.\n\nSource: https://fr.wikipedia.org/wiki/Sp%C3%A9cisme",
+    "astuce": "A SINGER who lends a voice to animals, which can't speak for themselves: Peter Singer."
+  },
+  {
+    "id": "6dd6c5ef-8d45-488c-b066-601db41cfd53",
+    "statut": "traduite",
+    "enonce": "Which Presocratic introduced into Greek philosophy the idea of a separate “Mind” (Nous) that sets in motion and orders the original mixture of all things?",
+    "reponse": "Anaxagoras",
+    "choix": [
+      "Anaxagoras",
+      "Heraclitus",
+      "Thales",
+      "Xenophanes"
+    ],
+    "notesParChoix": {
+      "Heraclitus": "For him, fire is the principle of all things and the Logos their law: not a Mind ordering an original mixture.",
+      "Thales": "He makes water, a material principle, the origin of all things.",
+      "Xenophanes": "His single god moves all things by thought, an idea that may have inspired the Nous, but with no original mixture to order."
+    },
+    "explication": "Anaxagoras of Clazomenae conceives of the Nous as a pure and unmixed intelligence, the source of cosmic motion and order. In Plato's Phaedo, Socrates recounts his enthusiasm on reading this, then his disappointment: Anaxagoras makes the Mind explain almost nothing.\n\nSource: https://plato.stanford.edu/entries/anaxagoras/",
+    "astuce": null
+  },
+  {
+    "id": "70712bb9-f06e-402a-8264-53a24bbdbec7",
+    "statut": "traduite",
+    "enonce": "Which contemporary German sociologist and philosopher, heir to the Frankfurt School, theorized the concepts of the “public sphere” and “communicative action”?",
+    "reponse": "Jürgen Habermas",
+    "choix": [
+      "Jürgen Habermas",
+      "Theodor Adorno",
+      "Herbert Marcuse",
+      "Axel Honneth"
+    ],
+    "notesParChoix": {
+      "Theodor Adorno": "A figure of the Frankfurt School's first generation: with Max Horkheimer, he coined the concept of the “culture industry.”",
+      "Herbert Marcuse": "A member of the first generation, author of One-Dimensional Man, an inspiration for the student revolts of 1968.",
+      "Axel Honneth": "An heir too, and Habermas's successor in Frankfurt, but his critical theory rests on “recognition.”"
+    },
+    "explication": "Habermas argues that a healthy democracy rests on a space of public deliberation where citizens can exchange rational arguments, an ideal he sees as threatened by the growing commercialization of the mass media.\n\nSource: https://fr.wikipedia.org/wiki/J%C3%BCrgen_Habermas",
+    "astuce": null
+  },
+  {
+    "id": "e621d198-a102-4de6-bdd8-221c7efd9494",
+    "statut": "traduite",
+    "enonce": "Which French semiologist and literary critic, author of Mythologies, analyzed the hidden meanings of the objects and practices of popular culture?",
+    "reponse": "Roland Barthes",
+    "choix": [
+      "Roland Barthes",
+      "Ferdinand de Saussure",
+      "Michel Foucault",
+      "Jacques Lacan"
+    ],
+    "notesParChoix": null,
+    "explication": "In this 1957 book, he dissects, for example, professional wrestling, steak and fries, or laundry detergent advertising as genuine modern “myths.”\n\nSource: https://fr.wikipedia.org/wiki/Roland_Barthes",
+    "astuce": null
+  },
+  {
+    "id": "45c589c9-fad3-4075-a0d2-208fbcbfd1b9",
+    "statut": "a-adapter",
+    "raison": "La question et l'explication reposent sur la traduction française du mot (« abolir », « dépasser », « relève », « sursomption ») ; traduites telles quelles, elles sont à réécrire pour l'anglais, qui dit « sublation » / « to sublate ».",
+    "enonce": "What German term does Hegel use for the dialectical movement by which a moment is at once canceled, preserved, and raised to a higher level, a word French can render only with separate terms such as “abolir” and “dépasser”?",
+    "reponse": "Aufhebung",
+    "choix": [
+      "Aufhebung",
+      "Geist",
+      "Anerkennung",
+      "Sittlichkeit"
+    ],
+    "notesParChoix": {
+      "Geist": "“Spirit”: the word in the title of the Phenomenology of Spirit (Phänomenologie des Geistes, 1807).",
+      "Anerkennung": "“Recognition”: in Hegel, self-consciousness seeks to be recognized by another, up to a struggle to the death.",
+      "Sittlichkeit": "“Ethical life”: family, civil society, and the state, in the Elements of the Philosophy of Right (1821)."
+    },
+    "explication": "Hegel's Aufhebung combines in a single German word three seemingly contradictory meanings: to abolish, to preserve, and to raise up. No French word renders them all at once: it is translated as “suppression,” “dépassement,” “relève” (Derrida), or by the coinage “sursomption.”\n\nSource: https://fr.wikipedia.org/wiki/Aufhebung",
+    "astuce": "Aufheben comes from heben, “to lift”: lift a ban, lift an object to keep it, lift it higher."
+  },
+  {
+    "id": "d60825ba-fb08-498f-aa78-ad8bb48fe464",
+    "statut": "traduite",
+    "enonce": "What term does Thomas Kuhn use for the impossibility of directly comparing two rival scientific theories separated by a revolution, because differences in language and patterns of thought make them mutually untranslatable?",
+    "reponse": "Incommensurability",
+    "choix": [
+      "Incommensurability",
+      "Underdetermination",
+      "Theoretical holism",
+      "The Copernican Revolution"
+    ],
+    "notesParChoix": {
+      "Underdetermination": "The idea that the data are not enough to decide between two theories: it is not Kuhn's term.",
+      "Theoretical holism": "The idea that a term's meaning depends on the whole theory: Kuhn draws on it, but it is not the name of his thesis.",
+      "The Copernican Revolution": "An episode in the history of science, not the name of a thesis."
+    },
+    "explication": "For Kuhn, a scientific revolution changes the very meaning of words: Einstein's space and time are no longer Newton's, so neither theory offers a neutral yardstick by which to judge the other.\n\nSource: https://fr.wikipedia.org/wiki/La_Structure_des_révolutions_scientifiques",
+    "astuce": "IN-COM-MENSURABLE: with no COMMON MEASURE, so impossible to compare."
+  },
+  {
+    "id": "d40375b5-e168-4427-bb60-46b2d9064878",
+    "statut": "traduite",
+    "enonce": "Which French writer and filmmaker, a leading figure of the Situationist International, wrote The Society of the Spectacle (1967)?",
+    "reponse": "Guy Debord",
+    "choix": [
+      "Guy Debord",
+      "Jean Baudrillard",
+      "Michel Foucault",
+      "Pierre Bourdieu"
+    ],
+    "notesParChoix": null,
+    "explication": "The essay consists of 221 numbered theses, and Debord himself made a film of the same title from it in 1973.\n\nSource: https://fr.wikipedia.org/wiki/La_Soci%C3%A9t%C3%A9_du_spectacle_(livre)",
+    "astuce": "A spectacle spilling over the stage's BORDer until it invades all of society: DeBORD."
+  },
+  {
+    "id": "5a8059f0-8279-4f12-bcfe-863b24fc6000",
+    "statut": "traduite",
+    "enonce": "Which thought experiment by John Searle (1980) locks up a person who answers messages in an unknown language by following rules, to show that a program can answer without understanding?",
+    "reponse": "The Chinese room",
+    "choix": [
+      "The Chinese room",
+      "The brain in a vat",
+      "The inverted spectrum",
+      "The philosophical zombie"
+    ],
+    "notesParChoix": {
+      "The brain in a vat": "A skeptical thought experiment by Hilary Putnam (1981): is a brain in a vat, fed stimuli by a computer, right to believe what it believes?",
+      "The inverted spectrum": "Two people name the same colors but perceive them inverted: an idea of John Locke's, named by Sydney Shoemaker in 1982.",
+      "The philosophical zombie": "A being identical to a human in every respect but without consciousness, at the heart of David Chalmers's argument on the limits of physical explanations of consciousness."
+    },
+    "explication": "Searle devised the Chinese room to oppose “strong” AI: a person locked in a room can manipulate Chinese characters according to formal rules without understanding anything of their meaning, which shows, in his view, that a computer merely simulates understanding without ever really possessing it.\n\nSource: https://fr.wikipedia.org/wiki/Chambre_chinoise",
+    "astuce": "Like a phrasebook in hand: flawless CHINESE replies, not a word understood — Searle's room."
+  },
+  {
+    "id": "14672da9-de4c-4bdb-883f-5440eec2e101",
+    "statut": "traduite",
+    "enonce": "Which phrase of Sartre's sums up the idea that a human being, having no preestablished nature, is nothing other than what they make of themselves through their choices?",
+    "reponse": "“Existence precedes essence”",
+    "choix": [
+      "“Existence precedes essence”",
+      "“I think, therefore I am”",
+      "“Man is a wolf to man”",
+      "“God is dead”"
+    ],
+    "notesParChoix": null,
+    "explication": "For Sartre, existence precedes essence: humans have no nature given in advance, they define themselves through their choices, which makes them totally responsible and “condemned to be free”; bad faith is the way of hiding this freedom from oneself. It is the axiom of his 1945 lecture, published in 1946 under the title Existentialism Is a Humanism.\n\nSource: https://fr.wikipedia.org/wiki/L%27existentialisme_est_un_humanisme",
+    "astuce": "Sartre's paper knife is conceived before it's made; humans exist first: existence precedes essence."
+  },
+  {
+    "id": "2e6e0ec9-3258-4ed9-9eb9-d5b86c564550",
+    "statut": "traduite",
+    "enonce": "What notion, at the heart of the Philosophical Investigations, marks Wittgenstein's turn after his Tractatus Logico-Philosophicus?",
+    "reponse": "Language games",
+    "choix": [
+      "Language games",
+      "Speech acts",
+      "Logical atomism",
+      "The imitation game"
+    ],
+    "notesParChoix": {
+      "Speech acts": "The theory of J. L. Austin (How to Do Things with Words, 1962), extended by John Searle.",
+      "Logical atomism": "The doctrine of Russell and of the Tractatus itself: it is what language games leave behind.",
+      "The imitation game": "A test proposed by Alan Turing in 1950 to judge whether a machine thinks, the future “Turing test.”"
+    },
+    "explication": "In the 1930s, Wittgenstein abandoned the conception of the Tractatus (language as a logical picture of reality) to develop the notion of “language games”: meaning arises from the concrete use of language within particular forms of life. To speak is to play by rules, as in chess.\n\nSource: https://fr.wikipedia.org/wiki/Ludwig_Wittgenstein",
+    "astuce": null
+  },
+  {
+    "id": "4e3c222a-f922-4254-95f6-59063473535a",
+    "statut": "traduite",
+    "enonce": "What methodological operation does Husserl propose to “bracket” the natural attitude, which spontaneously posits the existence of the external world, in order to describe the pure structures of consciousness and its intentionality?",
+    "reponse": "The epoché",
+    "choix": [
+      "The epoché",
+      "Deconstruction",
+      "Maieutics",
+      "Hyperbolic doubt"
+    ],
+    "notesParChoix": {
+      "Deconstruction": "A practice of textual analysis systematized by Jacques Derrida in the 1960s; nothing like a suspension of judgment.",
+      "Maieutics": "The Socratic method that, through questioning, helps minds “give birth” to the knowledge they carry.",
+      "Hyperbolic doubt": "Cartesian doubt, which extends suspicion to all of reality; Husserl, by contrast, neither denies nor doubts the world: he suspends judgment."
+    },
+    "explication": "Husserl, the founder of phenomenology, calls epoché the suspension of judgment about the existence of the external world, without denying it, in order to reach the structures of intentionality — the fact that all consciousness is consciousness of something.\n\nSource: https://fr.wikipedia.org/wiki/Réduction_phénoménologique",
+    "astuce": "Epoché is Greek for “stopping”: judgment on whether the world exists is brought to a halt."
+  },
+  {
+    "id": "5210138a-ba6e-411b-8df7-780204d7be11",
+    "statut": "traduite",
+    "enonce": "What sentence, opening the second volume of The Second Sex (1949), sums up its author's thesis that femininity is not a biological destiny but a social construction?",
+    "reponse": "“One is not born, but rather becomes, a woman”",
+    "choix": [
+      "“One is not born, but rather becomes, a woman”",
+      "“Woman is the future of man”",
+      "“The personal is political”",
+      "“One is not born a man, but rather becomes one”"
+    ],
+    "notesParChoix": {
+      "“Woman is the future of man”": "The title of a 1975 song by Jean Ferrat, which reverses a line by Louis Aragon: “The future of man is woman” (Le Fou d'Elsa, 1963).",
+      "“The personal is political”": "A slogan of the women's liberation movements, popularized in 1970 by an essay by Carol Hanisch.",
+      "“One is not born a man, but rather becomes one”": "A formula of Erasmus on the education of children, which Beauvoir repurposes to apply to women."
+    },
+    "explication": "This sentence, which opens volume II of The Second Sex, was presented by Beauvoir in 1975 as “the formula that sums up all my theses”: no biological, psychological, or economic destiny defines woman, whose condition is shaped by civilization.\n\nSource: https://fr.wikipedia.org/wiki/On_ne_naît_pas_femme_:_on_le_devient",
+    "astuce": null
+  },
+  {
+    "id": "9d7952fa-277e-441d-99c6-343dc0537b7e",
+    "statut": "traduite",
+    "enonce": "What philosophical position consists in imagining that one might be alone in the world, everything around being merely a projection of one's own mind?",
+    "reponse": "Solipsism",
+    "choix": [
+      "Solipsism",
+      "Cartesian dualism",
+      "Transcendental idealism",
+      "Eliminative materialism"
+    ],
+    "notesParChoix": {
+      "Cartesian dualism": "Descartes recognizes two substances, mind and body: the external world really does exist.",
+      "Transcendental idealism": "Kant's doctrine, for which self-consciousness is impossible without things outside oneself.",
+      "Eliminative materialism": "It denies the beliefs and desires of common sense: the mind fades away instead of being the only reality."
+    },
+    "explication": "Descartes's methodical doubt prepared the ground for solipsism: the self of the cogito is a solitary consciousness, certain only of its own existence. Yet Descartes is no solipsist, since for him God guarantees the reality of the world.\n\nSource: https://fr.wikipedia.org/wiki/Solipsisme",
+    "astuce": "SOLIPSISM, from Latin solus, “alone,” and ipse, “self”: alone with oneself."
+  },
+  {
+    "id": "d35d225b-0777-4a14-aeb5-4afef93fc9db",
+    "statut": "traduite",
+    "enonce": "What sacred texts, discovered by Schopenhauer in 1814 in a Latin translation, deeply influenced his metaphysics of the will, to the point that he called them “the consolation of [his] life”?",
+    "reponse": "The Upanishads",
+    "choix": [
+      "The Upanishads",
+      "The Quran",
+      "The Tao Te Ching",
+      "The Analects of Confucius"
+    ],
+    "notesParChoix": null,
+    "explication": "This 1801 Latin translation, the “Oupnek'hat,” went by way of a Persian version; Schopenhauer often made it his reading before going to sleep.\n\nSource: https://plato.stanford.edu/entries/schopenhauer/",
+    "astuce": null
+  },
+  {
+    "id": "5cc7a5d5-2936-449d-aae5-a905aef18f11",
+    "statut": "traduite",
+    "enonce": "Who theorized, in Gender Trouble (1990), the performativity of gender: gender would be constituted by the repetition of socially coded acts, not by an inner identity?",
+    "reponse": "Judith Butler",
+    "choix": [
+      "Judith Butler",
+      "Nancy Chodorow",
+      "Sherry Ortner",
+      "Simone de Beauvoir"
+    ],
+    "notesParChoix": {
+      "Nancy Chodorow": "A psychoanalytic sociologist of the social reproduction of mothering, a theme distinct from performativity.",
+      "Sherry Ortner": "An anthropologist who theorized the symbolic association of woman/nature and man/culture, not performativity.",
+      "Simone de Beauvoir": "French philosopher of The Second Sex (1949), a forerunner but not the author of the concept of performativity."
+    },
+    "explication": "Butler developed this concept in Gender Trouble (1990), translated into French in 2005.\n\nSource: https://fr.wikipedia.org/wiki/Judith_Butler",
+    "astuce": "A BUTLER plays the part through codified, repeated gestures: gender according to Butler."
+  },
+  {
+    "id": "09c3e2f9-57a3-445d-aa5a-31ead8aeb91a",
+    "statut": "traduite",
+    "enonce": "Who came up with the concept of the “Overton window,” which designates the range of ideas considered acceptable in public debate at a given moment?",
+    "reponse": "A US think tank executive",
+    "choix": [
+      "A US think tank executive",
+      "A French philosopher",
+      "A German sociologist",
+      "A British economist"
+    ],
+    "notesParChoix": null,
+    "explication": "Joseph P. Overton, vice president of the Mackinac Center for Public Policy, an American think tank, devised this model in the 1990s to explain the role of think tanks, which in his view must propose ideas lying outside the window in order to shift it: it is a metaphor, not a scientifically demonstrated theory. Only after his death, in 2003, did his colleagues name it after him.\n\nSource: https://fr.wikipedia.org/wiki/Fen%C3%AAtre_d%27Overton",
+    "astuce": "Overton sounds British, but he was vice president of a think tank in Michigan."
+  },
+  {
+    "id": "cc54e4ae-9870-4238-8392-841fe72816ed",
+    "statut": "traduite",
+    "enonce": "According to Aristotle (as reported by Diogenes Laertius), which Presocratic philosopher, a disciple of Parmenides, was the inventor of dialectic?",
+    "reponse": "Zeno of Elea",
+    "choix": [
+      "Zeno of Elea",
+      "Gorgias",
+      "Protagoras",
+      "Melissus of Samos"
+    ],
+    "notesParChoix": {
+      "Gorgias": "Sophist from Leontini and master of rhetoric; according to Satyrus, quoted by Diogenes Laertius, he was a pupil of Empedocles, whom Aristotle calls the inventor of rhetoric.",
+      "Protagoras": "The first, according to Diogenes Laertius, to hold that every question has two opposing sides; but it is Zeno whom Aristotle names the inventor of dialectic.",
+      "Melissus of Samos": "Also a disciple of Parmenides, according to Diogenes Laertius; but it is Zeno whom Aristotle names the inventor of dialectic."
+    },
+    "explication": "Zeno defended Parmenides' One by starting from his opponents' theses to draw absurd consequences from them. Aristotle makes him the inventor of dialectic, as Empedocles is of rhetoric; Plato calls him “the Eleatic Palamedes.”\n\nSource: https://fr.wikipedia.org/wiki/Z%C3%A9non_d%27%C3%89l%C3%A9e",
+    "astuce": "ZeNO, the one who said NO to his opponents: the inventor of dialectic."
+  },
+  {
+    "id": "6bc34779-52cd-4e3c-95f2-c8fb2b23009e",
+    "statut": "traduite",
+    "enonce": "According to Descartes, which small organ at the center of the brain, the only one that is not double, is where the soul and body interact?",
+    "reponse": "The pineal gland",
+    "choix": [
+      "The pineal gland",
+      "The hypothalamus",
+      "The corpus callosum",
+      "The cerebellum"
+    ],
+    "notesParChoix": {
+      "The hypothalamus": "A region below the thalamus that regulates, among other things, body temperature, hunger, and thirst.",
+      "The corpus callosum": "A broad bundle of fibers linking the two hemispheres: neither small nor a gland.",
+      "The cerebellum": "An organ with two hemispheres, at the back of the skull, that coordinates movement: it is double."
+    },
+    "explication": "In The Passions of the Soul (1649), Descartes names the pineal gland “the principal seat of the soul,” the organ through which the union of thinking substance and extended substance takes place.\n\nSource: https://fr.wikipedia.org/wiki/Glande_pinéale",
+    "astuce": "The PINEal gland is shaped like a PINE cone: hence its name."
+  },
+  {
+    "id": "f7b42462-3ac6-4f52-a7a9-8d08481e8ce0",
+    "statut": "traduite",
+    "enonce": "According to Leibniz, the universe is made up of an infinity of simple substances, indivisible and “windowless” to the outside, whose perceptions agree thanks to an accord set up by God at creation. What does he call these substances, and this accord?",
+    "reponse": "Monads, governed by preestablished harmony",
+    "choix": [
+      "Monads, governed by preestablished harmony",
+      "Atoms, governed by chance",
+      "Ideas, governed by vision in God",
+      "Finite minds, governed by occasionalism"
+    ],
+    "notesParChoix": null,
+    "explication": "In the Monadology (1714), Leibniz makes monads “windowless” simple substances: none acts on another. Their agreement comes from preestablished harmony, set by God once and for all, whereas Malebranche's occasionalism has God act on each occasion.\n\nSource: https://fr.wikipedia.org/wiki/Monadologie",
+    "astuce": "Monad comes from Greek monas, “unit”: Leibniz's single, indivisible substance."
+  },
+  {
+    "id": "f8aae577-48ef-455b-a62e-83acffbb938c",
+    "statut": "traduite",
+    "enonce": "According to Schopenhauer, what experience offers a temporary escape from the tyranny of the will, by grasping the Platonic Ideas independently of any personal interest?",
+    "reponse": "Aesthetic contemplation",
+    "choix": [
+      "Aesthetic contemplation",
+      "Mystical prayer",
+      "Mathematical calculation",
+      "Compassion"
+    ],
+    "notesParChoix": {
+      "Mystical prayer": "Not his path: for him, lasting peace comes through asceticism, the passing respite through art.",
+      "Mathematical calculation": "Mathematics belongs to the principle of sufficient reason, like the ordinary world, not to the Ideas.",
+      "Compassion": "It grounds the ethics of Book IV, without going through the contemplation of the Ideas."
+    },
+    "explication": "In Book III of The World as Will and Representation, the one who contemplates becomes a pure subject of knowledge, freed from willing; music, for its part, is a direct copy of the will.\n\nSource: https://fr.wikipedia.org/wiki/Le_Monde_comme_volonté_et_comme_représentation",
+    "astuce": null
+  },
+  {
+    "id": "8105b3ce-f4ef-4c03-a92d-944f20fa152d",
+    "statut": "traduite",
+    "enonce": "With what sentence does Albert Camus end his essay on the absurd published in 1942?",
+    "reponse": "“One must imagine Sisyphus happy”",
+    "choix": [
+      "“One must imagine Sisyphus happy”",
+      "“Hell is other people”",
+      "“I rebel — therefore we exist”",
+      "“Man is condemned to be free”"
+    ],
+    "notesParChoix": {
+      "“Hell is other people”": "Sartre, in his play No Exit (1944).",
+      "“I rebel — therefore we exist”": "Camus, but in The Rebel (1951), the essay that follows on from the one on the absurd.",
+      "“Man is condemned to be free”": "Sartre, in Existentialism Is a Humanism (1946)."
+    },
+    "explication": "Camus ends The Myth of Sisyphus this way: rather than escape the absurd through suicide or a religious leap of faith, he proposes answering it with lucid revolt, which alone makes life worth living.\n\nSource: https://fr.wikipedia.org/wiki/Le_Mythe_de_Sisyphe",
+    "astuce": null
+  },
+  {
+    "id": "601f3e36-9171-49f8-90d9-27994248e7f1",
+    "statut": "traduite",
+    "enonce": "What fallacy does an argument commit when its premises already assume the conclusion it sets out to prove?",
+    "reponse": "Begging the question",
+    "choix": [
+      "Begging the question",
+      "Hasty generalization",
+      "Straw man",
+      "False dilemma"
+    ],
+    "notesParChoix": {
+      "Hasty generalization": "It draws a general rule from only a few cases: two friendly people met, so the whole country is friendly.",
+      "Straw man": "It attributes to the opponent a caricatured thesis, easy to refute, instead of their real position.",
+      "False dilemma": "It presents only two options, as if no other existed."
+    },
+    "explication": "“This book tells the truth because it is infallible, and it is infallible because it tells the truth” goes around in circles without proving anything: it is begging the question (petitio principii).\n\nSource: https://fr.wikipedia.org/wiki/Pétition_de_principe",
+    "astuce": "BEGGING the question: the argument begs to be granted its conclusion in advance."
+  },
+  {
+    "id": "8f4d2d77-c849-4756-a462-82e34ba1db15",
+    "statut": "traduite",
+    "enonce": "“The rooster crows, then the sun rises, so the rooster makes the sun rise” is a classic example of which fallacy?",
+    "reponse": "Post hoc ergo propter hoc",
+    "choix": [
+      "Post hoc ergo propter hoc",
+      "Begging the question",
+      "Hasty generalization",
+      "Slippery slope"
+    ],
+    "notesParChoix": {
+      "Begging the question": "Circular reasoning: the conclusion is already assumed in the premises.",
+      "Hasty generalization": "Extends to all what was observed in too small a sample.",
+      "Slippery slope": "Claims that a first step will lead, step by step, to an extreme consequence."
+    },
+    "explication": "This fallacy (“after this, therefore because of this”) confuses chronological succession with causation.\n\nSource: https://fr.wikipedia.org/wiki/Post_hoc_ergo_propter_hoc",
+    "astuce": "POST as in postscript, “after”: POST hoc turns whatever comes after into an effect."
+  },
+  {
+    "id": "3982e4a7-0552-462a-a1cd-8d8e8e643447",
+    "statut": "traduite",
+    "enonce": "Albert Einstein received the 1921 Nobel Prize in Physics not for relativity, but for his explanation of which phenomenon?",
+    "reponse": "The photoelectric effect",
+    "choix": [
+      "The photoelectric effect",
+      "Radioactivity",
+      "Nuclear fission",
+      "Black-body radiation"
+    ],
+    "notesParChoix": {
+      "Radioactivity": "Discovered by Henri Becquerel in 1896: it earned Becquerel and the Curies the 1903 Nobel Prize in Physics.",
+      "Nuclear fission": "Discovered in late 1938 by Otto Hahn and Fritz Strassmann; it earned Hahn the 1944 Nobel Prize in Chemistry.",
+      "Black-body radiation": "Explained by Max Planck in 1900 with energy quanta, rewarded by his 1918 Nobel Prize in Physics."
+    },
+    "explication": "In the photoelectric effect, light knocks electrons out of a metal. By explaining in 1905 that light also behaves as discrete particles (photons) and not only as a wave, Einstein laid one of the foundations of quantum physics. The 1921 prize, held over that year, was awarded to him in 1922.\n\nSource: https://fr.wikipedia.org/wiki/Effet_photo%C3%A9lectrique",
+    "astuce": null
+  },
+  {
+    "id": "dd9b98e2-3d6c-47a2-8565-85cfa8315907",
+    "statut": "traduite",
+    "enonce": "In the early 19th century, which scientist showed, by passing light through two slits, that it behaves like a wave?",
+    "reponse": "Thomas Young",
+    "choix": [
+      "Thomas Young",
+      "Augustin Fresnel",
+      "Christiaan Huygens",
+      "Isaac Newton"
+    ],
+    "notesParChoix": {
+      "Augustin Fresnel": "Born in 1788, he was only thirteen in 1801: the double-slit experiment is not his.",
+      "Christiaan Huygens": "Died in 1695, more than a century before this experiment.",
+      "Isaac Newton": "Died in 1727, he could not have carried out this early 19th-century experiment."
+    },
+    "explication": "According to the American Physical Society, its first version, in 1801, did not use two slits but a thin card splitting a narrow beam of light in two; the double-slit version appears in his lectures published in 1807.\n\nSource: https://www.aps.org/apsnews/2008/05/this-month-in-physics-history",
+    "astuce": null
+  },
+  {
+    "id": "32a59885-8d60-4e4c-8880-35fdbb5c52ef",
+    "statut": "traduite",
+    "enonce": "How many planets does the solar system have since Pluto's reclassification in 2006?",
+    "reponse": "8",
+    "choix": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "notesParChoix": null,
+    "explication": "In 2006, the International Astronomical Union redefined the notion of a planet, excluding Pluto for not having “cleared its orbit” of other bodies — it was reclassified as a “dwarf planet.” Eight planets remain: four rocky ones and four giants.\n\nSource: https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+    "astuce": null
+  },
+  {
+    "id": "f39bb67c-630d-4c93-897e-9db681ca3f06",
+    "statut": "traduite",
+    "enonce": "How many flavors (types) of quarks does the Standard Model of particle physics include?",
+    "reponse": "6",
+    "choix": [
+      "6",
+      "4",
+      "8",
+      "12"
+    ],
+    "notesParChoix": {
+      "4": "Lower than the real count; only four flavors were known before the discovery of the bottom (1977) and top (1995) quarks.",
+      "8": "Higher than the real count of quark flavors in the Standard Model.",
+      "12": "That's the number of flavors of elementary fermions (6 quarks + 6 leptons), not of quarks alone."
+    },
+    "explication": "Up, down, charm, strange, top, and bottom come in pairs, in three generations: only up and down go into protons and neutrons.\n\nSource: https://fr.wikipedia.org/wiki/Quark",
+    "astuce": null
+  },
+  {
+    "id": "0c234004-4834-46dc-9a66-8623bd143182",
+    "statut": "traduite",
+    "enonce": "What is the name of the unit of radioactive activity, equal to one atomic decay per second?",
+    "reponse": "The becquerel",
+    "choix": [
+      "The becquerel",
+      "The curie",
+      "The gray",
+      "The sievert"
+    ],
+    "notesParChoix": null,
+    "explication": "Named in honor of the discoverer of radioactivity, this unit of the International System replaced the curie (much larger).\n\nSource: https://fr.wikipedia.org/wiki/Becquerel",
+    "astuce": "BEcquerel: one BEep per second on the counter, where the curie racks up 37 billion."
+  },
+  {
+    "id": "1230a0d6-dc13-43f0-9e29-c413515df1d3",
+    "statut": "traduite",
+    "enonce": "What is the energy an object has because of its motion called?",
+    "reponse": "Kinetic energy",
+    "choix": [
+      "Kinetic energy",
+      "Potential energy",
+      "Thermal energy",
+      "Binding energy"
+    ],
+    "notesParChoix": null,
+    "explication": "It depends both on the object's mass and on the square of its speed — so doubling the speed quadruples this energy.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89nergie_cin%C3%A9tique",
+    "astuce": "KINETIC, like CINEMA: from Greek kinētikos, “setting in motion.”"
+  },
+  {
+    "id": "4231b0a2-f8b5-4eb0-8bf9-62d41c920a03",
+    "statut": "traduite",
+    "enonce": "What is the scientific study of the universe, stars, and planets called?",
+    "reponse": "Astronomy",
+    "choix": [
+      "Astronomy",
+      "Astrology",
+      "Cosmology",
+      "Meteorology"
+    ],
+    "notesParChoix": {
+      "Astrology": "A belief that attributes to celestial configurations an influence on human affairs; it is considered a pseudoscience.",
+      "Cosmology": "The study of the Universe as a whole (origin, structure, evolution), tied to astrophysics: it does not deal with stars and planets one by one.",
+      "Meteorology": "The study of Earth's atmosphere and its phenomena, to forecast the weather: nothing to do with celestial bodies."
+    },
+    "explication": "Not to be confused with astrology, a divinatory practice with no scientific basis — astronomy rests on observation, measurement, and testable physical theories.\n\nSource: https://fr.wikipedia.org/wiki/Astronomie",
+    "astuce": "AstroNOMY, from Greek nomos, “law”: it seeks the LAWS of the stars, not human destinies."
+  },
+  {
+    "id": "b6adfe71-d7df-411e-b2cd-a27edffb1caa",
+    "statut": "traduite",
+    "enonce": "What is the branch of physics that studies phenomena at the scale of atoms and subatomic particles, where classical laws no longer apply?",
+    "reponse": "Quantum physics",
+    "choix": [
+      "Quantum physics",
+      "Statistical physics",
+      "Nuclear physics",
+      "Plasma physics"
+    ],
+    "notesParChoix": {
+      "Statistical physics": "It explains the behavior of a system at our scale (temperature, pressure) from its countless microscopic constituents.",
+      "Nuclear physics": "It studies only the atomic nucleus and its reactions, and itself relies on quantum physics.",
+      "Plasma physics": "It studies plasmas, a phase of matter made of ions and electrons, drawing on several other branches."
+    },
+    "explication": "Born in the early 20th century from the work of Planck, Einstein, Bohr, and Heisenberg among others, it remains one of the most experimentally verified theories in physics, but also one of the most counterintuitive.\n\nSource: https://fr.wikipedia.org/wiki/Physique_quantique",
+    "astuce": "QUANTUM is Latin for “how much”: at the atomic scale, energy comes in countable packets."
+  },
+  {
+    "id": "2d852a65-2d52-4c6f-9028-76d086d8231a",
+    "statut": "traduite",
+    "enonce": "What is the distance between two successive crests of a periodic wave called?",
+    "reponse": "Wavelength",
+    "choix": [
+      "Wavelength",
+      "Amplitude",
+      "Frequency",
+      "Period"
+    ],
+    "notesParChoix": {
+      "Amplitude": "The maximum deviation between a crest and the rest position: a height, not the distance from one crest to the next.",
+      "Frequency": "The number of oscillations per second, in hertz: at equal speed, the higher it is, the shorter the wavelength.",
+      "Period": "A duration, not a distance: the time between two crests passing the same point. The wavelength is its equivalent in space, its “spatial period.”"
+    },
+    "explication": "Inversely proportional to frequency for a given propagation speed, it determines, for example, the perceived color of a visible light wave.\n\nSource: https://fr.wikipedia.org/wiki/Longueur_d%27onde",
+    "astuce": "WAVELENGTH, in meters, from crest to crest; the period, in seconds."
+  },
+  {
+    "id": "8303845b-b37b-4bc3-b6cc-7fa2fe6ddc2d",
+    "statut": "traduite",
+    "enonce": "What is the bending of a light wave as it passes from one medium to another called?",
+    "reponse": "Refraction",
+    "choix": [
+      "Refraction",
+      "Reflection",
+      "Diffraction",
+      "Interference"
+    ],
+    "notesParChoix": {
+      "Reflection": "A change of direction at the boundary between two media, but the wave stays in its original medium, as on a mirror.",
+      "Diffraction": "The behavior of a wave meeting an obstacle or an opening, without changing medium.",
+      "Interference": "Also a wave phenomenon, but one that has nothing to do with passing from one medium to another."
+    },
+    "explication": "This change of direction, caused by the difference in the speed of light from one medium to another, explains, for example, why a stick dipped in water looks broken, or how optical lenses work.\n\nSource: https://fr.wikipedia.org/wiki/R%C3%A9fraction",
+    "astuce": "REFRACTion, like FRACTure: from Latin refringere, “to break”; the ray breaks there."
+  },
+  {
+    "id": "a5e043f2-8611-4848-99d0-a7ef20ae542d",
+    "statut": "traduite",
+    "enonce": "What is the force that opposes the relative motion of two surfaces in contact called?",
+    "reponse": "Friction",
+    "choix": [
+      "Friction",
+      "Tension",
+      "Lift",
+      "Torsion"
+    ],
+    "notesParChoix": {
+      "Tension": "The stress in a rope or solid pulled at both ends, as in a tug-of-war.",
+      "Lift": "The force a fluid exerts perpendicular to a body's motion: the one that holds up an airplane wing.",
+      "Torsion": "The loading of a part twisted by two opposite torques, like a mop being wrung out."
+    },
+    "explication": "It is this force, among others, that engineers seek to minimize when designing ball bearings, or to maximize when designing brakes.\n\nSource: https://fr.wikipedia.org/wiki/Frottement",
+    "astuce": "FRICTION, like rubbing hands together: the palms resist each other and warm up."
+  },
+  {
+    "id": "d368ea31-fc97-4702-abe1-c77377e1de8a",
+    "statut": "traduite",
+    "enonce": "What is the physical quantity defined as the product of an object's mass and its velocity called?",
+    "reponse": "Momentum",
+    "choix": [
+      "Momentum",
+      "Kinetic energy",
+      "Force",
+      "Acceleration"
+    ],
+    "notesParChoix": null,
+    "explication": "This quantity, also called linear momentum, is conserved in any isolated system — a fundamental principle used to analyze collisions.\n\nSource: https://fr.wikipedia.org/wiki/Quantit%C3%A9_de_mouvement",
+    "astuce": "MOMENTUM: how much mass is MOVING, and how fast — mass × velocity."
+  },
+  {
+    "id": "94a9119d-46a7-4653-9506-37b7262d63ee",
+    "statut": "traduite",
+    "enonce": "What is the physical quantity that measures the mass contained in a given volume of a substance called?",
+    "reponse": "Density",
+    "choix": [
+      "Density",
+      "Relative density",
+      "Specific weight",
+      "Concentration"
+    ],
+    "notesParChoix": {
+      "Relative density": "A unitless ratio between the density of a substance and that of water (or of air, for a gas).",
+      "Specific weight": "Weight, not mass, per unit volume: it is expressed in newtons per cubic meter.",
+      "Concentration": "The mass of a solute relative to the volume of the solution containing it, not to that of the substance itself."
+    },
+    "explication": "It is because the density of ice is lower than that of liquid water that icebergs float instead of sinking.\n\nSource: https://fr.wikipedia.org/wiki/Masse_volumique",
+    "astuce": null
+  },
+  {
+    "id": "2a758d56-ebbd-40c7-b55c-e6b8f703a274",
+    "statut": "traduite",
+    "enonce": "What is the quantity, expressed in joules per kelvin, that measures the heat that must be supplied to a body to raise its temperature by one kelvin?",
+    "reponse": "Heat capacity",
+    "choix": [
+      "Heat capacity",
+      "Thermal conductivity",
+      "Enthalpy",
+      "Latent heat"
+    ],
+    "notesParChoix": null,
+    "explication": "It is notably because water has a very high specific heat capacity that coastal climates are milder than continental ones.\n\nSource: https://fr.wikipedia.org/wiki/Capacit%C3%A9_thermique",
+    "astuce": "Heat was once thought a fluid a body holds like a vase: hence its CAPACITY."
+  },
+  {
+    "id": "e8944386-9ef7-449e-8f7d-3340a08f4589",
+    "statut": "traduite",
+    "enonce": "What is the boundary of a black hole beyond which nothing, not even light, can escape called?",
+    "reponse": "The event horizon",
+    "choix": [
+      "The event horizon",
+      "The singularity",
+      "The ergosphere",
+      "The accretion disk"
+    ],
+    "notesParChoix": null,
+    "explication": "Beyond this boundary, the escape velocity exceeds the speed of light — so nothing can come back out, including information, which still raises open questions in theoretical physics.\n\nSource: https://fr.wikipedia.org/wiki/Horizon_des_%C3%A9v%C3%A9nements",
+    "astuce": "Like the HORIZON at sea: nothing that happens beyond it can be seen."
+  },
+  {
+    "id": "a478a7d8-27cf-4545-a178-67abf1620217",
+    "statut": "traduite",
+    "enonce": "What is the elementary particle of light, the boson that carries the electromagnetic force, called?",
+    "reponse": "The photon",
+    "choix": [
+      "The photon",
+      "The electron",
+      "The neutrino",
+      "The gluon"
+    ],
+    "notesParChoix": {
+      "The electron": "A particle of matter (a lepton) with a negative charge, not a force-carrying boson.",
+      "The neutrino": "An electrically neutral lepton: a particle of matter, not a force carrier.",
+      "The gluon": "A boson too, but it carries the strong force, which binds quarks."
+    },
+    "explication": "Massless and always traveling at the speed of light, this particle behaves both as a wave and as a particle.\n\nSource: https://fr.wikipedia.org/wiki/Photon",
+    "astuce": "PHOTon, from Greek phōs, phōtos: light, as in PHOTOgraphy."
+  },
+  {
+    "id": "d23ec46a-1684-4e24-9b96-8730187c7f99",
+    "statut": "traduite",
+    "enonce": "What is the property of a material to return to its original shape after being deformed, as long as a limit is not exceeded?",
+    "reponse": "Elasticity",
+    "choix": [
+      "Elasticity",
+      "Plasticity",
+      "Ductility",
+      "Toughness"
+    ],
+    "notesParChoix": null,
+    "explication": "Beyond this limit, the deformation becomes permanent: this is what is called the material's plasticity.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9formation_%C3%A9lastique",
+    "astuce": "An ELASTIC band springs back; what's plastic, from Greek for “molding,” keeps the shape it's given."
+  },
+  {
+    "id": "9ee084f7-8049-4142-be0c-87bcae87a3a4",
+    "statut": "traduite",
+    "enonce": "What is the physical field that describes the attraction between two masses called?",
+    "reponse": "The gravitational field",
+    "choix": [
+      "The gravitational field",
+      "The electric field",
+      "The magnetic field",
+      "The electromagnetic field"
+    ],
+    "notesParChoix": {
+      "The electric field": "It describes the action between electric charges, not the attraction between masses.",
+      "The magnetic field": "Created by magnets and currents, it acts on moving charges, not on masses.",
+      "The electromagnetic field": "It combines the electric and magnetic fields: it carries the interaction between charges, not gravitation."
+    },
+    "explication": "Generated by every mass, this field explains the fall of an apple as well as the orbits of the planets; Einstein's general relativity interprets it as a curvature of spacetime produced by masses.\n\nSource: https://fr.wikipedia.org/wiki/Champ_gravitationnel",
+    "astuce": null
+  },
+  {
+    "id": "f6e5751c-8480-4b43-9d00-d74c23cbfdea",
+    "statut": "traduite",
+    "enonce": "What is the wave phenomenon by which two or more overlapping waves can add up or cancel each other out called?",
+    "reponse": "Interference",
+    "choix": [
+      "Interference",
+      "Diffraction",
+      "Refraction",
+      "Polarization"
+    ],
+    "notesParChoix": null,
+    "explication": "It is the principle behind noise-canceling headphones, which superimpose an inverted wave on the noise to cancel it; the iridescence of a thin film of oil is another example.\n\nSource: https://fr.wikipedia.org/wiki/Interf%C3%A9rence",
+    "astuce": "INTERFERENCE, from Old French entreferir: “to strike one another.”"
+  },
+  {
+    "id": "e18c6b6d-53ae-408e-a533-c2a1c13aff2b",
+    "statut": "traduite",
+    "enonce": "What is the phenomenon by which the perceived frequency of a wave changes with the relative motion between the source and the observer called?",
+    "reponse": "The Doppler effect",
+    "choix": [
+      "The Doppler effect",
+      "The photoelectric effect",
+      "Quantum tunneling",
+      "The Coriolis effect"
+    ],
+    "notesParChoix": null,
+    "explication": "This phenomenon explains why an ambulance siren seems higher-pitched as it approaches, then lower as it moves away.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Doppler",
+    "astuce": null
+  }
+]

@@ -1,0 +1,893 @@
+[
+  {
+    "id": "f5c4e87a-8f42-492f-bfeb-2f5b48db36b5",
+    "statut": "traduite",
+    "enonce": "Which composer wrote the incidental music for Peer Gynt, Henrik Ibsen's play first staged in 1876?",
+    "reponse": "Edvard Grieg",
+    "choix": [
+      "Edvard Grieg",
+      "Jean Sibelius",
+      "Carl Nielsen",
+      "Christian Sinding"
+    ],
+    "notesParChoix": {
+      "Jean Sibelius": "A Finnish composer: Ibsen commissioned a Norwegian.",
+      "Carl Nielsen": "A Danish composer: Ibsen commissioned a Norwegian.",
+      "Christian Sinding": "A Norwegian composer and contemporary of Grieg, but not the author of Peer Gynt."
+    },
+    "explication": "Edvard Grieg (1843–1907) composed the incidental music for Peer Gynt in 1874–1875, at the request of Ibsen himself; the play premiered in 1876.\n\nSource: https://fr.wikipedia.org/wiki/Edvard_Grieg",
+    "astuce": null
+  },
+  {
+    "id": "8db71e70-8e10-4f10-bc77-82b475a6d7d9",
+    "statut": "traduite",
+    "enonce": "Which German composer kept composing after becoming almost completely deaf?",
+    "reponse": "Ludwig van Beethoven",
+    "choix": [
+      "Ludwig van Beethoven",
+      "Wolfgang Amadeus Mozart",
+      "Johann Sebastian Bach",
+      "Johannes Brahms"
+    ],
+    "notesParChoix": {
+      "Wolfgang Amadeus Mozart": "A German-Austrian composer who died at 35, in 1791, without ever going deaf.",
+      "Johann Sebastian Bach": "It was his sight that Bach lost, from 1745 on, not his hearing.",
+      "Johannes Brahms": "No deafness, but a link to Beethoven: Hans von Bülow called his First “Beethoven's Tenth Symphony.”"
+    },
+    "explication": "Beethoven composed some of his most famous works, including his Ninth Symphony (1824), when he could barely hear his own music anymore: his deafness, which set in around the age of twenty-seven, had become almost total before 1820.\n\nSource: https://fr.wikipedia.org/wiki/Ludwig_van_Beethoven",
+    "astuce": null
+  },
+  {
+    "id": "5ee8d5d6-ee1c-4fad-bae4-197082c43081",
+    "statut": "traduite",
+    "enonce": "Which German composer wrote the “Wedding March” from A Midsummer Night's Dream, a favorite as couples leave the ceremony?",
+    "reponse": "Felix Mendelssohn",
+    "choix": [
+      "Felix Mendelssohn",
+      "Richard Wagner",
+      "Johannes Brahms",
+      "Robert Schumann"
+    ],
+    "notesParChoix": {
+      "Richard Wagner": "The other great “wedding march”: the Bridal Chorus from his opera Lohengrin (1850), traditionally played as the bride enters.",
+      "Johannes Brahms": "A German Romantic composer, born in Hamburg like Mendelssohn, but with no music for A Midsummer Night's Dream.",
+      "Robert Schumann": "A German Romantic composer and pianist, husband of Clara Schumann; not the author of this march."
+    },
+    "explication": "Taken from the incidental music composed for Shakespeare's comedy A Midsummer Night's Dream, this march has become a wedding classic. It is often paired with Wagner's, the Bridal Chorus from his opera Lohengrin: traditionally, Wagner accompanies the entrance, Mendelssohn the exit.\n\nSource: https://fr.wikipedia.org/wiki/Marche_nuptiale",
+    "astuce": null
+  },
+  {
+    "id": "b5535f11-2e31-4be2-bc0d-17b0b1c2773d",
+    "statut": "traduite",
+    "enonce": "Which 19th-century German composer, author of the four-opera cycle The Ring of the Nibelung, developed the concept of the “total work of art” (Gesamtkunstwerk)?",
+    "reponse": "Richard Wagner",
+    "choix": [
+      "Richard Wagner",
+      "Johannes Brahms",
+      "Richard Strauss",
+      "Robert Schumann"
+    ],
+    "notesParChoix": null,
+    "explication": "He had a theater built specially for his works, in Bayreuth, Germany.\n\nSource: https://fr.wikipedia.org/wiki/Richard_Wagner",
+    "astuce": null
+  },
+  {
+    "id": "769a5c84-491e-4ef2-9fed-625846a838df",
+    "statut": "traduite",
+    "enonce": "Which American composer, blending jazz and classical music in a style known as “symphonic jazz,” wrote Rhapsody in Blue (1924)?",
+    "reponse": "George Gershwin",
+    "choix": [
+      "George Gershwin",
+      "Leonard Bernstein",
+      "Aaron Copland",
+      "Duke Ellington"
+    ],
+    "notesParChoix": {
+      "Leonard Bernstein": "A later American composer, author of West Side Story.",
+      "Aaron Copland": "A contemporary of Gershwin, author of Appalachian Spring and Fanfare for the Common Man.",
+      "Duke Ellington": "A jazz pianist and bandleader; he drew on the piece for his Creole Rhapsody (1931)."
+    },
+    "explication": "Commissioned by bandleader Paul Whiteman, the work premiered on February 12, 1924, at Aeolian Hall in New York, with Gershwin himself at the piano.\n\nSource: https://fr.wikipedia.org/wiki/George_Gershwin",
+    "astuce": null
+  },
+  {
+    "id": "9d90a8ab-3574-4f26-a8ba-66e70025d879",
+    "statut": "traduite",
+    "enonce": "Which Austrian composer invented, around 1923, twelve-tone technique, a method of composition based on a row of the twelve notes of the chromatic scale?",
+    "reponse": "Arnold Schoenberg",
+    "choix": [
+      "Arnold Schoenberg",
+      "Alban Berg",
+      "Anton Webern",
+      "Igor Stravinsky"
+    ],
+    "notesParChoix": {
+      "Alban Berg": "A student of Schoenberg and a member of the Second Viennese School, not the inventor of the method.",
+      "Anton Webern": "Also a student of Schoenberg; he applied the method without having invented it.",
+      "Igor Stravinsky": "A contemporary Russian composer who adopted twelve-tone technique late in life."
+    },
+    "explication": "Arnold Schoenberg (1874–1951) developed twelve-tone technique around 1923, seeking to free music from tonality, and founded the Second Viennese School with Berg and Webern.\n\nSource: https://fr.wikipedia.org/wiki/Arnold_Sch%C3%B6nberg",
+    "astuce": null
+  },
+  {
+    "id": "11d711e8-b68a-4241-be18-b823d5b31fc2",
+    "statut": "traduite",
+    "enonce": "Which Austrian composer, author of The Magic Flute, died at the age of 35?",
+    "reponse": "Wolfgang Amadeus Mozart",
+    "choix": [
+      "Wolfgang Amadeus Mozart",
+      "Joseph Haydn",
+      "Franz Schubert",
+      "Antonio Salieri"
+    ],
+    "notesParChoix": null,
+    "explication": "Mozart composed more than 600 works in a career that began when he was just 5. The Magic Flute triumphed in Vienna on September 30, 1791; two months later he died, in circumstances that remain partly mysterious, leaving his Requiem unfinished.\n\nSource: https://fr.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+    "astuce": null
+  },
+  {
+    "id": "879095a3-c8a7-49b8-a1d5-838f51fad8f1",
+    "statut": "traduite",
+    "enonce": "Which Austrian composer, a child prodigy who became the master of the lied, wrote “The Trout” and the “Unfinished Symphony”?",
+    "reponse": "Franz Schubert",
+    "choix": [
+      "Franz Schubert",
+      "Joseph Haydn",
+      "Anton Bruckner",
+      "Johannes Brahms"
+    ],
+    "notesParChoix": {
+      "Joseph Haydn": "An Austrian composer of Viennese Classicism, nicknamed “the father of the symphony.”",
+      "Anton Bruckner": "An Austrian symphonist of the late 19th century; his Ninth was left unfinished, but “the Unfinished” is Schubert's.",
+      "Johannes Brahms": "A German composer, born in Hamburg and died in Vienna; he edited Schubert's symphonies."
+    },
+    "explication": "Dead at just 31, officially of typhoid fever while his health was already undermined by syphilis, Schubert nonetheless composed more than 600 lieder (songs for voice and piano), a body of work of rare richness for such a short life.\n\nSource: https://fr.wikipedia.org/wiki/Franz_Schubert",
+    "astuce": null
+  },
+  {
+    "id": "d2e9551b-185a-474f-8364-8b1c2bc597d9",
+    "statut": "traduite",
+    "enonce": "Which English Baroque composer wrote Dido and Aeneas, considered the first great English opera?",
+    "reponse": "Henry Purcell",
+    "choix": [
+      "Henry Purcell",
+      "George Frideric Handel",
+      "Claudio Monteverdi",
+      "John Blow"
+    ],
+    "notesParChoix": {
+      "George Frideric Handel": "Born in 1685, he was still a child when this opera premiered.",
+      "Claudio Monteverdi": "An Italian composer who died in 1643: he wrote no English opera.",
+      "John Blow": "An English composer, Purcell's teacher, less famous than his student."
+    },
+    "explication": "Henry Purcell (1659–1695) wrote it for the girls' boarding school run by Josias Priest in Chelsea, where the opera premiered around 1689, to a libretto by Nahum Tate.\n\nSource: https://fr.wikipedia.org/wiki/Henry_Purcell",
+    "astuce": null
+  },
+  {
+    "id": "769d5749-6e1c-4e0a-a6a6-dc183b6a6224",
+    "statut": "traduite",
+    "enonce": "Which Baroque composer wrote The Four Seasons?",
+    "reponse": "Antonio Vivaldi",
+    "choix": [
+      "Antonio Vivaldi",
+      "Johann Sebastian Bach",
+      "George Frideric Handel",
+      "Arcangelo Corelli"
+    ],
+    "notesParChoix": {
+      "Johann Sebastian Bach": "A German, and a great admirer of Vivaldi, at least ten of whose concertos he transcribed.",
+      "George Frideric Handel": "A Saxon who became a naturalized Englishman, author of the Water Music.",
+      "Arcangelo Corelli": "An Italian violinist (1653–1713), master of the concerto grosso, who died twelve years before The Seasons came out."
+    },
+    "explication": "Published in 1725 in Amsterdam, these four violin concertos are among the most performed and recorded works of classical music in the world, each paired with a sonnet describing the season it depicts.\n\nSource: https://fr.wikipedia.org/wiki/Les_Quatre_Saisons_(Vivaldi)",
+    "astuce": null
+  },
+  {
+    "id": "a55c90d0-c745-4359-830a-ef992d418760",
+    "statut": "traduite",
+    "enonce": "Which German-born composer, a naturalized Briton, wrote the oratorio Messiah and its famous “Hallelujah” chorus?",
+    "reponse": "George Frideric Handel",
+    "choix": [
+      "George Frideric Handel",
+      "Johann Sebastian Bach",
+      "Henry Purcell",
+      "Joseph Haydn"
+    ],
+    "notesParChoix": {
+      "Johann Sebastian Bach": "A German composer born the same year as Handel, 1685, author of the St Matthew Passion.",
+      "Henry Purcell": "An English composer who died in 1695, author of the opera Dido and Aeneas.",
+      "Joseph Haydn": "An Austrian composer, author of the oratorio The Creation."
+    },
+    "explication": "First performed in Dublin in 1742, Messiah was given in London the following year: legend has it that George II rose to his feet during the “Hallelujah,” hence the custom of standing for it, but nothing shows the king was in the audience.\n\nSource: https://en.wikipedia.org/wiki/Messiah_(Handel)",
+    "astuce": null
+  },
+  {
+    "id": "54a286b3-6aae-4f00-b87d-e69ec374c815",
+    "statut": "traduite",
+    "enonce": "Which 20th-century composer, associated with Bertolt Brecht's theater, wrote the music for The Threepenny Opera and its famous “Ballad of Mack the Knife”?",
+    "reponse": "Kurt Weill",
+    "choix": [
+      "Kurt Weill",
+      "Paul Hindemith",
+      "Hanns Eisler",
+      "Arnold Schoenberg"
+    ],
+    "notesParChoix": {
+      "Paul Hindemith": "A German composer and violist, author of the opera Mathis der Maler; the music of The Threepenny Opera is not his.",
+      "Hanns Eisler": "Brecht's other great composer (The Measures Taken, The Mother), a student of Schoenberg; but The Threepenny Opera is Weill's.",
+      "Arnold Schoenberg": "An Austrian composer, inventor of twelve-tone technique and Hanns Eisler's teacher."
+    },
+    "explication": "Premiered in Berlin in 1928, two centuries after John Gay's The Beggar's Opera (1728), from which Brecht and Weill adapted it, this work blends jazz, cabaret and biting social criticism — its opening song has become a standard covered by many artists, including Louis Armstrong as “Mack the Knife.”\n\nSource: https://fr.wikipedia.org/wiki/L%27Op%C3%A9ra_de_quat%27sous",
+    "astuce": null
+  },
+  {
+    "id": "79a1c898-d707-4dfd-98ec-1c817c07b3f7",
+    "statut": "traduite",
+    "enonce": "Which composer and conductor, director of the Vienna Court Opera from 1897 to 1907, wrote ten monumental symphonies and claimed that “tradition is laziness”?",
+    "reponse": "Gustav Mahler",
+    "choix": [
+      "Gustav Mahler",
+      "Richard Strauss",
+      "Anton Bruckner",
+      "Arnold Schoenberg"
+    ],
+    "notesParChoix": {
+      "Richard Strauss": "A German contemporary of Mahler; he co-directed the Vienna Opera, but from 1919 to 1924, with Franz Schalk.",
+      "Anton Bruckner": "An earlier Austrian composer and symphonist, but he never held that post.",
+      "Arnold Schoenberg": "An Austrian composer influenced by Mahler, inventor of twelve-tone technique."
+    },
+    "explication": "Better known in his lifetime as a conductor than as a composer, Mahler put orchestras through intense rehearsals. He died in 1911 in Vienna, leaving his Tenth Symphony unfinished.\n\nSource: https://fr.wikipedia.org/wiki/Gustav_Mahler",
+    "astuce": null
+  },
+  {
+    "id": "3a33693a-ca2b-4116-858d-d1b5b1ba2527",
+    "statut": "traduite",
+    "enonce": "Which 19th-century composer and pianist, whose output is almost entirely devoted to the piano, is famous for his nocturnes, études and mazurkas?",
+    "reponse": "Frédéric Chopin",
+    "choix": [
+      "Frédéric Chopin",
+      "Franz Liszt",
+      "Robert Schumann",
+      "Johannes Brahms"
+    ],
+    "notesParChoix": {
+      "Franz Liszt": "A Hungarian virtuoso pianist and friend of Chopin, author of études but also of symphonic poems, a form he theorized: his work reaches far beyond the piano.",
+      "Robert Schumann": "A German composer and pianist: his piano music sits alongside symphonies and lieder, 138 of them in 1840 alone.",
+      "Johannes Brahms": "A German composer of four symphonies and A German Requiem; his dances are the Hungarian Dances, not mazurkas."
+    },
+    "explication": "Born in Poland, home of the mazurka, he spent most of his adult life in France, where he died at just 39.\n\nSource: https://fr.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin",
+    "astuce": null
+  },
+  {
+    "id": "c5fadadc-fd63-4834-82fb-781ac6670564",
+    "statut": "traduite",
+    "enonce": "Which 19th-century composer and virtuoso, one of the greatest piano technicians of his day, was the first to give recitals — entire concerts played alone at the piano?",
+    "reponse": "Franz Liszt",
+    "choix": [
+      "Franz Liszt",
+      "Frédéric Chopin",
+      "Johannes Brahms",
+      "Anton Rubinstein"
+    ],
+    "notesParChoix": null,
+    "explication": "His concerts stirred up such a craze that the word “Lisztomania” was coined for it.\n\nSource: https://fr.wikipedia.org/wiki/Franz_Liszt",
+    "astuce": null
+  },
+  {
+    "id": "ba7101b1-8b33-4fb8-b584-db1fc0935fd6",
+    "statut": "traduite",
+    "enonce": "Which Finnish composer wrote the symphonic poem Finlandia (1899–1900), which became a symbol of national resistance against Imperial Russia?",
+    "reponse": "Jean Sibelius",
+    "choix": [
+      "Jean Sibelius",
+      "Edvard Grieg",
+      "Carl Nielsen",
+      "Aulis Sallinen"
+    ],
+    "notesParChoix": {
+      "Edvard Grieg": "A Norwegian contemporary: Finlandia is not his.",
+      "Carl Nielsen": "A Danish contemporary, not Finnish.",
+      "Aulis Sallinen": "A Finnish composer, but a much later one (20th century)."
+    },
+    "explication": "The piece was born in November 1899 as the final tableau, “Finland Awakes,” of music written for events defending the Finnish press, which the Russian regime was suppressing; for fear of censorship, the work often changed its title.\n\nSource: https://fr.wikipedia.org/wiki/Finlandia_(poème_symphonique)",
+    "astuce": null
+  },
+  {
+    "id": "0db20d3b-a6cf-4231-bd08-ce8accdc387c",
+    "statut": "traduite",
+    "enonce": "Which French composer wrote Boléro, an orchestral work built on the obsessive repetition of a single musical motif?",
+    "reponse": "Maurice Ravel",
+    "choix": [
+      "Maurice Ravel",
+      "Claude Debussy",
+      "Erik Satie",
+      "Camille Saint-Saëns"
+    ],
+    "notesParChoix": null,
+    "explication": "Composed in 1928, Boléro brings back two melodies, nine times each, with progressively richer orchestration but never a change of rhythm: the snare drum repeats the same pattern 169 times beneath a single long crescendo. Ravel himself described it as a seventeen-minute piece “consisting wholly of orchestral tissue without music.”\n\nSource: https://fr.wikipedia.org/wiki/Bol%C3%A9ro_(Ravel)",
+    "astuce": null
+  },
+  {
+    "id": "8ab058da-8bc4-417f-a566-3c48c3d9d167",
+    "statut": "traduite",
+    "enonce": "Which French composer wrote Prelude to the Afternoon of a Faun (1894) and the opera Pelléas et Mélisande?",
+    "reponse": "Claude Debussy",
+    "choix": [
+      "Claude Debussy",
+      "Maurice Ravel",
+      "Erik Satie",
+      "Gabriel Fauré"
+    ],
+    "notesParChoix": {
+      "Maurice Ravel": "A French composer also associated with Impressionism, author of Boléro.",
+      "Erik Satie": "A contemporary French composer, an eccentric forerunner, author of the Gymnopédies.",
+      "Gabriel Fauré": "A French composer, Ravel's teacher, with a more late-Romantic style."
+    },
+    "explication": "Claude Debussy (1862–1918), a leading figure of musical Impressionism, composed Prelude to the Afternoon of a Faun (1894) and the opera Pelléas et Mélisande (1902).\n\nSource: https://fr.wikipedia.org/wiki/Claude_Debussy",
+    "astuce": null
+  },
+  {
+    "id": "e0a27754-86c2-41de-9c95-78af09d8562a",
+    "statut": "traduite",
+    "enonce": "Which eccentric French composer, a forerunner of minimalism and surrealism in music, wrote the three Gymnopédies for piano (1888)?",
+    "reponse": "Erik Satie",
+    "choix": [
+      "Erik Satie",
+      "Claude Debussy",
+      "Francis Poulenc",
+      "Darius Milhaud"
+    ],
+    "notesParChoix": {
+      "Claude Debussy": "A friend of Satie, he only orchestrated two of the Gymnopédies, starting in late 1896.",
+      "Francis Poulenc": "A later French composer, a member of Les Six, influenced by Satie.",
+      "Darius Milhaud": "A French composer of Les Six, not the author of the Gymnopédies."
+    },
+    "explication": "The title refers to the gymnopaedia, ritual dances of ancient Sparta. These pieces only became popular from 1910 on, when young French composers discovered his music.\n\nSource: https://fr.wikipedia.org/wiki/Gymnop%C3%A9dies_(Satie)",
+    "astuce": null
+  },
+  {
+    "id": "11b70300-1458-4f49-a95c-563846d08bb8",
+    "statut": "traduite",
+    "enonce": "Which Hungarian composer, alongside Zoltán Kodály, collected thousands of Eastern European folk melodies to feed his modernist compositions?",
+    "reponse": "Béla Bartók",
+    "choix": [
+      "Béla Bartók",
+      "Ernő Dohnányi",
+      "Franz Liszt",
+      "György Ligeti"
+    ],
+    "notesParChoix": {
+      "Ernő Dohnányi": "A Hungarian pianist, conductor and composer (1877–1960), a champion of Bartók's music; his post-Romantic style owes most to Brahms, and the collecting of peasant songs was Bartók and Kodály's work.",
+      "Franz Liszt": "An earlier Hungarian composer (19th century), not this ethnomusicological work.",
+      "György Ligeti": "A Hungarian composer of the next generation (1923–2006), a student of Kodály and a figure of the postwar avant-garde: too young for the collecting trips begun in 1905."
+    },
+    "explication": "Béla Bartók (1881–1945), with Zoltán Kodály, began in 1905 to travel from village to village with a phonograph, collecting thousands of Hungarian, Romanian and Slovak folk melodies, which he wove into his modernist language.\n\nSource: https://fr.wikipedia.org/wiki/B%C3%A9la_Bart%C3%B3k",
+    "astuce": null
+  },
+  {
+    "id": "7bc3d742-51d5-4ca9-af4b-c8332f7755b5",
+    "statut": "traduite",
+    "enonce": "Which Italian composer wrote the operas La Bohème, Tosca and Madama Butterfly?",
+    "reponse": "Giacomo Puccini",
+    "choix": [
+      "Giacomo Puccini",
+      "Giuseppe Verdi",
+      "Pietro Mascagni",
+      "Ruggero Leoncavallo"
+    ],
+    "notesParChoix": {
+      "Giuseppe Verdi": "Author of Aida: it was on hearing it in Pisa, in 1876, that the young Puccini turned to opera.",
+      "Pietro Mascagni": "Author of Cavalleria rusticana (1890), the first expression of musical verismo.",
+      "Ruggero Leoncavallo": "Author of Pagliacci (1892), one of the manifestos of verismo."
+    },
+    "explication": "His last opera, Turandot, was left unfinished at his death in 1924; Franco Alfano completed its final scenes for the premiere at La Scala in Milan in 1926.\n\nSource: https://fr.wikipedia.org/wiki/Giacomo_Puccini",
+    "astuce": null
+  },
+  {
+    "id": "5f19d2d5-9618-4cdb-b3ae-b3500487f6d6",
+    "statut": "traduite",
+    "enonce": "Which Italian composer, whose The Barber of Seville was written in two weeks, stopped writing operas at just 37, after William Tell?",
+    "reponse": "Gioachino Rossini",
+    "choix": [
+      "Gioachino Rossini",
+      "Gaetano Donizetti",
+      "Vincenzo Bellini",
+      "Giuseppe Verdi"
+    ],
+    "notesParChoix": {
+      "Gaetano Donizetti": "A contemporary Italian composer, author of Lucia di Lammermoor, who stayed active longer.",
+      "Vincenzo Bellini": "A contemporary Italian composer who died at 33 in 1835, at the height of his career (Norma, I puritani): he never stopped writing operas.",
+      "Giuseppe Verdi": "A later Italian composer who stayed active all his life."
+    },
+    "explication": "Gioachino Rossini (1792–1868) composed The Barber of Seville in two weeks in 1816; he stopped writing operas after William Tell (1829), at 37: 39 operas, then 39 years without writing a single one.\n\nSource: https://fr.wikipedia.org/wiki/Gioachino_Rossini",
+    "astuce": null
+  },
+  {
+    "id": "b3791415-9dc3-4427-840a-431e7f543f56",
+    "statut": "traduite",
+    "enonce": "Which French Romantic composer wrote the Symphonie fantastique (1830), a pioneering work of program music?",
+    "reponse": "Hector Berlioz",
+    "choix": [
+      "Hector Berlioz",
+      "Camille Saint-Saëns",
+      "Charles Gounod",
+      "César Franck"
+    ],
+    "notesParChoix": {
+      "Camille Saint-Saëns": "A later French composer, author of The Carnival of the Animals.",
+      "Charles Gounod": "A French Romantic composer, best known for the opera Faust.",
+      "César Franck": "A Franco-Belgian composer of mostly sacred and chamber music."
+    },
+    "explication": "In it, Berlioz (1803–1869) tells, in a program handed out to the audience, an “episode in the life of an artist” in love with an ideal woman, inspired by the actress Harriet Smithson; a melody, the “idée fixe,” represents her in all five movements.\n\nSource: https://fr.wikipedia.org/wiki/Symphonie_fantastique",
+    "astuce": null
+  },
+  {
+    "id": "e5fec941-ac77-45c7-8e7e-2113b4e44f9b",
+    "statut": "a-adapter",
+    "raison": "Jeu de mots français dans l'explication (« Sacre » / « massacre du printemps »), traduit avec sa glose faute d'équivalent anglais.",
+    "enonce": "Which Russian composer wrote the ballet The Rite of Spring, whose 1913 premiere caused a scandal?",
+    "reponse": "Igor Stravinsky",
+    "choix": [
+      "Igor Stravinsky",
+      "Pyotr Ilyich Tchaikovsky",
+      "Sergei Prokofiev",
+      "Dmitri Shostakovich"
+    ],
+    "notesParChoix": null,
+    "explication": "The premiere of this ballet, on May 29, 1913, at the Théâtre des Champs-Élysées in Paris, set off a resounding uproar: its detractors nicknamed it “Le Massacre du printemps” — the “Massacre of Spring,” a pun on its French title, Le Sacre du printemps.\n\nSource: https://fr.wikipedia.org/wiki/Le_Sacre_du_printemps",
+    "astuce": null
+  },
+  {
+    "id": "58d94d5d-ba03-4976-8526-f8f16b8cd007",
+    "statut": "traduite",
+    "enonce": "Which Russian composer wrote the ballets Swan Lake and The Nutcracker?",
+    "reponse": "Pyotr Ilyich Tchaikovsky",
+    "choix": [
+      "Pyotr Ilyich Tchaikovsky",
+      "Igor Stravinsky",
+      "Modest Mussorgsky",
+      "Nikolai Rimsky-Korsakov"
+    ],
+    "notesParChoix": {
+      "Igor Stravinsky": "A 20th-century Russian composer: his ballets for Diaghilev's Ballets Russes are The Firebird (1910), Petrushka (1911) and The Rite of Spring (1913).",
+      "Modest Mussorgsky": "Author of the opera Boris Godunov, Night on Bald Mountain and Pictures at an Exhibition, not of ballets.",
+      "Nikolai Rimsky-Korsakov": "A member of The Five and a “magician of the orchestra,” a contemporary of Tchaikovsky, but not the author of these ballets."
+    },
+    "explication": "Tchaikovsky wrote only three ballets: Swan Lake, The Sleeping Beauty and The Nutcracker. Yet the last of these met with only a mixed reception at its 1892 premiere.\n\nSource: https://fr.wikipedia.org/wiki/Piotr_Ilitch_Tcha%C3%AFkovski",
+    "astuce": null
+  },
+  {
+    "id": "f92b5c67-360a-4e77-8b22-f29b7e969562",
+    "statut": "traduite",
+    "enonce": "Which Russian composer, a member of The Five, wrote the piano suite Pictures at an Exhibition, later orchestrated by Maurice Ravel?",
+    "reponse": "Modest Mussorgsky",
+    "choix": [
+      "Modest Mussorgsky",
+      "Nikolai Rimsky-Korsakov",
+      "Alexander Borodin",
+      "Mily Balakirev"
+    ],
+    "notesParChoix": {
+      "Nikolai Rimsky-Korsakov": "Also a member of The Five: he only edited the suite, published in 1886 after its composer's death.",
+      "Alexander Borodin": "Also a member of The Five, but this suite is not his.",
+      "Mily Balakirev": "The leader of The Five, not the author of this piano suite."
+    },
+    "explication": "Composed in 1874, the suite evokes works by his friend Viktor Hartmann, an architect and painter who had died the year before, seen at the exhibition held in his memory.\n\nSource: https://fr.wikipedia.org/wiki/Tableaux_d%27une_exposition",
+    "astuce": null
+  },
+  {
+    "id": "b6cdc465-131e-4438-98f6-fd97bb87df40",
+    "statut": "traduite",
+    "enonce": "Which Soviet composer wrote his Symphony No. 7, the “Leningrad,” in 1941, partly in the city besieged by German troops?",
+    "reponse": "Dmitri Shostakovich",
+    "choix": [
+      "Dmitri Shostakovich",
+      "Sergei Prokofiev",
+      "Aram Khachaturian",
+      "Dmitry Kabalevsky"
+    ],
+    "notesParChoix": {
+      "Sergei Prokofiev": "A contemporary Soviet composer, author of Peter and the Wolf.",
+      "Aram Khachaturian": "A Soviet composer of Armenian descent, author of the Sabre Dance.",
+      "Dmitry Kabalevsky": "A contemporary Soviet composer, less famous."
+    },
+    "explication": "Shostakovich began the symphony in the summer of 1941, finished the third movement on September 29 in Leningrad, besieged since the 8th, then, evacuated to Kuibyshev, completed the score on December 27, 1941.\n\nSource: https://fr.wikipedia.org/wiki/Symphonie_no_7_de_Chostakovitch",
+    "astuce": null
+  },
+  {
+    "id": "62bfdc11-48ba-4409-9f6c-3ee377126990",
+    "statut": "traduite",
+    "enonce": "Which Czech composer, nicknamed the “father of Czech music,” wrote the cycle Má vlast, which includes the famous symphonic poem The Moldau?",
+    "reponse": "Bedřich Smetana",
+    "choix": [
+      "Bedřich Smetana",
+      "Antonín Dvořák",
+      "Leoš Janáček",
+      "Zdeněk Fibich"
+    ],
+    "notesParChoix": {
+      "Antonín Dvořák": "A younger Czech composer, influenced by Smetana, but not the author of Má vlast.",
+      "Leoš Janáček": "A later Czech composer with a distinct modernist style.",
+      "Zdeněk Fibich": "A contemporary Czech composer, less famous."
+    },
+    "explication": "Bedřich Smetana (1824–1884), nicknamed the father of Czech music, composed the cycle Má vlast (“My Country”) from 1874 to 1879; The Moldau, written as early as 1874, when he was already deaf, is its most famous movement.\n\nSource: https://fr.wikipedia.org/wiki/Bed%C5%99ich_Smetana",
+    "astuce": null
+  },
+  {
+    "id": "5a915ca4-9600-43e1-96df-326b3503bf94",
+    "statut": "traduite",
+    "enonce": "Which composer, then director of the National Conservatory of Music in New York, wrote his Symphony No. 9, “From the New World,” in 1893?",
+    "reponse": "Antonín Dvořák",
+    "choix": [
+      "Antonín Dvořák",
+      "Bedřich Smetana",
+      "Leoš Janáček",
+      "Gustav Mahler"
+    ],
+    "notesParChoix": {
+      "Bedřich Smetana": "Dvořák's elder (1824–1884), author of the cycle Má vlast (“My Country”), which includes The Moldau; he died in 1884, before Dvořák's American stay.",
+      "Leoš Janáček": "Dvořák's junior (1854–1928), and an admirer of his; he built his career in Brno and found international fame only in his last ten years.",
+      "Gustav Mahler": "Born in Bohemia but an Austrian composer; he conducted in New York, at the Metropolitan Opera and then the Philharmonic, only from 1908."
+    },
+    "explication": "Antonín Dvořák (1841–1904), director of the National Conservatory of Music in New York, composed his Symphony No. 9, “From the New World,” between January and May 1893.\n\nSource: https://fr.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k",
+    "astuce": null
+  },
+  {
+    "id": "72eda238-d170-4cbe-80d2-7d6f55d1a61f",
+    "statut": "traduite",
+    "enonce": "Which composer, author of L'Orfeo in 1607, is considered one of the creators of opera as a genre?",
+    "reponse": "Claudio Monteverdi",
+    "choix": [
+      "Claudio Monteverdi",
+      "Jacopo Peri",
+      "Henry Purcell",
+      "Jean-Baptiste Lully"
+    ],
+    "notesParChoix": {
+      "Jacopo Peri": "An Italian composer, author of Euridice (1600), the oldest surviving opera — but not of L'Orfeo.",
+      "Henry Purcell": "A later English Baroque composer, author of Dido and Aeneas.",
+      "Jean-Baptiste Lully": "An Italian-French composer, founder of French opera, and a later one."
+    },
+    "explication": "Claudio Monteverdi (1567–1643) composed L'Orfeo in 1607, seven years after Peri's Euridice; he is regarded as the one who gave opera its prestige.\n\nSource: https://fr.wikipedia.org/wiki/Claudio_Monteverdi",
+    "astuce": null
+  },
+  {
+    "id": "20b9539c-e3d1-4b6f-9d68-7fdf5bedfc44",
+    "statut": "traduite",
+    "enonce": "Which American composer, conductor and pianist wrote the music for the musical West Side Story, created in 1957 with choreographer Jerome Robbins?",
+    "reponse": "Leonard Bernstein",
+    "choix": [
+      "Leonard Bernstein",
+      "George Gershwin",
+      "Aaron Copland",
+      "Stephen Sondheim"
+    ],
+    "notesParChoix": {
+      "George Gershwin": "An earlier American composer, author of Rhapsody in Blue, who died before 1957.",
+      "Aaron Copland": "A contemporary American composer, not the author of West Side Story.",
+      "Stephen Sondheim": "The lyricist of West Side Story, but not the composer of its music."
+    },
+    "explication": "Leonard Bernstein (1918–1990) composed West Side Story in 1957 in collaboration with choreographer Jerome Robbins.\n\nSource: https://fr.wikipedia.org/wiki/Leonard_Bernstein",
+    "astuce": null
+  },
+  {
+    "id": "fce5f3f4-c69a-49dc-84fc-07bffc671df8",
+    "statut": "traduite",
+    "enonce": "Which art critic coined the term “Post-Impressionism,” made current by the exhibition Manet and the Post-Impressionists that he organized in 1910?",
+    "reponse": "Roger Fry",
+    "choix": [
+      "Roger Fry",
+      "Louis Leroy",
+      "Félix Fénéon",
+      "Théodore Duret"
+    ],
+    "notesParChoix": null,
+    "explication": "Fry would say he chose the name because it was “the vaguest”: it only stated where these painters stood in time, after Impressionism. The exhibition was held at the Grafton Galleries, in London, from November 1910 to January 1911.\n\nSource: https://en.wikipedia.org/wiki/Post-Impressionism",
+    "astuce": null
+  },
+  {
+    "id": "1014d2d3-3206-4bed-8507-2ff44af4234a",
+    "statut": "traduite",
+    "enonce": "Which Russian dancer and choreographer, star of the Ballets Russes, is famous for his spectacular leaps, including the one through the window that ends Le Spectre de la rose (1911)?",
+    "reponse": "Vaslav Nijinsky",
+    "choix": [
+      "Vaslav Nijinsky",
+      "Rudolf Nureyev",
+      "Serge Lifar",
+      "Mikhail Baryshnikov"
+    ],
+    "notesParChoix": null,
+    "explication": "His meteoric career was cut short by schizophrenia, diagnosed when he was only 29, ending one of the most brilliant trajectories in the history of classical dance.\n\nSource: https://fr.wikipedia.org/wiki/Vaslav_Nijinski",
+    "astuce": null
+  },
+  {
+    "id": "696f8d3b-e871-412f-aaa6-c3b46d87c8ee",
+    "statut": "traduite",
+    "enonce": "Which artist duo is known for wrapping entire monuments in fabric, like the Pont Neuf in Paris in 1985 and the Reichstag in Berlin in 1995?",
+    "reponse": "Christo and Jeanne-Claude",
+    "choix": [
+      "Christo and Jeanne-Claude",
+      "Gilbert & George",
+      "Marina Abramović and Ulay",
+      "Jean Tinguely and Niki de Saint Phalle"
+    ],
+    "notesParChoix": {
+      "Gilbert & George": "A British artist duo, performances and images, not these monumental wrappings.",
+      "Marina Abramović and Ulay": "A performance-art duo, with no link to these wrapped monuments.",
+      "Jean Tinguely and Niki de Saint Phalle": "An artist couple, he Swiss, she French-American: mechanical sculptures and Nanas, not these wrappings."
+    },
+    "explication": "Born on the same day, June 13, 1935, Christo and Jeanne-Claude fought for ten years to wrap the Pont Neuf and twenty-five for the Reichstag; their wrapped Arc de Triomphe only came to life in 2021, after Christo's death.\n\nSource: https://fr.wikipedia.org/wiki/Christo_et_Jeanne-Claude",
+    "astuce": null
+  },
+  {
+    "id": "0802d130-aca3-4759-bfff-b7d17fe38c36",
+    "statut": "traduite",
+    "enonce": "What is this painting?",
+    "reponse": "The Raft of the Medusa",
+    "choix": [
+      "The Raft of the Medusa",
+      "The Oath of the Horatii",
+      "Liberty Leading the People",
+      "Las Meninas"
+    ],
+    "notesParChoix": null,
+    "explication": "In 1818–1819, Théodore Géricault painted the real shipwreck, in 1816, of the frigate Méduse, whose makeshift raft drifted for twelve days: of some 150 people aboard, only fifteen were rescued. On the canvas, a castaway waves his shirt at a tiny ship on the horizon.\n\nSource: https://fr.wikipedia.org/wiki/Le_Radeau_de_la_M%C3%A9duse",
+    "astuce": null
+  },
+  {
+    "id": "5d073d79-8ac7-4016-bbb8-a9bb5365ca94",
+    "statut": "traduite",
+    "enonce": "What is this painting?",
+    "reponse": "Le Déjeuner sur l'herbe",
+    "choix": [
+      "Le Déjeuner sur l'herbe",
+      "Water Lilies",
+      "The Fall of Icarus",
+      "La Grande Odalisque"
+    ],
+    "notesParChoix": {
+      "Water Lilies": "Claude Monet's series devoted to the water lilies of his garden at Giverny, with no figures.",
+      "The Fall of Icarus": "A mythological subject, painted notably in the Landscape with the Fall of Icarus attributed to Bruegel the Elder, where Icarus is no more than a pair of legs sinking into the sea.",
+      "La Grande Odalisque": "A nude by Ingres (1814): a lone woman, lying with her back turned, in an interior."
+    },
+    "explication": "Shown in 1863 at the Salon des Refusés, this painting by Édouard Manet caused a scandal by showing a naked woman sitting on the grass between two clothed men.\n\nSource: https://fr.wikipedia.org/wiki/Le_D%C3%A9jeuner_sur_l%27herbe",
+    "astuce": null
+  },
+  {
+    "id": "5cf99388-af27-427a-9ddf-c56b813e0219",
+    "statut": "traduite",
+    "enonce": "What is this painting?",
+    "reponse": "Landscape with the Fall of Icarus",
+    "choix": [
+      "Landscape with the Fall of Icarus",
+      "The Garden of Earthly Delights",
+      "The Oath of the Horatii",
+      "Las Meninas"
+    ],
+    "notesParChoix": null,
+    "explication": "Composed by Pieter Bruegel the Elder around 1558, the scene reduces Icarus to two legs thrashing in the sea, near the ship, ignored by the plowman, the shepherd and the fisherman. The original is lost: the canvas in the Royal Museums of Fine Arts of Belgium, shown here, is thought to be an early copy, and the attribution is still debated.\n\nSource: https://fr.wikipedia.org/wiki/La_Chute_d%27Icare",
+    "astuce": null
+  },
+  {
+    "id": "0844eb13-b7d9-4936-b05a-60f5baa66303",
+    "statut": "traduite",
+    "enonce": "What is the name of Russia's largest art museum, located in Saint Petersburg in the tsars' former Winter Palace?",
+    "reponse": "The Hermitage Museum",
+    "choix": [
+      "The Hermitage Museum",
+      "The Tretyakov Gallery",
+      "The Pushkin Museum",
+      "The Russian Museum"
+    ],
+    "notesParChoix": null,
+    "explication": "Founded in 1764 by Catherine II, the Hermitage takes its name from the retreat, next to the Winter Palace, where the empress withdrew with her first paintings. It holds more than three million objects, only a small share of which is on display: more than sixty thousand pieces, in nearly a thousand rooms.\n\nSource: https://fr.wikipedia.org/wiki/Mus%C3%A9e_de_l%27Ermitage",
+    "astuce": null
+  },
+  {
+    "id": "1172f755-3adf-498d-9324-2b7434bb37cf",
+    "statut": "traduite",
+    "enonce": "What is the title of the famous portrait painted by Leonardo da Vinci, on display at the Louvre and often considered the best-known painting in the world?",
+    "reponse": "Mona Lisa",
+    "choix": [
+      "Mona Lisa",
+      "Lady with an Ermine",
+      "Virgin of the Rocks",
+      "The Annunciation"
+    ],
+    "notesParChoix": null,
+    "explication": "The portrait is of Lisa, wife of Francesco del Giocondo, hence its name. Stolen from the Louvre in 1911 and found in Florence in 1913, the painting owes a decisive part of its worldwide fame today to that theft.\n\nSource: https://fr.wikipedia.org/wiki/Joconde",
+    "astuce": null
+  },
+  {
+    "id": "937d4909-fdc7-482b-890c-c8c6f8d1567a",
+    "statut": "traduite",
+    "enonce": "Which musical genre, born in the United States in the 1950s and blending blues, rhythm and blues and country music among others, revolutionized popular music worldwide?",
+    "reponse": "Rock and roll",
+    "choix": [
+      "Rock and roll",
+      "Jazz",
+      "Funk",
+      "Soul"
+    ],
+    "notesParChoix": {
+      "Jazz": "Born in the American South in the late 19th and early 20th centuries, long before the 1950s.",
+      "Funk": "Emerged in the mid-1960s, mainly out of soul and jazz.",
+      "Soul": "Emerged in the late 1950s, mainly derived from gospel and rhythm and blues."
+    },
+    "explication": "It quickly caught on with postwar youth, sometimes provoking fierce conservative backlash.\n\nSource: https://fr.wikipedia.org/wiki/Rock_and_roll",
+    "astuce": null
+  },
+  {
+    "id": "f7b6544d-3f35-457b-a35f-dba1850e60e0",
+    "statut": "traduite",
+    "enonce": "Which musical genre, born in the American South in the late 19th century and drawing notably on African American work songs and spirituals, is considered one of the main roots of jazz and rock?",
+    "reponse": "Blues",
+    "choix": [
+      "Blues",
+      "Gospel",
+      "Ragtime",
+      "Spirituals"
+    ],
+    "notesParChoix": {
+      "Gospel": "Religious singing that also grew out of spirituals, but it does not come from work songs.",
+      "Ragtime": "Also a forerunner of jazz, but it comes mainly from marches and the cakewalk, not from work songs.",
+      "Spirituals": "One of the sources of the blues, and older than it."
+    },
+    "explication": "Its characteristic harmonic structure, the “blues progression,” is still widely used in popular music today.\n\nSource: https://fr.wikipedia.org/wiki/Blues",
+    "astuce": null
+  },
+  {
+    "id": "50a0746c-0819-4416-b266-48d8e9840240",
+    "statut": "traduite",
+    "enonce": "Which Russian impresario founded the Ballets Russes, bringing together Stravinsky, Picasso and Cocteau in productions that revolutionized dance?",
+    "reponse": "Sergei Diaghilev",
+    "choix": [
+      "Sergei Diaghilev",
+      "Vaslav Nijinsky",
+      "Michel Fokine",
+      "Léon Bakst"
+    ],
+    "notesParChoix": {
+      "Vaslav Nijinsky": "The star dancer of the Ballets Russes, but not the company's founder.",
+      "Michel Fokine": "Choreographer of the Ballets Russes and a collaborator of Diaghilev, not the founder.",
+      "Léon Bakst": "Set and costume designer for the Ballets Russes, not the founding impresario."
+    },
+    "explication": "Sergei Diaghilev (1872–1929) presented the first season of his Ballets Russes in Paris in 1909, then in 1911 made it an independent company, bringing together the greatest creators of his time around dance.\n\nSource: https://fr.wikipedia.org/wiki/Serge_de_Diaghilev",
+    "astuce": null
+  },
+  {
+    "id": "1c70976e-3bba-4094-bc9e-24acc34a2a3e",
+    "statut": "traduite",
+    "enonce": "Which art movement takes its name from a Monet painting mocked by a critic in 1874?",
+    "reponse": "Impressionism",
+    "choix": [
+      "Impressionism",
+      "Cubism",
+      "Surrealism",
+      "Fauvism"
+    ],
+    "notesParChoix": null,
+    "explication": "The word comes from Impression, Sunrise, a canvas Monet exhibited in 1874: finding it unfinished, the critic Louis Leroy mockingly drew from it the title of his article, “The Exhibition of the Impressionists” — and the movement took the word as its own.\n\nSource: https://fr.wikipedia.org/wiki/Impressionnisme",
+    "astuce": null
+  },
+  {
+    "id": "5db2cf3c-e79d-4b8f-a1cf-10d473de06d4",
+    "statut": "traduite",
+    "enonce": "Which American jazz musician, nicknamed “Satchmo,” is one of the founding figures of the genre in the 20th century?",
+    "reponse": "Louis Armstrong",
+    "choix": [
+      "Louis Armstrong",
+      "Miles Davis",
+      "Duke Ellington",
+      "Dizzy Gillespie"
+    ],
+    "notesParChoix": {
+      "Miles Davis": "Also a trumpeter and composer, but born in 1926, a generation after Armstrong: he was never “Satchmo.”",
+      "Duke Ellington": "A pianist, composer and bandleader; “Duke” is the nickname of Edward Kennedy Ellington.",
+      "Dizzy Gillespie": "A puffed-cheeked bebop trumpeter; “Dizzy” is the nickname of John Birks Gillespie."
+    },
+    "explication": "A trumpeter and singer, Louis Armstrong owed his nickname to “Satchelmouth,” a nod to the size of his mouth. His gravelly voice, notably on “What a Wonderful World,” is one of the most recognizable in the history of music.\n\nSource: https://fr.wikipedia.org/wiki/Louis_Armstrong",
+    "astuce": null
+  },
+  {
+    "id": "b746a069-3f1a-45df-9a04-f7c634b45871",
+    "statut": "traduite",
+    "enonce": "Which Oslo museum holds the first painted version of The Scream, dated 1893?",
+    "reponse": "The National Museum",
+    "choix": [
+      "The National Museum",
+      "The Munch Museum",
+      "The Vigeland Museum",
+      "The Astrup Fearnley Museum"
+    ],
+    "notesParChoix": {
+      "The Munch Museum": "It holds the other painted version of The Scream, now dated no earlier than 1910.",
+      "The Vigeland Museum": "An Oslo museum devoted to the sculptor Gustav Vigeland, in his former home.",
+      "The Astrup Fearnley Museum": "A private museum of contemporary art in Oslo, opened in 1993."
+    },
+    "explication": "This version, painted in 1893, was donated in 1910 to Oslo's National Gallery, which became part of the National Museum in 2003; the other painted version, at the Munch Museum, dates from no earlier than 1910.\n\nSource: https://fr.wikipedia.org/wiki/Musée_national_(Oslo)",
+    "astuce": null
+  },
+  {
+    "id": "098824a0-4fa9-46aa-9f6f-b8db6db664ba",
+    "statut": "traduite",
+    "enonce": "Which New York museum, founded in 1929, is one of the world's most important museums devoted to modern and contemporary art?",
+    "reponse": "MoMA",
+    "choix": [
+      "MoMA",
+      "The Metropolitan Museum of Art",
+      "The Guggenheim",
+      "The Whitney Museum"
+    ],
+    "notesParChoix": null,
+    "explication": "Its name is the acronym of “Museum of Modern Art.” The museum opened in New York on November 7, 1929, nine days after the Wall Street Crash.\n\nSource: https://fr.wikipedia.org/wiki/Museum_of_Modern_Art",
+    "astuce": null
+  },
+  {
+    "id": "78232d30-e328-4095-bae9-c2444aa59548",
+    "statut": "traduite",
+    "enonce": "Which New York museum, recognizable by its spiral shape, is devoted to modern and contemporary art?",
+    "reponse": "The Solomon R. Guggenheim Museum",
+    "choix": [
+      "The Solomon R. Guggenheim Museum",
+      "MoMA",
+      "The Metropolitan Museum of Art",
+      "The Whitney Museum"
+    ],
+    "notesParChoix": {
+      "MoMA": "Also a museum of modern and contemporary art, but located since 1939 on 53rd Street, in Midtown: no spiral.",
+      "The Metropolitan Museum of Art": "The largest art museum in the United States, opened in 1872, now on Fifth Avenue at the edge of Central Park.",
+      "The Whitney Museum": "A museum of 20th- and 21st-century American art, whose current building was designed by Renzo Piano."
+    },
+    "explication": "Its continuous helical ramp lets visitors take in the exhibition by gradually descending from the top to the ground floor, a radical architectural concept for a museum when it opened in 1959.\n\nSource: https://fr.wikipedia.org/wiki/Mus%C3%A9e_Solomon_R._Guggenheim",
+    "astuce": null
+  },
+  {
+    "id": "2c18b9ea-23a4-4a39-b355-986a527dfca2",
+    "statut": "traduite",
+    "enonce": "Which Paris museum is home to the Mona Lisa?",
+    "reponse": "The Louvre",
+    "choix": [
+      "The Louvre",
+      "The Musée d'Orsay",
+      "The Centre Pompidou",
+      "The Musée de l'Orangerie"
+    ],
+    "notesParChoix": null,
+    "explication": "A former royal residence turned museum in 1793, the Louvre is today the most visited museum in the world: 9 million visitors in 2025, after a record 10.2 million in 2018, before the pandemic. Painted in the early 16th century, the Mona Lisa belongs there: the Louvre shows art up to 1848, the Orsay takes over from there, the Centre Pompidou holds modern art, and the Orangerie Monet's Water Lilies.\n\nSource: https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Louvre",
+    "astuce": null
+  },
+  {
+    "id": "26fe1239-e030-4b93-8530-42a6372cbe8f",
+    "statut": "traduite",
+    "enonce": "Which Paris museum, housed in a former railway station, is mainly devoted to 19th-century art, especially Impressionism?",
+    "reponse": "The Musée d'Orsay",
+    "choix": [
+      "The Musée d'Orsay",
+      "The Louvre",
+      "The Centre Pompidou",
+      "The Musée de l'Orangerie"
+    ],
+    "notesParChoix": {
+      "The Louvre": "Housed in a former royal palace, it presents Western art up to 1848: the Orsay takes over, from 1848 to 1914.",
+      "The Centre Pompidou": "A building built for it and opened in 1977, devoted to modern and contemporary art.",
+      "The Musée de l'Orangerie": "It does show Impressionists, including Monet's Water Lilies, and has been part of the Orsay since 2010, but it occupies the former orangery of the Tuileries Garden, not a station."
+    },
+    "explication": "The building was originally the Gare d'Orsay, a railway station built for the 1900 Exposition Universelle.\n\nSource: https://fr.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
+    "astuce": null
+  },
+  {
+    "id": "ac8f1383-fff2-417a-8059-08f42d8c68c7",
+    "statut": "traduite",
+    "enonce": "Which painter created The Scream in 1893?",
+    "reponse": "Edvard Munch",
+    "choix": [
+      "Edvard Munch",
+      "Gustav Klimt",
+      "Egon Schiele",
+      "Caspar David Friedrich"
+    ],
+    "notesParChoix": null,
+    "explication": "In his diary, Munch describes a walk at sunset when he felt “an infinite scream passing through the universe and tearing nature apart”: the painting has become a universal icon of existential anguish.\n\nSource: https://fr.wikipedia.org/wiki/Le_Cri",
+    "astuce": null
+  }
+]

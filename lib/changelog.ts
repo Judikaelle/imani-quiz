@@ -156,7 +156,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**Outillage — 750 questions traduites en anglais, hors du jeu**&nbsp;: quinze lots de cinquante (dix matières, la géographie, puis la biologie, la mythologie, l’art et la chimie), 720 traduites et 30 à adapter. Quatre lots traduits en même temps prennent quatre à sept minutes. Les traducteurs ont aussi relevé des erreurs dans des questions «&nbsp;vérifiées&nbsp;» en français — effectifs de l’OCDE, de l’OTAN, de l’UE et de l’OMC périmés, deux astuces interverties —, rassemblées pour être corrigées.",
+        text: "**Outillage — tout le corpus traduit en anglais, hors du jeu**&nbsp;: les 3&nbsp;238 questions vérifiées, en 65 lots, dont 3&nbsp;104 prêtes et 134 à adapter (jeux de mots, références surtout françaises, astuces à réécrire, faits douteux). Quatre traducteurs en même temps font un lot de cinquante par minute environ. Les traducteurs ont aussi relevé des erreurs dans des questions «&nbsp;vérifiées&nbsp;» en français — effectifs de l’OCDE, de l’OTAN, de l’UE et de l’OMC périmés, une quarantaine de dates et de chiffres à reprendre, deux astuces interverties —, rassemblées pour être corrigées.",
       },
     ],
   },

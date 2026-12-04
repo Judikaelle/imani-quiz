@@ -1,0 +1,917 @@
+[
+  {
+    "id": "4172feef-98a9-4b1d-8a4a-89c21c3bb164",
+    "statut": "traduite",
+    "enonce": "Who sculpted The Thinker?",
+    "reponse": "Auguste Rodin",
+    "choix": [
+      "Auguste Rodin",
+      "Camille Claudel",
+      "Antoine Bourdelle",
+      "Aristide Maillol"
+    ],
+    "notesParChoix": {
+      "Camille Claudel": "Rodin's student, assistant, and partner, sculptor of The Waltz and The Age of Maturity: she worked in his studio, but The Thinker is his.",
+      "Antoine Bourdelle": "A craftsman in Rodin's studio from 1893, and the sculptor of Hercules the Archer (1909).",
+      "Aristide Maillol": "A sculptor of full-figured female nudes, like The Mediterranean, the triumph of the 1905 Salon d'Automne."
+    },
+    "explication": "This sculpture, first titled The Poet, originally depicted Dante contemplating Hell, seated above The Gates of Hell, before becoming a standalone work symbolizing universal philosophical reflection.\n\nSource: https://fr.wikipedia.org/wiki/Le_Penseur",
+    "astuce": null
+  },
+  {
+    "id": "924bcdbd-2e60-4c40-9da1-9b217d87c344",
+    "statut": "traduite",
+    "enonce": "At what age did Michelangelo complete the Pietà, now in St. Peter's Basilica in Rome?",
+    "reponse": "24",
+    "choix": [
+      "24",
+      "34",
+      "45",
+      "19"
+    ],
+    "notesParChoix": {
+      "34": "In 1509, at 34, he was painting the Sistine Chapel ceiling (1508–1512).",
+      "45": "In 1520, at 45, he began the New Sacristy of San Lorenzo, in Florence.",
+      "19": "In 1494, at 19, he left Florence for Bologna."
+    },
+    "explication": "Commissioned by Cardinal Jean Bilhères de Lagraulas for the Chapel of Santa Petronilla, adjoining Old St. Peter's Basilica, the Pietà was completed in 1499: Michelangelo, born on March 6, 1475, was then 24. It is the only work he ever signed.\n\nSource: https://fr.wikipedia.org/wiki/Piet%C3%A0_(Michel-Ange)",
+    "astuce": null
+  },
+  {
+    "id": "c08cfcce-ad8c-4323-bd63-ce229d91e4d4",
+    "statut": "traduite",
+    "enonce": "Amphibians and reptiles: which of these descriptions of their skin is correct?",
+    "reponse": "Moist in amphibians, dry and scaly in reptiles",
+    "choix": [
+      "Moist in amphibians, dry and scaly in reptiles",
+      "Dry and scaly in amphibians, moist in reptiles",
+      "Moist in both",
+      "Dry and scaly in both"
+    ],
+    "notesParChoix": {
+      "Dry and scaly in amphibians, moist in reptiles": "It's the other way around: dry skin covered in scales belongs to reptiles.",
+      "Moist in both": "Reptiles have dry skin: its keratin scales and lipids limit water loss.",
+      "Dry and scaly in both": "Amphibian skin stays moist thanks to its mucous glands, and also helps them breathe."
+    },
+    "explication": "Amphibians' permeable skin, kept moist by mucous glands, takes part in gas exchange (cutaneous respiration) but exposes them to dehydration; reptiles' keratinized scales, by contrast, limit their water loss, a key adaptation to life on land.\n\nSource: https://fr.wikipedia.org/wiki/Reptiles",
+    "astuce": null
+  },
+  {
+    "id": "e9ead7c2-182b-47ca-b54a-8adc434a0113",
+    "statut": "traduite",
+    "enonce": "Before being repurposed as a biotechnology tool, the CRISPR system was a natural immune defense mechanism found in which organisms?",
+    "reponse": "Bacteria and archaea, against phages and plasmids",
+    "choix": [
+      "Bacteria and archaea, against phages and plasmids",
+      "Human cells, against viruses that infect them",
+      "Fungi, against bacteria that cause disease",
+      "Plants, against insects that eat their leaves"
+    ],
+    "notesParChoix": {
+      "Human cells, against viruses that infect them": "Human cells have no natural CRISPR system; it is borrowed from bacteria in the lab.",
+      "Fungi, against bacteria that cause disease": "The CRISPR system is not a natural mechanism of fungi, but of bacteria and archaea.",
+      "Plants, against insects that eat their leaves": "Plants have no CRISPR immune system, which is specific to bacteria and archaea."
+    },
+    "explication": "The CRISPR-Cas system began as an adaptive immunity found in many bacteria and most archaea: they keep in their DNA fragments of bacteriophages and plasmids they have already encountered, so they can recognize and cut them the next time.\n\nSource: https://fr.wikipedia.org/wiki/CRISPR",
+    "astuce": null
+  },
+  {
+    "id": "7732a752-8970-410a-8ffd-6ef7ea22694b",
+    "statut": "traduite",
+    "enonce": "How many amino acids are considered essential in humans, meaning the body cannot synthesize them and must get them from food?",
+    "reponse": "9",
+    "choix": [
+      "9",
+      "20",
+      "3",
+      "15"
+    ],
+    "notesParChoix": {
+      "3": "Far below reality: nine amino acids, not three, are essential in humans.",
+      "15": "Overestimates the real number: only nine of the twenty proteinogenic amino acids are essential.",
+      "20": "That's the total number of proteinogenic amino acids; the human body synthesizes some of them itself."
+    },
+    "explication": "Of the 20 proteinogenic amino acids used to build proteins, 9 are called essential in humans (such as lysine, valine, or tryptophan) because the body cannot synthesize them itself; for histidine, the ninth, the requirement in adults is still debated.\n\nSource: https://fr.wikipedia.org/wiki/Acide_aminé_essentiel",
+    "astuce": null
+  },
+  {
+    "id": "c49cda54-aa4c-41d1-bbc4-1bcec9c2cecd",
+    "statut": "traduite",
+    "enonce": "How many bones does an adult human skeleton generally have?",
+    "reponse": "206",
+    "choix": [
+      "206",
+      "300",
+      "150",
+      "250"
+    ],
+    "notesParChoix": null,
+    "explication": "At birth, the skeleton has about 270 bones; some fuse during growth to form the adult's constant 206 bones.\n\nSource: https://fr.wikipedia.org/wiki/Squelette_humain",
+    "astuce": null
+  },
+  {
+    "id": "71e95c24-abf8-43b4-8a37-3ffd6d967eb7",
+    "statut": "traduite",
+    "enonce": "How many chambers does a crocodilian's heart have?",
+    "reponse": "4, like birds and mammals",
+    "choix": [
+      "4, like birds and mammals",
+      "3, like other reptiles",
+      "2, like fish",
+      "5, unique among vertebrates"
+    ],
+    "notesParChoix": {
+      "3, like other reptiles": "That's the layout of most other reptiles (lizards, snakes, turtles), not crocodilians.",
+      "2, like fish": "Far too simple: that's the layout of the fish heart, with a single circuit.",
+      "5, unique among vertebrates": "No known vertebrate has a heart with five distinct chambers."
+    },
+    "explication": "Crocodilians have a four-chambered heart (two atria, two fully separated ventricles), a feature rare among reptiles that brings them closer to birds and mammals.\n\nSource: https://fr.wikipedia.org/wiki/Crocodilia",
+    "astuce": null
+  },
+  {
+    "id": "871d9123-3587-491e-bc2f-d4aacffebb9e",
+    "statut": "traduite",
+    "enonce": "How many hearts does an octopus have?",
+    "reponse": "3",
+    "choix": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "notesParChoix": {
+      "1": "That's the number of hearts in humans; octopuses have two more, dedicated to the gills.",
+      "2": "Leaves out the main systemic heart on top of the two branchial hearts.",
+      "4": "One too many: the octopus has only two gills, so two branchial hearts, plus the systemic heart."
+    },
+    "explication": "A main systemic heart pumps blood through the body, and two branchial hearts pump blood to each of the two gills.\n\nSource: https://fr.wikipedia.org/wiki/Pieuvre",
+    "astuce": null
+  },
+  {
+    "id": "52c69b0a-2ff1-409a-91af-011597b1ea2d",
+    "statut": "traduite",
+    "enonce": "How many domains of life does Carl Woese's classification (1990) distinguish?",
+    "reponse": "3 (Bacteria, Archaea, Eukaryotes)",
+    "choix": [
+      "3 (Bacteria, Archaea, Eukaryotes)",
+      "2 (Prokaryotes and Eukaryotes)",
+      "5 (Monera, Protists, Plants, Fungi, Animals)",
+      "4 (Bacteria, Archaea, Protists, Eukaryotes)"
+    ],
+    "notesParChoix": {
+      "2 (Prokaryotes and Eukaryotes)": "Wrongly merges bacteria and archaea into a single group; they are two genetically distinct prokaryotic domains.",
+      "5 (Monera, Protists, Plants, Fungi, Animals)": "Whittaker's five kingdoms (1969): an older classification, in kingdoms rather than domains.",
+      "4 (Bacteria, Archaea, Protists, Eukaryotes)": "Protists are a subgroup of eukaryotes, not a separate domain."
+    },
+    "explication": "Proposed by Carl Woese in 1990, the three-domain system separates Bacteria and Archaea (two groups of prokaryotes) from Eukaryotes; the NCBI taxonomy database now gives them the rank of domain. Since the discovery of the Asgard archaea (2015), however, some phylogeneticists have argued for a two-domain tree, in which eukaryotes arose from archaea.\n\nSource: https://fr.wikipedia.org/wiki/Domaine_(biologie)",
+    "astuce": null
+  },
+  {
+    "id": "6038f309-b639-44cb-990a-a24811f13533",
+    "statut": "traduite",
+    "enonce": "How many liters of blood does an adult human body contain, on average?",
+    "reponse": "5 liters",
+    "choix": [
+      "5 liters",
+      "2 liters",
+      "10 liters",
+      "1 liter"
+    ],
+    "notesParChoix": {
+      "2 liters": "Far too little: that's less than a child's blood, which already amounts to about 3 liters.",
+      "10 liters": "Double the real figure: blood makes up only 7 to 8% of body mass.",
+      "1 liter": "A newborn has only about 250 milliliters; an adult, around 5 liters."
+    },
+    "explication": "This volume represents about 7 to 8% of body mass: a sudden loss of more than 40% of blood volume causes hemorrhagic shock, which is life-threatening.\n\nSource: https://fr.wikipedia.org/wiki/Sang",
+    "astuce": null
+  },
+  {
+    "id": "c923a972-f801-4fdf-b634-10ee4442a270",
+    "statut": "traduite",
+    "enonce": "How many nucleotides make up a codon of messenger RNA?",
+    "reponse": "3",
+    "choix": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "notesParChoix": {
+      "1": "A single nucleotide would allow only 4 combinations, too few to code for all the amino acids.",
+      "2": "Would allow only 16 combinations (4²), not enough to code for the 20 amino acids and the stop codons.",
+      "4": "A triplet of 3 nucleotides already gives 64 combinations; four is not the definition of a codon."
+    },
+    "explication": "A codon is a triplet of consecutive mRNA nucleotides that specifies an amino acid or a signal to stop translation.\n\nSource: https://fr.wikipedia.org/wiki/Codon",
+    "astuce": null
+  },
+  {
+    "id": "49b412c4-1d3f-4c89-ba1e-721c45d72dde",
+    "statut": "traduite",
+    "enonce": "How many pairs of ribs does the human skeleton have?",
+    "reponse": "12 pairs (24 ribs)",
+    "choix": [
+      "12 pairs (24 ribs)",
+      "10 pairs (20 ribs)",
+      "14 pairs (28 ribs)",
+      "13 pairs (26 ribs)"
+    ],
+    "notesParChoix": {
+      "10 pairs (20 ribs)": "Underestimates the real number; two pairs of floating/false ribs are missing.",
+      "14 pairs (28 ribs)": "Overestimates the real number by two pairs compared with the normal human skeleton.",
+      "13 pairs (26 ribs)": "The typical skeleton has 12; an extra rib, cervical or lumbar, appears only in some people."
+    },
+    "explication": "The human skeleton has 12 pairs of ribs (24 in total): 7 pairs of true ribs, 3 pairs of false ribs, and 2 pairs of floating ribs.\n\nSource: https://fr.wikipedia.org/wiki/Côte_(os)",
+    "astuce": null
+  },
+  {
+    "id": "cbe83731-709d-4150-ab22-931a8d79dfc6",
+    "statut": "traduite",
+    "enonce": "How many pairs of cranial nerves do humans have?",
+    "reponse": "12",
+    "choix": [
+      "12",
+      "10",
+      "31",
+      "8"
+    ],
+    "notesParChoix": {
+      "8": "That's the number of pairs of cervical spinal nerves (C1 to C8), not cranial nerves.",
+      "10": "That's the number of pairs arising from the brainstem (III to XII); the olfactory and optic nerves arise higher up, from the forebrain.",
+      "31": "That's the number of pairs of spinal nerves, not cranial nerves."
+    },
+    "explication": "The 12 pairs of cranial nerves emerge directly from the brain (unlike the spinal nerves, which come from the spinal cord).\n\nSource: https://fr.wikipedia.org/wiki/Nerf_crânien",
+    "astuce": null
+  },
+  {
+    "id": "12dde886-4378-4415-bb4c-9add2c167cdc",
+    "statut": "traduite",
+    "enonce": "Roughly how many vertebrae does a snake have?",
+    "reponse": "Between 160 and 400, by species",
+    "choix": [
+      "Between 160 and 400, by species",
+      "Between 30 and 35, like humans",
+      "Between 10 and 20",
+      "Between 1,000 and 1,500"
+    ],
+    "notesParChoix": {
+      "Between 30 and 35, like humans": "That's the human count, 32 to 34 vertebrae depending on the coccyx: a snake has hundreds.",
+      "Between 10 and 20": "Far too low; so few would not allow the characteristic flexibility of a snake's body.",
+      "Between 1,000 and 1,500": "Far too many: the published record for a living snake is 546 vertebrae, in the genus Rhinoleptus."
+    },
+    "explication": "The snake spine most often has 160 to 400 vertebrae, hence its extreme flexibility; only those of the trunk carry a pair of ribs, not those of the tail.\n\nSource: https://fr.wikipedia.org/wiki/Serpentes",
+    "astuce": null
+  },
+  {
+    "id": "1727271f-5e13-472b-8eaf-888a8385925c",
+    "statut": "traduite",
+    "enonce": "What is the name for the transport of pollen from one flower to another by insects, wind, or other vectors, enabling flowering plants to reproduce?",
+    "reponse": "Pollination",
+    "choix": [
+      "Pollination",
+      "Germination",
+      "Seed dispersal",
+      "Photosynthesis"
+    ],
+    "notesParChoix": null,
+    "explication": "Bees handle a major share of it. More than 70% of food crops depend, at least in part, on pollinators; these crops account for 35% of the volume of global agricultural production, hence the concern over the decline of bees.\n\nSource: https://fr.wikipedia.org/wiki/Pollinisation",
+    "astuce": null
+  },
+  {
+    "id": "0d88bab2-89c5-49c6-96c3-82827b733ac1",
+    "statut": "traduite",
+    "enonce": "What are the short DNA segments synthesized discontinuously on the lagging strand during replication called?",
+    "reponse": "Okazaki fragments",
+    "choix": [
+      "Okazaki fragments",
+      "Sanger fragments",
+      "Meselson fragments",
+      "Chargaff fragments"
+    ],
+    "notesParChoix": {
+      "Sanger fragments": "Frederick Sanger is associated with DNA sequencing, not with the discontinuous replication of the lagging strand.",
+      "Meselson fragments": "Meselson is associated with demonstrating semi-conservative replication, not with lagging-strand fragments.",
+      "Chargaff fragments": "Chargaff is associated with the rules on DNA base composition (as much A as T, G as C), not with a mechanism of discontinuous replication."
+    },
+    "explication": "Since DNA polymerase can only synthesize a new strand in the 5' to 3' direction, the lagging strand is replicated in small discontinuous fragments (Okazaki fragments), which are then joined together by DNA ligase. They are named after the Japanese couple Reiji and Tsuneko Okazaki.\n\nSource: https://fr.wikipedia.org/wiki/Fragment_d%27Okazaki",
+    "astuce": null
+  },
+  {
+    "id": "9b6ae2c1-5a9b-43ce-8876-a62ffa450438",
+    "statut": "traduite",
+    "enonce": "In biology, what is the term for all the ways an animal makes itself indistinguishable from its surroundings, through its color, patterns, or shape?",
+    "reponse": "Camouflage",
+    "choix": [
+      "Camouflage",
+      "Batesian mimicry",
+      "Aposematism",
+      "Lek"
+    ],
+    "notesParChoix": {
+      "Batesian mimicry": "A harmless species takes on the appearance of a harmful one, like some flies that resemble wasps: it imitates another species, not its surroundings.",
+      "Aposematism": "A warning signal, often bright colors, that tells predators a prey is toxic: the opposite of going unnoticed.",
+      "Lek": "A display ground where males of certain species, like the sage grouse, gather to attract females."
+    },
+    "explication": "It can imitate an object in the surroundings, like the stick insect that looks like a twig, or just a tone, like the leopard's spotted coat blending into the bush.\n\nSource: https://fr.wikipedia.org/wiki/Mim%C3%A9tisme#Camouflage",
+    "astuce": null
+  },
+  {
+    "id": "6f724925-8e2f-4056-acc1-ce6b5bb0ba02",
+    "statut": "traduite",
+    "enonce": "In which compartment of the cell does glycolysis, the first stage in the breakdown of glucose, take place?",
+    "reponse": "In the cytoplasm",
+    "choix": [
+      "In the cytoplasm",
+      "In the mitochondrion",
+      "In the nucleus",
+      "In the endoplasmic reticulum"
+    ],
+    "notesParChoix": {
+      "In the mitochondrion": "That's where the Krebs cycle and the respiratory chain, the stages after glycolysis, take place.",
+      "In the nucleus": "The nucleus houses DNA, not the metabolic reactions that break down glucose.",
+      "In the endoplasmic reticulum": "This organelle is involved in the synthesis of proteins and lipids, not in glycolysis."
+    },
+    "explication": "Glycolysis, which requires no oxygen, takes place entirely in the cytosol, the liquid phase of the cytoplasm — unlike the Krebs cycle, which takes place in the mitochondrion.\n\nSource: https://fr.wikipedia.org/wiki/Glycolyse",
+    "astuce": null
+  },
+  {
+    "id": "82010b74-d3ca-4d16-8d20-f62a2c15dd6f",
+    "statut": "traduite",
+    "enonce": "In which part of the chloroplast does the Calvin cycle take place, as opposed to the light reactions, which take place in the thylakoids?",
+    "reponse": "In the stroma",
+    "choix": [
+      "In the stroma",
+      "In the lumen",
+      "In the intermembrane space",
+      "In the outer membrane"
+    ],
+    "notesParChoix": {
+      "In the lumen": "The inner space of the thylakoids: it belongs to the light reactions, not the Calvin cycle.",
+      "In the intermembrane space": "The space between the two membranes of the chloroplast envelope, outside the stroma.",
+      "In the outer membrane": "The outer membrane of the envelope: it surrounds the chloroplast, while the cycle takes place in the fluid inside, the stroma."
+    },
+    "explication": "The Calvin cycle, which does not depend on light, takes place in the stroma of the chloroplast and uses the ATP and NADPH produced just before by the light reactions of the thylakoids.\n\nSource: https://fr.wikipedia.org/wiki/Cycle_de_Calvin",
+    "astuce": null
+  },
+  {
+    "id": "24d5d19b-d59b-46a8-8f97-518476d323eb",
+    "statut": "traduite",
+    "enonce": "According to modern phylogeny, from which group of land mammals are whales and other cetaceans descended?",
+    "reponse": "Artiodactyls, like the hippopotamus",
+    "choix": [
+      "Artiodactyls, like the hippopotamus",
+      "Primates, like the chimpanzee",
+      "Carnivorans, like the bear",
+      "Rodents, like the beaver"
+    ],
+    "notesParChoix": {
+      "Primates, like the chimpanzee": "Primates are not part of the evolutionary lineage of cetaceans, which descend from ungulates.",
+      "Carnivorans, like the bear": "Bears are carnivorans, a group distinct from the artiodactyl lineage from which cetaceans descend.",
+      "Rodents, like the beaver": "Rodents form an entirely separate group, with no close kinship to cetaceans."
+    },
+    "explication": "Analysis of mitochondrial genes and of features of the nuclear genome groups cetaceans with the artiodactyls (even-toed ungulates), so much so that they are now classified among them, in the Cetartiodactyla; the hippopotamus is their closest living relative.\n\nSource: https://fr.wikipedia.org/wiki/Cetacea",
+    "astuce": null
+  },
+  {
+    "id": "eb962b2b-e997-46b6-8c42-bb7c31b90e9b",
+    "statut": "traduite",
+    "enonce": "In evolutionary biology, what is the name for the idea that all living things descend from one single ancestor?",
+    "reponse": "Common descent",
+    "choix": [
+      "Common descent",
+      "Creationism",
+      "Fixism",
+      "Finalism"
+    ],
+    "notesParChoix": null,
+    "explication": "With On the Origin of Species (1859), Darwin made it the dominant explanation for the diversity of life. The genetic code supports it: it is nearly identical across all known life forms, apart from a few minor variations.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Darwin",
+    "astuce": null
+  },
+  {
+    "id": "d0806d31-7f30-4703-aa0c-6967d8271e39",
+    "statut": "traduite",
+    "enonce": "In what year was Dolly the sheep born, becoming the first mammal cloned from an adult somatic cell?",
+    "reponse": "1996",
+    "choix": [
+      "1996",
+      "1986",
+      "2003",
+      "1953"
+    ],
+    "notesParChoix": {
+      "1953": "More than forty years too early for Dolly's birth.",
+      "1986": "Ten years too early: cloning a mammal from an adult cell succeeded in 1996.",
+      "2003": "Too late: that's the year of her death, in February, at age six."
+    },
+    "explication": "Dolly was born on July 5, 1996, at the Roslin Institute in Scotland, cloned by Ian Wilmut and Keith Campbell from the nucleus of an adult mammary cell.\n\nSource: https://fr.wikipedia.org/wiki/Dolly_(brebis)",
+    "astuce": null
+  },
+  {
+    "id": "82c6600c-740b-4499-ab30-a03e52c94085",
+    "statut": "traduite",
+    "enonce": "In what year was the coelacanth, a fish considered a living fossil, first rediscovered alive in modern times?",
+    "reponse": "1938",
+    "choix": [
+      "1938",
+      "1859",
+      "1996",
+      "1953"
+    ],
+    "notesParChoix": {
+      "1859": "That's the year Darwin's On the Origin of Species was published, unrelated to the coelacanth.",
+      "1953": "That's the year the structure of DNA was discovered, unrelated to the coelacanth.",
+      "1996": "That's the year Dolly the cloned sheep was born, unrelated to the coelacanth."
+    },
+    "explication": "On December 22, 1938, a living coelacanth (Latimeria chalumnae) was caught off South Africa, while the group, known only from fossils, was thought to have been extinct since the end of the Cretaceous, about 66 million years ago.\n\nSource: https://fr.wikipedia.org/wiki/Coelacanthiformes",
+    "astuce": null
+  },
+  {
+    "id": "54f49c19-64ec-4814-b0b9-8f3a191dc26f",
+    "statut": "traduite",
+    "enonce": "The human retina has about 120 million rods. Roughly how many cones does it have?",
+    "reponse": "About 5 million",
+    "choix": [
+      "About 5 million",
+      "About 120 million, as many as rods",
+      "About 500 million",
+      "About 50,000"
+    ],
+    "notesParChoix": {
+      "About 120 million, as many as rods": "Cones are far less numerous than rods, at a ratio of about one to twenty.",
+      "About 500 million": "Far above the real number of cones, which remains lower than that of rods.",
+      "About 50,000": "Far below the real number: the human retina has about five million cones."
+    },
+    "explication": "The human retina contains about 120 million rods (night vision, without color) for only about 5 million cones (daytime, color vision), a ratio of about 20 rods to one cone.\n\nSource: https://fr.wikipedia.org/wiki/Rétine",
+    "astuce": null
+  },
+  {
+    "id": "a655d490-80e2-4073-ab75-e876a8bb1e1c",
+    "statut": "traduite",
+    "enonce": "Why do C4 plants (corn, sugarcane, sorghum) have an advantage over C3 plants in hot, dry climates?",
+    "reponse": "They can close their stomata more, so they lose less water",
+    "choix": [
+      "They can close their stomata more, so they lose less water",
+      "They need no light at all to photosynthesize",
+      "They never lose water through transpiration, unlike C3",
+      "They fix CO2 only at night, like succulents"
+    ],
+    "notesParChoix": {
+      "They need no light at all to photosynthesize": "C4 plants still photosynthesize and so depend on light, just like C3 plants.",
+      "They never lose water through transpiration, unlike C3": "They lose much less water, but not zero; transpiration continues, reduced.",
+      "They fix CO2 only at night, like succulents": "Describes the CAM metabolism of succulents: it separates the steps in time (CO2 fixed at night, used by day), whereas C4 separates them in space, between two types of cells."
+    },
+    "explication": "Their first enzyme, PEP carboxylase, captures CO2 even when it is scarce in the leaf: C4 plants keep photosynthesizing with their stomata half closed, and lose much less water per molecule of CO2 fixed.\n\nSource: https://fr.wikipedia.org/wiki/Fixation_du_carbone_en_C4",
+    "astuce": null
+  },
+  {
+    "id": "e931942b-5066-4512-b5fd-b3c1e48a1ea9",
+    "statut": "traduite",
+    "enonce": "Which British biologist formulated, in the late 1950s, the “central dogma” of molecular biology: once genetic information has passed into a protein, it cannot get out again?",
+    "reponse": "Francis Crick",
+    "choix": [
+      "Francis Crick",
+      "Jacques Monod",
+      "Sydney Brenner",
+      "Linus Pauling"
+    ],
+    "notesParChoix": {
+      "Jacques Monod": "A French biologist: the central dogma is not his.",
+      "Sydney Brenner": "He helped rework the published text, but the central dogma is not his.",
+      "Linus Pauling": "An American chemist: the central dogma is not his."
+    },
+    "explication": "Crick set it out in September 1957 in a lecture in London, published the following year. He later admitted he had misunderstood the word “dogma”: it was Jacques Monod who explained its meaning to him.\n\nSource: https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.2003243",
+    "astuce": null
+  },
+  {
+    "id": "5f27f84a-1dde-490d-bebd-394226229e4f",
+    "statut": "traduite",
+    "enonce": "Which biologist, one of the founders of modern ethology, studied imprinting in birds, especially geese?",
+    "reponse": "Konrad Lorenz",
+    "choix": [
+      "Konrad Lorenz",
+      "Charles Darwin",
+      "Jean-Henri Fabre",
+      "Niko Tinbergen"
+    ],
+    "notesParChoix": {
+      "Charles Darwin": "The British naturalist of On the Origin of Species (1859), who died in 1882: a forerunner of the study of behavior, not the goslings' “parent.”",
+      "Jean-Henri Fabre": "A French entomologist, a forerunner of ethology through his observations of insects, not birds.",
+      "Niko Tinbergen": "A Dutch ethologist, cofounder of ethology with Lorenz and Nobel laureate with him in 1973; imprinting in goslings remains Lorenz's work."
+    },
+    "explication": "Lorenz became famous for being “adopted” as a mother figure by goslings just after they hatched, illustrating the phenomenon of imprinting. His work on animal behavior earned him the 1973 Nobel Prize in Physiology or Medicine, shared with Nikolaas Tinbergen and Karl von Frisch.\n\nSource: https://fr.wikipedia.org/wiki/Konrad_Lorenz",
+    "astuce": null
+  },
+  {
+    "id": "84430b6d-0af9-48d3-9cdf-598c50f84142",
+    "statut": "traduite",
+    "enonce": "What is the order of magnitude of the number of base pairs in the haploid human genome?",
+    "reponse": "About 3.2 billion",
+    "choix": [
+      "About 3.2 billion",
+      "About 320 million",
+      "About 32 billion",
+      "About 3.2 million"
+    ],
+    "notesParChoix": {
+      "About 320 million": "A size more typical of small genomes, like those of some fish or insects.",
+      "About 32 billion": "Ten times too many: that's the size of the axolotl genome, one of the largest animal genomes sequenced.",
+      "About 3.2 million": "A thousand times too small: close to the genome size of some bacteria."
+    },
+    "explication": "The haploid human genome has a little over 3 billion base pairs, spread across 23 chromosomes: the first complete sequence, T2T-CHM13, published in 2022, counts 3.055 billion, excluding the Y chromosome.\n\nSource: https://fr.wikipedia.org/wiki/Génome_humain",
+    "astuce": null
+  },
+  {
+    "id": "b34a07bc-72c5-40f8-9f00-21212276998f",
+    "statut": "traduite",
+    "enonce": "What is the central organ of the human circulatory system?",
+    "reponse": "The heart",
+    "choix": [
+      "The heart",
+      "The liver",
+      "The lung",
+      "The kidney"
+    ],
+    "notesParChoix": null,
+    "explication": "The human heart beats about 100,000 times a day, pumping more than 7,500 liters of blood through nearly 100,000 km of blood vessels.\n\nSource: https://my.clevelandclinic.org/health/body/circulatory-and-cardiovascular-system",
+    "astuce": null
+  },
+  {
+    "id": "f756d404-44ee-43ec-a0f5-97666dece1c9",
+    "statut": "traduite",
+    "enonce": "Which organ produces bile, needed to digest fats?",
+    "reponse": "The liver",
+    "choix": [
+      "The liver",
+      "The pancreas",
+      "The stomach",
+      "The gallbladder"
+    ],
+    "notesParChoix": null,
+    "explication": "Some of the bile is then stored and concentrated in the gallbladder between meals, before being released into the intestine. The liver also filters the blood, and it can regenerate after an injury or the removal of part of its volume.\n\nSource: https://fr.wikipedia.org/wiki/Foie",
+    "astuce": null
+  },
+  {
+    "id": "864a9dee-f821-4411-81a7-79bed219d972",
+    "statut": "traduite",
+    "enonce": "What is the mode of inheritance of red-green color blindness, its most common form?",
+    "reponse": "Recessive, X-linked",
+    "choix": [
+      "Recessive, X-linked",
+      "Dominant, X-linked",
+      "Recessive, Y-linked",
+      "Dominant, autosomal (not sex-linked)"
+    ],
+    "notesParChoix": {
+      "Dominant, X-linked": "If the allele were dominant, female carriers of a single copy would always be affected, which is not observed.",
+      "Recessive, Y-linked": "The Y chromosome does not carry the genes for the red and green receptors, which are on the X.",
+      "Dominant, autosomal (not sex-linked)": "Would not explain the marked difference in frequency between men and women, typical of X-linked inheritance."
+    },
+    "explication": "The genes for the red and green receptors are located on the X chromosome; red-green color blindness is therefore inherited in an X-linked recessive pattern, which explains why it is far more common in men (a single X) than in women.\n\nSource: https://fr.wikipedia.org/wiki/Daltonisme",
+    "astuce": null
+  },
+  {
+    "id": "b129af38-5158-47a3-9161-a66bf6701a4b",
+    "statut": "traduite",
+    "enonce": "What is the name of the smallest bone in the human body, located in the middle ear and involved in transmitting sound?",
+    "reponse": "The stapes",
+    "choix": [
+      "The stapes",
+      "The malleus",
+      "The incus",
+      "The lacrimal bone"
+    ],
+    "notesParChoix": {
+      "The malleus": "The first ossicle in the chain, attached to the eardrum.",
+      "The incus": "The middle ossicle, between the malleus and the stapes.",
+      "The lacrimal bone": "A small bone of the face, in the wall of the eye socket: it is not in the ear."
+    },
+    "explication": "Barely 3 mm long, it forms, with the malleus and the incus, the chain of ossicles that transmits vibrations from the eardrum to the inner ear.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89trier_(os)",
+    "astuce": null
+  },
+  {
+    "id": "69d94ae9-0926-41e5-9fa5-1b87f0ffde04",
+    "statut": "traduite",
+    "enonce": "What is the largest organ of the human body?",
+    "reponse": "The skin",
+    "choix": [
+      "The skin",
+      "The liver",
+      "The lung",
+      "The intestine"
+    ],
+    "notesParChoix": {
+      "The liver": "The bulkiest of the internal organs (about 1.5 kg in adults), but it is internal: the skin is larger and heavier.",
+      "The lung": "Its internal exchange surface (about 80 m²) exceeds that of the skin, but by its own extent and its weight, the skin is the largest organ.",
+      "The intestine": "Its internal exchange surface also exceeds that of the skin, but by its own extent and its weight, the skin is the largest organ."
+    },
+    "explication": "An adult's skin covers nearly 2 m² and it is also the heaviest organ — it plays an essential role as a protective barrier, in temperature regulation, and in sensory perception.\n\nSource: https://fr.wikipedia.org/wiki/Peau",
+    "astuce": null
+  },
+  {
+    "id": "c27cc57f-2ffe-4ccc-8816-ddd71d1bc867",
+    "statut": "traduite",
+    "enonce": "What is the largest animal that has ever lived on Earth?",
+    "reponse": "The blue whale",
+    "choix": [
+      "The blue whale",
+      "The great white shark",
+      "The African elephant",
+      "Diplodocus"
+    ],
+    "notesParChoix": null,
+    "explication": "The blue whale reaches about thirty meters and can exceed 150 tonnes — heavier than any known dinosaur, including the largest sauropods.\n\nSource: https://fr.wikipedia.org/wiki/Baleine_bleue",
+    "astuce": null
+  },
+  {
+    "id": "75bf7cf9-f4be-4bbb-a45b-0aee727a12e0",
+    "statut": "traduite",
+    "enonce": "Which insect, foraging from flower to flower, carries most of the pollen that our fruits and vegetables depend on?",
+    "reponse": "The bee",
+    "choix": [
+      "The bee",
+      "The ant",
+      "The ladybug",
+      "The butterfly"
+    ],
+    "notesParChoix": {
+      "The ant": "It visits flowers for their nectar, but is not one of the major pollen carriers for crops.",
+      "The ladybug": "Many species eat aphids: it is used for biological pest control, not for pollen.",
+      "The butterfly": "It also forages and carries pollen, but far less than bees."
+    },
+    "explication": "More than 70% of crops — nearly all fruit trees, vegetables, and oilseeds, plus coffee and cocoa — depend on an animal pollinator, and they account for 35% of the tonnage of what we eat. Bees, wild and domestic alike, are the main workers.\n\nSource: https://fr.wikipedia.org/wiki/Pollinisation",
+    "astuce": null
+  },
+  {
+    "id": "adf29521-e59f-4cc2-b312-af398c5468eb",
+    "statut": "traduite",
+    "enonce": "Which historical model (Emil Fischer, 1894) describes the specificity between an enzyme and its substrate as a match of rigid shapes?",
+    "reponse": "The lock-and-key model",
+    "choix": [
+      "The lock-and-key model",
+      "The induced-fit model",
+      "The allosteric inhibition model",
+      "The Michaelis–Menten model"
+    ],
+    "notesParChoix": {
+      "The induced-fit model": "A later model (Koshland) that refines lock-and-key by allowing the active site some flexibility, not Fischer's original model.",
+      "The allosteric inhibition model": "Describes the regulation of enzyme activity by a molecule binding to a site separate from the active site, not enzyme–substrate specificity itself.",
+      "The Michaelis–Menten model": "A kinetic model (Michaelis and Menten, 1913) that relates the rate of an enzymatic reaction to the substrate concentration, not the shape of the active site."
+    },
+    "explication": "Fischer compared enzyme–substrate specificity to a key that fits into one particular lock; this model was later refined by the induced-fit model (Koshland, 1958), in which the active site changes shape slightly on contact with the substrate, the way a glove fits the hand.\n\nSource: https://fr.wikipedia.org/wiki/Enzyme",
+    "astuce": null
+  },
+  {
+    "id": "cc66576e-f5f4-418f-bbcb-5a390f5a4ccf",
+    "statut": "traduite",
+    "enonce": "Which neurotransmitter is released at the neuromuscular junction to trigger muscle contraction?",
+    "reponse": "Acetylcholine",
+    "choix": [
+      "Acetylcholine",
+      "Dopamine",
+      "Serotonin",
+      "GABA"
+    ],
+    "notesParChoix": {
+      "Dopamine": "A neurotransmitter mainly involved in reward circuits and central motor control, not the peripheral neuromuscular junction.",
+      "Serotonin": "Mainly involved in regulating mood and sleep, not in direct muscle contraction.",
+      "GABA": "The main inhibitory neurotransmitter of the central nervous system, the opposite of acetylcholine's excitatory role at the neuromuscular junction."
+    },
+    "explication": "Acetylcholine, released by the motor neuron, binds to receptors on the muscle fiber and triggers the depolarization that leads to contraction.\n\nSource: https://fr.wikipedia.org/wiki/Plaque_motrice",
+    "astuce": null
+  },
+  {
+    "id": "55bda665-dc8a-4e1c-8a69-e54b190a6d4e",
+    "statut": "traduite",
+    "enonce": "Which plant organ is mainly responsible for absorbing water and mineral nutrients from the soil?",
+    "reponse": "The root",
+    "choix": [
+      "The root",
+      "The stem",
+      "The leaf",
+      "The flower"
+    ],
+    "notesParChoix": {
+      "The stem": "It supports leaves and flowers, and conducts the water and minerals drawn up by the roots to the rest of the plant.",
+      "The leaf": "The main site of photosynthesis: it makes the plant's sugars, but draws nothing from the soil.",
+      "The flower": "The reproductive organ of flowering plants, with no role in absorption."
+    },
+    "explication": "The root anchors the plant and draws water and mineral salts from the soil. Near its tip, its root hairs greatly increase the surface in contact with the soil, optimizing this absorption.\n\nSource: https://fr.wikipedia.org/wiki/Racine_(botanique)",
+    "astuce": null
+  },
+  {
+    "id": "17db731c-3a44-4151-aa0c-c800206416c8",
+    "statut": "traduite",
+    "enonce": "Which primate is genetically closest to the human species, sharing about 98–99% of its DNA?",
+    "reponse": "The chimpanzee",
+    "choix": [
+      "The chimpanzee",
+      "The gorilla",
+      "The orangutan",
+      "The baboon"
+    ],
+    "notesParChoix": null,
+    "explication": "This genetic closeness, which also includes the bonobo — the “pygmy chimpanzee,” of the same genus, Pan —, makes these two species humanity's closest living relatives on the tree of evolution.\n\nSource: https://fr.wikipedia.org/wiki/Chimpanz%C3%A9",
+    "astuce": null
+  },
+  {
+    "id": "ecc8bc24-0990-4de2-950d-0e056bc79b85",
+    "statut": "traduite",
+    "enonce": "Which French scientist demonstrated the role of microorganisms in disease and invented the rabies vaccine?",
+    "reponse": "Louis Pasteur",
+    "choix": [
+      "Louis Pasteur",
+      "Claude Bernard",
+      "Alexandre Yersin",
+      "Robert Koch"
+    ],
+    "notesParChoix": null,
+    "explication": "Pasteur also developed pasteurization, a heat treatment that kills microorganisms, first devised to preserve wine and now applied to milk.\n\nSource: https://fr.wikipedia.org/wiki/Louis_Pasteur",
+    "astuce": null
+  },
+  {
+    "id": "f948aca3-fda4-4a4e-ab4b-ab40cc385aff",
+    "statut": "traduite",
+    "enonce": "Which Russian scientist received the 1904 Nobel Prize in Physiology or Medicine for his work on digestion?",
+    "reponse": "Ivan Pavlov",
+    "choix": [
+      "Ivan Pavlov",
+      "Ivan Sechenov",
+      "Ilya Mechnikov",
+      "Nikolai Vavilov"
+    ],
+    "notesParChoix": {
+      "Ivan Sechenov": "Also a Russian physiologist, who died in 1905 without receiving a Nobel Prize.",
+      "Ilya Mechnikov": "Also Russian, but his Nobel Prize in Physiology or Medicine dates from 1908, not 1904.",
+      "Nikolai Vavilov": "A botanist and geneticist who never received a Nobel Prize."
+    },
+    "explication": "His work showed how the nervous system controls digestive secretions, including gastric juice, and the movements of the intestine.\n\nSource: https://www.nobelprize.org/prizes/medicine/1904/pavlov/facts/",
+    "astuce": null
+  },
+  {
+    "id": "f7ea2170-ec7a-4d5c-98f4-de282f0d0fb7",
+    "statut": "traduite",
+    "enonce": "Which Austrian scientist discovered the ABO blood group system at the very beginning of the 20th century, earning him the Nobel Prize in 1930?",
+    "reponse": "Karl Landsteiner",
+    "choix": [
+      "Karl Landsteiner",
+      "Alexander Fleming",
+      "Robert Koch",
+      "Paul Ehrlich"
+    ],
+    "notesParChoix": {
+      "Alexander Fleming": "A British physician, not Austrian: blood groups are not his discovery.",
+      "Robert Koch": "A German physician, not Austrian: blood groups are not his discovery.",
+      "Paul Ehrlich": "A German scientist, not Austrian: the ABO system is not his discovery."
+    },
+    "explication": "Landsteiner revealed blood groups through hemagglutination reactions, foundational work for the safety of blood transfusions.\n\nSource: https://fr.wikipedia.org/wiki/Karl_Landsteiner",
+    "astuce": null
+  },
+  {
+    "id": "b8e3e8e4-896e-4c2b-aac9-3b21fcaa0569",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : la distance se lit dans la durée de la course frétillante (et, chez von Frisch, dans le tempo de la danse, qui ralentit avec l'éloignement), non dans « la vitesse du frétillement ».",
+    "enonce": "Which Austrian scientist decoded the honeybee “waggle dance,” showing that it communicates the direction and distance of a food source, earning him the Nobel Prize in 1973?",
+    "reponse": "Karl von Frisch",
+    "choix": [
+      "Karl von Frisch",
+      "Konrad Lorenz",
+      "Niko Tinbergen",
+      "Ivan Pavlov"
+    ],
+    "notesParChoix": {
+      "Konrad Lorenz": "Also Austrian and a co-laureate of the same Nobel, he described imprinting in geese; the bee dance is not his work.",
+      "Niko Tinbergen": "Cofounder of modern ethology and co-laureate of the same Nobel, but not the one who decoded the dance.",
+      "Ivan Pavlov": "Known for classical conditioning in dogs, unrelated to communication in bees."
+    },
+    "explication": "Karl von Frisch showed that the orientation of the waggle dance's axis indicates the direction of the food source relative to the sun, and that the speed of the waggling indicates its distance; he shared the 1973 Nobel Prize in Physiology or Medicine with Konrad Lorenz and Niko Tinbergen.\n\nSource: https://fr.wikipedia.org/wiki/Karl_von_Frisch",
+    "astuce": null
+  },
+  {
+    "id": "67db4514-3b03-4814-9f52-a16cba84a296",
+    "statut": "traduite",
+    "enonce": "Which scientist is considered the father of modern genetics thanks to his work on peas?",
+    "reponse": "Gregor Mendel",
+    "choix": [
+      "Gregor Mendel",
+      "Charles Darwin",
+      "James Watson",
+      "Francis Crick"
+    ],
+    "notesParChoix": {
+      "Charles Darwin": "Author of On the Origin of Species (1859), on evolution by natural selection, not of the laws of heredity.",
+      "James Watson": "Co-discoverer with Francis Crick of the double-helix structure of DNA (1953), Nobel Prize 1962.",
+      "Francis Crick": "Co-discoverer with James Watson of the double-helix structure of DNA (1953), Nobel Prize 1962."
+    },
+    "explication": "A monk and botanist, Mendel established the laws of heredity in the 1860s by crossing thousands of pea plants, but his work was only recognized after his death, in the early 20th century.\n\nSource: https://fr.wikipedia.org/wiki/Gregor_Mendel",
+    "astuce": null
+  },
+  {
+    "id": "1a834a48-313c-425b-9b9d-9c4ff7398cdd",
+    "statut": "traduite",
+    "enonce": "Which 17th-century Dutch scientist, by perfecting the microscope, was the first to observe bacteria and protozoa?",
+    "reponse": "Antonie van Leeuwenhoek",
+    "choix": [
+      "Antonie van Leeuwenhoek",
+      "Robert Hooke",
+      "Louis Pasteur",
+      "Robert Koch"
+    ],
+    "notesParChoix": null,
+    "explication": "A self-taught draper in Delft, he made his own very high-quality lenses to observe, from the 1670s on, bacteria and sperm cells never seen before, which were called “animalcules.”\n\nSource: https://fr.wikipedia.org/wiki/Antonie_van_Leeuwenhoek",
+    "astuce": null
+  },
+  {
+    "id": "69d0b821-393a-439a-81cf-3d4787cf4c83",
+    "statut": "traduite",
+    "enonce": "What is the difference between complete and incomplete metamorphosis in insects?",
+    "reponse": "Complete has an immobile pupal stage; incomplete has none",
+    "choix": [
+      "Complete has an immobile pupal stage; incomplete has none",
+      "Incomplete only in aquatic insects, complete only on land",
+      "Complete metamorphosis occurs only in wingless insects",
+      "Incomplete has an immobile pupal stage; complete has none"
+    ],
+    "notesParChoix": {
+      "Incomplete only in aquatic insects, complete only on land": "Habitat is not the classification criterion; there are aquatic and land insects in both categories.",
+      "Complete metamorphosis occurs only in wingless insects": "Many winged holometabolous insects (butterflies, beetles, bees) have complete metamorphosis.",
+      "Incomplete has an immobile pupal stage; complete has none": "It's the other way around: the immobile pupa (a butterfly's chrysalis, a fly's puparium) is the hallmark of complete metamorphosis."
+    },
+    "explication": "In holometabolous insects (butterflies, beetles...), the larva transforms radically into the adult through an immobile pupal stage; in hemimetabolous insects (grasshoppers, true bugs...), the young form often already resembles the adult and grows through successive molts, with no immobile stage.\n\nSource: https://fr.wikipedia.org/wiki/Métamorphose_(biologie)",
+    "astuce": null
+  },
+  {
+    "id": "d74c443f-066d-4d54-90c7-36585aaeea13",
+    "statut": "traduite",
+    "enonce": "What is the normal range of blood pH in humans?",
+    "reponse": "7.35 to 7.45",
+    "choix": [
+      "7.35 to 7.45",
+      "6.80 to 7.00",
+      "7.80 to 8.20",
+      "6.50 to 7.00"
+    ],
+    "notesParChoix": {
+      "6.80 to 7.00": "Too acidic: a blood pH this low signals acidosis, the result of a serious medical condition.",
+      "7.80 to 8.20": "Too basic; such a blood pH would reflect severe, life-threatening alkalosis.",
+      "6.50 to 7.00": "Too acidic; it would correspond to severe acidosis, incompatible with normal functioning."
+    },
+    "explication": "Human blood is slightly basic, kept very precisely between 7.35 and 7.45 by buffer systems.\n\nSource: https://fr.wikipedia.org/wiki/Plasma_sanguin",
+    "astuce": null
+  },
+  {
+    "id": "3ce95523-cdac-4c5d-a4d0-ed210127fac0",
+    "statut": "traduite",
+    "enonce": "Which autoimmune disease is characterized by the immune system attacking the beta cells of the pancreas?",
+    "reponse": "Type 1 diabetes",
+    "choix": [
+      "Type 1 diabetes",
+      "Type 2 diabetes",
+      "Celiac disease",
+      "Rheumatoid arthritis"
+    ],
+    "notesParChoix": {
+      "Type 2 diabetes": "Not autoimmune: it is characterized by insulin resistance and is mainly linked to lifestyle.",
+      "Celiac disease": "Also an autoimmune disease, but it destroys the lining of the small intestine, in reaction to gluten.",
+      "Rheumatoid arthritis": "Also an autoimmune disease, but it attacks the joints."
+    },
+    "explication": "Unlike type 2 diabetes, often linked to lifestyle, this form comes from the immune system destroying the beta cells that produce insulin: it requires insulin for life. Often associated with childhood, it is nonetheless diagnosed in adulthood in more than half of cases.\n\nSource: https://www.inserm.fr/dossier/diabete-type-1/",
+    "astuce": null
+  },
+  {
+    "id": "6bcfc881-6a97-4a45-96c4-3dbb318db6b1",
+    "statut": "traduite",
+    "enonce": "Which neurodegenerative disease, characterized by progressive memory loss, is the most common cause of dementia in older people?",
+    "reponse": "Alzheimer's disease",
+    "choix": [
+      "Alzheimer's disease",
+      "Parkinson's disease",
+      "Multiple sclerosis",
+      "Huntington's disease"
+    ],
+    "notesParChoix": {
+      "Parkinson's disease": "The second most common neurodegenerative disease, marked first by motor symptoms: slowness, rigidity, resting tremor.",
+      "Multiple sclerosis": "An inflammatory disease, considered autoimmune, that attacks the myelin of the brain and spinal cord.",
+      "Huntington's disease": "A rare hereditary disease that appears on average between ages 40 and 50, with major motor symptoms."
+    },
+    "explication": "First described in 1906 by the German psychiatrist Alois Alzheimer, it is associated with the buildup of amyloid plaques in the brain.\n\nSource: https://fr.wikipedia.org/wiki/Maladie_d%27Alzheimer",
+    "astuce": null
+  },
+  {
+    "id": "8446efcc-aedd-4ae9-8825-eb5275c22913",
+    "statut": "traduite",
+    "enonce": "What feature of the walls of blood capillaries allows the exchange of gases and nutrients with tissues?",
+    "reponse": "A wall just a single layer of cells thick",
+    "choix": [
+      "A wall just a single layer of cells thick",
+      "A three-layered wall with a smooth muscle layer",
+      "A thick wall rich in elastic fibers",
+      "No wall at all: blood flows bare through the tissues"
+    ],
+    "notesParChoix": {
+      "A three-layered wall with a smooth muscle layer": "That's the wall of arteries and veins; the capillary keeps only the endothelium, the innermost layer.",
+      "A thick wall rich in elastic fibers": "That of the large arteries near the heart, called elastic arteries, which absorb the pressure: far too thick for exchange.",
+      "No wall at all: blood flows bare through the tissues": "Inaccurate; capillaries remain closed vessels, simply with an extremely thin wall."
+    },
+    "explication": "This wall comes down to the endothelium, a single layer of flattened cells resting on a thin basement membrane: oxygen, CO2, and nutrients cross it by diffusion between the blood and the surrounding cells.\n\nSource: https://fr.wikipedia.org/wiki/Capillaire_sanguin",
+    "astuce": null
+  }
+]

@@ -1,0 +1,923 @@
+[
+ {
+  "id": "614fafb1-d8f6-4285-a6b5-425b46a397c2",
+  "statut": "traduite",
+  "enonce": "Which country has overwhelmingly dominated Olympic table tennis, with 37 gold medals won from 1988 to 2024?",
+  "reponse": "China",
+  "choix": [
+   "China",
+   "South Korea",
+   "Japan",
+   "Sweden"
+  ],
+  "notesParChoix": {
+   "South Korea": "A strong table tennis nation, but far behind China's total.",
+   "Japan": "A rising table tennis power, with nothing like China's record.",
+   "Sweden": "The only non-Asian nation with an Olympic table tennis title: Jan-Ove Waldner's singles gold in 1992."
+  },
+  "explication": "China has topped the table tennis medal standings at every Olympics since the sport was introduced in 1988: 37 of the 42 titles, including all five at Paris 2024.\n\nSource: https://fr.wikipedia.org/wiki/Tennis_de_table_aux_Jeux_olympiques",
+  "astuce": null
+ },
+ {
+  "id": "52fb0ddd-2155-4789-8119-6df073dc6946",
+  "statut": "traduite",
+  "enonce": "Which country holds the record for the most Olympic gold medals in taekwondo since the sport joined the official program in 2000, with 14 titles?",
+  "reponse": "South Korea",
+  "choix": [
+   "South Korea",
+   "China",
+   "The United States",
+   "Iran"
+  ],
+  "notesParChoix": {
+   "China": "The second most successful nation in Olympic taekwondo, with seven gold medals.",
+   "The United States": "A taekwondo nation at the Olympics, but with a far lower title count.",
+   "Iran": "Strong in men's taekwondo, but far from South Korea's total."
+  },
+  "explication": "South Korea, the birthplace of taekwondo, dominates the sport at the Olympics with 14 gold medals won since Sydney 2000.\n\nSource: https://fr.wikipedia.org/wiki/Taekwondo_aux_Jeux_olympiques",
+  "astuce": null
+ },
+ {
+  "id": "0a482718-02dd-49e2-8a5e-aeede43d3e8e",
+  "statut": "traduite",
+  "enonce": "Which country holds the record for the most Olympic titles in men's water polo, with nine in all?",
+  "reponse": "Hungary",
+  "choix": [
+   "Hungary",
+   "Italy",
+   "Serbia",
+   "The United States"
+  ],
+  "notesParChoix": {
+   "Italy": "A major water polo nation, but with fewer Olympic titles than Hungary.",
+   "Serbia": "Recent Olympic champion (2016, 2020, 2024), far from Hungary's all-time total.",
+   "The United States": "A power mainly in women's water polo, with few Olympic men's titles."
+  },
+  "explication": "Hungary dominated the sport between 1932 and 1964 (five titles), won again in 1976, then came roaring back in the early 2000s with three straight titles in 2000, 2004 and 2008. The most famous of them remains Melbourne 1956: shortly after the Soviet invasion, Hungary beat the USSR there in the match remembered as the “Blood in the Water,” before taking gold.\n\nSource: https://fr.wikipedia.org/wiki/Water-polo_aux_Jeux_olympiques",
+  "astuce": null
+ },
+ {
+  "id": "1fd24c59-ec5a-4329-9c56-c4b5acdb3365",
+  "statut": "traduite",
+  "enonce": "Which Swedish pole vaulter raised the pole vault world record to 6.31 m in March 2026, in Uppsala?",
+  "reponse": "Armand Duplantis",
+  "choix": [
+   "Armand Duplantis",
+   "Renaud Lavillenie",
+   "Sergey Bubka",
+   "Sam Kendricks"
+  ],
+  "notesParChoix": {
+   "Renaud Lavillenie": "Former world record holder (6.16 m, 2014), surpassed by Duplantis since 2020.",
+   "Sergey Bubka": "Ukrainian pole vault legend (competing for the USSR until 1991): 35 world records, including a 6.15 m indoors in 1993, beaten only by Lavillenie in 2014.",
+   "Sam Kendricks": "A top-level American pole vaulter who never held the world record."
+  },
+  "explication": "Duplantis has broken the world record more than ten times since 2020, inching it up centimeter by centimeter, a hallmark of his dominance of the event.\n\nSource: https://fr.wikipedia.org/wiki/Saut_%C3%A0_la_perche",
+  "astuce": "“Mondo” Duplantis: his nickname means “world,” like the record he keeps raising by a centimeter."
+ },
+ {
+  "id": "5520392f-5b36-4a51-813d-d0074c69cd5a",
+  "statut": "traduite",
+  "enonce": "Which driver won nine consecutive World Rally Championship (WRC) titles, from 2004 to 2012?",
+  "reponse": "Sébastien Loeb",
+  "choix": [
+   "Sébastien Loeb",
+   "Sébastien Ogier",
+   "Carlos Sainz",
+   "Colin McRae"
+  ],
+  "notesParChoix": {
+   "Sébastien Ogier": "Also a nine-time champion since 2025, level with Loeb, but in three streaks (2013-2018, 2020-2021, 2025), never nine in a row.",
+   "Carlos Sainz": "Two-time World Rally Champion, in 1990 and 1992.",
+   "Colin McRae": "World champion in 1995, his only title."
+  },
+  "explication": "With co-driver Daniel Elena, at Citroën, Sébastien Loeb won the title nine times in a row, from 2004 to 2012. Sébastien Ogier matched his nine titles in 2025, but in three streaks (2013-2018, 2020-2021, 2025): the run of nine belongs to Loeb alone.\n\nSource: https://fr.wikipedia.org/wiki/Sébastien_Loeb",
+  "astuce": null
+ },
+ {
+  "id": "6794be2c-9352-4f4a-94b7-396f136445dc",
+  "statut": "traduite",
+  "enonce": "Which Formula 1 driver equaled the record of seven world championships in 2020?",
+  "reponse": "Lewis Hamilton",
+  "choix": [
+   "Lewis Hamilton",
+   "Sebastian Vettel",
+   "Max Verstappen",
+   "Fernando Alonso"
+  ],
+  "notesParChoix": {
+   "Sebastian Vettel": "Four consecutive titles, from 2010 to 2013.",
+   "Max Verstappen": "Four titles, from 2021 to 2024.",
+   "Fernando Alonso": "Two titles, in 2005 and 2006."
+  },
+  "explication": "This seventh title put him level with Michael Schumacher. He also holds the record for Grand Prix wins.\n\nSource: https://fr.wikipedia.org/wiki/Lewis_Hamilton",
+  "astuce": null
+ },
+ {
+  "id": "5a531890-2ba6-4f90-8dc2-fdc12f46eb08",
+  "statut": "traduite",
+  "enonce": "Which driver holds the record for the most pole positions in Formula 1, with more than a hundred career poles?",
+  "reponse": "Lewis Hamilton",
+  "choix": [
+   "Lewis Hamilton",
+   "Michael Schumacher",
+   "Ayrton Senna",
+   "Max Verstappen"
+  ],
+  "notesParChoix": {
+   "Michael Schumacher": "Second in pole positions with 68, far behind Hamilton.",
+   "Ayrton Senna": "65 career pole positions; he once held the record for poles.",
+   "Max Verstappen": "49 pole positions as of October 2026: less than half Hamilton's total."
+  },
+  "explication": "Lewis Hamilton holds the record for the most pole positions in Formula 1: 104 as of early October 2026, well ahead of Michael Schumacher (68) and Ayrton Senna (65).\n\nSource: https://fr.wikipedia.org/wiki/Lewis_Hamilton",
+  "astuce": null
+ },
+ {
+  "id": "ebc2e21e-9fb0-4de5-b3ca-8cc52e0f2844",
+  "statut": "traduite",
+  "enonce": "Which driver holds the record for the most career Formula 1 Grand Prix wins?",
+  "reponse": "Lewis Hamilton",
+  "choix": [
+   "Lewis Hamilton",
+   "Michael Schumacher",
+   "Max Verstappen",
+   "Ayrton Senna"
+  ],
+  "notesParChoix": {
+   "Michael Schumacher": "Held the previous record with 91 wins, surpassed by Hamilton.",
+   "Max Verstappen": "Four consecutive world titles, but fewer wins than Hamilton.",
+   "Ayrton Senna": "Brazilian sporting legend, far short of Hamilton's win total."
+  },
+  "explication": "Hamilton passed Michael Schumacher's 91 wins back in 2020; he has 106 after the 2026 Singapore Grand Prix, including his first with Ferrari, in Barcelona, in June 2026.\n\nSource: https://fr.wikipedia.org/wiki/Lewis_Hamilton",
+  "astuce": null
+ },
+ {
+  "id": "5120e078-5ab2-4b41-af09-8e1efa72b068",
+  "statut": "traduite",
+  "enonce": "Which driver was the first to win seven Formula 1 world championships?",
+  "reponse": "Michael Schumacher",
+  "choix": [
+   "Michael Schumacher",
+   "Sebastian Vettel",
+   "Niki Lauda",
+   "Nico Rosberg"
+  ],
+  "notesParChoix": {
+   "Sebastian Vettel": "Four-time world champion, from 2010 to 2013 with Red Bull: three titles fewer than Schumacher.",
+   "Niki Lauda": "Austrian driver, three-time world champion: 1975 and 1977 with Ferrari, 1984 with McLaren.",
+   "Nico Rosberg": "World champion just once, in 2016 with Mercedes, before retiring five days later."
+  },
+  "explication": "After two titles with Benetton, Schumacher won five straight titles with Ferrari between 2000 and 2004, a dominance unprecedented in the sport's history — Lewis Hamilton would not match his record of seven titles until 2020.\n\nSource: https://fr.wikipedia.org/wiki/Michael_Schumacher",
+  "astuce": null
+ },
+ {
+  "id": "6827f1a7-3d0b-416f-b676-432f667c8d95",
+  "statut": "traduite",
+  "enonce": "Which motorcycle racer holds the all-time record for Grand Prix road racing world titles (all classes combined), with 15 won between 1966 and 1975?",
+  "reponse": "Giacomo Agostini",
+  "choix": [
+   "Giacomo Agostini",
+   "Valentino Rossi",
+   "Marc Márquez",
+   "Mike Hailwood"
+  ],
+  "notesParChoix": {
+   "Valentino Rossi": "9 world titles in all (7 in the premier class), fewer than Agostini.",
+   "Marc Márquez": "9 world titles at the end of 2025, 7 of them in MotoGP: far from Agostini's 15.",
+   "Mike Hailwood": "A great rider of the 1960s, with 9 career world titles."
+  },
+  "explication": "Agostini raced two classes each weekend: 8 titles in 500cc and 7 in 350cc, including the 350-500 double five years running, from 1968 to 1972.\n\nSource: https://fr.wikipedia.org/wiki/Giacomo_Agostini",
+  "astuce": null
+ },
+ {
+  "id": "0308ab3f-4e1b-45ff-b602-b03dfd4a6de9",
+  "statut": "traduite",
+  "enonce": "Which Dutch driver won the Formula 1 world championship four years running, from 2021 to 2024?",
+  "reponse": "Max Verstappen",
+  "choix": [
+   "Max Verstappen",
+   "Lewis Hamilton",
+   "Charles Leclerc",
+   "Lando Norris"
+  ],
+  "notesParChoix": {
+   "Lando Norris": "Runner-up in 2024, he won the title in 2025, two points ahead of Verstappen: he is the one who ended his run of four titles."
+  },
+  "explication": "His 2021 win, clinched on an extremely controversial final lap at the Abu Dhabi Grand Prix against Lewis Hamilton, remains one of the most disputed finishes in the sport's history.\n\nSource: https://fr.wikipedia.org/wiki/Max_Verstappen",
+  "astuce": null
+ },
+ {
+  "id": "3e88cc0d-840f-4f8a-bb5f-46a2a141e8b3",
+  "statut": "traduite",
+  "enonce": "Which driver, crowned in 2010 at age 23, became at the time the youngest world champion in Formula 1 history?",
+  "reponse": "Sebastian Vettel",
+  "choix": [
+   "Sebastian Vettel",
+   "Max Verstappen",
+   "Lewis Hamilton",
+   "Fernando Alonso"
+  ],
+  "notesParChoix": {
+   "Max Verstappen": "First crowned world champion in 2021, at 24, older than Vettel in 2010.",
+   "Lewis Hamilton": "Became world champion in 2008, slightly older than Vettel at his first title.",
+   "Fernando Alonso": "Became world champion in 2005 at 24, older than Vettel at his first title."
+  },
+  "explication": "Vettel was 23 years, 4 months and 11 days old when he won the world title with Red Bull in 2010, more than five months younger than Lewis Hamilton, champion at just over 23 in 2008, who had held the record for only two years.\n\nSource: https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+  "astuce": null
+ },
+ {
+  "id": "8d3b1803-1295-45fa-9206-a0264c488237",
+  "statut": "traduite",
+  "enonce": "Which Chinese table tennis player became, in 2019, the first since the 1960s to win three consecutive men's singles world titles (2015, 2017, 2019)?",
+  "reponse": "Ma Long",
+  "choix": [
+   "Ma Long",
+   "Wang Hao",
+   "Zhang Jike",
+   "Fan Zhendong"
+  ],
+  "notesParChoix": {
+   "Wang Hao": "Chinese player and multiple Olympic medalist, but without this run of three straight world titles.",
+   "Zhang Jike": "World singles champion in 2011 and 2013, Olympic champion in 2012: two world titles in a row, not three.",
+   "Fan Zhendong": "World singles champion in 2021 and 2023, Olympic champion in 2024, but without a third straight world title."
+  },
+  "explication": "Ma Long won three consecutive men's singles world titles in 2015, 2017 and 2019, becoming the first player to achieve the feat since Zhuang Zedong in the 1960s.\n\nSource: https://fr.wikipedia.org/wiki/Ma_Long",
+  "astuce": "Ma LONG, as in a LONG reign: three world titles in a row."
+ },
+ {
+  "id": "b90c6ed4-131f-4794-999a-658cb0c413f9",
+  "statut": "traduite",
+  "enonce": "Which Real Madrid president gave his name to the club's stadium, opened in 1947?",
+  "reponse": "Santiago Bernabéu",
+  "choix": [
+   "Santiago Bernabéu",
+   "Florentino Pérez",
+   "Ramón Mendoza",
+   "Vicente Calderón"
+  ],
+  "notesParChoix": {
+   "Florentino Pérez": "Real Madrid president from 2000 to 2006 and again since 2009: the stadium was renovated under his presidency, without taking his name.",
+   "Ramón Mendoza": "Real Madrid president from 1985 to 1995, in the days of the “Quinta del Buitre”; the stadium already bore Bernabéu's name.",
+   "Vicente Calderón": "President of Atlético Madrid, the crosstown neighbor: it was that club's stadium that was named after him, in 1972."
+  },
+  "explication": "President from 1943 to 1978, he had the Nuevo Chamartín built, renamed in his honor in 1955; since 2025, the stadium has been called simply “Bernabéu.”\n\nSource: https://fr.wikipedia.org/wiki/Bernab%C3%A9u",
+  "astuce": null
+ },
+ {
+  "id": "78c3e68c-5b0b-457c-a2ab-3c6f549a556e",
+  "statut": "traduite",
+  "enonce": "Which educator is considered the founder of the modern Olympic Games?",
+  "reponse": "Pierre de Coubertin",
+  "choix": [
+   "Pierre de Coubertin",
+   "Jules Ferry",
+   "Henri Didon",
+   "Demetrios Vikelas"
+  ],
+  "notesParChoix": {
+   "Jules Ferry": "French Minister of Public Instruction, author of the laws on free and compulsory schooling, with no role in the Games.",
+   "Henri Didon": "Dominican priest, friend of Coubertin, who coined the Olympic motto “Citius, Altius, Fortius.”",
+   "Demetrios Vikelas": "Greek writer, first president of the IOC (1894-1896), but the plan to revive the Games was Coubertin's."
+  },
+  "explication": "At the Sorbonne congress in June 1894, Coubertin had the revival of the Games proclaimed and founded the IOC, which he chaired from 1896 to 1925. The motto “Citius, Altius, Fortius,” for its part, came from his friend the Dominican priest Henri Didon (1891).\n\nSource: https://fr.wikipedia.org/wiki/Pierre_de_Coubertin",
+  "astuce": "COUbertin pulled off a COUP in 1894: he brought the Olympic Games back to life."
+ },
+ {
+  "id": "68b28d50-bd9e-44fe-abd2-54f19b71452b",
+  "statut": "traduite",
+  "enonce": "Which American quarterback holds the record for the most Super Bowl wins, with seven titles?",
+  "reponse": "Tom Brady",
+  "choix": [
+   "Tom Brady",
+   "Peyton Manning",
+   "Joe Montana",
+   "Patrick Mahomes"
+  ],
+  "notesParChoix": {
+   "Peyton Manning": "Two Super Bowl wins, with the Colts (XLI) and then the Broncos (50).",
+   "Joe Montana": "Four Super Bowls with the San Francisco 49ers, far from Brady's seven.",
+   "Patrick Mahomes": "Three Super Bowls as of the end of the 2025 season (LIV, LVII, LVIII), with the Chiefs."
+  },
+  "explication": "He won six of those titles with the New England Patriots and one with the Tampa Bay Buccaneers.\n\nSource: https://fr.wikipedia.org/wiki/Tom_Brady",
+  "astuce": null
+ },
+ {
+  "id": "e4edb12b-459b-4799-a8b9-0157bf18ccd1",
+  "statut": "traduite",
+  "enonce": "Which British rower won an Olympic gold medal at five consecutive Olympic Games, from 1984 to 2000?",
+  "reponse": "Steve Redgrave",
+  "choix": [
+   "Steve Redgrave",
+   "Matthew Pinsent",
+   "James Cracknell",
+   "Ed Coode"
+  ],
+  "notesParChoix": {
+   "Matthew Pinsent": "Redgrave's teammate, four-time Olympic champion, one title fewer.",
+   "James Cracknell": "Member of the winning coxless four in 2000, only a two-time Olympic champion.",
+   "Ed Coode": "British Olympic medal-winning rower, with no run of five straight titles."
+  },
+  "explication": "His five Olympic titles came in three different boats: the coxed four in 1984, the coxless pair in 1988, 1992 and 1996, then the coxless four in 2000.\n\nSource: https://fr.wikipedia.org/wiki/Steve_Redgrave",
+  "astuce": "RedGRAVE ENGRAVED his name on five Olympic Games in a row."
+ },
+ {
+  "id": "44d8dd57-2a38-4652-9a18-2235cb51ce4c",
+  "statut": "traduite",
+  "enonce": "Which jumper has held the men's high jump world record since 1993, with 2.45 m cleared in Salamanca?",
+  "reponse": "Javier Sotomayor",
+  "choix": [
+   "Javier Sotomayor",
+   "Mutaz Essa Barshim",
+   "Stefan Holm",
+   "Patrik Sjöberg"
+  ],
+  "notesParChoix": {
+   "Mutaz Essa Barshim": "Qatari Olympic champion, best mark 2.43 m, below the record.",
+   "Stefan Holm": "Swedish Olympic champion in 2004; his personal bests, 2.37 m outdoors and 2.40 m indoors, fall short of 2.45 m.",
+   "Patrik Sjöberg": "Former world record holder (2.42 m) in the 1980s, since surpassed."
+  },
+  "explication": "Set in 1993, this record is one of the oldest still standing in track and field, as no athlete has cleared 2.45 m since.\n\nSource: https://fr.wikipedia.org/wiki/Records_du_monde_d%27athl%C3%A9tisme",
+  "astuce": "SotoMAYOR: in Spanish, mayor means “greater,” and no one has jumped higher than him."
+ },
+ {
+  "id": "ba1c5001-9d84-4774-ad0d-16b060a3488d",
+  "statut": "traduite",
+  "enonce": "Which jumper has held the ski flying world record since March 2025, with a 254.5-meter jump at Planica?",
+  "reponse": "Domen Prevc",
+  "choix": [
+   "Domen Prevc",
+   "Stefan Kraft",
+   "Anders Fannemel",
+   "Ryoyu Kobayashi"
+  ],
+  "notesParChoix": {
+   "Stefan Kraft": "Former record holder (253.5 m since 2017), surpassed by Prevc in 2025.",
+   "Anders Fannemel": "Held the record from 2015 to 2017, with 251.5 m at Vikersund.",
+   "Ryoyu Kobayashi": "Japanese Olympic champion; his 291 m jump in Iceland (2024), outside competition, is not ratified by FIS."
+  },
+  "explication": "The Slovenian beat by one meter the record of Austria's Stefan Kraft (253.5 m), which had stood since 2017, on the Letalnica bratov Gorišek, the ski flying hill at Planica.\n\nSource: https://fr.wikipedia.org/wiki/Record_du_monde_de_saut_à_ski",
+  "astuce": null
+ },
+ {
+  "id": "31287254-6553-443e-945d-78ad4baf03d3",
+  "statut": "a-adapter",
+  "raison": "Champion surtout connu en France, comme deux des trois autres propositions.",
+  "enonce": "Which skier holds the speed skiing world record, with 255.5 km/h reached at Vars in March 2023?",
+  "reponse": "Simon Billy",
+  "choix": [
+   "Simon Billy",
+   "Simone Origone",
+   "Ivan Origone",
+   "Bastien Montès"
+  ],
+  "notesParChoix": {
+   "Simone Origone": "Elder of the Origone brothers, world record holder from 2006 to 2016 (up to 252.632 km/h), beaten by his brother Ivan.",
+   "Ivan Origone": "Simone's younger brother, world record holder from 2016 to 2023 with 254.958 km/h: that is the record Billy broke.",
+   "Bastien Montès": "French speed skier, 2017 world champion, but never the world record holder (251.397 km/h at best)."
+  },
+  "explication": "France's Simon Billy set the speed skiing world record on March 22, 2023, at Vars (Hautes-Alpes), becoming the first skier to break the 255 km/h barrier: he wiped out the 254.958 km/h of Italy's Ivan Origone (2016).\n\nSource: https://fr.wikipedia.org/wiki/Simon_Billy",
+  "astuce": "Simon BILLY shoots down the slope like a BULLET: 255.5 km/h, a world record."
+ },
+ {
+  "id": "31d34edb-163d-486e-8207-eb7b1d906afd",
+  "statut": "traduite",
+  "enonce": "Which skier holds the record for the most big crystal globes (Alpine Skiing World Cup overall title), with eight straight wins from 2012 to 2019?",
+  "reponse": "Marcel Hirscher",
+  "choix": [
+   "Marcel Hirscher",
+   "Ingemar Stenmark",
+   "Marc Girardelli",
+   "Hermann Maier"
+  ],
+  "notesParChoix": {
+   "Ingemar Stenmark": "Swedish alpine skiing legend, with three overall crystal globes in his career.",
+   "Marc Girardelli": "Born in Austria but racing for Luxembourg, he held the men's record with five overall globes (1985 to 1993), surpassed by Hirscher in 2017.",
+   "Hermann Maier": "Austrian skier nicknamed “the Herminator,” with four overall crystal globes."
+  },
+  "explication": "Austria's Marcel Hirscher surpassed Marc Girardelli's men's record (five overall globes), then Annemarie Moser-Pröll's (six), across men and women, by winning eight years running. Ingemar Stenmark, for his part, still holds the men's record for World Cup wins (86).\n\nSource: https://fr.wikipedia.org/wiki/Marcel_Hirscher",
+  "astuce": null
+ },
+ {
+  "id": "658b8e0b-5383-4512-9bcf-7d9e76f8a594",
+  "statut": "traduite",
+  "enonce": "Which snowboarder holds the record for the most Olympic gold medals in halfpipe, with three titles in 2006, 2010 and 2018?",
+  "reponse": "Shaun White",
+  "choix": [
+   "Shaun White",
+   "Iouri Podladtchikov",
+   "Scotty James",
+   "Ayumu Hirano"
+  ],
+  "notesParChoix": {
+   "Iouri Podladtchikov": "Swiss Olympic halfpipe champion in 2014, but only one Olympic title.",
+   "Scotty James": "Australian with multiple halfpipe medals, but no Olympic gold.",
+   "Ayumu Hirano": "Japanese Olympic halfpipe champion in 2022, but only one Olympic title."
+  },
+  "explication": "Shaun White won Olympic halfpipe gold at Turin 2006, Vancouver 2010 and PyeongChang 2018, an all-time record in the event.\n\nSource: https://fr.wikipedia.org/wiki/Shaun_White",
+  "astuce": "The king of the halfpipe wears the color of snow: Shaun WHITE."
+ },
+ {
+  "id": "8ff45851-081a-439d-af01-e30fb8a0e509",
+  "statut": "traduite",
+  "enonce": "Which aquatic team sport pits two teams of seven players trying to score in the opposing goal while swimming?",
+  "reponse": "Water polo",
+  "choix": [
+   "Water polo",
+   "Synchronized swimming",
+   "Diving",
+   "Canoe polo"
+  ],
+  "notesParChoix": {
+   "Synchronized swimming": "A judged water ballet, with no ball or goal; its official name has been “artistic swimming” since 2017.",
+   "Diving": "Judged jumps from a springboard or platform: no team of seven, no ball, no goal.",
+   "Canoe polo": "Goals are scored here too, but with five per team, each in a kayak, passing the ball by hand or with the paddle."
+  },
+  "explication": "Players other than the goalkeeper may not touch the bottom of the pool during play.\n\nSource: https://fr.wikipedia.org/wiki/Water-polo",
+  "astuce": "WATER polo: polo played in the water, where players swim instead of riding."
+ },
+ {
+  "id": "79ce31e1-21ca-468b-889e-d1e2c158fdd9",
+  "statut": "traduite",
+  "enonce": "Which team sport is played with an oval ball by two teams of 15 players, who score tries behind the opposing line?",
+  "reponse": "Rugby union",
+  "choix": [
+   "Rugby union",
+   "American football",
+   "Rugby league",
+   "Gaelic football"
+  ],
+  "notesParChoix": {
+   "American football": "An oval ball too, but eleven players per side, and play stops at every tackle.",
+   "Rugby league": "Oval ball and tries too, but thirteen players per side.",
+   "Gaelic football": "Fifteen players per side too, but a round ball and H-shaped goals, with no tries."
+  },
+  "explication": "Unlike American football, where play stops at every tackle to set up a new phase, rugby union favors continuous play in which the ball can only be passed backward.\n\nSource: https://fr.wikipedia.org/wiki/Rugby_%C3%A0_XV",
+  "astuce": "A rugby union side is called a XV, fifteen in Roman numerals: fifteen players per team."
+ },
+ {
+  "id": "1ecf3003-c9e3-449c-92ec-42626151c4f8",
+  "statut": "traduite",
+  "enonce": "Which team sport is played with a ball that players must send over a net without letting it touch the ground?",
+  "reponse": "Volleyball",
+  "choix": [
+   "Volleyball",
+   "Handball",
+   "Basketball",
+   "Badminton"
+  ],
+  "notesParChoix": null,
+  "explication": "A team gets at most three touches to send the ball back to the opposing side.\n\nSource: https://fr.wikipedia.org/wiki/Volley-ball",
+  "astuce": "VOLLEYball: the ball is struck on the VOLLEY, in midair, never allowed to land."
+ },
+ {
+  "id": "43875d6a-1b6c-4fa7-85c6-790a81d1d5fb",
+  "statut": "traduite",
+  "enonce": "Which team sport is played on a rink with a puck and sticks?",
+  "reponse": "Ice hockey",
+  "choix": [
+   "Ice hockey",
+   "Curling",
+   "Speed skating",
+   "Bandy"
+  ],
+  "notesParChoix": {
+   "Curling": "A precision sport in which granite stones are slid toward a target drawn on the ice: no puck, no stick.",
+   "Speed skating": "A race on skates around an ice oval: no puck, no stick.",
+   "Bandy": "The forerunner of ice hockey, played eleven against eleven on a frozen soccer field, with sticks but a small ball, not a puck."
+  },
+  "explication": "The sport is especially popular in Canada, Russia and the Nordic countries.\n\nSource: https://fr.wikipedia.org/wiki/Hockey_sur_glace",
+  "astuce": "B for bandy, B for ball; the puck belongs to ice hockey."
+ },
+ {
+  "id": "f40d2a59-035b-439c-bf1d-3be43f0a44d8",
+  "statut": "traduite",
+  "enonce": "Which sport combines swimming, cycling and running in a single race?",
+  "reponse": "Triathlon",
+  "choix": [
+   "Triathlon",
+   "Modern pentathlon",
+   "Duathlon",
+   "Aquathlon"
+  ],
+  "notesParChoix": null,
+  "explication": "It became an Olympic sport in Sydney in 2000.\n\nSource: https://fr.wikipedia.org/wiki/Triathlon",
+  "astuce": "TRIathlon, from the Greek tría (three) and âthlon (contest): three events in one."
+ },
+ {
+  "id": "2a09bf31-f3c6-4716-9b18-bae6ef105513",
+  "statut": "traduite",
+  "enonce": "Which winter sport combines ski jumping and cross-country skiing?",
+  "reponse": "Nordic combined",
+  "choix": [
+   "Nordic combined",
+   "Biathlon",
+   "Ski mountaineering",
+   "Ski cross"
+  ],
+  "notesParChoix": null,
+  "explication": "In individual events, the jump comes first: its points are converted into starting gaps for the cross-country race (the Gundersen method), and victory goes to whoever crosses the line first.\n\nSource: https://fr.wikipedia.org/wiki/Combin%C3%A9_nordique",
+  "astuce": "NORDIC COMBINED combines two Nordic skiing disciplines: jumping and cross-country."
+ },
+ {
+  "id": "212339ac-ad72-4d10-9e7e-d9d85b55fbb5",
+  "statut": "traduite",
+  "enonce": "Which winter sport combines cross-country skiing and rifle shooting?",
+  "reponse": "Biathlon",
+  "choix": [
+   "Biathlon",
+   "Nordic combined",
+   "Ski mountaineering",
+   "Modern pentathlon"
+  ],
+  "notesParChoix": null,
+  "explication": "The sport's distant ancestors were the ski-borne hunters of the Nordic countries, but its sporting roots are military: the first known competition, in 1767, pitted Swedish and Norwegian patrols against each other on their border.\n\nSource: https://fr.wikipedia.org/wiki/Biathlon",
+  "astuce": "BIathlon: BI as in two — cross-country skiing and the rifle."
+ },
+ {
+  "id": "7f2d5c4f-0007-4d8c-9f14-4cf64602f234",
+  "statut": "traduite",
+  "enonce": "Which winter sport involves racing down a snowy course on skis as fast as possible, passing through gates marked by poles?",
+  "reponse": "Alpine skiing",
+  "choix": [
+   "Alpine skiing",
+   "Cross-country skiing",
+   "Biathlon",
+   "Nordic combined"
+  ],
+  "notesParChoix": {
+   "Cross-country skiing": "A Nordic skiing discipline: long distances on groomed trails, with no gates to pass.",
+   "Biathlon": "It combines cross-country skiing with rifle shooting.",
+   "Nordic combined": "It combines ski jumping and cross-country skiing."
+  },
+  "explication": "Alpine skiing includes several Olympic disciplines, from the highly technical slalom to the pure speed of the downhill, where skiers can exceed 140 km/h.\n\nSource: https://fr.wikipedia.org/wiki/Ski_alpin",
+  "astuce": "ALPINE skiing, as in the ALPS: racing down the mountain between the poles."
+ },
+ {
+  "id": "9a16a7c6-e098-4a5d-bdec-ce59c6176892",
+  "statut": "traduite",
+  "enonce": "Which winter sport involves sliding granite stones along a sheet of ice toward a target?",
+  "reponse": "Curling",
+  "choix": [
+   "Curling",
+   "Bobsleigh",
+   "Skeleton",
+   "Ice hockey"
+  ],
+  "notesParChoix": {
+   "Bobsleigh": "A timed race for two or four in an enclosed sled, on a sloping ice track.",
+   "Skeleton": "A solo descent on a sled, lying face down and headfirst.",
+   "Ice hockey": "A team sport on skates in which a rubber puck is shot into the opposing goal."
+  },
+  "explication": "Players can sweep the ice in front of the stone to influence its path and distance.\n\nSource: https://fr.wikipedia.org/wiki/Curling",
+  "astuce": "CURLing comes from to CURL: thrown with a spin, the stone curves across the ice."
+ },
+ {
+  "id": "4e3219c7-85ac-4c1f-8d40-13cde32a8504",
+  "statut": "traduite",
+  "enonce": "Which winter sport is contested on a 400-meter ice oval, where competitors start in pairs against the clock?",
+  "reponse": "Speed skating",
+  "choix": [
+   "Speed skating",
+   "Figure skating",
+   "Curling",
+   "Ice hockey"
+  ],
+  "notesParChoix": {
+   "Figure skating": "Jumps, spins and footwork scored by judges on a program: no racing involved.",
+   "Curling": "Granite stones are slid toward a target; players wear shoes, not skates.",
+   "Ice hockey": "A team sport with sticks and a puck, played on a rink: goals are scored, with no race against the clock."
+  },
+  "explication": "A historic Winter Olympic sport, speed skating sees athletes reach top speeds of nearly 60 km/h on the ice, among the highest speeds achieved by human muscle power alone.\n\nSource: https://fr.wikipedia.org/wiki/Patinage_de_vitesse",
+  "astuce": null
+ },
+ {
+  "id": "928bb2fe-0c04-47cb-b194-cc823af4cae2",
+  "statut": "traduite",
+  "enonce": "Which judged winter sport combines technical elements and choreography on the ice?",
+  "reponse": "Figure skating",
+  "choix": [
+   "Figure skating",
+   "Speed skating",
+   "Short track",
+   "Ice hockey"
+  ],
+  "notesParChoix": {
+   "Speed skating": "Races against the clock: won on time, not on scores.",
+   "Short track": "Speed skating on a short track, in a pack: the race is won at the finish line.",
+   "Ice hockey": "A team sport: won on goals, not on judges' scores."
+  },
+  "explication": "Singles, pairs and ice dance events are part of the Olympic program, joined in 2014 by a team event.\n\nSource: https://fr.wikipedia.org/wiki/Patinage_artistique",
+  "astuce": null
+ },
+ {
+  "id": "ae1362e0-9fb7-401b-b8da-90f76b8439a1",
+  "statut": "traduite",
+  "enonce": "Which Japanese combat sport, Olympic since 1964, is practiced in a kimono-style uniform and aims to throw or pin the opponent?",
+  "reponse": "Judo",
+  "choix": [
+   "Judo",
+   "Karate",
+   "Aikido",
+   "Sumo"
+  ],
+  "notesParChoix": {
+   "Karate": "It has been Olympic only once, on a provisional basis, and was not kept for the 2024 Games.",
+   "Aikido": "Its founder rejected competition: apart from the Shodokan style, it has none, and it has never been Olympic.",
+   "Sumo": "It is not Olympic, and its wrestlers fight wearing only the mawashi, a strip of cloth tied around the waist."
+  },
+  "explication": "Created in the late 19th century by Jigoro Kano from traditional jujutsu techniques, judo literally means “the gentle way” and emphasizes using the opponent's strength rather than brute force.\n\nSource: https://fr.wikipedia.org/wiki/Judo",
+  "astuce": "Two Tokyo Games, two martial arts: JUDO joined in 1964, karate in 2021."
+ },
+ {
+  "id": "ad526e56-fb41-428f-b04b-56aa19cf8fa0",
+  "statut": "traduite",
+  "enonce": "Which sport involves riding down snowy slopes on a single board, body sideways and feet fixed one behind the other?",
+  "reponse": "Snowboarding",
+  "choix": [
+   "Snowboarding",
+   "Alpine skiing",
+   "Monoskiing",
+   "Telemark skiing"
+  ],
+  "notesParChoix": {
+   "Alpine skiing": "Two skis, one per foot, and the body facing down the slope.",
+   "Monoskiing": "A single board too, but with both feet side by side, pointing along the board, facing down the slope as on skis.",
+   "Telemark skiing": "A skiing technique born in Norway, free heel, with the inside leg bent in the turns."
+  },
+  "explication": "Born in the United States in the 1960s and 1970s on the fringes of traditional skiing, snowboarding was long banned on some slopes before becoming an official Olympic sport in 1998, in Nagano.\n\nSource: https://fr.wikipedia.org/wiki/Surf_des_neiges",
+  "astuce": "SnowBOARD, skateBOARD: same board, same sideways stance, one foot in front of the other."
+ },
+ {
+  "id": "920a7c20-7aab-4772-b33b-30ba2961f190",
+  "statut": "traduite",
+  "enonce": "Which winter sliding sport is done lying on the back, feet first, on an ice track?",
+  "reponse": "Luge",
+  "choix": [
+   "Luge",
+   "Bobsleigh",
+   "Skeleton",
+   "Alpine skiing"
+  ],
+  "notesParChoix": null,
+  "explication": "Unlike skeleton, where the athlete lies face down, luge is done lying on the back.\n\nSource: https://fr.wikipedia.org/wiki/Luge_de_course",
+  "astuce": null
+ },
+ {
+  "id": "73ce85db-d5b0-4ce8-845b-4a802717f7be",
+  "statut": "traduite",
+  "enonce": "Which urban board sport made its Olympic debut at the Tokyo Games in 2021?",
+  "reponse": "Skateboarding",
+  "choix": [
+   "Skateboarding",
+   "Freestyle roller skating",
+   "Freestyle scootering",
+   "Longboarding"
+  ],
+  "notesParChoix": {
+   "Freestyle roller skating": "Absent from Tokyo: the five sports added there were baseball-softball, climbing, karate, skateboarding and surfing.",
+   "Freestyle scootering": "A skatepark discipline, never on the Olympic program.",
+   "Longboarding": "A longer board derived from the skateboard; at the Games, skateboarding is contested only in street and park."
+  },
+  "explication": "The events were held in park and street.\n\nSource: https://fr.wikipedia.org/wiki/Skateboard",
+  "astuce": null
+ },
+ {
+  "id": "539ab603-31e4-4359-bd83-315318e61617",
+  "statut": "traduite",
+  "enonce": "Which racket sport, born in 19th-century England, is played in an enclosed court where players hit a small black ball against the four walls?",
+  "reponse": "Squash",
+  "choix": [
+   "Squash",
+   "Badminton",
+   "Racquetball",
+   "Padel"
+  ],
+  "notesParChoix": {
+   "Badminton": "It is played with a shuttlecock, over a net, and never against a wall.",
+   "Racquetball": "It too is played between four walls, but it was born in the United States in the mid-20th century, with a bigger ball, usually blue.",
+   "Padel": "It is played only in doubles, on either side of a net, with balls similar to tennis balls."
+  },
+  "explication": "Squash was born around 1830 at Harrow School, in England. Unlike tennis or badminton, it is played by hitting the ball against a front wall, and players need exceptional cardiovascular endurance because of the very intense pace of play.\n\nSource: https://fr.wikipedia.org/wiki/Squash",
+  "astuce": "To SQUASH is to crush: the soft little ball squashes against the walls."
+ },
+ {
+  "id": "3e400b31-3bb2-46c1-9d0b-880bfed4004d",
+  "statut": "traduite",
+  "enonce": "Which water sport involves gliding while standing on a board driven solely by the force of the waves?",
+  "reponse": "Surfing",
+  "choix": [
+   "Surfing",
+   "Wakeboarding",
+   "Kitesurfing",
+   "Paddleboarding"
+  ],
+  "notesParChoix": {
+   "Wakeboarding": "The board is towed by a motorboat or a cable ski lift: without the rope, no ride.",
+   "Kitesurfing": "The board is pulled by a kite attached to a harness: the wind does the propelling.",
+   "Paddleboarding": "Standing on a long board, the rider moves forward with a paddle: propulsion comes from the arms."
+  },
+  "explication": "Originating in Polynesia, where it had been practiced for centuries before being popularized in the West in the 20th century, surfing became an Olympic sport for the first time at the Tokyo 2020 Games.\n\nSource: https://fr.wikipedia.org/wiki/Surf",
+  "astuce": "SURF is the breaking waves themselves: surfing means riding on them alone."
+ },
+ {
+  "id": "35d2dff9-6c70-4006-8bd3-67debac27610",
+  "statut": "traduite",
+  "enonce": "Which sport is played with clubs and a small ball, the aim being to get it into a hole in as few strokes as possible?",
+  "reponse": "Golf",
+  "choix": [
+   "Golf",
+   "Croquet",
+   "Field hockey",
+   "Curling"
+  ],
+  "notesParChoix": {
+   "Croquet": "Played with mallets: wooden balls are driven through hoops, not into holes.",
+   "Field hockey": "A team sport: two teams of eleven, armed with sticks, try to score goals.",
+   "Curling": "An ice sport: granite stones are slid toward a target, the “house,” while the ice in front of them is swept."
+  },
+  "explication": "A standard golf course has 18 holes.\n\nSource: https://fr.wikipedia.org/wiki/Golf",
+  "astuce": "Golf may come from the Dutch “colf,” the stick: it is the sport of the club."
+ },
+ {
+  "id": "59c3871e-a34e-4d2b-8296-71d9e70aadc5",
+  "statut": "traduite",
+  "enonce": "Which sport is played with a racket and a shuttlecock?",
+  "reponse": "Badminton",
+  "choix": [
+   "Badminton",
+   "Tennis",
+   "Squash",
+   "Padel"
+  ],
+  "notesParChoix": {
+   "Tennis": "Played with a racket and a ball that bounces, not with a shuttlecock.",
+   "Squash": "Played with a small rubber ball hit against the walls of an enclosed court, with no net.",
+   "Padel": "Derived from tennis, played only in doubles, with a ball, on a court enclosed by glass and wire mesh."
+  },
+  "explication": "Unlike a tennis ball, the shuttlecock does not bounce and can reach record speeds of more than 400 km/h on a smash, making badminton one of the fastest racket sports in the world. Badminton takes its name from Badminton House, the English country house of the Dukes of Beaufort.\n\nSource: https://fr.wikipedia.org/wiki/Badminton",
+  "astuce": null
+ },
+ {
+  "id": "d6f24550-3926-4dee-8bd1-4eca5c296e4a",
+  "statut": "traduite",
+  "enonce": "Which sport is played on a table with paddles and a small plastic ball, and is also called “ping-pong”?",
+  "reponse": "Table tennis",
+  "choix": [
+   "Table tennis",
+   "Badminton",
+   "Squash",
+   "Billiards"
+  ],
+  "notesParChoix": null,
+  "explication": "Invented in England in the late 19th century as a miniature version of tennis, the sport did not become Olympic until 1988, at the Seoul Games.\n\nSource: https://fr.wikipedia.org/wiki/Tennis_de_table",
+  "astuce": "“Ping” on the paddle, “pong” on the TABLE: TABLE TENNIS's nickname is said to imitate its sound."
+ },
+ {
+  "id": "36754c27-7e03-4aa4-845c-aadf477917d1",
+  "statut": "traduite",
+  "enonce": "Which sport, including speed, bouldering and lead events, made its Olympic debut at the Tokyo Games in 2021?",
+  "reponse": "Sport climbing",
+  "choix": [
+   "Sport climbing",
+   "Parkour",
+   "Downhill mountain biking",
+   "BMX freestyle"
+  ],
+  "notesParChoix": {
+   "Parkour": "An acrobatic discipline born in France in the early 1990s and since attached to gymnastics, but absent from the Olympic program.",
+   "Downhill mountain biking": "Mountain biking has been Olympic only in cross-country, since Atlanta 1996: downhill has never been on the program.",
+   "BMX freestyle": "It too made its Olympic debut in Tokyo, but it is contested on a bike, in park: no speed, bouldering or lead events."
+  },
+  "explication": "At the Tokyo Games, the three disciplines formed a single combined event; in Paris in 2024, speed became a separate event, with bouldering and lead remaining combined.\n\nSource: https://fr.wikipedia.org/wiki/Escalade_aux_Jeux_olympiques_d%27%C3%A9t%C3%A9_de_2024",
+  "astuce": null
+ },
+ {
+  "id": "5c7dc8a6-9b8a-42cf-80ad-8652eb1e3a4d",
+  "statut": "traduite",
+  "enonce": "Which sport, nicknamed the “national pastime” of the United States, is played with a bat and ball on a diamond-shaped field?",
+  "reponse": "Baseball",
+  "choix": [
+   "Baseball",
+   "Cricket",
+   "Softball",
+   "Field hockey"
+  ],
+  "notesParChoix": {
+   "Cricket": "Another bat-and-ball sport, of English origin, but played on a field that is usually oval, with no diamond or bases.",
+   "Softball": "A cousin of baseball, also played with a bat on a four-base diamond, but with a bigger ball pitched underhand; the “national pastime” is baseball.",
+   "Field hockey": "Played with a stick, not a bat, on a rectangular field."
+  },
+  "explication": "The expression “National Pastime” has referred to baseball since the 19th century, even though American football has rivaled it in popularity since the 1960s. Legends like Babe Ruth remain cultural icons far beyond the sport.\n\nSource: https://fr.wikipedia.org/wiki/Baseball",
+  "astuce": null
+ },
+ {
+  "id": "aecd18f9-3532-40c0-88d1-ad94e673f5c5",
+  "statut": "traduite",
+  "enonce": "Which sport, hugely popular in India, England and Australia, pits two teams of eleven players around a wicket?",
+  "reponse": "Cricket",
+  "choix": [
+   "Cricket",
+   "Baseball",
+   "Softball",
+   "Field hockey"
+  ],
+  "notesParChoix": {
+   "Baseball": "Nine players per side, who run between bases: no wicket.",
+   "Softball": "A cousin of baseball, it is also played around bases, with no wicket.",
+   "Field hockey": "It too pits eleven players per side, but with sticks and toward a goal, with no wicket."
+  },
+  "explication": "An international cricket match in the Test format can last up to five days.\n\nSource: https://fr.wikipedia.org/wiki/Cricket",
+  "astuce": "CRICKET rhymes with WICKET, the target the batter defends."
+ },
+ {
+  "id": "d7cf24e8-f1a8-4252-8e78-d12493795f20",
+  "statut": "traduite",
+  "enonce": "Which Grand Slam tournament is played every year on clay, in Paris?",
+  "reponse": "Roland-Garros",
+  "choix": [
+   "Roland-Garros",
+   "Wimbledon",
+   "The US Open",
+   "The Australian Open"
+  ],
+  "notesParChoix": null,
+  "explication": "The tournament is named after a French aviator who died during World War I.\n\nSource: https://fr.wikipedia.org/wiki/Internationaux_de_France_de_tennis",
+  "astuce": null
+ },
+ {
+  "id": "3c434e64-4e1f-4122-bbfa-56f12e0b254b",
+  "statut": "traduite",
+  "enonce": "Which major tennis tournament is played every year in New York, on hard courts?",
+  "reponse": "The US Open",
+  "choix": [
+   "The US Open",
+   "Wimbledon",
+   "Roland-Garros",
+   "The Australian Open"
+  ],
+  "notesParChoix": {
+   "Wimbledon": "Played in London, on grass, from late June to mid-July.",
+   "Roland-Garros": "Played in Paris, on clay, from late May to early June.",
+   "The Australian Open": "Also on hard courts, but in Melbourne, in January: it is the one that opens the season of major tournaments."
+  },
+  "explication": "It is the only one of the four majors held at the end of summer, usually in August-September.\n\nSource: https://fr.wikipedia.org/wiki/US_Open_de_tennis",
+  "astuce": null
+ },
+ {
+  "id": "e4d59745-091a-42c6-881c-9e58b8ad651e",
+  "statut": "traduite",
+  "enonce": "Which trophy is awarded each year to the team that wins the Super Bowl, the championship game of American football (NFL)?",
+  "reponse": "The Vince Lombardi Trophy",
+  "choix": [
+   "The Vince Lombardi Trophy",
+   "The Stanley Cup",
+   "The Larry O'Brien Trophy",
+   "The Grey Cup"
+  ],
+  "notesParChoix": {
+   "The Stanley Cup": "A trophy from a sport other than American football.",
+   "The Larry O'Brien Trophy": "A trophy from a sport other than American football.",
+   "The Grey Cup": "It is indeed contested in football, but outside the NFL."
+  },
+  "explication": "Renamed in 1970 in honor of coach Vince Lombardi, who died that year, it is made anew each year: unlike the Stanley Cup, the winning team keeps it for good.\n\nSource: https://fr.wikipedia.org/wiki/Troph%C3%A9e_Vince-Lombardi",
+  "astuce": null
+ },
+ {
+  "id": "6aa19795-b084-4031-ac4d-aeb602ab29dd",
+  "statut": "traduite",
+  "enonce": "Which individual award, created in 1956 by the magazine France Football, honors the world's best soccer player each year?",
+  "reponse": "The Ballon d'Or",
+  "choix": [
+   "The Ballon d'Or",
+   "The Golden Shoe",
+   "The Best FIFA award",
+   "The Bronze Ball"
+  ],
+  "notesParChoix": {
+   "The Golden Shoe": "The European Golden Shoe, awarded by France Football starting with the 1967-1968 season, honors the top scorer in Europe's leagues, not the best player.",
+   "The Best FIFA award": "It too honors the player of the year, but FIFA has only presented it since 2016.",
+   "The Bronze Ball": "It rewards a third place, for example in the vote for the best player of a World Cup: not the winner."
+  },
+  "explication": "The first winner, in 1956, was England's Stanley Matthews.\n\nSource: https://fr.wikipedia.org/wiki/Ballon_d%27or",
+  "astuce": null
+ },
+ {
+  "id": "823ebaf2-12cc-425a-b436-be8967bcec50",
+  "statut": "traduite",
+  "enonce": "Which trophy goes to the champion team of the NHL, North America's ice hockey league?",
+  "reponse": "The Stanley Cup",
+  "choix": [
+   "The Stanley Cup",
+   "The Vezina Trophy",
+   "The Memorial Cup",
+   "The Hart Trophy"
+  ],
+  "notesParChoix": {
+   "The Vezina Trophy": "It honors the best goaltender of the NHL regular season.",
+   "The Memorial Cup": "It is the junior hockey trophy: the best team in the Canadian Hockey League.",
+   "The Hart Trophy": "It honors the best player of the regular season, the one judged most valuable to their team."
+  },
+  "explication": "Lord Stanley, Governor General of Canada, donated it in 1892 to the country's best amateur team; first awarded in 1893, it has been contested only by NHL teams since 1926.\n\nSource: https://fr.wikipedia.org/wiki/Coupe_Stanley",
+  "astuce": null
+ }
+]

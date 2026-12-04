@@ -1,0 +1,868 @@
+[
+  {
+    "id": "6ba6803b-d3d9-4848-84bd-6092b7bee454",
+    "statut": "traduite",
+    "enonce": "In the Meno, Plato has Socrates question a young slave with no schooling, so that the boy “rediscovers” on his own how to construct a square of double area. What name does Plato give this process of knowledge conceived as recollection?",
+    "reponse": "Anamnesis",
+    "choix": [
+      "Anamnesis",
+      "Maieutics",
+      "Dialectic",
+      "Catharsis"
+    ],
+    "notesParChoix": {
+      "Maieutics": "It's “the art of midwifing minds” through questioning, Socrates' method; but what the slave does, recollecting, is called anamnesis.",
+      "Dialectic": "The art of reasoning by questions and answers, not the name for recollection.",
+      "Catharsis": "The purging of the passions, owed above all to Aristotle's Poetics."
+    },
+    "explication": "The slave experiment in the Meno illustrates the theory of anamnesis (recollection): learning would consist in recollecting truths the soul contemplated before its incarnation.\n\nSource: https://fr.wikipedia.org/wiki/Ménon",
+    "astuce": "AnAMNESis looks like the opposite of AMNESia: learning would be remembering."
+  },
+  {
+    "id": "6f2967ae-2236-43df-8c37-796dd12410d4",
+    "statut": "traduite",
+    "enonce": "In the Proslogion, which theologian tries to prove God's existence by analyzing the concept alone — “a being than which nothing greater can be conceived” — in what would later be called the ontological argument?",
+    "reponse": "Anselm of Canterbury",
+    "choix": [
+      "Anselm of Canterbury",
+      "Peter Lombard",
+      "John Duns Scotus",
+      "Bonaventure"
+    ],
+    "notesParChoix": {
+      "Peter Lombard": "12th-century theologian and bishop, author of the Book of Sentences.",
+      "John Duns Scotus": "Scottish Franciscan (c. 1266–1308), the “Subtle Doctor,” two centuries after the Proslogion.",
+      "Bonaventure": "13th-century Italian Franciscan, author of The Journey of the Mind to God (1259)."
+    },
+    "explication": "Anselm wrote the Proslogion in 1077–1078 at the Abbey of Bec: he would not become Archbishop of Canterbury until 1093. The monk Gaunilo answered him at once in his Liber pro Insipiente (“On Behalf of the Fool”): conceiving of a perfect island doesn't prove that it exists.\n\nSource: https://plato.stanford.edu/entries/anselm/",
+    "astuce": null
+  },
+  {
+    "id": "39fc4d8b-58d3-49ce-80f0-d3a2e745e3ce",
+    "statut": "traduite",
+    "enonce": "In the chapter “Of Cannibals” of the Essays, which phrase of Montaigne's denounces the way Europeans look at the peoples of the New World?",
+    "reponse": "“Each man calls barbarism whatever is not his own practice”",
+    "choix": [
+      "“Each man calls barbarism whatever is not his own practice”",
+      "“Man is a wolf to man”",
+      "“What do I know?”",
+      "“We must cultivate our garden”"
+    ],
+    "notesParChoix": {
+      "“Man is a wolf to man”": "A Latin saying from Plautus, taken up by Hobbes: it speaks of men's hostility toward one another, not of how others' customs are viewed.",
+      "“What do I know?”": "Trap: it is indeed Montaigne, but his skeptical motto, from the “Apology for Raymond Sebond” (Essays, II, 12), not from “Of Cannibals.”",
+      "“We must cultivate our garden”": "The final moral of Candide (1759), Voltaire's tale, nearly two centuries after the Essays."
+    },
+    "explication": "Montaigne writes in “Of Cannibals” (Essays, I, 31) that each person calls barbarous whatever differs from their own practices, denouncing the ethnocentrism of Europeans who judge the Amerindian peoples by the yardstick of their own customs.\n\nSource: https://fr.wikipedia.org/wiki/Essais_(Montaigne)",
+    "astuce": null
+  },
+  {
+    "id": "38b51540-ff24-4cb4-a92e-3c6e6f52622c",
+    "statut": "traduite",
+    "enonce": "In the Pensées, Pascal calls the human being a “reed,” the weakest in nature, but one set apart from the rest of the universe by a capacity of its own. How does he complete the phrase?",
+    "reponse": "“A thinking reed”",
+    "choix": [
+      "“A thinking reed”",
+      "“A free reed”",
+      "“An infinite reed”",
+      "“An immortal reed”"
+    ],
+    "notesParChoix": null,
+    "explication": "Pascal writes: “Man is but a reed, the most feeble thing in nature; but he is a thinking reed,” stressing that human greatness lies in the ability to think, not in physical strength.\n\nSource: https://fr.wikipedia.org/wiki/Pessimisme_(philosophie)",
+    "astuce": "The reed of the Pensées (“Thoughts”) is a THINKING reed."
+  },
+  {
+    "id": "d5512377-69d2-4775-9c30-a49820cd0bf3",
+    "statut": "traduite",
+    "enonce": "In his 1896 lecture “The Will to Believe,” which American philosopher defends the right to adopt a religious belief when no conclusive evidence can settle the matter?",
+    "reponse": "William James",
+    "choix": [
+      "William James",
+      "John Dewey",
+      "Ralph Waldo Emerson",
+      "George Santayana"
+    ],
+    "notesParChoix": null,
+    "explication": "James later said he should have titled it “The Right to Believe”: he doesn't claim there that one believes by sheer decision, but that one may choose when facing a live, forced and momentous option that reason alone cannot settle.\n\nSource: https://plato.stanford.edu/entries/james/",
+    "astuce": null
+  },
+  {
+    "id": "817177ee-24ee-4ac1-85c0-1be8950ff603",
+    "statut": "traduite",
+    "enonce": "In his political theory, Rousseau distinguishes the sum of each citizen's private interests from the expression of the common interest aimed at the good of the community. What does he call this second notion, the foundation of political legitimacy?",
+    "reponse": "The general will",
+    "choix": [
+      "The general will",
+      "The original contract",
+      "The public interest",
+      "Popular sovereignty"
+    ],
+    "notesParChoix": {
+      "The original contract": "A contractarian term for the act that founds society and the state, not the name of the will aimed at the common interest.",
+      "The public interest": "That's what the general will aims at (Rousseau says “the common interest”), not the name he gives that will.",
+      "Popular sovereignty": "For Rousseau, sovereignty “consists essentially in the general will”: it flows from it, it doesn't name it."
+    },
+    "explication": "In The Social Contract (1762), Rousseau distinguishes the general will, which always aims at the common interest and grounds the legitimacy of law, from the mere will of all, a sum of private wills.\n\nSource: https://fr.wikipedia.org/wiki/Volonté_générale",
+    "astuce": "“Law is the expression of the general will”: Article 6 of the 1789 Declaration echoes Rousseau."
+  },
+  {
+    "id": "d7071336-8446-407d-901f-2050e29aa447",
+    "statut": "traduite",
+    "enonce": "In his Physics and Metaphysics, Aristotle distinguishes four kinds of explanation needed to account for a thing's existence: the material cause, the formal cause, the efficient cause and…?",
+    "reponse": "The final cause",
+    "choix": [
+      "The final cause",
+      "The occasional cause",
+      "The first cause",
+      "The sufficient cause"
+    ],
+    "notesParChoix": null,
+    "explication": "Aristotle's theory of the four causes explains a being by its matter, its form, what produces the change (efficient cause) and the end for which it exists (final cause).\n\nSource: https://fr.wikipedia.org/wiki/Théorie_aristotélicienne_de_la_causalité",
+    "astuce": null
+  },
+  {
+    "id": "8c6ac1b3-0570-451e-bdcb-e3f14f569ae0",
+    "statut": "traduite",
+    "enonce": "In his Oration on the Dignity of Man (1486), which Italian humanist argues that God, unlike the other creatures, gave man neither a fixed place nor a fixed nature, so that he might shape himself by his own will?",
+    "reponse": "Giovanni Pico della Mirandola",
+    "choix": [
+      "Giovanni Pico della Mirandola",
+      "Marsilio Ficino",
+      "Angelo Poliziano",
+      "Lorenzo Valla"
+    ],
+    "notesParChoix": {
+      "Marsilio Ficino": "Florentine Neoplatonist philosopher and translator of Plato: he was Pico's teacher, not the author of the Oration.",
+      "Angelo Poliziano": "Florentine humanist and poet, a friend of Pico, who died the same year as him, in 1494.",
+      "Lorenzo Valla": "Roman philologist famous for exposing the forged Donation of Constantine; he had been dead since 1457."
+    },
+    "explication": "Pico wrote it to open the public disputation of his 900 theses in Rome; Pope Innocent VIII banned the debate, and the oration, never delivered, only appeared in 1496, after its author's death, under a title he had not given it.\n\nSource: https://fr.wikipedia.org/wiki/Jean_Pic_de_la_Mirandole",
+    "astuce": null
+  },
+  {
+    "id": "5736f2b9-096e-4fcb-8b73-e98d7bc226fd",
+    "statut": "traduite",
+    "enonce": "In his 1974 article “What Is It Like to Be a Bat?”, which philosopher argues that the subjective experience of an animal perceiving the world through echolocation escapes any reductionist explanation?",
+    "reponse": "Thomas Nagel",
+    "choix": [
+      "Thomas Nagel",
+      "Daniel Dennett",
+      "Frank Jackson",
+      "David Chalmers"
+    ],
+    "notesParChoix": {
+      "Daniel Dennett": "American philosopher and a critic of the article: for him, the important features of a bat's consciousness remain open to scientific observation.",
+      "Frank Jackson": "Australian philosopher, author of the “Mary's room” thought experiment, the knowledge argument against physicalism.",
+      "David Chalmers": "Australian philosopher born in 1966, known for formulating the “hard problem of consciousness” in the 1990s."
+    },
+    "explication": "Thomas Nagel argues that an organism has conscious mental states if and only if there is “something it is like” to be that organism; this subjective character, tied to a single point of view, would in his view escape any objective physical theory — without his concluding that physicalism is false. The article was translated into French as “Quel effet cela fait, d'être une chauve-souris ?”.\n\nSource: https://fr.wikipedia.org/wiki/Quel_effet_cela_fait,_d%27%C3%AAtre_une_chauve-souris_%3F",
+    "astuce": null
+  },
+  {
+    "id": "583e7bf5-1943-416e-a6b8-fd1903c2c277",
+    "statut": "traduite",
+    "enonce": "In an 1892 article, what distinction does Frege introduce to explain how “the evening star” and “the morning star” designate the same object (Venus) while having different meanings?",
+    "reponse": "Sense (Sinn) vs. reference (Bedeutung)",
+    "choix": [
+      "Sense (Sinn) vs. reference (Bedeutung)",
+      "Analytic vs. synthetic judgments",
+      "Signifier vs. signified",
+      "Proposition vs. sentence"
+    ],
+    "notesParChoix": {
+      "Analytic vs. synthetic judgments": "Kant's distinction between judgments that spell out a concept and those that add knowledge: it says nothing about two names for one object.",
+      "Signifier vs. signified": "Ferdinand de Saussure's distinction between the form of a sign and the concept it evokes: the object designated, Venus, plays no part in it.",
+      "Proposition vs. sentence": "The distinction between the sentence uttered and the content it asserts: not the tool Frege draws from the evening and morning star."
+    },
+    "explication": "In “Über Sinn und Bedeutung” (1892), “On Sense and Reference,” translated into French as “Sens et dénotation,” Frege distinguishes sense (Sinn), the way an expression presents the object, from reference (Bedeutung), the object it designates: two expressions can have different senses while sharing the same reference, as the example of Venus shows.\n\nSource: https://fr.wikipedia.org/wiki/Sens_et_D%C3%A9notation",
+    "astuce": null
+  },
+  {
+    "id": "593df169-852f-4981-8988-50305fb6ab87",
+    "statut": "traduite",
+    "enonce": "In The Structure of Scientific Revolutions (1962), what term does Thomas Kuhn give to the shared principles and methods of a scientific community, before anomalies throw them into crisis?",
+    "reponse": "The paradigm",
+    "choix": [
+      "The paradigm",
+      "The episteme",
+      "The research program",
+      "The framework theory"
+    ],
+    "notesParChoix": {
+      "The episteme": "Michel Foucault's concept (The Order of Things): the bedrock of knowledge of a whole era, not the framework of a scientific community.",
+      "The research program": "A notion of Imre Lakatos, a Hungarian philosopher of science and disciple of Karl Popper, not of Kuhn.",
+      "The framework theory": "A general expression in the philosophy of science, with no particular author: not Kuhn's term."
+    },
+    "explication": "By paradigm, Kuhn means the epistemic model that holds authority within a scientific community; scientific progress, in his view, alternates between stable “normal science” and “scientific revolutions” set off by accumulating anomalies.\n\nSource: https://fr.wikipedia.org/wiki/La_Structure_des_révolutions_scientifiques",
+    "astuce": "The now-commonplace “paradigm shift” comes from Kuhn: paradeigma is Greek for “model.”"
+  },
+  {
+    "id": "b23aad84-b277-4b86-bf01-6b171994efff",
+    "statut": "traduite",
+    "enonce": "In Phenomenology of Perception, what concept does Merleau-Ponty place at the center of perceptual experience to move beyond both empiricism and intellectualism?",
+    "reponse": "The lived body",
+    "choix": [
+      "The lived body",
+      "Dasein",
+      "The windowless monad",
+      "The élan vital"
+    ],
+    "notesParChoix": {
+      "Dasein": "Heidegger's “being-there,” in Being and Time: a concept of Heidegger's, not of Merleau-Ponty's.",
+      "The windowless monad": "Leibniz, Monadology: monads “have no windows” through which anything could come in or go out.",
+      "The élan vital": "Henri Bergson's principle (Creative Evolution, 1907) to explain the evolution of living things."
+    },
+    "explication": "Merleau-Ponty makes the lived body (corps propre) — the body as experienced, as opposed to the objective body of the sciences — the foundation of perceptual experience, thereby overcoming the split between perceiving subject and perceived object.\n\nSource: https://fr.wikipedia.org/wiki/Corps_propre",
+    "astuce": null
+  },
+  {
+    "id": "3535a2d0-1d32-452e-a251-1a2111c32073",
+    "statut": "traduite",
+    "enonce": "In Reason, Truth and History (1981), which thought experiment does Hilary Putnam turn against the skeptical hypothesis, showing that the idea of a computer secretly simulating the world for us couldn't even be coherently formulated?",
+    "reponse": "The brain in a vat",
+    "choix": [
+      "The brain in a vat",
+      "Twin Earth",
+      "The inverted spectrum",
+      "The Chinese room"
+    ],
+    "notesParChoix": {
+      "Twin Earth": "Another of Putnam's thought experiments, but from 1975 (“The Meaning of ‘Meaning’”): it shows that meaning isn't “in the head.” The vat argument builds on this idea, but it's a different scenario.",
+      "The inverted spectrum": "An idea of John Locke's (1689), named this way by Sydney Shoemaker in 1982: two people could see colors inverted without anything giving it away.",
+      "The Chinese room": "John Searle's thought experiment (1980): manipulating symbols according to a program isn't enough to understand — an objection to strong artificial intelligence."
+    },
+    "explication": "Putnam argues that if a brain in a vat thought “I am a brain in a vat,” the word “vat” would refer, for it, only to simulated neural stimuli and not to real vats: the statement would therefore refute itself, which undermines the skeptical hypothesis.\n\nSource: https://fr.wikipedia.org/wiki/Cerveau_dans_une_cuve",
+    "astuce": "PUTnam PUTs a brain in a vat."
+  },
+  {
+    "id": "e3b01708-41a1-4363-8861-298f1a31eb1c",
+    "statut": "traduite",
+    "enonce": "In Being and Time (1927), Heidegger sees in death “the possibility of the impossibility of existence”: what phrase does he use for Dasein's relationship to its death, part of its existence from the start rather than a mere future event?",
+    "reponse": "Being-toward-death (Sein zum Tode)",
+    "choix": [
+      "Being-toward-death (Sein zum Tode)",
+      "Thrownness (Geworfenheit)",
+      "Care (Sorge)",
+      "The “they” (das Man)"
+    ],
+    "notesParChoix": null,
+    "explication": "For Heidegger, death is Dasein's ownmost possibility, “not to be outstripped.” In French, “Sein zum Tode” is rendered “être-pour-la-mort” by Emmanuel Martineau and “être-vers-la-mort” by François Vezin.\n\nSource: https://fr.wikipedia.org/wiki/Être-vers-la-mort",
+    "astuce": null
+  },
+  {
+    "id": "41de26b7-11be-4005-8b9a-ad716b68132e",
+    "statut": "traduite",
+    "enonce": "David Hume observes that many authors move, without justification, from descriptive statements (“what is”) to normative ones (“what ought to be”). What is this logical problem he raises in A Treatise of Human Nature called?",
+    "reponse": "Hume's law",
+    "choix": [
+      "Hume's law",
+      "The problem of induction",
+      "The Euthyphro dilemma",
+      "The naturalistic fallacy"
+    ],
+    "notesParChoix": {
+      "The problem of induction": "Another problem raised by Hume, but about knowledge: nothing logically justifies concluding from the past to the future. Popper called it “Hume's problem.”",
+      "The Euthyphro dilemma": "Plato's question, in the Euthyphro: is the pious loved by the gods because it is pious, or pious because it is loved by the gods?",
+      "The naturalistic fallacy": "G. E. Moore's term (Principia Ethica, 1903) for the error of defining the good by a natural property, such as “pleasant” or “desirable.” Often confused with Hume's law, it came more than a century and a half after the Treatise."
+    },
+    "explication": "In Book III of A Treatise of Human Nature, Hume remarks that one cannot logically deduce an “ought” from a mere “is” without further justification — a remark known since as Hume's law or Hume's guillotine.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Hume",
+    "astuce": null
+  },
+  {
+    "id": "3e5fb0de-87c0-4ee3-a760-25d80ecfc822",
+    "statut": "traduite",
+    "enonce": "Empedocles explains how things form and dissolve from four “roots” (fire, air, earth and water) moved by two opposing cosmic forces. What does he call these two forces?",
+    "reponse": "Love and Strife",
+    "choix": [
+      "Love and Strife",
+      "Yin and Yang",
+      "Eros and Thanatos",
+      "Order and Chaos"
+    ],
+    "notesParChoix": null,
+    "explication": "Empedocles of Acragas holds that the four roots (rhizomata) are brought together or pulled apart by two opposing principles: Philotes or Philia (Love), which unites, and Neikos (Strife), which separates.\n\nSource: https://fr.wikipedia.org/wiki/Empédocle",
+    "astuce": null
+  },
+  {
+    "id": "f67b1636-9b3a-4155-b749-ad5dd16956b1",
+    "statut": "traduite",
+    "enonce": "Reporting on Adolf Eichmann's trial for The New Yorker, which philosopher coined the phrase “the banality of evil” to describe a criminal who turned out to be not a monster but a mediocre, obedient functionary?",
+    "reponse": "Hannah Arendt",
+    "choix": [
+      "Hannah Arendt",
+      "Simone Weil",
+      "Edith Stein",
+      "Rosa Luxemburg"
+    ],
+    "notesParChoix": null,
+    "explication": "In Eichmann in Jerusalem: A Report on the Banality of Evil (1963), Hannah Arendt shows that the most terrible evil can be committed by a mediocre, obedient functionary with no demonic depth — evil then residing in a frightening normality.\n\nSource: https://fr.wikipedia.org/wiki/Banalité_du_mal",
+    "astuce": "Hannah aRENDt RENDered an account of the Eichmann trial: the verb is right there in her name."
+  },
+  {
+    "id": "88d24a71-eca1-4110-b9db-f96a8342308d",
+    "statut": "a-adapter",
+    "raison": "Le piège « qualités primaires et innées » joue sur la variante française premières/primaires, qui n'existe pas en anglais (où « primary » est le terme de Locke) : proposition et note à réécrire.",
+    "enonce": "John Locke distinguishes, in objects, qualities inseparable from their matter (shape, extension, motion) from qualities that are merely powers to produce sensations in us (color, taste, smell). What does he call these two categories, respectively?",
+    "reponse": "Primary and secondary qualities",
+    "choix": [
+      "Primary and secondary qualities",
+      "Substantial and accidental qualities",
+      "Simple and complex ideas",
+      "Primary and innate qualities"
+    ],
+    "notesParChoix": {
+      "Substantial and accidental qualities": "The vocabulary of the scholastic tradition, inherited from Aristotle, which Locke's distinction is precisely set against.",
+      "Simple and complex ideas": "Another of Locke's distinctions, but it classifies ideas in the mind, not the qualities of objects.",
+      "Primary and innate qualities": "In French, “primaires” is sometimes said for “premières” (primary), but nothing is innate in Locke: Book I of the Essay attacks innate ideas."
+    },
+    "explication": "Locke sets out this distinction in Book II of An Essay Concerning Human Understanding (1690): our ideas of primary qualities resemble what is in the object, whereas secondary qualities have no counterpart in nature.\n\nSource: https://fr.wikipedia.org/wiki/Réalisme_(philosophie)",
+    "astuce": null
+  },
+  {
+    "id": "9103b9a3-1488-441f-bde1-24ef1dd11f20",
+    "statut": "traduite",
+    "enonce": "Kierkegaard distinguishes three stages on life's way, each tied to a different relationship to time: which ones?",
+    "reponse": "The aesthetic, the ethical and the religious",
+    "choix": [
+      "The aesthetic, the ethical and the religious",
+      "The sensory, the rational and the spiritual",
+      "Childhood, maturity and wisdom",
+      "Desire, reason and faith"
+    ],
+    "notesParChoix": {
+      "The sensory, the rational and the spiritual": "A progression that resembles his, but these aren't his words: Kierkegaard speaks of the aesthetic, the ethical and the religious.",
+      "Childhood, maturity and wisdom": "Ages of life: Kierkegaard's stages don't describe growth, they are ways of existing.",
+      "Desire, reason and faith": "Roughly what drives each stage, not its name: faith does belong to the religious, but the first two are called the aesthetic and the ethical."
+    },
+    "explication": "For Kierkegaard, the aesthetic stage (lived in the moment), the ethical stage (lived over time through commitment) and the religious stage (where temporal existence relates to the eternal, through a personal relationship with God) are the three possible stages of individual existence.\n\nSource: https://fr.wikipedia.org/wiki/S%C3%B8ren_Kierkegaard",
+    "astuce": null
+  },
+  {
+    "id": "cba635ac-6636-4e55-be6b-9b5715dc68d4",
+    "statut": "traduite",
+    "enonce": "The school Plato founded in Athens owes its name, the “Academy,” to a site planted with gardens and dedicated to a mythical hero. Who is this hero?",
+    "reponse": "Academus",
+    "choix": [
+      "Academus",
+      "Theseus",
+      "Cecrops",
+      "Erechtheus"
+    ],
+    "notesParChoix": null,
+    "explication": "This Athenian hero, also called Hecademus, had according to Plutarch spared Athens a siege by revealing to the Dioscuri where Theseus was holding their sister Helen. His gardens, northwest of the city, later hosted Plato's school.\n\nSource: https://fr.wikipedia.org/wiki/Acad%C3%A9mos",
+    "astuce": null
+  },
+  {
+    "id": "9d1bd308-99e0-457d-88c2-ef17fc8abafd",
+    "statut": "traduite",
+    "enonce": "The ancient doctrine that reality is made of indivisible particles moving in the void is attributed jointly to Democritus and which other philosopher, considered its founder?",
+    "reponse": "Leucippus",
+    "choix": [
+      "Leucippus",
+      "Epicurus",
+      "Anaxagoras",
+      "Diagoras of Melos"
+    ],
+    "notesParChoix": {
+      "Epicurus": "Born around 341 BC, he took up Democritus's atomist physics a century later, without having founded it.",
+      "Anaxagoras": "A contemporary of the first atomists, he explains the world by Nous, the ordering Intelligence, not by atoms.",
+      "Diagoras of Melos": "A poet and sophist nicknamed “the Atheist,” presented as a disciple of Democritus, not as the founder of atomism."
+    },
+    "explication": "Leucippus, about whom very little else is known, is traditionally presented as the founder of atomism, a doctrine later developed and systematized by his disciple Democritus of Abdera.\n\nSource: https://fr.wikipedia.org/wiki/Leucippe",
+    "astuce": null
+  },
+  {
+    "id": "47cdbc3a-7e8c-4ee9-946c-ab03379e616c",
+    "statut": "traduite",
+    "enonce": "The Enchiridion of Epictetus opens with a fundamental distinction between what is up to us (our judgments, our desires) and what is not (the body, reputation, external events). Under what name does modern Stoicism often refer to this principle?",
+    "reponse": "The dichotomy of control",
+    "choix": [
+      "The dichotomy of control",
+      "Universal determinism",
+      "Assent (synkatathesis)",
+      "The theory of the passions"
+    ],
+    "notesParChoix": {
+      "Universal determinism": "The Stoics believe in a rational fate that links everything together, but that's not the name of this distinction.",
+      "Assent (synkatathesis)": "The act by which one accepts or rejects an impression: it belongs to what is up to us, without naming the distinction.",
+      "The theory of the passions": "Epictetus deals with the passions in the discipline of desire; that's not the name of this distinction."
+    },
+    "explication": "The expression “dichotomy of control” is modern English; Epictetus himself simply contrasts what is “in our power” with the rest. The philosopher William Irvine proposes making it a “trichotomy,” adding what is only partly up to us, such as the outcome of a tennis match.\n\nSource: https://iep.utm.edu/stoicism/",
+    "astuce": "DIchotomy, from Greek díkha, “in two”: all splits in two, what is in one's power and the rest."
+  },
+  {
+    "id": "9222911b-cc77-44a1-a6c7-ac0a1ba72052",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : jeu sur le français « bord » (du lit), traduit avec sa glose faute de mieux.",
+    "enonce": "Diderot's D'Alembert's Dream stages the nighttime delirium of the mathematician d'Alembert, observed and discussed by two other characters who debate materialism at his bedside. Who are they?",
+    "reponse": "Julie de Lespinasse and Doctor Bordeu",
+    "choix": [
+      "Julie de Lespinasse and Doctor Bordeu",
+      "Sophie Volland and Baron d'Holbach",
+      "Madame du Châtelet and Maupertuis",
+      "Madame d'Épinay and Grimm"
+    ],
+    "notesParChoix": null,
+    "explication": "In this philosophical dialogue published posthumously, Diderot portrays Julie de Lespinasse, who watches over the ailing d'Alembert and reports his delirious words to Doctor Théophile de Bordeu, a vitalist physician and friend of the author, in order to set out a monist conception of sentient matter.\n\nSource: https://fr.wikipedia.org/wiki/Le_Rêve_de_D'Alembert",
+    "astuce": "BORD is French for “edge”: at the edge of d'Alembert's bed sit BORDeu and Julie de Lespinasse."
+  },
+  {
+    "id": "e47192f6-f3d0-4af8-a2ef-94edc332e19a",
+    "statut": "traduite",
+    "enonce": "Voltaire's Treatise on Tolerance (1763) was written after a notorious miscarriage of justice in which a Protestant from Toulouse, accused of killing his son to stop him from converting to Catholicism, was broken on the wheel before being exonerated. What is this case called?",
+    "reponse": "The Calas affair",
+    "choix": [
+      "The Calas affair",
+      "The Fualdès affair",
+      "The La Barre affair",
+      "The Sirven affair"
+    ],
+    "notesParChoix": null,
+    "explication": "Jean Calas was executed in Toulouse in 1762 on unfounded charges; Voltaire campaigned for his rehabilitation, obtained in 1765, and published the Treatise on Tolerance in the meantime.\n\nSource: https://fr.wikipedia.org/wiki/Affaire_Calas",
+    "astuce": "Jean CALas, the CALvinist of Toulouse."
+  },
+  {
+    "id": "1d89e075-dd64-495e-81d1-7cedcbc9b7a4",
+    "statut": "traduite",
+    "enonce": "The tenth and final book of Plato's Republic ends with an eschatological myth recounting a soldier's journey into the afterlife and the judgment of souls. What is this soldier's name?",
+    "reponse": "Er",
+    "choix": [
+      "Er",
+      "Gyges",
+      "Alcibiades",
+      "Critias"
+    ],
+    "notesParChoix": null,
+    "explication": "The Myth of Er the Pamphylian closes the Republic: this warrior, killed in battle, comes back to life twelve days later to tell what he saw of the fate of souls after death and of the choice of their next life. The Ring of Gyges, for its part, appears in Book II.\n\nSource: https://fr.wikipedia.org/wiki/Mythe_d'Er",
+    "astuce": "ER, like knight-ERRant: he wanders the afterlife, then comes back to life to tell of it."
+  },
+  {
+    "id": "e33a015a-2f45-41ae-8b5b-bde7883387ef",
+    "statut": "traduite",
+    "enonce": "The Córdoba philosopher and physician Averroes (Ibn Rushd), the great commentator on Aristotle, defended the thesis that the material intellect is single and shared by all humans. What is this doctrine, fiercely opposed by Thomas Aquinas, called?",
+    "reponse": "Monopsychism",
+    "choix": [
+      "Monopsychism",
+      "Occasionalism",
+      "Illuminationism",
+      "Traducianism"
+    ],
+    "notesParChoix": {
+      "Occasionalism": "The doctrine, defended notably by Malebranche, that God is the only true cause, natural causes being mere occasions.",
+      "Illuminationism": "The philosophy of illumination of the Persian thinker Suhrawardi, in which light structures all of reality.",
+      "Traducianism": "The Christian doctrine that the soul is passed down from parents to child, along with the body."
+    },
+    "explication": "For Averroes, a single, eternal intellect thinks in all human beings; Thomas Aquinas objects, in On the Unity of the Intellect (1270), that each person thinks for himself. The word, coined much later by Leibniz, is debated by specialists.\n\nSource: https://fr.wikipedia.org/wiki/Monopsychisme",
+    "astuce": "MONOpsychism: MONO, “single” in Greek — one intellect for all of humanity."
+  },
+  {
+    "id": "c132bcba-e2c2-4b16-8e46-b79613c5b525",
+    "statut": "traduite",
+    "enonce": "The Persian philosopher Avicenna (Ibn Sina) imagines a human being created all at once, fully grown, eyes veiled and limbs spread apart so as to feel nothing of his own body, to show that self-awareness does not depend on the senses. What is this thought experiment commonly called?",
+    "reponse": "The flying man argument",
+    "choix": [
+      "The flying man argument",
+      "The evil demon",
+      "The allegory of the cave",
+      "The blind watchmaker"
+    ],
+    "notesParChoix": null,
+    "explication": "The imagined being floats in the air touching nothing, hence the name. Avicenna sets it out notably in his Book of the Soul to establish that the soul is an immaterial substance distinct from the body, prefiguring the Cartesian cogito by several centuries.\n\nSource: https://en.wikipedia.org/wiki/Floating_man",
+    "astuce": "AVIcenna, as in AVIation: his man is FLYING."
+  },
+  {
+    "id": "20172d95-a850-496b-8fc0-0573d5767f67",
+    "statut": "traduite",
+    "enonce": "Stoicism owes its name to the porch decorated with paintings (the Stoa Poikile) in Athens where its founder taught. Who is this founder, a native of Cyprus?",
+    "reponse": "Zeno of Citium",
+    "choix": [
+      "Zeno of Citium",
+      "Chrysippus of Soli",
+      "Cleanthes of Assos",
+      "Panaetius of Rhodes"
+    ],
+    "notesParChoix": null,
+    "explication": "Zeno of Citium founded the Stoic school around 301 BC and taught under the Painted Porch (Stoa Poikile) of the Athenian Agora, which gave Stoicism its name. His followers were first called “Zenonians,” before becoming “those of the Porch.”\n\nSource: https://fr.wikipedia.org/wiki/Zénon_de_Kition",
+    "astuce": null
+  },
+  {
+    "id": "05c2ea15-aec3-4f4c-80ff-f5c1224762e1",
+    "statut": "traduite",
+    "enonce": "The Epicureans summed up their ethics of happiness in four therapeutic maxims about the gods, death, pleasure and pain. What is this formula, nicknamed the “fourfold remedy,” called?",
+    "reponse": "The tetrapharmakon",
+    "choix": [
+      "The tetrapharmakon",
+      "The telos",
+      "Ataraxia",
+      "The Epicurean canon"
+    ],
+    "notesParChoix": null,
+    "explication": "The tetrapharmakon (“fourfold remedy”) sums up Epicurus's doctrine: the gods are not to be feared, death is nothing to us, the good is easy to obtain, evil is easy to endure.\n\nSource: https://fr.wikipedia.org/wiki/Épicure",
+    "astuce": "TETRA, four; PHARMAKON, which gave “pharmacy”: Epicurus's little medicine cabinet."
+  },
+  {
+    "id": "7eb42171-fa7e-41c5-b12c-be35602af82f",
+    "statut": "traduite",
+    "enonce": "To explain change, Aristotle distinguishes what a thing actually is from what it is capable of becoming. What does he call these two states?",
+    "reponse": "Actuality and potentiality",
+    "choix": [
+      "Actuality and potentiality",
+      "Essence and existence",
+      "Substance and accident",
+      "Form and matter"
+    ],
+    "notesParChoix": {
+      "Essence and existence": "A pair from medieval scholasticism (Thomas Aquinas): what a thing is and the fact that it is, not what it can become.",
+      "Substance and accident": "Aristotle's distinction between what a thing is and what belongs to it without necessity and can change without destroying it: not its two states.",
+      "Form and matter": "Another of Aristotle's pairs, tied to the first — matter is on the side of potentiality, form on the side of actuality —, but it refers to a thing's components, not its two states."
+    },
+    "explication": "The distinction between actuality (energeia/entelecheia) and potentiality (dynamis) lets Aristotle think of motion as a being's passage from potentiality to actuality, for example from seed to tree.\n\nSource: https://fr.wikipedia.org/wiki/Puissance_et_acte",
+    "astuce": "POTENTIALITY, dynamis in Greek, gave DYNAMITE: energy waiting to become ACTUAL."
+  },
+  {
+    "id": "b47a7b96-ee75-4272-bec9-63c997279bad",
+    "statut": "traduite",
+    "enonce": "To justify that “it is better to be a human being dissatisfied than a pig satisfied,” John Stuart Mill introduces a distinction absent from Bentham's utilitarianism: which one?",
+    "reponse": "A qualitative hierarchy of higher and lower pleasures",
+    "choix": [
+      "A qualitative hierarchy of higher and lower pleasures",
+      "An opposition between individual and collective pleasure",
+      "A distinction between immediate and delayed pleasure",
+      "A separation between licit and illicit pleasures"
+    ],
+    "notesParChoix": null,
+    "explication": "Unlike Bentham, who measured pleasures only by quantity, Mill argues that some pleasures, those that engage the higher faculties of human beings, are qualitatively superior — a judgment that only “competent judges” who have known both kinds can settle.\n\nSource: https://fr.wikipedia.org/wiki/Utilitarisme",
+    "astuce": null
+  },
+  {
+    "id": "5ab1423d-6774-42b6-9d8b-bfa8a848a2ff",
+    "statut": "traduite",
+    "enonce": "Presenting a situation as having only two possible outcomes when other options exist is a fallacy called:",
+    "reponse": "False dilemma",
+    "choix": [
+      "False dilemma",
+      "Slippery slope",
+      "Hasty generalization",
+      "Begging the question"
+    ],
+    "notesParChoix": {
+      "Slippery slope": "Claims that a first step will lead, step by step, to an inevitable catastrophe.",
+      "Hasty generalization": "Draws a general rule from an isolated case or too small a sample.",
+      "Begging the question": "Assumes in its premises what was to be proved: reasoning that goes in circles."
+    },
+    "explication": "“Either you're with us, or you're against us” is a classic false dilemma: it ignores any middle or neutral position.\n\nSource: https://fr.wikipedia.org/wiki/Faux_dilemme",
+    "astuce": "False DIlemma: “di-” means two — only two doors, when others exist."
+  },
+  {
+    "id": "d7dea099-a3b4-4e53-8a34-36ce7d209a06",
+    "statut": "traduite",
+    "enonce": "What criterion does Karl Popper propose in 1934 to distinguish scientific statements from non-scientific ones, replacing the search for positive confirmation with the test of possible refutation by experience?",
+    "reponse": "Falsifiability",
+    "choix": [
+      "Falsifiability",
+      "Empirical verifiability",
+      "Axiomatic consistency",
+      "Statistical reproducibility"
+    ],
+    "notesParChoix": null,
+    "explication": "Popper was targeting the Vienna Circle's verificationism: no finite number of observations can verify a universal statement, whereas a single one can contradict it. In French, he actually preferred “réfutabilité” (refutability): there, “falsifier” means to counterfeit.\n\nSource: https://fr.wikipedia.org/wiki/Réfutabilité",
+    "astuce": "A single black swan is enough to refute “all swans are white”: that's falsifiability."
+  },
+  {
+    "id": "ccb32151-7c68-4528-83d4-a854497ad18c",
+    "statut": "traduite",
+    "enonce": "What device, imagined by Jeremy Bentham as an ideal prison, lets a minimum of guards watch a maximum of inmates from a central tower?",
+    "reponse": "The panopticon",
+    "choix": [
+      "The panopticon",
+      "The phalanstery",
+      "The cave",
+      "The Radiant City"
+    ],
+    "notesParChoix": null,
+    "explication": "Bentham conceived the panopticon, a circular building allowing constant surveillance from a central tower, as a utilitarian application to prison architecture; never built in his lifetime, it became in the 20th century the symbol of the surveillance society.\n\nSource: https://fr.wikipedia.org/wiki/Panoptique",
+    "astuce": "PANopticon, from Greek panóptês, “all-seeing”: from the tower, the guard sees EVERYTHING."
+  },
+  {
+    "id": "41342479-eed8-4b6a-ae4e-e219f040f2aa",
+    "statut": "traduite",
+    "enonce": "Which 14th-century Franciscan, a leading figure of nominalism, gave his name to the “razor,” a principle of method holding that explanatory entities should not be multiplied beyond necessity?",
+    "reponse": "William of Ockham",
+    "choix": [
+      "William of Ockham",
+      "Duns Scotus",
+      "Roger Bacon",
+      "Jean Buridan"
+    ],
+    "notesParChoix": {
+      "Duns Scotus": "A Franciscan too, but Scottish and dead by 1308: the “Subtle Doctor” deeply influenced Ockham without giving his name to the razor.",
+      "Roger Bacon": "English Franciscan of the 13th century (c. 1220–c. 1292), the “Wonderful Doctor,” held to be one of the inventors of the scientific method; the razor isn't his.",
+      "Jean Buridan": "A 14th-century nominalist, but French and a secular cleric, not a Franciscan; his name remains attached to the paradox of “Buridan's ass.”"
+    },
+    "explication": "William of Ockham, named after a village in Surrey, England, defended a rigorous nominalism and a principle of explanatory parsimony (“pluralitas non est ponenda sine necessitate”), later popularized as Ockham's razor, although the usual Latin formula is not found as such in his writings.\n\nSource: https://fr.wikipedia.org/wiki/Rasoir_d'Ockham",
+    "astuce": null
+  },
+  {
+    "id": "157e8ba7-1ba5-4c1c-8bed-e96a411292d1",
+    "statut": "traduite",
+    "enonce": "What ideal, proclaimed by the character Zarathustra as “the meaning of the earth,” refers in Nietzsche to the individual able to create his own values beyond herd morality?",
+    "reponse": "The Übermensch",
+    "choix": [
+      "The Übermensch",
+      "The last man",
+      "The free spirit",
+      "The Stoic sage"
+    ],
+    "notesParChoix": {
+      "The last man": "His opposite: the man who desires nothing but comfort and security, whom Zarathustra shows the crowd after failing to teach it the Übermensch.",
+      "The free spirit": "Another of Nietzsche's figures — Human, All Too Human (1878) is “a book for free spirits” —, but not the one Zarathustra proclaims as the meaning of the earth.",
+      "The Stoic sage": "The ideal of the school founded by Zeno of Citium: living in accordance with nature and accepting one's fate, not creating one's own values."
+    },
+    "explication": "In German, Übermensch (often rendered “overman” or “superman”). Zarathustra proclaims him from the Prologue (§ 3): “Behold, I teach you the overman. The overman is the meaning of the earth.” Man must surpass himself here below, expecting nothing from a beyond.\n\nSource: https://fr.wikipedia.org/wiki/Surhomme",
+    "astuce": null
+  },
+  {
+    "id": "2883a4bb-5767-42e2-af72-6e3e62ae97a8",
+    "statut": "traduite",
+    "enonce": "Which early 20th-century linguist, often considered the father of modern linguistics, distinguished the “signifier” from the “signified”?",
+    "reponse": "Ferdinand de Saussure",
+    "choix": [
+      "Ferdinand de Saussure",
+      "Noam Chomsky",
+      "Roland Barthes",
+      "Émile Benveniste"
+    ],
+    "notesParChoix": null,
+    "explication": "The Genevan Saussure did not write his Course in General Linguistics himself: published in 1916, after his death, from students' notes, the work is seen as the founding act of modern linguistics and laid the foundations of semiology. For Saussure, signifier (the sound form “tree”) and signified (the idea of a tree) are the two sides of the same sheet of paper: inseparable.\n\nSource: https://fr.wikipedia.org/wiki/Ferdinand_de_Saussure",
+    "astuce": "SAUSSURE, SIGNIFIER, SIGNIFIED: three S's for the father of modern linguistics."
+  },
+  {
+    "id": "94977145-030f-4060-893b-74cf310f2cd5",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : la note sur Josiah Royce lui fait nommer sa doctrine « idéalisme objectif », alors qu'on le range d'ordinaire dans l'« idéalisme absolu » ; « idéalisme objectif » est plutôt le mot de Peirce lui-même.",
+    "enonce": "Which American logician and scientist, considered the founder of pragmatism, set out in articles of 1878–1879 the “pragmatic maxim,” whereby clarifying a concept amounts to listing its conceivable practical effects?",
+    "reponse": "Charles Sanders Peirce",
+    "choix": [
+      "Charles Sanders Peirce",
+      "William James",
+      "John Dewey",
+      "Josiah Royce"
+    ],
+    "notesParChoix": {
+      "William James": "He popularized pragmatism from 1898 on, himself crediting Peirce with the origin of the term.",
+      "John Dewey": "A pragmatist of the next generation, who studied logic under Peirce at Johns Hopkins University.",
+      "Josiah Royce": "An American idealist philosopher, who called his own doctrine “objective idealism.”"
+    },
+    "explication": "Peirce stated his maxim in 1878 in “How to Make Our Ideas Clear”; William James, who popularized pragmatism in 1898, credited him with its origin. In 1905, Peirce renamed his doctrine “pragmaticism,” to set himself apart from James and the other pragmatists.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Sanders_Peirce",
+    "astuce": null
+  },
+  {
+    "id": "736a8a15-e6f6-41c7-a7f3-16b5f10c011c",
+    "statut": "a-adapter",
+    "raison": "Le concept repose sur un jeu d'écriture français (différence/différer, la différence ne s'entendant pas), et l'astuce sur le verbe « ajourner » : à reprendre pour un public anglophone.",
+    "enonce": "What neologism of Jacques Derrida, the title of a lecture he gave in 1968 before the Société française de philosophie, refers to the process by which meaning is never fully present but always deferred, produced by a play of differences?",
+    "reponse": "Différance",
+    "choix": [
+      "Différance",
+      "The originary trace",
+      "General writing",
+      "The supplement of origin"
+    ],
+    "notesParChoix": {
+      "The originary trace": "A related notion from Of Grammatology (1967), also called the arche-trace — an expression, not a coined word.",
+      "General writing": "Derrida speaks rather of arche-writing: writing in the broad sense, which encompasses speech itself.",
+      "The supplement of origin": "Title of the last chapter of Speech and Phenomena (1967): an expression, not a neologism."
+    },
+    "explication": "Derrida spells “différence” with an a to add the sense of différer, to defer, put off until later; the difference can't be heard, it only shows in writing. The word appears in his work before 1968; the lecture, given on January 27, was reprinted in 1972 in Margins of Philosophy.\n\nSource: https://fr.wikipedia.org/wiki/Jacques_Derrida",
+    "astuce": "DifférAnce, with an A as in “Adjourn”: meaning is always put off until later."
+  },
+  {
+    "id": "43d8512b-bcb0-4430-a7db-59822f69df0d",
+    "statut": "traduite",
+    "enonce": "Which paradox, discovered around 1901, asks whether “the set of all sets that are not members of themselves” is a member of itself, leading to a contradiction either way?",
+    "reponse": "Russell's paradox",
+    "choix": [
+      "Russell's paradox",
+      "The liar paradox",
+      "The Burali-Forti paradox",
+      "Zeno's paradox"
+    ],
+    "notesParChoix": {
+      "The liar paradox": "A sentence that calls itself false can be neither true nor false: self-reference too, but about the truth of a statement, not about sets.",
+      "The Burali-Forti paradox": "Published in 1897, it shows that the set of all ordinal numbers cannot exist, since one could define an ordinal greater than all of them: another antinomy of sets, but not the one about sets that aren't members of themselves.",
+      "Zeno's paradox": "Arguments by Zeno of Elea, in the 5th century BC, against the possibility of motion — Achilles would never catch the tortoise —, unrelated to sets."
+    },
+    "explication": "Russell's paradox, discovered around 1901 and published in 1903, shows that a set defined as “the set of all sets that are not members of themselves” leads to a logical contradiction whatever the answer. Russell would develop type theory to try to resolve it.\n\nSource: https://fr.wikipedia.org/wiki/Paradoxe_de_Russell",
+    "astuce": "Does the barber who shaves all who don't shave themselves shave himself? Russell's paradox."
+  },
+  {
+    "id": "a52adb42-8e9c-42fd-8387-26c01a649a31",
+    "statut": "traduite",
+    "enonce": "Which Marxist thinker coined the notion of the “organic intellectual,” who emerges from a social class and develops its worldview?",
+    "reponse": "Antonio Gramsci",
+    "choix": [
+      "Antonio Gramsci",
+      "Louis Althusser",
+      "Karl Marx",
+      "Georg Lukács"
+    ],
+    "notesParChoix": {
+      "Louis Althusser": "French Marxist philosopher, author of “Ideology and Ideological State Apparatuses.”",
+      "Karl Marx": "Founder of Marxism, died in 1883: the notion of the organic intellectual comes from one of his heirs.",
+      "Georg Lukács": "Hungarian Marxist philosopher, author of History and Class Consciousness (1923)."
+    },
+    "explication": "Imprisoned by Mussolini's regime from 1926, Antonio Gramsci developed this notion in the notebooks he wrote in detention; he died in April 1937 in a Rome clinic, his sentence having just expired.\n\nSource: https://fr.wikipedia.org/wiki/Antonio_Gramsci",
+    "astuce": null
+  },
+  {
+    "id": "857575c1-4c5f-48df-8e19-4d1aa9504a24",
+    "statut": "traduite",
+    "enonce": "Which philosopher developed the concept of “ideological state apparatuses” (school, religion, family…) to explain the reproduction of power?",
+    "reponse": "Louis Althusser",
+    "choix": [
+      "Louis Althusser",
+      "Antonio Gramsci",
+      "Michel Foucault",
+      "Pierre Bourdieu"
+    ],
+    "notesParChoix": {
+      "Antonio Gramsci": "Italian Marxist, theorist of cultural hegemony, which he describes through an “apparatus of hegemony.”",
+      "Michel Foucault": "Analyzes disciplinary power, notably in Discipline and Punish (1975), without this Marxist concept.",
+      "Pierre Bourdieu": "Sociologist of reproduction through schooling (Reproduction, with Jean-Claude Passeron, 1970), not of ideological state apparatuses."
+    },
+    "explication": "In an article published in 1970 in the journal La Pensée, he distinguishes them from the repressive state apparatus: police, courts, army, prison.\n\nSource: https://fr.wikipedia.org/wiki/Appareil_id%C3%A9ologique_d%27%C3%89tat",
+    "astuce": null
+  },
+  {
+    "id": "c64a8896-ff70-4d50-9e41-bdfbd2acf32b",
+    "statut": "traduite",
+    "enonce": "Which German philosopher took over the Institute for Social Research in Frankfurt in 1930, before defining “critical theory” in 1937?",
+    "reponse": "Max Horkheimer",
+    "choix": [
+      "Max Horkheimer",
+      "Herbert Marcuse",
+      "Jürgen Habermas",
+      "Walter Benjamin"
+    ],
+    "notesParChoix": null,
+    "explication": "After the Nazis shut it down in 1933, he kept the Institute alive in exile — in Geneva, then in New York, alongside Columbia University — and reopened it in Frankfurt in 1951. His 1937 essay is titled “Traditional and Critical Theory.”\n\nSource: https://fr.wikipedia.org/wiki/Max_Horkheimer",
+    "astuce": null
+  },
+  {
+    "id": "d74751f7-a53c-4716-a55c-1a3e1b9710fd",
+    "statut": "traduite",
+    "enonce": "Which German philosopher theorized historical materialism and wrote Capital?",
+    "reponse": "Karl Marx",
+    "choix": [
+      "Karl Marx",
+      "Georg Wilhelm Friedrich Hegel",
+      "Ludwig Feuerbach",
+      "Max Stirner"
+    ],
+    "notesParChoix": null,
+    "explication": "Exiled in London from 1849, Marx lived there until his death; the first volume of Capital came out in 1867, in a print run of 1,000 copies that took five years to sell out.\n\nSource: https://fr.wikipedia.org/wiki/Karl_Marx",
+    "astuce": null
+  },
+  {
+    "id": "af092e43-5881-4bb0-8f62-8bcdb7247964",
+    "statut": "traduite",
+    "enonce": "Which German philosopher was the first, from 1799 on, to use the term “Naturphilosophie” systematically, for a nature conceived both as product (natura naturata) and as production (natura naturans)?",
+    "reponse": "Friedrich Schelling",
+    "choix": [
+      "Friedrich Schelling",
+      "Johann Gottlieb Fichte",
+      "Georg Wilhelm Friedrich Hegel",
+      "Arthur Schopenhauer"
+    ],
+    "notesParChoix": null,
+    "explication": "As early as his Ideas for a Philosophy of Nature (1797), then in the First Outline of a System of the Philosophy of Nature (1799), Schelling explains nature's finite products by its infinite productivity.\n\nSource: https://fr.wikipedia.org/wiki/Naturphilosophie",
+    "astuce": null
+  },
+  {
+    "id": "e7a750e7-a7cb-48fe-9397-b1f1569d877d",
+    "statut": "traduite",
+    "enonce": "Which American philosopher developed “instrumentalism” at the University of Chicago, conceiving of thought as a problem-solving tool, and saw the school as a place to learn democracy?",
+    "reponse": "John Dewey",
+    "choix": [
+      "John Dewey",
+      "Charles Sanders Peirce",
+      "George Herbert Mead",
+      "William James"
+    ],
+    "notesParChoix": null,
+    "explication": "In Chicago, Dewey founded a laboratory school within the university in 1896: at first it had only sixteen children and two teachers. He later moved to Columbia University, in New York.\n\nSource: https://fr.wikipedia.org/wiki/John_Dewey",
+    "astuce": null
+  },
+  {
+    "id": "0688f1cd-f14a-430c-a474-b4a0d8015a2f",
+    "statut": "traduite",
+    "enonce": "Which Cynic philosopher lived in a barrel (actually an earthenware jar, a pithos) and, it is said, roamed the streets of Athens in broad daylight with a lantern, saying “I am looking for a man”?",
+    "reponse": "Diogenes of Sinope",
+    "choix": [
+      "Diogenes of Sinope",
+      "Crates of Thebes",
+      "Antisthenes",
+      "Bion of Borysthenes"
+    ],
+    "notesParChoix": null,
+    "explication": "Diogenes of Sinope, nicknamed “the Dog” (kuôn, the root of “cynic”), the emblematic figure of Cynicism, advocated self-sufficiency (autarkeia) and the rejection of social conventions; the anecdotes of the pithos and the lantern, reported by Diogenes Laërtius, illustrate his philosophical provocation.\n\nSource: https://fr.wikipedia.org/wiki/Diogène_de_Sinope",
+    "astuce": null
+  },
+  {
+    "id": "b651cd49-61ad-425b-90c0-9e98dbf68de4",
+    "statut": "traduite",
+    "enonce": "Which Dominican philosopher of the Renaissance, burned for heresy in Rome in 1600, held that the universe is infinite and filled with a plurality of inhabited worlds, each star being a sun like ours?",
+    "reponse": "Giordano Bruno",
+    "choix": [
+      "Giordano Bruno",
+      "Tommaso Campanella",
+      "Bernardino Telesio",
+      "Nicolaus Copernicus"
+    ],
+    "notesParChoix": {
+      "Tommaso Campanella": "A Dominican friar too, author of The City of the Sun; often imprisoned for his ideas, he died in Paris in 1639, not at the stake.",
+      "Bernardino Telesio": "A natural philosopher, born and died in Cosenza (1509–1588): neither a Dominican nor sentenced to the stake.",
+      "Nicolaus Copernicus": "An astronomer who died in 1543, whose heliocentrism Bruno radicalized: Copernicus kept the sphere of fixed stars, which Bruno abolished."
+    },
+    "explication": "Giordano Bruno defended, notably in On the Infinite Universe and Worlds (1584), an infinitist cosmology that radicalized Copernican heliocentrism; he was condemned by the Inquisition and burned alive in the Campo de' Fiori in 1600.\n\nSource: https://fr.wikipedia.org/wiki/Giordano_Bruno",
+    "astuce": "Swap two letters in BRUNo and get BURN: his fate in the Campo de' Fiori."
+  },
+  {
+    "id": "a35d2ce2-31ba-4803-925b-655bbefdb6fb",
+    "statut": "traduite",
+    "enonce": "Which 19th-century philosopher is considered the founder of positivism and launched the word “sociology”?",
+    "reponse": "Auguste Comte",
+    "choix": [
+      "Auguste Comte",
+      "Émile Durkheim",
+      "Herbert Spencer",
+      "Henri de Saint-Simon"
+    ],
+    "notesParChoix": {
+      "Émile Durkheim": "Born in 1858, he is one of the founders of modern sociology, but the word had been in circulation since Comte.",
+      "Herbert Spencer": "British philosopher and sociologist, associated with applying Darwin's ideas to sociology.",
+      "Henri de Saint-Simon": "Comte was his secretary from 1817 to 1824, before building his own system, positivism."
+    },
+    "explication": "Comte believed that humanity progressed through three successive stages of thought — theological, metaphysical, then positive (scientific) — with sociology meant to become the supreme science, crowning all the others. He launched the word in 1839 in his Course of Positive Philosophy; Sieyès had already written it around 1780, in a manuscript.\n\nSource: https://fr.wikipedia.org/wiki/Auguste_Comte",
+    "astuce": null
+  },
+  {
+    "id": "9fe56a96-ff86-4d88-a604-3473c8aa8b8f",
+    "statut": "traduite",
+    "enonce": "Which empiricist philosopher summed up his immaterialist thesis in the Latin formula “esse est percipi” (“to be is to be perceived”), denying the existence of matter independent of perception?",
+    "reponse": "George Berkeley",
+    "choix": [
+      "George Berkeley",
+      "John Locke",
+      "David Hume",
+      "Thomas Reid"
+    ],
+    "notesParChoix": {
+      "John Locke": "English empiricist: his Essay Concerning Human Understanding still grants matter primary qualities (extension, number), a distinction Berkeley rejects.",
+      "David Hume": "Scottish empiricist who came after Berkeley, known for his radical skepticism.",
+      "Thomas Reid": "British philosopher, a contemporary of Hume, founder of the Scottish school of common sense."
+    },
+    "explication": "In A Treatise Concerning the Principles of Human Knowledge (1710), this Irish philosopher, later Anglican Bishop of Cloyne, argues that sensible objects exist only insofar as they are perceived by a mind, summing up his position in the formula esse est percipi.\n\nSource: https://fr.wikipedia.org/wiki/George_Berkeley",
+    "astuce": null
+  }
+]

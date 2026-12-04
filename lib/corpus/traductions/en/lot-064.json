@@ -1,0 +1,890 @@
+[
+  {
+    "id": "e43d87c4-a460-4fdd-b0da-36360fbafc5d",
+    "statut": "traduite",
+    "enonce": "Coauthor with Milton Friedman of A Monetary History of the United States, 1867–1960 (1963), which American economist helped show that the one-third contraction of the money supply, left unchecked by the Federal Reserve, had worsened the Great Depression?",
+    "reponse": "Anna Schwartz",
+    "choix": [
+      "Anna Schwartz",
+      "Alice Rivlin",
+      "Rose Friedman",
+      "Phyllis Deane"
+    ],
+    "notesParChoix": {
+      "Alice Rivlin": "Also an American economist, but unconnected to this book.",
+      "Rose Friedman": "She coauthored other books with Milton Friedman, her husband, but not this one.",
+      "Phyllis Deane": "A British economic historian, not an American."
+    },
+    "explication": "The chapter on the 1929–1933 crisis, “The Great Contraction,” was republished separately in 1965. In 2002, Ben Bernanke, then a governor of the Federal Reserve, publicly conceded the point: “You're right, we did it. We're very sorry.”\n\nSource: https://en.wikipedia.org/wiki/A_Monetary_History_of_the_United_States",
+    "astuce": "SCHWARTZ sounds like schwarz, German for “black”: the coauthor on the black years of 1929–1933."
+  },
+  {
+    "id": "36aed325-7024-4215-9eca-38e0c52abf2e",
+    "statut": "traduite",
+    "enonce": "How many times was the Austrian economist Eugen von Böhm-Bawerk, theorist of capital and interest, Austria's finance minister between 1895 and 1904?",
+    "reponse": "Three times",
+    "choix": [
+      "Three times",
+      "Once",
+      "Twice",
+      "Four times"
+    ],
+    "notesParChoix": {
+      "Once": "His 1900–1904 term is the longest, but he had already been minister in 1895 and again in 1897–1898.",
+      "Twice": "There was one more: a brief stint in 1895, another in 1897–1898, then the long term from 1900 to 1904.",
+      "Four times": "One too many: after resigning in 1904, he never returned to government and taught at the University of Vienna until his death in 1914."
+    },
+    "explication": "Böhm-Bawerk was Austria's finance minister — for the Austrian half of Austria-Hungary, not for the whole Empire — in 1895, then in 1897–1898, and a third time from 1900 to 1904; an adviser to the ministry from 1889, he had prepared the reform of direct taxes there. His portrait later appeared on the Austrian 100-schilling note.\n\nSource: https://fr.wikipedia.org/wiki/Eugen_von_B%C3%B6hm-Bawerk",
+    "astuce": null
+  },
+  {
+    "id": "3d6df854-e064-4053-927a-fba096ee6e3f",
+    "statut": "traduite",
+    "enonce": "What is the name of the graph, developed by Branko Milanovic and Christoph Lakner, that shows income growth across each slice of the global distribution between 1988 and 2008?",
+    "reponse": "The elephant curve",
+    "choix": [
+      "The elephant curve",
+      "The J-curve",
+      "The smile curve",
+      "The U-curve"
+    ],
+    "notesParChoix": {
+      "The J-curve": "A drop followed by a stronger rebound: the best-known one shows the trade balance worsening, then recovering, after a currency depreciation.",
+      "The smile curve": "Devised by Stan Shih, founder of Acer: in a global production chain, value added sits at both ends (research, marketing), not in the middle (manufacturing, assembly).",
+      "The U-curve": "A U-curve goes down, then back up; Lakner and Milanovic's rises, plunges, then shoots up at the top, like an elephant's raised trunk."
+    },
+    "explication": "Its shape, evoking an elephant with its trunk raised, illustrates the relative stagnation of the middle classes in rich countries compared with the strong gains of the emerging middle classes and the global very rich. The elephant's head stands for Asia's middle classes; the trunk dips for those of rich countries, then rises again for the top 1%.\n\nSource: https://fr.wikipedia.org/wiki/Branko_Milanovi%C4%87",
+    "astuce": null
+  },
+  {
+    "id": "dffe3119-f9dc-475f-80c3-b7cd9ce5a7b9",
+    "statut": "traduite",
+    "enonce": "What is the tendency to overvalue a good simply because one owns it, illustrated in 1990 by a famous experiment in which mugs were handed out?",
+    "reponse": "The endowment effect",
+    "choix": [
+      "The endowment effect",
+      "The halo effect",
+      "Survivorship bias",
+      "The availability heuristic"
+    ],
+    "notesParChoix": {
+      "The halo effect": "It makes people judge a whole person by a single trait, with no link to ownership.",
+      "Survivorship bias": "It means looking only at those who succeeded, forgetting the failures that became invisible.",
+      "The availability heuristic": "It makes an event seem more likely when examples of it come easily to mind."
+    },
+    "explication": "The term was coined in 1980 by the economist Richard Thaler. In the 1990 experiment, those who had been given a mug at random valued it more than the others did, and far fewer than half of the mugs changed hands. It is also called divestiture aversion.\n\nSource: https://fr.wikipedia.org/wiki/Aversion_à_la_dépossession",
+    "astuce": "Being ENDOWED with something makes it seem worth more: that's the ENDOWMENT effect."
+  },
+  {
+    "id": "6449cba4-6461-473d-b7de-1861e3b8cce5",
+    "statut": "traduite",
+    "enonce": "What is the tendency, formalized notably by the economist David Laibson, to give disproportionate weight to immediate gains over future gains that are nonetheless larger?",
+    "reponse": "Hyperbolic discounting",
+    "choix": [
+      "Hyperbolic discounting",
+      "Ambiguity aversion",
+      "The halo effect",
+      "Bounded rationality"
+    ],
+    "notesParChoix": {
+      "Ambiguity aversion": "Preferring a bet with known odds to one with unknown odds (the Ellsberg paradox): nothing to do with time.",
+      "The halo effect": "A perception bias identified by Thorndike in 1920: a positive first impression colors the rest of the judgment.",
+      "Bounded rationality": "Herbert Simon's idea: lacking information and time, people choose a satisfactory solution rather than an optimal one — a general framework, not this specific bias."
+    },
+    "explication": "It is also called present bias. Unlike the exponential discounting of the standard model, it makes preferences time-inconsistent: many people prefer $1 today to $3 tomorrow, yet gladly wait one more day, a year from now, to get $3.\n\nSource: https://en.wikipedia.org/wiki/Hyperbolic_discounting",
+    "astuce": "Like HYPERBOLE, the present gets exaggerated and blown up: that's HYPERBOLIC discounting."
+  },
+  {
+    "id": "475eed8a-b832-4c6d-b808-77bea3c31161",
+    "statut": "traduite",
+    "enonce": "What is the unconventional monetary policy in which a central bank buys up financial securities on a massive scale, notably government bonds, to inject liquidity into the economy when its policy rates are already near zero?",
+    "reponse": "Quantitative easing",
+    "choix": [
+      "Quantitative easing",
+      "Yield curve control",
+      "Competitive devaluation",
+      "Inflation targeting"
+    ],
+    "notesParChoix": {
+      "Yield curve control": "Another unconventional policy, pursued by the Bank of Japan from 2016 to 2024: the central bank targets a long-term interest rate and buys only the bonds needed to reach it. It targets a price, not a quantity.",
+      "Competitive devaluation": "Deliberately lowering a currency's exchange rate to make exports more competitive: an exchange-rate weapon, not a securities-buying program.",
+      "Inflation targeting": "A framework in which the central bank announces a medium-term inflation goal, such as the ECB's 2%: a target, not a purchase program."
+    },
+    "explication": "First used by the Bank of Japan in 2001, then on a massive scale by the Federal Reserve and the ECB after the 2008 crisis, quantitative easing (QE) aims to support activity when interest-rate policy hits its limits.\n\nSource: https://www.ecb.europa.eu/ecb-and-you/explainers/show-me/html/app_infographic.fr.html",
+    "astuce": "QUANTITATIVE easing: with the price of money at zero, the lever left is its QUANTITY."
+  },
+  {
+    "id": "676f3941-9523-4d0d-9f2b-cb4d5c133328",
+    "statut": "traduite",
+    "enonce": "In behavioral economics, what is the bias of feeling the pain of a loss more intensely than the pleasure of an equivalent gain, at the heart of prospect theory (1979)?",
+    "reponse": "Loss aversion",
+    "choix": [
+      "Loss aversion",
+      "The endowment effect",
+      "Confirmation bias",
+      "Mental accounting"
+    ],
+    "notesParChoix": {
+      "The endowment effect": "The tendency to value a good more because one owns it: loss aversion helps explain it, but it is a different bias.",
+      "Confirmation bias": "The tendency to favor information that confirms what one already believes.",
+      "Mental accounting": "Richard Thaler's concept (1980s): the way people classify and evaluate their gains and expenses, as if in separate accounts."
+    },
+    "explication": "Identified by Daniel Kahneman and Amos Tversky, this bias makes a loss weigh roughly twice as much as a gain of the same amount: losing €1,000 would only be offset by the pleasure of winning €2,000.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_perspectives",
+    "astuce": null
+  },
+  {
+    "id": "3d4aba22-b88d-46fc-afc2-9b9a3ab24b41",
+    "statut": "traduite",
+    "enonce": "In his Principles of Political Economy (1848), which economist distinguished the laws of production, deemed as unchangeable as physical laws, from the laws of distribution, which he considered the product of human institutions and therefore changeable?",
+    "reponse": "John Stuart Mill",
+    "choix": [
+      "John Stuart Mill",
+      "Nassau William Senior",
+      "Jean-Baptiste Say",
+      "Alfred Marshall"
+    ],
+    "notesParChoix": {
+      "Nassau William Senior": "British economist (1790–1864), the first holder of a chair in economics at Oxford, in 1825; the 1848 work is not his.",
+      "Jean-Baptiste Say": "French economist who died in 1832: his Treatise on Political Economy (1803) set the classic production–distribution–consumption outline, but the 1848 work is not his.",
+      "Alfred Marshall": "Born in 1842, he was six years old in 1848. His Principles of Economics (1890), published in French as Principes d'économie politique, later became the dominant textbook in England."
+    },
+    "explication": "This distinction, central to John Stuart Mill's work, opened the way to reformist thinking: if production obeys natural constraints, the distribution of wealth depends on social and political choices that can be changed. The book dominated the teaching of political economy until the early 20th century.\n\nSource: https://fr.wikipedia.org/wiki/John_Stuart_Mill",
+    "astuce": "At the MILL, grinding obeys physics; sharing the flour is up to people: John Stuart Mill, 1848."
+  },
+  {
+    "id": "5c6c988b-e541-4aee-8fcf-5169568790b3",
+    "statut": "traduite",
+    "enonce": "In his Principles of Economics (1890), which economist compared utility (demand) and cost of production (supply) to the two blades of a pair of scissors, of which one cannot say which one cuts the paper?",
+    "reponse": "Alfred Marshall",
+    "choix": [
+      "Alfred Marshall",
+      "Léon Walras",
+      "William Stanley Jevons",
+      "Arthur Cecil Pigou"
+    ],
+    "notesParChoix": {
+      "Léon Walras": "French economist at the University of Lausanne, known for his general equilibrium theory, not the author of the Principles.",
+      "William Stanley Jevons": "British cofounder of the “marginal revolution,” centered on marginal utility; he died in 1882, eight years before the Principles.",
+      "Arthur Cecil Pigou": "Marshall's student, born in 1877, author of The Economics of Welfare (1920): too young for the 1890 Principles."
+    },
+    "explication": "Marshall writes that it would be as reasonable to ask whether the upper or the lower blade of the scissors cuts the paper as to ask whether utility or cost of production determines value: the two forces act together. His Principles thus bring marginal utility and production costs into a single analysis of supply and demand.\n\nSource: https://www.econlib.org/library/Marshall/marP.html?chapter_num=31",
+    "astuce": "MARshall starts like MARket: supply and demand, the two blades of his scissors."
+  },
+  {
+    "id": "3705c453-3786-4c42-8713-b89982c84914",
+    "statut": "traduite",
+    "enonce": "In his 1937 article “Mr. Keynes and the ‘Classics’; A Suggested Interpretation,” which economist proposed the IS-LM model, which became the standard tool for interpreting Keynes's General Theory for several decades?",
+    "reponse": "John Hicks",
+    "choix": [
+      "John Hicks",
+      "Paul Samuelson",
+      "James Tobin",
+      "Roy Harrod"
+    ],
+    "notesParChoix": {
+      "Paul Samuelson": "American economist, leading figure of the “neoclassical synthesis” and 1970 Nobel laureate; he did not write the 1937 article.",
+      "James Tobin": "American Keynesian economist, 1981 Nobel laureate, known for the “Tobin tax”; unconnected to the 1937 article.",
+      "Roy Harrod": "British economist and Keynes's biographer: he too presented a set of equations for the General Theory at Oxford in 1936, but the 1937 article and its diagram are Hicks's."
+    },
+    "explication": "Published in Econometrica in April 1937, Hicks's article sums up the central argument of Keynes's General Theory (1936) as the simultaneous equilibrium of two markets: goods (the IS curve) and money (the curve Hicks called LL, later LM). The dominant framework of macroeconomic analysis until the 1970s, despite Axel Leijonhufvud's critique in 1968, the model remains a staple of teaching.\n\nSource: https://fr.wikipedia.org/wiki/Modèle_IS/LM",
+    "astuce": "HICKS ends with an X sound: his IS-LM model is two curves crossing in an X."
+  },
+  {
+    "id": "e1ceb803-2ef5-4534-afed-523984f1aefe",
+    "statut": "traduite",
+    "enonce": "In his seminal article “Toward a Theory of Property Rights” (1967), which economist shows that property rights tend to emerge when the gains from defining them exceed the costs of setting them up, drawing notably on the example of the fur trade among Native Americans?",
+    "reponse": "Harold Demsetz",
+    "choix": [
+      "Harold Demsetz",
+      "Ronald Coase",
+      "Armen Alchian",
+      "Yoram Barzel"
+    ],
+    "notesParChoix": null,
+    "explication": "The article draws on the Montagnais of the Labrador Peninsula: the rise of the fur trade made it worthwhile to mark out family hunting territories. Demsetz is one of the pioneers of new institutional economics.\n\nSource: https://en.wikipedia.org/wiki/Harold_Demsetz",
+    "astuce": null
+  },
+  {
+    "id": "7b9a08de-2121-4fbc-af50-28047e04127b",
+    "statut": "traduite",
+    "enonce": "In his 1920 essay “Die Wirtschaftsrechnung im sozialistischen Gemeinwesen,” which Austrian economist argued that a socialist economy, lacking private ownership of the means of production and therefore market prices, would be unable to perform rational economic calculation?",
+    "reponse": "Ludwig von Mises",
+    "choix": [
+      "Ludwig von Mises",
+      "Friedrich Hayek",
+      "Carl Menger",
+      "Joseph Schumpeter"
+    ],
+    "notesParChoix": {
+      "Friedrich Hayek": "A member of Mises's seminar, he published the essay's English translation in 1935 in Collectivist Economic Planning, but did not write it.",
+      "Carl Menger": "Founder of the Austrian school (Principles of Economics, 1871), who died in 1921; he is not the essay's author.",
+      "Joseph Schumpeter": "An Austrian who became an American citizen, theorist of creative destruction; he attended the presentation of the essay in Vienna in 1920."
+    },
+    "explication": "This essay, a reply to the theses of the socialist Otto Neurath, argues that without a market and freely formed prices, central planning cannot allocate scarce resources rationally; it would set off the “socialist calculation debate,” which occupied economics for decades.\n\nSource: https://en.wikipedia.org/wiki/Economic_Calculation_in_the_Socialist_Commonwealth",
+    "astuce": null
+  },
+  {
+    "id": "6bc15e73-0d96-4278-ba57-1bcd13bdbea8",
+    "statut": "traduite",
+    "enonce": "In his 1942 report “Social Insurance and Allied Services,” the founding text of the British welfare state, which economist and social reformer identified the “five giants” (Want, Disease, Ignorance, Squalor, and Idleness) to be fought by a universal social security system?",
+    "reponse": "William Beveridge",
+    "choix": [
+      "William Beveridge",
+      "Richard Titmuss",
+      "Clement Attlee",
+      "Seebohm Rowntree"
+    ],
+    "notesParChoix": {
+      "Richard Titmuss": "Founder of the study of social policy at the London School of Economics; his landmark work dates from the 1950s.",
+      "Clement Attlee": "Labour prime minister from 1945 to 1951: his government implemented the report, which he did not write.",
+      "Seebohm Rowntree": "Researcher and reformer, known for his surveys of poverty in York (1899, 1935, 1951)."
+    },
+    "explication": "The Beveridge Report proposes unified social coverage “from the cradle to the grave,” funded by a universal weekly contribution; it directly inspired the creation of Britain's National Health Service in 1948 and influenced the building of France's social security system.\n\nSource: https://fr.wikipedia.org/wiki/William_Beveridge",
+    "astuce": null
+  },
+  {
+    "id": "99a2eec8-7099-4d39-9cb6-21f7656450b8",
+    "statut": "traduite",
+    "enonce": "In The Accumulation of Capital (1913), which Marxist figure explains imperialism by the impossibility, for a system made up only of capitalists and workers, of realizing surplus value over time without outside, non-capitalist markets?",
+    "reponse": "Rosa Luxemburg",
+    "choix": [
+      "Rosa Luxemburg",
+      "Rudolf Hilferding",
+      "Clara Zetkin",
+      "Alexandra Kollontai"
+    ],
+    "notesParChoix": {
+      "Rudolf Hilferding": "Author of Finance Capital (1910), another major Marxist analysis of imperialism, centered on finance.",
+      "Clara Zetkin": "German socialist behind International Women's Day.",
+      "Alexandra Kollontai": "Russian revolutionary, people's commissar in 1917, then Soviet ambassador to Sweden."
+    },
+    "explication": "Subtitled “A Contribution to an Economic Explanation of Imperialism,” the essay grew out of a difficulty: while preparing a popular introduction to political economy, Rosa Luxemburg could not clearly set out the limits of capitalist production, a problem she traces back to Volume II of Marx's Capital.\n\nSource: https://fr.wikipedia.org/wiki/L%27Accumulation_du_capital",
+    "astuce": null
+  },
+  {
+    "id": "28f273b9-45a7-4e38-973b-a03f6ebee4a0",
+    "statut": "traduite",
+    "enonce": "In The White Man's Burden (2006), which economist contrasts “planners,” who impose solutions from the top, with “searchers,” who proceed by trial and error on the ground, to explain the failures of development aid?",
+    "reponse": "William Easterly",
+    "choix": [
+      "William Easterly",
+      "Jeffrey Sachs",
+      "Dambisa Moyo",
+      "Paul Collier"
+    ],
+    "notesParChoix": null,
+    "explication": "A former World Bank economist, Easterly has become one of the most prominent critics of conventional international aid; in this book, he mainly takes aim at Jeffrey Sachs, author of The End of Poverty (2005). His title borrows that of Kipling's poem “The White Man's Burden.”\n\nSource: https://fr.wikipedia.org/wiki/William_Easterly",
+    "astuce": null
+  },
+  {
+    "id": "19c82dc1-1210-403c-aac1-fea7a1d56d83",
+    "statut": "traduite",
+    "enonce": "What was the nationality of the economist A. W. Phillips, who in 1958 described the inverse relationship between unemployment and the rate of change of nominal wages, since known as the Phillips curve?",
+    "reponse": "New Zealander",
+    "choix": [
+      "New Zealander",
+      "Australian",
+      "South African",
+      "Canadian"
+    ],
+    "notesParChoix": null,
+    "explication": "Born in 1914 on a New Zealand farm, by way of Australia, where he hunted crocodiles, and trained in electrical engineering before studying at the London School of Economics, Phillips published the founding article of the “Phillips curve” in the journal Economica in 1958; it later stood at the heart of the monetarist debates over the trade-off between inflation and unemployment.\n\nSource: https://fr.wikipedia.org/wiki/William_Phillips_(%C3%A9conomiste)",
+    "astuce": "His economy-simulating water machine has pride of place in the Reserve Bank of New Zealand Museum."
+  },
+  {
+    "id": "771562ec-581d-4568-a25b-9a02e063e5b6",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel dans une note : les propositions au Nobel restent secrètes cinquante ans, donc « proposé au prix d'économie en 2005 » est invérifiable.",
+    "enonce": "In 2006, Muhammad Yunus and the Grameen Bank, pioneers of microcredit in Bangladesh, received which award?",
+    "reponse": "The Nobel Peace Prize",
+    "choix": [
+      "The Nobel Peace Prize",
+      "The Nobel Prize in Economics",
+      "The John Bates Clark Medal",
+      "The Pulitzer Prize"
+    ],
+    "notesParChoix": {
+      "The Nobel Prize in Economics": "Yunus had been put forward for it in 2005, but it was the Peace Prize he received, together with the Grameen Bank.",
+      "The John Bates Clark Medal": "Awarded by the American Economic Association to an economist under forty; Yunus was 66.",
+      "The Pulitzer Prize": "An American prize for journalism, also for literature and music, awarded by Columbia University."
+    },
+    "explication": "Yunus and the Grameen Bank received the 2006 Nobel Peace Prize “for their efforts to create economic and social development from below,” not the Sveriges Riksbank Prize in Economic Sciences.\n\nSource: https://www.nobelprize.org/prizes/peace/2006/yunus/facts/",
+    "astuce": null
+  },
+  {
+    "id": "f495f66c-5541-4131-8074-ea55738ae67f",
+    "statut": "traduite",
+    "enonce": "In macroeconomics, what is the effect by which a general fall in prices raises the real value of the money held by households, who, feeling richer, consume more?",
+    "reponse": "The Pigou effect",
+    "choix": [
+      "The Pigou effect",
+      "The Keynes effect",
+      "The Veblen effect",
+      "The ratchet effect"
+    ],
+    "notesParChoix": {
+      "The Keynes effect": "It too works through a rise in real money balances, but acts through lower interest rates and investment, not household consumption.",
+      "The Veblen effect": "It says nothing about the real value of money held.",
+      "The ratchet effect": "It describes consumption that resists a fall in income, not the effect of falling prices."
+    },
+    "explication": "It is also called the “real balance effect.” For Arthur Cecil Pigou, this mechanism corrects a recession on its own: falling prices revive consumption, and unemployment recedes.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Pigou",
+    "astuce": "PIGou sounds like PIG, the piggy bank: when prices fall, the money inside is worth more."
+  },
+  {
+    "id": "573ab869-0c4a-402d-be04-9d12dd4fd422",
+    "statut": "traduite",
+    "enonce": "In what year did the British Parliament, led by the Conservative prime minister Robert Peel, repeal the Corn Laws, the protectionist laws that restricted grain imports?",
+    "reponse": "1846",
+    "choix": [
+      "1846",
+      "1832",
+      "1815",
+      "1860"
+    ],
+    "notesParChoix": {
+      "1815": "The year of the Corn Law that banned wheat imports below 80 shillings a quarter: the law, not its repeal.",
+      "1832": "The year of the Reform Act, Britain's great electoral reform.",
+      "1860": "The year of the Cobden–Chevalier Treaty, a free-trade treaty between France and the United Kingdom."
+    },
+    "explication": "The repeal of the Corn Laws in 1846, in the midst of the Irish famine and despite the split it caused within the Conservative Party, marks Britain's turn toward free trade and remains a textbook case in the classic debates on agricultural protectionism; Robert Peel paid for it at once with his post as prime minister. The Corn Law of 1815 banned wheat imports below a certain price.\n\nSource: https://fr.wikipedia.org/wiki/Corn_Laws",
+    "astuce": null
+  },
+  {
+    "id": "ac56b36a-8fc5-4de4-a622-ccbfcafa89b2",
+    "statut": "traduite",
+    "enonce": "In economics, what is the phenomenon that makes demand for a luxury good rise when its price goes up, because a high price displays the buyer's social rank?",
+    "reponse": "The Veblen effect",
+    "choix": [
+      "The Veblen effect",
+      "The Giffen paradox",
+      "The Diderot effect",
+      "The endowment effect"
+    ],
+    "notesParChoix": {
+      "The Giffen paradox": "Demand also rises with price there, but for a basic necessity, such as bread: poor households spend more of their budget on it because they can't afford anything else.",
+      "The Diderot effect": "A spiral of purchases set off by a new item that clashes with what one already owns; the term comes from the anthropologist Grant McCracken (1988).",
+      "The endowment effect": "A bias that makes people assign more value to a good simply because they own it."
+    },
+    "explication": "Thorstein Veblen brought it to light in The Theory of the Leisure Class (1899): works of art, luxury cars, or fine wines lose their appeal when their price falls.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Veblen",
+    "astuce": null
+  },
+  {
+    "id": "9a11fa7f-7b0c-4273-9645-9eb97014a53a",
+    "statut": "traduite",
+    "enonce": "The 2012 Nobel Prize in Economics, awarded to Lloyd Shapley and Alvin Roth, honored their work on which subject, now used to allocate organs for transplant or places in schools?",
+    "reponse": "Stable matching theory",
+    "choix": [
+      "Stable matching theory",
+      "Auction theory",
+      "Incomplete contract theory",
+      "Real business cycle theory"
+    ],
+    "notesParChoix": {
+      "Auction theory": "Honored in 2020 with Paul Milgrom and Robert Wilson, inventors of new auction formats.",
+      "Incomplete contract theory": "The field of Oliver Hart, 2016 Nobel laureate with Bengt Holmström for contract theory.",
+      "Real business cycle theory": "Associated with Finn Kydland and Edward Prescott, 2004 Nobel laureates for their work on the driving forces of business cycles."
+    },
+    "explication": "A matching is stable when no pair would rather form by leaving their current partners. Shapley laid down the theory, with the Gale–Shapley algorithm; Roth applied it to real markets, such as assigning young doctors to hospitals.\n\nSource: https://www.nobelprize.org/prizes/economic-sciences/2012/press-release/",
+    "astuce": "MATCHING means pairing off: donor with patient, student with school."
+  },
+  {
+    "id": "11bfb7cc-8072-4d5d-ba60-1ed514e7395d",
+    "statut": "traduite",
+    "enonce": "The 2019 Nobel Prize in Economics, awarded to Esther Duflo, Abhijit Banerjee, and Michael Kremer, honored their systematic use of which method to evaluate anti-poverty policies?",
+    "reponse": "Randomized controlled trials (RCTs)",
+    "choix": [
+      "Randomized controlled trials (RCTs)",
+      "DSGE macroeconomic modeling",
+      "Classic cost-benefit analysis",
+      "Evolutionary game theory"
+    ],
+    "notesParChoix": null,
+    "explication": "The three economists brought the experimental method of randomized field trials into development economics, popularized notably by Poor Economics (2011), the book by Banerjee and Duflo.\n\nSource: https://www.nobelprize.org/prizes/economic-sciences/2019/summary/",
+    "astuce": "As with a new drug, chance decides who gets the aid: that's the randomized controlled trial."
+  },
+  {
+    "id": "b3403d71-4324-4f9c-91e2-6cb8eb265022",
+    "statut": "traduite",
+    "enonce": "The 2024 Nobel Prize in Economics, awarded to Daron Acemoglu, Simon Johnson, and James Robinson, honored their work on which theme?",
+    "reponse": "Institutions and national prosperity",
+    "choix": [
+      "Institutions and national prosperity",
+      "The theory of cooperative games",
+      "The theory of real business cycles",
+      "The theory of endogenous growth"
+    ],
+    "notesParChoix": {
+      "The theory of cooperative games": "A theme close to the 2012 prize, awarded to Lloyd Shapley and Alvin Roth for the theory of stable allocations.",
+      "The theory of real business cycles": "The theme of the 2004 prize: Finn Kydland and Edward Prescott, for the forces behind business cycles.",
+      "The theory of endogenous growth": "The theme of the 2018 prize to Paul Romer, who integrated technological innovation into long-run growth analysis."
+    },
+    "explication": "Daron Acemoglu and James Robinson, authors of Why Nations Fail (2012), and Simon Johnson showed how “inclusive” or “extractive” institutions inherited from colonization explain lasting gaps in development between nations.\n\nSource: https://www.nobelprize.org/prizes/economic-sciences/2024/press-release/",
+    "astuce": null
+  },
+  {
+    "id": "e136d0b5-5e74-4288-97a1-5ad88b731b3d",
+    "statut": "traduite",
+    "enonce": "Which of the three 1994 Nobel laureates in economics extended game theory to situations of incomplete information, through “Bayesian games”?",
+    "reponse": "John Harsanyi",
+    "choix": [
+      "John Harsanyi",
+      "John Nash",
+      "Reinhard Selten",
+      "Robert Aumann"
+    ],
+    "notesParChoix": null,
+    "explication": "From 1967, Harsanyi published the series of articles that laid down this framework: he showed how to analyze a game in which each player is unaware of some of the others' characteristics, thereby giving the economics of information a theoretical basis.\n\nSource: https://www.nobelprize.org/prizes/economic-sciences/1994/harsanyi/facts/",
+    "astuce": null
+  },
+  {
+    "id": "aeb93393-7dd7-4f9b-9b3e-366afc472a7b",
+    "statut": "traduite",
+    "enonce": "At the Bretton Woods conference in July 1944, which senior U.S. Treasury official, heading the commission devoted to the future International Monetary Fund, saw his plan — a system built around a dollar convertible into gold — prevail over the British proposal for an international currency, the “bancor”?",
+    "reponse": "Harry Dexter White",
+    "choix": [
+      "Harry Dexter White",
+      "Henry Morgenthau",
+      "Marriner Eccles",
+      "Dean Acheson"
+    ],
+    "notesParChoix": {
+      "Henry Morgenthau": "Secretary of the Treasury, he presided over the conference; White, his deputy, led the negotiations.",
+      "Marriner Eccles": "Chair of the Federal Reserve from 1934 to 1948, not a Treasury official.",
+      "Dean Acheson": "He represented the State Department at Bretton Woods, not the Treasury."
+    },
+    "explication": "Against Keynes's plan, which called for an international clearing union issuing its own currency, the bancor, it was Harry Dexter White's plan that won over the 44 countries assembled: a system built around the dollar, itself convertible into gold at $35 an ounce.\n\nSource: https://www.federalreservehistory.org/essays/bretton-woods-created",
+    "astuce": null
+  },
+  {
+    "id": "edfd83aa-4a40-4b37-9b7d-0e18440b86f9",
+    "statut": "traduite",
+    "enonce": "For the physiocrats, what was the only sector of activity capable of generating a “net product,” that is, a surplus of wealth beyond production costs?",
+    "reponse": "Agriculture",
+    "choix": [
+      "Agriculture",
+      "International trade",
+      "Manufacturing",
+      "Banking and finance"
+    ],
+    "notesParChoix": null,
+    "explication": "Seeing land as the sole source of wealth, the physiocrats regarded agriculture as the only “productive” sector, producing more than it consumed; trade and industry were, in their eyes, merely “sterile” activities, transforming wealth without creating it.\n\nSource: https://fr.wikipedia.org/wiki/Physiocratie",
+    "astuce": "PHYSIOcracy, the “rule of nature”: only the land, through agriculture, creates a surplus."
+  },
+  {
+    "id": "3f0efed0-c131-4fa8-838b-f749b2fe0e84",
+    "statut": "traduite",
+    "enonce": "Which American researcher, 1978 Nobel laureate in economics, developed the concept of “bounded rationality,” according to which individuals settle for satisfactory solutions (satisficing) rather than optimal ones, for lack of unlimited cognitive capacity and information?",
+    "reponse": "Herbert Simon",
+    "choix": [
+      "Herbert Simon",
+      "Daniel Kahneman",
+      "Kenneth Arrow",
+      "Gary Becker"
+    ],
+    "notesParChoix": {
+      "Daniel Kahneman": "A psychologist awarded the Nobel in 2002 with the economist Vernon Smith, for work on judgment and decision-making carried out with Amos Tversky (who died in 1996): it extends bounded rationality without having founded it.",
+      "Kenneth Arrow": "An economist awarded the Nobel (1972) for the impossibility theorem and general equilibrium.",
+      "Gary Becker": "An economist awarded the Nobel in 1992 for extending economic analysis to social behavior."
+    },
+    "explication": "Herbert Simon developed bounded rationality in Administrative Behavior (1947) and received the Nobel Prize in Economics in 1978.\n\nSource: https://fr.wikipedia.org/wiki/Herbert_Simon",
+    "astuce": "Herbert SIMON keeps it SIMPLE: lacking full knowledge, take the first good-enough solution."
+  },
+  {
+    "id": "854448a7-863a-464a-afb1-04df9bacdfba",
+    "statut": "traduite",
+    "enonce": "Which experimental setup, introduced by Werner Güth, Rolf Schmittberger, and Bernd Schwarze in 1982, pits a “proposer” who splits a sum of money against a “responder” who can accept or reject the offer, which then wipes out both payoffs?",
+    "reponse": "The ultimatum game",
+    "choix": [
+      "The ultimatum game",
+      "The dictator game",
+      "The trust game",
+      "The prisoner's dilemma"
+    ],
+    "notesParChoix": {
+      "The dictator game": "Its variant in which the second player cannot refuse: the “dictator” alone decides the split.",
+      "The trust game": "The first player entrusts a sum, which is tripled, to the second, who decides how much to give back (Berg, Dickhaut, and McCabe, 1995).",
+      "The prisoner's dilemma": "Each of the two players chooses to cooperate or betray: no one accepts or refuses the other's offer."
+    },
+    "explication": "Experiments showed that offers that were too low were frequently rejected, contradicting the predictions of pure rationality and revealing a concern for fairness among responders.\n\nSource: https://fr.wikipedia.org/wiki/Jeu_de_l%27ultimatum",
+    "astuce": "An ULTIMATUM is take it or leave it: refusing the offer means both lose everything."
+  },
+  {
+    "id": "aea0cbc7-f6cc-4024-b9b9-470cee5c9ffa",
+    "statut": "traduite",
+    "enonce": "On what day in October 1929 did the New York Stock Exchange experience its “Black Tuesday,” when more than sixteen million shares changed hands?",
+    "reponse": "October 29",
+    "choix": [
+      "October 29",
+      "October 24",
+      "October 21",
+      "October 31"
+    ],
+    "notesParChoix": {
+      "October 24": "That was “Black Thursday,” the first day of panic, when bankers were still propping up prices.",
+      "October 21": "A Monday, three days before the first panic on Thursday the 24th.",
+      "October 31": "A Thursday, two days after Black Tuesday."
+    },
+    "explication": "The crash began on Thursday, October 24, 1929, “Black Thursday,” when intervention by leading bankers initially limited the fall in prices. After “Black Monday” on the 28th, “Black Tuesday” confirmed the collapse: 16.4 million shares traded, and the Dow Jones lost another 12%.\n\nSource: https://fr.wikipedia.org/wiki/Krach_de_1929",
+    "astuce": "Black Tuesday: the day repeats the end of the year — October 29, 1929."
+  },
+  {
+    "id": "4d60cd7e-a85b-4545-bcf4-b24468f458e9",
+    "statut": "traduite",
+    "enonce": "Which 2002 Nobel laureate in economics showed that human decisions often depart from the pure rationality assumed by standard economic theory?",
+    "reponse": "Daniel Kahneman",
+    "choix": [
+      "Daniel Kahneman",
+      "Richard Thaler",
+      "Robert Shiller",
+      "Paul Krugman"
+    ],
+    "notesParChoix": {
+      "Richard Thaler": "American economist, 2017 Nobel laureate for his contribution to behavioral economics: he built on the work of Kahneman, honored fifteen years before him.",
+      "Robert Shiller": "American economist, 2013 Nobel laureate for his empirical work on asset prices; author of Irrational Exuberance.",
+      "Paul Krugman": "American economist, 2008 Nobel laureate for his work on international trade and the location of economic activity."
+    },
+    "explication": "Kahneman, a psychologist by training, founded behavioral economics with Tversky, showing for example that the fear of losing weighs psychologically far more than the equivalent pleasure of winning — a principle called loss aversion.\n\nSource: https://fr.wikipedia.org/wiki/Daniel_Kahneman",
+    "astuce": null
+  },
+  {
+    "id": "45dcab9a-92b5-45d6-9ca1-9a88a770a91c",
+    "statut": "traduite",
+    "enonce": "Which Nobel laureate in economics developed the notion of the “focal point,” a solution on which players tacitly coordinate without being able to communicate?",
+    "reponse": "Thomas Schelling",
+    "choix": [
+      "Thomas Schelling",
+      "Robert Aumann",
+      "John Harsanyi",
+      "Reinhard Selten"
+    ],
+    "notesParChoix": {
+      "Robert Aumann": "Schelling's co-laureate for the 2005 Nobel, for his mathematical work: repeated games, correlated equilibrium, common knowledge.",
+      "John Harsanyi": "1994 Nobel with Nash and Selten, for the analysis of games with incomplete information (Bayesian games).",
+      "Reinhard Selten": "1994 Nobel with Nash and Harsanyi; he gave us subgame perfect equilibrium."
+    },
+    "explication": "Thomas Schelling received the 2005 Nobel Prize in Economics, with Robert Aumann, “for having enhanced our understanding of conflict and cooperation through game-theory analysis”; his book The Strategy of Conflict (1960) introduced focal points, also called “Schelling points.”\n\nSource: https://www.nobelprize.org/prizes/economic-sciences/2005/schelling/facts/",
+    "astuce": null
+  },
+  {
+    "id": "a5f75c95-239a-4289-b371-69f48b367a3e",
+    "statut": "traduite",
+    "enonce": "Which English merchant, a director of the East India Company, wrote England's Treasure by Foreign Trade, published posthumously in 1664, whose title became, according to Adam Smith, a “fundamental maxim” of political economy?",
+    "reponse": "Thomas Mun",
+    "choix": [
+      "Thomas Mun",
+      "Jean-Baptiste Colbert",
+      "William Petty",
+      "Gerard de Malynes"
+    ],
+    "notesParChoix": {
+      "Jean-Baptiste Colbert": "Louis XIV's minister, who gave his name to Colbertism, the French variant of mercantilism; neither English nor a merchant.",
+      "William Petty": "English economist (1623–1687), known for his “political arithmetic,” which proposes using statistics in public administration.",
+      "Gerard de Malynes": "Also an English merchant, but Mun's opponent: England's Treasure refutes precisely his theses."
+    },
+    "explication": "Thomas Mun (1571–1641) gives in it the first clear account of the balance-of-trade theory: foreign trade enriches the nation when it yields a surplus. Written around 1630, the text was not published until 1664, by his son.\n\nSource: https://fr.wikipedia.org/wiki/Thomas_Mun",
+    "astuce": null
+  },
+  {
+    "id": "173220f6-ecd0-4e8d-8eaa-9983e58fa798",
+    "statut": "traduite",
+    "enonce": "Which American mathematician, whose life inspired the film A Beautiful Mind, received the Nobel Prize in Economics for his work on game theory?",
+    "reponse": "John Nash",
+    "choix": [
+      "John Nash",
+      "John von Neumann",
+      "Thomas Schelling",
+      "Robert Aumann"
+    ],
+    "notesParChoix": null,
+    "explication": "A “Nash equilibrium” is a situation in which no player has an interest in changing strategy alone. In A Beautiful Mind, Nash is played by Russell Crowe.\n\nSource: https://fr.wikipedia.org/wiki/John_Forbes_Nash",
+    "astuce": null
+  },
+  {
+    "id": "d424515c-93bd-4c90-8978-7bded100c345",
+    "statut": "traduite",
+    "enonce": "Which minister of Louis XIV, controller-general of finances from 1665 to 1683, set up the French version of mercantilism based on the creation of royal manufactories such as the Gobelins or the Royal Glass Manufactory, forerunner of Saint-Gobain?",
+    "reponse": "Jean-Baptiste Colbert",
+    "choix": [
+      "Jean-Baptiste Colbert",
+      "Maximilien de Sully",
+      "Anne Robert Jacques Turgot",
+      "Jacques Necker"
+    ],
+    "notesParChoix": null,
+    "explication": "“Colbertism,” the French version of mercantilism, seeks a trade surplus through import substitution and the export of luxury manufactured goods, backed by strong state intervention (royal manufactories, monopoly companies).\n\nSource: https://fr.wikipedia.org/wiki/Colbertisme",
+    "astuce": null
+  },
+  {
+    "id": "3086a3d3-55e1-4ef1-af51-8aa640135232",
+    "statut": "traduite",
+    "enonce": "Which English clergyman and economist theorized, at the end of the 18th century, that population growth would always tend to outstrip the growth of available food resources?",
+    "reponse": "Thomas Malthus",
+    "choix": [
+      "Thomas Malthus",
+      "Adam Smith",
+      "David Ricardo",
+      "William Godwin"
+    ],
+    "notesParChoix": {
+      "Adam Smith": "Scottish philosopher and economist, author of The Wealth of Nations (1776); he died in 1790 and never knew Malthus's essay.",
+      "David Ricardo": "British economist, theorist of comparative advantage and a regular correspondent of Malthus, but neither a clergyman nor the author of this theory.",
+      "William Godwin": "English philosopher, himself a former Dissenting minister: it is his optimism about the perfectibility of society that Malthus refutes in his 1798 essay."
+    },
+    "explication": "His pessimistic theory, set out in An Essay on the Principle of Population (1798), was largely contradicted by later advances in agriculture, but remains a reference in today's debates on the ecological limits to growth.\n\nSource: https://fr.wikipedia.org/wiki/Thomas_Robert_Malthus",
+    "astuce": "MALthus starts like MALnutrition: population grows faster than the food supply."
+  },
+  {
+    "id": "eed6331b-c0fd-4e39-b919-2d75ea336d33",
+    "statut": "traduite",
+    "enonce": "Which psychologist coauthored the seminal article “Prospect Theory: An Analysis of Decision under Risk,” published in 1979 in the journal Econometrica?",
+    "reponse": "Amos Tversky",
+    "choix": [
+      "Amos Tversky",
+      "Richard Thaler",
+      "Herbert Simon",
+      "Vernon Smith"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in March 1979, the article shows that a loss weighs more heavily than a gain of the same amount, contrary to expected utility theory; it founded behavioral economics.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_perspectives",
+    "astuce": null
+  },
+  {
+    "id": "bc56a945-a1f6-4aad-b264-11865363d81a",
+    "statut": "traduite",
+    "enonce": "Which Italian statistician developed in 1912 the coefficient that bears his name, today the most widely used indicator for measuring income or wealth inequality within a country?",
+    "reponse": "Corrado Gini",
+    "choix": [
+      "Corrado Gini",
+      "Vilfredo Pareto",
+      "Luigi Einaudi",
+      "Bruno de Finetti"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in Variabilità e mutabilità (1912), the Gini coefficient ranges from 0 (perfect equality) to 1 (maximum inequality) and builds on earlier work by the American economist Max Lorenz.\n\nSource: https://fr.wikipedia.org/wiki/Coefficient_de_Gini",
+    "astuce": null
+  },
+  {
+    "id": "c68d16ca-cac1-4dee-806e-7c00764d1bec",
+    "statut": "traduite",
+    "enonce": "Which economist led a 2006 report for the British government, an influential one estimating that the cost of inaction on climate change would far exceed that of early action?",
+    "reponse": "Nicholas Stern",
+    "choix": [
+      "Nicholas Stern",
+      "William Nordhaus",
+      "Partha Dasgupta",
+      "Kenneth Arrow"
+    ],
+    "notesParChoix": null,
+    "explication": "The Stern Review, published on October 30, 2006, was one of the first reports to treat climate change systematically as a major economic problem.\n\nSource: https://fr.wikipedia.org/wiki/Rapport_Stern",
+    "astuce": "STERN means “severe”: a stern warning about the price of climate inaction."
+  },
+  {
+    "id": "63e4e217-9270-41ac-b9bd-b95187fc9d1e",
+    "statut": "traduite",
+    "enonce": "Which economist denounced the utopia of a self-regulating market, which “disembeds” the economy from society?",
+    "reponse": "Karl Polanyi",
+    "choix": [
+      "Karl Polanyi",
+      "Joseph Schumpeter",
+      "Friedrich Hayek",
+      "Ludwig von Mises"
+    ],
+    "notesParChoix": {
+      "Joseph Schumpeter": "Economist born in Moravia, known for “creative destruction”: innovation as the engine of capitalism and the source of its crises.",
+      "Friedrich Hayek": "Great liberal thinker, author of The Road to Serfdom (1944): he saw market prices as a “spontaneous order,” the opposite of Polanyi.",
+      "Ludwig von Mises": "Leader of the Austrian school, he considered socialism impossible for lack of market prices; Polanyi argued against him."
+    },
+    "explication": "In The Great Transformation (1944), Polanyi shows that the self-regulating market is a 19th-century construction: in every other society, the economy remained “embedded” in social relations.\n\nSource: https://fr.wikipedia.org/wiki/Karl_Polanyi",
+    "astuce": null
+  },
+  {
+    "id": "fcc937b3-2108-4f4c-a1b6-5f3ad53b2160",
+    "statut": "traduite",
+    "enonce": "Which American economist received the 2009 Nobel Prize in Economics for his analysis of transaction costs and the economic governance of firms?",
+    "reponse": "Oliver Williamson",
+    "choix": [
+      "Oliver Williamson",
+      "Douglass North",
+      "Avner Greif",
+      "Yoram Barzel"
+    ],
+    "notesParChoix": null,
+    "explication": "The committee praised his analysis of the “boundaries of the firm”: his transaction cost theory explains why some transactions take place within firms rather than on the market.\n\nSource: https://www.nobelprize.org/prizes/economic-sciences/2009/williamson/facts/",
+    "astuce": null
+  },
+  {
+    "id": "76d0417f-1152-4531-bb1d-9a22bda5f834",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel dans une note : Mitchell a dirigé les recherches du NBER de 1920 à 1945, soit ses vingt-cinq premières années, pas vingt.",
+    "enonce": "Which American economist, known for the quantity equation of money, put forward in 1933 the theory of “debt deflation” to explain the Great Depression?",
+    "reponse": "Irving Fisher",
+    "choix": [
+      "Irving Fisher",
+      "Wesley Clair Mitchell",
+      "Frank Knight",
+      "John Bates Clark"
+    ],
+    "notesParChoix": {
+      "Wesley Clair Mitchell": "American business-cycle economist, who led the NBER for its first twenty years.",
+      "Frank Knight": "Founder of the first Chicago school, known for his distinction between risk and uncertainty (1921).",
+      "John Bates Clark": "American pioneer of marginalism, theorist of distribution according to the productivity of factors."
+    },
+    "explication": "In “The Debt-Deflation Theory of Great Depressions,” published in 1933 in the journal Econometrica, Fisher describes a vicious circle: to repay, overindebted agents sell their assets, prices fall, the real value of debts grows heavier, and bankruptcies and monetary contraction deepen the depression.\n\nSource: https://fr.wikipedia.org/wiki/Irving_Fisher",
+    "astuce": null
+  },
+  {
+    "id": "cc22ed12-c718-48bc-9d22-ea772bc63cc1",
+    "statut": "traduite",
+    "enonce": "Which American economist, famous for advising “shock therapy” in Poland and then Russia around 1990, is the author of The End of Poverty (2005)?",
+    "reponse": "Jeffrey Sachs",
+    "choix": [
+      "Jeffrey Sachs",
+      "William Easterly",
+      "Joseph Stiglitz",
+      "Dambisa Moyo"
+    ],
+    "notesParChoix": {
+      "William Easterly": "An American development economist, but not the author of this book.",
+      "Joseph Stiglitz": "American economist, 2001 “Nobel” laureate in economics, author of Globalization and Its Discontents (2002), a critique of the IMF.",
+      "Dambisa Moyo": "A Zambian economist, not an American."
+    },
+    "explication": "Sachs advised rapid liberalization reforms in Bolivia, Poland, and then Russia, before devoting himself to the fight against poverty under the Millennium Development Goals.\n\nSource: https://en.wikipedia.org/wiki/The_End_of_Poverty",
+    "astuce": null
+  },
+  {
+    "id": "5d1fedb2-29a1-4e10-aa3a-06e3bbccf6ac",
+    "statut": "traduite",
+    "enonce": "Which American economist, 1971 Nobel laureate, proposed as early as 1955 an inverted-U curve linking economic growth and the level of inequality, now widely debated?",
+    "reponse": "Simon Kuznets",
+    "choix": [
+      "Simon Kuznets",
+      "Joseph Stiglitz",
+      "Robert Solow",
+      "Milton Friedman"
+    ],
+    "notesParChoix": {
+      "Joseph Stiglitz": "American economist, 2001 Nobel laureate for his analyses of markets with asymmetric information, not for a curve of inequality.",
+      "Robert Solow": "1987 Nobel laureate for his theory of economic growth; the inverted-U curve of inequality is not his.",
+      "Milton Friedman": "1976 Nobel laureate for his work on consumption and monetary history; Kuznets had in fact taken him under his wing at the NBER."
+    },
+    "explication": "According to the “Kuznets curve,” inequality would first rise with economic development before receding; Kuznets is also one of the designers of modern national accounting, the origin of GDP.\n\nSource: https://www.nobelprize.org/prizes/economic-sciences/1971/kuznets/facts/",
+    "astuce": null
+  },
+  {
+    "id": "1a2b9e93-eac8-4f84-90ea-d011007c7da2",
+    "statut": "traduite",
+    "enonce": "Which American economist, 2018 Nobel laureate, developed the DICE model, integrating climate change into long-run macroeconomic analysis, and theorized carbon pricing?",
+    "reponse": "William Nordhaus",
+    "choix": [
+      "William Nordhaus",
+      "Nicholas Stern",
+      "Partha Dasgupta",
+      "Paul Romer"
+    ],
+    "notesParChoix": null,
+    "explication": "Nordhaus, a professor at Yale, received the 2018 Nobel Prize for integrating climate change into long-run macroeconomic analysis; his DICE model (Dynamic Integrated model of Climate and the Economy) dates from 1992.\n\nSource: https://fr.wikipedia.org/wiki/Modèle_DICE",
+    "astuce": "NORDHAUS sounds like German for “north house”: home of the melting ice, for the climate economist."
+  },
+  {
+    "id": "016f92bd-81e8-4dc6-9d94-3a49a4acabe9",
+    "statut": "traduite",
+    "enonce": "Which American economist, 1976 Nobel laureate in economics, is the leading figure of the Chicago monetarist school, advocating strict control of the money supply?",
+    "reponse": "Milton Friedman",
+    "choix": [
+      "Milton Friedman",
+      "Paul Samuelson",
+      "Gary Becker",
+      "George Stigler"
+    ],
+    "notesParChoix": null,
+    "explication": "Friedman argued that inflation is always and everywhere a monetary phenomenon, caused by excessive money creation — his ideas strongly influenced economic policy in the 1980s, notably under Reagan and Thatcher.\n\nSource: https://fr.wikipedia.org/wiki/Milton_Friedman",
+    "astuce": "Friedman, CHICAGO school, strict control of MONEY: inflation is always and everywhere monetary."
+  },
+  {
+    "id": "c4b3ea9b-eb09-4d08-9cfb-66bc6989fff4",
+    "statut": "traduite",
+    "enonce": "Which American economist, 2001 Nobel laureate in economics, showed in “The Market for Lemons” (1970) how information asymmetry between sellers and buyers of used cars can drive quality goods out of the market?",
+    "reponse": "George Akerlof",
+    "choix": [
+      "George Akerlof",
+      "Joseph Stiglitz",
+      "Michael Spence",
+      "Richard Thaler"
+    ],
+    "notesParChoix": {
+      "Joseph Stiglitz": "An economist who shared the 2001 Nobel for information asymmetry, but not the author of this particular article.",
+      "Michael Spence": "An economist who shared the 2001 Nobel, known for his signaling theory, distinct from the “market for lemons.”",
+      "Richard Thaler": "The economist of the nudge concept, Nobel laureate in 2017, a different theme from information asymmetry."
+    },
+    "explication": "In American English, a “lemon” is a bad car: unable to spot one, the buyer offers only an average price, and sellers of good cars pull out of the market. This is adverse selection.\n\nSource: https://fr.wikipedia.org/wiki/George_Akerlof",
+    "astuce": null
+  },
+  {
+    "id": "608c86ce-5453-4334-bcde-fa43dff66ad8",
+    "statut": "traduite",
+    "enonce": "Which American economist, 2002 Nobel laureate in economics, is considered the founder of laboratory experimental economics?",
+    "reponse": "Vernon Smith",
+    "choix": [
+      "Vernon Smith",
+      "Charles Plott",
+      "Alvin Roth",
+      "Colin Camerer"
+    ],
+    "notesParChoix": {
+      "Charles Plott": "A pioneer of experimental economics at Caltech, who pushed Smith to formalize its method, but not a 2002 Nobel laureate.",
+      "Alvin Roth": "Also an experimentalist, but awarded the Nobel in 2012, with Lloyd Shapley, for market design.",
+      "Colin Camerer": "A specialist in behavioral economics and neuroeconomics at Caltech, not a 2002 Nobel laureate."
+    },
+    "explication": "Vernon Smith received the Nobel Prize “for having established laboratory experiments as a tool in empirical economic analysis, especially in the study of alternative market mechanisms.”\n\nSource: https://www.nobelprize.org/prizes/economic-sciences/2002/smith/facts/",
+    "astuce": "Vernon Smith shares a name with Adam Smith, the man of the market: this Smith rebuilt it in a lab."
+  },
+  {
+    "id": "2712f804-983b-4a37-a094-8b2d784c4b70",
+    "statut": "traduite",
+    "enonce": "Which American economist, 2013 Nobel laureate in economics, wrote Irrational Exuberance (2000), a book that foresaw the bursting of the dot-com bubble?",
+    "reponse": "Robert Shiller",
+    "choix": [
+      "Robert Shiller",
+      "Richard Thaler",
+      "Eugene Fama",
+      "Paul Krugman"
+    ],
+    "notesParChoix": null,
+    "explication": "Shiller received the 2013 Nobel Prize with Eugene Fama and Lars Peter Hansen for their empirical analyses of asset prices; he is also co-creator of the Case-Shiller home price index. An irony of the award: Fama holds markets to be efficient, while Shiller sees in them an “irrational exuberance”; his book came out in 2000, at the peak of the dot-com bubble.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Shiller",
+    "astuce": null
+  },
+  {
+    "id": "a2aa298f-2827-49c0-a90f-7cdfd2c086c2",
+    "statut": "traduite",
+    "enonce": "Which American economist, 2017 Nobel laureate in economics, developed the theory of “mental accounting,” according to which people sort their money into separate accounts kept in their heads?",
+    "reponse": "Richard Thaler",
+    "choix": [
+      "Richard Thaler",
+      "Daniel Kahneman",
+      "George Akerlof",
+      "Herbert Simon"
+    ],
+    "notesParChoix": {
+      "Daniel Kahneman": "A psychologist awarded the Nobel in 2002 for integrating psychology into economic science; Thaler worked with him, but mental accounting is Thaler's.",
+      "George Akerlof": "An economist awarded the Nobel in 2001 for his analyses of markets with asymmetric information, a theme distinct from mental accounting.",
+      "Herbert Simon": "Awarded the Nobel in 1978 for his research on decision-making within economic organizations; mental accounting is not his."
+    },
+    "explication": "Thaler developed it in the 1980s. An example: people bet more when paying by card than with cash, as if the two kinds of money were not worth the same.\n\nSource: https://fr.wikipedia.org/wiki/Comptabilit%C3%A9_mentale",
+    "astuce": "A THALER is also a silver coin, the dollar's ancestor: fitting for the man of mental accounts."
+  },
+  {
+    "id": "206f2438-bb45-491f-a68b-7e1b4ff98025",
+    "statut": "traduite",
+    "enonce": "Which Austrian-Swiss economist, a professor at the University of Zurich, is known for his experimental work on “strong reciprocity” and fairness, notably through the ultimatum game?",
+    "reponse": "Ernst Fehr",
+    "choix": [
+      "Ernst Fehr",
+      "Colin Camerer",
+      "Matthew Rabin",
+      "George Loewenstein"
+    ],
+    "notesParChoix": null,
+    "explication": "Since 2012, Ernst Fehr has directed the UBS Center for Economics in Society at the University of Zurich; his work has shown that economic behavior incorporates motives of fairness and reciprocity beyond mere self-interest.\n\nSource: https://www.ubscenter.uzh.ch/en/about.html",
+    "astuce": "FEHR sounds almost like FAIR: the economist of fairness."
+  }
+]

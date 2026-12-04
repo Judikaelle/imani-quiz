@@ -1,0 +1,892 @@
+[
+  {
+    "id": "15439ff3-b0f7-4178-a29c-354f902e2677",
+    "statut": "traduite",
+    "enonce": "Which American psychologist formulated, in 1962 with Jerome Singer, the two-factor theory of emotion, which holds that an emotion results from the cognitive interpretation of physiological arousal?",
+    "reponse": "Stanley Schachter",
+    "choix": [
+      "Stanley Schachter",
+      "Robert Zajonc",
+      "Richard Lazarus",
+      "William James"
+    ],
+    "notesParChoix": {
+      "Robert Zajonc": "Known for the mere-exposure effect, not the two-factor theory of emotion.",
+      "Richard Lazarus": "Theorist of stress and cognitive appraisal (coping), a contemporary of Schachter: both were born in 1922.",
+      "William James": "A 19th-century theorist of emotion as the perception of bodily changes, without Schachter's cognitive factor."
+    },
+    "explication": "Stanley Schachter (1922-1997) developed the two-factor theory of emotion with Jerome Singer in 1962: an emotion arises from the combination of undifferentiated physiological arousal and its cognitive interpretation according to the context.\n\nSource: https://fr.wikipedia.org/wiki/Stanley_Schachter",
+    "astuce": "Two factors, two S's: the two-factor theory of emotion is signed Schachter and Singer."
+  },
+  {
+    "id": "f4a7e257-4e24-4e55-9ac1-8741255b76a0",
+    "statut": "traduite",
+    "enonce": "Which American psychologist ran experiments on group conformity, showing that people could give an obviously wrong answer simply to go along with the majority?",
+    "reponse": "Solomon Asch",
+    "choix": [
+      "Solomon Asch",
+      "Stanley Milgram",
+      "Philip Zimbardo",
+      "Leon Festinger"
+    ],
+    "notesParChoix": null,
+    "explication": "In his 1950s experiment, participants had to compare line lengths that were obvious to the naked eye, yet sometimes gave a plainly wrong answer simply because confederates, answering before them, had all given that same wrong answer.\n\nSource: https://fr.wikipedia.org/wiki/Solomon_Asch",
+    "astuce": null
+  },
+  {
+    "id": "1010f062-ebec-4515-8fb7-06d859130995",
+    "statut": "traduite",
+    "enonce": "Which American psychologist conducted controversial attachment experiments in the 1950s and 1960s on rhesus monkeys separated from their mothers and given artificial surrogate mothers?",
+    "reponse": "Harry Harlow",
+    "choix": [
+      "Harry Harlow",
+      "John Bowlby",
+      "Mary Ainsworth",
+      "René Spitz"
+    ],
+    "notesParChoix": null,
+    "explication": "His baby monkeys preferred to cling to the soft cloth surrogate mother rather than the one holding the bottle. These experiments, now considered ethically unacceptable, nevertheless showed strikingly that tactile comfort mattered as much as, if not more than, simply meeting nutritional needs in the development of attachment.\n\nSource: https://fr.wikipedia.org/wiki/Harry_Harlow",
+    "astuce": null
+  },
+  {
+    "id": "9ceedf75-1e14-40e3-8303-cfa0e281f7de",
+    "statut": "traduite",
+    "enonce": "Which American psychologist demonstrated one-trial conditioned taste aversion, using rats exposed to a sweet flavor and then to radiation that made them nauseous?",
+    "reponse": "John Garcia",
+    "choix": [
+      "John Garcia",
+      "B.F. Skinner",
+      "Robert Rescorla",
+      "Martin Seligman"
+    ],
+    "notesParChoix": {
+      "B.F. Skinner": "A leading figure of behaviorism and operant conditioning; Garcia's results actually shook up that school.",
+      "Robert Rescorla": "A specialist in classical conditioning and coauthor of the Rescorla-Wagner model, but not of this discovery.",
+      "Martin Seligman": "Known for learned helplessness; with Hager, he named human taste aversion the “sauce béarnaise syndrome,” without having discovered it."
+    },
+    "explication": "As early as 1955, John Garcia showed that a single pairing of a flavor with radiation-induced sickness was enough to create an aversion, even with a long delay between the two — a result that challenged some classic principles of Pavlovian conditioning. The phenomenon bears his name: the “Garcia effect.”\n\nSource: https://en.wikipedia.org/wiki/Conditioned_taste_aversion",
+    "astuce": null
+  },
+  {
+    "id": "220fe436-1ee1-407c-9207-0280b9f74f66",
+    "statut": "traduite",
+    "enonce": "Which American psychologist proposed a theory of stages of moral development, ranging from the preconventional level to the postconventional level?",
+    "reponse": "Lawrence Kohlberg",
+    "choix": [
+      "Lawrence Kohlberg",
+      "Jean Piaget",
+      "Erik Erikson",
+      "Albert Bandura"
+    ],
+    "notesParChoix": null,
+    "explication": "His theory draws in particular on the way people justify their choices when faced with moral dilemmas.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9orie_du_d%C3%A9veloppement_moral_de_Kohlberg",
+    "astuce": "KohlBERG: Berg means mountain in German, and his morality is climbed in stages."
+  },
+  {
+    "id": "7197e070-45de-4ccf-a536-ffa3f9730734",
+    "statut": "traduite",
+    "enonce": "Which American psychologist conducted, in the 1970s, a famous simulated prison experiment at Stanford University, stopped after only six days because of disturbing abuses?",
+    "reponse": "Philip Zimbardo",
+    "choix": [
+      "Philip Zimbardo",
+      "Stanley Milgram",
+      "Solomon Asch",
+      "Leon Festinger"
+    ],
+    "notesParChoix": {
+      "Stanley Milgram": "Author of the experiment on obedience to authority, in which subjects believed they were giving electric shocks.",
+      "Solomon Asch": "Author of the experiment on conformity within a group, published in 1951.",
+      "Leon Festinger": "Author of the theory of cognitive dissonance."
+    },
+    "explication": "Students randomly assigned to play guards quickly mistreated those playing prisoners; Zimbardo saw in it the power of the situation over morality. That reading is now disputed: according to Thibault Le Texier's investigation (2018), the guards had been given instructions.\n\nSource: https://fr.wikipedia.org/wiki/Exp%C3%A9rience_de_Stanford",
+    "astuce": "zimBARdo has BARS in his name: he's the man behind the mock Stanford prison."
+  },
+  {
+    "id": "fd4a7df4-38ab-4d8c-9c18-261c3f145753",
+    "statut": "traduite",
+    "enonce": "Which American psychologist developed the concept of “groupthink,” describing how a close-knit group can make bad decisions through excessive internal conformity?",
+    "reponse": "Irving Janis",
+    "choix": [
+      "Irving Janis",
+      "Solomon Asch",
+      "Kurt Lewin",
+      "Muzafer Sherif"
+    ],
+    "notesParChoix": null,
+    "explication": "Janis studied several disastrous political decisions, such as the failed Bay of Pigs invasion in Cuba in 1961, to show how the cohesion of a group of decision-makers can stifle dissenting voices and lead to collective blindness.\n\nSource: https://fr.wikipedia.org/wiki/Pens%C3%A9e_de_groupe",
+    "astuce": null
+  },
+  {
+    "id": "e5bd6558-c304-4eb1-9333-4d6b21597a28",
+    "statut": "traduite",
+    "enonce": "Which German-born American psychologist developed the theory of eight stages of psychosocial development, from birth to old age?",
+    "reponse": "Erik Erikson",
+    "choix": [
+      "Erik Erikson",
+      "Jean Piaget",
+      "Lawrence Kohlberg",
+      "Urie Bronfenbrenner"
+    ],
+    "notesParChoix": null,
+    "explication": "Erikson popularized the term “identity crisis,” a central concept of his theory applied especially to adolescence, when the individual must build a stable identity in the face of social expectations.\n\nSource: https://fr.wikipedia.org/wiki/Erik_Erikson",
+    "astuce": "ERIKSON, “son of Erik,” is a name he gave himself: the man of identity forged his own."
+  },
+  {
+    "id": "1808d446-dc01-49e6-8a84-0d4a60535306",
+    "statut": "traduite",
+    "enonce": "Which Russian-born American psychologist developed the ecological systems theory of development, distinguishing the microsystem, mesosystem, exosystem, macrosystem, and chronosystem?",
+    "reponse": "Urie Bronfenbrenner",
+    "choix": [
+      "Urie Bronfenbrenner",
+      "Lev Vygotsky",
+      "Jean Piaget",
+      "Erik Erikson"
+    ],
+    "notesParChoix": {
+      "Lev Vygotsky": "Soviet psychologist of the zone of proximal development, not of ecological systems theory.",
+      "Jean Piaget": "Swiss psychologist of the stages of cognitive development, distinct from Bronfenbrenner's ecological approach.",
+      "Erik Erikson": "Psychologist of the eight stages of psychosocial development, a theory distinct from the ecological approach."
+    },
+    "explication": "Born in Moscow, Bronfenbrenner set out this model of systems nested like Russian dolls in The Ecology of Human Development (1979), then added the chronosystem in 1986, bringing time into the analysis.\n\nSource: https://fr.wikipedia.org/wiki/Urie_Bronfenbrenner",
+    "astuce": null
+  },
+  {
+    "id": "f314bcfd-06ce-4110-a55b-5c7c69fb5775",
+    "statut": "traduite",
+    "enonce": "Which American psychologist, after developing the concept of “learned helplessness,” founded the positive psychology movement in the 1990s?",
+    "reponse": "Martin Seligman",
+    "choix": [
+      "Martin Seligman",
+      "Mihaly Csikszentmihalyi",
+      "Aaron Beck",
+      "Albert Bandura"
+    ],
+    "notesParChoix": {
+      "Mihaly Csikszentmihalyi": "Also a pioneer of positive psychology, but learned helplessness is not his.",
+      "Aaron Beck": "A psychiatrist, not a psychologist; neither learned helplessness nor positive psychology is his.",
+      "Albert Bandura": "Canadian psychologist; learned helplessness is not his, and he did not found positive psychology."
+    },
+    "explication": "Martin Seligman, known from the 1960s and 1970s for his theory of learned helplessness, founded positive psychology in the 1990s, focused on the study of well-being and flourishing rather than on mental disorders alone.\n\nSource: https://fr.wikipedia.org/wiki/Martin_Seligman",
+    "astuce": "SELIGman, like the German “selig,” blissfully happy: a name made for positive psychology."
+  },
+  {
+    "id": "f23bf156-b9e0-4f85-a7dd-dac99a129a5e",
+    "statut": "traduite",
+    "enonce": "Which American psychologist, a central figure of the 1950s “cognitive revolution,” developed the concept of “scaffolding,” the support an adult gives to help a child solve a problem on their own?",
+    "reponse": "Jerome Bruner",
+    "choix": [
+      "Jerome Bruner",
+      "Lev Vygotsky",
+      "Jean Piaget",
+      "Howard Gardner"
+    ],
+    "notesParChoix": {
+      "Lev Vygotsky": "Soviet psychologist who died in 1934: neither American nor part of the cognitive revolution.",
+      "Jean Piaget": "A Swiss psychologist, not an American one.",
+      "Howard Gardner": "An American psychologist, but born in 1943: too young for the cognitive revolution of the 1950s."
+    },
+    "explication": "Bruner pairs it with a second concept, the “format”: regular, ritualized patterns of exchange between adult and child, within which the child gradually gains autonomy.\n\nSource: https://fr.wikipedia.org/wiki/Jerome_Bruner",
+    "astuce": null
+  },
+  {
+    "id": "bc08f681-a15a-4928-90b7-a006722f079b",
+    "statut": "traduite",
+    "enonce": "Which American psychologist, the founder of behaviorism, conducted the controversial “Little Albert experiment” on conditioning fear in an infant?",
+    "reponse": "John B. Watson",
+    "choix": [
+      "John B. Watson",
+      "B.F. Skinner",
+      "Ivan Pavlov",
+      "Albert Bandura"
+    ],
+    "notesParChoix": null,
+    "explication": "He argued that psychology should limit itself to the study of observable behavior.\n\nSource: https://fr.wikipedia.org/wiki/John_B._Watson",
+    "astuce": null
+  },
+  {
+    "id": "2d28f9d8-e575-4027-aaa0-a7e6bff0cc14",
+    "statut": "traduite",
+    "enonce": "Which psychologist is considered the founder of attribution theory, arguing in The Psychology of Interpersonal Relations (1958) that people act as “naive psychologists” seeking the causes of others' behavior?",
+    "reponse": "Fritz Heider",
+    "choix": [
+      "Fritz Heider",
+      "Harold Kelley",
+      "Edward E. Jones",
+      "Daryl Bem"
+    ],
+    "notesParChoix": {
+      "Harold Kelley": "He extended Heider's work with his covariation model: a behavior is attributed to the cause that is present when it occurs and absent when it doesn't.",
+      "Edward E. Jones": "With Keith Davis, he proposed correspondent inference theory in 1965: how people infer others' traits from their actions. An extension of Heider.",
+      "Daryl Bem": "Author of self-perception theory: people infer their own attitudes from their behavior, as they would for someone else."
+    },
+    "explication": "Fritz Heider laid the foundations of attribution theory by showing that ordinary people seek, like amateur scientists, to infer the hidden causes of others' behavior from what they observe. As early as 1944, with Simmel, he had shown that viewers attribute intentions to simple moving geometric shapes.\n\nSource: https://fr.wikipedia.org/wiki/Attribution_causale",
+    "astuce": null
+  },
+  {
+    "id": "306c0d32-524d-45ef-ad58-0e4ccad0fad9",
+    "statut": "traduite",
+    "enonce": "Which psychologist developed social learning theory, illustrated by the famous Bobo doll experiment?",
+    "reponse": "Albert Bandura",
+    "choix": [
+      "Albert Bandura",
+      "John B. Watson",
+      "B.F. Skinner",
+      "Jean Piaget"
+    ],
+    "notesParChoix": null,
+    "explication": "Conducted in 1961 by this Canadian-American psychologist, the experiment showed that children can learn aggressive behavior simply by watching an adult.\n\nSource: https://fr.wikipedia.org/wiki/Albert_Bandura",
+    "astuce": "Bandura and Bobo, two B's: the psychologist and his doll."
+  },
+  {
+    "id": "b7161721-dad5-4e3e-9945-f8560c18478a",
+    "statut": "traduite",
+    "enonce": "Which psychologist developed the theory of multiple intelligences, which distinguishes, for example, logical-mathematical intelligence from bodily-kinesthetic intelligence?",
+    "reponse": "Howard Gardner",
+    "choix": [
+      "Howard Gardner",
+      "Daniel Goleman",
+      "Jean Piaget",
+      "Albert Bandura"
+    ],
+    "notesParChoix": {
+      "Daniel Goleman": "American psychologist, author of Emotional Intelligence (1995), not of multiple intelligences.",
+      "Jean Piaget": "Swiss psychologist, known for the stages of intellectual development in children.",
+      "Albert Bandura": "Canadian psychologist at Stanford University, known for his social learning theory."
+    },
+    "explication": "His theory, published in 1983, challenges the idea of a single general intelligence measurable by IQ alone.\n\nSource: https://fr.wikipedia.org/wiki/Howard_Gardner",
+    "astuce": "GARDNER sounds like gardener: he tends a whole garden of intelligences."
+  },
+  {
+    "id": "4430e15a-bd0a-4e84-825c-cd5b1416c6a1",
+    "statut": "traduite",
+    "enonce": "Which psychologist and philosopher, a figure of pragmatism and author of The Principles of Psychology (1890), is often called the father of American psychology?",
+    "reponse": "William James",
+    "choix": [
+      "William James",
+      "Wilhelm Wundt",
+      "John Dewey",
+      "B.F. Skinner"
+    ],
+    "notesParChoix": {
+      "Wilhelm Wundt": "German psychologist who founded Europe's first experimental psychology laboratory in Leipzig in 1879: a father of psychology, but in Germany, and unconnected to pragmatism.",
+      "John Dewey": "American philosopher and psychologist, also a pragmatist, but his textbook is titled Psychology (1887); the title of father of American psychology goes to William James, his elder.",
+      "B.F. Skinner": "A 20th-century American psychologist and figure of behaviorism, long after James."
+    },
+    "explication": "In the mid-1870s, William James founded the first American psychology laboratory at Harvard; with Charles Sanders Peirce, he also founded pragmatism. His Principles of Psychology (1890) left a lasting mark on the discipline.\n\nSource: https://fr.wikipedia.org/wiki/William_James",
+    "astuce": null
+  },
+  {
+    "id": "cd436d07-c023-40ae-8ba6-011672e3e0ca",
+    "statut": "traduite",
+    "enonce": "Which French psychologist and psychiatrist coined the term “subconscious” and developed the theory of psychological dissociation, set out notably in his book L'Automatisme psychologique (1889)?",
+    "reponse": "Pierre Janet",
+    "choix": [
+      "Pierre Janet",
+      "Jean-Martin Charcot",
+      "Théodule Ribot",
+      "Hippolyte Bernheim"
+    ],
+    "notesParChoix": null,
+    "explication": "Pierre Janet coined the term “subconscious” and developed a theory of dissociation based on concepts such as psychological automatism and the narrowing of the field of consciousness, in connection with his clinical work on hysteria.\n\nSource: https://fr.wikipedia.org/wiki/Pierre_Janet",
+    "astuce": null
+  },
+  {
+    "id": "92c4d6c9-dbbb-429b-94dd-005133905b9a",
+    "statut": "traduite",
+    "enonce": "Which German-American psychologist, a cofounder of Gestalt psychology, demonstrated “insight” learning in the 1910s by watching chimpanzees solve problems on the island of Tenerife?",
+    "reponse": "Wolfgang Köhler",
+    "choix": [
+      "Wolfgang Köhler",
+      "Max Wertheimer",
+      "Kurt Koffka",
+      "Edward Thorndike"
+    ],
+    "notesParChoix": {
+      "Max Wertheimer": "Cofounder of Gestalt psychology with Köhler, but known mainly for his work on the perception of motion.",
+      "Kurt Koffka": "The third cofounder of Gestalt psychology, without the Tenerife chimpanzee experiments.",
+      "Edward Thorndike": "Theorized, on the contrary, gradual trial-and-error learning (the law of effect), with no sudden insight."
+    },
+    "explication": "Wolfgang Köhler (1887-1967), cofounder of Gestalt psychology with Wertheimer and Koffka, observed chimpanzees on Tenerife between 1913 and 1920 solving problems through a sudden restructuring of the situation — “insight” — in a break with the dominant behaviorism.\n\nSource: https://fr.wikipedia.org/wiki/Wolfgang_K%C3%B6hler",
+    "astuce": null
+  },
+  {
+    "id": "35e4c666-4219-478d-8bd4-6e24d2101f2b",
+    "statut": "traduite",
+    "enonce": "Which American humanistic psychologist developed the person-centered approach to psychotherapy, based on empathy, congruence, and unconditional positive regard?",
+    "reponse": "Carl Rogers",
+    "choix": [
+      "Carl Rogers",
+      "Abraham Maslow",
+      "Erich Fromm",
+      "Rollo May"
+    ],
+    "notesParChoix": {
+      "Abraham Maslow": "Theorist of the hierarchy of needs, popularized as a pyramid (which he never drew); not of the person-centered approach.",
+      "Erich Fromm": "Humanistic psychoanalyst, author of Escape from Freedom, not of this therapeutic approach.",
+      "Rollo May": "A figure of American existential psychology, distinct from the Rogerian approach."
+    },
+    "explication": "Carl Rogers (1902-1987), an American humanistic psychologist, developed from the 1940s and 1950s “non-directive therapy,” which became the “person-centered approach,” resting on three attitudes of the therapist: empathy, congruence, and unconditional positive regard.\n\nSource: https://fr.wikipedia.org/wiki/Carl_Rogers",
+    "astuce": "“Roger,” message received: in Rogers's therapy, the therapist listens and reflects without judging."
+  },
+  {
+    "id": "c01d136a-496b-4483-a8be-d661ddd09a98",
+    "statut": "traduite",
+    "enonce": "Which American social psychologist laid the foundations, in 1954, of social comparison theory, which holds that people evaluate their opinions and abilities by comparing themselves with others?",
+    "reponse": "Leon Festinger",
+    "choix": [
+      "Leon Festinger",
+      "Solomon Asch",
+      "Stanley Milgram",
+      "Philip Zimbardo"
+    ],
+    "notesParChoix": {
+      "Solomon Asch": "Known for his conformity experiments in the early 1950s: a subject goes along with a group's unanimous wrong judgment.",
+      "Stanley Milgram": "Known for his experiments on obedience to authority, conducted from 1960 to 1963.",
+      "Philip Zimbardo": "Known for the Stanford prison experiment, in 1971."
+    },
+    "explication": "He set it out in the article “A Theory of Social Comparison Processes,” published in the journal Human Relations; soon after, Fortune magazine named him one of the ten most promising scientists in America.\n\nSource: https://fr.wikipedia.org/wiki/Leon_Festinger",
+    "astuce": "At a FEST, everyone eyes the neighbor's plate: FESTinger is social comparison."
+  },
+  {
+    "id": "263105d8-c9f6-413a-b913-49f7e096d43c",
+    "statut": "traduite",
+    "enonce": "Which American social psychologist developed, with Joshua Aronson in 1995, the concept of “stereotype threat,” observing that presenting a test as a measure of intellectual ability lowered Black students' scores?",
+    "reponse": "Claude Steele",
+    "choix": [
+      "Claude Steele",
+      "Philip Zimbardo",
+      "Henri Tajfel",
+      "Albert Bandura"
+    ],
+    "notesParChoix": {
+      "Philip Zimbardo": "Psychologist of the Stanford prison experiment (1971), unrelated to stereotype threat.",
+      "Henri Tajfel": "Social psychologist of social identity theory and minimal groups, a separate topic.",
+      "Albert Bandura": "Psychologist of social learning through imitation, not of stereotype threat."
+    },
+    "explication": "Steele and Aronson published this study in 1995 in the Journal of Personality and Social Psychology: at equal academic level, Black students did worse than white students on a test presented as measuring their intellectual abilities, but just as well when the same test was presented as a simple exercise. Widely studied since, the effect remains debated: some meta-analyses find it small and inflated by publication bias.\n\nSource: https://fr.wikipedia.org/wiki/Menace_du_stéréotype",
+    "astuce": "STEELE sounds like STEAL: stereotype threat steals points."
+  },
+  {
+    "id": "1354faf6-1dd1-487a-aeb6-1dc0509a2759",
+    "statut": "traduite",
+    "enonce": "Which American social psychologist set out, in Influence (1984), six fundamental principles of persuasion, including reciprocity, authority, and social proof?",
+    "reponse": "Robert Cialdini",
+    "choix": [
+      "Robert Cialdini",
+      "Solomon Asch",
+      "Serge Moscovici",
+      "Irving Janis"
+    ],
+    "notesParChoix": {
+      "Solomon Asch": "Psychologist of the group conformity experiments with a wrong perceptual judgment.",
+      "Serge Moscovici": "Social psychologist of minority influence, distinct from Cialdini's mechanisms of mass persuasion.",
+      "Irving Janis": "Psychologist of “groupthink”; he also studied persuasion at Yale with Carl Hovland, but the six principles of 1984 are Cialdini's."
+    },
+    "explication": "Cialdini formalized these six principles of persuasion in his 1984 book, after three years spent undercover among used-car salespeople and door-to-door canvassers; in 2016 he proposed a seventh, unity (the feeling of belonging to the same group).\n\nSource: https://en.wikipedia.org/wiki/Robert_Cialdini",
+    "astuce": "Asch conformity, Janis groupthink, Moscovici minorities, Cialdini persuasion."
+  },
+  {
+    "id": "e62d59de-8798-4d1f-9ec5-72be47ca6086",
+    "statut": "traduite",
+    "enonce": "Which Romanian-French social psychologist developed the concept of “minority influence,” showing that a consistent, steadfast minority can shift the views of a majority?",
+    "reponse": "Serge Moscovici",
+    "choix": [
+      "Serge Moscovici",
+      "Henri Tajfel",
+      "Solomon Asch",
+      "Irving Janis"
+    ],
+    "notesParChoix": {
+      "Henri Tajfel": "A social psychologist born in Poland, not Romania: minority influence is not his.",
+      "Solomon Asch": "An American psychologist born in Poland: minority influence is not his.",
+      "Irving Janis": "An American psychologist born in Buffalo: minority influence is not his."
+    },
+    "explication": "Moscovici showed it in 1969: two confederates who consistently called blue slides “green” led other participants to say “green,” whereas when they alternated between the two colors, their influence fell back to the level of control groups. He also founded the theory of social representations.\n\nSource: https://fr.wikipedia.org/wiki/Influence_minoritaire",
+    "astuce": null
+  },
+  {
+    "id": "fed58ee8-22e4-4f99-876d-02ed4cdc6a3c",
+    "statut": "traduite",
+    "enonce": "Which Swiss psychologist developed a theory of the stages of children's cognitive development?",
+    "reponse": "Jean Piaget",
+    "choix": [
+      "Jean Piaget",
+      "Sigmund Freud",
+      "Lev Vygotsky",
+      "Erik Erikson"
+    ],
+    "notesParChoix": null,
+    "explication": "Piaget showed that children don't simply think “less well” than adults, but according to qualitatively different logics at each age, an idea that revolutionized 20th-century education.\n\nSource: https://fr.wikipedia.org/wiki/Jean_Piaget",
+    "astuce": "Swiss like PIAGET watches: the psychologist of stages shares the name."
+  },
+  {
+    "id": "66d3acf6-ae75-451c-923f-8099884098c4",
+    "statut": "traduite",
+    "enonce": "Which psychologist, a former associate of Freud, developed the idea of the “inferiority complex” and founded individual psychology?",
+    "reponse": "Alfred Adler",
+    "choix": [
+      "Alfred Adler",
+      "Carl Jung",
+      "Otto Rank",
+      "Wilhelm Reich"
+    ],
+    "notesParChoix": {
+      "Carl Jung": "Swiss psychiatrist, another of Freud's disciples turned dissident: he founded analytical psychology (collective unconscious, archetypes).",
+      "Otto Rank": "Austrian psychoanalyst from Freud's inner circle, known for The Trauma of Birth (1924), which split him from Freud.",
+      "Wilhelm Reich": "Austrian psychoanalyst of the next generation, known for “character armor” and “orgone.”"
+    },
+    "explication": "Unlike Freud, who placed sexuality at the heart of the psyche, Adler emphasized the will to power and overcoming an original feeling of inferiority as the main driving force of personality development.\n\nSource: https://fr.wikipedia.org/wiki/Alfred_Adler",
+    "astuce": "ADLER means “eagle” in German: aim high to make up for a feeling of inferiority."
+  },
+  {
+    "id": "5ed8f272-079c-4d93-b85f-af212ba1c2f4",
+    "statut": "traduite",
+    "enonce": "Which scientist discovered the conditioned reflex by observing dogs that salivated at a sound signal (metronome, bell) announcing their food?",
+    "reponse": "Ivan Pavlov",
+    "choix": [
+      "Ivan Pavlov",
+      "B.F. Skinner",
+      "John B. Watson",
+      "Wilhelm Wundt"
+    ],
+    "notesParChoix": {
+      "B.F. Skinner": "American psychologist of operant conditioning: the animal learns from the consequences of its actions, in the “Skinner box,” not by salivating at a signal.",
+      "John B. Watson": "American psychologist, founder of behaviorism: it was mainly through his writings that Pavlov's work became known in the West.",
+      "Wilhelm Wundt": "German psychologist, founder of experimental psychology (Leipzig laboratory, 1879), unconnected to Pavlov's dogs."
+    },
+    "explication": "Pavlov discovered this phenomenon almost by accident when he noticed that his dogs began to salivate even before receiving food, as soon as the lab assistant who usually fed them appeared. He then paired the meal with sounds: metronome, bell, whistle, tuning fork.\n\nSource: https://fr.wikipedia.org/wiki/Ivan_Pavlov",
+    "astuce": "Does that ring a bell? Pavlov's dogs drooled at the signal announcing their meal."
+  },
+  {
+    "id": "7fac34c4-db39-4907-8230-5eed8a46ec16",
+    "statut": "traduite",
+    "enonce": "Which scientist is famous for his experiments on operant conditioning in rats and pigeons, using a box that now bears his name?",
+    "reponse": "B.F. Skinner",
+    "choix": [
+      "B.F. Skinner",
+      "Ivan Pavlov",
+      "John B. Watson",
+      "Edward Thorndike"
+    ],
+    "notesParChoix": {
+      "Ivan Pavlov": "Russian physiologist of classical (or respondent) conditioning, studied through salivation in dogs: the box is not his.",
+      "John B. Watson": "American psychologist, founder of behaviorism, who inspired Skinner; no box bears his name.",
+      "Edward Thorndike": "Author of the law of effect (1911), on which Skinner built operant conditioning."
+    },
+    "explication": "Skinner showed that behavior could be shaped by repeated positive or negative reinforcement, a behaviorist theory that deeply influenced education and even the design of modern video games.\n\nSource: https://fr.wikipedia.org/wiki/Burrhus_Frederic_Skinner",
+    "astuce": "Pavlov's dog salivates; Skinner's rat, in its box, presses a lever."
+  },
+  {
+    "id": "8253a747-6c65-44f5-badd-9ba4002e316a",
+    "statut": "traduite",
+    "enonce": "What was the original purpose for which Alfred Binet designed, with Théodore Simon, his metric scale of intelligence in 1905?",
+    "reponse": "Identify pupils who needed special educational support",
+    "choix": [
+      "Identify pupils who needed special educational support",
+      "Measure fixed, innate intelligence to track pupils for good",
+      "Select the fittest French army recruits before World War I",
+      "Set up an international IQ classification for adults"
+    ],
+    "notesParChoix": {
+      "Measure fixed, innate intelligence to track pupils for good": "Binet considered intelligence changeable and wanted to bring these pupils back into ordinary classes, not sort them for good.",
+      "Select the fittest French army recruits before World War I": "The request came from the Ministry of Public Instruction and concerned schoolchildren, not soldiers.",
+      "Set up an international IQ classification for adults": "The intelligence quotient appeared only in 1912, with William Stern, and the 1905 scale measured the mental age of children."
+    },
+    "explication": "With school now compulsory, the Ministry of Public Instruction wanted to detect children unable to keep up in ordinary classes. Binet refused to exclude them: he wanted to return them to regular classes as quickly as possible. In the United States, Lewis Terman would turn his scale, which became the Stanford-Binet, into a selection tool.\n\nSource: https://fr.wikipedia.org/wiki/Alfred_Binet",
+    "astuce": null
+  },
+  {
+    "id": "796cba74-27d6-44e3-aa87-03663443ce53",
+    "statut": "traduite",
+    "enonce": "Which ethologist, a co-recipient of the 1973 Nobel Prize in Physiology or Medicine, formulated in 1963 the “four questions” that still frame the study of animal behavior?",
+    "reponse": "Niko Tinbergen",
+    "choix": [
+      "Niko Tinbergen",
+      "Konrad Lorenz",
+      "Karl von Frisch",
+      "B.F. Skinner"
+    ],
+    "notesParChoix": {
+      "Konrad Lorenz": "Austrian ethologist, co-recipient of the 1973 Nobel and cofounder of ethology with Tinbergen, famous for imprinting in goslings.",
+      "Karl von Frisch": "Austrian ethologist, the third co-recipient of the 1973 Nobel, but not the author of the four questions.",
+      "B.F. Skinner": "American psychologist, a figure of behaviorism; he did not share the 1973 Nobel."
+    },
+    "explication": "In “On aims and methods of ethology” (1963), Tinbergen proposed studying any behavior from four angles: its immediate causes, its development in the individual, its function, and its evolution. A Dutchman who settled in Oxford in 1949, he founded ethology with Konrad Lorenz.\n\nSource: https://fr.wikipedia.org/wiki/Nikolaas_Tinbergen",
+    "astuce": "Like TINtin the reporter, TINbergen asks the questions: four, about any animal behavior."
+  },
+  {
+    "id": "f9c402b5-9c9b-48f8-8a61-94ba917c6afb",
+    "statut": "traduite",
+    "enonce": "Which social psychology experiment, conducted in 1954 by Muzafer Sherif at a summer camp in Oklahoma, studied how conflict formed between groups of boys and was then resolved through cooperation?",
+    "reponse": "The Robbers Cave experiment",
+    "choix": [
+      "The Robbers Cave experiment",
+      "The Stanford prison experiment",
+      "The Milgram experiment",
+      "The Asch conformity experiment"
+    ],
+    "notesParChoix": {
+      "The Stanford prison experiment": "A 1971 prison simulation, unrelated to intergroup conflict.",
+      "The Milgram experiment": "It studied obedience to authority, not conflict between groups of children.",
+      "The Asch conformity experiment": "It studied conformity to a group's wrong judgment, not the formation of intergroup conflict."
+    },
+    "explication": "The name comes from Robbers Cave State Park, which surrounded the camp. Sherif brought together 22 boys about 11 years old who did not know each other; competition turned the two groups against each other, and only shared goals, out of reach of either group alone, reconciled them.\n\nSource: https://fr.wikipedia.org/wiki/Muzafer_Sherif",
+    "astuce": "Raids and ransacked cabins: at ROBBERS Cave, both rival gangs lived up to the name."
+  },
+  {
+    "id": "55ced37d-1c11-476f-ad57-c7e685df32b1",
+    "statut": "traduite",
+    "enonce": "Which figure of psychoanalysis developed, in infants, the concepts of the “paranoid-schizoid position” and the “depressive position”?",
+    "reponse": "Melanie Klein",
+    "choix": [
+      "Melanie Klein",
+      "Anna Freud",
+      "Donald Winnicott",
+      "Karen Horney"
+    ],
+    "notesParChoix": {
+      "Anna Freud": "Klein's institutional rival in London, focused on the ego's defense mechanisms.",
+      "Donald Winnicott": "Theorist of the transitional object, influenced by Klein but the author of a distinct concept.",
+      "Karen Horney": "German-American psychoanalyst, known for her critique of Freud's “penis envy” and for her culturalist neo-Freudianism."
+    },
+    "explication": "Melanie Klein (1882-1960) developed, from the psychoanalysis of very young children, the concepts of the paranoid-schizoid position (splitting and projection) and the depressive position (integration of ambivalence), with a lasting influence on the British object relations school.\n\nSource: https://fr.wikipedia.org/wiki/Melanie_Klein",
+    "astuce": "Fitting: “klein” means “small” in German, and Melanie KLEIN probed the minds of the very small."
+  },
+  {
+    "id": "45524d64-e2fa-4e16-9d41-fe6ce831c46b",
+    "statut": "traduite",
+    "enonce": "Which psychoanalyst published The Ego and the Mechanisms of Defense in 1936, a book describing the unconscious processes by which the ego protects itself from anxiety?",
+    "reponse": "Anna Freud",
+    "choix": [
+      "Anna Freud",
+      "Melanie Klein",
+      "Karen Horney",
+      "Marie Bonaparte"
+    ],
+    "notesParChoix": {
+      "Melanie Klein": "Psychoanalyst and rival of Anna Freud, theorist of the paranoid-schizoid and depressive positions in infants.",
+      "Karen Horney": "German-American psychoanalyst, opposed to Freud's notion of “penis envy”; from 1937 she described the child's defensive strategies against “basic anxiety.”",
+      "Marie Bonaparte": "French psychoanalyst, disciple and translator of Freud, whom she helped leave Vienna in 1938; the 1936 book is not hers."
+    },
+    "explication": "Anna Freud (1895-1982), daughter of Sigmund Freud, published The Ego and the Mechanisms of Defense in 1936, a classic that describes, with concrete examples, the ego's unconscious strategies for protecting itself from anxiety: repression, projection, sublimation, identification with the aggressor…\n\nSource: https://fr.wikipedia.org/wiki/Anna_Freud",
+    "astuce": null
+  },
+  {
+    "id": "02209ef7-ebcc-4a74-b158-58c0c570e724",
+    "statut": "traduite",
+    "enonce": "Which German-American psychoanalyst criticized Freud's concept of “penis envy,” countering it with the idea of a male envy of motherhood repressed by society, and laid the foundations of feminist psychoanalysis?",
+    "reponse": "Karen Horney",
+    "choix": [
+      "Karen Horney",
+      "Anna Freud",
+      "Melanie Klein",
+      "Margaret Mahler"
+    ],
+    "notesParChoix": {
+      "Anna Freud": "Freud's daughter, more faithful to Freudian orthodoxy than Horney, focused on defense mechanisms.",
+      "Melanie Klein": "Theorist of child psychoanalysis, without a central feminist critique of classical Freudianism.",
+      "Margaret Mahler": "Psychoanalyst of infant development (separation-individuation), distinct from Horney's critique."
+    },
+    "explication": "Karen Horney (1885-1952) rejected Freud's concept of penis envy, arguing that it is male society that represses in men an envy of motherhood, and stressed the role of social and cultural factors in neurosis, becoming a pioneer of feminist psychoanalysis.\n\nSource: https://fr.wikipedia.org/wiki/Karen_Horney",
+    "astuce": "Against Freud's penis envy, Karen Horney set womb envy: that idea is hers."
+  },
+  {
+    "id": "58b7f485-bc6a-44c4-8924-4c0d66a59745",
+    "statut": "traduite",
+    "enonce": "Which American psychologist at Berkeley designed the standard inventory for measuring occupational burnout?",
+    "reponse": "Christina Maslach",
+    "choix": [
+      "Christina Maslach",
+      "Elizabeth Loftus",
+      "Mary Ainsworth",
+      "Karen Horney"
+    ],
+    "notesParChoix": {
+      "Elizabeth Loftus": "Cognitive psychologist specializing in the reliability of memories and false memories, not burnout.",
+      "Mary Ainsworth": "Psychologist of the “Strange Situation” on attachment styles, a topic distinct from burnout.",
+      "Karen Horney": "Psychoanalyst who criticized Freud's concept of penis envy, unrelated to occupational burnout."
+    },
+    "explication": "A pioneer of burnout research, Christina Maslach designed in 1981, with Susan E. Jackson, the Maslach Burnout Inventory (MBI), the most widely used instrument for measuring occupational burnout.\n\nSource: https://fr.wikipedia.org/wiki/Christina_Maslach",
+    "astuce": null
+  },
+  {
+    "id": "538be373-b710-498b-b7da-3a5e2637a0ed",
+    "statut": "traduite",
+    "enonce": "Which American-Canadian psychologist devised the “Strange Situation” procedure, used to classify children according to different attachment styles?",
+    "reponse": "Mary Ainsworth",
+    "choix": [
+      "Mary Ainsworth",
+      "Elizabeth Loftus",
+      "Diana Baumrind",
+      "Eleanor Maccoby"
+    ],
+    "notesParChoix": {
+      "Elizabeth Loftus": "American cognitive psychologist specializing in memory: known for her work on false memories, not attachment.",
+      "Diana Baumrind": "American developmental psychologist: her three parenting styles (authoritarian, permissive, authoritative) classify parents, not children's attachment.",
+      "Eleanor Maccoby": "American developmental psychologist specializing in parent-child relationships and sex differences: the Strange Situation is not hers."
+    },
+    "explication": "She worked with John Bowlby. In her “Strange Situation,” a stranger enters, the mother leaves and then returns; depending on the child's reactions, she distinguishes in particular secure, avoidant, and ambivalent attachment.\n\nSource: https://fr.wikipedia.org/wiki/Mary_Ainsworth",
+    "astuce": null
+  },
+  {
+    "id": "624abab8-ebac-4542-8410-3eac610f56b2",
+    "statut": "traduite",
+    "enonce": "Which American cognitive psychologist is known for her work on the reliability of memories and the phenomenon of implanted false memories?",
+    "reponse": "Elizabeth Loftus",
+    "choix": [
+      "Elizabeth Loftus",
+      "Mary Ainsworth",
+      "Elizabeth Spelke",
+      "Eleanor Gibson"
+    ],
+    "notesParChoix": {
+      "Mary Ainsworth": "American-Canadian developmental psychologist: her “Strange Situation” classifies children's attachment styles, not the reliability of memories.",
+      "Elizabeth Spelke": "American cognitive psychologist at Harvard: she studies what babies know from their first months, not false memories.",
+      "Eleanor Gibson": "American psychologist of perception, known for the “visual cliff” designed with Richard Walk to test toddlers: nothing on memory."
+    },
+    "explication": "Her work has had a major impact on how eyewitness testimony is assessed in court.\n\nSource: https://fr.wikipedia.org/wiki/Elizabeth_Loftus",
+    "astuce": "LOFTUS sounds a bit like LOST: she implanted false memories of getting lost in a mall as a child."
+  },
+  {
+    "id": "99d5caf6-8425-4dc0-afc0-b4149f0bb255",
+    "statut": "traduite",
+    "enonce": "What are, in order, the 5 stages of design thinking according to Stanford University's d.school?",
+    "reponse": "Empathize, Define, Ideate, Prototype, Test",
+    "choix": [
+      "Empathize, Define, Ideate, Prototype, Test",
+      "Research, Ideate, Test, Define, Prototype",
+      "Define, Empathize, Test, Ideate, Prototype",
+      "Prototype, Test, Empathize, Define, Ideate"
+    ],
+    "notesParChoix": {
+      "Research, Ideate, Test, Define, Prototype": "There's no testing before prototyping: testing comes last.",
+      "Define, Empathize, Test, Ideate, Prototype": "The problem is defined after the empathy phase, not before.",
+      "Prototype, Test, Empathize, Define, Ideate": "The prototype comes after ideation, not at the start."
+    },
+    "explication": "These stages do not form a linear process: one can and should return to empathy while prototyping. The design firm IDEO, led by Tim Brown, counts only three: inspiration, ideation, implementation.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9marche_design",
+    "astuce": "EDIPT reads almost like OEDIPUS: Empathize, Define, Ideate, Prototype, Test."
+  },
+  {
+    "id": "31e78daa-d96e-4d8f-8c79-0e648d58b78c",
+    "statut": "traduite",
+    "enonce": "According to Eugen Bleuler, what are the four clinical forms of schizophrenia?",
+    "reponse": "Simple, hebephrenic, catatonic, paranoid",
+    "choix": [
+      "Simple, hebephrenic, catatonic, paranoid",
+      "Mild, moderate, severe, chronic",
+      "Positive, negative, mixed, residual",
+      "Early, late, acute, latent"
+    ],
+    "notesParChoix": {
+      "Mild, moderate, severe, chronic": "A scale of severity and duration, not a typology: Bleuler distinguishes his forms by the symptoms that dominate the picture.",
+      "Positive, negative, mixed, residual": "Much later categories: positive, negative, and mixed are the subtypes proposed by Andreasen and Olsen in 1982; the residual form comes from recent classifications.",
+      "Early, late, acute, latent": "Markers of age and course. The trap: Bleuler does describe a latent schizophrenia, which he even believed to be the most common, but it is not one of his four subgroups; and “early” recalls Kraepelin's dementia praecox."
+    },
+    "explication": "Bleuler took up the three forms of dementia praecox described by Kraepelin (hebephrenic, catatonic, paranoid) and added the simple form, without delusions or hallucinations. He organized these four forms around a common trait, the splitting of psychic functions, which gives the illness its name.\n\nSource: https://en.wikipedia.org/wiki/Simple-type_schizophrenia",
+    "astuce": null
+  },
+  {
+    "id": "266825a5-8247-4111-be70-8db38ab183de",
+    "statut": "traduite",
+    "enonce": "Who formulated the “ten principles for good design,” highly influential in industrial design as well as UX?",
+    "reponse": "Dieter Rams",
+    "choix": [
+      "Dieter Rams",
+      "Don Norman",
+      "Steve Jobs",
+      "Jony Ive"
+    ],
+    "notesParChoix": null,
+    "explication": "A German industrial designer who joined Braun in 1955 and headed its design from 1961 to 1995, Dieter Rams formulated ten principles (innovative, useful, aesthetic, understandable, unobtrusive, honest, long-lasting, thorough down to the last detail, environmentally friendly, “as little design as possible”) that notably influenced Apple's design.\n\nSource: https://fr.wikipedia.org/wiki/Dieter_Rams",
+    "astuce": null
+  },
+  {
+    "id": "c9478126-1c7a-4c5b-b02e-fcdd718095bc",
+    "statut": "traduite",
+    "enonce": "Who is considered the founder of the human relations school, the management movement that highlighted the weight of social factors at work?",
+    "reponse": "Elton Mayo",
+    "choix": [
+      "Elton Mayo",
+      "Henri Fayol",
+      "Frederick Taylor",
+      "Herbert Simon"
+    ],
+    "notesParChoix": {
+      "Henri Fayol": "French mining engineer, author of General and Industrial Management (1916).",
+      "Frederick Taylor": "American engineer, father of scientific management, which the human relations school came to complement.",
+      "Herbert Simon": "American economist: he did not found this movement."
+    },
+    "explication": "Born in Australia in 1880 and a professor at Harvard from 1926 to 1947, Mayo showed that workers' motivation also depends on the recognition and consideration they receive, whereas Taylorism looked only at the technical and material conditions of work.\n\nSource: https://fr.wikipedia.org/wiki/Elton_Mayo",
+    "astuce": "Like MAYO binding oil and egg, Elton MAYO bets on what binds people together at work."
+  },
+  {
+    "id": "029a3d5a-f317-470a-b7e8-3891fceb6155",
+    "statut": "traduite",
+    "enonce": "Relying on a sample too small to support a statistically reliable conclusion, while crediting it with the same regularity as a large sample, illustrates:",
+    "reponse": "The law of small numbers",
+    "choix": [
+      "The law of small numbers",
+      "Simpson's paradox",
+      "Regression to the mean",
+      "Base rate neglect"
+    ],
+    "notesParChoix": {
+      "Simpson's paradox": "A trend seen in each of several groups reverses when the groups are combined: nothing to do with the regularity credited to a small sample.",
+      "Regression to the mean": "A real statistical phenomenon: an extreme measurement is generally followed by one closer to the average. It is not a belief about sample size.",
+      "Base rate neglect": "A bias that consists of judging a particular case while forgetting the overall frequency of the phenomenon, not the sample size."
+    },
+    "explication": "The ironic term “law of small numbers” (Tversky and Kahneman, 1971) refers to the mistaken belief that small samples must faithfully reflect the proportions of the population — when they are far more prone to chance deviations.\n\nSource: https://fr.wikipedia.org/wiki/Erreur_du_parieur",
+    "astuce": "Law of SMALL numbers: wrongly believing the law of LARGE numbers holds for small ones too."
+  },
+  {
+    "id": "15bceda7-aa04-4dd2-99fe-51c1ab8dd22a",
+    "statut": "traduite",
+    "enonce": "Being disproportionately influenced by the first piece of information received (a number, a price...) when making a later estimate is called:",
+    "reponse": "Anchoring bias",
+    "choix": [
+      "Anchoring bias",
+      "Confirmation bias",
+      "The halo effect",
+      "Hindsight bias"
+    ],
+    "notesParChoix": null,
+    "explication": "A classic example: an artificially high crossed-out price makes the sale price look more attractive, even if it is still above market price.\n\nSource: https://fr.wikipedia.org/wiki/Ancrage_(psychologie)",
+    "astuce": "The first number acts like an ANCHOR dropped to the bottom: estimates drift away, but too little."
+  },
+  {
+    "id": "0d11802d-e1cc-476d-9164-f84c8e75ef94",
+    "statut": "traduite",
+    "enonce": "According to Don Norman, what is the most immediate and unconscious reaction to a product?",
+    "reponse": "The visceral reaction",
+    "choix": [
+      "The visceral reaction",
+      "The behavioral reaction",
+      "The reflective reaction",
+      "The cognitive reaction"
+    ],
+    "notesParChoix": null,
+    "explication": "It precedes the behavioral reaction (tied to use) and then the reflective reaction (the judgment after the fact), in the model of emotional design.\n\nSource: https://en.wikipedia.org/wiki/Emotional_Design",
+    "astuce": "VISCERAL comes from viscera: the visceral reaction is a gut reaction, before any thinking."
+  },
+  {
+    "id": "0b19b3b9-a42a-49a7-8d12-b2298c876bef",
+    "statut": "traduite",
+    "enonce": "Extending to a whole group what was observed in a sample that is too small or unrepresentative is called:",
+    "reponse": "Hasty generalization",
+    "choix": [
+      "Hasty generalization",
+      "Begging the question",
+      "Appeal to authority",
+      "Post hoc ergo propter hoc"
+    ],
+    "notesParChoix": null,
+    "explication": "“I ran into two rude drivers from this city, so all its residents are rude” generalizes improperly from a tiny sample.\n\nSource: https://fr.wikipedia.org/wiki/Généralisation_abusive",
+    "astuce": "One swallow doesn't make a summer: believing otherwise is a HASTY generalization."
+  },
+  {
+    "id": "d16027fd-6b34-47b4-956c-c78070582260",
+    "statut": "traduite",
+    "enonce": "With whom did William I. Thomas cowrite The Polish Peasant in Europe and America (1918-1920), a founding study of empirical sociology based on personal documents of Polish migrants?",
+    "reponse": "Florian Znaniecki",
+    "choix": [
+      "Florian Znaniecki",
+      "Robert Park",
+      "Everett Hughes",
+      "Louis Wirth"
+    ],
+    "notesParChoix": {
+      "Robert Park": "Thomas's colleague at the University of Chicago, but not a coauthor of this study.",
+      "Everett Hughes": "Born in 1897, from the next generation of the Chicago school: he did not cosign the study.",
+      "Louis Wirth": "Born in 1897, he was Thomas's student in Chicago, not his coauthor."
+    },
+    "explication": "Carried out mainly at the University of Chicago, this five-volume study, some 2,200 pages based largely on immigrants' letters, has remained a classic of empirical sociology.\n\nSource: https://en.wikipedia.org/wiki/The_Polish_Peasant_in_Europe_and_America",
+    "astuce": null
+  },
+  {
+    "id": "62522621-3de7-42f7-9fe6-ae9bd90ef269",
+    "statut": "traduite",
+    "enonce": "What is the name of the unconscious tendency to attribute fewer “secondary” emotions (considered uniquely human) to members of an outgroup?",
+    "reponse": "Infrahumanization",
+    "choix": [
+      "Infrahumanization",
+      "The accentuation effect",
+      "Outgroup homogeneity",
+      "Ingroup bias"
+    ],
+    "notesParChoix": {
+      "The accentuation effect": "Described by Henri Tajfel: sorting items into categories magnifies the differences between categories and blurs those within them. It does not concern the emotions attributed to the outgroup.",
+      "Outgroup homogeneity": "Seeing members of another group as all alike (“they're all the same, we're diverse”): it's perceived diversity that drops, not attributed humanity.",
+      "Ingroup bias": "Favoring one's own group in general, in judgments or in sharing resources. Studies from 2021 trace infrahumanization back to it, but the tendency described here goes by the other name."
+    },
+    "explication": "The term comes from Jacques-Philippe Leyens and his colleagues, in the early 2000s: people are less likely to attribute to the outgroup the “secondary” emotions considered uniquely human (love, regret, nostalgia). Primary emotions, shared with other species (joy, anger, sadness), are by contrast attributed to the ingroup and the outgroup alike. The effect is debated: experiments published in 2021 explain it instead by a preference for one's own group.\n\nSource: https://en.wikipedia.org/wiki/Infrahumanisation",
+    "astuce": "INFRA means “below” in Latin: infrahumanization puts the outgroup one notch below human."
+  },
+  {
+    "id": "ca750cfa-e70d-4d74-ab00-e61a1d2bba6d",
+    "statut": "traduite",
+    "enonce": "What is the name of the phenomenon, brought to light in studies at the Western Electric plant in Cicero between 1924 and 1932, whereby simply observing employees changes their behavior at work?",
+    "reponse": "The Hawthorne effect",
+    "choix": [
+      "The Hawthorne effect",
+      "The Pygmalion effect",
+      "The halo effect",
+      "The self-fulfilling prophecy"
+    ],
+    "notesParChoix": null,
+    "explication": "In the first experiments, run by Western Electric itself, the lighting was varied: productivity rose both when the light increased and when it decreased. Workers were supposedly reacting to being observed, not to the material conditions themselves.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Hawthorne",
+    "astuce": null
+  },
+  {
+    "id": "492ec139-00fd-43d8-9bf0-dd47a09c94f0",
+    "statut": "traduite",
+    "enonce": "In sociology, what is the name for the set of resources a person can draw on through their network of relationships and membership in groups?",
+    "reponse": "Social capital",
+    "choix": [
+      "Social capital",
+      "Cultural capital",
+      "Symbolic capital",
+      "Economic capital"
+    ],
+    "notesParChoix": {
+      "Cultural capital": "For Bourdieu, what one knows rather than who one knows: knowledge, diplomas, cultural goods.",
+      "Symbolic capital": "The prestige, honor, and recognition that any form of capital is worth when it is recognized as legitimate.",
+      "Economic capital": "A person's economic resources: income and wealth."
+    },
+    "explication": "This concept, developed notably by Pierre Bourdieu and James Coleman, complements the notions of economic and cultural capital.\n\nSource: https://fr.wikipedia.org/wiki/Capital_social_(sociologie)",
+    "astuce": "Social capital: who one knows; cultural: what one knows; economic: what one has."
+  },
+  {
+    "id": "4a9dce16-3923-4bd4-bc4b-c379b8aed760",
+    "statut": "traduite",
+    "enonce": "In sociology, what is the name for the ways of acting, thinking, and feeling, external to the individual, that impose themselves with coercive force and form the very object of the discipline?",
+    "reponse": "The social fact",
+    "choix": [
+      "The social fact",
+      "Habitus",
+      "Social capital",
+      "Anomie"
+    ],
+    "notesParChoix": {
+      "Habitus": "A notion taken up by Mauss and then popularized by Pierre Bourdieu: lasting dispositions the individual has internalized, not ways of doing things that remain external.",
+      "Social capital": "Resources a person can draw on through a network of relationships (Bourdieu, Putnam): an individual asset, not a collective constraint.",
+      "Anomie": "Another concept of Durkheim's (Suicide, 1897): society's failure to regulate the individual, almost the opposite of an imposed constraint."
+    },
+    "explication": "Émile Durkheim defined this concept in The Rules of Sociological Method (1895), whose first rule is to “consider social facts as things.”\n\nSource: https://fr.wikipedia.org/wiki/Fait_social",
+    "astuce": "A social FACT is a FACT of life: it imposes itself, like it or not."
+  },
+  {
+    "id": "b23c7164-14a7-4633-83a1-1bafdab3c30b",
+    "statut": "traduite",
+    "enonce": "In Exchange and Power in Social Life (1964), which American sociologist develops a theory of social exchange linking interpersonal interactions, driven by the pursuit of intrinsic or extrinsic rewards, to larger-scale social structures?",
+    "reponse": "Peter Blau",
+    "choix": [
+      "Peter Blau",
+      "George Homans",
+      "Randall Collins",
+      "Erving Goffman"
+    ],
+    "notesParChoix": null,
+    "explication": "Blau distinguishes intrinsic rewards (love, esteem) from extrinsic rewards (money) in social exchanges, and shows how these face-to-face exchanges, first analyzed by George Homans at the micro level, add up to produce social structures at the macro level.\n\nSource: https://en.wikipedia.org/wiki/Peter_Blau",
+    "astuce": null
+  }
+]

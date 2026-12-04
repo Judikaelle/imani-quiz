@@ -1,0 +1,660 @@
+[
+  {
+    "id": "07c2ab2c-d16b-46ec-974e-ea3489e29fa1",
+    "statut": "traduite",
+    "enonce": "Which British cyclist holds the record for the most Tour de France stage wins, with 35 victories?",
+    "reponse": "Mark Cavendish",
+    "choix": ["Mark Cavendish", "Eddy Merckx", "Bernard Hinault", "Chris Froome"],
+    "notesParChoix": {
+      "Eddy Merckx": "The previous record holder with 34 stage wins, overtaken by Cavendish in 2024.",
+      "Bernard Hinault": "Five-time Tour winner, and third for stage wins (28), behind Cavendish and Merckx.",
+      "Chris Froome": "Four-time Tour winner, but with few stage wins by comparison."
+    },
+    "explication": "Cavendish broke Eddy Merckx's record (34 stage wins) at the 2024 Tour de France.\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_vainqueurs_du_Tour_de_France",
+    "astuce": null
+  },
+  {
+    "id": "74b0e7dd-87d7-40e0-a5ef-1e833ca7e0a8",
+    "statut": "traduite",
+    "enonce": "Which cyclist has held the hour record since 2022, covering 56.792 km in sixty minutes?",
+    "reponse": "Filippo Ganna",
+    "choix": ["Filippo Ganna", "Chris Boardman", "Bradley Wiggins", "Victor Campenaerts"],
+    "notesParChoix": {
+      "Chris Boardman": "His 56.375 km from 1996, in the “Superman” position, were excluded from the official record by the UCI; Ganna surpassed them in 2022.",
+      "Bradley Wiggins": "Held the hour record in 2015, since beaten by several riders.",
+      "Victor Campenaerts": "Held the record from 2019 (55.089 km) until August 2022, when Dan Bigham broke it."
+    },
+    "explication": "Ganna broke the record on October 8, 2022, in Grenchen, Switzerland, taking it from Dan Bigham, his race engineer, who had pushed it to 55.548 km seven weeks earlier.\n\nSource: https://fr.wikipedia.org/wiki/Record_de_l%27heure",
+    "astuce": "His nickname, “Top Ganna,” is a nod to Top Gun: Filippo Ganna flies like a fighter jet."
+  },
+  {
+    "id": "6e4bb293-704a-4850-8102-b529658affa0",
+    "statut": "traduite",
+    "enonce": "Which cyclist holds the record for the most days leading the Tour de France general classification, with 96 days in the yellow jersey?",
+    "reponse": "Eddy Merckx",
+    "choix": ["Eddy Merckx", "Bernard Hinault", "Lance Armstrong", "Chris Froome"],
+    "notesParChoix": {
+      "Bernard Hinault": "Second in the rankings, with a total well below Merckx's.",
+      "Lance Armstrong": "Stripped of his seven Tour de France wins, and far from Merckx's total of days in yellow.",
+      "Chris Froome": "Four-time Tour de France winner, but with a much lower total of days in yellow."
+    },
+    "explication": "Eddy Merckx wore the yellow jersey for 96 days across his Tour appearances between 1969 and 1975, more than three months; counting half-stages, he wore it 111 times.\n\nSource: https://fr.wikipedia.org/wiki/Eddy_Merckx",
+    "astuce": "“The Cannibal” devoured everything, even days in the yellow jersey: Eddy Merckx."
+  },
+  {
+    "id": "e29b2355-b2bf-4eca-af3d-fc80bdd039ee",
+    "statut": "traduite",
+    "enonce": "Which French cyclist, nicknamed “the Badger,” won the Tour de France five times?",
+    "reponse": "Bernard Hinault",
+    "choix": ["Bernard Hinault", "Jacques Anquetil", "Laurent Fignon", "Raymond Poulidor"],
+    "notesParChoix": {
+      "Jacques Anquetil": "Five Tours as well: the nickname is what tells them apart.",
+      "Laurent Fignon": "Two Tours de France, not five.",
+      "Raymond Poulidor": "Never won the Tour de France."
+    },
+    "explication": "The Breton won the Tour in 1978, 1979, 1981, 1982 and 1985. His 1985 win remains the last by a French rider.\n\nSource: https://fr.wikipedia.org/wiki/Bernard_Hinault",
+    "astuce": "B for Badger, B for Bernard: Bernard Hinault."
+  },
+  {
+    "id": "c6ad658f-cc1b-42b5-a972-e5eb1525af3c",
+    "statut": "traduite",
+    "enonce": "Which manager led Manchester United for 26 years, from 1986 to 2013, winning 13 English league titles?",
+    "reponse": "Sir Alex Ferguson",
+    "choix": ["Sir Alex Ferguson", "Arsène Wenger", "José Mourinho", "Pep Guardiola"],
+    "notesParChoix": {
+      "José Mourinho": "Also managed Manchester United, but only from 2016 to 2018."
+    },
+    "explication": "He remains the most successful manager in the history of the English league.\n\nSource: https://fr.wikipedia.org/wiki/Alex_Ferguson",
+    "astuce": "“Fergie Time”: the stoppage time that seemed to last until Ferguson's United scored."
+  },
+  {
+    "id": "7de4364b-ae86-40e5-b3a8-7c2978c59de7",
+    "statut": "traduite",
+    "enonce": "What is the name of the prestigious grass-court tennis tournament played in London since 1877?",
+    "reponse": "Wimbledon",
+    "choix": ["Wimbledon", "French Open", "US Open", "Australian Open"],
+    "notesParChoix": {
+      "French Open": "Played on clay, in Paris.",
+      "US Open": "Played on hard courts, in New York; it was played on grass until 1974.",
+      "Australian Open": "Played on hard courts, in Melbourne; it left grass in 1988."
+    },
+    "explication": "The oldest tennis tournament in the world, Wimbledon is the only one of the four Grand Slam tournaments still played on grass. It also requires almost entirely white clothing, a rule dating back to 1963, although players have worn white there since the earliest editions.\n\nSource: https://fr.wikipedia.org/wiki/Tournoi_de_Wimbledon",
+    "astuce": null
+  },
+  {
+    "id": "ab90c962-df49-4ba7-9cc8-28f75444d8c9",
+    "statut": "traduite",
+    "enonce": "Which Norwegian skier won eight Olympic cross-country skiing titles between 1992 and 1998?",
+    "reponse": "Bjørn Dæhlie",
+    "choix": ["Bjørn Dæhlie", "Ole Einar Bjørndalen", "Marit Bjørgen", "Thomas Alsgaard"],
+    "notesParChoix": {
+      "Ole Einar Bjørndalen": "Matched this total of eight Olympic gold medals, but in biathlon, not cross-country skiing.",
+      "Marit Bjørgen": "Cross-country skier with fifteen Olympic medals, eight of them titles as well, but won between 2010 and 2018.",
+      "Thomas Alsgaard": "Norwegian cross-country skier, five-time Olympic champion between 1994 and 2002."
+    },
+    "explication": "Bjørn Dæhlie won his eight gold medals in Albertville (1992), Lillehammer (1994) and Nagano (1998). That total, matched by Marit Bjørgen in 2018, was surpassed by Johannes Høsflot Klæbo, an eleven-time champion after the 2026 Milan Cortina Games.\n\nSource: https://fr.wikipedia.org/wiki/Bjørn_Dæhlie",
+    "astuce": null
+  },
+  {
+    "id": "764b8c9c-3d79-45dc-88a5-822ce003f742",
+    "statut": "traduite",
+    "enonce": "Which soccer player held, from 2014 to 2026, the record for the most goals scored at men's World Cup finals tournaments, with 16?",
+    "reponse": "Miroslav Klose",
+    "choix": ["Miroslav Klose", "Ronaldo (Brazil)", "Gerd Müller", "Just Fontaine"],
+    "notesParChoix": {
+      "Ronaldo (Brazil)": "Record holder from 2006 to 2014 with 15 goals, overtaken by Klose in the semifinal of the 2014 World Cup.",
+      "Gerd Müller": "Record holder from 1974 to 2006 with 14 goals.",
+      "Just Fontaine": "13 goals, all scored in 1958: the record for a single tournament, still standing."
+    },
+    "explication": "Miroslav Klose scored his 16 World Cup finals goals between 2002 and 2014. His record fell at the 2026 World Cup: Lionel Messi passed it (21 goals), then Kylian Mbappé, the new record holder with 22 goals.\n\nSource: https://fr.wikipedia.org/wiki/Miroslav_Klose",
+    "astuce": null
+  },
+  {
+    "id": "beb31e5b-b855-4d77-a060-2805685ce9c9",
+    "statut": "traduite",
+    "enonce": "Which Argentine soccer player is remembered for his “Hand of God” goal at the 1986 World Cup?",
+    "reponse": "Diego Maradona",
+    "choix": ["Diego Maradona", "Lionel Messi", "Mario Kempes", "Gabriel Batistuta"],
+    "notesParChoix": null,
+    "explication": "In the same quarterfinal against England, Maradona scored a second goal a few minutes later, voted “Goal of the Century” in 2002 in a poll on FIFA's website.\n\nSource: https://fr.wikipedia.org/wiki/Diego_Maradona",
+    "astuce": "MARADONA sounds like MADONNA: a name made for the Hand of God."
+  },
+  {
+    "id": "2e282f13-2158-4439-aaf9-65fef1fba961",
+    "statut": "traduite",
+    "enonce": "Which Brazilian soccer player, the only one to have won three World Cups (1958, 1962, 1970), is considered one of the greatest in the history of the game?",
+    "reponse": "Pelé",
+    "choix": ["Pelé", "Ronaldo", "Ronaldinho", "Garrincha"],
+    "notesParChoix": null,
+    "explication": "Pelé scored his first World Cup goal at just 17, in 1958. The first three stars on Brazil's jersey were all won with him.\n\nSource: https://fr.wikipedia.org/wiki/Pel%C3%A9",
+    "astuce": null
+  },
+  {
+    "id": "2b9d301f-f806-4eb9-8df3-b9269d5c6929",
+    "statut": "traduite",
+    "enonce": "Which soccer player holds the record for the most Ballon d'Or awards?",
+    "reponse": "Lionel Messi",
+    "choix": ["Lionel Messi", "Cristiano Ronaldo", "Diego Maradona", "Alfredo Di Stéfano"],
+    "notesParChoix": null,
+    "explication": "He won eight between 2009 and 2023 (2009, 2010, 2011, 2012, 2015, 2019, 2021 and 2023), the last after winning the 2022 World Cup with Argentina.\n\nSource: https://fr.wikipedia.org/wiki/Lionel_Messi",
+    "astuce": null
+  },
+  {
+    "id": "0783095e-b96f-4d4e-8122-f8df68dd58fb",
+    "statut": "traduite",
+    "enonce": "Which soccer player holds, as of 2026, the men's record for the most international appearances, all countries combined, with more than 230 caps?",
+    "reponse": "Cristiano Ronaldo",
+    "choix": ["Cristiano Ronaldo", "Lionel Messi", "Bader Al-Mutawa", "Iker Casillas"],
+    "notesParChoix": {
+      "Lionel Messi": "Argentine star with many caps, but a lower total than Ronaldo's.",
+      "Bader Al-Mutawa": "Kuwaiti international, holder of the caps record until Ronaldo passed him in 2023.",
+      "Iker Casillas": "Iconic Spanish goalkeeper, 167 caps in his career."
+    },
+    "explication": "Cristiano Ronaldo became the most-capped player in men's soccer history in 2023; he had 234 caps for Portugal in October 2026, the men's record across all countries (among women, American Kristine Lilly has 354).\n\nSource: https://fr.wikipedia.org/wiki/Cristiano_Ronaldo",
+    "astuce": null
+  },
+  {
+    "id": "21498ccd-f715-4818-944f-95458817cffe",
+    "statut": "traduite",
+    "enonce": "Which French soccer player, a 1998 world champion, later became coach of Real Madrid, winning three consecutive Champions League titles with the club?",
+    "reponse": "Zinedine Zidane",
+    "choix": ["Zinedine Zidane", "Didier Deschamps", "Laurent Blanc", "Marcel Desailly"],
+    "notesParChoix": null,
+    "explication": "As a player, he scored two headers in the 1998 World Cup final — France's captain at the time was Didier Deschamps — and was then named best player of the 2006 World Cup despite being sent off in the final for a now-famous headbutt.\n\nSource: https://fr.wikipedia.org/wiki/Zin%C3%A9dine_Zidane",
+    "astuce": null
+  },
+  {
+    "id": "d195e3f1-09ba-4b65-bb70-95d93ee037d7",
+    "statut": "traduite",
+    "enonce": "Which French soccer player, a three-time Ballon d'Or winner in the 1980s, later became president of UEFA?",
+    "reponse": "Michel Platini",
+    "choix": ["Michel Platini", "Zinedine Zidane", "Jean-Pierre Papin", "Raymond Kopa"],
+    "notesParChoix": null,
+    "explication": "Suspended by FIFA in late 2015 over a payment received from Sepp Blatter, he announced his resignation from UEFA in May 2016; the Swiss courts acquitted him in 2022, then again on appeal in 2025.\n\nSource: https://fr.wikipedia.org/wiki/Michel_Platini",
+    "astuce": "Three times gold, and PLATINum in the name: PLATINi."
+  },
+  {
+    "id": "ca92794a-cca3-4c41-ac1a-b48166cc1286",
+    "statut": "traduite",
+    "enonce": "Which American golfer, winner of 15 major championships, dominated his sport in the 2000s?",
+    "reponse": "Tiger Woods",
+    "choix": ["Tiger Woods", "Jack Nicklaus", "Phil Mickelson", "Arnold Palmer"],
+    "notesParChoix": null,
+    "explication": "Twelve of his fifteen major titles came between 2000 and 2009; the first dates from 1997, the last from 2019, at the Masters in Augusta.\n\nSource: https://fr.wikipedia.org/wiki/Tiger_Woods",
+    "astuce": "The tiger in the logo of Tiger Woods's brand has 15 stripes, one for each major he won."
+  },
+  {
+    "id": "9790a93f-bfa5-4e04-bff4-687a21003146",
+    "statut": "traduite",
+    "enonce": "Which golfer still holds the record for the most major championships won in a career, with 18 titles?",
+    "reponse": "Jack Nicklaus",
+    "choix": ["Jack Nicklaus", "Tiger Woods", "Arnold Palmer", "Gary Player"],
+    "notesParChoix": {
+      "Tiger Woods": "Has 15, three fewer than Nicklaus, the last at the 2019 Masters.",
+      "Arnold Palmer": "A great figure of American golf, with 7 major titles in his career.",
+      "Gary Player": "South African golfer, 9 major titles, far from Nicklaus's record."
+    },
+    "explication": "Nicklaus built this record between 1962 and 1986, including six wins at the Masters in Augusta alone.\n\nSource: https://fr.wikipedia.org/wiki/Jack_Nicklaus",
+    "astuce": "Tiger spent years chasing the Golden Bear: Jack Nicklaus's 18 majors still stand."
+  },
+  {
+    "id": "ac6e356a-a87f-4f54-a825-45a4d456b977",
+    "statut": "traduite",
+    "enonce": "Which Italian stage race, held every May, is one of cycling's three “Grand Tours” along with the Tour de France and the Vuelta?",
+    "reponse": "Giro d'Italia",
+    "choix": ["Giro d'Italia", "Milan–San Remo", "Tirreno–Adriatico", "Tour of Lombardy"],
+    "notesParChoix": {
+      "Milan–San Remo": "A one-day Italian classic, raced in March: the longest one-day professional race (298 km).",
+      "Tirreno–Adriatico": "An Italian stage race, but lasting about a week, raced in March or April between the Tyrrhenian and Adriatic Seas.",
+      "Tour of Lombardy": "A one-day Italian classic, raced in October: the “Race of the Falling Leaves.”"
+    },
+    "explication": "Its first edition dates back to 1909.\n\nSource: https://fr.wikipedia.org/wiki/Tour_d%27Italie",
+    "astuce": "GIRO means “tour” in Italian: the Giro d'Italia is the Tour of Italy."
+  },
+  {
+    "id": "3f7cd695-68f9-4f7f-b08f-fcf2a440977a",
+    "statut": "traduite",
+    "enonce": "Which climber broke the speed climbing world record twice on the same day, in Bali in May 2025, bringing it down to 4.64 s?",
+    "reponse": "Sam Watson",
+    "choix": ["Sam Watson", "Zhao Yicheng", "Veddriq Leonardo", "Reza Alipour"],
+    "notesParChoix": {
+      "Zhao Yicheng": "Chinese climber born in 2009: he took the record from Watson in April 2026 (4.58 s in Sanya), then lowered it to 4.54 s in May in Wujiang, a year after Bali.",
+      "Veddriq Leonardo": "Indonesian, Olympic champion in Paris in 2024, twice world record holder (5.20 s in 2021, 4.90 s in 2023), before Watson beat him in April 2024.",
+      "Reza Alipour": "Iranian, world record holder in 2017 with 5.48 s, a time beaten many times since."
+    },
+    "explication": "On May 3, 2025, at the World Cup in Bali, American Sam Watson lowered his own world record to 4.67 s in the semifinal, then to 4.64 s in the final. China's Zhao Yicheng took it from him in April 2026 (4.58 s), before going down to 4.54 s in May, in Wujiang.\n\nSource: https://fr.wikipedia.org/wiki/Escalade_de_vitesse",
+    "astuce": null
+  },
+  {
+    "id": "b91e4899-c1a7-43c8-9ca8-5ca33c64dc4a",
+    "statut": "traduite",
+    "enonce": "Which weightlifter raised the super-heavyweight (+109 kg) snatch world record to 225 kg in December 2021?",
+    "reponse": "Lasha Talakhadze",
+    "choix": ["Lasha Talakhadze", "Hossein Rezazadeh", "Behdad Salimikordasiabi", "Yury Zakharevich"],
+    "notesParChoix": {
+      "Hossein Rezazadeh": "Former Iranian super-heavyweight record holder, since surpassed by Talakhadze.",
+      "Behdad Salimikordasiabi": "Top-level Iranian weightlifter, but without this particular record.",
+      "Yury Zakharevich": "Soviet record holder of the 1980s, long since surpassed."
+    },
+    "explication": "Georgia's Lasha Talakhadze lifted it at the World Championships in Tashkent. The +109 kg category disappeared in 2025, with the overhaul of the weight classes: this record now belongs to history.\n\nSource: https://en.wikipedia.org/wiki/List_of_world_records_in_Olympic_weightlifting",
+    "astuce": null
+  },
+  {
+    "id": "6f2b3a3c-a6af-4622-8dd2-11ffaa017741",
+    "statut": "traduite",
+    "enonce": "Which baseball player holds the Major League record for career home runs, with 762?",
+    "reponse": "Barry Bonds",
+    "choix": ["Barry Bonds", "Hank Aaron", "Babe Ruth", "Alex Rodriguez"],
+    "notesParChoix": {
+      "Hank Aaron": "Former career record holder (755 home runs), passed by Bonds in 2007.",
+      "Babe Ruth": "Historic baseball legend, record holder until 1974 with 714 home runs.",
+      "Alex Rodriguez": "Among the best home run hitters in history, but far from Bonds's total."
+    },
+    "explication": "Bonds passed Hank Aaron's record (755) in 2007, a feat made controversial by suspicions of doping.\n\nSource: https://fr.wikipedia.org/wiki/Barry_Bonds",
+    "astuce": "The home run king has agent 007's name, give or take an S: Barry BONDS, record holder since 2007."
+  },
+  {
+    "id": "787b2700-68ca-4518-8f2b-41ce5e032400",
+    "statut": "traduite",
+    "enonce": "Which American basketball player has held, since 2023, the record for the most career points in the NBA?",
+    "reponse": "LeBron James",
+    "choix": ["LeBron James", "Kareem Abdul-Jabbar", "Kobe Bryant", "Karl Malone"],
+    "notesParChoix": {
+      "Kareem Abdul-Jabbar": "Record holder from 1984 to 2023, with 38,387 points.",
+      "Kobe Bryant": "Fourth-highest scorer in history (33,643 points), passed by LeBron James in 2020.",
+      "Karl Malone": "Third-highest scorer in history (36,928 points), passed by LeBron James in 2022."
+    },
+    "explication": "He broke the record Kareem Abdul-Jabbar had held since 1984.\n\nSource: https://fr.wikipedia.org/wiki/LeBron_James",
+    "astuce": "Nicknamed “King James,” LeBron is the KING of NBA scoring."
+  },
+  {
+    "id": "ea0726ad-3acd-45aa-bd49-155a65150b74",
+    "statut": "traduite",
+    "enonce": "Which American basketball player, nicknamed “His Airness,” won six NBA titles with the Chicago Bulls in the 1990s?",
+    "reponse": "Michael Jordan",
+    "choix": ["Michael Jordan", "Kobe Bryant", "LeBron James", "Magic Johnson"],
+    "notesParChoix": null,
+    "explication": "Considered by a large majority of observers to be the greatest basketball player in history, Jordan won his six NBA titles in six Finals appearances, never losing at that ultimate stage.\n\nSource: https://fr.wikipedia.org/wiki/Michael_Jordan",
+    "astuce": "His AIRness is AIR Jordan, the name of his famous sneakers."
+  },
+  {
+    "id": "0d0610c9-4b90-4efd-854d-69c7d4085425",
+    "statut": "traduite",
+    "enonce": "Which West Indian cricketer holds the record for the highest individual score in a Test match, with 400 runs not out, in 2004?",
+    "reponse": "Brian Lara",
+    "choix": ["Brian Lara", "Sachin Tendulkar", "Don Bradman", "Matthew Hayden"],
+    "notesParChoix": {
+      "Sachin Tendulkar": "The leading run-scorer in Test history over a career, but not this record.",
+      "Don Bradman": "Considered the greatest batter in history; he held this record with 334 runs in 1930, beaten as early as 1933.",
+      "Matthew Hayden": "Had held the record with 380 runs in 2003, before being overtaken by Lara."
+    },
+    "explication": "Lara achieved this feat against England, in Antigua, ten years after first breaking the record there with 375 runs.\n\nSource: https://fr.wikipedia.org/wiki/Brian_Lara",
+    "astuce": "Lara loves records: 400 in Tests, and 501 in first-class cricket, for Warwickshire in 1994."
+  },
+  {
+    "id": "547679d4-a1e6-47a1-b221-bb7cf0877b40",
+    "statut": "traduite",
+    "enonce": "Which cricketer holds the record for the most wickets taken in Test cricket, with 800 in his career?",
+    "reponse": "Muttiah Muralitharan",
+    "choix": ["Muttiah Muralitharan", "Shane Warne", "Anil Kumble", "James Anderson"],
+    "notesParChoix": {
+      "Shane Warne": "Second on the all-time list with 708 Test wickets.",
+      "Anil Kumble": "Indian leg-spinner, the third-highest wicket-taker in history when he retired in 2008, with 619 wickets, far from Muralitharan's 800.",
+      "James Anderson": "English fast bowler, retired in 2024 with 704 Test wickets: a record for a fast bowler, behind Muralitharan (800) and Warne (708)."
+    },
+    "explication": "Sri Lanka's Muttiah Muralitharan ended his Test career with 800 wickets, becoming the first player in history to reach that total: the 800th fell to the last ball he bowled in his last match, in 2010.\n\nSource: https://fr.wikipedia.org/wiki/Muttiah_Muralitharan",
+    "astuce": null
+  },
+  {
+    "id": "30ab4a41-abe1-47a3-b180-64871820a46f",
+    "statut": "traduite",
+    "enonce": "Which cricketer is the only one in history to have scored 100 centuries (at least 100 runs in a single innings) in international matches?",
+    "reponse": "Sachin Tendulkar",
+    "choix": ["Sachin Tendulkar", "Ricky Ponting", "Virat Kohli", "Brian Lara"],
+    "notesParChoix": {
+      "Ricky Ponting": "Third on the list with 71 international centuries, overtaken by Virat Kohli in December 2022.",
+      "Virat Kohli": "Second in history behind Tendulkar: he has passed 80 international centuries, without reaching a hundred.",
+      "Brian Lara": "Holds the record for the highest individual Test score, but not this centuries record."
+    },
+    "explication": "India's Sachin Tendulkar became, on March 16, 2012, against Bangladesh, the first and only player to reach 100 centuries in international cricket: 51 in Test cricket and 49 in One Day Internationals.\n\nSource: https://en.wikipedia.org/wiki/Sachin_Tendulkar",
+    "astuce": null
+  },
+  {
+    "id": "dad3cfce-db09-41f0-a927-79ca8a1154f5",
+    "statut": "traduite",
+    "enonce": "Which English darts player holds the record for the most world championship titles, with 16 in his career?",
+    "reponse": "Phil Taylor",
+    "choix": ["Phil Taylor", "Michael van Gerwen", "Eric Bristow", "Luke Littler"],
+    "notesParChoix": {
+      "Michael van Gerwen": "Dutch, and only a three-time world champion (2014, 2017, 2019).",
+      "Eric Bristow": "Darts legend of the 1980s, five world titles in his career.",
+      "Luke Littler": "Young English prodigy, a world champion but still far from Taylor's total."
+    },
+    "explication": "Two of his titles came from the BDO (1990, 1992); the other fourteen from the PDC, the organization born of the 1993 split, including eight in a row from 1995 to 2002.\n\nSource: https://en.wikipedia.org/wiki/Phil_Taylor_(darts_player)",
+    "astuce": null
+  },
+  {
+    "id": "e25a7f07-8a17-478b-85be-fdd185bf1585",
+    "statut": "traduite",
+    "enonce": "Which Portuguese soccer player won five Ballon d'Or awards between 2008 and 2017?",
+    "reponse": "Cristiano Ronaldo",
+    "choix": ["Cristiano Ronaldo", "Luís Figo", "Eusébio", "Pepe"],
+    "notesParChoix": {
+      "Luís Figo": "A single Ballon d'Or, not five.",
+      "Eusébio": "A single Ballon d'Or, not five.",
+      "Pepe": "A defender, never a Ballon d'Or winner."
+    },
+    "explication": "He first won it in 2008 with Manchester United, then four times in a Real Madrid shirt: in 2013, 2014, 2016 and 2017.\n\nSource: https://fr.wikipedia.org/wiki/Cristiano_Ronaldo",
+    "astuce": null
+  },
+  {
+    "id": "ee9ca0b2-0834-4989-913c-d75b193a600d",
+    "statut": "traduite",
+    "enonce": "Which Canadian ice hockey player, nicknamed “The Great One,” holds most of the NHL's offensive records?",
+    "reponse": "Wayne Gretzky",
+    "choix": ["Wayne Gretzky", "Mario Lemieux", "Bobby Orr", "Sidney Crosby"],
+    "notesParChoix": null,
+    "explication": "He ended his career with 894 goals, 1,963 assists and 2,857 points in the regular season. The assists and points records still stand; the goals record was taken from him by Alex Ovechkin on April 6, 2025.\n\nSource: https://fr.wikipedia.org/wiki/Wayne_Gretzky",
+    "astuce": "The GREat One is GREtzky."
+  },
+  {
+    "id": "d8f78a8d-c7fc-4cc1-8cf8-bc1bce63bd0c",
+    "statut": "traduite",
+    "enonce": "Which snooker player holds the record for the most maximum breaks made in official competition, with 17 perfect breaks?",
+    "reponse": "Ronnie O'Sullivan",
+    "choix": ["Ronnie O'Sullivan", "Stephen Hendry", "John Higgins", "Steve Davis"],
+    "notesParChoix": {
+      "Stephen Hendry": "Scottish snooker legend, with eleven official maximum breaks, far from O'Sullivan's total.",
+      "John Higgins": "Multiple world champion, second for official maximum breaks, with 13.",
+      "Steve Davis": "The dominant player of the 1980s, he has only one official maximum break."
+    },
+    "explication": "O'Sullivan also holds the record for the fastest maximum break in history, made in under six minutes at the 1997 World Championship.\n\nSource: https://fr.wikipedia.org/wiki/Ronnie_O%27Sullivan",
+    "astuce": null
+  },
+  {
+    "id": "58907e8d-4d54-4f91-9e09-c7059c5c78f6",
+    "statut": "traduite",
+    "enonce": "Which snooker player became, in 1990 at age 21, the youngest professional world champion in history?",
+    "reponse": "Stephen Hendry",
+    "choix": ["Stephen Hendry", "Ronnie O'Sullivan", "Alex Higgins", "Judd Trump"],
+    "notesParChoix": {
+      "Ronnie O'Sullivan": "Seven world titles, a modern-era record shared with Hendry, but a first title in 2001, at 25.",
+      "Alex Higgins": "World champion in 1972 and 1982, nicknamed “Hurricane”; the youngest champion before Hendry, at 22 in 1972.",
+      "Judd Trump": "English world champion in 2019, at 29, much later in life than Hendry."
+    },
+    "explication": "Stephen Hendry won his first world title in 1990 at just 21, a record for precocity that still stands in professional snooker.\n\nSource: https://fr.wikipedia.org/wiki/Championnat_du_monde_de_snooker",
+    "astuce": null
+  },
+  {
+    "id": "f23ae72c-23c1-4bcb-ab10-dd44711d4eab",
+    "statut": "traduite",
+    "enonce": "Which tennis player holds the all-time record for the most weeks at No. 1 in the ATP rankings, with 428 weeks?",
+    "reponse": "Novak Djokovic",
+    "choix": ["Novak Djokovic", "Roger Federer", "Rafael Nadal", "Pete Sampras"],
+    "notesParChoix": {
+      "Roger Federer": "Second on the all-time list with 310 weeks as world No. 1.",
+      "Rafael Nadal": "Held the world No. 1 spot, but for a much lower total of weeks.",
+      "Pete Sampras": "The all-time record holder before the Djokovic–Federer era, with 286 weeks at No. 1."
+    },
+    "explication": "In February 2023, he passed Steffi Graf's 377 weeks, until then the record for men and women combined.\n\nSource: https://fr.wikipedia.org/wiki/Novak_Djokovic",
+    "astuce": null
+  },
+  {
+    "id": "3b7962ca-b543-4ea6-ae64-cd4530191d3e",
+    "statut": "traduite",
+    "enonce": "Which tennis player holds, to date, the men's record for the most singles titles at the four major tournaments?",
+    "reponse": "Novak Djokovic",
+    "choix": ["Novak Djokovic", "Rafael Nadal", "Roger Federer", "Pete Sampras"],
+    "notesParChoix": {
+      "Rafael Nadal": "22 Grand Slam singles titles, including a record 14 at the French Open; retired since the end of 2024.",
+      "Roger Federer": "20 Grand Slam titles, including a record eight at Wimbledon; the first player of the Open Era to reach that total, in 2018.",
+      "Pete Sampras": "14 Grand Slam titles, the men's record from 2000 until Federer passed it."
+    },
+    "explication": "Novak Djokovic has 24 Grand Slam singles titles — the last at the 2023 US Open — ahead of Rafael Nadal (22) and Roger Federer (20). He has also spent more weeks ranked world No. 1 than any other player.\n\nSource: https://fr.wikipedia.org/wiki/Novak_Djokovic",
+    "astuce": null
+  },
+  {
+    "id": "e18a7141-6aee-4757-9fbf-042d56411dc3",
+    "statut": "traduite",
+    "enonce": "Which Spanish tennis player won a record 14 French Open titles?",
+    "reponse": "Rafael Nadal",
+    "choix": ["Rafael Nadal", "Roger Federer", "Novak Djokovic", "Carlos Alcaraz"],
+    "notesParChoix": null,
+    "explication": "He lost there only four times (2009, 2015, 2021 and 2024) in nineteen appearances.\n\nSource: https://fr.wikipedia.org/wiki/Rafael_Nadal",
+    "astuce": null
+  },
+  {
+    "id": "c446409e-1f1d-4a96-abbd-245552adfffe",
+    "statut": "traduite",
+    "enonce": "Which tennis player became, in 2022 at just 19 years and 4 months, the youngest ATP world No. 1 in history?",
+    "reponse": "Carlos Alcaraz",
+    "choix": ["Carlos Alcaraz", "Lleyton Hewitt", "Rafael Nadal", "Marat Safin"],
+    "notesParChoix": {
+      "Lleyton Hewitt": "The former record holder (20 years and 8 months, in 2001), overtaken by Alcaraz in 2022.",
+      "Rafael Nadal": "Became world No. 1 later in his career, at 22.",
+      "Marat Safin": "No. 1 in November 2000, at 20, he was then the youngest in history, before being overtaken by Hewitt in 2001."
+    },
+    "explication": "Carlos Alcaraz became world No. 1 at 19 years and 4 months after winning the 2022 US Open, breaking the previous record held by Lleyton Hewitt.\n\nSource: https://fr.wikipedia.org/wiki/Carlos_Alcaraz",
+    "astuce": null
+  },
+  {
+    "id": "427196dd-d07d-4de3-928b-e92fa9a56d8d",
+    "statut": "traduite",
+    "enonce": "Which tennis player, long the world No. 1, won a record 8 men's singles titles at Wimbledon?",
+    "reponse": "Roger Federer",
+    "choix": ["Roger Federer", "Rafael Nadal", "Novak Djokovic", "Pete Sampras"],
+    "notesParChoix": {
+      "Rafael Nadal": "Two Wimbledon titles (2008 and 2010); his own record is at the French Open, with fourteen wins.",
+      "Novak Djokovic": "Seven Wimbledon titles, the last in 2022: one fewer than Federer.",
+      "Pete Sampras": "Seven Wimbledon titles between 1993 and 2000: the record, until Federer's eighth in 2017."
+    },
+    "explication": "The Swiss won Wimbledon five times in a row, from 2003 to 2007, then in 2009, 2012 and 2017; Novak Djokovic and Pete Sampras have seven. He ended his career in 2022, at the Laver Cup.\n\nSource: https://fr.wikipedia.org/wiki/Roger_Federer",
+    "astuce": null
+  },
+  {
+    "id": "d333e6e2-6368-4c1d-9832-255eae17b4b6",
+    "statut": "traduite",
+    "enonce": "Which player holds the record for the most goals scored in Champions League history, with 141?",
+    "reponse": "Cristiano Ronaldo",
+    "choix": ["Cristiano Ronaldo", "Lionel Messi", "Robert Lewandowski", "Raúl"],
+    "notesParChoix": {
+      "Lionel Messi": "The competition's second-highest scorer, behind Ronaldo.",
+      "Robert Lewandowski": "Polish striker, among today's top scorers, far behind Ronaldo.",
+      "Raúl": "Long the all-time top scorer, before being overtaken by Messi, then Ronaldo."
+    },
+    "explication": "Ronaldo scored 105 of them with Real Madrid, the rest with Manchester United and Juventus.\n\nSource: https://fr.wikipedia.org/wiki/Meilleurs_buteurs_de_la_Ligue_des_champions_de_l%27UEFA",
+    "astuce": null
+  },
+  {
+    "id": "499ebd40-0b3d-48fd-9459-cd275c9400ed",
+    "statut": "traduite",
+    "enonce": "Which player holds the record for the most points scored in a single NBA game, with 100?",
+    "reponse": "Wilt Chamberlain",
+    "choix": ["Wilt Chamberlain", "Kobe Bryant", "Michael Jordan", "LeBron James"],
+    "notesParChoix": {
+      "Kobe Bryant": "Third-best single-game performance in the NBA, with 81 points in 2006, behind Bam Adebayo's 83 points in 2026.",
+      "Michael Jordan": "His single-game high tops out at 69 points, far from Chamberlain's 100.",
+      "LeBron James": "Holds the career points record, but has never scored 100 in a game."
+    },
+    "explication": "Chamberlain scored that total on March 2, 1962, against the New York Knicks. The record still stands: Bam Adebayo came closest, with 83 points on March 10, 2026, ahead of Kobe Bryant's 81 in 2006.\n\nSource: https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+    "astuce": null
+  },
+  {
+    "id": "36ba2be6-c77d-42b8-84de-2b300daaa8f4",
+    "statut": "traduite",
+    "enonce": "Which judoka holds the record for the most individual world championship titles, with 11?",
+    "reponse": "Teddy Riner",
+    "choix": ["Teddy Riner", "David Douillet", "Naoya Ogawa", "Yasuhiro Yamashita"],
+    "notesParChoix": {
+      "David Douillet": "French, four-time world champion and two-time Olympic champion (1996, 2000): far from Riner's eleven world titles.",
+      "Naoya Ogawa": "Japanese, four-time world champion from 1987 to 1991, three times in the open category (one more than Riner): far, overall, from the Frenchman's eleven titles.",
+      "Yasuhiro Yamashita": "Japanese legend, four-time world champion and 1984 Olympic champion, unbeaten from 1977 until his retirement in 1985 (203 straight wins): fewer world titles than Riner."
+    },
+    "explication": "France's Teddy Riner won his 11 individual world titles from 2007 to 2023: nine at over 100 kg, two in the open category. He is also a five-time Olympic champion (three individual titles and two in mixed team events), which makes him the most decorated judoka in history.\n\nSource: https://fr.wikipedia.org/wiki/Teddy_Riner",
+    "astuce": "Teddy Riner's eleven world titles: a whole soccer team, one title per player."
+  },
+  {
+    "id": "ef06e3a5-c07b-4778-ad06-add0607cccc0",
+    "statut": "traduite",
+    "enonce": "Which thrower has held the men's javelin world record since 1996, with 98.48 m set in Jena?",
+    "reponse": "Jan Železný",
+    "choix": ["Jan Železný", "Johannes Vetter", "Andreas Thorkildsen", "Thomas Röhler"],
+    "notesParChoix": {
+      "Johannes Vetter": "The best German thrower of recent years, came close to the record with 97.76 m without matching it.",
+      "Andreas Thorkildsen": "Norwegian two-time Olympic javelin champion, without this world record.",
+      "Thomas Röhler": "2016 Olympic javelin champion, with marks below Železný's."
+    },
+    "explication": "A three-time Olympic champion (1992, 1996, 2000), the Czech still holds this record more than thirty years later: no other thrower has reached 98 meters.\n\nSource: https://fr.wikipedia.org/wiki/Jan_Železný",
+    "astuce": "An IRON record: ŽELEZNÝ means “of iron” in Czech."
+  },
+  {
+    "id": "b2b89205-f735-46e7-9a0f-076c6611c561",
+    "statut": "traduite",
+    "enonce": "Which thrower has held the men's discus world record since April 2025, with 75.56 m, becoming the first to pass 75 meters?",
+    "reponse": "Mykolas Alekna",
+    "choix": ["Mykolas Alekna", "Jürgen Schult", "Virgilijus Alekna", "Daniel Ståhl"],
+    "notesParChoix": {
+      "Jürgen Schult": "World record holder from 1986 to 2024 (74.08 m), beaten by Mykolas Alekna in April 2024.",
+      "Virgilijus Alekna": "Two-time Olympic discus champion and Mykolas's father, but never held this record.",
+      "Daniel Ståhl": "Swedish discus world champion, who has never held the world record."
+    },
+    "explication": "Mykolas Alekna had first wiped out Jürgen Schult's record, which had stood since 1986, in April 2024 (74.35 m); on April 13, 2025, again in Ramona (Oklahoma), he raised it to 74.89 m, then to 75.56 m.\n\nSource: https://fr.wikipedia.org/wiki/Record_du_monde_du_lancer_du_disque",
+    "astuce": null
+  },
+  {
+    "id": "1978d5f5-2d0a-4774-b38a-840a49cbc69c",
+    "statut": "traduite",
+    "enonce": "Which Mongolian-born Japanese sumo wrestler holds the record for the most top-division tournament wins (yūshō), with 45 titles?",
+    "reponse": "Hakuhō",
+    "choix": ["Hakuhō", "Taihō", "Chiyonofuji", "Asashōryū"],
+    "notesParChoix": {
+      "Taihō": "The former record holder with 32 titles, overtaken by Hakuhō in January 2015.",
+      "Chiyonofuji": "Great yokozuna of the 1980s, 31 titles in his career.",
+      "Asashōryū": "Another Mongolian-born yokozuna, with a far lower total than Hakuhō."
+    },
+    "explication": "Hakuhō won 45 tournaments in sumo's top division between 2006 and 2021, a record far above the previous one of 32 titles held by Taihō.\n\nSource: https://fr.wikipedia.org/wiki/Hakuhō_Shō",
+    "astuce": "Hakuhō borrowed his “hō” from Taihō, then took his record."
+  },
+  {
+    "id": "e31a2cf5-e981-40e6-add1-eaf5e42be184",
+    "statut": "traduite",
+    "enonce": "Which Russian wrestler, a three-time Olympic Greco-Roman champion and nine-time world champion, went unbeaten for thirteen years?",
+    "reponse": "Aleksandr Karelin",
+    "choix": ["Aleksandr Karelin", "Wilfried Dietrich", "Bruce Baumgartner", "Rulon Gardner"],
+    "notesParChoix": {
+      "Wilfried Dietrich": "Legendary West German wrestler, but without Karelin's record of titles.",
+      "Bruce Baumgartner": "American wrestler with multiple Olympic medals, but far from Karelin's nine world titles.",
+      "Rulon Gardner": "He is the one who ended Karelin's streak, in the final of the Sydney Games (2000)."
+    },
+    "explication": "His streak ended in the final of the Sydney Games, in 2000, when he lost by one point to American Rulon Gardner. His only other senior defeat dated back to the 1987 USSR championship.\n\nSource: https://fr.wikipedia.org/wiki/Aleksandr_Karelin",
+    "astuce": null
+  },
+  {
+    "id": "bde74e72-3292-4be5-a591-11d398cc32d3",
+    "statut": "traduite",
+    "enonce": "Which swimmer has held the long-course 100-meter freestyle world record since the Paris 2024 Games, in 46.40 s?",
+    "reponse": "Pan Zhanle",
+    "choix": ["Pan Zhanle", "Kyle Chalmers", "César Cielo", "David Popovici"],
+    "notesParChoix": {
+      "Kyle Chalmers": "Australian Olympic 100 m freestyle champion in 2016, without this record.",
+      "César Cielo": "Former Brazilian 100 m freestyle record holder, since surpassed.",
+      "David Popovici": "Romanian swimmer, world record holder in 2022 (46.86 s), since beaten by Pan Zhanle."
+    },
+    "explication": "China's Pan Zhanle set this record in the Olympic final in Paris on July 31, 2024, improving on his own record of 46.80 s.\n\nSource: https://fr.wikipedia.org/wiki/Records_du_monde_de_natation_messieurs",
+    "astuce": null
+  },
+  {
+    "id": "4a9713c8-7183-486b-82a3-e5074212976c",
+    "statut": "traduite",
+    "enonce": "Which swimmer has held the long-course 100-meter butterfly world record since the Tokyo 2020 Games, in 49.45 s?",
+    "reponse": "Caeleb Dressel",
+    "choix": ["Caeleb Dressel", "Michael Phelps", "Kristóf Milák", "Noè Ponti"],
+    "notesParChoix": {
+      "Michael Phelps": "Former 100 m butterfly record holder (49.82 s since 2009), overtaken by Dressel in 2019.",
+      "Kristóf Milák": "Olympic 100 m butterfly champion at Paris 2024; in August 2026, he swam 49.48 s, three hundredths off the record.",
+      "Noè Ponti": "Swiss swimmer, bronze medalist behind Dressel in Tokyo; he held the short-course world record (47.71 s in 2024), not the long-course one."
+    },
+    "explication": "Caeleb Dressel swam the 100 m butterfly in 49.45 s on July 31, 2021, at the Tokyo Olympics, improving on his own record set two years earlier at the World Championships in Gwangju.\n\nSource: https://fr.wikipedia.org/wiki/Caeleb_Dressel",
+    "astuce": null
+  },
+  {
+    "id": "d928a1cf-f3e2-4d41-b114-68cce07ac3a1",
+    "statut": "traduite",
+    "enonce": "Which swimmer holds the record for the most Olympic medals across all sports, with 28?",
+    "reponse": "Michael Phelps",
+    "choix": ["Michael Phelps", "Mark Spitz", "Ryan Lochte", "Ian Thorpe"],
+    "notesParChoix": null,
+    "explication": "His medals span four Games, from Athens 2004 to Rio 2016; at his first Games, in Sydney in 2000, he was fifteen and won none.\n\nSource: https://fr.wikipedia.org/wiki/Michael_Phelps",
+    "astuce": "PHELPS has as many Olympic medals as an ordinary February has days: 28."
+  },
+  {
+    "id": "43214156-0b59-4377-9b74-a824dc3e5750",
+    "statut": "traduite",
+    "enonce": "Which figure skater became, at the 1988 World Championships, the first to land a ratified quadruple jump in competition?",
+    "reponse": "Kurt Browning",
+    "choix": ["Kurt Browning", "Brian Boitano", "Elvis Stojko", "Brian Orser"],
+    "notesParChoix": {
+      "Brian Boitano": "American Olympic figure skating champion in 1988, but not the one who landed this jump.",
+      "Elvis Stojko": "A pioneer of the quadruple jump combination in the 1990s, after Browning.",
+      "Brian Orser": "Boitano's Canadian rival in the same era, without this record."
+    },
+    "explication": "At the 1988 World Championships, Canadian Kurt Browning landed the first ratified quadruple jump in competition, a quadruple toe loop: the feat is listed in Guinness World Records. Yet he finished only sixth there, with Brian Boitano taking gold.\n\nSource: https://fr.wikipedia.org/wiki/Kurt_Browning",
+    "astuce": null
+  },
+  {
+    "id": "0b55c2f3-4ab5-44c3-baa9-8cd81293cb6d",
+    "statut": "traduite",
+    "enonce": "Which Russian speed skater holds the men's 500-meter world record, 33.61 s, set in 2019 in Salt Lake City?",
+    "reponse": "Pavel Kulizhnikov",
+    "choix": ["Pavel Kulizhnikov", "Jeremy Wotherspoon", "Dmitry Lobkov", "Erben Wennemars"],
+    "notesParChoix": {
+      "Jeremy Wotherspoon": "Former Canadian 500 m record holder, since surpassed.",
+      "Dmitry Lobkov": "Russian sprinter, 500 m world silver medalist in 2004 behind Jeremy Wotherspoon, without this record.",
+      "Erben Wennemars": "Dutch skater known for the short distances, without this record."
+    },
+    "explication": "Pavel Kulizhnikov set the 500 m world record of 33.61 s on March 9, 2019, in Salt Lake City, at the Utah Olympic Oval, known for an altitude that favors fast times. In 2015, he had already been the first to go under 34 seconds (33.98 s).\n\nSource: https://en.wikipedia.org/wiki/List_of_world_records_in_speed_skating",
+    "astuce": null
+  },
+  {
+    "id": "5217e751-e816-406b-b474-ade8bfadb580",
+    "statut": "traduite",
+    "enonce": "Which country hosted and won the first FIFA World Cup, in 1930?",
+    "reponse": "Uruguay",
+    "choix": ["Uruguay", "Brazil", "Argentina", "Italy"],
+    "notesParChoix": {
+      "Brazil": "Present in 1930 but knocked out in the first round, beaten by Yugoslavia; its first world title came in 1958.",
+      "Argentina": "The beaten finalist, losing 4–2 to Uruguay; it would wait until 1978 for its first title.",
+      "Italy": "Absent in 1930, it hosted and won the next edition, in 1934."
+    },
+    "explication": "Only 13 countries took part in this first edition, as many European teams gave up on the long boat trip to South America — Uruguay beat Argentina in the final in front of its home crowd.\n\nSource: https://fr.wikipedia.org/wiki/Coupe_du_monde_de_football_1930",
+    "astuce": null
+  },
+  {
+    "id": "d107a343-c6ef-4da0-bc14-232b5e0502f3",
+    "statut": "traduite",
+    "enonce": "Which country has won the most FIFA Women's World Cups, with four titles to date?",
+    "reponse": "United States",
+    "choix": ["United States", "Germany", "Spain", "Japan"],
+    "notesParChoix": {
+      "Germany": "Two titles: the only other nation to have won more than once.",
+      "Spain": "A single title, the most recent one.",
+      "Japan": "Only one title to its name."
+    },
+    "explication": "Champions in 1991, 1999, 2015 and 2019, the Americans also have one runner-up finish and three third places: a podium at each of the first eight editions.\n\nSource: https://fr.wikipedia.org/wiki/Coupe_du_monde_f%C3%A9minine_de_football",
+    "astuce": null
+  },
+  {
+    "id": "5d28cb17-36db-4734-95f2-b7f94d6fe662",
+    "statut": "traduite",
+    "enonce": "Which country dominates Olympic archery, with 32 gold medals after the Paris 2024 Games, including every women's team title since the event began in 1988?",
+    "reponse": "South Korea",
+    "choix": ["South Korea", "United States", "China", "Italy"],
+    "notesParChoix": {
+      "United States": "The second nation in Olympic archery: 14 titles, including 6 in 1904, when it was the only country competing, and 8 since 1972 — far from South Korea's 32.",
+      "China": "A single Olympic title, Zhang Juanjuan's in Beijing in 2008: the only women's individual title to elude South Korea since 1984.",
+      "Italy": "Only two Olympic titles: Marco Galiazzo in the individual event in 2004, then the men's team in 2012."
+    },
+    "explication": "This dominance is recent: South Korea's first Olympic archery medal dates only from 1984. Since then, South Korean women archers have won all ten team titles contested from 1988 to 2024, and South Korea swept all five titles at Paris 2024.\n\nSource: https://fr.wikipedia.org/wiki/Tir_%C3%A0_l%27arc_aux_Jeux_olympiques",
+    "astuce": null
+  }
+]

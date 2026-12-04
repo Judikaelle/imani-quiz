@@ -1,0 +1,928 @@
+[
+  {
+    "id": "6502420c-6a7b-40e2-a1fa-64109ba7f016",
+    "statut": "traduite",
+    "enonce": "Which Spanish studio co-developed Metroid Dread, released on October 8, 2021, with Nintendo?",
+    "reponse": "MercurySteam",
+    "choix": [
+      "MercurySteam",
+      "Tequila Works",
+      "The Game Kitchen",
+      "Deconstructeam"
+    ],
+    "notesParChoix": {
+      "Tequila Works": "Another Spanish studio, known for Rime, with no connection to Metroid.",
+      "The Game Kitchen": "Spanish studio behind the Metroidvania Blasphemous (2019), but not Metroid Dread.",
+      "Deconstructeam": "Small independent Spanish studio, with no connection to Metroid Dread."
+    },
+    "explication": "Conceived for the Nintendo DS in the mid-2000s and then shelved, the project was entrusted to MercurySteam after its remake Metroid: Samus Returns (2017), and co-developed with Nintendo EPD.\n\nSource: https://en.wikipedia.org/wiki/Metroid_Dread",
+    "astuce": null
+  },
+  {
+    "id": "ab36eecc-960c-4979-975f-1d25c74053e0",
+    "statut": "traduite",
+    "enonce": "Which Finnish studio, also known for Max Payne and Control, developed Alan Wake 2, released on October 27, 2023?",
+    "reponse": "Remedy Entertainment",
+    "choix": [
+      "Remedy Entertainment",
+      "Housemarque",
+      "Frozenbyte",
+      "Supercell"
+    ],
+    "notesParChoix": {
+      "Housemarque": "Finnish studio known for Returnal, bought by Sony — not Remedy.",
+      "Frozenbyte": "Finnish studio behind the Trine series, with no connection to Alan Wake.",
+      "Supercell": "Finnish studio specializing in mobile games (Clash of Clans), not narrative AAA games."
+    },
+    "explication": "A sequel to Alan Wake (2010), the game takes place thirteen years after the first installment; it was published by Epic Games.\n\nSource: https://fr.wikipedia.org/wiki/Alan_Wake_2",
+    "astuce": "Max PAYNE sounds like “pain,” and pain calls for a REMEDY."
+  },
+  {
+    "id": "538cf1c4-bfb1-46d9-86c9-cedf9d595eb2",
+    "statut": "traduite",
+    "enonce": "Which French studio developed Sifu, a kung fu action game released on February 8, 2022?",
+    "reponse": "Sloclap",
+    "choix": [
+      "Sloclap",
+      "Quantic Dream",
+      "Don't Nod",
+      "Ubisoft"
+    ],
+    "notesParChoix": {
+      "Quantic Dream": "French studio founded by David Cage, maker of narrative games, not Sifu.",
+      "Don't Nod": "Paris studio behind Life is Strange (formerly Dontnod Entertainment), unrelated to Sifu.",
+      "Ubisoft": "A major French publisher, but Sifu was developed by a smaller independent studio."
+    },
+    "explication": "Sifu (“master” in Cantonese) was developed by the independent French studio Sloclap, based in Paris and already the maker of Absolver, and released on February 8, 2022; in it, the character ages with each death.\n\nSource: https://fr.wikipedia.org/wiki/Sifu_(jeu_vidéo)",
+    "astuce": null
+  },
+  {
+    "id": "de6e9ef8-8fe5-412b-b484-73646e8afba2",
+    "statut": "traduite",
+    "enonce": "Which French studio developed Stray, an adventure game played as a cat, released on July 19, 2022?",
+    "reponse": "BlueTwelve Studio",
+    "choix": [
+      "BlueTwelve Studio",
+      "Dontnod Entertainment",
+      "Quantic Dream",
+      "Amplitude Studios"
+    ],
+    "notesParChoix": {
+      "Dontnod Entertainment": "Also a French studio, but Stray isn't one of its games.",
+      "Quantic Dream": "Another French studio, uninvolved in Stray.",
+      "Amplitude Studios": "Also a French studio, with no connection to Stray."
+    },
+    "explication": "This small Montpellier studio, founded by two Ubisoft veterans, worked on the game for nearly seven years, with Annapurna Interactive as publisher; its hero is inspired by Murtaugh, a former stray cat.\n\nSource: https://fr.wikipedia.org/wiki/Stray",
+    "astuce": null
+  },
+  {
+    "id": "4c01b4e2-f80e-4c0b-972a-1f12dc8285f6",
+    "statut": "traduite",
+    "enonce": "Which independent studio developed the retro role-playing game Sea of Stars, released on August 29, 2023?",
+    "reponse": "Sabotage Studio",
+    "choix": [
+      "Sabotage Studio",
+      "Supergiant Games",
+      "ConcernedApe",
+      "Team Cherry"
+    ],
+    "notesParChoix": {
+      "Supergiant Games": "American studio (Bastion, Hades), with no connection to Sea of Stars.",
+      "ConcernedApe": "Pseudonym of Eric Barone, solo creator of Stardew Valley, not Sea of Stars.",
+      "Team Cherry": "Australian studio behind Hollow Knight, not Sea of Stars."
+    },
+    "explication": "Sea of Stars, a turn-based RPG inspired by the 16-bit classics, was developed by Sabotage Studio, founded in Quebec City, and released on August 29, 2023.\n\nSource: https://fr.wikipedia.org/wiki/Sea_of_Stars",
+    "astuce": "Sea of Stars, Sabotage Studio: nothing but S's!"
+  },
+  {
+    "id": "7f62dd20-4297-4f25-8c0b-4b5a6cc8a0a8",
+    "statut": "traduite",
+    "enonce": "Which independent studio based in Melbourne, Australia, developed Untitled Goose Game, released on September 20, 2019?",
+    "reponse": "House House",
+    "choix": [
+      "House House",
+      "Team Cherry",
+      "Hipster Whale",
+      "League of Geeks"
+    ],
+    "notesParChoix": {
+      "Team Cherry": "Australian studio behind Hollow Knight, not Untitled Goose Game.",
+      "Hipster Whale": "Australian studio behind the mobile game Crossy Road, unrelated to Untitled Goose Game.",
+      "League of Geeks": "Australian studio known for Armello, not Untitled Goose Game."
+    },
+    "explication": "Published by Panic, the game grew out of a stock photo of a goose posted in the studio's internal discussions; it was named best game of 2019 at the DICE Awards and the Game Developers Choice Awards.\n\nSource: https://fr.wikipedia.org/wiki/Untitled_Goose_Game",
+    "astuce": "HOUSE HOUSE, a doubled name, like the goose's HONK HONK."
+  },
+  {
+    "id": "6ebb68f4-2bf4-414f-be27-e20e7367bf70",
+    "statut": "traduite",
+    "enonce": "Which independent studio, founded by Andrew “Redigit” Spinks, developed Terraria, released on May 16, 2011?",
+    "reponse": "Re-Logic",
+    "choix": [
+      "Re-Logic",
+      "Chucklefish",
+      "ConcernedApe",
+      "Klei Entertainment"
+    ],
+    "notesParChoix": {
+      "Chucklefish": "British studio behind Starbound, not Terraria.",
+      "ConcernedApe": "Pseudonym of Eric Barone, solo creator of Stardew Valley.",
+      "Klei Entertainment": "Canadian studio known for Don't Starve, unrelated to Terraria."
+    },
+    "explication": "During development, Re-Logic had only two members: Andrew Spinks on programming and Finn Brice on design. Terraria sold 200,000 copies in its very first week.\n\nSource: https://fr.wikipedia.org/wiki/Terraria",
+    "astuce": null
+  },
+  {
+    "id": "ffb8bb8a-356d-407f-950a-d85d2567e059",
+    "statut": "traduite",
+    "enonce": "Which internal Atlus studio developed Persona 5, released in Japan on September 15, 2016?",
+    "reponse": "P Studio",
+    "choix": [
+      "P Studio",
+      "Camelot Software Planning",
+      "Vanillaware",
+      "tri-Ace"
+    ],
+    "notesParChoix": {
+      "Camelot Software Planning": "Studio known for Golden Sun and Mario Golf, with no connection to Persona.",
+      "Vanillaware": "Japanese studio known for Odin Sphere and 13 Sentinels, not Persona.",
+      "tri-Ace": "Studio known for Star Ocean and Valkyrie Profile, unrelated to Persona 5."
+    },
+    "explication": "This Atlus team, then led by Katsura Hashino, is devoted to the Persona series; the game didn't reach North America and Europe until April 4, 2017.\n\nSource: https://fr.wikipedia.org/wiki/Persona_5",
+    "astuce": "P for Persona: P Studio bears the initial of the series it develops."
+  },
+  {
+    "id": "255ebaeb-49cc-4d7a-902e-a33a6bbccd35",
+    "statut": "traduite",
+    "enonce": "Which internal Nintendo studio developed Splatoon, released in late May 2015?",
+    "reponse": "Nintendo EAD Group No. 2",
+    "choix": [
+      "Nintendo EAD Group No. 2",
+      "Nintendo EPD Production Group No. 4",
+      "Intelligent Systems",
+      "Retro Studios"
+    ],
+    "notesParChoix": {
+      "Nintendo EPD Production Group No. 4": "A very real Nintendo EPD group (1-2-Switch, Ring Fit Adventure), but EPD wasn't created until September 2015, after Splatoon's release.",
+      "Intelligent Systems": "Studio known for Fire Emblem and Paper Mario, not Splatoon.",
+      "Retro Studios": "Nintendo's American subsidiary, known for Metroid Prime and Donkey Kong Country Returns, unrelated to Splatoon."
+    },
+    "explication": "Within Nintendo EAD Group No. 2, producer Hisashi Nogami's team started from a prototype in which blocks of “tofu” fought over territory with ink. In the game, released on Wii U, victory depends on the territory covered rather than on eliminations. It came out a few months before Nintendo EPD was born, in September 2015: so it still came from EAD.\n\nSource: https://fr.wikipedia.org/wiki/Splatoon",
+    "astuce": null
+  },
+  {
+    "id": "77927c99-a716-4d13-9474-dc99d4777559",
+    "statut": "traduite",
+    "enonce": "Which Japanese studio created Xenoblade Chronicles under the direction of Tetsuya Takahashi?",
+    "reponse": "Monolith Soft",
+    "choix": [
+      "Monolith Soft",
+      "Mistwalker",
+      "tri-Ace",
+      "Level-5"
+    ],
+    "notesParChoix": {
+      "Mistwalker": "Studio founded by Hironobu Sakaguchi (creator of Final Fantasy), not Xenoblade.",
+      "tri-Ace": "Studio known for Star Ocean and Valkyrie Profile.",
+      "Level-5": "Studio known for Ni no Kuni and Professor Layton."
+    },
+    "explication": "Founded in 1999 by Tetsuya Takahashi and Hirohide Sugiura, two Square veterans, Monolith Soft became a Nintendo subsidiary in 2007 and then began Xenoblade Chronicles, released in Japan in 2010 on Wii.\n\nSource: https://fr.wikipedia.org/wiki/Monolith_Soft",
+    "astuce": null
+  },
+  {
+    "id": "417d8a3b-8086-4a84-96e9-fb3b78a09be3",
+    "statut": "traduite",
+    "enonce": "Which Japanese studio, created by director Katsura Hashino after Persona 5, developed Metaphor: ReFantazio, released on October 11, 2024?",
+    "reponse": "Studio Zero",
+    "choix": [
+      "Studio Zero",
+      "P Studio",
+      "Team Ninja",
+      "Vanillaware"
+    ],
+    "notesParChoix": {
+      "P Studio": "Atlus's internal team in charge of Persona, which Katsura Hashino led up to Persona 5 before leaving it to found Studio Zero.",
+      "Team Ninja": "Koei Tecmo studio, known for Ninja Gaiden, Dead or Alive and Nioh, unrelated to Atlus.",
+      "Vanillaware": "Independent Osaka studio (Odin Sphere, 13 Sentinels: Aegis Rim), often published by Atlus but not owned by it."
+    },
+    "explication": "Metaphor: ReFantazio, released on October 11, 2024, was developed by Studio Zero, an internal Atlus studio that director Katsura Hashino launched after Persona 5; Atlus announced it in December 2016.\n\nSource: https://en.wikipedia.org/wiki/Metaphor:_ReFantazio",
+    "astuce": "After Persona 5, Katsura Hashino starts over from ZERO: the new studio is called Studio Zero."
+  },
+  {
+    "id": "e8536306-001e-4325-93a7-bc383d74f22b",
+    "statut": "traduite",
+    "enonce": "Which Polish studio developed the Silent Hill 2 remake, released on October 8, 2024?",
+    "reponse": "Bloober Team",
+    "choix": [
+      "Bloober Team",
+      "CD Projekt Red",
+      "Techland",
+      "11 bit studios"
+    ],
+    "notesParChoix": {
+      "CD Projekt Red": "Also a Polish studio, but this remake isn't its work.",
+      "Techland": "Also a Polish studio, uninvolved in this remake.",
+      "11 bit studios": "Also a Polish studio, with no connection to this remake."
+    },
+    "explication": "Based in Kraków, Bloober Team had made its name with horror games such as Layers of Fear; the remake is published by Konami.\n\nSource: https://fr.wikipedia.org/wiki/Bloober_Team",
+    "astuce": null
+  },
+  {
+    "id": "8bc49ce5-943c-4e00-a953-145578a0c33b",
+    "statut": "traduite",
+    "enonce": "Which Swedish studio developed Helldivers 2, a co-op shooter released on February 8, 2024, on PS5 and PC?",
+    "reponse": "Arrowhead Game Studios",
+    "choix": [
+      "Arrowhead Game Studios",
+      "DICE",
+      "Massive Entertainment",
+      "Avalanche Studios"
+    ],
+    "notesParChoix": {
+      "DICE": "Swedish studio behind Battlefield, owned by Electronic Arts, unrelated to Helldivers.",
+      "Massive Entertainment": "Swedish studio known for The Division, bought by Ubisoft.",
+      "Avalanche Studios": "Swedish studio that created the Just Cause series, not Helldivers."
+    },
+    "explication": "Published by Sony Interactive Entertainment, the game is the sequel to Helldivers (2015); it arrived on Xbox Series on August 26, 2025.\n\nSource: https://fr.wikipedia.org/wiki/Helldivers_2",
+    "astuce": "Helldivers 2 stratagems are called in by entering ARROWS: an ARROWhead game."
+  },
+  {
+    "id": "0f65028f-c640-440f-a0b6-c1392be9c4fa",
+    "statut": "traduite",
+    "enonce": "Which Swedish studio, founded by Josef Fares, developed It Takes Two, named Game of the Year at The Game Awards 2021?",
+    "reponse": "Hazelight Studios",
+    "choix": [
+      "Hazelight Studios",
+      "DICE",
+      "Starbreeze Studios",
+      "Massive Entertainment"
+    ],
+    "notesParChoix": {
+      "DICE": "Swedish studio behind Battlefield, unrelated to It Takes Two.",
+      "Starbreeze Studios": "Developed Brothers: A Tale of Two Sons (2013), Josef Fares's first game, but not It Takes Two.",
+      "Massive Entertainment": "Swedish studio known for The Division, not It Takes Two."
+    },
+    "explication": "It Takes Two, a co-op game released on March 26, 2021, was developed by Hazelight Studios under the direction of Josef Fares. It won Game of the Year at The Game Awards 2021. Founded by Fares after Brothers, released by Starbreeze, Hazelight has made two-player games its specialty, with A Way Out and then It Takes Two.\n\nSource: https://fr.wikipedia.org/wiki/It_Takes_Two_(jeu_vid%C3%A9o)",
+    "astuce": "DICE makes Battlefield, Massive The Division, Starbreeze Payday; two-player games are Hazelight's."
+  },
+  {
+    "id": "9db1e234-dff4-4a0f-8f3e-6ce5935e014d",
+    "statut": "traduite",
+    "enonce": "Which studio, now owned by Sony, developed Marvel's Spider-Man, released on September 7, 2018?",
+    "reponse": "Insomniac Games",
+    "choix": [
+      "Insomniac Games",
+      "Sucker Punch Productions",
+      "Naughty Dog",
+      "Santa Monica Studio"
+    ],
+    "notesParChoix": {
+      "Sucker Punch Productions": "Studio behind Ghost of Tsushima and inFamous.",
+      "Naughty Dog": "Studio behind The Last of Us and Uncharted.",
+      "Santa Monica Studio": "Studio behind the God of War series."
+    },
+    "explication": "The studio behind Spyro and Ratchet & Clank was still an outside partner of Sony when the game came out: it wasn't acquired until 2019.\n\nSource: https://fr.wikipedia.org/wiki/Insomniac_Games",
+    "astuce": null
+  },
+  {
+    "id": "ba30e932-9454-41b8-8bc3-5f52e4fe904d",
+    "statut": "traduite",
+    "enonce": "Which studio, made up of a duo of developers, created the horror game Signalis, released on October 27, 2022?",
+    "reponse": "rose-engine",
+    "choix": [
+      "rose-engine",
+      "Daniel Mullins Games",
+      "Frictional Games",
+      "Fatshark"
+    ],
+    "notesParChoix": {
+      "Daniel Mullins Games": "Canadian studio behind Inscryption and Pony Island, unrelated to Signalis.",
+      "Frictional Games": "Swedish studio behind the Amnesia series, not Signalis.",
+      "Fatshark": "Swedish studio known for Warhammer: Vermintide, unrelated to Signalis."
+    },
+    "explication": "The German duo rose-engine spent eight years developing this survival horror game, published by Humble Games; it was first meant to be a side-scroller, before borrowing its look from the Resident Evil and Silent Hill games of the fifth console generation.\n\nSource: https://fr.wikipedia.org/wiki/Signalis",
+    "astuce": null
+  },
+  {
+    "id": "a07a9233-ff85-4798-976a-248fd579b0ed",
+    "statut": "traduite",
+    "enonce": "Which Microsoft-owned studio developed Sea of Thieves, released on March 20, 2018?",
+    "reponse": "Rare",
+    "choix": [
+      "Rare",
+      "Playground Games",
+      "Ninja Theory",
+      "The Coalition"
+    ],
+    "notesParChoix": {
+      "Playground Games": "British studio known for Forza Horizon, not Sea of Thieves.",
+      "Ninja Theory": "British studio known for Hellblade, unrelated to Sea of Thieves.",
+      "The Coalition": "Canadian studio that took over the Gears of War franchise."
+    },
+    "explication": "A British studio bought by Microsoft in 2002, Rare first made its name on the Nintendo 64 with GoldenEye 007 and Banjo-Kazooie.\n\nSource: https://fr.wikipedia.org/wiki/Rare_(entreprise)",
+    "astuce": "The pirates of Sea of Thieves hunt for RARE loot: the game is by Rare."
+  },
+  {
+    "id": "98e0d1a5-93ed-4d7d-895a-f7b054d29a15",
+    "statut": "traduite",
+    "enonce": "Which studio, owned by Warner Bros. Games, developed Hogwarts Legacy, released on February 10, 2023?",
+    "reponse": "Avalanche Software",
+    "choix": [
+      "Avalanche Software",
+      "Avalanche Studios",
+      "Portkey Games",
+      "Traveller's Tales"
+    ],
+    "notesParChoix": {
+      "Avalanche Studios": "Swedish studio (Just Cause), owned by Nordisk Film since 2018: unrelated to Avalanche Software despite the name.",
+      "Portkey Games": "WB Games' publishing label devoted to Harry Potter, not the development studio.",
+      "Traveller's Tales": "British studio behind the LEGO games, including LEGO Harry Potter, and also a Warner Bros. Games subsidiary."
+    },
+    "explication": "Avalanche Software, a Salt Lake City studio long owned by Disney (Disney Infinity), was bought by Warner Bros. in January 2017; the game came out under the Portkey Games label, devoted to the world of Harry Potter.\n\nSource: https://fr.wikipedia.org/wiki/Avalanche_Software",
+    "astuce": null
+  },
+  {
+    "id": "aa9d3ffb-8d29-4ee4-a553-664aed3567d5",
+    "statut": "traduite",
+    "enonce": "Which studio, also behind Bastion and Transistor, developed Hades, released in full on September 17, 2020?",
+    "reponse": "Supergiant Games",
+    "choix": [
+      "Supergiant Games",
+      "MegaCrit",
+      "Motion Twin",
+      "Team Cherry"
+    ],
+    "notesParChoix": {
+      "MegaCrit": "Studio behind the card game Slay the Spire, not Hades.",
+      "Motion Twin": "French studio that created the roguelite Dead Cells.",
+      "Team Cherry": "Australian studio behind the Metroidvania Hollow Knight."
+    },
+    "explication": "Inspired by Greek mythology, Hades stars Zagreus, son of Hades, trying to escape the Underworld; the game had been playable in early access since December 2018.\n\nSource: https://fr.wikipedia.org/wiki/Hades_(jeu_vid%C3%A9o)",
+    "astuce": null
+  },
+  {
+    "id": "16faa70c-580a-4943-b3d4-591e1aef58dd",
+    "statut": "traduite",
+    "enonce": "Which studio, also known for League of Legends, developed Valorant, released on June 2, 2020?",
+    "reponse": "Riot Games",
+    "choix": [
+      "Riot Games",
+      "Blizzard Entertainment",
+      "Ubisoft",
+      "Activision"
+    ],
+    "notesParChoix": {
+      "Blizzard Entertainment": "Studio behind Overwatch, a rival shooter.",
+      "Ubisoft": "French publisher (Assassin's Creed, Rainbow Six Siege), unrelated to Valorant.",
+      "Activision": "Publisher of Call of Duty, unrelated to Valorant."
+    },
+    "explication": "Valorant, a tactical shooter, was developed by Riot Games and released on June 2, 2020.\n\nSource: https://fr.wikipedia.org/wiki/Valorant",
+    "astuce": null
+  },
+  {
+    "id": "c4eb00c9-1cb5-44e3-9c0f-37893dc91eae",
+    "statut": "traduite",
+    "enonce": "Which studio, also known for the inFamous series, developed Ghost of Tsushima, released on July 17, 2020?",
+    "reponse": "Sucker Punch Productions",
+    "choix": [
+      "Sucker Punch Productions",
+      "Naughty Dog",
+      "Guerrilla Games",
+      "Insomniac Games"
+    ],
+    "notesParChoix": {
+      "Naughty Dog": "Studio behind Uncharted and The Last of Us, not Ghost of Tsushima.",
+      "Guerrilla Games": "Studio behind Horizon Zero Dawn, unrelated to Ghost of Tsushima.",
+      "Insomniac Games": "Studio behind Marvel's Spider-Man, not Ghost of Tsushima."
+    },
+    "explication": "The game is set in 1274, during the Mongol invasion: its hero, Jin Sakai, gradually forsakes the samurai code for less honorable but more effective methods, until becoming the “Ghost of Tsushima.”\n\nSource: https://fr.wikipedia.org/wiki/Ghost_of_Tsushima",
+    "astuce": "A SUCKER PUNCH is a blow nobody sees coming: a fitting name for the studio behind the Ghost."
+  },
+  {
+    "id": "5c873d73-2231-49d5-ad3c-415b9028a7f5",
+    "statut": "traduite",
+    "enonce": "Which Fortnite live event, held on November 30, 2024, with Eminem and Snoop Dogg, broke the record for an in-game concert with more than 14 million concurrent players?",
+    "reponse": "Remix: The Finale",
+    "choix": [
+      "Remix: The Finale",
+      "Big Bang",
+      "The End",
+      "Fortnitemares"
+    ],
+    "notesParChoix": {
+      "Big Bang": "December 2023 event, featuring an Eminem concert, that opened Chapter 5; Remix: The Finale topped its attendance.",
+      "The End": "Event that closed Fortnite's first chapter, on October 13, 2019: a black hole swallowed the map.",
+      "Fortnitemares": "Name of Fortnite's seasonal Halloween events, not a late-November concert."
+    },
+    "explication": "On November 30, 2024, Remix: The Finale closed the Chapter 2 Remix season. Epic announced more than 14 million concurrent players (14.3 million according to the tracking site Fortnite.GG): a record for an in-game concert, ahead of the 12.3 million for Travis Scott's concert in 2020. The all-time record is still debated: Epic had announced 15.3 million players for the Galactus event in 2020.\n\nSource: https://musicbusinessworldwide.com/fortnites-remix-the-finale-concert-draws-over-14m-players-breaking-records",
+    "astuce": null
+  },
+  {
+    "id": "14649f3c-894c-48e0-85ca-4cc0b8dc4366",
+    "statut": "traduite",
+    "enonce": "What record prize pool did the 10th edition of The International (Dota 2), the tournament organized by Valve, offer in 2021?",
+    "reponse": "$40 million",
+    "choix": [
+      "$40 million",
+      "$20 million",
+      "$60 million",
+      "$10 million"
+    ],
+    "notesParChoix": {
+      "$20 million": "That's the scale of the 2016 edition ($20.8 million); the 2019 edition already topped $34 million.",
+      "$60 million": "A big overestimate of the amount actually announced.",
+      "$10 million": "Far below the actual record prize pool."
+    },
+    "explication": "For its 10th edition, played in Bucharest in October 2021, The International, Valve's annual Dota 2 tournament, offered a $40 million prize pool, funded mostly by players' purchases (a quarter of battle pass sales): a record for an esports tournament.\n\nSource: https://fr.wikipedia.org/wiki/Dota_2",
+    "astuce": "France got $38 million for the 2018 World Cup; TI10 handed out 40."
+  },
+  {
+    "id": "6907864c-d98a-4f1c-b69e-38c9d90e408a",
+    "statut": "traduite",
+    "enonce": "Which video game console, released in 1977, popularized interchangeable cartridges and defined the golden age of the North American video game industry?",
+    "reponse": "Atari 2600",
+    "choix": [
+      "Atari 2600",
+      "Intellivision",
+      "ColecoVision",
+      "Odyssey"
+    ],
+    "notesParChoix": {
+      "Intellivision": "Mattel console released in 1979, designed in response to the Atari 2600.",
+      "ColecoVision": "Coleco console released in 1982, which could even play Atari 2600 games thanks to an add-on module.",
+      "Odyssey": "The first home console (Magnavox, 1972): its games came on circuit cards, not cartridges."
+    },
+    "explication": "It sold about 30 million units through 1992, despite the 1983 crash, yet it didn't invent the cartridge: Fairchild's Channel F had introduced it in 1976.\n\nSource: https://fr.wikipedia.org/wiki/Atari_2600",
+    "astuce": null
+  },
+  {
+    "id": "98107dff-89c4-4895-beb0-047db223b112",
+    "statut": "traduite",
+    "enonce": "Which Nintendo hybrid console, released in 2017, can be played both plugged into a TV and in handheld mode, with detachable controllers?",
+    "reponse": "Nintendo Switch",
+    "choix": [
+      "Nintendo Switch",
+      "Wii U",
+      "Nintendo 3DS",
+      "Game Boy Advance"
+    ],
+    "notesParChoix": {
+      "Wii U": "Home console from 2012, which the Switch succeeded.",
+      "Nintendo 3DS": "Handheld console launched in 2011.",
+      "Game Boy Advance": "Handheld console launched in 2001."
+    },
+    "explication": "It allowed Nintendo to revive its sales after the relative commercial failure of the Wii U.\n\nSource: https://fr.wikipedia.org/wiki/Nintendo_Switch",
+    "astuce": "To SWITCH is to go from one to the other: from the TV to the hands."
+  },
+  {
+    "id": "a5c6844d-55e7-40d0-ab21-6418dd1c3b3b",
+    "statut": "traduite",
+    "enonce": "Which Nintendo handheld console, released in 1989, sold more than 100 million units across its various versions?",
+    "reponse": "Game Boy",
+    "choix": [
+      "Game Boy",
+      "Game Gear",
+      "PSP",
+      "Nintendo DS"
+    ],
+    "notesParChoix": {
+      "Game Gear": "Sega handheld released in 1990 with a backlit color screen to compete with the Game Boy.",
+      "PSP": "Sony handheld released in 2004.",
+      "Nintendo DS": "Also by Nintendo, and sold more than 154 million units, but released in 2004."
+    },
+    "explication": "Its monochrome screen, less advanced than its rivals', kept the price low and battery consumption down. Together with the Game Boy Color, which succeeded it in 1998, it totals 118.69 million units sold; production ended in 2003.\n\nSource: https://fr.wikipedia.org/wiki/Game_Boy",
+    "astuce": null
+  },
+  {
+    "id": "f3f67dc2-87b5-451d-9e5e-29b7936b3dab",
+    "statut": "traduite",
+    "enonce": "Which company created the Xbox console, entering the home console market in 2001?",
+    "reponse": "Microsoft",
+    "choix": [
+      "Microsoft",
+      "Sony",
+      "Nintendo",
+      "Sega"
+    ],
+    "notesParChoix": null,
+    "explication": "Released in North America on November 15, 2001, it was the first console to come with a built-in hard drive.\n\nSource: https://fr.wikipedia.org/wiki/Xbox_(console)",
+    "astuce": "Xbox comes from “DirectX Box”: the box for DirectX, MICROSOFT's in-house technology."
+  },
+  {
+    "id": "81d31318-5553-42b0-b0c2-8b4e44c621c6",
+    "statut": "traduite",
+    "enonce": "Which company created the console that revived the video game market after the crash of 1983?",
+    "reponse": "Nintendo",
+    "choix": [
+      "Nintendo",
+      "Sega",
+      "Sony",
+      "Atari"
+    ],
+    "notesParChoix": {
+      "Sega": "Also a Japanese company, but its Master System, launched in North America in 1986, isn't the console credited with the revival.",
+      "Sony": "Sony didn't launch its first console, the PlayStation, until 1994, long after the revival.",
+      "Atari": "American company, the world market leader before the 1983 crash, which hit it head-on."
+    },
+    "explication": "Released in Japan in 1983 as the Famicom, Nintendo's console became the NES (Nintendo Entertainment System) in North America in 1985. Driven by Super Mario Bros., which was often reason enough on its own to buy it, it played a major role in reviving an industry weakened by the crash.\n\nSource: https://fr.wikipedia.org/wiki/Nintendo_Entertainment_System",
+    "astuce": "After the crash, it took a plumber to fix the damage: Mario, Nintendo's mascot."
+  },
+  {
+    "id": "b2675bfe-76ca-4eef-b3c7-85f5a364c9d0",
+    "statut": "traduite",
+    "enonce": "Which company created the PC game digital distribution platform Steam, launched in 2003?",
+    "reponse": "Valve",
+    "choix": [
+      "Valve",
+      "Epic Games",
+      "Electronic Arts",
+      "Ubisoft"
+    ],
+    "notesParChoix": null,
+    "explication": "Steam was first meant to automate updates for Valve's games; other publishers' games only arrived at the end of 2005, and its billionth account was created in May 2019.\n\nSource: https://fr.wikipedia.org/wiki/Steam",
+    "astuce": "A STEAM VALVE controls the flow of steam: no STEAM without a VALVE."
+  },
+  {
+    "id": "20c4bfc4-4b1a-486f-9adb-6e8d272c8244",
+    "statut": "traduite",
+    "enonce": "Which Chinese company developed PUBG Mobile, released internationally in March 2018?",
+    "reponse": "Tencent Games",
+    "choix": [
+      "Tencent Games",
+      "NetEase",
+      "miHoYo",
+      "ByteDance"
+    ],
+    "notesParChoix": {
+      "NetEase": "Another Chinese mobile gaming giant, unrelated to PUBG Mobile.",
+      "miHoYo": "Studio behind Genshin Impact, not PUBG Mobile.",
+      "ByteDance": "TikTok's parent company, unrelated to PUBG Mobile."
+    },
+    "explication": "The game was developed by LightSpeed & Quantum, an internal Tencent Games studio, together with PUBG Corporation, the South Korean studio behind the original game; it was released worldwide on March 19, 2018.\n\nSource: https://en.wikipedia.org/wiki/PUBG_Mobile",
+    "astuce": "TenCENT, as in CENTury: up to a hundred players parachute into a PUBG Mobile match."
+  },
+  {
+    "id": "c5eee909-c408-4c17-94ad-10edf9b98547",
+    "statut": "traduite",
+    "enonce": "Which French video game publisher, founded by the Guillemot brothers, is behind the Rayman and Just Dance series, among others?",
+    "reponse": "Ubisoft",
+    "choix": [
+      "Ubisoft",
+      "Quantic Dream",
+      "Dontnod Entertainment",
+      "Asobo Studio"
+    ],
+    "notesParChoix": null,
+    "explication": "Founded in March 1986 in Carentoir, in the Morbihan department, by five brothers, the company distributed games from American and European publishers in France while starting to develop its own.\n\nSource: https://fr.wikipedia.org/wiki/Ubisoft",
+    "astuce": null
+  },
+  {
+    "id": "dcaeeb7c-fc61-41f1-b83b-6bfeaed3b06d",
+    "statut": "traduite",
+    "enonce": "Which Japanese company created the PlayStation console, launched in Japan in 1994?",
+    "reponse": "Sony",
+    "choix": [
+      "Sony",
+      "Microsoft",
+      "Nintendo",
+      "Sega"
+    ],
+    "notesParChoix": null,
+    "explication": "The PlayStation was born from a failed partnership with Nintendo: Sony was supposed to design a CD-ROM drive for the Super Nintendo, but Nintendo ultimately teamed up with Philips. Sony then developed its own console, and announced in 2004 that it had shipped 100 million units.\n\nSource: https://fr.wikipedia.org/wiki/PlayStation",
+    "astuce": null
+  },
+  {
+    "id": "55ae7b65-0659-43c5-87a2-727da46a2dcb",
+    "statut": "traduite",
+    "enonce": "Which Japanese company, creator of the Mega Drive (Genesis) and later the Dreamcast, stopped making consoles in 2001 to focus on games?",
+    "reponse": "Sega",
+    "choix": [
+      "Sega",
+      "Konami",
+      "Capcom",
+      "Square Enix"
+    ],
+    "notesParChoix": {
+      "Konami": "Japanese video game publisher, known for Metal Gear and Castlevania.",
+      "Capcom": "Japanese publisher founded in 1983, known for Street Fighter and Resident Evil.",
+      "Square Enix": "Born in 2003 from the merger of Square and Enix, publisher of Final Fantasy and Dragon Quest."
+    },
+    "explication": "In the 1990s, its Mega Drive (Genesis) battled the Super Nintendo for the market, and Sega created Sonic to pit against Nintendo's Mario. After the failure of the Saturn and then the Dreamcast, it left the console market on January 31, 2001, to develop games for other platforms.\n\nSource: https://fr.wikipedia.org/wiki/Sega",
+    "astuce": "SEGA rhymes with MEGA: the MEGA Drive is its console."
+  },
+  {
+    "id": "878a0bfc-dddd-4d28-b6b0-72137146609b",
+    "statut": "traduite",
+    "enonce": "What is the exact release date of Final Fantasy XVI on PlayStation 5?",
+    "reponse": "June 22, 2023",
+    "choix": [
+      "June 22, 2023",
+      "February 29, 2024",
+      "June 22, 2022",
+      "November 15, 2023"
+    ],
+    "notesParChoix": {
+      "February 29, 2024": "That's the release date of Final Fantasy VII Rebirth on PlayStation 5; the Windows version of Final Fantasy XVI dates from September 17, 2024.",
+      "June 22, 2022": "A year before the actual release date.",
+      "November 15, 2023": "Several months after the game's actual release."
+    },
+    "explication": "Developed in-house by Square Enix, the game didn't reach Windows until September 17, 2024, followed by Xbox Series on June 8, 2025.\n\nSource: https://fr.wikipedia.org/wiki/Final_Fantasy_XVI",
+    "astuce": null
+  },
+  {
+    "id": "65825058-0797-406c-8be8-93214b5e5332",
+    "statut": "traduite",
+    "enonce": "What is the exact release date of Pikmin 4, developed by Nintendo EPD?",
+    "reponse": "July 21, 2023",
+    "choix": [
+      "July 21, 2023",
+      "July 21, 2022",
+      "March 15, 2023",
+      "November 3, 2023"
+    ],
+    "notesParChoix": {
+      "July 21, 2022": "A year before the actual release date.",
+      "March 15, 2023": "Several months before the actual release.",
+      "November 3, 2023": "Several months after the actual release."
+    },
+    "explication": "Pikmin 4 was released on July 21, 2023, on Nintendo Switch, nearly eight years after Shigeru Miyamoto announced, in September 2015, that a new installment was in development.\n\nSource: https://fr.wikipedia.org/wiki/Pikmin_4",
+    "astuce": null
+  },
+  {
+    "id": "ff9ec21d-d81a-43a1-bc5c-8d84732c11c0",
+    "statut": "traduite",
+    "enonce": "What is the exact release date of Starfield, developed by Bethesda Game Studios, on Windows and Xbox Series?",
+    "reponse": "September 6, 2023",
+    "choix": [
+      "September 6, 2023",
+      "November 11, 2022",
+      "September 6, 2022",
+      "January 15, 2024"
+    ],
+    "notesParChoix": {
+      "November 11, 2022": "Release date announced in 2021, dropped when the game was delayed.",
+      "September 6, 2022": "A year before the actual release date.",
+      "January 15, 2024": "Several months after the game's actual release."
+    },
+    "explication": "Announced at E3 2018, the game was first due out on November 11, 2022, before Bethesda delayed it in May 2022.\n\nSource: https://fr.wikipedia.org/wiki/Starfield",
+    "astuce": null
+  },
+  {
+    "id": "58a322e4-c3e5-4444-9947-78c24cb66427",
+    "statut": "traduite",
+    "enonce": "What is the exact release date of Street Fighter 6?",
+    "reponse": "June 2, 2023",
+    "choix": [
+      "June 2, 2023",
+      "February 14, 2023",
+      "June 2, 2022",
+      "October 10, 2023"
+    ],
+    "notesParChoix": {
+      "February 14, 2023": "Several months before the game's actual release.",
+      "June 2, 2022": "A year before the actual release date.",
+      "October 10, 2023": "Several months after the actual release."
+    },
+    "explication": "Street Fighter 6 was released on June 2, 2023, on PlayStation, Xbox Series and PC.\n\nSource: https://fr.wikipedia.org/wiki/Street_Fighter_6",
+    "astuce": "Street Fighter 6, released in the sixth month of the year: June 2, 2023."
+  },
+  {
+    "id": "1d567341-0d4a-4001-ab23-64a6ce62e798",
+    "statut": "traduite",
+    "enonce": "What is the exact release date of Super Mario Bros. Wonder, developed by Nintendo EPD for the Nintendo Switch?",
+    "reponse": "October 20, 2023",
+    "choix": [
+      "October 20, 2023",
+      "October 20, 2022",
+      "September 12, 2023",
+      "February 3, 2024"
+    ],
+    "notesParChoix": {
+      "October 20, 2022": "A year before the actual release date.",
+      "September 12, 2023": "Several weeks before the actual release.",
+      "February 3, 2024": "Several months after the game's actual release."
+    },
+    "explication": "Super Mario Bros. Wonder was released on October 20, 2023, on Nintendo Switch; a Nintendo Switch 2 Edition followed on March 26, 2026.\n\nSource: https://fr.wikipedia.org/wiki/Super_Mario_Bros._Wonder",
+    "astuce": "Same day as Marvel's Spider-Man 2 on PS5: a busy October 20, 2023, for controllers."
+  },
+  {
+    "id": "5ac97885-57b3-4a85-b127-53c245344be6",
+    "statut": "traduite",
+    "enonce": "What is the exact release date of the video game Diablo IV?",
+    "reponse": "June 6, 2023",
+    "choix": [
+      "June 6, 2023",
+      "February 2, 2023",
+      "June 6, 2022",
+      "September 15, 2023"
+    ],
+    "notesParChoix": {
+      "February 2, 2023": "Several months before the game's actual release.",
+      "June 6, 2022": "A year before the actual release date.",
+      "September 15, 2023": "Several months after the actual release."
+    },
+    "explication": "Diablo IV was released on June 6, 2023, on PC, PlayStation and Xbox.\n\nSource: https://fr.wikipedia.org/wiki/Diablo_IV",
+    "astuce": "Diablo IV came out on June 6, 2023: 6, 6, and 2 × 3 = 6, a 666 for a game full of demons."
+  },
+  {
+    "id": "55034107-9a48-49b1-8e24-ed18002f1f26",
+    "statut": "traduite",
+    "enonce": "Which action-adventure franchise, launched in 2007, plunges the player into different historical periods through a genetic memory device called the Animus?",
+    "reponse": "Assassin's Creed",
+    "choix": [
+      "Assassin's Creed",
+      "Far Cry",
+      "Watch Dogs",
+      "Prince of Persia"
+    ],
+    "notesParChoix": {
+      "Far Cry": "First-person shooter series published by Ubisoft since 2004 (first installment developed by Crytek), mostly in contemporary settings.",
+      "Watch Dogs": "Ubisoft series launched in 2014, about hacking a city under surveillance: Chicago, San Francisco, then a futuristic London.",
+      "Prince of Persia": "Series born in 1989 at Brøderbund, revived by Ubisoft in 2003 with The Sands of Time, which turn time back a few seconds."
+    },
+    "explication": "Developed and published by Ubisoft, the series recreates in each installment, with great attention to detail, a specific historical period and place, from ancient Egypt to the French Revolution.\n\nSource: https://fr.wikipedia.org/wiki/Assassin%27s_Creed",
+    "astuce": null
+  },
+  {
+    "id": "fcd43367-a3f7-4103-952c-7e3ddc466bde",
+    "statut": "traduite",
+    "enonce": "Which first-person shooter franchise, launched in 2003 with an installment set during World War II, has become one of the best-selling franchises in video game history?",
+    "reponse": "Call of Duty",
+    "choix": [
+      "Call of Duty",
+      "Battlefield",
+      "Medal of Honor",
+      "Halo"
+    ],
+    "notesParChoix": null,
+    "explication": "The franchise later branched out widely into contemporary and futuristic settings.\n\nSource: https://fr.wikipedia.org/wiki/Call_of_Duty",
+    "astuce": null
+  },
+  {
+    "id": "21e035a1-0165-440e-8ca7-df54536f7313",
+    "statut": "traduite",
+    "enonce": "Which live streaming platform, bought by Amazon in 2014 for nearly a billion dollars, became the go-to place for broadcasting video game sessions?",
+    "reponse": "Twitch",
+    "choix": [
+      "Twitch",
+      "YouTube Gaming",
+      "Kick",
+      "DLive"
+    ],
+    "notesParChoix": null,
+    "explication": "The platform was born in 2011 as a specialized spin-off of the general-interest site Justin.tv.\n\nSource: https://fr.wikipedia.org/wiki/Twitch",
+    "astuce": "Twitch comes from “twitch gameplay,” pure-reflex gaming: a twitch is a tic, a spasm."
+  },
+  {
+    "id": "4974b820-ac40-4db8-89dd-e1c5ad133816",
+    "statut": "traduite",
+    "enonce": "Which action-adventure series follows treasure hunter Nathan Drake around the world?",
+    "reponse": "Uncharted",
+    "choix": [
+      "Uncharted",
+      "Tomb Raider",
+      "The Last of Us",
+      "God of War"
+    ],
+    "notesParChoix": {
+      "Tomb Raider": "Series launched in 1996 by Core Design, then taken over by Crystal Dynamics: its heroine is the British adventurer Lara Croft.",
+      "The Last of Us": "Another Naughty Dog series, since 2013, but post-apocalyptic: it follows Joel and Ellie through a world ravaged by a parasitic fungus, cordyceps.",
+      "God of War": "Santa Monica Studio (Sony) series launched in 2005, starring Kratos, a warrior at odds with the Greek and later the Norse gods."
+    },
+    "explication": "Created by the studio Naughty Dog in 2007, the series was adapted for the big screen in 2022, with Tom Holland as Nathan Drake.\n\nSource: https://fr.wikipedia.org/wiki/Uncharted",
+    "astuce": null
+  },
+  {
+    "id": "54cdf5cb-f58a-4b10-9083-b0ab478ad016",
+    "statut": "traduite",
+    "enonce": "Which action video game series, initially centered on Greek mythology before turning to Norse mythology in its 2018 installment, stars the warrior Kratos?",
+    "reponse": "God of War",
+    "choix": [
+      "God of War",
+      "Hades",
+      "Darksiders",
+      "Devil May Cry"
+    ],
+    "notesParChoix": {
+      "Hades": "Supergiant Games title (2020), also drawn from Greek mythology, but its hero is Zagreus, son of Hades.",
+      "Darksiders": "Vigil Games and THQ title (2010) starring War, one of the Four Horsemen of the Apocalypse.",
+      "Devil May Cry": "Capcom beat 'em up series, launched in 2001, whose hero is named Dante."
+    },
+    "explication": "The 2018 installment marked a major narrative turning point by introducing Kratos's son, Atreus, as a central character.\n\nSource: https://fr.wikipedia.org/wiki/God_of_War_(s%C3%A9rie)",
+    "astuce": null
+  },
+  {
+    "id": "3a134e82-eacc-470c-a3e8-17dbc37c9b22",
+    "statut": "traduite",
+    "enonce": "Which Japanese psychological horror video game series, launched in 1999, takes place mainly in a foggy, nightmarish American town of the same name?",
+    "reponse": "Silent Hill",
+    "choix": [
+      "Silent Hill",
+      "Resident Evil",
+      "Fatal Frame",
+      "Dino Crisis"
+    ],
+    "notesParChoix": {
+      "Resident Evil": "Capcom series launched in 1996, more action-oriented; it's first set in Raccoon City, which doesn't give it its name.",
+      "Fatal Frame": "Tecmo series launched in 2001 (Project Zero in Europe): ghosts from Japanese folklore are fought with a camera.",
+      "Dino Crisis": "Capcom survival horror series also launched in 1999, but against dinosaurs: the first installment is set on the fictional Ibis Island."
+    },
+    "explication": "The series is renowned for its oppressive atmosphere, focused more on psychological tension than on pure action.\n\nSource: https://fr.wikipedia.org/wiki/Silent_Hill_(s%C3%A9rie_de_jeux_vid%C3%A9o)",
+    "astuce": null
+  },
+  {
+    "id": "436e37c0-52bc-4825-8ce3-facfab00a234",
+    "statut": "traduite",
+    "enonce": "Which stealth video game series stars the agent Solid Snake, who infiltrates enemy bases without being spotted?",
+    "reponse": "Metal Gear",
+    "choix": [
+      "Metal Gear",
+      "Splinter Cell",
+      "Hitman",
+      "Deus Ex"
+    ],
+    "notesParChoix": {
+      "Splinter Cell": "Ubisoft stealth-action series launched in 2002, whose hero is Sam Fisher, an NSA agent.",
+      "Hitman": "IO Interactive stealth series launched in 2000, starring a hitman, Agent 47.",
+      "Deus Ex": "First-person shooter series blending role-playing and stealth, launched in 2000 by Ion Storm; its heroes are JC Denton and later Adam Jensen."
+    },
+    "explication": "Created by Hideo Kojima at Konami, the series was born in 1987 with Metal Gear, on the MSX2, and is credited with launching the stealth genre; Metal Gear Solid (1998), the first 3D installment, on PlayStation, brought it to a mass audience.\n\nSource: https://fr.wikipedia.org/wiki/Metal_Gear",
+    "astuce": "SOLID Snake, like Metal Gear SOLID: the hero and the title share a word."
+  },
+  {
+    "id": "73ce51f9-7ce3-4535-b864-745eb8591512",
+    "statut": "traduite",
+    "enonce": "Which Nintendo video game series features a hero setting out to rescue a princess and save the kingdom of Hyrule?",
+    "reponse": "The Legend of Zelda",
+    "choix": [
+      "The Legend of Zelda",
+      "Fire Emblem",
+      "Kirby",
+      "Metroid"
+    ],
+    "notesParChoix": {
+      "Fire Emblem": "Intelligent Systems tactical role-playing series launched in 1990: its kingdoms aren't Hyrule.",
+      "Kirby": "HAL Laboratory's pink puffball, who defends Dream Land on Planet Popstar.",
+      "Metroid": "Launched in 1986 like Zelda, but in science fiction: the player is bounty hunter Samus Aran."
+    },
+    "explication": "The series is named after Princess Zelda, not after the hero controlled by the player.\n\nSource: https://fr.wikipedia.org/wiki/The_Legend_of_Zelda",
+    "astuce": null
+  },
+  {
+    "id": "9170d82a-6248-4341-adf8-f43cbb640249",
+    "statut": "traduite",
+    "enonce": "Which video game series, launched in 2011, is so renowned for its difficulty that it gave its name to a whole genre of demanding action games?",
+    "reponse": "Dark Souls",
+    "choix": [
+      "Dark Souls",
+      "Bloodborne",
+      "Elden Ring",
+      "Nioh"
+    ],
+    "notesParChoix": {
+      "Bloodborne": "FromSoftware game released in 2015: an heir to Dark Souls, not the one that named the genre.",
+      "Elden Ring": "FromSoftware game released in 2022, long after the genre was born.",
+      "Nioh": "Team Ninja game released in 2017, one of the soulslikes born in Dark Souls' wake."
+    },
+    "explication": "The Japanese studio FromSoftware had already laid the foundations of the genre with Demon's Souls in 2009.\n\nSource: https://fr.wikipedia.org/wiki/Souls-like",
+    "astuce": "Demanding action games are called “SOULSlikes”: as in “like Dark SOULS.”"
+  },
+  {
+    "id": "5462fb1f-932a-4582-842b-7994827b3540",
+    "statut": "traduite",
+    "enonce": "Which turn-based strategy video game series, born in 1991 at MicroProse and developed by Firaxis Games since its third installment, has players lead a people from 4000 BC to the conquest of space?",
+    "reponse": "Civilization",
+    "choix": [
+      "Civilization",
+      "Age of Empires",
+      "Total War",
+      "Europa Universalis"
+    ],
+    "notesParChoix": {
+      "Age of Empires": "Real-time strategy series, not turn-based, developed by Ensemble Studios from 1997.",
+      "Total War": "Creative Assembly series combining a turn-based campaign with real-time battles, unrelated to Firaxis.",
+      "Europa Universalis": "Paradox Development Studio grand strategy series, born in 2000, unrelated to Firaxis."
+    },
+    "explication": "Born in 1991 at MicroProse, the series has been developed by Firaxis Games since Civilization III (2001). It is famous for its addictive gameplay, summed up by the phrase “one more turn,” as players regularly find themselves caught off guard by the late hour after chaining turns without noticing.\n\nSource: https://fr.wikipedia.org/wiki/Civilization_(s%C3%A9rie_de_jeux_vid%C3%A9o)",
+    "astuce": null
+  },
+  {
+    "id": "c74ff23c-c6c5-452e-8543-f1b66c81e996",
+    "statut": "traduite",
+    "enonce": "Who is nicknamed “the father of the PlayStation”?",
+    "reponse": "Ken Kutaragi",
+    "choix": [
+      "Ken Kutaragi",
+      "Gunpei Yokoi",
+      "Shigeru Miyamoto",
+      "Hideo Kojima"
+    ],
+    "notesParChoix": {
+      "Gunpei Yokoi": "Nintendo engineer, inventor of the Game & Watch and the Game Boy.",
+      "Shigeru Miyamoto": "Creator of Mario and Zelda at Nintendo.",
+      "Hideo Kojima": "Creator of the Metal Gear series."
+    },
+    "explication": "Before leading the design of the PlayStation, released in 1994, this engineer had created the SPC700, the Super Nintendo's sound chip; the console was born from a failed CD drive project with Nintendo.\n\nSource: https://fr.wikipedia.org/wiki/Ken_Kutaragi",
+    "astuce": null
+  }
+]

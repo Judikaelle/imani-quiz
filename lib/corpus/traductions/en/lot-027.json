@@ -1,0 +1,914 @@
+[
+  {
+    "id": "ecc0b2a9-c89a-4b2b-b102-78307b4ca22d",
+    "statut": "traduite",
+    "enonce": "Which director, known for his singular and unsettling style, made “The Favourite,” “The Lobster” and “Poor Things”?",
+    "reponse": "Yorgos Lanthimos",
+    "choix": [
+      "Yorgos Lanthimos",
+      "Michael Haneke",
+      "Ruben Östlund",
+      "Denis Villeneuve"
+    ],
+    "notesParChoix": {
+      "Michael Haneke": "Austrian director with an equally radical style, but not the maker of these films.",
+      "Ruben Östlund": "Swedish director: none of these three films is his.",
+      "Denis Villeneuve": "Canadian director, unconnected with these three films."
+    },
+    "explication": "Greek director Yorgos Lanthimos first made his name with “Dogtooth” (2009), winner of the Un Certain Regard prize at Cannes, before going on to make films in English.\n\nSource: https://fr.wikipedia.org/wiki/Yórgos_Lánthimos",
+    "astuce": null
+  },
+  {
+    "id": "c2d3c36a-1f35-4456-8a5f-19a3d227fe69",
+    "statut": "traduite",
+    "enonce": "Which director, known for his highly symmetrical visual style, made “The Grand Budapest Hotel” and “Fantastic Mr. Fox”?",
+    "reponse": "Wes Anderson",
+    "choix": [
+      "Wes Anderson",
+      "Tim Burton",
+      "Spike Jonze",
+      "Michel Gondry"
+    ],
+    "notesParChoix": null,
+    "explication": "His taste for symmetry and pastel colors is so recognizable that an Instagram account, “Accidentally Wes Anderson,” has been collecting photos evoking the look of his films since 2017.\n\nSource: https://fr.wikipedia.org/wiki/Wes_Anderson",
+    "astuce": null
+  },
+  {
+    "id": "ba277f9b-f47d-4610-821d-0dbf1b9aefd9",
+    "statut": "traduite",
+    "enonce": "Which director, known for his gothic and fantastical worlds, made “Edward Scissorhands” and “Sweeney Todd”?",
+    "reponse": "Tim Burton",
+    "choix": [
+      "Tim Burton",
+      "Guillermo del Toro",
+      "Terry Gilliam",
+      "David Lynch"
+    ],
+    "notesParChoix": null,
+    "explication": "He long worked with composer Danny Elfman on the music for his films.\n\nSource: https://fr.wikipedia.org/wiki/Tim_Burton",
+    "astuce": null
+  },
+  {
+    "id": "49a95777-ec78-4689-a53a-2e05a2f2915c",
+    "statut": "traduite",
+    "enonce": "Which director, a pioneer of digital special effects, made “Terminator 2” and “The Abyss”?",
+    "reponse": "James Cameron",
+    "choix": [
+      "James Cameron",
+      "George Lucas",
+      "Robert Zemeckis",
+      "Ridley Scott"
+    ],
+    "notesParChoix": {
+      "George Lucas": "Creator of “Star Wars” and founder of Industrial Light & Magic, the studio behind the digital effects of “The Abyss” and “Terminator 2,” without directing those films.",
+      "Robert Zemeckis": "Director of “Back to the Future” and “Forrest Gump,” another visual-effects innovator (“The Polar Express” in motion capture), but unconnected with “Terminator 2.”",
+      "Ridley Scott": "British director of “Alien” (1979), whose sequel, “Aliens” (1986), Cameron directed."
+    },
+    "explication": "Canadian by birth and a New Zealander since 2025, Cameron invented cameras with his brother to film underwater and bet on computer-generated imagery as early as “The Abyss” (1989). For “Avatar,” he had new motion-capture and 3D camera technologies developed, a technical investment so large that its production lasted more than four years.\n\nSource: https://fr.wikipedia.org/wiki/James_Cameron",
+    "astuce": "James CAMERon invents his own CAMERAs, to film underwater and then in 3D."
+  },
+  {
+    "id": "b61ea595-7b00-45e8-84b2-e98245ba7fcf",
+    "statut": "traduite",
+    "enonce": "Which director, nicknamed the “Master of Suspense,” made “Vertigo,” “Rear Window” and “The Birds”?",
+    "reponse": "Alfred Hitchcock",
+    "choix": [
+      "Alfred Hitchcock",
+      "Stanley Kubrick",
+      "Roman Polanski",
+      "David Fincher"
+    ],
+    "notesParChoix": null,
+    "explication": "He makes a brief appearance in almost all of his films, a habit that became his signature.\n\nSource: https://fr.wikipedia.org/wiki/Alfred_Hitchcock",
+    "astuce": "A rooster — a cock — hides in HitchCOCK: the perfect name to sign “The Birds.”"
+  },
+  {
+    "id": "d24ce941-7583-4d02-9668-1434ed3eabe7",
+    "statut": "traduite",
+    "enonce": "Which American animation studio, a pioneer of fully computer-generated animation, made “Toy Story,” the first feature film of its kind, in 1995?",
+    "reponse": "Pixar",
+    "choix": [
+      "Pixar",
+      "DreamWorks",
+      "Illumination",
+      "Blue Sky Studios"
+    ],
+    "notesParChoix": null,
+    "explication": "The studio was later bought by Disney in 2006.\n\nSource: https://fr.wikipedia.org/wiki/Pixar",
+    "astuce": "PIXar sounds like PIXel, the basic dot of a digital image."
+  },
+  {
+    "id": "24ffb84e-789e-4e43-a93c-c96833b9bf4f",
+    "statut": "traduite",
+    "enonce": "Which Japanese animation studio, co-founded by Hayao Miyazaki, made “My Neighbor Totoro” and “Spirited Away”?",
+    "reponse": "Studio Ghibli",
+    "choix": [
+      "Studio Ghibli",
+      "Toei Animation",
+      "Madhouse",
+      "Production I.G"
+    ],
+    "notesParChoix": null,
+    "explication": "In 2003, “Spirited Away” became the first non-English-language animated film to win the Oscar for Best Animated Feature — a feat repeated twenty-one years later by another of the studio's films, “The Boy and the Heron,” in 2024.\n\nSource: https://fr.wikipedia.org/wiki/Studio_Ghibli",
+    "astuce": "GHIBLI, a hot desert wind: Miyazaki wanted to blow a new wind through Japanese animation."
+  },
+  {
+    "id": "98a8bff4-5b9b-43fa-8d9a-e7577eeb02d5",
+    "statut": "traduite",
+    "enonce": "Which independent American production and distribution company, founded in 2012, is behind films such as “Everything Everywhere All at Once” and “Moonlight”?",
+    "reponse": "A24",
+    "choix": [
+      "A24",
+      "Focus Features",
+      "Neon",
+      "Lionsgate"
+    ],
+    "notesParChoix": {
+      "Focus Features": "A Universal subsidiary created in 2002 (“The Pianist”), neither independent nor behind these two films.",
+      "Neon": "Distributed “Parasite” in North America, not these two films.",
+      "Lionsgate": "A major American studio, behind “Saw” and “The Hunger Games,” among others."
+    },
+    "explication": "Founded in 2012, A24 has become a major player in American independent film, producing “Moonlight” (Best Picture Oscar 2017) and “Everything Everywhere All at Once” (Best Picture Oscar 2023).\n\nSource: https://fr.wikipedia.org/wiki/A24",
+    "astuce": null
+  },
+  {
+    "id": "2e3de6a9-c51e-4410-a99b-9ac33bb6fc68",
+    "statut": "a-adapter",
+    "raison": "Date de sortie française (17 décembre 2025) traduite telle quelle : pour un public anglophone, la sortie américaine (19 décembre 2025) serait plus parlante.",
+    "enonce": "Which third installment of James Cameron's “Avatar” saga hit theaters in December 2025, introducing a new, warlike Na'vi tribe?",
+    "reponse": "Avatar: Fire and Ash",
+    "choix": [
+      "Avatar: Fire and Ash",
+      "Avatar: The Way of Water",
+      "Avatar: Frontiers of Pandora",
+      "Avatar: The Last Airbender"
+    ],
+    "notesParChoix": {
+      "Avatar: The Way of Water": "The second installment of the saga, released in 2022, not 2025.",
+      "Avatar: Frontiers of Pandora": "A Ubisoft video game released in 2023, set between the first two films: not a film in the saga.",
+      "Avatar: The Last Airbender": "A Nickelodeon animated series (2005–2008), adapted by Netflix in 2024: a different “Avatar,” unconnected with James Cameron."
+    },
+    "explication": "“Avatar: Fire and Ash,” the third film in James Cameron's saga, was released in France on December 17, 2025; it centers on the arrival of an aggressive Na'vi tribe, the Ash People.\n\nSource: https://fr.wikipedia.org/wiki/Avatar_:_De_feu_et_de_cendres",
+    "astuce": "After water, fire: the third Avatar is “Fire and Ash.”"
+  },
+  {
+    "id": "b70a0fbc-ac10-4d7a-8585-ea7b620794b9",
+    "statut": "traduite",
+    "enonce": "Which actress caused an upset by winning the 2025 Oscar for Best Actress, for her role as a stripper in Sean Baker's film?",
+    "reponse": "Mikey Madison",
+    "choix": [
+      "Mikey Madison",
+      "Demi Moore",
+      "Cynthia Erivo",
+      "Fernanda Torres"
+    ],
+    "notesParChoix": {
+      "Demi Moore": "American actress, long the favorite for “The Substance,” ultimately beaten by Madison.",
+      "Cynthia Erivo": "British actress nominated in 2025 for “Wicked,” not the winner.",
+      "Fernanda Torres": "Brazilian actress nominated in 2025 for “I'm Still Here,” not the winner."
+    },
+    "explication": "For her role as Ani, 25-year-old Mikey Madison beat Demi Moore (“The Substance”), the favorite after her wins at the Golden Globes and the SAG Awards; Madison had beaten her at the BAFTAs.\n\nSource: https://fr.wikipedia.org/wiki/97e_cérémonie_des_Oscars",
+    "astuce": null
+  },
+  {
+    "id": "b56ad5d2-6a5f-4f28-b0c6-afd1d45b2f06",
+    "statut": "traduite",
+    "enonce": "Which actress won her second Best Actress Oscar in 2024, for the role of Bella Baxter in “Poor Things”?",
+    "reponse": "Emma Stone",
+    "choix": [
+      "Emma Stone",
+      "Lily Gladstone",
+      "Margot Robbie",
+      "Carey Mulligan"
+    ],
+    "notesParChoix": {
+      "Lily Gladstone": "Nominated the same year for “Killers of the Flower Moon,” did not win the Oscar.",
+      "Margot Robbie": "Left out of the 2024 Best Actress nominees despite “Barbie,” for which she was nominated for Best Picture as a producer.",
+      "Carey Mulligan": "Also nominated in 2024, for “Maestro,” not the winner."
+    },
+    "explication": "She plays a young woman brought back to life by an eccentric scientist; seven years earlier, in 2017, she had received her first Oscar for a musical.\n\nSource: https://fr.wikipedia.org/wiki/96e_cérémonie_des_Oscars",
+    "astuce": null
+  },
+  {
+    "id": "912ac7da-b92f-459d-9746-3bdeccad23a2",
+    "statut": "traduite",
+    "enonce": "Which actress won the 2019 Oscar for Best Actress for her role as Queen Anne in “The Favourite”?",
+    "reponse": "Olivia Colman",
+    "choix": [
+      "Olivia Colman",
+      "Emma Stone",
+      "Rachel Weisz",
+      "Glenn Close"
+    ],
+    "notesParChoix": {
+      "Emma Stone": "Also nominated for “The Favourite,” but for Best Supporting Actress.",
+      "Rachel Weisz": "Also nominated for “The Favourite,” but for Best Supporting Actress.",
+      "Glenn Close": "The expected favorite that year, for “The Wife,” ultimately beaten by Colman."
+    },
+    "explication": "Olivia Colman caused an upset in 2019 by winning the Oscar for Best Actress over the favorite, Glenn Close, for her performance as Queen Anne in Yorgos Lanthimos's “The Favourite.”\n\nSource: https://fr.wikipedia.org/wiki/91e_cérémonie_des_Oscars",
+    "astuce": "Olivia COLMAN, twice a queen: Anne in “The Favourite,” Elizabeth II in “The Crown.”"
+  },
+  {
+    "id": "58b033e9-6d04-4b8c-8c9d-4c3036f466cd",
+    "statut": "traduite",
+    "enonce": "Which American actress played FBI agent Clarice Starling opposite Dr. Lecter in “The Silence of the Lambs”?",
+    "reponse": "Jodie Foster",
+    "choix": [
+      "Jodie Foster",
+      "Julia Roberts",
+      "Meryl Streep",
+      "Sigourney Weaver"
+    ],
+    "notesParChoix": {
+      "Julia Roberts": "Shot to fame with “Pretty Woman” (1990), she won the Oscar for Best Actress in 2001 for “Erin Brockovich.”",
+      "Meryl Streep": "Three Oscars (“Kramer vs. Kramer,” “Sophie's Choice,” “The Iron Lady”); in 1989, she was up against Jodie Foster, who won for “The Accused.”",
+      "Sigourney Weaver": "The Ellen Ripley of the “Alien” saga; in 1989, she too was up against Jodie Foster, for “Gorillas in the Mist.”"
+    },
+    "explication": "The role earned her a second Oscar for Best Actress.\n\nSource: https://fr.wikipedia.org/wiki/Jodie_Foster",
+    "astuce": null
+  },
+  {
+    "id": "0925e8a7-ebba-44f4-a73c-d3b6f10e3dcb",
+    "statut": "traduite",
+    "enonce": "Which American actress is the most-nominated performer in Oscar history?",
+    "reponse": "Meryl Streep",
+    "choix": [
+      "Meryl Streep",
+      "Katharine Hepburn",
+      "Cate Blanchett",
+      "Judi Dench"
+    ],
+    "notesParChoix": null,
+    "explication": "She has 21 acting nominations, for only three statuettes won; the record for wins belongs to Katharine Hepburn, with four acting Oscars.\n\nSource: https://fr.wikipedia.org/wiki/Meryl_Streep",
+    "astuce": null
+  },
+  {
+    "id": "5f220756-fbbc-49d5-af22-17d915b92269",
+    "statut": "traduite",
+    "enonce": "Which British actress played Elizabeth Swann in the “Pirates of the Caribbean” saga?",
+    "reponse": "Keira Knightley",
+    "choix": [
+      "Keira Knightley",
+      "Kate Winslet",
+      "Emily Blunt",
+      "Rachel Weisz"
+    ],
+    "notesParChoix": {
+      "Kate Winslet": "British actress, the Rose of “Titanic” (1997): a shipwreck, not pirates.",
+      "Emily Blunt": "British-American actress who rose to fame with “The Devil Wears Prada” (2006); not in “Pirates of the Caribbean.”",
+      "Rachel Weisz": "British actress, the Egyptologist of “The Mummy” (1999): adventure, but no pirates."
+    },
+    "explication": "Keira Knightley had already had a small part in “The Phantom Menace” (Star Wars): Sabé, Queen Amidala's decoy, a role she landed thanks to her resemblance to Natalie Portman. The pirate saga then brought her worldwide fame.\n\nSource: https://fr.wikipedia.org/wiki/Keira_Knightley",
+    "astuce": "KNIGHTley, as in knight: her Elizabeth Swann wields a sword among the pirates."
+  },
+  {
+    "id": "ef72e603-c816-4c82-abfb-0d5a375d9b91",
+    "statut": "traduite",
+    "enonce": "Which British actress played Hermione Granger in the “Harry Potter” saga?",
+    "reponse": "Emma Watson",
+    "choix": [
+      "Emma Watson",
+      "Emma Thompson",
+      "Kate Beckinsale",
+      "Helena Bonham Carter"
+    ],
+    "notesParChoix": null,
+    "explication": "She had her first audition at 9 and landed the role at 10, after eight tryouts; she then played it for ten years, from the first film (2001) to the last (2011).\n\nSource: https://fr.wikipedia.org/wiki/Emma_Watson",
+    "astuce": "To play Harry's best friend, an actress named after Sherlock's best friend: Emma WATSON."
+  },
+  {
+    "id": "85ac1734-4363-4cc7-83f1-08b6fdfe59a5",
+    "statut": "traduite",
+    "enonce": "Which actress holds the record for the most Best Actress Oscars, with four statuettes?",
+    "reponse": "Katharine Hepburn",
+    "choix": [
+      "Katharine Hepburn",
+      "Meryl Streep",
+      "Bette Davis",
+      "Ingrid Bergman"
+    ],
+    "notesParChoix": {
+      "Meryl Streep": "Record for nominations (21, all categories), but only three Oscars, two of them for Best Actress.",
+      "Bette Davis": "Won two Oscars for Best Actress.",
+      "Ingrid Bergman": "Won three Oscars in all, one of them for a supporting role."
+    },
+    "explication": "Katharine Hepburn received it in 1934, 1968, 1969 and 1982, without ever coming to collect a single one of her statuettes.\n\nSource: https://fr.wikipedia.org/wiki/Katharine_Hepburn",
+    "astuce": "KATE: four letters, like her four Best Actress Oscars — Katharine Hepburn."
+  },
+  {
+    "id": "81fe5e2d-fb4b-40e0-9267-a75cdf2f8ebe",
+    "statut": "traduite",
+    "enonce": "Which French actress presided over the jury of the 2025 Cannes Film Festival, which awarded the Palme d'Or to Jafar Panahi?",
+    "reponse": "Juliette Binoche",
+    "choix": [
+      "Juliette Binoche",
+      "Isabelle Huppert",
+      "Marion Cotillard",
+      "Léa Seydoux"
+    ],
+    "notesParChoix": {
+      "Isabelle Huppert": "French actress who presided over the Cannes jury in 2009, not 2025.",
+      "Marion Cotillard": "French actress, honored in 2008 for her role as Édith Piaf in “La Vie en Rose,” but not jury president in 2025.",
+      "Léa Seydoux": "French actress often at Cannes in competition, but not the 2025 jury president."
+    },
+    "explication": "Juliette Binoche succeeded Greta Gerwig. She herself had won the Best Actress award at Cannes in 2010, for Abbas Kiarostami's “Certified Copy,” and had presided over the Berlinale jury in 2019.\n\nSource: https://fr.wikipedia.org/wiki/Festival_de_Cannes_2025",
+    "astuce": null
+  },
+  {
+    "id": "b2dfa547-81d8-4672-8a56-3c0d5b96a426",
+    "statut": "traduite",
+    "enonce": "Which French actress won the 2008 Oscar for Best Actress for her role as Édith Piaf in “La Vie en Rose”?",
+    "reponse": "Marion Cotillard",
+    "choix": [
+      "Marion Cotillard",
+      "Juliette Binoche",
+      "Isabelle Huppert",
+      "Audrey Tautou"
+    ],
+    "notesParChoix": null,
+    "explication": "She is the only actress to win an Oscar for a French-language role — no one else had joined her as of the 2026 ceremony — and the second to be named Best Actress for a role in a language other than English, after Sophia Loren.\n\nSource: https://fr.wikipedia.org/wiki/Marion_Cotillard",
+    "astuce": null
+  },
+  {
+    "id": "13e72ff2-ebda-4d93-93fc-c446fedc8b17",
+    "statut": "traduite",
+    "enonce": "Which Malaysian actress became, in 2023, the first Asian actress to win the Oscar for Best Actress, for “Everything Everywhere All at Once”?",
+    "reponse": "Michelle Yeoh",
+    "choix": [
+      "Michelle Yeoh",
+      "Awkwafina",
+      "Gong Li",
+      "Zhang Ziyi"
+    ],
+    "notesParChoix": {
+      "Awkwafina": "American actress of Asian descent, never nominated for an Oscar.",
+      "Gong Li": "Renowned Chinese-Singaporean actress, but never an Oscar winner.",
+      "Zhang Ziyi": "Chinese actress, never nominated for an Oscar."
+    },
+    "explication": "Born in Ipoh, Malaysia, and a Bond girl as early as 1997, Michelle Yeoh made history in 2023 by becoming the first Asian actress to win the Oscar for Best Actress, for her role in “Everything Everywhere All at Once.”\n\nSource: https://fr.wikipedia.org/wiki/Michelle_Yeoh",
+    "astuce": null
+  },
+  {
+    "id": "aa6b76ff-5da8-4157-b46f-76c8e9a9c984",
+    "statut": "traduite",
+    "enonce": "Which actress plays the title role in “Wonder Woman” (2017) and plays Gisele in the “Fast & Furious” saga?",
+    "reponse": "Gal Gadot",
+    "choix": [
+      "Gal Gadot",
+      "Scarlett Johansson",
+      "Charlize Theron",
+      "Brie Larson"
+    ],
+    "notesParChoix": {
+      "Scarlett Johansson": "Black Widow in the Marvel universe, not Wonder Woman.",
+      "Charlize Theron": "She plays Cipher, the villain of “The Fate of the Furious,” not Gisele or Wonder Woman.",
+      "Brie Larson": "Captain Marvel at Marvel; in the saga, she plays Tess in “Fast X” (2023)."
+    },
+    "explication": "Before Hollywood, Gal Gadot did two years of compulsory military service in the Israeli army, where she was a fitness and combat instructor for young recruits.\n\nSource: https://fr.wikipedia.org/wiki/Gal_Gadot",
+    "astuce": null
+  },
+  {
+    "id": "278ce33f-661e-4b1a-bfb2-8b6c62d0a578",
+    "statut": "traduite",
+    "enonce": "Which actress, who plays the title role in “Emilia Pérez,” became in 2025 the first openly transgender person nominated in an acting category at the Oscars?",
+    "reponse": "Karla Sofía Gascón",
+    "choix": [
+      "Karla Sofía Gascón",
+      "Zoë Saldaña",
+      "Selena Gomez",
+      "Adriana Paz"
+    ],
+    "notesParChoix": {
+      "Zoë Saldaña": "Co-star of “Emilia Pérez,” in which she plays the lawyer Rita: 2025 Oscar for Best Supporting Actress.",
+      "Selena Gomez": "Co-star of “Emilia Pérez,” an American singer and actress, not nominated for an Oscar for this film.",
+      "Adriana Paz": "Mexican actress, co-star of “Emilia Pérez,” not individually nominated for an Oscar."
+    },
+    "explication": "Spanish actress Karla Sofía Gascón, nominated for the 2025 Oscar for Best Actress for “Emilia Pérez,” became the first openly transgender person nominated in an acting category at the Oscars.\n\nSource: https://fr.wikipedia.org/wiki/Karla_Sofía_Gascón",
+    "astuce": null
+  },
+  {
+    "id": "6f5d2c11-6e54-4167-a964-f3a9f47107b6",
+    "statut": "traduite",
+    "enonce": "Which actress, of Blackfeet and Nez Perce descent, became in 2024 the first Native American from the United States nominated for the Oscar for Best Actress, for “Killers of the Flower Moon”?",
+    "reponse": "Lily Gladstone",
+    "choix": [
+      "Lily Gladstone",
+      "Q'orianka Kilcher",
+      "Misty Upham",
+      "Tantoo Cardinal"
+    ],
+    "notesParChoix": {
+      "Q'orianka Kilcher": "Native American actress known for “The New World” (2005), never nominated for an Oscar.",
+      "Misty Upham": "Native American actress noticed in “Frozen River” (2008), never nominated for an Oscar.",
+      "Tantoo Cardinal": "Veteran Native American actress, notably in “Dances with Wolves,” never nominated for an Oscar."
+    },
+    "explication": "She plays Mollie Kyle, an Osage woman, for Martin Scorsese. Before her, Mexican actress Yalitza Aparicio, of Mixtec descent, had already been nominated in this category for “Roma”: Lily Gladstone is the first from the United States.\n\nSource: https://fr.wikipedia.org/wiki/Lily_Gladstone",
+    "astuce": "A STONE duel at the 2024 Oscars: Emma Stone beat Lily GladSTONE."
+  },
+  {
+    "id": "b8241a89-3203-495c-9cbb-2589fa1c16cc",
+    "statut": "traduite",
+    "enonce": "Which French actress played, in 2001, a young waitress in Montmartre who secretly brings happiness to others?",
+    "reponse": "Audrey Tautou",
+    "choix": [
+      "Audrey Tautou",
+      "Marion Cotillard",
+      "Sophie Marceau",
+      "Julie Delpy"
+    ],
+    "notesParChoix": null,
+    "explication": "That waitress is Amélie Poulain, the heroine of “Amélie”: the film's international success made Audrey Tautou famous worldwide.\n\nSource: https://fr.wikipedia.org/wiki/Audrey_Tautou",
+    "astuce": "Amélie and Audrey share an A: Audrey Tautou is the secret do-gooder of Montmartre."
+  },
+  {
+    "id": "40478b93-fd77-4fe1-b832-d6d847d51cc1",
+    "statut": "traduite",
+    "enonce": "Which figure of New Zealand cinema, at the helm of two Marvel “Thor” films, won the Oscar for Best Adapted Screenplay in 2020 for “Jojo Rabbit”?",
+    "reponse": "Taika Waititi",
+    "choix": [
+      "Taika Waititi",
+      "Peter Jackson",
+      "Andrew Adamson",
+      "Jane Campion"
+    ],
+    "notesParChoix": {
+      "Peter Jackson": "New Zealand director of “The Lord of the Rings”: he did win the Oscar for Best Adapted Screenplay, with Fran Walsh and Philippa Boyens, but in 2004, for “The Return of the King.”",
+      "Andrew Adamson": "New Zealand director of “Shrek” and “The Chronicles of Narnia,” whose adaptation he co-wrote; he never won a screenplay Oscar.",
+      "Jane Campion": "New Zealand director, but she did not direct “Jojo Rabbit.”"
+    },
+    "explication": "Taika Waititi won the Oscar for Best Adapted Screenplay in 2020 for “Jojo Rabbit,” a satirical comedy about a young member of the Hitler Youth, adapted from the novel “Caging Skies”; he himself plays Hitler, young Jojo's imaginary friend.\n\nSource: https://fr.wikipedia.org/wiki/Taika_Waititi",
+    "astuce": null
+  },
+  {
+    "id": "0f4d4432-a029-42c3-8f59-4e34f6bf5528",
+    "statut": "traduite",
+    "enonce": "Which film franchise, launched in 1962 with “Dr. No,” is one of the longest-running sagas in film history?",
+    "reponse": "James Bond",
+    "choix": [
+      "James Bond",
+      "Star Trek",
+      "Godzilla",
+      "Mission: Impossible"
+    ],
+    "notesParChoix": {
+      "Star Trek": "A franchise born on television in 1966 before being adapted for the big screen in 1979, more recent than Bond.",
+      "Godzilla": "A Japanese franchise launched in 1954, not 1962: it is the one Guinness World Records counts as the longest continuously running franchise.",
+      "Mission: Impossible": "A film franchise launched in 1996, far more recent than James Bond."
+    },
+    "explication": "The James Bond saga began in 1962 with “Dr. No,” in which Sean Connery plays Agent 007; Eon Productions made twenty-five films, up to “No Time to Die” (2021), and Amazon MGM Studios took creative control in 2025. Guinness World Records, however, gives the title of longest continuously running franchise to Godzilla, launched in 1954.\n\nSource: https://fr.wikipedia.org/wiki/James_Bond",
+    "astuce": null
+  },
+  {
+    "id": "e7ecbe36-52b6-406f-83c9-d426e2f765df",
+    "statut": "traduite",
+    "enonce": "Which jewelry house has made the Cannes Film Festival's Palme d'Or since the late 1990s?",
+    "reponse": "Chopard",
+    "choix": [
+      "Chopard",
+      "Cartier",
+      "Boucheron",
+      "Van Cleef & Arpels"
+    ],
+    "notesParChoix": {
+      "Cartier": "A French jeweler, but the Palme does not come out of its workshops.",
+      "Boucheron": "A Parisian jeweler; it does not make the Palme.",
+      "Van Cleef & Arpels": "A French high-jewelry house, with no part in making the Palme."
+    },
+    "explication": "Redesigned by Caroline Scheufele, the Palme comes out of the Swiss house's workshops: 118 grams of 18-carat yellow gold, Fairmined-certified fair-trade gold since 2014.\n\nSource: https://fr.wikipedia.org/wiki/Palme_d%27or",
+    "astuce": "Palm fronds CHOPped out of gold: the Palme comes from CHOPard's workshops."
+  },
+  {
+    "id": "5be457a0-a5b7-498d-acd0-52e5ba579fe0",
+    "statut": "traduite",
+    "enonce": "Which film figure holds the record for the most Oscars won by a single individual (22 competitive, 26 including honorary Oscars)?",
+    "reponse": "Walt Disney",
+    "choix": [
+      "Walt Disney",
+      "Steven Spielberg",
+      "John Williams",
+      "Alfred Hitchcock"
+    ],
+    "notesParChoix": {
+      "Steven Spielberg": "Won 3 Oscars as a director/producer, far from the record.",
+      "John Williams": "A composer with five Oscars for music, far from Disney's record.",
+      "Alfred Hitchcock": "Never won the Oscar for Best Director, only nominated."
+    },
+    "explication": "Walt Disney holds, as a producer, the record for the most Oscars won by one person: 22 competitive, almost all for short films, and 4 honorary Oscars, for a total of 26, from 59 nominations.\n\nSource: https://fr.wikipedia.org/wiki/Walt_Disney",
+    "astuce": null
+  },
+  {
+    "id": "6ab9acce-c744-4aa4-b053-af6e07f8356a",
+    "statut": "traduite",
+    "enonce": "Which American director made “Barbie” (2023), which became the biggest worldwide box-office hit for a film directed by a woman alone?",
+    "reponse": "Greta Gerwig",
+    "choix": [
+      "Greta Gerwig",
+      "Patty Jenkins",
+      "Ava DuVernay",
+      "Sofia Coppola"
+    ],
+    "notesParChoix": {
+      "Patty Jenkins": "American director of “Wonder Woman” (2017), another female box-office record, but not “Barbie.”",
+      "Ava DuVernay": "American director of “Selma” and “A Wrinkle in Time,” not “Barbie.”",
+      "Sofia Coppola": "American director of “Lost in Translation” and “Marie Antoinette,” not “Barbie.”"
+    },
+    "explication": "“Barbie” grossed nearly $1.45 billion worldwide: it is the first film by a solo female director to pass the billion-dollar mark.\n\nSource: https://en.wikipedia.org/wiki/Barbie_(film)",
+    "astuce": null
+  },
+  {
+    "id": "1f320107-95d8-4f40-bcc7-4bd4cfce58ce",
+    "statut": "traduite",
+    "enonce": "Which American director became, in 2010, the first woman in history to win the Oscar for Best Director, for “The Hurt Locker”?",
+    "reponse": "Kathryn Bigelow",
+    "choix": [
+      "Kathryn Bigelow",
+      "Sofia Coppola",
+      "Chloé Zhao",
+      "Jane Campion"
+    ],
+    "notesParChoix": {
+      "Sofia Coppola": "Nominated for “Lost in Translation” in 2004, but never won this award.",
+      "Chloé Zhao": "The second woman to win this award, in 2021 for “Nomadland.”",
+      "Jane Campion": "The third woman to win it, in 2022 for “The Power of the Dog.”"
+    },
+    "explication": "Kathryn Bigelow won the Oscar for Best Director in 2010 for “The Hurt Locker” (the 2010 Oscars, honoring the films of 2009), a first for a woman in the history of the ceremony. She beat her ex-husband James Cameron and his “Avatar.”\n\nSource: https://fr.wikipedia.org/wiki/Kathryn_Bigelow",
+    "astuce": "Kathryn BIGelow, a BIG win: the first woman to take the directing Oscar, with “The Hurt Locker.”"
+  },
+  {
+    "id": "40a1b6dc-d0f0-4f8c-8b36-e6f91ac0dffc",
+    "statut": "traduite",
+    "enonce": "Which director became, in 2021, the second woman in history to win the Oscar for Best Director, for “Nomadland”?",
+    "reponse": "Chloé Zhao",
+    "choix": [
+      "Chloé Zhao",
+      "Kathryn Bigelow",
+      "Jane Campion",
+      "Greta Gerwig"
+    ],
+    "notesParChoix": {
+      "Kathryn Bigelow": "The first woman to win the Oscar for Best Director, in 2010, not 2021.",
+      "Jane Campion": "The third woman to win the Oscar for Best Director, in 2022, not 2021.",
+      "Greta Gerwig": "American director of “Barbie,” never a winner of the Oscar for Best Director."
+    },
+    "explication": "Born in Beijing, Chloé Zhao won the 2021 Oscar for Best Director for “Nomadland,” becoming the second woman honored in this category, after Kathryn Bigelow in 2010.\n\nSource: https://fr.wikipedia.org/wiki/Chloé_Zhao",
+    "astuce": null
+  },
+  {
+    "id": "c869609d-5350-42f1-9c1d-b0452c78836a",
+    "statut": "traduite",
+    "enonce": "Which French director became, in 2021, with “Titane,” the first woman to win the Palme d'Or outright?",
+    "reponse": "Julia Ducournau",
+    "choix": [
+      "Julia Ducournau",
+      "Justine Triet",
+      "Jane Campion",
+      "Céline Sciamma"
+    ],
+    "notesParChoix": {
+      "Justine Triet": "French director awarded the Palme in 2023, two years after Ducournau.",
+      "Jane Campion": "She is not French.",
+      "Céline Sciamma": "French director acclaimed at Cannes, but never a Palme d'Or winner."
+    },
+    "explication": "Before her, only one woman had won the Palme d'Or, and jointly at that: it took nearly thirty years for a second female director to win it.\n\nSource: https://fr.wikipedia.org/wiki/Palme_d'or",
+    "astuce": null
+  },
+  {
+    "id": "250e9d04-d7ab-4f5e-a6dd-ca5a69bf08a8",
+    "statut": "traduite",
+    "enonce": "Which New Zealand director became, in 1993, with “The Piano,” the first woman to win the Palme d'Or (shared with Chen Kaige)?",
+    "reponse": "Jane Campion",
+    "choix": [
+      "Jane Campion",
+      "Sofia Coppola",
+      "Julia Ducournau",
+      "Kathryn Bigelow"
+    ],
+    "notesParChoix": {
+      "Sofia Coppola": "American director, Best Director award at Cannes 2017, never a Palme d'Or winner.",
+      "Julia Ducournau": "The first woman to win the Palme d'Or outright, in 2021, not in 1993.",
+      "Kathryn Bigelow": "The first woman to win the Oscar for Best Director (2010), not the Palme d'Or."
+    },
+    "explication": "Jane Campion won the 1993 Palme d'Or for “The Piano,” shared with Chen Kaige for “Farewell My Concubine”; she remained the only female director to win it until Julia Ducournau in 2021, the first to win it outright.\n\nSource: https://fr.wikipedia.org/wiki/Palme_d'or",
+    "astuce": "Jane CAMPION sounds like CHAMPION: the first woman to take the Palme d'Or, in 1993."
+  },
+  {
+    "id": "ac98e577-f766-4e84-b29a-7e1a90d873d7",
+    "statut": "traduite",
+    "enonce": "Which director, nicknamed the “grandmother of the New Wave,” made “Cléo from 5 to 7” (1962), which follows in real time a singer awaiting a medical diagnosis?",
+    "reponse": "Agnès Varda",
+    "choix": [
+      "Agnès Varda",
+      "Marguerite Duras",
+      "Chantal Akerman",
+      "Claire Denis"
+    ],
+    "notesParChoix": {
+      "Marguerite Duras": "French writer and filmmaker, notably of “India Song” (1975), not “Cléo from 5 to 7.”",
+      "Chantal Akerman": "Belgian director, notably of “Jeanne Dielman” (1975), not “Cléo from 5 to 7.”",
+      "Claire Denis": "Contemporary French director, notably of “Chocolat” (1988)."
+    },
+    "explication": "Her first feature, “La Pointe Courte,” shot in Sète in 1954 and released in 1955, is considered a forerunner of the New Wave: it is what earned her the nickname.\n\nSource: https://fr.wikipedia.org/wiki/Agn%C3%A8s_Varda",
+    "astuce": null
+  },
+  {
+    "id": "c69c3b9e-4386-4360-a6c5-370eae2c6a10",
+    "statut": "traduite",
+    "enonce": "Which Peter Jackson trilogy, released in theaters from 2001 to 2003, was shot entirely in New Zealand?",
+    "reponse": "The Lord of the Rings",
+    "choix": [
+      "The Lord of the Rings",
+      "The Hobbit",
+      "The Chronicles of Narnia",
+      "Eragon"
+    ],
+    "notesParChoix": {
+      "The Hobbit": "Another Peter Jackson trilogy, released from 2012 to 2014 and shot mostly in New Zealand, with a few scenes at Pinewood Studios, in England.",
+      "The Chronicles of Narnia": "Three films released from 2005 to 2010, directed by Andrew Adamson and then Michael Apted.",
+      "Eragon": "A single film, released in 2006 and directed by Stefen Fangmeier."
+    },
+    "explication": "The three films were shot simultaneously, over nearly fifteen months.\n\nSource: https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux_(s%C3%A9rie_de_films)",
+    "astuce": null
+  },
+  {
+    "id": "c9347c21-7845-46dc-91bf-3e2066cb51ab",
+    "statut": "traduite",
+    "enonce": "Which French brothers are considered the inventors of the Cinématographe, and held its first paid public screening in Paris in December 1895?",
+    "reponse": "The Lumière brothers",
+    "choix": [
+      "The Lumière brothers",
+      "The Pathé brothers",
+      "The Méliès brothers",
+      "The Isola brothers"
+    ],
+    "notesParChoix": {
+      "The Pathé brothers": "Charles and Émile Pathé founded Pathé Frères in 1896: Charles devoted himself to film, Émile to the phonograph.",
+      "The Méliès brothers": "Georges Méliès, director and illusionist, and his older brother Gaston, who opened the American branch of his Star Film company in New York.",
+      "The Isola brothers": "Conjurors and managers of Paris theaters, they developed their own projector, the Isolatographe, after discovering the Cinématographe."
+    },
+    "explication": "The screening took place on December 28, 1895, in the Salon Indien of the Grand Café, on the Boulevard des Capucines: thirty-three spectators paid one franc to see ten films, including “Workers Leaving the Lumière Factory in Lyon.”\n\nSource: https://fr.wikipedia.org/wiki/Auguste_et_Louis_Lumi%C3%A8re",
+    "astuce": "Projecting a film means casting LIGHT on a screen — lumière in French: a name made for the job."
+  },
+  {
+    "id": "13a82bf8-a9a8-4e1f-b2d5-12bee685c8c5",
+    "statut": "traduite",
+    "enonce": "Which Mexican directors won the Oscar for Best Director two years in a row, for “Gravity” (2013) and then “Birdman” (2014)?",
+    "reponse": "Alfonso Cuarón, then Alejandro González Iñárritu",
+    "choix": [
+      "Alfonso Cuarón, then Alejandro González Iñárritu",
+      "Alejandro González Iñárritu, then Alfonso Cuarón",
+      "Guillermo del Toro, then Alejandro González Iñárritu",
+      "Alfonso Cuarón, then Guillermo del Toro"
+    ],
+    "notesParChoix": null,
+    "explication": "Alfonso Cuarón (“Gravity”) and then Alejandro González Iñárritu (“Birdman”), close friends, received the Oscar for Best Director two years in a row, in 2014 and 2015, a landmark for Mexican cinema in Hollywood. Iñárritu won it again the following year for “The Revenant,” and Guillermo del Toro in 2018 for “The Shape of Water.”\n\nSource: https://fr.wikipedia.org/wiki/Oscar_du_meilleur_r%C3%A9alisateur",
+    "astuce": "C before I, as in the alphabet: Cuarón first (“Gravity”), Iñárritu next (“Birdman”)."
+  },
+  {
+    "id": "4e00150a-d7d7-47a1-87f1-c9cbd98495b7",
+    "statut": "traduite",
+    "enonce": "Who won the 2001 Oscar for Best Actress for her role in “Erin Brockovich”?",
+    "reponse": "Julia Roberts",
+    "choix": [
+      "Julia Roberts",
+      "Halle Berry",
+      "Nicole Kidman",
+      "Reese Witherspoon"
+    ],
+    "notesParChoix": {
+      "Halle Berry": "Oscar for Best Actress the following year, in 2002, for “Monster's Ball.”",
+      "Nicole Kidman": "Oscar for Best Actress in 2003 for “The Hours”; in 2002, she was nominated for “Moulin Rouge!”",
+      "Reese Witherspoon": "Oscar for Best Actress in 2006 for “Walk the Line,” in which she plays June Carter."
+    },
+    "explication": "Julia Roberts won the Oscar for Best Actress for “Erin Brockovich” in 2001, one of the most iconic roles of her career, based on the true story of an environmental activist: a single mother working at a law firm, Erin Brockovich brings the energy giant PG&E to heel.\n\nSource: https://fr.wikipedia.org/wiki/Julia_Roberts",
+    "astuce": null
+  },
+  {
+    "id": "2e5109b6-ced0-4d67-a200-72e151a7b688",
+    "statut": "traduite",
+    "enonce": "Who won the 2026 Oscar for Best Actress for her role in “Hamnet,” adapted from Maggie O'Farrell's novel?",
+    "reponse": "Jessie Buckley",
+    "choix": [
+      "Jessie Buckley",
+      "Cynthia Erivo",
+      "Emma Stone",
+      "Saoirse Ronan"
+    ],
+    "notesParChoix": {
+      "Cynthia Erivo": "British actress nominated for “Wicked” in 2025, not the 2026 winner for “Hamnet.”",
+      "Emma Stone": "Already a two-time Oscar winner for “La La Land” and “Poor Things,” not “Hamnet.”",
+      "Saoirse Ronan": "Irish actress nominated for several Oscars, but not the 2026 winner."
+    },
+    "explication": "Irish actress Jessie Buckley won the 2026 Oscar for Best Actress for her role as Agnes, William Shakespeare's wife, in “Hamnet”; she is the first Irishwoman to receive this award.\n\nSource: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": null
+  },
+  {
+    "id": "510e9ce0-e2ce-4ad3-a67e-bf5205cfc9c9",
+    "statut": "traduite",
+    "enonce": "Who directed the “Three Colors” trilogy (“Blue,” “White,” “Red,” 1993–1994), inspired by the flag and motto of France?",
+    "reponse": "Krzysztof Kieślowski",
+    "choix": [
+      "Krzysztof Kieślowski",
+      "Andrzej Wajda",
+      "Roman Polanski",
+      "Agnieszka Holland"
+    ],
+    "notesParChoix": {
+      "Andrzej Wajda": "Another great Polish director, notably of “Man of Marble,” not the “Three Colors” trilogy.",
+      "Roman Polanski": "French-Polish director of “Chinatown” and “The Pianist” (Palme d'Or 2002), unconnected with the trilogy.",
+      "Agnieszka Holland": "Polish director of “Europa Europa” (1990) and “Green Border” (2023): she collaborated on the screenplays of “Blue” and “White,” without directing either."
+    },
+    "explication": "Krzysztof Kieślowski directed the “Three Colors” trilogy (1993–1994), each film embodying one of the values of the French republican motto: “Blue” liberty, “White” equality, “Red” fraternity. “Red” is his last film.\n\nSource: https://fr.wikipedia.org/wiki/Trois_Couleurs_(trilogie)",
+    "astuce": null
+  },
+  {
+    "id": "bda71eb7-b42e-465c-ac2c-5a7920625c38",
+    "statut": "traduite",
+    "enonce": "Who directed “Triumph of the Will” (1935), a propaganda film about a Nazi Party rally in Nuremberg whose techniques had a lasting influence on cinema despite its subject?",
+    "reponse": "Leni Riefenstahl",
+    "choix": [
+      "Leni Riefenstahl",
+      "Marlene Dietrich",
+      "Lotte Reiniger",
+      "Ilse Steppat"
+    ],
+    "notesParChoix": {
+      "Marlene Dietrich": "German actress, notably in “The Blue Angel” (1930), not the director of this film.",
+      "Lotte Reiniger": "German director, a pioneer of silhouette animation, not of this film.",
+      "Ilse Steppat": "German actress, notably in “On Her Majesty's Secret Service” (1969)."
+    },
+    "explication": "Leni Riefenstahl directed “Triumph of the Will” (1935), a work of Nazi propaganda whose innovative use of editing and camera movement is studied despite the abhorrent nature of its subject.\n\nSource: https://fr.wikipedia.org/wiki/Le_Triomphe_de_la_volonté",
+    "astuce": "A will of steel: STAHL, German for steel, ends the name RiefenSTAHL."
+  },
+  {
+    "id": "6752f9a8-7d96-494b-9a1d-1d2e64343265",
+    "statut": "traduite",
+    "enonce": "Who directed “Breathless” (1960)?",
+    "reponse": "Jean-Luc Godard",
+    "choix": [
+      "Jean-Luc Godard",
+      "François Truffaut",
+      "Claude Chabrol",
+      "Éric Rohmer"
+    ],
+    "notesParChoix": {
+      "François Truffaut": "He supplied the original idea, drawn from a news story, but it was Godard who wrote and directed the film.",
+      "Claude Chabrol": "Credited as the film's technical adviser, he claimed to have shot only one close-up on it.",
+      "Éric Rohmer": "Another New Wave figure, whose first feature was “The Sign of Leo” (1959)."
+    },
+    "explication": "The film overturned the codes of classical cinema with its deliberately jarring jump cuts and its location shooting on the streets of Paris, far from traditional studios.\n\nSource: https://fr.wikipedia.org/wiki/%C3%80_bout_de_souffle",
+    "astuce": "Truffaut breathed the idea, Godard shot it: “Breathless.”"
+  },
+  {
+    "id": "206d1f2b-fa26-44ac-8c40-bea981329c7c",
+    "statut": "traduite",
+    "enonce": "Reaching 8,376 meters at the Milwaukee Deep, which ocean trench is the deepest in the Atlantic Ocean?",
+    "reponse": "Puerto Rico Trench",
+    "choix": [
+      "Puerto Rico Trench",
+      "South Sandwich Trench",
+      "Java Trench",
+      "Mariana Trench"
+    ],
+    "notesParChoix": {
+      "South Sandwich Trench": "A deep trench in the South Atlantic, but slightly shallower (~8,265 m).",
+      "Java Trench": "The deepest point of the Indian Ocean, nothing to do with the Atlantic.",
+      "Mariana Trench": "The deepest point of all the oceans, but located in the Pacific."
+    },
+    "explication": "This trench marks the boundary between the North American Plate and the Caribbean Plate, in a region also exposed to a significant earthquake and tsunami risk. Its lowest point, the Milwaukee Deep, is named after the American cruiser that sounded it in 1939.\n\nSource: https://fr.wikipedia.org/wiki/Fosse_de_Porto_Rico",
+    "astuce": null
+  },
+  {
+    "id": "cb698f97-dd95-4487-a5c9-14e1d6711fff",
+    "statut": "a-adapter",
+    "raison": "Explication centrée sur un record de plongée français (Jérémie Morizet), peu parlant hors de France : à remplacer par un fait sur la fosse elle-même.",
+    "enonce": "Reaching nearly 10,800 meters at the Horizon Deep, which Pacific ocean trench is the second deepest in the world?",
+    "reponse": "Tonga Trench",
+    "choix": [
+      "Tonga Trench",
+      "Kuril–Kamchatka Trench",
+      "Philippine Trench",
+      "Peru–Chile Trench"
+    ],
+    "notesParChoix": {
+      "Kuril–Kamchatka Trench": "Considerably shallower: about 9,600 m according to recently published surveys.",
+      "Philippine Trench": "About 10,540 m deep, behind the Tonga Trench.",
+      "Peru–Chile Trench": "The deepest trench off South America, but only about 8,065 m."
+    },
+    "explication": "In October 2024, French oceanaut Jérémie Morizet set the French record for the deepest dive there, descending to 10,806 meters.\n\nSource: https://actu.fr/societe/le-cotentinois-jeremie-morizet-entre-dans-lhistoire-de-la-plongee-sous-marine-avec-un-nouveau-record_61728952.html",
+    "astuce": null
+  },
+  {
+    "id": "24ce2730-521f-4cf9-b408-01a5c5544e69",
+    "statut": "traduite",
+    "enonce": "With 267,570 recorded islands, which country has the most islands in the world?",
+    "reponse": "Sweden",
+    "choix": [
+      "Sweden",
+      "Norway",
+      "Finland",
+      "Canada"
+    ],
+    "notesParChoix": {
+      "Norway": "Second in the world ranking, about 239,000 islands.",
+      "Finland": "Third in the ranking, about 198,000 islands according to Finland's 2022 count.",
+      "Canada": "Often cited in 4th place, with a far smaller number."
+    },
+    "explication": "This count by Statistics Sweden, made for the year 2013, treats as an island any land surrounded by water on the 1:10,000 map, down to islets of 9 m²: a very broad definition that explains this huge figure. Even Stockholm, the capital, spreads across fourteen islands.\n\nSource: https://fr.wikipedia.org/wiki/Liste_d'îles_de_Suède",
+    "astuce": null
+  },
+  {
+    "id": "614045e6-2927-4aca-a111-a8f0c4eb5320",
+    "statut": "traduite",
+    "enonce": "At 507,451 km², which Canadian island is the country's largest and the fifth-largest island in the world?",
+    "reponse": "Baffin Island",
+    "choix": [
+      "Baffin Island",
+      "Victoria Island",
+      "Ellesmere Island",
+      "Newfoundland"
+    ],
+    "notesParChoix": {
+      "Victoria Island": "Canada's second-largest island, about 217,000 km².",
+      "Ellesmere Island": "A large Canadian Arctic island, about 196,000 km².",
+      "Newfoundland": "Much smaller, about 108,000 km²."
+    },
+    "explication": "Larger than Spain, Baffin Island nevertheless has only about 13,000 inhabitants, most of them Inuit. It is named after the explorer William Baffin and ranks fifth in the world, just behind Madagascar.\n\nSource: https://fr.wikipedia.org/wiki/Île_de_Baffin",
+    "astuce": null
+  },
+  {
+    "id": "ef967550-fd24-4a32-8ec4-c1df8f186547",
+    "statut": "traduite",
+    "enonce": "At 8,502 km², which Ghanaian artificial lake, formed by the Akosombo Dam, is the world's largest reservoir by surface area?",
+    "reponse": "Lake Volta",
+    "choix": [
+      "Lake Volta",
+      "Lake Kariba",
+      "Lake Nasser",
+      "Lake Powell"
+    ],
+    "notesParChoix": {
+      "Lake Kariba": "The world's largest reservoir by volume, but smaller in surface area.",
+      "Lake Nasser": "The reservoir of the Aswan High Dam on the Nile, about 5,250 km².",
+      "Lake Powell": "An American reservoir on the Colorado, much smaller."
+    },
+    "explication": "Lake Volta covers about 3.6% of Ghana's area; its filling, after the dam was built in 1965, displaced some 78,000 people.\n\nSource: https://fr.wikipedia.org/wiki/Lac_Volta",
+    "astuce": null
+  },
+  {
+    "id": "d8e33ede-1503-49bb-9d58-527eb0889226",
+    "statut": "traduite",
+    "enonce": "At about 1,284,000 km², what is the largest landlocked country (with no access to the sea) in Africa?",
+    "reponse": "Chad",
+    "choix": [
+      "Chad",
+      "Niger",
+      "Mali",
+      "Ethiopia"
+    ],
+    "notesParChoix": {
+      "Niger": "Africa's second-largest landlocked country, about 1,267,000 km².",
+      "Mali": "Third in the ranking, about 1,240,000 km².",
+      "Ethiopia": "Landlocked, but considerably smaller, about 1,104,000 km²."
+    },
+    "explication": "Chad narrowly beats Niger in this ranking of Africa's landlocked countries, both very large but largely desert.\n\nSource: https://fr.wikipedia.org/wiki/Tchad",
+    "astuce": null
+  },
+  {
+    "id": "d1747e2e-840c-4aa1-9dac-021605fa6f4c",
+    "statut": "traduite",
+    "enonce": "Covering about 10,000 km² at more than 3,600 meters above sea level, which salt flat is the largest in the world?",
+    "reponse": "Salar de Uyuni",
+    "choix": [
+      "Salar de Uyuni",
+      "Salar de Atacama",
+      "Salar de Coipasa",
+      "Bonneville Salt Flats"
+    ],
+    "notesParChoix": {
+      "Salar de Atacama": "Chile's largest salt flat, but much smaller (about 3,000 km²).",
+      "Salar de Coipasa": "A Bolivian salt flat next to Uyuni, but considerably more modest (~2,200 km²).",
+      "Bonneville Salt Flats": "A famous American salt flat (Utah), but only about a hundred km²."
+    },
+    "explication": "Located on the Bolivian Altiplano, the Salar de Uyuni also holds large lithium reserves, a major economic stake for the country.\n\nSource: https://fr.wikipedia.org/wiki/Salar_de_Uyuni",
+    "astuce": null
+  },
+  {
+    "id": "79df47bd-f6dc-433e-961a-6091f27d56db",
+    "statut": "traduite",
+    "enonce": "Covering about 2.6 to 3 million km², which immense plain, one of the largest unbroken flat expanses in the world, stretches from the Urals to the Yenisei River?",
+    "reponse": "West Siberian Plain",
+    "choix": [
+      "West Siberian Plain",
+      "North American Great Plains",
+      "Gangetic Plain",
+      "Argentine Pampas"
+    ],
+    "notesParChoix": {
+      "North American Great Plains": "A vast prairie region of the United States and Canada, east of the Rockies; its area varies with the definition.",
+      "Gangetic Plain": "A vast alluvial plain in South Asia, but far less extensive.",
+      "Argentine Pampas": "A large South American plain, from 750,000 km² to more than 1.2 million depending on the definition."
+    },
+    "explication": "More than half of this plain lies below 100 meters in elevation; poorly drained, it holds immense peat bogs, such as the Vasyugan Swamp (51,600 km²), and Russia's largest oil and gas fields.\n\nSource: https://fr.wikipedia.org/wiki/Plaine_de_Sibérie_occidentale",
+    "astuce": null
+  }
+]

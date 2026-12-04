@@ -1,0 +1,870 @@
+[
+  {
+    "id": "50ec6bd4-e051-44cb-9766-e35e6a40db41",
+    "statut": "traduite",
+    "enonce": "Which French physicist discovered the natural radioactivity of uranium in 1896, almost by chance, while studying phosphorescence?",
+    "reponse": "Henri Becquerel",
+    "choix": [
+      "Henri Becquerel",
+      "Pierre Curie",
+      "Paul Langevin",
+      "Jean Perrin"
+    ],
+    "notesParChoix": {
+      "Pierre Curie": "Together with Marie Curie, he studied the radiation Becquerel had discovered, and with her isolated polonium, then radium.",
+      "Paul Langevin": "A physicist of magnetism, he developed the forerunner of sonar during World War I.",
+      "Jean Perrin": "1926 Nobel Prize in Physics: his experiments on Brownian motion confirmed the existence of atoms."
+    },
+    "explication": "For this discovery, the founding moment of nuclear physics, he received half of the 1903 Nobel Prize in Physics; the other half went to Pierre and Marie Curie, for their research on this radiation.\n\nSource: https://fr.wikipedia.org/wiki/Henri_Becquerel",
+    "astuce": "Radioactivity is measured in BECQUERELS, named after the man who discovered it."
+  },
+  {
+    "id": "93a0d17b-4242-4260-af90-760837a634b0",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : la note de Foucault dit qu'il a « perfectionné la méthode de la roue dentée », alors que le miroir tournant (idée d'Arago et de Wheatstone) est une méthode distincte.",
+    "enonce": "Which French physicist made, in 1849, the first reasonably accurate measurement of the speed of light on Earth, using a toothed wheel?",
+    "reponse": "Hippolyte Fizeau",
+    "choix": [
+      "Hippolyte Fizeau",
+      "Léon Foucault",
+      "André-Marie Ampère",
+      "Augustin Fresnel"
+    ],
+    "notesParChoix": {
+      "Léon Foucault": "He measured the speed of light with a rotating mirror, refining the toothed-wheel method (value published in 1862).",
+      "André-Marie Ampère": "The father of electrodynamics, he died in 1836, thirteen years before the toothed-wheel experiment.",
+      "Augustin Fresnel": "A physicist of wave optics, he died in 1827, long before any measurement of the speed of light on Earth."
+    },
+    "explication": "His setup sent a beam of light between the teeth of a fast-spinning wheel over a path several kilometers long, so the speed could be calculated from the rotation rate needed to block the returning beam.\n\nSource: https://fr.wikipedia.org/wiki/Hippolyte_Fizeau",
+    "astuce": null
+  },
+  {
+    "id": "b4cfd42f-3ea1-471f-9675-804d726ea5a0",
+    "statut": "traduite",
+    "enonce": "Which Indian physicist, whose 1924 paper on the statistics of light quanta Einstein translated and had published, gave his name to a whole family of subatomic particles?",
+    "reponse": "Satyendra Nath Bose",
+    "choix": [
+      "Satyendra Nath Bose",
+      "C. V. Raman",
+      "Homi Bhabha",
+      "Meghnad Saha"
+    ],
+    "notesParChoix": null,
+    "explication": "In 1924, Bose sent Einstein a paper that rederived Planck's law through a new way of counting light quanta; Einstein translated it into German, had it published, then extended the method to atoms. Bose–Einstein statistics describe particles that can occupy the same quantum state at the same time; the word “boson” was coined by Paul Dirac.\n\nSource: https://fr.wikipedia.org/wiki/Satyendranath_Bose",
+    "astuce": "The name is hidden in the word: BOSons, from BOSE."
+  },
+  {
+    "id": "0827a0a8-7e89-4848-a65b-b63abb01531e",
+    "statut": "traduite",
+    "enonce": "Which Italian-American physicist oversaw the construction of the first working atomic pile (nuclear reactor), in Chicago in 1942?",
+    "reponse": "Enrico Fermi",
+    "choix": [
+      "Enrico Fermi",
+      "Robert Oppenheimer",
+      "Niels Bohr",
+      "Edward Teller"
+    ],
+    "notesParChoix": null,
+    "explication": "This experiment, carried out in secret in a squash court under the stands of the University of Chicago's football stadium, demonstrated that a controlled chain reaction was feasible.\n\nSource: https://fr.wikipedia.org/wiki/Chicago_Pile-1",
+    "astuce": null
+  },
+  {
+    "id": "b5ae40c0-e88a-4625-8171-7365afed7f4d",
+    "statut": "traduite",
+    "enonce": "Which Dutch physicist was the first to liquefy helium, in 1908, paving the way for modern cryogenics and the discovery of superconductivity?",
+    "reponse": "Heike Kamerlingh Onnes",
+    "choix": [
+      "Heike Kamerlingh Onnes",
+      "Christiaan Huygens",
+      "Hendrik Lorentz",
+      "Pieter Zeeman"
+    ],
+    "notesParChoix": null,
+    "explication": "He received the 1913 Nobel Prize in Physics for his work on the properties of matter at very low temperatures.\n\nSource: https://fr.wikipedia.org/wiki/Heike_Kamerlingh_Onnes",
+    "astuce": null
+  },
+  {
+    "id": "626562be-4117-4de9-a7d3-aa43c03ed48d",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : Kapitsa est arrivé à Cambridge en 1921 et retenu en URSS en 1934, soit treize ans au Cavendish et non onze.",
+    "enonce": "Which Soviet physicist received half of the 1978 Nobel Prize in Physics for his work on low temperatures, including the discovery of helium superfluidity in 1937?",
+    "reponse": "Pyotr Kapitsa",
+    "choix": [
+      "Pyotr Kapitsa",
+      "Lev Landau",
+      "Vitaly Ginzburg",
+      "Andrei Sakharov"
+    ],
+    "notesParChoix": {
+      "Lev Landau": "Landau alone received the 1962 Nobel Prize in Physics, for his theories of condensed matter, especially liquid helium. It was Kapitsa who secured his release in 1939, during the Great Purge.",
+      "Vitaly Ginzburg": "Ginzburg received the 2003 Nobel Prize in Physics, with Abrikosov and Leggett, for the theory of superconductors and superfluids.",
+      "Andrei Sakharov": "Also a physicist, Sakharov received the 1975 Nobel Peace Prize for his fight for human rights in the Soviet Union."
+    },
+    "explication": "Held back in the USSR in 1934 after eleven years at the Cavendish Laboratory, alongside Rutherford, Kapitsa discovered there in 1937 that at very low temperatures liquid helium flows without resistance. The Nobel came to him only forty-one years later.\n\nSource: https://fr.wikipedia.org/wiki/Piotr_Kapitsa",
+    "astuce": null
+  },
+  {
+    "id": "0f25b401-e99a-4c47-8559-17e0d3de074c",
+    "statut": "traduite",
+    "enonce": "Which Scottish physicist gave his name to the absolute temperature scale of the International System, whose zero is absolute zero?",
+    "reponse": "Lord Kelvin",
+    "choix": [
+      "Lord Kelvin",
+      "James Watt",
+      "James Clerk Maxwell",
+      "Michael Faraday"
+    ],
+    "notesParChoix": null,
+    "explication": "Lord Kelvin, born William Thomson, gave his title to the Kelvin scale — a title taken from the Kelvin, a river that flows near the University of Glasgow. Unlike Celsius, this scale has no negative values, since it starts right at absolute zero, the lowest possible temperature, which can be approached but never reached.\n\nSource: https://fr.wikipedia.org/wiki/Lord_Kelvin",
+    "astuce": null
+  },
+  {
+    "id": "c845ecc4-1f38-429f-af9f-d4b51d0f6181",
+    "statut": "traduite",
+    "enonce": "Which physicist, who went to Heligoland island in June 1925 to recover from hay fever, laid the foundations of matrix mechanics there?",
+    "reponse": "Werner Heisenberg",
+    "choix": [
+      "Werner Heisenberg",
+      "Max Planck",
+      "Erwin Schrödinger",
+      "Paul Dirac"
+    ],
+    "notesParChoix": null,
+    "explication": "Back in Göttingen, he handed his paper to Max Born, who recognized in it the language of matrices; with Pascual Jordan, the three of them worked out the complete formulation before the end of 1925. He would receive the 1932 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Mécanique_matricielle",
+    "astuce": null
+  },
+  {
+    "id": "6b5c411d-2eb9-49d0-8085-d75baace8d1c",
+    "statut": "traduite",
+    "enonce": "Which luminous phenomenon, visible near the poles, results from the interaction of the solar wind with Earth's magnetic field?",
+    "reponse": "Auroras",
+    "choix": [
+      "Auroras",
+      "Eclipses",
+      "Rainbows",
+      "Halos"
+    ],
+    "notesParChoix": {
+      "Eclipses": "An eclipse comes from one celestial body passing in front of another, not from the solar wind.",
+      "Rainbows": "Sunlight reflected inside raindrops: they can be seen wherever it rains while the sun shines.",
+      "Halos": "Rings of light around the Sun or the Moon: an optical effect, unrelated to the solar wind."
+    },
+    "explication": "The charged particles of the solar wind, funneled toward the poles by Earth's magnetic field, excite molecules in the atmosphere, which give off that energy again as colored light.\n\nSource: https://fr.wikipedia.org/wiki/Aurore_polaire",
+    "astuce": "AURORA is Latin for dawn: a polar aurora is a false dawn that lights up the night near the poles."
+  },
+  {
+    "id": "baa37219-d7b5-4b17-9773-4e47012c9c77",
+    "statut": "traduite",
+    "enonce": "Which optical phenomenon splits the Sun's white light into colors inside raindrops to form a rainbow?",
+    "reponse": "Dispersion",
+    "choix": [
+      "Dispersion",
+      "Diffraction",
+      "Polarization",
+      "Absorption"
+    ],
+    "notesParChoix": {
+      "Diffraction": "It bends a wave at the edge of an obstacle or a slit: it isn't what separates the colors of a rainbow.",
+      "Polarization": "Rainbow light is indeed strongly polarized, by reflection inside the drops, but that isn't what gives it color.",
+      "Absorption": "It holds back part of the light; a rainbow, by contrast, comes from sorting colors already present in white light."
+    },
+    "explication": "In each drop, light is bent on entering and on leaving, and a reflection inside sends it back. Dispersion means that this bending depends on color: water's refractive index is higher for blue than for red, so each color comes out at a slightly different angle, from 40° to 42°.\n\nSource: https://fr.wikipedia.org/wiki/Arc-en-ciel",
+    "astuce": "A rainbow DISPERSES the Sun's colors, like a prism: that's DISPERSION."
+  },
+  {
+    "id": "922aad87-b5d9-4c81-bfb6-7f161c012be7",
+    "statut": "traduite",
+    "enonce": "Which law of thermodynamics states that the entropy of an isolated system can only increase or stay constant over time?",
+    "reponse": "The second law of thermodynamics",
+    "choix": [
+      "The second law of thermodynamics",
+      "The first law of thermodynamics",
+      "The zeroth law of thermodynamics",
+      "The third law of thermodynamics"
+    ],
+    "notesParChoix": {
+      "The first law of thermodynamics": "It states the conservation of energy, without saying anything about the direction of processes.",
+      "The zeroth law of thermodynamics": "It deals with thermal equilibrium between systems, not with entropy.",
+      "The third law of thermodynamics": "Nernst's theorem deals with matter in the vicinity of absolute zero."
+    },
+    "explication": "This law explains, among other things, why heat always flows from a hot body to a cold one and never spontaneously the other way around.\n\nSource: https://fr.wikipedia.org/wiki/Deuxi%C3%A8me_principe_de_la_thermodynamique",
+    "astuce": "The SECOND law sets the direction of the SECONDS: rising entropy is the arrow of time."
+  },
+  {
+    "id": "895ac02e-082e-468f-8684-e01c803d1655",
+    "statut": "traduite",
+    "enonce": "Which physical principle states that any body immersed in a fluid experiences an upward vertical force equal to the weight of the fluid it displaces?",
+    "reponse": "Archimedes' principle",
+    "choix": [
+      "Archimedes' principle",
+      "Pascal's principle",
+      "Bernoulli's principle",
+      "Stokes' law"
+    ],
+    "notesParChoix": {
+      "Pascal's principle": "Pressure applied to a fluid is transmitted throughout the fluid.",
+      "Bernoulli's principle": "In a flowing fluid, an increase in speed comes with a drop in pressure.",
+      "Stokes' law": "Gives the drag force a fluid exerts on a moving sphere."
+    },
+    "explication": "This principle explains why a steel ship, far denser than water, still manages to float.\n\nSource: https://fr.wikipedia.org/wiki/Pouss%C3%A9e_d%27Archim%C3%A8de",
+    "astuce": null
+  },
+  {
+    "id": "a884c41d-82f5-4c26-8402-dc8190211830",
+    "statut": "traduite",
+    "enonce": "Which radiation, predicted in 1974, would gradually make black holes evaporate?",
+    "reponse": "Hawking radiation",
+    "choix": [
+      "Hawking radiation",
+      "Cherenkov radiation",
+      "Braking radiation",
+      "Cosmic microwave background"
+    ],
+    "notesParChoix": {
+      "Cherenkov radiation": "Light emitted by a charged particle moving faster than light in a medium: the bluish glow of the water around a nuclear reactor.",
+      "Braking radiation": "Radiation (“bremsstrahlung”) created when electric charges slow down.",
+      "Cosmic microwave background": "Radiation emitted about 380,000 years after the Big Bang, which fills the entire observable universe."
+    },
+    "explication": "By combining quantum mechanics and general relativity, the British physicist Stephen Hawking showed in 1974 that black holes are not entirely black: they emit thermal radiation that, in the very long run, causes them to evaporate. Too faint for the known black holes, it has never yet been detected.\n\nSource: https://fr.wikipedia.org/wiki/Évaporation_des_trous_noirs",
+    "astuce": null
+  },
+  {
+    "id": "e914c455-b419-418f-9f0a-1f989de7c182",
+    "statut": "traduite",
+    "enonce": "Which Italian scientist, father of the experimental scientific method, improved the astronomical telescope?",
+    "reponse": "Galileo",
+    "choix": [
+      "Galileo",
+      "Copernicus",
+      "Kepler",
+      "Tycho Brahe"
+    ],
+    "notesParChoix": null,
+    "explication": "His observations of Jupiter's moons and the phases of Venus, in 1610, gave strong arguments for Copernicus's heliocentric model, which he defended to the point of being condemned by the Inquisition in 1633.\n\nSource: https://fr.wikipedia.org/wiki/Galil%C3%A9e_(savant)",
+    "astuce": "The design still bears his name: the “Galilean telescope,” the one inside theater opera glasses."
+  },
+  {
+    "id": "96c48298-e978-4098-aaff-98b4d82fb52a",
+    "statut": "traduite",
+    "enonce": "Which Dutch scientist discovered, around 1621, the mathematical law governing how light bends when passing from one medium to another?",
+    "reponse": "Willebrord Snell",
+    "choix": [
+      "Willebrord Snell",
+      "Christiaan Huygens",
+      "Antonie van Leeuwenhoek",
+      "Simon Stevin"
+    ],
+    "notesParChoix": {
+      "Christiaan Huygens": "Also Dutch, born in 1629: he is the one who made Snell's law known and defended its priority against Descartes's supporters.",
+      "Antonie van Leeuwenhoek": "A scholar from Delft (1632-1723), famous for his microscopes and his first observations of microorganisms.",
+      "Simon Stevin": "A Flemish mathematician who died in 1620, known for setting out decimal fractions; Snell translated one of his books."
+    },
+    "explication": "Snell did not publish it: Descartes published it independently in 1637, in La Dioptrique. The scholar Ibn Sahl had already described it in the 10th century.\n\nSource: https://fr.wikipedia.org/wiki/Lois_de_Snell-Descartes",
+    "astuce": "In English it's simply SNELL's law: the Dutchman kept his name on it, Descartes didn't."
+  },
+  {
+    "id": "0907f383-8435-4161-a0e7-244dfad7ba3a",
+    "statut": "traduite",
+    "enonce": "Which scientist gave his name to the SI unit of magnetic flux density?",
+    "reponse": "Nikola Tesla",
+    "choix": [
+      "Nikola Tesla",
+      "James Clerk Maxwell",
+      "Michael Faraday",
+      "André-Marie Ampère"
+    ],
+    "notesParChoix": {
+      "James Clerk Maxwell": "Gave his name to the maxwell (the CGS unit of magnetic flux), not to the tesla.",
+      "Michael Faraday": "Gave his name to the farad, the unit of electrical capacitance, not to the tesla.",
+      "André-Marie Ampère": "Gave his name to the ampere, the unit of electric current, not to the tesla."
+    },
+    "explication": "The tesla (symbol T) honors the Serbian-American physicist and engineer Nikola Tesla, a pioneer of alternating current. A standard MRI scanner produces a field of 1.5 to 3 teslas.\n\nSource: https://fr.wikipedia.org/wiki/Tesla_(unité)",
+    "astuce": null
+  },
+  {
+    "id": "bea5bbed-7296-4d6c-96dc-9665c1d6e6b0",
+    "statut": "traduite",
+    "enonce": "Which scientist showed, using a prism, that white light is actually made up of all the colors of the visible spectrum?",
+    "reponse": "Isaac Newton",
+    "choix": [
+      "Isaac Newton",
+      "Christiaan Huygens",
+      "Thomas Young",
+      "James Clerk Maxwell"
+    ],
+    "notesParChoix": null,
+    "explication": "Newton published his first prism experiments as early as 1672, before setting them out in full in Opticks (1704): a second prism recombines the colors into white light, proof that the color is in the light and not in the glass.\n\nSource: https://fr.wikipedia.org/wiki/Isaac_Newton",
+    "astuce": null
+  },
+  {
+    "id": "65029a17-6210-49da-91e5-7592b02c5774",
+    "statut": "traduite",
+    "enonce": "Which scientist formulated the law of universal gravitation, in the 17th century?",
+    "reponse": "Isaac Newton",
+    "choix": [
+      "Isaac Newton",
+      "Galileo",
+      "Johannes Kepler",
+      "René Descartes"
+    ],
+    "notesParChoix": {
+      "Galileo": "His work on inertia was useful to Newton, who then formulated universal gravitation.",
+      "Johannes Kepler": "His laws of planetary motion served as a basis for Newton's gravitation.",
+      "René Descartes": "His followers, the Cartesians, long opposed Newtonian gravitation."
+    },
+    "explication": "Published in 1687 in the Principia Mathematica, this law states that two masses attract each other with a force proportional to their product and inversely proportional to the square of the distance between them.\n\nSource: https://fr.wikipedia.org/wiki/Isaac_Newton",
+    "astuce": "The falling apple is Newton's: legend has it that it gave him the idea of gravitation."
+  },
+  {
+    "id": "2fdeae7a-a213-4745-a505-390f54772994",
+    "statut": "traduite",
+    "enonce": "Which scientist unified electricity, magnetism and light in a single theory in the 19th century?",
+    "reponse": "James Clerk Maxwell",
+    "choix": [
+      "James Clerk Maxwell",
+      "Michael Faraday",
+      "André-Marie Ampère",
+      "Nikola Tesla"
+    ],
+    "notesParChoix": null,
+    "explication": "His equations, published in the 1860s and 1870s, showed that light itself is an electromagnetic wave — one of the greatest unifications in the history of physics.\n\nSource: https://fr.wikipedia.org/wiki/James_Clerk_Maxwell",
+    "astuce": "MAXwell went to the MAX: electricity, magnetism and light united in a single theory."
+  },
+  {
+    "id": "f39844bf-2a49-40b4-860c-c312027ce99e",
+    "statut": "traduite",
+    "enonce": "Which Italian scientist invented the electric battery in 1800, the first stable source of direct current in history?",
+    "reponse": "Alessandro Volta",
+    "choix": [
+      "Alessandro Volta",
+      "Luigi Galvani",
+      "Guglielmo Marconi",
+      "Enrico Fermi"
+    ],
+    "notesParChoix": null,
+    "explication": "His battery stacks discs of two different metals in alternation, separated by soaked felt: this stacking is where the name “voltaic pile” comes from.\n\nSource: https://fr.wikipedia.org/wiki/Pile_%C3%A9lectrique",
+    "astuce": "The VOLT printed on every battery is named after VOLTA."
+  },
+  {
+    "id": "cc15892d-3166-4916-9d8c-5a4e182774fe",
+    "statut": "traduite",
+    "enonce": "Which space telescope, launched in 2021, was designed as the successor to Hubble?",
+    "reponse": "The James Webb telescope",
+    "choix": [
+      "The James Webb telescope",
+      "The Kepler telescope",
+      "The Spitzer telescope",
+      "The Chandra telescope"
+    ],
+    "notesParChoix": null,
+    "explication": "Observing mainly in the infrared, it can see galaxies far more distant and older than Hubble can, reaching back almost to the first few hundred million years after the Big Bang.\n\nSource: https://fr.wikipedia.org/wiki/T%C3%A9lescope_spatial_James-Webb",
+    "astuce": null
+  },
+  {
+    "id": "2beb2438-3f36-4f86-80af-1cc9c4b49fae",
+    "statut": "traduite",
+    "enonce": "Which astronaut became the first American woman to fly in space, in 1983?",
+    "reponse": "Sally Ride",
+    "choix": [
+      "Sally Ride",
+      "Judith Resnik",
+      "Eileen Collins",
+      "Mae Jemison"
+    ],
+    "notesParChoix": {
+      "Judith Resnik": "The second American woman in space, in 1984 aboard Discovery; Judith Resnik died in the Challenger explosion in 1986.",
+      "Eileen Collins": "The first woman to pilot a shuttle, in 1995 (STS-63), then the first to command a mission, in 1999 (STS-93).",
+      "Mae Jemison": "The first African-American woman in space, nine years later: in September 1992, aboard Endeavour (STS-47)."
+    },
+    "explication": "With a PhD in physics, Sally Ride flew on June 18, 1983, aboard the shuttle Challenger (mission STS-7), twenty years after the Soviet Valentina Tereshkova, the first woman in space. When she died in 2012, it was her obituary that made public her 27 years of life together with Tam O'Shaughnessy, her partner since 1985.\n\nSources: https://fr.wikipedia.org/wiki/Sally_Ride ; https://physicstoday.aip.org/obituaries/obituary-of-sally-ride-1951-2012",
+    "astuce": "Her name says it: a RIDE around the Earth, aboard Challenger."
+  },
+  {
+    "id": "e30b3e52-8900-4e9d-9b3f-17d757a85ea0",
+    "statut": "traduite",
+    "enonce": "Which constant, about 96,485 C/mol, is the charge carried by one mole of electrons?",
+    "reponse": "The Faraday constant",
+    "choix": [
+      "The Faraday constant",
+      "The Coulomb constant",
+      "The Boltzmann constant",
+      "The Planck constant"
+    ],
+    "notesParChoix": {
+      "The Coulomb constant": "Despite its name, it isn't the charge of a mole of electrons.",
+      "The Boltzmann constant": "It links energy and temperature, not a charge and an amount of substance.",
+      "The Planck constant": "It links energy and frequency, not a charge and an amount of substance."
+    },
+    "explication": "It equals the Avogadro number multiplied by the elementary charge. It is used mostly in electrochemistry, to link a quantity of electricity to an amount of substance.\n\nSource: https://fr.wikipedia.org/wiki/Constante_de_Faraday",
+    "astuce": null
+  },
+  {
+    "id": "cf160224-d635-4ad8-a45e-51575b19669c",
+    "statut": "traduite",
+    "enonce": "What is the unit of electrical inductance, named in honor of an American physicist who was a contemporary of Faraday?",
+    "reponse": "The henry",
+    "choix": [
+      "The henry",
+      "The farad",
+      "The tesla",
+      "The weber"
+    ],
+    "notesParChoix": null,
+    "explication": "Joseph Henry discovered induction at roughly the same time as Faraday, on the other side of the Atlantic, but Faraday published first; self-induction, on the other hand, is most often credited to Henry.\n\nSource: https://fr.wikipedia.org/wiki/Henry_(unité)",
+    "astuce": null
+  },
+  {
+    "id": "7190d294-7259-49b6-bced-56d19acb1fa9",
+    "statut": "traduite",
+    "enonce": "What is the SI unit of electric charge?",
+    "reponse": "The coulomb",
+    "choix": [
+      "The coulomb",
+      "The ampere",
+      "The volt",
+      "The farad"
+    ],
+    "notesParChoix": {
+      "The ampere": "The unit of electric current: one ampere is one coulomb passing each second.",
+      "The volt": "The unit of voltage, or potential difference.",
+      "The farad": "The unit of capacitance, that of a capacitor."
+    },
+    "explication": "One coulomb is roughly the charge carried by 6.24 billion billion electrons.\n\nSource: https://fr.wikipedia.org/wiki/Coulomb_(unit%C3%A9)",
+    "astuce": null
+  },
+  {
+    "id": "d3cf458d-a434-40bc-ac07-c7a2f16d3a89",
+    "statut": "traduite",
+    "enonce": "What is the SI unit of force?",
+    "reponse": "The newton",
+    "choix": [
+      "The newton",
+      "The joule",
+      "The watt",
+      "The pascal"
+    ],
+    "notesParChoix": null,
+    "explication": "One newton is the force needed to accelerate a mass of one kilogram by one meter per second squared. The unit is named after Isaac Newton.\n\nSource: https://fr.wikipedia.org/wiki/Newton_(unit%C3%A9)",
+    "astuce": null
+  },
+  {
+    "id": "0d3671cc-4ce2-40fa-a4d4-f293268c823b",
+    "statut": "traduite",
+    "enonce": "What is the SI unit of pressure?",
+    "reponse": "The pascal",
+    "choix": [
+      "The pascal",
+      "The newton",
+      "The bar",
+      "The atmosphere"
+    ],
+    "notesParChoix": null,
+    "explication": "One pascal equals a force of one newton applied over an area of one square meter. Standard atmospheric pressure at sea level is about 101,325 pascals.\n\nSource: https://fr.wikipedia.org/wiki/Pascal_(unit%C3%A9)",
+    "astuce": "P for pressure, P for pascal: the SI unit of pressure."
+  },
+  {
+    "id": "87920f23-ab8d-42cf-92b1-44687dca0e22",
+    "statut": "traduite",
+    "enonce": "What is the unit of electrical power?",
+    "reponse": "The watt",
+    "choix": [
+      "The watt",
+      "The volt",
+      "The ampere",
+      "The ohm"
+    ],
+    "notesParChoix": {
+      "The volt": "The unit of voltage; power equals voltage × current, volts times amperes.",
+      "The ampere": "The unit of electric current, one of the seven base units of the International System.",
+      "The ohm": "The unit of electrical resistance."
+    },
+    "explication": "The watt, named after the Scottish engineer James Watt, who helped develop the steam engine, measures energy transferred per second — a 60 W bulb uses 60 joules every second.\n\nSource: https://fr.wikipedia.org/wiki/Watt",
+    "astuce": null
+  },
+  {
+    "id": "ccf11bb8-78a6-4e15-bcf0-d637656a76fe",
+    "statut": "traduite",
+    "enonce": "What is the SI unit of electrical resistance?",
+    "reponse": "The ohm",
+    "choix": [
+      "The ohm",
+      "The volt",
+      "The ampere",
+      "The watt"
+    ],
+    "notesParChoix": null,
+    "explication": "It is named after the German physicist Georg Ohm (1789-1854).\n\nSource: https://fr.wikipedia.org/wiki/Ohm_(unit%C3%A9)",
+    "astuce": "The symbol Ω was chosen because OMega sounds like OHM."
+  },
+  {
+    "id": "1c98b78c-299c-4afe-8d17-2ccdbabc5073",
+    "statut": "traduite",
+    "enonce": "What is the unit of electric current?",
+    "reponse": "The ampere",
+    "choix": [
+      "The ampere",
+      "The volt",
+      "The watt",
+      "The ohm"
+    ],
+    "notesParChoix": null,
+    "explication": "Named after the French physicist André-Marie Ampère, it measures the flow of electric charge through a conductor each second; the volt, by contrast, measures voltage, the pressure that pushes those charges.\n\nSource: https://fr.wikipedia.org/wiki/Amp%C3%A8re_(unit%C3%A9)",
+    "astuce": null
+  },
+  {
+    "id": "af530155-3c6d-4347-be59-414f8262b171",
+    "statut": "traduite",
+    "enonce": "What is the unit of luminous flux, that is, the light a source emits in all directions?",
+    "reponse": "The lumen",
+    "choix": [
+      "The lumen",
+      "The lux",
+      "The candela",
+      "The watt"
+    ],
+    "notesParChoix": {
+      "The lux": "The unit of illuminance: one lux is one lumen received per square meter of surface.",
+      "The candela": "The unit of luminous intensity, in a given direction; the lumen is derived from it.",
+      "The watt": "The unit of power: it measures radiant flux, which luminous flux weights by the eye's sensitivity."
+    },
+    "explication": "Not to be confused with the lux, which measures the illuminance received on a given surface, or the candela, which measures luminous intensity in one specific direction.\n\nSource: https://fr.wikipedia.org/wiki/Lumen_(unit%C3%A9)",
+    "astuce": "On a light bulb's box, the light it gives off is shown in LUMENS (lm)."
+  },
+  {
+    "id": "0e8eb65b-cd1e-49ac-a54e-f1a2c511a610",
+    "statut": "traduite",
+    "enonce": "What is the closest star to Earth after the Sun?",
+    "reponse": "Proxima Centauri",
+    "choix": [
+      "Proxima Centauri",
+      "Sirius",
+      "Alpha Centauri A",
+      "Betelgeuse"
+    ],
+    "notesParChoix": null,
+    "explication": "About 4.2 light-years away, this red dwarf is part of the Alpha Centauri triple system. An exoplanet, Proxima b, discovered in 2016, orbits in its habitable zone.\n\nSource: https://fr.wikipedia.org/wiki/Proxima_du_Centaure",
+    "astuce": "PROXIMA = proximity — its very name says it's the closest (after the Sun)."
+  },
+  {
+    "id": "0baa2062-f00f-4b56-a659-c575d71e6cb6",
+    "statut": "traduite",
+    "enonce": "What is the fundamental difference between an object's mass and its weight?",
+    "reponse": "Mass is the same everywhere; weight, a force, varies",
+    "choix": [
+      "Mass is the same everywhere; weight, a force, varies",
+      "The two are strictly synonymous terms in physics",
+      "Mass varies with location, while weight is always constant",
+      "Weight is measured in kilograms, mass in newtons"
+    ],
+    "notesParChoix": {
+      "The two are strictly synonymous terms in physics": "In physics, they are two distinct quantities: one is an invariant mass, the other a force that depends on location.",
+      "Mass varies with location, while weight is always constant": "It's the reverse: mass stays the same everywhere, while weight varies with the strength of local gravity.",
+      "Weight is measured in kilograms, mass in newtons": "It's the reverse: mass is measured in kilograms, and weight, a force, is measured in newtons."
+    },
+    "explication": "Mass (in kg) is an intrinsic, invariant property of an object, while weight (W = m×g, in newtons) is the gravitational force acting on it, which varies with location (Earth, Moon...).\n\nSource: https://fr.wikipedia.org/wiki/Poids",
+    "astuce": null
+  },
+  {
+    "id": "5745ab9b-1e22-4d53-b15b-44a85b5be347",
+    "statut": "traduite",
+    "enonce": "What is the nearest large spiral galaxy to our own, visible to the naked eye?",
+    "reponse": "The Andromeda Galaxy",
+    "choix": [
+      "The Andromeda Galaxy",
+      "The Large Magellanic Cloud",
+      "The Triangulum Galaxy",
+      "The Whirlpool Galaxy"
+    ],
+    "notesParChoix": {
+      "The Large Magellanic Cloud": "Much closer (about 160,000 light-years) and visible to the naked eye from the Southern Hemisphere, but it is a dwarf galaxy, a satellite of the Milky Way.",
+      "The Triangulum Galaxy": "A spiral of the Local Group (M33), smaller and a little farther away than Andromeda, visible to the naked eye only under very dark skies.",
+      "The Whirlpool Galaxy": "A famous spiral (M51), but about 23 million light-years away: it takes at least binoculars to see it."
+    },
+    "explication": "Lying 2.5 million light-years away, it is moving toward the Milky Way. Their collision, long predicted for about 4.5 billion years from now, is now considered less certain and further off.\n\nSource: https://fr.wikipedia.org/wiki/Galaxie_d%27Andromède",
+    "astuce": null
+  },
+  {
+    "id": "2507e452-08fb-4a1b-9a2d-e9cec301ea3d",
+    "statut": "traduite",
+    "enonce": "Which planet is closest to the Sun?",
+    "reponse": "Mercury",
+    "choix": [
+      "Mercury",
+      "Venus",
+      "Mars",
+      "Earth"
+    ],
+    "notesParChoix": null,
+    "explication": "Mercury orbits so close to the Sun that it completes a year in just 88 Earth days, but its solar day (the time between two sunrises) lasts about 176 Earth days.\n\nSource: https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)",
+    "astuce": "Mercury, swift winged messenger of the gods, races first around the Sun: hence the closest."
+  },
+  {
+    "id": "db52d899-2390-48fa-a351-4800cd445274",
+    "statut": "traduite",
+    "enonce": "What is the largest planet in the Solar System?",
+    "reponse": "Jupiter",
+    "choix": [
+      "Jupiter",
+      "Saturn",
+      "Neptune",
+      "Uranus"
+    ],
+    "notesParChoix": null,
+    "explication": "Jupiter is larger in volume than all the other planets combined, and two and a half times as massive as all of them together. Its Great Red Spot, a giant storm, has been observed since at least 1831, perhaps as early as 1665.\n\nSource: https://fr.wikipedia.org/wiki/Jupiter_(plan%C3%A8te)",
+    "astuce": null
+  },
+  {
+    "id": "954a2511-8c15-48d5-b6c4-496ee52bc105",
+    "statut": "traduite",
+    "enonce": "What is the smallest planet in the Solar System?",
+    "reponse": "Mercury",
+    "choix": [
+      "Mercury",
+      "Mars",
+      "Venus",
+      "Pluto"
+    ],
+    "notesParChoix": {
+      "Mars": "About half the size of Earth (3,390 km radius), but larger than Mercury (2,440 km).",
+      "Venus": "Almost as big as Earth, so much so that it's called Earth's twin.",
+      "Pluto": "Smaller than Mercury, but reclassified as a dwarf planet by the International Astronomical Union in 2006: it is no longer a planet."
+    },
+    "explication": "Mercury is barely 4,879 km in diameter, only slightly larger than the Moon. Too close to the Sun and with no significant atmosphere, it goes through extreme temperature swings, from -180 °C at night to more than 400 °C during the day.\n\nSource: https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)",
+    "astuce": "A DROP of mercury, tiny and round: MERCURY is the smallest of the planets."
+  },
+  {
+    "id": "5f4c7022-6de6-4f9d-b691-2a19d04f7c02",
+    "statut": "traduite",
+    "enonce": "What is the temperature of absolute zero, expressed in degrees Celsius?",
+    "reponse": "-273.15 °C",
+    "choix": [
+      "-273.15 °C",
+      "-100 °C",
+      "-200 °C",
+      "0 °C"
+    ],
+    "notesParChoix": {
+      "-100 °C": "Still 173.15 degrees above absolute zero, i.e. 173.15 K.",
+      "-200 °C": "A little colder than liquid nitrogen (−195.79 °C), but still 73.15 degrees above absolute zero.",
+      "0 °C": "The zero of the Celsius scale (melting ice), which is already 273.15 K."
+    },
+    "explication": "At this theoretical temperature, all thermal motion of particles would stop. It is physically unreachable, although laboratories get within a few billionths of a degree of it. It is the zero of the Kelvin scale: kelvins equal degrees Celsius plus 273.15.\n\nSource: https://fr.wikipedia.org/wiki/Z%C3%A9ro_absolu",
+    "astuce": null
+  },
+  {
+    "id": "a3a1bdef-9fad-43b9-9e3d-54b31346d44b",
+    "statut": "traduite",
+    "enonce": "What is the exact (not rounded) value of the speed of light in a vacuum, as fixed by the definition of the meter since 1983?",
+    "reponse": "299,792,458 m/s",
+    "choix": [
+      "299,792,458 m/s",
+      "300,000,000 m/s",
+      "299,999,999 m/s",
+      "298,792,458 m/s"
+    ],
+    "notesParChoix": {
+      "300,000,000 m/s": "That's the usual rounded figure used for quick calculations, not the exact defined value.",
+      "299,999,999 m/s": "A made-up value, close but incorrect.",
+      "298,792,458 m/s": "A made-up value, one million off the real value."
+    },
+    "explication": "Since 1983, the meter has been defined from this exact value of the speed of light in a vacuum, fixed by convention and no longer measured.\n\nSource: https://fr.wikipedia.org/wiki/Système_international_d'unités",
+    "astuce": null
+  },
+  {
+    "id": "c14b291e-9cf0-4ade-8198-41024a723721",
+    "statut": "traduite",
+    "enonce": "What is the internationally standardized value of the acceleration due to gravity (g₀), defined in 1901?",
+    "reponse": "9.80665 m/s²",
+    "choix": [
+      "9.80665 m/s²",
+      "10.0 m/s²",
+      "9.78033 m/s²",
+      "9.83219 m/s²"
+    ],
+    "notesParChoix": {
+      "10.0 m/s²": "A convenient rounded value used for quick calculations, not the official standard value.",
+      "9.78033 m/s²": "That's roughly normal gravity at the equator (9.780327 m/s² in the GRS 80 formula), where it is weakest.",
+      "9.83219 m/s²": "That's roughly normal gravity at the poles, where it is strongest; the standard value uses the one at 45° latitude."
+    },
+    "explication": "The General Conference on Weights and Measures set this standard value of g in 1901, corresponding to gravity at sea level at 45° latitude; it also served as the reference for the kilogram-force, a unit now obsolete.\n\nSource: https://fr.wikipedia.org/wiki/Pesanteur",
+    "astuce": null
+  },
+  {
+    "id": "718b8a5c-abaf-48a0-8b50-1d2ba5b39b41",
+    "statut": "traduite",
+    "enonce": "What is the value, in solar masses, of the Chandrasekhar limit, beyond which a white dwarf can no longer remain stable?",
+    "reponse": "About 1.4 solar masses",
+    "choix": [
+      "About 1.4 solar masses",
+      "About 0.5 solar masses",
+      "About 3 solar masses",
+      "About 10 solar masses"
+    ],
+    "notesParChoix": {
+      "About 0.5 solar masses": "A mass well below the actual limit; a white dwarf of this mass remains stable.",
+      "About 3 solar masses": "This value is closer to the Tolman–Oppenheimer–Volkoff limit (neutron stars), not the Chandrasekhar limit.",
+      "About 10 solar masses": "A typical mass for a star able to end as a core-collapse supernova, not the Chandrasekhar limit."
+    },
+    "explication": "For a carbon-oxygen white dwarf, it is 1.44 solar masses. Beyond that, electron degeneracy pressure is no longer enough to counter gravity, which can trigger a thermonuclear type Ia supernova.\n\nSource: https://fr.wikipedia.org/wiki/Masse_de_Chandrasekhar",
+    "astuce": "A white dwarf tops out at 1.44 solar masses, just as the old floppy disk did at “1.44 MB.”"
+  },
+  {
+    "id": "f5db0594-750c-4b7d-b05b-17d1477cf3c2",
+    "statut": "traduite",
+    "enonce": "What is the speed of light in a vacuum, rounded?",
+    "reponse": "300,000 km/s",
+    "choix": [
+      "300,000 km/s",
+      "150,000 km/s",
+      "3,000 km/s",
+      "1,000,000 km/s"
+    ],
+    "notesParChoix": null,
+    "explication": "It is written c, from the Latin celeritas, “swiftness”; at this speed, sunlight reaches us in about 8 minutes and 19 seconds.\n\nSource: https://fr.wikipedia.org/wiki/Vitesse_de_la_lumi%C3%A8re",
+    "astuce": "In one second, light circles the Earth seven and a half times: 7.5 × 40,000 km = 300,000 km."
+  },
+  {
+    "id": "be317fb2-e83c-4310-9a28-fdb4509b7b3d",
+    "statut": "traduite",
+    "enonce": "What is the escape velocity at Earth's surface, that is, the minimum speed needed to break free of its gravitational pull for good?",
+    "reponse": "About 11.2 km/s",
+    "choix": [
+      "About 11.2 km/s",
+      "About 7.9 km/s",
+      "About 3.4 km/s",
+      "About 25 km/s"
+    ],
+    "notesParChoix": {
+      "About 7.9 km/s": "This value corresponds to reaching low Earth orbit, not to escaping.",
+      "About 3.4 km/s": "Far too low for Earth: it lies between the escape velocity of the Moon (about 2.4 km/s) and that of Mars (about 5 km/s).",
+      "About 25 km/s": "This value is more than twice Earth's actual escape velocity."
+    },
+    "explication": "That's about 40,320 km/h: the Soviet probe Luna 1, launched in 1959, was the first human-made object to exceed this speed.\n\nSource: https://fr.wikipedia.org/wiki/Vitesse_de_libération",
+    "astuce": "To flee Earth in an emergency, dial Europe's emergency number, 112: 11.2 km/s."
+  },
+  {
+    "id": "966202cd-dd53-4f2a-8153-b53373e28317",
+    "statut": "traduite",
+    "enonce": "What is the approximate speed of sound in air at sea level?",
+    "reponse": "340 m/s",
+    "choix": [
+      "340 m/s",
+      "1,000 m/s",
+      "3,000 m/s",
+      "100 m/s"
+    ],
+    "notesParChoix": {
+      "1,000 m/s": "Three times too fast for air: that's the order of magnitude of sound in liquids, about 1,500 m/s in water.",
+      "3,000 m/s": "The speed of sound in a solid such as concrete, about 3,100 m/s, not in air.",
+      "100 m/s": "Three times too slow: 360 km/h, when sound exceeds 1,200 km/h in air."
+    },
+    "explication": "These 340 m/s, or 1,224 km/h, apply to air at 15 °C: in a gas, the speed of sound depends mainly on temperature. In water, sound travels more than four times faster, and faster still in solids such as steel.\n\nSource: https://fr.wikipedia.org/wiki/Vitesse_du_son",
+    "astuce": "Count 3 seconds between lightning and thunder per kilometer: sound covers about 340 m a second."
+  },
+  {
+    "id": "3e2f0474-f84f-4313-8c0c-82a229059076",
+    "statut": "traduite",
+    "enonce": "Which 1919 expedition, observing a solar eclipse, confirmed Einstein's general theory of relativity?",
+    "reponse": "Eddington's expedition",
+    "choix": [
+      "Eddington's expedition",
+      "Maupertuis's expedition",
+      "Janssen's expedition",
+      "Cook's expedition"
+    ],
+    "notesParChoix": {
+      "Maupertuis's expedition": "Sent to Lapland in 1736-1737, it showed that the Earth is flattened at the poles, as Newton had predicted.",
+      "Janssen's expedition": "Having come to observe the total eclipse of August 18, 1868, Janssen recorded with his spectroscope a yellow line that would lead to the discovery of helium.",
+      "Cook's expedition": "James Cook's first voyage (1768-1771) was meant to observe the transit of Venus across the Sun, in 1769."
+    },
+    "explication": "Eddington photographed the sky around the Sun during the total eclipse of May 29, 1919, from the island of Príncipe; a second team observed from Sobral, in Brazil. Stars near the Sun appeared slightly shifted, just as general relativity predicted, which made Einstein world-famous overnight.\n\nSource: https://fr.wikipedia.org/wiki/Éclipse_solaire_du_29_mai_1919",
+    "astuce": "Einstein, Eddington, Eclipse: in 1919, relativity was confirmed by three E's."
+  },
+  {
+    "id": "a58f80fa-2b70-49e0-b5b0-6aa9e3980dd0",
+    "statut": "traduite",
+    "enonce": "Which 1887 optics experiment failed to detect the “luminiferous aether” and paved the way for special relativity?",
+    "reponse": "The Michelson-Morley experiment",
+    "choix": [
+      "The Michelson-Morley experiment",
+      "Young's double-slit experiment",
+      "Rutherford's gold foil experiment",
+      "Millikan's oil drop experiment"
+    ],
+    "notesParChoix": {
+      "Young's double-slit experiment": "In 1801, Thomas Young made two beams of light passing through two slits interfere: it shows the wave nature of light.",
+      "Rutherford's gold foil experiment": "In 1909, the gold foil bombarded by Rutherford's team revealed the atomic nucleus.",
+      "Millikan's oil drop experiment": "In the early 20th century, his electrically charged oil drops measured the elementary charge, that of the electron."
+    },
+    "explication": "Using an interferometer, Michelson and Morley looked for a difference in the speed of light between two perpendicular directions, caused by Earth's motion through the aether: they found none. Einstein's special relativity, which does away with the aether, would explain this null result in 1905.\n\nSource: https://fr.wikipedia.org/wiki/Exp%C3%A9rience_de_Michelson-Morley",
+    "astuce": null
+  },
+  {
+    "id": "096aecd4-7476-4081-ae0e-66f73b7c46f4",
+    "statut": "traduite",
+    "enonce": "Which thought experiment illustrates the paradox of quantum superposition with an animal shut in a box?",
+    "reponse": "Schrödinger's cat",
+    "choix": [
+      "Schrödinger's cat",
+      "Maxwell's demon",
+      "The twin paradox",
+      "Occam's razor"
+    ],
+    "notesParChoix": null,
+    "explication": "Schrödinger imagined a cat that is both “dead and alive” as long as the box stays closed, to highlight the apparent absurdity of applying quantum superposition to a macroscopic object.\n\nSource: https://fr.wikipedia.org/wiki/Chat_de_Schr%C3%B6dinger",
+    "astuce": null
+  },
+  {
+    "id": "fee664e4-a8b4-4d03-86bb-581f085bb4e9",
+    "statut": "traduite",
+    "enonce": "Which force is responsible for objects falling on Earth?",
+    "reponse": "Gravity",
+    "choix": [
+      "Gravity",
+      "Magnetism",
+      "The strong nuclear force",
+      "The electric force"
+    ],
+    "notesParChoix": null,
+    "explication": "Gravity is one of the four fundamental forces of physics, yet paradoxically the weakest at the scale of particles — it is only thanks to Earth's enormous mass that it becomes noticeable in everyday life.\n\nSource: https://fr.wikipedia.org/wiki/Gravitation",
+    "astuce": "GRAVITY comes from the Latin gravitas, from gravis, “heavy”: it's what gives objects their weight."
+  },
+  {
+    "id": "42cfcbf4-bfbd-4f6a-b9a2-cac13564b177",
+    "statut": "traduite",
+    "enonce": "Which physical quantity characterizes the average thermal motion of the particles in a system?",
+    "reponse": "Temperature",
+    "choix": [
+      "Temperature",
+      "Heat",
+      "Entropy",
+      "Pressure"
+    ],
+    "notesParChoix": {
+      "Heat": "Energy transferred from a hot body to a colder one, measured in joules: an exchange, not a state.",
+      "Entropy": "A thermodynamic quantity tied to the number of microscopic states available to a system, often presented as a measure of disorder; it is expressed in joules per kelvin.",
+      "Pressure": "Force exerted per unit area, in pascals; in a gas, it arises from particles striking the walls and also depends on their number."
+    },
+    "explication": "Unlike heat, which is a transfer of energy, temperature measures the state of thermal motion at a given moment; in the International System, it is measured in kelvins.\n\nSource: https://fr.wikipedia.org/wiki/Temp%C3%A9rature",
+    "astuce": null
+  },
+  {
+    "id": "77711691-2b32-4256-93ef-7317da75aede",
+    "statut": "traduite",
+    "enonce": "Which physical quantity measures a system's capacity to do work?",
+    "reponse": "Energy",
+    "choix": [
+      "Energy",
+      "Power",
+      "Force",
+      "Pressure"
+    ],
+    "notesParChoix": {
+      "Power": "The rate at which work is done (in watts), not the capacity to do it.",
+      "Force": "The action that sets something in motion or deforms it (in newtons); work is a force applied over a displacement.",
+      "Pressure": "A force spread over a surface (in pascals)."
+    },
+    "explication": "Measured in joules, it is neither created nor destroyed, but changes from one form to another (kinetic, potential, thermal, etc.), in keeping with the principle of conservation of energy.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89nergie",
+    "astuce": "ENERGy contains the Greek ergon, “work”: it's the capacity to produce some."
+  }
+]

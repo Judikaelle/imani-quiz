@@ -1,0 +1,917 @@
+[
+  {
+    "id": "897fdb4f-09bb-431a-bab5-7acce1fbed9c",
+    "statut": "traduite",
+    "enonce": "In what year was King Charles I of England tried and executed, after his defeat in the English Civil War?",
+    "reponse": "1649",
+    "choix": [
+      "1649",
+      "1642",
+      "1688",
+      "1660"
+    ],
+    "notesParChoix": {
+      "1642": "Year the English Civil War broke out between Royalists and Parliamentarians.",
+      "1688": "Year of the Glorious Revolution, which overthrew James II nearly forty years later.",
+      "1660": "Year the English monarchy was restored, with the return of Charles II."
+    },
+    "explication": "On January 30, 1649, Charles I was beheaded in London after being tried for high treason, an episode unique in English history.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Ier_(roi_d'Angleterre)",
+    "astuce": null
+  },
+  {
+    "id": "1cfd9ee8-b746-43e2-ade0-4b3fdcdc5fb9",
+    "statut": "traduite",
+    "enonce": "In what year was King Henry IV of France assassinated in Paris by François Ravaillac?",
+    "reponse": "1610",
+    "choix": [
+      "1610",
+      "1598",
+      "1589",
+      "1572"
+    ],
+    "notesParChoix": {
+      "1598": "Year Henry IV signed the Edict of Nantes, twelve years before his assassination.",
+      "1589": "Year Henry IV became King of France, on the death of Henry III.",
+      "1572": "Year of the St. Bartholomew's Day massacre, when Henry IV was still only King of Navarre."
+    },
+    "explication": "On May 14, 1610, Henry IV was stabbed on the Rue de la Ferronnerie in Paris by Ravaillac, while he was preparing a military campaign against Spain.\n\nSource: https://fr.wikipedia.org/wiki/Henri_IV_(roi_de_France)",
+    "astuce": null
+  },
+  {
+    "id": "c6df5284-0233-47ea-9f63-9b574df553d9",
+    "statut": "traduite",
+    "enonce": "In what year did King Louis IX die of illness outside Tunis, during the Eighth Crusade?",
+    "reponse": "1270",
+    "choix": [
+      "1270",
+      "1250",
+      "1291",
+      "1214"
+    ],
+    "notesParChoix": {
+      "1250": "Year Louis IX, captured in Egypt during the Seventh Crusade, was held prisoner for a month and then released.",
+      "1291": "Year Acre fell, the last crusader stronghold in the Holy Land.",
+      "1214": "Year of the Battle of Bouvines, and of the birth of Louis IX."
+    },
+    "explication": "On August 25, 1270, Louis IX died outside Tunis, carried off by the epidemic sweeping through his army. Plague, dysentery and typhus have all been suggested; an examination of his jawbone, published in 2019, reveals severe scurvy.\n\nSource: https://fr.wikipedia.org/wiki/Louis_IX",
+    "astuce": null
+  },
+  {
+    "id": "f15eabae-9d85-49f3-9a5e-b890cf536c4a",
+    "statut": "traduite",
+    "enonce": "In what year did Tsar Peter the Great found the city of Saint Petersburg, his new capital open to Europe?",
+    "reponse": "1703",
+    "choix": [
+      "1703",
+      "1682",
+      "1721",
+      "1689"
+    ],
+    "notesParChoix": {
+      "1682": "Year Peter the Great became tsar, still a child, more than twenty years before the founding.",
+      "1721": "Year Russia, victorious over Sweden, officially took the title of empire.",
+      "1689": "Year Peter the Great began to wield power personally, sidelining his half-sister Sophia."
+    },
+    "explication": "On May 16, 1703 (May 27 in our calendar), the first stone of the Peter and Paul Fortress was laid on Hare Island, in the Neva delta: this is the official founding date of Saint Petersburg, which would become the capital of Russia.\n\nSource: https://fr.wikipedia.org/wiki/Saint-Pétersbourg",
+    "astuce": null
+  },
+  {
+    "id": "5be13a8c-8f6d-4fbd-be6b-c249cd79352a",
+    "statut": "traduite",
+    "enonce": "In what year did the insurgent people of Paris form the Paris Commune, crushed during the “Bloody Week”?",
+    "reponse": "1871",
+    "choix": [
+      "1871",
+      "1848",
+      "1870",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1848": "Year of the Springtime of Nations and of an earlier workers' uprising in Paris (the June Days).",
+      "1870": "Year of the defeat at Sedan and the siege of Paris, just before the Commune.",
+      "1789": "Year the French Revolution began, nearly a century before the Commune."
+    },
+    "explication": "From March 18 to May 28, 1871, the Paris Commune governed the insurgent capital before being crushed by the Versailles troops during the Bloody Week.\n\nSource: https://fr.wikipedia.org/wiki/Commune_de_Paris",
+    "astuce": null
+  },
+  {
+    "id": "12b7193b-bb88-4080-8248-696f05c0f058",
+    "statut": "traduite",
+    "enonce": "In what year did the Three Glorious Days overthrow Charles X and bring Louis Philippe I to power in France?",
+    "reponse": "1830",
+    "choix": [
+      "1830",
+      "1848",
+      "1815",
+      "1871"
+    ],
+    "notesParChoix": {
+      "1848": "Year of a new revolution that in turn overthrew Louis Philippe I, eighteen years later.",
+      "1815": "Year of Waterloo and Napoleon's second abdication, followed by the return of Louis XVIII.",
+      "1871": "Year of the Paris Commune, several decades later."
+    },
+    "explication": "On July 27, 28 and 29, 1830, a Parisian uprising, the Three Glorious Days, forced Charles X to abdicate and installed Louis Philippe I, ushering in the July Monarchy.\n\nSource: https://fr.wikipedia.org/wiki/Trois_Glorieuses",
+    "astuce": "Liberty Leading the People bears its date in its full title: “July 28, 1830.”"
+  },
+  {
+    "id": "769c76b8-afe6-484c-a05b-72a175a2da16",
+    "statut": "traduite",
+    "enonce": "In what year did the Vikings raid the monastery of Lindisfarne, in England, often seen as the start of the Viking Age?",
+    "reponse": "793",
+    "choix": [
+      "793",
+      "800",
+      "843",
+      "911"
+    ],
+    "notesParChoix": {
+      "800": "Year of Charlemagne's imperial coronation, with no direct link to this raid.",
+      "843": "Year of the Treaty of Verdun, half a century after the Lindisfarne raid.",
+      "911": "Year of the Treaty of Saint-Clair-sur-Epte, more than a century later."
+    },
+    "explication": "On June 8, 793, Scandinavian warriors plundered the monastery of Lindisfarne, a shock to Western Christendom that conventionally marks the start of the Viking Age.\n\nSource: https://fr.wikipedia.org/wiki/Lindisfarne",
+    "astuce": null
+  },
+  {
+    "id": "2bbc9fca-d348-4aeb-a191-1f08a5017236",
+    "statut": "traduite",
+    "enonce": "In what year did the crusaders of the First Crusade capture Jerusalem?",
+    "reponse": "1099",
+    "choix": [
+      "1099",
+      "1187",
+      "1096",
+      "1204"
+    ],
+    "notesParChoix": {
+      "1187": "Year Saladin retook Jerusalem from the crusaders, nearly 90 years later.",
+      "1096": "Year the First Crusade set out from Europe, before the city was taken.",
+      "1204": "Year the Fourth Crusade sacked Constantinople, with no direct link to Jerusalem."
+    },
+    "explication": "After a siege of several weeks, the crusaders seized Jerusalem on July 15, 1099, founding the Latin Kingdom of Jerusalem.\n\nSource: https://fr.wikipedia.org/wiki/Première_croisade",
+    "astuce": "Set out in 1096, took Jerusalem in 1099: flip the departure's 6 and the arrival's 9 appears."
+  },
+  {
+    "id": "9f38411c-c3a1-4668-a868-44ade3df2277",
+    "statut": "traduite",
+    "enonce": "In what year did the Catholic Monarchs Ferdinand and Isabella take Granada, the last Muslim stronghold in Spain, completing the Reconquista?",
+    "reponse": "1492",
+    "choix": [
+      "1492",
+      "1453",
+      "1469",
+      "1512"
+    ],
+    "notesParChoix": {
+      "1453": "Year Constantinople fell, unrelated to the Spanish Reconquista.",
+      "1469": "Year Ferdinand and Isabella married, uniting the crowns of Castile and Aragon.",
+      "1512": "Year Spain annexed Navarre, twenty years after the capture of Granada."
+    },
+    "explication": "On January 2, 1492, Granada surrendered to the armies of the Catholic Monarchs, ending nearly 800 years of Muslim presence in the Iberian Peninsula, the same year as Christopher Columbus's first voyage.\n\nSource: https://fr.wikipedia.org/wiki/Reconquista",
+    "astuce": null
+  },
+  {
+    "id": "61f44958-50fc-4bac-a109-2583d7ca4993",
+    "statut": "traduite",
+    "enonce": "In what year were the treaties of Utrecht signed, ending the War of the Spanish Succession?",
+    "reponse": "1713",
+    "choix": [
+      "1713",
+      "1763",
+      "1648",
+      "1701"
+    ],
+    "notesParChoix": {
+      "1763": "Year of the Treaty of Paris, which ended the Seven Years' War, half a century later.",
+      "1648": "Year of the Peace of Westphalia, which ended the Thirty Years' War.",
+      "1701": "Year the War of the Spanish Succession broke out, twelve years before the treaties of Utrecht."
+    },
+    "explication": "Signed in 1713, the treaties of Utrecht ended the War of the Spanish Succession, which the treaties of Rastatt and Baden wrapped up in 1714 with the emperor: Philip V kept the Spanish throne but renounced his rights to the French crown.\n\nSource: https://fr.wikipedia.org/wiki/Traités_d'Utrecht",
+    "astuce": "1713, two years before Louis XIV's death: the peace leaves his grandson reigning over Spain."
+  },
+  {
+    "id": "4ff45bb8-7b07-4a63-8d5d-980fc160ff02",
+    "statut": "traduite",
+    "enonce": "In what year did a wave of revolutions, nicknamed the “Springtime of Nations,” shake much of Europe?",
+    "reponse": "1848",
+    "choix": [
+      "1848",
+      "1830",
+      "1871",
+      "1815"
+    ],
+    "notesParChoix": {
+      "1830": "Year of an earlier revolutionary wave, more limited geographically (France, Belgium).",
+      "1871": "Year of the Paris Commune and the proclamation of the German Empire.",
+      "1815": "Year of the Congress of Vienna, which restored the monarchical order in Europe."
+    },
+    "explication": "Between February and July 1848, revolutionary uprisings swept France, the German states, the Austrian Empire and Italy, demanding political freedoms and national unity.\n\nSource: https://fr.wikipedia.org/wiki/Printemps_des_peuples",
+    "astuce": "The revolutionaries of 1848 were nicknamed the “Forty-Eighters.”"
+  },
+  {
+    "id": "9e9ac74f-20bb-4600-8481-e823e55261f8",
+    "statut": "traduite",
+    "enonce": "In what year did a volcanic eruption bury the towns of Pompeii and Herculaneum?",
+    "reponse": "AD 79",
+    "choix": [
+      "AD 79",
+      "AD 62",
+      "AD 96",
+      "AD 117"
+    ],
+    "notesParChoix": {
+      "AD 62": "Year of a violent earthquake that had already damaged Pompeii, seventeen years before the eruption.",
+      "AD 96": "Year the emperor Domitian died, unrelated to the eruption.",
+      "AD 117": "Year Trajan died, nearly 40 years after the eruption."
+    },
+    "explication": "In AD 79, during the reign of Titus, the eruption of Vesuvius buried Pompeii and Herculaneum under ash, pumice and pyroclastic flows. Long dated to August 24 on the strength of a letter by Pliny the Younger, it more likely took place on October 24: a charcoal inscription dated October 17 was discovered in Pompeii in 2018.\n\nSource: https://fr.wikipedia.org/wiki/Éruption_du_Vésuve_en_79",
+    "astuce": null
+  },
+  {
+    "id": "9aa8a905-5cde-47f4-801f-a51e1a1eb4f5",
+    "statut": "traduite",
+    "enonce": "In what year, on the death of Theodosius I, was the Roman Empire divided between his two sons?",
+    "reponse": "395",
+    "choix": [
+      "395",
+      "476",
+      "330",
+      "410"
+    ],
+    "notesParChoix": {
+      "476": "Year the Western Roman Empire fell, 81 years later.",
+      "330": "Year Constantine I inaugurated Constantinople, more than half a century earlier.",
+      "410": "Year Alaric's Visigoths sacked Rome, after the division."
+    },
+    "explication": "On the death of Theodosius I in January 395, the Empire was divided between his sons Honorius (West) and Arcadius (East): Theodosius was the last emperor to rule alone over the entire Empire.\n\nSource: https://fr.wikipedia.org/wiki/Théodose_Ier",
+    "astuce": null
+  },
+  {
+    "id": "4a04a70f-6f21-4c7e-84df-28e70b5c7435",
+    "statut": "traduite",
+    "enonce": "Between which years was the Crimean War fought, pitting Russia against, notably, a Franco-British-Ottoman coalition?",
+    "reponse": "1853–1856",
+    "choix": [
+      "1853–1856",
+      "1870–1871",
+      "1877–1878",
+      "1904–1905"
+    ],
+    "notesParChoix": {
+      "1870–1871": "Period of the Franco-Prussian War, unrelated to Crimea.",
+      "1877–1878": "Period of a later Russo-Turkish War, in the Balkans.",
+      "1904–1905": "Period of the Russo-Japanese War, half a century later."
+    },
+    "explication": "From 1853 to 1856, the Crimean War pitted the Russian Empire against a coalition of France, the United Kingdom, the Ottoman Empire and the Kingdom of Sardinia, notably around the siege of Sevastopol. In Paris, the Pont de l'Alma and its Zouave statue, which gauges the Seine's floods, commemorate the victory at the Alma, won in 1854.\n\nSource: https://fr.wikipedia.org/wiki/Guerre_de_Crimée",
+    "astuce": null
+  },
+  {
+    "id": "489f9a44-9295-49ad-9d51-b7a3e372cabd",
+    "statut": "traduite",
+    "enonce": "Between which years was the Russo-Japanese War fought, won by Japan against the Russian Empire?",
+    "reponse": "1904–1905",
+    "choix": [
+      "1904–1905",
+      "1894–1895",
+      "1899–1902",
+      "1914–1918"
+    ],
+    "notesParChoix": {
+      "1894–1895": "Period of the Sino-Japanese War, ten years earlier, between Japan and China.",
+      "1899–1902": "Period of the Second Boer War, in South Africa, unrelated to Japan.",
+      "1914–1918": "Period of World War I, nearly ten years later."
+    },
+    "explication": "From February 1904 to September 1905, Japan inflicted a series of naval and land defeats on Russia, a victory of an Asian power over a European one that made a deep impression.\n\nSource: https://fr.wikipedia.org/wiki/Guerre_russo-japonaise",
+    "astuce": "The Russian Revolution of 1905 broke out mid-war against Japan, a war lost: 1904–1905."
+  },
+  {
+    "id": "f537c7df-5e6b-49e4-99e3-224281044049",
+    "statut": "traduite",
+    "enonce": "Between which years did the Taiping Rebellion take place, a civil war led by Hong Xiuquan against the Qing dynasty in China?",
+    "reponse": "1851–1864",
+    "choix": [
+      "1851–1864",
+      "1839–1842",
+      "1900–1901",
+      "1911–1912"
+    ],
+    "notesParChoix": {
+      "1839–1842": "Too early: the rebellion did not break out until 1851.",
+      "1900–1901": "Too late: the rebellion was crushed in 1864.",
+      "1911–1912": "Far too late: the rebellion was crushed nearly half a century earlier."
+    },
+    "explication": "From 1851 to 1864, Hong Xiuquan, who proclaimed himself the younger brother of Jesus Christ, led a civil war against the Qing dynasty that would leave tens of millions dead.\n\nSource: https://fr.wikipedia.org/wiki/Révolte_des_Taiping",
+    "astuce": null
+  },
+  {
+    "id": "cff0621e-ce02-42b7-8603-2e322e813d7a",
+    "statut": "traduite",
+    "enonce": "Between which years was the Second Boer War fought, pitting the British Empire against the Boer republics of South Africa?",
+    "reponse": "1899–1902",
+    "choix": [
+      "1899–1902",
+      "1880–1881",
+      "1904–1905",
+      "1914–1915"
+    ],
+    "notesParChoix": {
+      "1880–1881": "Period of the First Boer War, shorter and earlier.",
+      "1904–1905": "Too late: the last Boers surrendered in May 1902.",
+      "1914–1915": "Far too late: the Boer republics had lost their independence by 1902."
+    },
+    "explication": "From 1899 to 1902, the Second Boer War pitted the Dutch-speaking settlers of the Transvaal and the Orange Free State against the British Empire, which ended up annexing these territories.\n\nSource: https://fr.wikipedia.org/wiki/Seconde_guerre_des_Boers",
+    "astuce": "The Second Boer War straddles 1900: it opened in 1899 and closed in 1902."
+  },
+  {
+    "id": "a3a1fb62-d288-421e-9988-7b1b2d5aca0b",
+    "statut": "traduite",
+    "enonce": "Between which years was the Council of Trent held, the Catholic Church's response to the Protestant Reformation?",
+    "reponse": "1545–1563",
+    "choix": [
+      "1545–1563",
+      "1517–1521",
+      "1555–1560",
+      "1600–1610"
+    ],
+    "notesParChoix": {
+      "1517–1521": "The period from the posting of Luther's theses to his ban at Worms, before the council.",
+      "1555–1560": "A period later than the start of the council, which opened as early as 1545.",
+      "1600–1610": "Well after the council closed, which had ended nearly 40 years before."
+    },
+    "explication": "Spread over three periods across eighteen years, the Council of Trent met from 1545 to 1563 and laid the foundations of the Catholic Counter-Reformation.\n\nSource: https://fr.wikipedia.org/wiki/Concile_de_Trente",
+    "astuce": null
+  },
+  {
+    "id": "ea760fc8-a5ba-47b0-bb0c-668daf8b6fed",
+    "statut": "traduite",
+    "enonce": "Between which years was the Congress of Vienna held, which redrew the map of Europe after the Napoleonic Wars?",
+    "reponse": "1814–1815",
+    "choix": [
+      "1814–1815",
+      "1789–1799",
+      "1815–1820",
+      "1804–1815"
+    ],
+    "notesParChoix": {
+      "1789–1799": "Period of the French Revolution, before the Napoleonic Empire even began.",
+      "1815–1820": "A slightly later period; the congress ended as early as June 1815.",
+      "1804–1815": "Period of the First Empire, from the coronation to the Hundred Days: the congress fills only its end."
+    },
+    "explication": "Meeting from September 1814 to June 1815 at Metternich's instigation, the Congress of Vienna reorganized Europe and established a new balance among the great powers.\n\nSource: https://fr.wikipedia.org/wiki/Congrès_de_Vienne",
+    "astuce": "It opens while Napoleon is on ELBA and closes during his Hundred Days: 1814–1815."
+  },
+  {
+    "id": "2a9ad322-8b19-46e1-9ba4-b97ce7cfab6a",
+    "statut": "traduite",
+    "enonce": "The ruler of which West African empire, Mansa Musa, handed out so much gold on his pilgrimage to Mecca in 1324 that he is said to have destabilized Cairo's economy?",
+    "reponse": "The Mali Empire",
+    "choix": [
+      "The Mali Empire",
+      "The Songhai Empire",
+      "The Ghana Empire",
+      "The Kingdom of Benin"
+    ],
+    "notesParChoix": {
+      "The Songhai Empire": "An empire born from the old kingdom of Gao, which broke away from Mali and supplanted it in the 15th century (1464–1591), long after Mansa Musa.",
+      "The Ghana Empire": "An earlier West African kingdom, in decline from the 11th century and later brought under Mali's control.",
+      "The Kingdom of Benin": "A West African kingdom located in present-day Nigeria, unrelated to this pilgrimage."
+    },
+    "explication": "In 1324, the emperor of Mali, Mansa Musa, made the pilgrimage to Mecca with a caravan laden with gold. According to the chronicler al-Umari, his largesse in Cairo drove down the value of gold there for about a dozen years — a drop the historian Warren Schultz considers within the ordinary fluctuations of the period — and made Mali's wealth known throughout the Muslim world.\n\nSource: https://en.wikipedia.org/wiki/Musa_I_of_Mali",
+    "astuce": "Three M's: Mansa Musa, of Mali."
+  },
+  {
+    "id": "eb39ea40-e648-4068-9c78-d3a5ec95c572",
+    "statut": "traduite",
+    "enonce": "During the War of the Spanish Succession, which 1704 battle saw the Duke of Marlborough and Prince Eugene of Savoy crush the Franco-Bavarian army, saving Vienna from invasion?",
+    "reponse": "The Battle of Blenheim",
+    "choix": [
+      "The Battle of Blenheim",
+      "The Battle of Malplaquet",
+      "The Battle of Fontenoy",
+      "The Battle of Ramillies"
+    ],
+    "notesParChoix": {
+      "The Battle of Malplaquet": "Another battle of the War of the Spanish Succession, but fought in 1709, far from the Danube.",
+      "The Battle of Fontenoy": "A French victory of 1745, during the War of the Austrian Succession.",
+      "The Battle of Ramillies": "Marlborough's victory over the French in 1706, two years after Blenheim."
+    },
+    "explication": "On August 13, 1704, at Blenheim (Höchstädt), Marshal Tallard's Franco-Bavarian army was crushed by the Grand Alliance; the Electorate of Bavaria was knocked out of the conflict and Vienna escaped invasion.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Höchstädt_(1704)",
+    "astuce": null
+  },
+  {
+    "id": "636edd0e-a65a-40c5-9607-2013e8fca3ec",
+    "statut": "traduite",
+    "enonce": "At which battle in 331 BC did Alexander the Great decisively defeat the Persian king Darius III, hastening the collapse of the Achaemenid Empire?",
+    "reponse": "The Battle of Gaugamela",
+    "choix": [
+      "The Battle of Gaugamela",
+      "The Battle of Issus",
+      "The Battle of the Granicus",
+      "The Battle of Chaeronea"
+    ],
+    "notesParChoix": {
+      "The Battle of Issus": "An earlier victory (333 BC) of Alexander over Darius III, but not the final battle.",
+      "The Battle of the Granicus": "Alexander's first victory over the Persians, in 334 BC.",
+      "The Battle of Chaeronea": "Pitted Philip II of Macedon against Athens and Thebes in 338 BC."
+    },
+    "explication": "On October 1, 331 BC, near Gaugamela (in present-day Iraq), Alexander the Great crushed the far larger army of Darius III, who fled; this victory opened the way to the conquest of the entire Persian Empire.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Gaugamèles",
+    "astuce": null
+  },
+  {
+    "id": "80882af4-172a-4caf-9182-f4eb3e440cc9",
+    "statut": "traduite",
+    "enonce": "Which 1494 agreement divided the newly discovered lands of the New World between Spain and Portugal?",
+    "reponse": "The Treaty of Tordesillas",
+    "choix": [
+      "The Treaty of Tordesillas",
+      "The Treaty of Zaragoza",
+      "The Treaty of Alcáçovas",
+      "The Treaty of Madrid"
+    ],
+    "notesParChoix": {
+      "The Treaty of Zaragoza": "Signed in 1529, it complemented Tordesillas by fixing the dividing line in the Pacific, east of the Moluccas.",
+      "The Treaty of Alcáçovas": "Signed in 1479, it ended the War of the Castilian Succession and divided up the Atlantic and Africa, before the discovery of America.",
+      "The Treaty of Madrid": "The one of 1750 abrogated the Treaty of Tordesillas in South America and recognized Brazil's westward expansion."
+    },
+    "explication": "Signed on June 7, 1494, the treaty moved the dividing line that Pope Alexander VI had set at 100 leagues in 1493 out to 370 leagues west of the Cape Verde islands. That is partly why Brazil speaks Portuguese today, while most of Latin America speaks Spanish.\n\nSource: https://fr.wikipedia.org/wiki/Traité_de_Tordesillas",
+    "astuce": "TORdesillas TORE up the pope's line and redrew it farther west."
+  },
+  {
+    "id": "3adc405d-38ba-43f9-82f6-d7c73c1a975f",
+    "statut": "traduite",
+    "enonce": "Which agreement, signed in a railway carriage in the Forest of Compiègne, ended the fighting of World War I?",
+    "reponse": "The Armistice of 1918",
+    "choix": [
+      "The Armistice of 1918",
+      "The Treaty of Versailles",
+      "The Armistice of 1940",
+      "The Treaty of Sèvres"
+    ],
+    "notesParChoix": {
+      "The Treaty of Versailles": "A peace treaty signed on June 28, 1919, in the Hall of Mirrors at the Palace of Versailles, more than seven months after the fighting stopped.",
+      "The Armistice of 1940": "Signed on June 22, 1940, in the same carriage, put back in the same spot at Hitler's wish: it sealed France's defeat in World War II.",
+      "The Treaty of Sèvres": "Signed on August 10, 1920, between the Allies and the Ottoman Empire, and never ratified by the Turkish parliament: nothing to do with the Compiègne carriage."
+    },
+    "explication": "Signed on November 11, 1918, at 5:15 a.m. in the dining car of Marshal Foch's train, at Rethondes, the armistice silenced the guns at 11 a.m.; peace would not be signed until June 1919, at Versailles. Out of a spirit of revenge, Hitler had the 1940 armistice signed in that very carriage, in the same spot.\n\nSource: https://fr.wikipedia.org/wiki/Armistice_du_11_novembre_1918",
+    "astuce": "The eleventh hour of the eleventh day of the eleventh month: the 1918 armistice silences the guns."
+  },
+  {
+    "id": "4c1a586d-9470-4da0-ad3f-cdf47fdb97b5",
+    "statut": "traduite",
+    "enonce": "Which Roman author wrote, in Greek, the “Meditations,” one of the great texts of Stoicism?",
+    "reponse": "Marcus Aurelius",
+    "choix": [
+      "Marcus Aurelius",
+      "Seneca",
+      "Trajan",
+      "Hadrian"
+    ],
+    "notesParChoix": {
+      "Seneca": "A 1st-century Roman Stoic, tutor and then adviser to Nero: his Letters to Lucilius are written in Latin.",
+      "Trajan": "Emperor from 98 to 117, conqueror of Dacia, with no known philosophical work.",
+      "Hadrian": "A cultured emperor (117–138): his “Memoirs” are a novel by Marguerite Yourcenar (1951), addressed to the young Marcus Aurelius."
+    },
+    "explication": "The emperor Marcus Aurelius (reigned 161–180) wrote this text in Greek, partly during his military campaigns; it was not meant for publication but for his own inner discipline. It is the last great monument of ancient Stoicism, a school founded around 300 BC by Zeno of Citium.\n\nSource: https://fr.wikipedia.org/wiki/Marc_Aur%C3%A8le",
+    "astuce": null
+  },
+  {
+    "id": "6721eb67-bf92-4e29-a015-4119ca831a6b",
+    "statut": "traduite",
+    "enonce": "Which Gallic chieftain surrendered to Julius Caesar at the end of the siege of Alesia, in 52 BC?",
+    "reponse": "Vercingetorix",
+    "choix": [
+      "Vercingetorix",
+      "Ambiorix",
+      "Brennus",
+      "Ariovistus"
+    ],
+    "notesParChoix": {
+      "Ambiorix": "Chief of the Eburones who inflicted a defeat on the Roman legions in 54 BC, before Alesia.",
+      "Brennus": "Legendary Gallic chieftain said to have taken Rome around 390 BC, much earlier.",
+      "Ariovistus": "Germanic chieftain defeated by Caesar in Gaul as early as 58 BC."
+    },
+    "explication": "Besieged in the hill fort of Alesia, Vercingetorix surrendered to Caesar in 52 BC, sealing the Roman conquest of Gaul.\n\nSource: https://fr.wikipedia.org/wiki/Vercingétorix",
+    "astuce": null
+  },
+  {
+    "id": "de8e41fe-be5c-4fd3-b093-ee37f236d5e6",
+    "statut": "traduite",
+    "enonce": "Which Byzantine emperor had the Corpus Juris Civilis drawn up in the 6th century, a law code that would have a lasting influence on European law?",
+    "reponse": "Justinian I",
+    "choix": [
+      "Justinian I",
+      "Constantine I",
+      "Theodosius II",
+      "Heraclius"
+    ],
+    "notesParChoix": {
+      "Constantine I": "A 4th-century emperor, two centuries before Justinian.",
+      "Theodosius II": "A 5th-century emperor behind an earlier code, the Theodosian Code.",
+      "Heraclius": "A 7th-century Byzantine emperor, after Justinian."
+    },
+    "explication": "Justinian I commissioned a panel of jurists, led by Tribonian, to compile Roman law; the whole, known as the Corpus Juris Civilis, was published in the 530s.\n\nSource: https://fr.wikipedia.org/wiki/Justinien_Ier",
+    "astuce": "JUSTinian has JUSTICE built into his name: the emperor of the great law code."
+  },
+  {
+    "id": "ebfb9d02-0ca4-48f4-98e0-36b617d57ad6",
+    "statut": "traduite",
+    "enonce": "Which Byzantine emperor was captured by the Seljuk Turks at the Battle of Manzikert in 1071, a defeat that opened Anatolia to Turkish conquest?",
+    "reponse": "Romanos IV Diogenes",
+    "choix": [
+      "Romanos IV Diogenes",
+      "Basil II",
+      "Justinian I",
+      "Constantine XI Palaiologos"
+    ],
+    "notesParChoix": {
+      "Basil II": "Byzantine emperor who died in 1025, nearly half a century before Manzikert.",
+      "Justinian I": "6th-century Byzantine emperor, who died more than five centuries before Manzikert.",
+      "Constantine XI Palaiologos": "15th-century Byzantine emperor, nearly four centuries after Manzikert."
+    },
+    "explication": "On August 26, 1071, Sultan Alp Arslan captured Romanos IV Diogenes, then quickly released him in exchange for a fairly lenient agreement. Byzantine losses were limited: it was the emperor's fall, overthrown by the Doukas family, and the civil wars that followed that delivered Anatolia to the Turks.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Manzikert",
+    "astuce": null
+  },
+  {
+    "id": "e366f1ee-4c1f-4d46-90a2-7eeae5caaf3d",
+    "statut": "traduite",
+    "enonce": "Which Maurya emperor converted to Buddhism after the bloody conquest of Kalinga and had moral edicts carved on rocks and pillars throughout his empire?",
+    "reponse": "Ashoka",
+    "choix": [
+      "Ashoka",
+      "Chandragupta Maurya",
+      "Bimbisara",
+      "Akbar"
+    ],
+    "notesParChoix": {
+      "Chandragupta Maurya": "His grandfather: he did not wage the Kalinga War, which was led by his grandson.",
+      "Bimbisara": "King of Magadha, several centuries before the Maurya Empire.",
+      "Akbar": "A 16th-century Mughal emperor, much later and of a different dynasty."
+    },
+    "explication": "Shaken by the massacres of the Kalinga War (around 260 BC), the emperor Ashoka converted to Buddhism and had edicts promoting nonviolence and tolerance spread across his realm.\n\nSource: https://fr.wikipedia.org/wiki/Ashoka",
+    "astuce": "The blue wheel on India's flag comes from one of his carved pillars: it is the wheel of ASHOKA."
+  },
+  {
+    "id": "5784471f-8982-4130-963c-d97a15658957",
+    "statut": "traduite",
+    "enonce": "Which Mongol emperor founded the Yuan dynasty in China in 1271?",
+    "reponse": "Kublai Khan",
+    "choix": [
+      "Kublai Khan",
+      "Genghis Khan",
+      "Ögedei Khan",
+      "Tamerlane"
+    ],
+    "notesParChoix": {
+      "Genghis Khan": "His grandfather, founder of the Mongol Empire, who died in 1227, before the Yuan dynasty was founded.",
+      "Ögedei Khan": "Son of Genghis Khan and Mongol Great Khan in the 13th century, before Kublai.",
+      "Tamerlane": "A 14th-century Turco-Mongol conqueror, of a different lineage and era."
+    },
+    "explication": "In 1271, Kublai Khan, grandson of Genghis Khan, proclaimed the Yuan dynasty; in 1276 he received the imperial seal of the Song, and in 1279 he completed the conquest of all of China.\n\nSource: https://fr.wikipedia.org/wiki/Kubilai_Khan",
+    "astuce": null
+  },
+  {
+    "id": "1187a8b3-b9df-40b5-ba94-7bdc4617495b",
+    "statut": "traduite",
+    "enonce": "Which Roman emperor established the Tetrarchy in 293, sharing imperial power between two Augusti and two Caesars?",
+    "reponse": "Diocletian",
+    "choix": [
+      "Diocletian",
+      "Constantine I",
+      "Aurelian",
+      "Galerius"
+    ],
+    "notesParChoix": {
+      "Constantine I": "Ended the Tetrarchy by reuniting the Empire under his sole rule, early in the 4th century.",
+      "Aurelian": "Emperor who reunified the Empire around 270–275, before the Tetrarchy was established.",
+      "Galerius": "Appointed Caesar by Diocletian in 293, but not the architect of the system."
+    },
+    "explication": "In 293, Diocletian completed the system of the Tetrarchy: each of the two Augusti received a Caesar, Galerius for Diocletian himself and Constantius Chlorus for Maximian, to better govern and defend the Empire.\n\nSource: https://fr.wikipedia.org/wiki/Dioclétien",
+    "astuce": "DIocletian DIvides: his very name seems to announce power split four ways."
+  },
+  {
+    "id": "f57a2f9c-13cc-4555-bfe4-09dfe5f08477",
+    "statut": "traduite",
+    "enonce": "Which Roman emperor legalized Christianity in the Empire with the Edict of Milan, in 313?",
+    "reponse": "Constantine I",
+    "choix": [
+      "Constantine I",
+      "Nero",
+      "Augustus",
+      "Diocletian"
+    ],
+    "notesParChoix": null,
+    "explication": "Co-signed with his co-emperor Licinius, the edict put Christian worship on an equal footing with other cults and had confiscated property returned to the churches; it renewed the edict of toleration issued by Galerius in 311.\n\nSource: https://fr.wikipedia.org/wiki/Constantin_Ier_(empereur_romain)",
+    "astuce": null
+  },
+  {
+    "id": "bf6d6bc8-792b-481b-aba5-54d15abd3ffb",
+    "statut": "traduite",
+    "enonce": "Which Roman emperor defeated his rival Maxentius at the Battle of the Milvian Bridge, at the gates of Rome, in 312?",
+    "reponse": "Constantine I",
+    "choix": [
+      "Constantine I",
+      "Licinius",
+      "Galerius",
+      "Diocletian"
+    ],
+    "notesParChoix": {
+      "Licinius": "Emperor of the eastern half, Constantine's brother-in-law and later rival, defeated by him in 324.",
+      "Galerius": "A tetrarch who died in May 311, more than a year before the battle.",
+      "Diocletian": "Retired since his abdication in 305 to his palace on the Dalmatian coast, present-day Split."
+    },
+    "explication": "When the pontoon bridge of his retreat collapsed, Maxentius drowned in the Tiber along with hundreds of his men; welcomed in triumph in Rome, Constantine was proclaimed sole Augustus of the West by the Senate.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_du_pont_Milvius",
+    "astuce": null
+  },
+  {
+    "id": "1e95ff20-567b-486a-be8c-6962dd94fffb",
+    "statut": "traduite",
+    "enonce": "Which Ethiopian emperor inflicted a resounding defeat on the Italian army at Adwa in 1896, preserving his country's independence from European colonization?",
+    "reponse": "Menelik II",
+    "choix": [
+      "Menelik II",
+      "Haile Selassie",
+      "Tewodros II",
+      "Iyasu V"
+    ],
+    "notesParChoix": {
+      "Haile Selassie": "Emperor of Ethiopia in the 20th century, who had to face the Italian invasion of 1935–1936.",
+      "Tewodros II": "Ethiopian emperor of the mid-19th century, who died in 1868, before Adwa.",
+      "Iyasu V": "Short-lived Ethiopian emperor deposed in 1916, two decades after Adwa."
+    },
+    "explication": "On March 1, 1896, at Adwa, the troops of Emperor Menelik II crushed General Baratieri's Italian colonial army; the victory, a rare one for an African state against a European power, preserved Ethiopia's independence.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_d'Adoua",
+    "astuce": null
+  },
+  {
+    "id": "0d69686c-3c4a-4fe1-9df4-e232ef781d9e",
+    "statut": "traduite",
+    "enonce": "Which empire fell in AD 476?",
+    "reponse": "The Western Roman Empire",
+    "choix": [
+      "The Western Roman Empire",
+      "The Eastern Roman Empire",
+      "The Hunnic Empire",
+      "The Carolingian Empire"
+    ],
+    "notesParChoix": null,
+    "explication": "The deposition of the last emperor, Romulus Augustulus, by the Germanic chieftain Odoacer conventionally marks the end of Antiquity and the start of the Middle Ages in Western Europe. The Eastern Roman Empire would hold out for nearly a thousand more years, until 1453.\n\nSource: https://fr.wikipedia.org/wiki/Chute_de_l%27Empire_romain_d%27Occident",
+    "astuce": "Legend has Rome born with Romulus; its Western Empire died in 476 with another, Romulus Augustulus."
+  },
+  {
+    "id": "f7e14b87-59df-442f-8724-551c5dda69bd",
+    "statut": "traduite",
+    "enonce": "Which pre-Columbian empire, centered on its capital Tenochtitlan, was conquered by Hernán Cortés in 1521?",
+    "reponse": "The Aztec Empire",
+    "choix": [
+      "The Aztec Empire",
+      "The Inca Empire",
+      "The Maya Empire",
+      "The Toltec Empire"
+    ],
+    "notesParChoix": null,
+    "explication": "The fall of Tenochtitlan (today's Mexico City) was helped along by smallpox epidemics brought by the Europeans and by alliances with peoples subjugated by the Aztecs.\n\nSource: https://fr.wikipedia.org/wiki/Empire_aztèque",
+    "astuce": "The Aztecs were also called the MEXICA: their Tenochtitlan became MEXICO City."
+  },
+  {
+    "id": "cf15d543-ecf9-414d-a641-5809db0660bd",
+    "statut": "traduite",
+    "enonce": "Which empire, founded by Genghis Khan in the 13th century, became the largest contiguous land empire in history?",
+    "reponse": "The Mongol Empire",
+    "choix": [
+      "The Mongol Empire",
+      "The Persian Empire",
+      "The Ottoman Empire",
+      "The Roman Empire"
+    ],
+    "notesParChoix": null,
+    "explication": "At its height, it stretched from Eastern Europe to the China Sea, covering about 24 million km².\n\nSource: https://fr.wikipedia.org/wiki/Empire_mongol",
+    "astuce": null
+  },
+  {
+    "id": "4f78bfe7-5094-49de-97dd-bdd8bb7f7d8f",
+    "statut": "traduite",
+    "enonce": "Which explorer was the first European to reach India by sea, by sailing around Africa, in 1498?",
+    "reponse": "Vasco da Gama",
+    "choix": [
+      "Vasco da Gama",
+      "Christopher Columbus",
+      "Ferdinand Magellan",
+      "Bartolomeu Dias"
+    ],
+    "notesParChoix": {
+      "Christopher Columbus": "Genoese navigator in the service of the Catholic Monarchs: seeking the Indies by sailing west, he reached America in 1492.",
+      "Ferdinand Magellan": "Portuguese navigator who went over to the service of Castile: he sought the Indies by sailing west and died in the Philippines in 1521, during the expedition that completed the first circumnavigation of the globe.",
+      "Bartolomeu Dias": "Portuguese navigator, the first European to round the Cape of Good Hope, in 1488: his crew forced him to turn back before reaching India."
+    },
+    "explication": "The Portuguese navigator's voyage opened a direct sea trade route to Asia, bypassing the Arab and Venetian middlemen who until then controlled the overland spice trade.\n\nSource: https://fr.wikipedia.org/wiki/Vasco_de_Gama",
+    "astuce": null
+  },
+  {
+    "id": "62d4025b-fec3-47ee-95a7-5ac4f88dde29",
+    "statut": "a-adapter",
+    "raison": "Personnalités et loi françaises peu connues hors de France : la question et ses quatre ministres ne parlent qu'au public français.",
+    "enonce": "Which Minister of Justice defended before the National Assembly, in December 1981, the law that in 1982 ended the higher age of consent imposed on same-sex relations in France?",
+    "reponse": "Robert Badinter",
+    "choix": [
+      "Robert Badinter",
+      "Maurice Faure",
+      "Alain Peyrefitte",
+      "Gaston Defferre"
+    ],
+    "notesParChoix": {
+      "Maurice Faure": "Minister of Justice only from May 22 to June 22, 1981, Maurice Faure then handed over to Badinter.",
+      "Alain Peyrefitte": "Minister of Justice from 1977 to May 1981, Alain Peyrefitte had left the ministry before December 1981.",
+      "Gaston Defferre": "From 1981 to 1984, Gaston Defferre was Minister of the Interior and steered the decentralization laws."
+    },
+    "explication": "Introduced by the Vichy regime in 1942, at 21, this rule targeted relations with a minor of the same sex; from 1974 on, it banned them under 18, against 15 for all others. The law of August 4, 1982, for which Gisèle Halimi was rapporteur, abolished it. Homosexuality as such had no longer been punished in France since 1791.\n\nSources: https://fr.wikipedia.org/wiki/Majorité_sexuelle_en_France ; https://www.publicsenat.fr/actualites/societe/depenalisation-de-lhomosexualite-lautre-combat-de-robert-badinter",
+    "astuce": "Death penalty abolished in 1981, this discrimination in 1982: two of Badinter's battles."
+  },
+  {
+    "id": "8409e7dd-1f07-4c3a-a4fd-86471f1ff01f",
+    "statut": "traduite",
+    "enonce": "Which gladiator of Thracian origin led a slave revolt against Rome from 73 to 71 BC?",
+    "reponse": "Spartacus",
+    "choix": [
+      "Spartacus",
+      "Vercingetorix",
+      "Jugurtha",
+      "Viriathus"
+    ],
+    "notesParChoix": {
+      "Vercingetorix": "Gallic chieftain who fought Caesar in 52 BC, a generation later.",
+      "Jugurtha": "King of Numidia at war with Rome at the end of the 2nd century BC.",
+      "Viriathus": "Lusitanian leader who resisted Rome in the 2nd century BC, in Iberia."
+    },
+    "explication": "Spartacus escaped from a gladiator school in Capua in 73 BC and raised an army of slaves that held Rome at bay for two years, before being defeated in 71 BC.\n\nSource: https://fr.wikipedia.org/wiki/Spartacus",
+    "astuce": "“I'm Spartacus!”: the cult line the rebel slaves shout, one by one, in Kubrick's film."
+  },
+  {
+    "id": "4e4285aa-435f-4f59-b090-fa0542e34fdf",
+    "statut": "traduite",
+    "enonce": "Which Carthaginian general inflicted on the Romans, on August 2, 216 BC, one of the worst defeats in their history at the Battle of Cannae, thanks to an encircling maneuver?",
+    "reponse": "Hannibal Barca",
+    "choix": [
+      "Hannibal Barca",
+      "Hamilcar Barca",
+      "Hasdrubal Barca",
+      "Scipio Africanus"
+    ],
+    "notesParChoix": {
+      "Hamilcar Barca": "Hannibal's father, a Carthaginian general of the First Punic War, who died before Cannae.",
+      "Hasdrubal Barca": "Hannibal's brother, then fighting the Scipios in Hispania; the Hasdrubal who led the cavalry at Cannae is a different officer.",
+      "Scipio Africanus": "A Roman, so on the losing side: a young military tribune, he survived the disaster of Cannae."
+    },
+    "explication": "At Cannae, in Apulia, Hannibal encircled and destroyed a much larger Roman army; Rome lost between 45,000 and 70,000 men there, including the consul Aemilius Paullus. This encirclement is still studied in military academies.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Cannes",
+    "astuce": "HANNibal triumphs at CANNae: the same double N."
+  },
+  {
+    "id": "71959f4b-18e7-48a0-89b5-eb08b75b5702",
+    "statut": "traduite",
+    "enonce": "Which Carthaginian general crossed the Alps with war elephants in 218 BC to invade Italy during the Second Punic War?",
+    "reponse": "Hannibal Barca",
+    "choix": [
+      "Hannibal Barca",
+      "Hamilcar Barca",
+      "Scipio Africanus",
+      "Hasdrubal Barca"
+    ],
+    "notesParChoix": {
+      "Hamilcar Barca": "Hannibal's father, killed in battle in 228 BC, before the Second Punic War even began.",
+      "Scipio Africanus": "Roman general who defeated Hannibal at Zama in 202 BC, ending the Second Punic War.",
+      "Hasdrubal Barca": "Hannibal's brother: he too crossed the Alps, but in 207 BC, to join him, and was killed at the Metaurus."
+    },
+    "explication": "Despite spectacular victories such as Cannae in 216 BC, Hannibal never managed to take Rome itself and was finally defeated by Scipio at Zama.\n\nSource: https://fr.wikipedia.org/wiki/Hannibal_Barca",
+    "astuce": null
+  },
+  {
+    "id": "daa88793-47e5-4d60-a3b3-487f7adaeeac",
+    "statut": "traduite",
+    "enonce": "Which general and statesman became the first Emperor of the French in 1804?",
+    "reponse": "Napoleon Bonaparte",
+    "choix": [
+      "Napoleon Bonaparte",
+      "Louis XVI",
+      "Robespierre",
+      "Louis Philippe"
+    ],
+    "notesParChoix": null,
+    "explication": "First Consul for life since 1802, he was proclaimed “Emperor of the French” by a senatus consultum of May 18, 1804, which took effect at once, without waiting for the plebiscite that ratified the hereditary Empire.\n\nSource: https://fr.wikipedia.org/wiki/Napol%C3%A9on_Ier",
+    "astuce": null
+  },
+  {
+    "id": "c86962f7-c191-4325-9e7e-b24a12552f1e",
+    "statut": "traduite",
+    "enonce": "Which French general and statesman led Free France from London during World War II?",
+    "reponse": "Charles de Gaulle",
+    "choix": [
+      "Charles de Gaulle",
+      "Philippe Pétain",
+      "Georges Clemenceau",
+      "Jean Moulin"
+    ],
+    "notesParChoix": null,
+    "explication": "His Appeal of June 18, 1940, on the BBC, little heard at the time, has in retrospect become one of the founding speeches of the French Resistance.\n\nSource: https://fr.wikipedia.org/wiki/Charles_de_Gaulle",
+    "astuce": null
+  },
+  {
+    "id": "4ea75a77-ea45-4e7d-8946-69a7f450cab0",
+    "statut": "traduite",
+    "enonce": "Which Roman general defeated the Carthaginians at the Battle of Zama in 202 BC, ending the Second Punic War?",
+    "reponse": "Scipio Africanus",
+    "choix": [
+      "Scipio Africanus",
+      "Fabius Maximus",
+      "Aemilius Paullus",
+      "Marius"
+    ],
+    "notesParChoix": {
+      "Fabius Maximus": "Roman dictator nicknamed the Delayer for his war of attrition, earlier in the conflict; he died in 203 BC, before Zama.",
+      "Aemilius Paullus": "Roman consul killed in 216 BC in the disaster of Cannae, fourteen years before Zama.",
+      "Marius": "A Roman general of a much later era (late 2nd century BC)."
+    },
+    "explication": "In 202 BC, Publius Cornelius Scipio, known as Scipio Africanus, defeated Hannibal at Zama, in North Africa, forcing Carthage to surrender.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Zama",
+    "astuce": "Scipio “Africanus” owes his nickname to his victory in Africa: Zama."
+  },
+  {
+    "id": "9dfaf76d-3fdc-4d5e-90c1-0891bf78a398",
+    "statut": "traduite",
+    "enonce": "Which Athenian historian, himself a general in the war that pitted Athens against Sparta from 431 BC, left an unfinished account of it?",
+    "reponse": "Thucydides",
+    "choix": [
+      "Thucydides",
+      "Herodotus",
+      "Xenophon",
+      "Polybius"
+    ],
+    "notesParChoix": {
+      "Herodotus": "The “Father of History,” born in Halicarnassus, recounted the Persian Wars.",
+      "Xenophon": "An Athenian too, he wrote the continuation of the account in his “Hellenica,” without having been a general during the war.",
+      "Polybius": "A Greek historian of the 2nd century BC, he recounted the rise of Rome."
+    },
+    "explication": "Elected general in 424 BC, Thucydides could not stop the Spartan Brasidas from taking Amphipolis. His “History of the Peloponnesian War” breaks off in 411, in mid-sentence; Xenophon wrote its continuation in his “Hellenica.”\n\nSource: https://fr.wikipedia.org/wiki/Thucydide",
+    "astuce": null
+  },
+  {
+    "id": "296d3378-8bf2-4443-8feb-733b2df82404",
+    "statut": "traduite",
+    "enonce": "Which statesman presided over the Congress of Berlin in 1878, convened to redraw the borders of the Balkans after the Russo-Turkish War?",
+    "reponse": "Otto von Bismarck",
+    "choix": [
+      "Otto von Bismarck",
+      "Klemens von Metternich",
+      "Wilhelm II",
+      "Camillo Cavour"
+    ],
+    "notesParChoix": {
+      "Klemens von Metternich": "Austrian foreign minister, he presided over the Congress of Vienna (1814–1815); dead since 1859, he could not have presided over the one in Berlin.",
+      "Wilhelm II": "German emperor from 1888, ten years after the Congress of Berlin.",
+      "Camillo Cavour": "Piedmontese statesman, architect of Italian unification, who died in 1861."
+    },
+    "explication": "From June 13 to July 13, 1878, German chancellor Otto von Bismarck presided over a congress in Berlin that revised the Treaty of San Stefano and redrew the Balkans, limiting Russia's gains from the Russo-Turkish War. Germany presented itself there as a mediator between Russia and Great Britain.\n\nSource: https://fr.wikipedia.org/wiki/Congrès_de_Berlin",
+    "astuce": null
+  },
+  {
+    "id": "21b9d70e-6295-417d-8feb-7908b4e4d344",
+    "statut": "traduite",
+    "enonce": "Which 5th-century BC Athenian statesman gave his name to the golden age of Athenian democracy?",
+    "reponse": "Pericles",
+    "choix": [
+      "Pericles",
+      "Socrates",
+      "Solon",
+      "Themistocles"
+    ],
+    "notesParChoix": null,
+    "explication": "People speak of the “Age of Pericles”: reelected general year after year, he was the influence under which Athens funded the building of the Parthenon and developed a direct democracy in which citizens voted on the laws themselves — a system that nonetheless excluded women, slaves and foreigners. Themistocles, for his part, was the victor of Salamis.\n\nSource: https://fr.wikipedia.org/wiki/P%C3%A9ricl%C3%A8s",
+    "astuce": null
+  },
+  {
+    "id": "c6543aec-b452-4a96-8f43-07e2ba2405c6",
+    "statut": "traduite",
+    "enonce": "Which South African statesman, imprisoned for 27 years under apartheid, became its first democratically elected Black president in 1994?",
+    "reponse": "Nelson Mandela",
+    "choix": [
+      "Nelson Mandela",
+      "Desmond Tutu",
+      "Thabo Mbeki",
+      "F. W. de Klerk"
+    ],
+    "notesParChoix": null,
+    "explication": "Awarded the 1993 Nobel Peace Prize alongside outgoing president F. W. de Klerk, Mandela championed national reconciliation over revenge after decades of institutionalized racial segregation.\n\nSource: https://fr.wikipedia.org/wiki/Nelson_Mandela",
+    "astuce": null
+  },
+  {
+    "id": "ec825bd6-a294-456d-9587-79734de4a6f0",
+    "statut": "traduite",
+    "enonce": "Which Scottish engineer developed a greatly improved version of the steam engine in the 18th century, accelerating the Industrial Revolution?",
+    "reponse": "James Watt",
+    "choix": [
+      "James Watt",
+      "George Stephenson",
+      "Thomas Newcomen",
+      "Richard Arkwright"
+    ],
+    "notesParChoix": null,
+    "explication": "His idea of a separate condenser, which came to him in 1765 and was patented in 1769, avoids cooling the cylinder on every cycle: the engine wastes far less steam and becomes a reliable, economical motor.\n\nSource: https://fr.wikipedia.org/wiki/James_Watt",
+    "astuce": null
+  }
+]

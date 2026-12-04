@@ -1,0 +1,937 @@
+[
+  {
+    "id": "0ac06415-c454-443e-a65d-c8444883ec3e",
+    "statut": "traduite",
+    "enonce": "What is the name of the phenomenon in which a wave changes direction by bending around an obstacle or passing through a small opening?",
+    "reponse": "Diffraction",
+    "choix": [
+      "Diffraction",
+      "Reflection",
+      "Refraction",
+      "Polarization"
+    ],
+    "notesParChoix": {
+      "Reflection": "The wave bounces off the boundary between two media and stays in its original medium, like an echo: it does not bend around the obstacle.",
+      "Refraction": "The wave changes direction when passing from one medium into another where its speed differs, not by bending around an obstacle.",
+      "Polarization": "It describes the preferred orientation of a wave's vibrations, not a change in its direction of propagation."
+    },
+    "explication": "It is what lets sound pass through a door left ajar: a wave bends around an obstacle all the more easily when its wavelength is large compared with the obstacle.\n\nSource: https://fr.wikipedia.org/wiki/Diffraction",
+    "astuce": null
+  },
+  {
+    "id": "0a582f52-04ac-4b40-8206-4384c663cf86",
+    "statut": "traduite",
+    "enonce": "What is the name of the electromagnetic radiation, invisible to the human eye, that lies between microwaves and visible light and is used notably by remote controls?",
+    "reponse": "Infrared",
+    "choix": [
+      "Infrared",
+      "Ultraviolet",
+      "X-rays",
+      "Gamma rays"
+    ],
+    "notesParChoix": null,
+    "explication": "This radiation, emitted by every warm body, is also used by thermal cameras to visualize temperature differences.\n\nSource: https://fr.wikipedia.org/wiki/Infrarouge",
+    "astuce": "INFRAred: infra means “below” — just below visible red, where the eye stops seeing."
+  },
+  {
+    "id": "110cc631-8bfd-402a-8f55-16480465c8b3",
+    "statut": "traduite",
+    "enonce": "What is the name of the heat transfer that travels at a distance through electromagnetic waves, requiring neither contact nor a material medium?",
+    "reponse": "Thermal radiation",
+    "choix": [
+      "Thermal radiation",
+      "Conduction",
+      "Convection",
+      "Induction"
+    ],
+    "notesParChoix": null,
+    "explication": "This mode of transfer is what allows the Sun's heat to cross the vacuum of space and warm the Earth.\n\nSource: https://fr.wikipedia.org/wiki/Rayonnement_thermique",
+    "astuce": "In the sun, its rays warm without touching anything: they RADIATE heat — thermal RADIATION."
+  },
+  {
+    "id": "7a9a94cb-ae1f-4353-8b5b-e422dbb6ea71",
+    "statut": "traduite",
+    "enonce": "What is the name of a material that, below a certain critical temperature, conducts electricity with no resistance at all?",
+    "reponse": "A superconductor",
+    "choix": [
+      "A superconductor",
+      "A semiconductor",
+      "An insulator",
+      "A ferromagnet"
+    ],
+    "notesParChoix": {
+      "A semiconductor": "Its conductivity lies between that of metals and that of insulators, like the silicon in chips: it still has resistance.",
+      "An insulator": "It blocks the flow of current instead of conducting it.",
+      "A ferromagnet": "A material like iron, attracted to magnets or able to form one: that is a magnetic property, not conduction without resistance."
+    },
+    "explication": "This property, discovered in 1911, makes it possible to levitate magnets and to build the extremely powerful electromagnets of particle accelerators.\n\nSource: https://fr.wikipedia.org/wiki/Supraconductivit%C3%A9",
+    "astuce": "SEMI conducts halfway, SUPER conducts above all else: zero resistance, in deep cold."
+  },
+  {
+    "id": "7c50e68b-bfbd-4944-85d0-8aef63c83073",
+    "statut": "traduite",
+    "enonce": "What is the name of a motion that passes through exactly the same states at regular time intervals, like the swinging of a pendulum?",
+    "reponse": "Periodic motion",
+    "choix": [
+      "Periodic motion",
+      "Uniform motion",
+      "Rectilinear motion",
+      "Chaotic motion"
+    ],
+    "notesParChoix": {
+      "Uniform motion": "Uniform motion keeps a constant speed; a pendulum speeds up on the way down and slows on the way up.",
+      "Rectilinear motion": "Rectilinear motion follows a straight line; a pendulum traces an arc of a circle.",
+      "Chaotic motion": "Chaotic motion never repeats itself exactly: the very opposite of a pendulum's regular swing."
+    },
+    "explication": "The duration of one complete cycle is called the period, and its inverse the frequency of the motion.\n\nSource: https://fr.wikipedia.org/wiki/Mouvement_p%C3%A9riodique",
+    "astuce": null
+  },
+  {
+    "id": "2fd33480-8912-4a64-8af1-21d08381ee36",
+    "statut": "traduite",
+    "enonce": "What is the name of a mechanical wave, like sound, made of successive compressions and rarefactions in the very direction in which it travels?",
+    "reponse": "A longitudinal wave",
+    "choix": [
+      "A longitudinal wave",
+      "A transverse wave",
+      "A standing wave",
+      "An electromagnetic wave"
+    ],
+    "notesParChoix": null,
+    "explication": "Conversely, a transverse wave (like light or a rope being shaken) vibrates perpendicular to its direction of propagation.\n\nSource: https://fr.wikipedia.org/wiki/Onde_longitudinale",
+    "astuce": "LONGitudinal: the wave vibrates LENGTHWISE, along its path — a transverse one, across it."
+  },
+  {
+    "id": "a193bd8f-5d7d-44e8-85d2-6a6c11bfda0b",
+    "statut": "traduite",
+    "enonce": "How is the half-life of a radioactive isotope defined?",
+    "reponse": "Time for half the initial radioactive nuclei to decay",
+    "choix": [
+      "Time for half the initial radioactive nuclei to decay",
+      "Total time for a radioactive sample to vanish completely",
+      "Time for an alpha particle to cross a sheet of paper",
+      "Time between two successive decays of the same nucleus"
+    ],
+    "notesParChoix": {
+      "Total time for a radioactive sample to vanish completely": "According to theoretical exponential decay, a radioactive sample never disappears completely.",
+      "Time for an alpha particle to cross a sheet of paper": "This describes penetrating power, a different notion — and a mere sheet of paper is in fact enough to stop alpha particles.",
+      "Time between two successive decays of the same nucleus": "The decay of an individual nucleus is a single, instantaneous event, not a repeated one."
+    },
+    "explication": "After each half-life, the remaining amount of radioactive material is halved — an exponential decay that, in theory, never quite reaches zero.\n\nSource: https://fr.wikipedia.org/wiki/Décroissance_radioactive",
+    "astuce": null
+  },
+  {
+    "id": "f228371e-8413-419d-a607-edb07559371c",
+    "statut": "traduite",
+    "enonce": "What is the name of the compact object, about four million solar masses, that sits at the center of the Milky Way?",
+    "reponse": "Sagittarius A*",
+    "choix": [
+      "Sagittarius A*",
+      "Sagittarius B2",
+      "Cygnus X-1",
+      "TON 618"
+    ],
+    "notesParChoix": {
+      "Sagittarius B2": "A giant cloud of gas and dust, near the galactic center but neither compact nor central.",
+      "Cygnus X-1": "A stellar black hole in the constellation Cygnus, far less massive and far from the galactic center.",
+      "TON 618": "A quasar some ten billion light-years away, very far from the Milky Way."
+    },
+    "explication": "It is a black hole: its mass is deduced from the orbits of the stars that skim past it, tracked since the 1990s, work crowned by the 2020 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Sagittarius_A*",
+    "astuce": "The galactic core lies in SAGITTARIUS, and its strongest radio source gets the letter A."
+  },
+  {
+    "id": "af7a0901-6840-4ca6-965e-cfac0c5594a5",
+    "statut": "traduite",
+    "enonce": "What is the name of the galaxy that is home to the Solar System?",
+    "reponse": "The Milky Way",
+    "choix": [
+      "The Milky Way",
+      "The Andromeda Galaxy",
+      "The Large Magellanic Cloud",
+      "The Triangulum Galaxy"
+    ],
+    "notesParChoix": {
+      "The Andromeda Galaxy": "A large neighboring spiral galaxy, about 2.5 million light-years from the Sun.",
+      "The Large Magellanic Cloud": "A dwarf galaxy, a satellite of the Milky Way.",
+      "The Triangulum Galaxy": "A spiral galaxy of the Local Group, also known as M33."
+    },
+    "explication": "The Milky Way is a spiral galaxy containing between 100 and 400 billion stars — the Solar System takes about 230 million years to complete one full orbit around it.\n\nSource: https://fr.wikipedia.org/wiki/Voie_lact%C3%A9e",
+    "astuce": "MILKY Way: our galaxy looks like a trail of spilled MILK across the night sky, hence its name."
+  },
+  {
+    "id": "96fa620c-2cab-4829-a18c-3b3426cec39d",
+    "statut": "traduite",
+    "enonce": "In the 1970s, which observation by Vera Rubin provided decisive evidence for the existence of dark matter?",
+    "reponse": "Spiral galaxies' outer stars orbit faster than Newton allows",
+    "choix": [
+      "Spiral galaxies' outer stars orbit faster than Newton allows",
+      "Light from distant galaxies is shifted toward the red",
+      "The cosmic microwave background has tiny temperature ripples",
+      "Galaxy clusters are moving apart at an accelerating rate"
+    ],
+    "notesParChoix": {
+      "Light from distant galaxies is shifted toward the red": "That was Hubble's observation in 1929, evidence for the expansion of the universe, not for dark matter.",
+      "The cosmic microwave background has tiny temperature ripples": "An observation made by satellites such as COBE in the 1990s, with no direct link to Rubin's work.",
+      "Galaxy clusters are moving apart at an accelerating rate": "That is the evidence for dark energy, discovered in 1998, a phenomenon distinct from dark matter."
+    },
+    "explication": "Rubin measured galactic rotation curves that stay “flat” instead of falling off with distance from the center, a sign of invisible mass surrounding the galaxies.\n\nSource: https://fr.wikipedia.org/wiki/Vera_Rubin",
+    "astuce": null
+  },
+  {
+    "id": "87bbc086-30e3-4fe9-bd18-b3c0ea7b274c",
+    "statut": "traduite",
+    "enonce": "Since 1983, the meter has been the distance traveled by light in a vacuum during what fraction of a second?",
+    "reponse": "1/299,792,458 of a second",
+    "choix": [
+      "1/299,792,458 of a second",
+      "1/1,000,000 of a second",
+      "1/9,192,631,770 of a second",
+      "1/300,000,000 of a second"
+    ],
+    "notesParChoix": {
+      "1/1,000,000 of a second": "An arbitrary fraction with no connection to the actual definition of the meter.",
+      "1/9,192,631,770 of a second": "That is the number of periods that defines the second itself (the cesium-133 transition), not the definition of the meter.",
+      "1/300,000,000 of a second": "Close to the true value but imprecise; the official definition uses 299,792,458, not the rounded 300,000,000."
+    },
+    "explication": "Adopted by the 17th General Conference on Weights and Measures, this definition replaced the 1960 one, based on a spectral line of krypton-86, and fixed the speed of light at exactly 299,792,458 m/s. Since 2019, the meter has been defined directly by this value of c, without its length changing.\n\nSource: https://fr.wikipedia.org/wiki/Mètre",
+    "astuce": null
+  },
+  {
+    "id": "c76a74d2-f7c6-4499-baea-7f15f6d0b98c",
+    "statut": "traduite",
+    "enonce": "Since the latest redefinition of the International System of Units, the Planck constant has an exact value fixed by convention. What is it?",
+    "reponse": "6.626 070 15 × 10⁻³⁴ J·s",
+    "choix": [
+      "6.626 070 15 × 10⁻³⁴ J·s",
+      "6.674 30 × 10⁻¹¹ J·s",
+      "1.380 649 × 10⁻²³ J·s",
+      "9.109 383 × 10⁻³¹ J·s"
+    ],
+    "notesParChoix": {
+      "6.674 30 × 10⁻¹¹ J·s": "This value is that of the gravitational constant G, expressed in a different unit.",
+      "1.380 649 × 10⁻²³ J·s": "This value is that of the Boltzmann constant, in joules per kelvin, also fixed by the same reform.",
+      "9.109 383 × 10⁻³¹ J·s": "This value corresponds to the mass of the electron in kilograms, not to a Planck constant."
+    },
+    "explication": "Fixing its exact value made it possible to define the kilogram from it, rather than by the mass of the metal standard kept at the Pavillon de Breteuil.\n\nSource: https://fr.wikipedia.org/wiki/Constante_de_Planck",
+    "astuce": null
+  },
+  {
+    "id": "6e303023-99e4-416b-9cd9-babe8876cd11",
+    "statut": "traduite",
+    "enonce": "In 1851, in which Paris monument did Léon Foucault set up his pendulum to demonstrate the Earth's rotation to the general public?",
+    "reponse": "The Panthéon",
+    "choix": [
+      "The Panthéon",
+      "The Eiffel Tower",
+      "Notre-Dame de Paris",
+      "The Paris Observatory"
+    ],
+    "notesParChoix": {
+      "The Eiffel Tower": "Built only in 1889, long after the 1851 demonstration.",
+      "Notre-Dame de Paris": "An iconic Paris cathedral, but it did not host this experiment.",
+      "The Paris Observatory": "Foucault did present his pendulum there on February 3, 1851, but to invited scientists, in the meridian room: the general public discovered it at the Panthéon."
+    },
+    "explication": "Foucault had first tried his pendulum in his cellar, then shown it to invited scientists at the Paris Observatory in February 1851. Beneath the dome of the Panthéon, a 28 kg sphere hung from a 67-meter wire made the slow drift of the plane of oscillation visible to all.\n\nSource: https://fr.wikipedia.org/wiki/Pendule_de_Foucault",
+    "astuce": null
+  },
+  {
+    "id": "78f10aa2-bfa1-4942-89e5-e9ff1c607c96",
+    "statut": "traduite",
+    "enonce": "In 1862, by what experimental method did Léon Foucault obtain a measurement of the speed of light more precise than Fizeau's (toothed wheel, 1849)?",
+    "reponse": "A rotating mirror driven by a compressed-air turbine",
+    "choix": [
+      "A rotating mirror driven by a compressed-air turbine",
+      "A prism splitting white light into a spectrum of colors",
+      "A pendulum timing how long light takes to travel",
+      "An eclipse of Jupiter's moons observed by telescope"
+    ],
+    "notesParChoix": {
+      "A prism splitting white light into a spectrum of colors": "This method illustrates the dispersion of light (Newton), not the measurement of its speed.",
+      "A pendulum timing how long light takes to travel": "Foucault did use a pendulum, but to demonstrate the Earth's rotation, not to measure the speed of light.",
+      "An eclipse of Jupiter's moons observed by telescope": "That is the method used by Ole Rømer as early as 1676, long before Foucault."
+    },
+    "explication": "Foucault had already used a rotating mirror in 1850 to show that light travels more slowly in water than in air. In 1862, he obtained 298,000 km/s to within 500 km/s, 0.6% less than the current value of 299,792 km/s.\n\nSource: https://fr.wikipedia.org/wiki/Léon_Foucault",
+    "astuce": "FOUcault spun his mirror FOUR hundred times a second."
+  },
+  {
+    "id": "958b12b0-7851-4403-af8a-fd133ebe570b",
+    "statut": "traduite",
+    "enonce": "In 1887, which German physicist experimentally confirmed the existence of the electromagnetic waves predicted by Maxwell?",
+    "reponse": "Heinrich Hertz",
+    "choix": [
+      "Heinrich Hertz",
+      "Hermann von Helmholtz",
+      "Wilhelm Röntgen",
+      "Max Planck"
+    ],
+    "notesParChoix": {
+      "Hermann von Helmholtz": "Hertz's mentor in Berlin, he had urged him as early as 1879 to test Maxwell's theory, but the experiment is his student's.",
+      "Wilhelm Röntgen": "Discovered X-rays in 1895, a distinct phenomenon.",
+      "Max Planck": "Launched quantum physics in 1900, with no connection to this 1887 discovery."
+    },
+    "explication": "Using a spark-gap transmitter, Hertz demonstrated in 1887 the production and reception of electromagnetic waves, confirming Maxwell's theory — his name would later be given to the unit of frequency.\n\nSource: https://fr.wikipedia.org/wiki/Heinrich_Hertz",
+    "astuce": "Radio waves are also called HERTZian waves: they bear HERTZ's name."
+  },
+  {
+    "id": "01b7f39b-4e4a-4702-9a0f-1b8834901fb0",
+    "statut": "traduite",
+    "enonce": "In 1898, Pierre and Marie Curie discovered two new radioactive chemical elements while studying pitchblende. Which ones?",
+    "reponse": "Polonium and radium",
+    "choix": [
+      "Polonium and radium",
+      "Uranium and thorium",
+      "Plutonium and neptunium",
+      "Radon and actinium"
+    ],
+    "notesParChoix": {
+      "Uranium and thorium": "Radioactive elements already known before the Curies' work, which in fact used them as a starting point.",
+      "Plutonium and neptunium": "Synthetic elements discovered much later, in the 1940s.",
+      "Radon and actinium": "Identified just afterward: actinium, announced by André-Louis Debierne in 1899, and radon, an “emanation” described in 1899–1900 (Rutherford and Owens, then Dorn) — neither by the Curies in 1898."
+    },
+    "explication": "Polonium, named in honor of Marie Curie's native Poland, was announced in July 1898, followed by radium in December of the same year.\n\nSource: https://fr.wikipedia.org/wiki/Marie_Curie",
+    "astuce": "Polonium as in Poland, Marie's homeland; radium as in radius, “ray” in Latin."
+  },
+  {
+    "id": "834218f1-1c72-498a-a12b-fc308f2d48b4",
+    "statut": "traduite",
+    "enonce": "In 1904, which physicist proposed the so-called “plum pudding” model of the atom?",
+    "reponse": "Joseph John Thomson",
+    "choix": [
+      "Joseph John Thomson",
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "James Chadwick"
+    ],
+    "notesParChoix": {
+      "Ernest Rutherford": "Disproved the plum pudding model in 1911 by discovering the atomic nucleus, but did not devise the model.",
+      "Niels Bohr": "Proposed in 1913 an atomic model with defined orbits, later than and distinct from the plum pudding.",
+      "James Chadwick": "Discovered the neutron in 1932, long after this atomic model."
+    },
+    "explication": "Thomson pictured an atom in which electrons are scattered like plums in a “dough” of positive charge. This model was disproved in 1911 by Rutherford, who discovered the atomic nucleus.\n\nSource: https://fr.wikipedia.org/wiki/Mod%C3%A8le_atomique_de_Thomson",
+    "astuce": null
+  },
+  {
+    "id": "2237c6ad-555a-4f7d-97f7-baf5b07aad83",
+    "statut": "traduite",
+    "enonce": "In 1915, the Nobel Prize in Physics went to a pair unique in the prize's history: a father and his son. Who are they?",
+    "reponse": "William Henry Bragg and William Lawrence Bragg",
+    "choix": [
+      "William Henry Bragg and William Lawrence Bragg",
+      "Manne Siegbahn and Kai Siegbahn",
+      "Niels Bohr and Aage Bohr",
+      "J.J. Thomson and George Paget Thomson"
+    ],
+    "notesParChoix": {
+      "Manne Siegbahn and Kai Siegbahn": "Father and son, both Nobel laureates in physics, but awarded separately: Manne in 1924 for X-ray spectroscopy, Kai in 1981.",
+      "Niels Bohr and Aage Bohr": "Niels and Aage Bohr are indeed father and son, but laureates in 1922 and 1975, not together in 1915.",
+      "J.J. Thomson and George Paget Thomson": "J.J. Thomson (1906) and his son George (1937) are father and son, but awarded separately, not in 1915."
+    },
+    "explication": "William Henry Bragg and his son William Lawrence Bragg jointly received the 1915 Nobel Prize in Physics for the analysis of crystal structures by X-rays. At 25, William Lawrence Bragg remains the youngest laureate of a scientific Nobel Prize in history.\n\nSource: https://fr.wikipedia.org/wiki/William_Lawrence_Bragg",
+    "astuce": "The Braggs share everything: the surname, the first name William, and the 1915 Nobel in physics."
+  },
+  {
+    "id": "d831b571-c43d-461c-9856-451e7df1aa73",
+    "statut": "traduite",
+    "enonce": "In 1927, which principle formulated by Werner Heisenberg states that it is impossible to know both the position and the momentum of a particle simultaneously with arbitrary precision?",
+    "reponse": "The uncertainty principle",
+    "choix": [
+      "The uncertainty principle",
+      "The Pauli exclusion principle",
+      "Bohr's complementarity principle",
+      "The correspondence principle"
+    ],
+    "notesParChoix": {
+      "The Pauli exclusion principle": "Stated in 1925, it holds that two fermions cannot occupy the same quantum state — a distinct principle.",
+      "Bohr's complementarity principle": "Describes wave-particle duality, a different concept from Heisenberg's limit on measurement.",
+      "The correspondence principle": "Links quantum mechanics and classical mechanics at large scales, with no connection to this inequality."
+    },
+    "explication": "It is written Δx·Δp ≥ ℏ/2. It is sometimes called the “indeterminacy principle”: the limit is not due to imperfect measurements but to a fundamental impossibility, since the particle has no precise position and velocity before it is measured.\n\nSource: https://fr.wikipedia.org/wiki/Principe_d'incertitude",
+    "astuce": null
+  },
+  {
+    "id": "bc55b39d-848c-4f10-a1d6-c01fa7e5f323",
+    "statut": "traduite",
+    "enonce": "In 1928, Paul Dirac formulated a relativistic equation describing the electron, which led him in 1931 to predict the existence of what?",
+    "reponse": "Antimatter",
+    "choix": [
+      "Antimatter",
+      "The Higgs boson",
+      "The neutrino",
+      "Quarks"
+    ],
+    "notesParChoix": {
+      "The Higgs boson": "Predicted only in 1964 by Peter Higgs and others, several decades after the Dirac equation.",
+      "The neutrino": "Postulated by Pauli in 1930, independently of Dirac's work on the relativistic electron.",
+      "Quarks": "A concept proposed in 1964 by Gell-Mann, with no connection to Dirac's 1928 equation."
+    },
+    "explication": "His equation admits negative-energy solutions. After first taking them for the proton, Dirac recognized in them in 1931 a new particle, with the same mass as the electron and the opposite charge, which he called the “anti-electron.” Carl Anderson observed it in 1932: it is the positron.\n\nSource: https://fr.wikipedia.org/wiki/Paul_Dirac",
+    "astuce": null
+  },
+  {
+    "id": "0ce8a641-ab2d-461b-835f-09f6453f100b",
+    "statut": "traduite",
+    "enonce": "In 1929, Louis de Broglie received the Nobel Prize in Physics for what theoretical discovery?",
+    "reponse": "The wave nature of electrons",
+    "choix": [
+      "The wave nature of electrons",
+      "The theory of special relativity",
+      "The uncertainty principle",
+      "The equation governing the wave function"
+    ],
+    "notesParChoix": {
+      "The theory of special relativity": "That is Einstein's 1905 theory: de Broglie used it to build his wave, but it is not his discovery.",
+      "The uncertainty principle": "That is the principle formulated by Heisenberg in 1927, a distinct discovery.",
+      "The equation governing the wave function": "That is the 1926 Schrödinger equation, not de Broglie's discovery."
+    },
+    "explication": "As early as 1923, de Broglie proposed that every particle of matter has an associated wave, extending wave-particle duality to matter — a hypothesis confirmed experimentally in 1927, which earned him the 1929 Nobel.\n\nSource: https://fr.wikipedia.org/wiki/Louis_de_Broglie",
+    "astuce": null
+  },
+  {
+    "id": "2d3df025-8f90-444a-a704-36ce5ef15d57",
+    "statut": "traduite",
+    "enonce": "In 1929, which law did an American astronomer publish, establishing that a galaxy's recession speed is proportional to its distance?",
+    "reponse": "Hubble's law",
+    "choix": [
+      "Hubble's law",
+      "Wien's law",
+      "Kepler's law",
+      "Leavitt's law"
+    ],
+    "notesParChoix": {
+      "Wien's law": "Relates the temperature of a black body to the wavelength of its peak emission, with no connection to cosmic expansion.",
+      "Kepler's law": "Describes the orbital motion of planets, formulated in the 17th century, long before Hubble.",
+      "Leavitt's law": "Relates the period of Cepheids to their luminosity: Hubble used it to measure the distance of galaxies, not their speed."
+    },
+    "explication": "Published by Edwin Hubble in 1929, it had been predicted as early as 1927 by the Belgian Georges Lemaître; since 2018, the International Astronomical Union has recommended calling it the “Hubble–Lemaître law.” It provided the first observational evidence for the expansion of the Universe.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Hubble-Lemaître",
+    "astuce": "Hubble rhymes with bubble: the bubble of the Universe, still swelling."
+  },
+  {
+    "id": "627a9a3e-506e-4370-b444-77e5a8d47770",
+    "statut": "traduite",
+    "enonce": "In 1930, to explain the apparent non-conservation of energy in beta decay, which particle did Wolfgang Pauli postulate?",
+    "reponse": "The neutrino",
+    "choix": [
+      "The neutrino",
+      "The positron",
+      "The Higgs boson",
+      "The quark"
+    ],
+    "notesParChoix": {
+      "The positron": "The electron's antiparticle, positively charged: Dirac proposed it in 1931 from his 1928 equation, and Anderson observed it in 1932. Nothing to do with Pauli's neutral particle.",
+      "The Higgs boson": "Predicted only in 1964, more than three decades after Pauli's neutrino hypothesis.",
+      "The quark": "A concept proposed in 1964 by Gell-Mann, more than thirty years after Pauli's hypothesis: not the particle he imagined in 1930."
+    },
+    "explication": "Pauli imagined a neutral, nearly undetectable particle carrying away the missing energy — a hypothesis confirmed only in 1956 by Cowan and Reines.\n\nSource: https://fr.wikipedia.org/wiki/Wolfgang_Pauli",
+    "astuce": "Neutrino is Italian for “little neutral one”: a neutral and almost elusive particle."
+  },
+  {
+    "id": "f5ee28ee-45f8-4073-bced-8d873c40f964",
+    "statut": "traduite",
+    "enonce": "In 1932, which American physicist discovered the positron while studying cosmic-ray tracks in a cloud chamber?",
+    "reponse": "Carl Anderson",
+    "choix": [
+      "Carl Anderson",
+      "Paul Dirac",
+      "Ernest Lawrence",
+      "Robert Millikan"
+    ],
+    "notesParChoix": {
+      "Paul Dirac": "A British physicist and a theorist: the 1932 observation was not his.",
+      "Ernest Lawrence": "Also an American physicist, but the discovery of the positron was not his.",
+      "Robert Millikan": "Anderson carried out his cosmic-ray research under his direction at Caltech, but the discovery belongs to Anderson."
+    },
+    "explication": "On his photographs, Anderson spotted tracks similar to those of electrons, but left by particles of opposite charge; the discovery earned him half of the 1936 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Carl_David_Anderson",
+    "astuce": null
+  },
+  {
+    "id": "ba488624-ee40-48f6-a4c6-93a4d87e4495",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : les notes d'Edwin Hubble et de Jan Oort laissent entendre que Zwicky a forgé le terme « matière noire », que Kapteyn employait déjà en 1922 (et Poincaré « matière obscure » en 1906).",
+    "enonce": "In 1933, which astronomer spoke of “dunkle Materie” (dark matter) after observing a shortfall of visible mass in the Coma Cluster?",
+    "reponse": "Fritz Zwicky",
+    "choix": [
+      "Fritz Zwicky",
+      "Edwin Hubble",
+      "Vera Rubin",
+      "Jan Oort"
+    ],
+    "notesParChoix": {
+      "Edwin Hubble": "An astronomer known for the law of the expansion of the universe (1929), not for the term “dark matter.”",
+      "Vera Rubin": "Provided further evidence in the 1970s through galaxy rotation curves, after Zwicky.",
+      "Jan Oort": "A Dutch astronomer who also suspected missing mass, but he is not the one who coined the term “dark matter.”"
+    },
+    "explication": "The Swiss astronomer found that the cluster's dynamical mass, deduced from the speed of its galaxies, appeared 400 times greater than its luminous mass, and postulated invisible matter; the astronomical community would ignore him for decades.\n\nSource: https://fr.wikipedia.org/wiki/Matière_noire",
+    "astuce": null
+  },
+  {
+    "id": "82c0877e-f24d-4729-8288-cb38f140ffd2",
+    "statut": "traduite",
+    "enonce": "In 1955, the antiproton was observed for the first time at the Berkeley Bevatron. Which two physicists received the 1959 Nobel Prize for this discovery?",
+    "reponse": "Emilio Segrè and Owen Chamberlain",
+    "choix": [
+      "Emilio Segrè and Owen Chamberlain",
+      "Carl Anderson and Robert Millikan",
+      "Enrico Fermi and Ernest Lawrence",
+      "Luis Alvarez and Donald Glaser"
+    ],
+    "notesParChoix": {
+      "Carl Anderson and Robert Millikan": "Anderson discovered the positron (1932), and Millikan measured the electron's charge; neither discovered the antiproton.",
+      "Enrico Fermi and Ernest Lawrence": "Fermi built the first nuclear reactor; Lawrence, inventor of the cyclotron, had the Bevatron built, but did not run the experiment that revealed the antiproton there.",
+      "Luis Alvarez and Donald Glaser": "Real physicists of the same era (known notably for the bubble chamber), but not honored for the antiproton."
+    },
+    "explication": "Ernest Lawrence had the Bevatron built to reach the energy needed to create proton-antiproton pairs. Two teams were hunting for the antiproton there: Edward Lofgren's gave up its beam time to Segrè and Chamberlain's, which made the decisive observation.\n\nSource: https://www.aps.org/apsnews/2016/10/discovery-antiproton-announced-1955",
+    "astuce": null
+  },
+  {
+    "id": "3731a5ea-b37f-4c89-a5ff-37586b53f297",
+    "statut": "traduite",
+    "enonce": "In 1956, which two physicists detected the neutrino for the first time, near a nuclear reactor?",
+    "reponse": "Clyde Cowan and Frederick Reines",
+    "choix": [
+      "Clyde Cowan and Frederick Reines",
+      "Wolfgang Pauli and Enrico Fermi",
+      "Carl Anderson and Victor Hess",
+      "Ernest Rutherford and James Chadwick"
+    ],
+    "notesParChoix": {
+      "Wolfgang Pauli and Enrico Fermi": "Pauli postulated the neutrino in 1930, and Fermi built its theory and spread its name, coined by Edoardo Amaldi, but neither detected it experimentally.",
+      "Carl Anderson and Victor Hess": "Anderson discovered the positron (1932) and Hess cosmic rays (1912), not the neutrino.",
+      "Ernest Rutherford and James Chadwick": "Rutherford and Chadwick worked on the atomic nucleus and the neutron, not on detecting the neutrino."
+    },
+    "explication": "The Americans Cowan and Reines detected the electron antineutrino in 1956 near a nuclear reactor, confirming the existence of the particle Pauli had postulated as early as 1930.\n\nSource: https://fr.wikipedia.org/wiki/Neutrino",
+    "astuce": null
+  },
+  {
+    "id": "67efa0b6-bdb2-4f41-91ff-6a66547b15fe",
+    "statut": "traduite",
+    "enonce": "In 1960, which American physicist built the first working laser, using a ruby crystal?",
+    "reponse": "Theodore Maiman",
+    "choix": [
+      "Theodore Maiman",
+      "Albert Einstein",
+      "Charles Townes",
+      "Arthur Schawlow"
+    ],
+    "notesParChoix": {
+      "Albert Einstein": "Laid the theoretical foundation (stimulated emission) as early as 1917, but never built a laser.",
+      "Charles Townes": "Developed the maser (the microwave forerunner of the laser) and theorized the laser, but did not build the first one.",
+      "Arthur Schawlow": "Co-wrote the theory of the laser with Townes in 1958, without building the first one."
+    },
+    "explication": "In this ruby laser, the oldest of them all, the light comes from the crystal's chromium ions. The word “laser” is the acronym of “light amplification by stimulated emission of radiation.”\n\nSource: https://fr.wikipedia.org/wiki/Laser",
+    "astuce": "MAiman, MAy: the first laser flash went off on May 16, 1960."
+  },
+  {
+    "id": "90a92a46-5cfe-4644-b428-7097b1480db9",
+    "statut": "traduite",
+    "enonce": "In 1966, Alfred Kastler received the Nobel Prize in Physics for developing which technique, used to study atomic resonances with light?",
+    "reponse": "Optical pumping",
+    "choix": [
+      "Optical pumping",
+      "Nuclear magnetic resonance",
+      "Raman spectroscopy",
+      "Laser interferometry"
+    ],
+    "notesParChoix": {
+      "Nuclear magnetic resonance": "A technique developed by Rabi, Bloch and Purcell, distinct from Kastler's optical pumping.",
+      "Raman spectroscopy": "Discovered by the Indian physicist Chandrasekhara Raman in the 1920s, with no connection to Kastler.",
+      "Laser interferometry": "A later technique, used notably to detect gravitational waves, with no connection to Kastler's Nobel."
+    },
+    "explication": "Proposed by Kastler in 1950 and developed with Jean Brossel, this technique uses light to change the population of atoms' energy levels; it made atomic clocks possible and played a major part in developing the laser.\n\nSource: https://fr.wikipedia.org/wiki/Alfred_Kastler",
+    "astuce": "Light PUMPS the atoms upward, the way a pump lifts water into a water tower: optical pumping."
+  },
+  {
+    "id": "b6d92f71-a33d-4973-87f4-ac994a72e1fb",
+    "statut": "traduite",
+    "enonce": "In 1967, Jocelyn Bell Burnell discovered the first pulsar. Who received the 1974 Nobel Prize in Physics for this discovery?",
+    "reponse": "Antony Hewish, her thesis supervisor",
+    "choix": [
+      "Antony Hewish, her thesis supervisor",
+      "Jocelyn Bell Burnell, the doctoral student",
+      "Fred Hoyle, Cambridge astrophysicist",
+      "Thomas Gold, pulsar theorist"
+    ],
+    "notesParChoix": {
+      "Jocelyn Bell Burnell, the doctoral student": "She spotted the signal, but the 1974 Nobel left her out; in 2018 she received the Breakthrough Prize in Fundamental Physics.",
+      "Fred Hoyle, Cambridge astrophysicist": "He did not receive this Nobel: he was the one who denounced Bell Burnell's omission.",
+      "Thomas Gold, pulsar theorist": "He proposed as early as 1968 that they were rapidly rotating neutron stars, but did not receive the Nobel."
+    },
+    "explication": "The prize honored Antony Hewish “for his decisive role in the discovery of pulsars,” and Martin Ryle for other work in radio astronomy; Bell Burnell, who had spotted the signal, was left out, and Fred Hoyle denounced the omission, sparking a controversy that remains famous.\n\nSource: https://fr.wikipedia.org/wiki/Jocelyn_Bell",
+    "astuce": "HEwish starts with HE: it was he, not she, who received the 1974 Nobel."
+  },
+  {
+    "id": "507f347b-b283-40e3-9b2b-2723dc6051be",
+    "statut": "traduite",
+    "enonce": "In 1978, Arno Penzias and Robert Wilson received the Nobel Prize in Physics for discovering, almost by chance while studying a persistent radio noise, which phenomenon?",
+    "reponse": "The cosmic microwave background",
+    "choix": [
+      "The cosmic microwave background",
+      "Pulsars",
+      "Gravitational waves",
+      "Cherenkov radiation"
+    ],
+    "notesParChoix": {
+      "Pulsars": "Discovered in 1967 by Jocelyn Bell Burnell, a distinct discovery.",
+      "Gravitational waves": "First detected in 2015 by LIGO, a century after Einstein predicted them, in 1916.",
+      "Cherenkov radiation": "Observed in the water of nuclear reactors, explained in 1937 by Frank and Tamm."
+    },
+    "explication": "Pointing their radio antenna at the sky, Penzias and Wilson detected in 1964–1965 a uniform background noise coming from every direction: the fossil radiation of the Big Bang. They had first driven out the pigeons nesting in their antenna, without the noise stopping.\n\nSource: https://fr.wikipedia.org/wiki/Fond_diffus_cosmologique",
+    "astuce": "A BACKGROUND noise from every direction: the cosmic microwave BACKGROUND."
+  },
+  {
+    "id": "33e59df7-5106-4886-ae6f-7e28a3dcdbb2",
+    "statut": "traduite",
+    "enonce": "In 1983, the discovery of the W and Z bosons at CERN earned which two scientists the 1984 Nobel Prize in Physics?",
+    "reponse": "Carlo Rubbia and Simon van der Meer",
+    "choix": [
+      "Carlo Rubbia and Simon van der Meer",
+      "Peter Higgs and François Englert",
+      "Sheldon Glashow and Steven Weinberg",
+      "Murray Gell-Mann and Richard Feynman"
+    ],
+    "notesParChoix": {
+      "Peter Higgs and François Englert": "Received the 2013 Nobel for the theory of the Higgs boson, a distinct discovery of 2012.",
+      "Sheldon Glashow and Steven Weinberg": "Received the 1979 Nobel, with Abdus Salam, for the theory of electroweak unification, before the experimental discovery of 1983.",
+      "Murray Gell-Mann and Richard Feynman": "Together, they proposed a description of the weak interaction that foreshadowed these bosons, but they never shared a Nobel: Feynman received his in 1965, Gell-Mann in 1969, for other work."
+    },
+    "explication": "Rubbia proposed converting CERN's Super Proton Synchrotron into a proton-antiproton collider, and van der Meer developed the beam-cooling technique that made it possible to observe the W and Z bosons in 1983.\n\nSource: https://fr.wikipedia.org/wiki/Carlo_Rubbia",
+    "astuce": null
+  },
+  {
+    "id": "96a4d4e0-ae83-4cfc-87b3-f4310af88fff",
+    "statut": "traduite",
+    "enonce": "In 1991, Pierre-Gilles de Gennes received the Nobel Prize in Physics for extending the study of ordering phenomena to which kinds of complex matter?",
+    "reponse": "Liquid crystals and polymers",
+    "choix": [
+      "Liquid crystals and polymers",
+      "High-temperature superconductors",
+      "Semiconductors and transistors",
+      "Plasmas and nuclear fusion"
+    ],
+    "notesParChoix": {
+      "High-temperature superconductors": "A distinct field of study, honored by other Nobel Prizes (Bednorz and Müller, 1987).",
+      "Semiconductors and transistors": "A field honored notably by the 1956 Nobel (Bardeen, Brattain, Shockley), not de Gennes's.",
+      "Plasmas and nuclear fusion": "A distinct field of research, with no connection to de Gennes's prize-winning work."
+    },
+    "explication": "His work explained the transitions of liquid crystals, destined for a bright future in display screens, and then the dynamics of polymer chains: the physics of “soft matter” was born with him.\n\nSource: https://fr.wikipedia.org/wiki/Pierre-Gilles_de_Gennes",
+    "astuce": null
+  },
+  {
+    "id": "0cab1073-a072-40ad-b9ee-a138d30966f1",
+    "statut": "traduite",
+    "enonce": "In 1992, Georges Charpak received the Nobel Prize in Physics for inventing which particle detector, which revolutionized experimental physics?",
+    "reponse": "The multiwire proportional chamber",
+    "choix": [
+      "The multiwire proportional chamber",
+      "The bubble chamber",
+      "The Geiger–Müller counter",
+      "The electromagnetic calorimeter"
+    ],
+    "notesParChoix": {
+      "The bubble chamber": "An earlier technology invented by Donald Glaser in 1952, which Charpak's invention came to surpass.",
+      "The Geiger–Müller counter": "An older radioactivity detector (1920s), with a thin wire in a gas: Charpak's chamber multiplies the wires, but this counter is not his invention.",
+      "The electromagnetic calorimeter": "Another type of particle physics instrument, but not Charpak's prize-winning invention."
+    },
+    "explication": "Developed at CERN in 1968, this invention locates particles in a gas and feeds their tracks directly to a computer: data processing a thousand times faster than with the photographs from the bubble chambers used until then, which transformed particle detection in high-energy physics.\n\nSource: https://fr.wikipedia.org/wiki/Georges_Charpak",
+    "astuce": "Charpak stretched hundreds of wires through a gas: each wire is a counter, hence MULTIWIRE."
+  },
+  {
+    "id": "440ea332-e2c0-4905-b258-91a42f52c5d5",
+    "statut": "traduite",
+    "enonce": "In 1995, Michel Mayor and Didier Queloz discovered 51 Pegasi b, an exoplanet orbiting a Sun-like star. In what year did they receive the Nobel Prize in Physics for this discovery?",
+    "reponse": "2019",
+    "choix": [
+      "2019",
+      "1995",
+      "2006",
+      "2011"
+    ],
+    "notesParChoix": {
+      "1995": "The year of the discovery itself, but not the year the Nobel Prize was awarded.",
+      "2006": "The year Pluto was reclassified, with no connection to this Nobel Prize.",
+      "2011": "The year of the Nobel awarded for the discovery of the accelerating expansion of the Universe (Perlmutter, Schmidt and Riess), a distinct subject."
+    },
+    "explication": "Although discovered in 1995 from the Haute-Provence Observatory, this first exoplanet around a Sun-like star earned Mayor and Queloz the Nobel only in 2019, twenty-four years later.\n\nSource: https://fr.wikipedia.org/wiki/51_Pegasi_b",
+    "astuce": "51 Pegasi b, discovered in 1995, Nobel in 2019: the 19 moves from the front to the back."
+  },
+  {
+    "id": "9d2833c4-9cda-456b-b320-0dc1df4dd4e6",
+    "statut": "traduite",
+    "enonce": "In 1995, in which laboratory were the very first atoms of antihydrogen in history produced?",
+    "reponse": "CERN",
+    "choix": [
+      "CERN",
+      "Fermilab",
+      "DESY",
+      "Brookhaven National Laboratory"
+    ],
+    "notesParChoix": {
+      "Fermilab": "The American laboratory also produced antihydrogen, but after CERN: its E862 experiment announced it in 1997.",
+      "DESY": "A major German particle physics laboratory, in Hamburg, with no part in this first.",
+      "Brookhaven National Laboratory": "An American laboratory on Long Island, known for its heavy-ion collider, RHIC; antihydrogen was not born there."
+    },
+    "explication": "Nine atoms were obtained in September 1995 at LEAR, CERN's Low Energy Antiproton Ring, by sending antiprotons through a jet of xenon; each lived only about forty billionths of a second before annihilating.\n\nSource: https://home.cern/fr/first-atoms-antimatter-produced-cern/",
+    "astuce": "In “Angels & Demons,” Dan Brown has antimatter made — and then stolen — at CERN."
+  },
+  {
+    "id": "42cf224b-20a4-4213-9b8d-01521506ed2f",
+    "statut": "traduite",
+    "enonce": "In 2011, Saul Perlmutter, Brian Schmidt and Adam Riess received the Nobel Prize in Physics for discovering, in 1998, which unexpected cosmological phenomenon?",
+    "reponse": "The accelerating expansion of the Universe",
+    "choix": [
+      "The accelerating expansion of the Universe",
+      "The existence of the cosmic microwave background",
+      "Dark matter surrounding galaxies",
+      "The first gravitational waves"
+    ],
+    "notesParChoix": {
+      "The existence of the cosmic microwave background": "Discovered by Penzias and Wilson in 1965, a much earlier phenomenon.",
+      "Dark matter surrounding galaxies": "Theorized by Zwicky (1933) and then confirmed by Rubin (1970s), before this 1998 discovery.",
+      "The first gravitational waves": "Detected only in 2015 by LIGO, seventeen years later."
+    },
+    "explication": "By observing distant type Ia supernovae, these teams discovered in 1998 that the expansion of the Universe is speeding up, contrary to the assumption that gravity was slowing it down. This acceleration is attributed to a dark energy whose nature remains unknown.\n\nSource: https://fr.wikipedia.org/wiki/Accélération_de_l'expansion_de_l'Univers",
+    "astuce": null
+  },
+  {
+    "id": "1e750194-4529-4f5f-8e6f-e474c817738e",
+    "statut": "traduite",
+    "enonce": "In 2012, Serge Haroche shared the Nobel Prize in Physics with David Wineland for experimental methods enabling what?",
+    "reponse": "Measuring and manipulating individual quantum systems",
+    "choix": [
+      "Measuring and manipulating individual quantum systems",
+      "The first direct detection of gravitational waves",
+      "Building the first scanning tunneling microscope",
+      "The discovery of the Higgs boson"
+    ],
+    "notesParChoix": {
+      "The first direct detection of gravitational waves": "Achieved by LIGO in 2015, honored by a separate Nobel in 2017.",
+      "Building the first scanning tunneling microscope": "Achieved by Binnig and Rohrer in 1981, honored by the 1986 Nobel, not Haroche's.",
+      "The discovery of the Higgs boson": "Announced in 2012 by CERN, it confirmed the mechanism predicted by Englert and Higgs, honored in 2013 for that prediction; nothing to do with Haroche."
+    },
+    "explication": "Using Rydberg atoms coupled to superconducting cavities, Haroche managed to observe individual photons without destroying them, a key advance for quantum information.\n\nSource: https://fr.wikipedia.org/wiki/Serge_Haroche",
+    "astuce": "Haroche traps photons between two mirrors and counts them one by one, without destroying them."
+  },
+  {
+    "id": "52f64b2d-4878-4d17-b0c3-a17d8a3935b1",
+    "statut": "traduite",
+    "enonce": "In 2017, the Nobel Prize in Physics honored the direct detection of gravitational waves. Which three physicists received it?",
+    "reponse": "Rainer Weiss, Barry Barish and Kip Thorne",
+    "choix": [
+      "Rainer Weiss, Barry Barish and Kip Thorne",
+      "Arno Penzias, Robert Wilson and George Smoot",
+      "Saul Perlmutter, Brian Schmidt and Adam Riess",
+      "Andrea Ghez, Roger Penrose and Reinhard Genzel"
+    ],
+    "notesParChoix": {
+      "Arno Penzias, Robert Wilson and George Smoot": "A mixed trio: Penzias and Wilson received the 1978 Nobel for discovering the cosmic microwave background, and Smoot the 2006 one, with John Mather, for its blackbody form and its anisotropies.",
+      "Saul Perlmutter, Brian Schmidt and Adam Riess": "This trio received the 2011 Nobel for the accelerating expansion of the universe, not gravitational waves.",
+      "Andrea Ghez, Roger Penrose and Reinhard Genzel": "The 2020 laureates, for black holes: Penrose for showing that general relativity predicts their formation, Genzel and Ghez for the supermassive object at the center of our galaxy."
+    },
+    "explication": "LIGO detected gravitational waves on September 14, 2015; the 2017 Nobel Prize in Physics honored Weiss, Barish and Thorne for this detection. Kip Thorne was also the scientific adviser for the film “Interstellar.”\n\nSource: https://fr.wikipedia.org/wiki/Prix_Nobel_de_physique",
+    "astuce": null
+  },
+  {
+    "id": "fa137025-c5e1-41bf-af69-e6226c3b31c1",
+    "statut": "traduite",
+    "enonce": "In 2018, Gérard Mourou shared the Nobel Prize in Physics with Donna Strickland for inventing which laser technique?",
+    "reponse": "Chirped pulse amplification",
+    "choix": [
+      "Chirped pulse amplification",
+      "The ruby laser",
+      "The excimer laser",
+      "Optical fiber"
+    ],
+    "notesParChoix": {
+      "The ruby laser": "The first working laser, built by Theodore Maiman in 1960, long before Mourou's work.",
+      "The excimer laser": "The ultraviolet laser of eye surgery, developed by other teams, with no connection to Mourou's Nobel.",
+      "Optical fiber": "Not a laser technique: it was the subject of the 2009 Nobel awarded to Charles Kao."
+    },
+    "explication": "Developed in 1985 with Donna Strickland, then his doctoral student, CPA (chirped pulse amplification) stretches the laser pulse in time, amplifies it, then compresses it again: this yields ultrashort, very high-power pulses without destroying the amplifier. It is used even in eye surgery.\n\nSource: https://fr.wikipedia.org/wiki/Gérard_Mourou",
+    "astuce": null
+  },
+  {
+    "id": "3e8337d7-bdb1-4293-aaeb-33ca34416c12",
+    "statut": "traduite",
+    "enonce": "In April 1820, what major discovery did Hans Christian Ørsted make in front of his students, founding electromagnetism?",
+    "reponse": "An electric current deflects a nearby compass needle",
+    "choix": [
+      "An electric current deflects a nearby compass needle",
+      "Light travels at a finite speed",
+      "A moving magnet generates an electric current",
+      "Two charges interact as the inverse square of distance"
+    ],
+    "notesParChoix": {
+      "Light travels at a finite speed": "That discovery belongs to Ole Rømer as early as 1676, long before Ørsted.",
+      "A moving magnet generates an electric current": "That is Faraday's discovery of electromagnetic induction, in 1831.",
+      "Two charges interact as the inverse square of distance": "That is Coulomb's law, stated in 1785, before Ørsted's discovery."
+    },
+    "explication": "Ørsted published the experiment on July 21, 1820; by September, the news had reached the Academy of Sciences in Paris, where Ampère derived his own theory from it. An Italian scholar, Romagnosi, had noticed it as early as 1802, but it was Ørsted who made the phenomenon known.\n\nSource: https://fr.wikipedia.org/wiki/Hans_Christian_Ørsted",
+    "astuce": null
+  },
+  {
+    "id": "4028deab-136d-4af1-bccd-904e84c85c09",
+    "statut": "traduite",
+    "enonce": "In April 2019, an international collaboration linking radio telescopes around the world published the first direct image of what?",
+    "reponse": "A supermassive black hole, at the center of galaxy M87",
+    "choix": [
+      "A supermassive black hole, at the center of galaxy M87",
+      "An exoplanet orbiting another star",
+      "The cosmic microwave background",
+      "The surface of a neutron star"
+    ],
+    "notesParChoix": {
+      "An exoplanet orbiting another star": "The first direct images of exoplanets date from 2004; most are still detected indirectly.",
+      "The cosmic microwave background": "Mapped by satellites such as COBE, WMAP and Planck, not by the Event Horizon Telescope.",
+      "The surface of a neutron star": "A compact object distinct from black holes, not photographed by this collaboration."
+    },
+    "explication": "This image, obtained by the Event Horizon Telescope collaboration (named after a black hole's point of no return) by combining radio telescopes spread across the whole Earth, shows the shadow of the black hole M87* surrounded by its glowing accretion disk.\n\nSource: https://fr.wikipedia.org/wiki/Event_Horizon_Telescope",
+    "astuce": null
+  },
+  {
+    "id": "be149c47-b451-4e79-8827-213dae4aaad4",
+    "statut": "traduite",
+    "enonce": "In December 1938, two Berlin chemists observed nuclear fission experimentally. Who provided its first theoretical interpretation shortly afterward?",
+    "reponse": "Lise Meitner and Otto Frisch",
+    "choix": [
+      "Lise Meitner and Otto Frisch",
+      "Albert Einstein and Leo Szilard",
+      "Enrico Fermi and Niels Bohr",
+      "J. Robert Oppenheimer and Edward Teller"
+    ],
+    "notesParChoix": {
+      "Albert Einstein and Leo Szilard": "Warned President Roosevelt in 1939 of fission's military potential, but did not provide its initial theoretical interpretation.",
+      "Enrico Fermi and Niels Bohr": "Contributed to the nuclear physics of the time, but it was Meitner and Frisch who explained the 1938 fission.",
+      "J. Robert Oppenheimer and Edward Teller": "Associated with the Manhattan Project a few years later, not with the theoretical interpretation of fission."
+    },
+    "explication": "A refugee in Sweden after fleeing Nazi Germany, Meitner realized with her nephew Frisch that the uranium nucleus had split in two, releasing considerable energy — although she was not credited in the publication by her former Berlin colleagues.\n\nSource: https://fr.wikipedia.org/wiki/Fission_nucléaire",
+    "astuce": null
+  },
+  {
+    "id": "7e511a9c-ff2d-4f57-8264-2f90c571a475",
+    "statut": "traduite",
+    "enonce": "In December 1947, which three Bell Labs physicists invented the first transistor, earning them the Nobel Prize in Physics in 1956?",
+    "reponse": "John Bardeen, William Shockley and Walter Brattain",
+    "choix": [
+      "John Bardeen, William Shockley and Walter Brattain",
+      "Jack Kilby, Robert Noyce and Gordon Moore",
+      "Charles Townes, Arthur Schawlow and Theodore Maiman",
+      "Claude Shannon, Harry Nyquist and Hendrik Bode"
+    ],
+    "notesParChoix": {
+      "Jack Kilby, Robert Noyce and Gordon Moore": "Pioneers of the integrated circuit and the semiconductor industry, but not the inventors of the first transistor.",
+      "Charles Townes, Arthur Schawlow and Theodore Maiman": "Pioneers of the laser and the maser, a field distinct from semiconductor electronics.",
+      "Claude Shannon, Harry Nyquist and Hendrik Bode": "Also Bell Labs researchers, but known for information theory (Shannon), thermal noise (Nyquist) and Bode plots, not for the transistor."
+    },
+    "explication": "Bardeen and Brattain got this first transistor working — a germanium crystal and two gold contacts — under the direction of Shockley, who soon after designed the junction transistor. The transistor would gradually replace vacuum tubes.\n\nSource: https://fr.wikipedia.org/wiki/Transistor_bipolaire",
+    "astuce": null
+  },
+  {
+    "id": "f7cd3dd2-9639-4d5c-8117-d088e72581f6",
+    "statut": "traduite",
+    "enonce": "In physics, what is the name of the smallest indivisible amount of a quantity, such as energy?",
+    "reponse": "A quantum",
+    "choix": [
+      "A quantum",
+      "A photon",
+      "A boson",
+      "A fermion"
+    ],
+    "notesParChoix": null,
+    "explication": "Its plural is “quanta”: a quantized quantity does not vary continuously but in jumps, without being able to go below this minimum.\n\nSource: https://fr.wikipedia.org/wiki/Quantum",
+    "astuce": "QUANTUM, Latin for “how much” — as in QUANTity: the smallest packet that can be counted."
+  },
+  {
+    "id": "9b6b9130-2e62-4272-8860-4d281f7108b2",
+    "statut": "traduite",
+    "enonce": "In what year did Erwin Schrödinger formulate the equation describing how the wave function of a quantum system evolves?",
+    "reponse": "1926",
+    "choix": [
+      "1926",
+      "1913",
+      "1900",
+      "1935"
+    ],
+    "notesParChoix": {
+      "1900": "The year of Planck's quantum hypothesis, at the origin of quantum physics but well before Schrödinger.",
+      "1913": "The year of Bohr's atomic model, earlier than the Schrödinger equation.",
+      "1935": "The year Schrödinger published his famous cat thought experiment, not his equation."
+    },
+    "explication": "Schrödinger published his fundamental equation of wave mechanics in 1926, a year after Heisenberg's work on matrix mechanics.\n\nSource: https://fr.wikipedia.org/wiki/Équation_de_Schrödinger",
+    "astuce": null
+  },
+  {
+    "id": "cacfb9f2-df46-4cdf-a9da-c11c085c7ca3",
+    "statut": "traduite",
+    "enonce": "In what year did Evangelista Torricelli demonstrate atmospheric pressure by inventing the mercury barometer?",
+    "reponse": "1644",
+    "choix": [
+      "1644",
+      "1600",
+      "1687",
+      "1543"
+    ],
+    "notesParChoix": {
+      "1543": "The year Copernicus published his work on heliocentrism, long before Torricelli.",
+      "1600": "Too early a year; Torricelli was not born until 1608.",
+      "1687": "The year Newton's Principia was published, with no connection to Torricelli."
+    },
+    "explication": "Torricelli described his mercury tube in two letters to Michelangelo Ricci, in June 1644 (1643 is also given); a unit of pressure, the torr, bears his name.\n\nSource: https://fr.wikipedia.org/wiki/Evangelista_Torricelli",
+    "astuce": null
+  },
+  {
+    "id": "eee08629-80fe-4670-afd3-24e81a410de3",
+    "statut": "traduite",
+    "enonce": "In what year did James Chadwick discover the neutron?",
+    "reponse": "1932",
+    "choix": [
+      "1932",
+      "1897",
+      "1911",
+      "1938"
+    ],
+    "notesParChoix": {
+      "1897": "Thirty-five years too early for the neutron.",
+      "1911": "Too early: the neutron was only identified two decades later.",
+      "1938": "Too late: Chadwick had already received the Nobel Prize for this discovery in 1935."
+    },
+    "explication": "He showed that the radiation he was studying was made of particles with no electric charge and a mass close to that of the proton. This discovery earned him the Nobel Prize in Physics in 1935.\n\nSource: https://fr.wikipedia.org/wiki/James_Chadwick",
+    "astuce": null
+  },
+  {
+    "id": "6eaf5796-2f5d-42eb-a073-a1a4147fb5fc",
+    "statut": "traduite",
+    "enonce": "In what year did Sadi Carnot publish “Reflections on the Motive Power of Fire,” founding thermodynamics and describing the cycle that bears his name?",
+    "reponse": "1824",
+    "choix": [
+      "1824",
+      "1850",
+      "1799",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1789": "The year of the French Revolution, with no connection to this publication.",
+      "1799": "Too early a year; Carnot was not born until 1796.",
+      "1850": "The year Clausius formulated the second law of thermodynamics, not the year of Carnot's publication."
+    },
+    "explication": "Sadi Carnot published this foundational work in 1824, at the age of 27; in it he described the ideal theoretical cycle operating between two heat reservoirs.\n\nSource: https://fr.wikipedia.org/wiki/Sadi_Carnot_(physicien)",
+    "astuce": null
+  },
+  {
+    "id": "cd2d3618-f39c-4330-b71b-1f9d5ab4c10d",
+    "statut": "traduite",
+    "enonce": "In what year did Voyager 1 become the first human-made object to reach interstellar space?",
+    "reponse": "2012",
+    "choix": [
+      "2012",
+      "1990",
+      "1977",
+      "2018"
+    ],
+    "notesParChoix": {
+      "1977": "The year of its launch, 35 years before it reached interstellar space.",
+      "1990": "Too early: the probe would take more than twenty more years to leave the heliosphere.",
+      "2018": "The year Voyager 2, its twin, crossed the heliopause in turn, in November."
+    },
+    "explication": "In late August 2012, Voyager 1's instruments detected a drop in the number of energetic particles marking its exit from the heliosphere — NASA officially confirmed the crossing in September 2013.\n\nSource: https://fr.wikipedia.org/wiki/Voyager_1",
+    "astuce": "2012, year of the Maya “end of the world”: Voyager 1 was simply leaving the Sun's bubble."
+  }
+]

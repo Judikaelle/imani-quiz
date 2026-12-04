@@ -1,0 +1,909 @@
+[
+  {
+    "id": "3547d868-9ec0-4cd8-9f49-b9b7009e2b5a",
+    "statut": "traduite",
+    "enonce": "What do the Catalan numbers (1, 1, 2, 5, 14, 42...) count in combinatorics, for example for a convex polygon with n+2 sides?",
+    "reponse": "Ways to triangulate it with non-crossing diagonals",
+    "choix": [
+      "Ways to triangulate it with non-crossing diagonals",
+      "Ways to color it with four different colors",
+      "The total number of diagonals it has",
+      "Equilateral triangles that can be inscribed in it"
+    ],
+    "notesParChoix": {
+      "Ways to color it with four different colors": "Falls under the four color theorem, a different subject.",
+      "The total number of diagonals it has": "Computed simply with a direct formula, unrelated to the Catalan numbers.",
+      "Equilateral triangles that can be inscribed in it": "Not a standard combinatorial notion counted by these numbers."
+    },
+    "explication": "These same numbers also count, among other things, the ways to parenthesize a non-associative expression or the number of binary trees with n nodes — many distinct combinatorial objects turn out to be in bijection with them.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Catalan",
+    "astuce": "The PENTAgon can be cut into triangles in FIVE ways: that's the 5 in the Catalan sequence."
+  },
+  {
+    "id": "62289ec8-6b1c-4740-8f11-3441f06b3785",
+    "statut": "traduite",
+    "enonce": "What is the name of the sequence of numbers in which each term is the sum of the two before it (0, 1, 1, 2, 3, 5, 8...)?",
+    "reponse": "The Fibonacci sequence",
+    "choix": [
+      "The Fibonacci sequence",
+      "An arithmetic sequence",
+      "A geometric sequence",
+      "The Collatz sequence"
+    ],
+    "notesParChoix": {
+      "An arithmetic sequence": "The same number is always added (2, 5, 8, 11…), not the sum of the two previous terms.",
+      "A geometric sequence": "The terms are always multiplied by the same number (1, 2, 4, 8…).",
+      "The Collatz sequence": "If a term is even, it is divided by 2; otherwise it is tripled and 1 is added: no sum of the two previous terms."
+    },
+    "explication": "This sequence, popularized by the Italian mathematician Fibonacci in the 13th century, turns up surprisingly often in nature — in the arrangement of sunflower seeds or pine cone scales, for example.\n\nSource: https://fr.wikipedia.org/wiki/Suite_de_Fibonacci",
+    "astuce": "Fibonacci = “filius Bonacci,” SON of Bonaccio: each term is the child of the two before."
+  },
+  {
+    "id": "6b0325ef-c04d-4402-9910-a326ac4758e9",
+    "statut": "traduite",
+    "enonce": "What is the smallest prime number?",
+    "reponse": "2",
+    "choix": [
+      "2",
+      "1",
+      "0",
+      "3"
+    ],
+    "notesParChoix": {
+      "0": "0 is divisible by every positive integer: it is not prime.",
+      "1": "1 has only one divisor, itself: so it is not prime.",
+      "3": "3 is indeed prime, but 2 comes before it: 3 is only the smallest odd prime."
+    },
+    "explication": "1 is not prime: it has only one divisor, whereas a prime number has exactly two. Some mathematicians nonetheless counted it among the primes, from the late 17th to the early 20th century. 2 is also the only even prime number.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_premier",
+    "astuce": null
+  },
+  {
+    "id": "4ec17ca6-b8f8-4f2e-9599-97f0d8098f35",
+    "statut": "traduite",
+    "enonce": "What is 7 multiplied by 8?",
+    "reponse": "56",
+    "choix": [
+      "56",
+      "54",
+      "63",
+      "48"
+    ],
+    "notesParChoix": {
+      "48": "That's 6 × 8, the neighboring cell in the 8 times table.",
+      "54": "That's 6 × 9 (or 9 × 6).",
+      "63": "That's 7 × 9, the neighboring cell in the 7 times table."
+    },
+    "explication": "7 × 8 = 56: it's the cell where row 7 meets column 8 in the multiplication table. The traps are its neighbors: 48 = 6 × 8, 63 = 7 × 9 and 54 = 6 × 9.\n\nSource: https://fr.wikipedia.org/wiki/Table_de_multiplication",
+    "astuce": "5, 6, 7, 8: write 56 = 7 × 8, and the four digits follow in order."
+  },
+  {
+    "id": "44371760-ea31-4ced-93b2-a084dab8d216",
+    "statut": "traduite",
+    "enonce": "What is the square root of 144?",
+    "reponse": "12",
+    "choix": [
+      "12",
+      "14",
+      "10",
+      "16"
+    ],
+    "notesParChoix": {
+      "10": "10 × 10 = 100: too small.",
+      "14": "A visual trap: 144 starts with 14, but 14 × 14 = 196.",
+      "16": "16 × 16 = 256: 16 is the square root of 256, not of 144."
+    },
+    "explication": "12 squared (12 × 12) gives 144 — the perfect squares from 1 to 15 are classic benchmarks in basic arithmetic.\n\nSource: https://fr.wikipedia.org/wiki/Racine_carr%C3%A9e",
+    "astuce": "A GROSS is twelve dozen: 12 × 12 = 144. So the square root of 144 is 12."
+  },
+  {
+    "id": "09d7bd42-ba9b-4911-bea3-06c52dea5581",
+    "statut": "traduite",
+    "enonce": "What is the only even prime number?",
+    "reponse": "2",
+    "choix": [
+      "2",
+      "1",
+      "0",
+      "4"
+    ],
+    "notesParChoix": null,
+    "explication": "By definition, every other even number is divisible by 2, which automatically rules it out of the list of prime numbers (which have only two divisors: 1 and themselves).\n\nSource: https://fr.wikipedia.org/wiki/Nombre_premier",
+    "astuce": "2 is the “oddest” prime of all: it's the only even one."
+  },
+  {
+    "id": "2aaf1205-9f5d-461b-9fb7-53a0bc4b525f",
+    "statut": "traduite",
+    "enonce": "What is the only Platonic solid whose faces are regular pentagons?",
+    "reponse": "The dodecahedron",
+    "choix": [
+      "The dodecahedron",
+      "The tetrahedron",
+      "The octahedron",
+      "The icosahedron"
+    ],
+    "notesParChoix": null,
+    "explication": "It has 12 pentagonal faces — dodeca means “twelve” in Greek —, 20 vertices and 30 edges. The tetrahedron, octahedron and icosahedron, by contrast, have only triangular faces. In the Timaeus, Plato associates the other four solids with the elements and says of the dodecahedron that the god used it for the whole universe.\n\nSource: https://fr.wikipedia.org/wiki/Solide_de_Platon",
+    "astuce": null
+  },
+  {
+    "id": "6bc9cede-7d92-4a52-bdd5-6655a923eb51",
+    "statut": "a-adapter",
+    "raison": "Émission de télévision française, inconnue hors de France, comme les trois leurres ; son pendant britannique, Countdown, pourrait servir de base à une autre question.",
+    "enonce": "Which French TV game show featured a mental arithmetic round, “Le compte est bon,” in which contestants had to reach a target number using six randomly drawn numbers?",
+    "reponse": "Des chiffres et des lettres",
+    "choix": [
+      "Des chiffres et des lettres",
+      "Questions pour un champion",
+      "Slam",
+      "Money Drop"
+    ],
+    "notesParChoix": {
+      "Questions pour un champion": "A general-knowledge quiz show on France 3, launched in 1988: questions, no arithmetic.",
+      "Slam": "A France 3 game show in which contestants fill in an arrow-word grid.",
+      "Money Drop": "A TF1 quiz show (2011-2017), hosted by Laurence Boccolini."
+    },
+    "explication": "The show began on September 19, 1965, under the title “Le Mot le plus long,” limited to letters; it was on January 4, 1972, when it became “Des chiffres et des lettres,” that it added the arithmetic round. France Télévisions canceled it in 2024, after more than half a century on the air.\n\nSource: https://fr.wikipedia.org/wiki/Des_chiffres_et_des_lettres",
+    "astuce": null
+  },
+  {
+    "id": "6f32bc52-bd8d-4363-828e-c00f7530c294",
+    "statut": "traduite",
+    "enonce": "Which Austrian logician and mathematician proved, with his 1931 incompleteness theorems, that no sufficiently powerful consistent formal system can prove its own consistency?",
+    "reponse": "Kurt Gödel",
+    "choix": [
+      "Kurt Gödel",
+      "Ludwig Wittgenstein",
+      "Rudolf Carnap",
+      "Alfred Tarski"
+    ],
+    "notesParChoix": {
+      "Ludwig Wittgenstein": "Austrian philosopher, author of the “Tractatus Logico-Philosophicus” (1921), on the limits of language, not of the incompleteness theorems.",
+      "Rudolf Carnap": "German philosopher, a leading figure of logical positivism and of the Vienna Circle, whose meetings Gödel attended.",
+      "Alfred Tarski": "Polish logician, founder of model theory, and one of the few to grasp Gödel's result right away."
+    },
+    "explication": "Gödel published them at 25, while still working at the University of Vienna: they dashed the hopes of Hilbert's program, which aimed to find axioms capable of proving every arithmetical truth.\n\nSource: https://fr.wikipedia.org/wiki/Kurt_G%C3%B6del",
+    "astuce": null
+  },
+  {
+    "id": "6478a4ce-dc70-4ce2-ab37-c4a7360d0dd9",
+    "statut": "traduite",
+    "enonce": "Which mathematician proved in 1770 that every natural number can be written as the sum of four integer squares?",
+    "reponse": "Joseph-Louis Lagrange",
+    "choix": [
+      "Joseph-Louis Lagrange",
+      "Leonhard Euler",
+      "Pierre de Fermat",
+      "Claude-Gaspard Bachet de Méziriac"
+    ],
+    "notesParChoix": {
+      "Leonhard Euler": "He published a proof in 1751 that he admitted was incomplete, and only proved the theorem in 1772, two years after Lagrange.",
+      "Pierre de Fermat": "He claimed to have a proof, but never published it.",
+      "Claude-Gaspard Bachet de Méziriac": "He stated the conjecture in 1621, in the notes to his Latin translation of Diophantus, without proving it."
+    },
+    "explication": "This is Lagrange's four-square theorem: for example, 7 = 2² + 1² + 1² + 1². Bachet had conjectured it as early as 1621; Euler offered another proof in 1772.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_des_quatre_carrés_de_Lagrange",
+    "astuce": "LagRANGE arRANGEs every whole number into four squares."
+  },
+  {
+    "id": "b16a0829-e99c-4ae4-a707-85135bc56818",
+    "statut": "traduite",
+    "enonce": "Which mathematician proved, in 1873, that the number e (the base of natural logarithms) is transcendental, meaning it is not a solution of any polynomial equation with rational coefficients?",
+    "reponse": "Charles Hermite",
+    "choix": [
+      "Charles Hermite",
+      "Ferdinand von Lindemann",
+      "Joseph Liouville",
+      "Georg Cantor"
+    ],
+    "notesParChoix": {
+      "Ferdinand von Lindemann": "Proved the transcendence of π in 1882, building on Hermite's methods.",
+      "Joseph Liouville": "Proved the existence of transcendental numbers as early as 1844, but not the transcendence of e.",
+      "Georg Cantor": "Showed that transcendental numbers are “more numerous” than algebraic numbers, without targeting e in particular."
+    },
+    "explication": "This proof paved the way, nine years later, for Lindemann's proof of the transcendence of π, which relies on similar methods.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Hermite",
+    "astuce": "e is smaller than π, and H comes before L: Hermite for e (1873), Lindemann for π (1882)."
+  },
+  {
+    "id": "3ac79a05-7ec2-4349-b0e6-cd652563384d",
+    "statut": "traduite",
+    "enonce": "Which mathematician was the first to publish the method of least squares, in 1805?",
+    "reponse": "Adrien-Marie Legendre",
+    "choix": [
+      "Adrien-Marie Legendre",
+      "Carl Friedrich Gauss",
+      "Pierre-Simon Laplace",
+      "Joseph Fourier"
+    ],
+    "notesParChoix": {
+      "Carl Friedrich Gauss": "Only published his version in 1809, four years after Legendre, despite claiming to have conceived it earlier.",
+      "Pierre-Simon Laplace": "A contemporary of Legendre and Gauss, but with no central role in this particular priority dispute.",
+      "Joseph Fourier": "A contemporary mathematician, known for Fourier analysis, with no connection to this method."
+    },
+    "explication": "Adrien-Marie Legendre published the method of least squares in 1805. Gauss claimed to have devised it as early as 1795 and used it in 1801 to predict the orbit of the asteroid Ceres, but did not publish the theory until 1809, four years after Legendre — hence a priority dispute that remains famous.\n\nSource: https://fr.wikipedia.org/wiki/Méthode_des_moindres_carrés",
+    "astuce": "Publish first and become a LEGEND: LEGENDre, 1805."
+  },
+  {
+    "id": "2d2da0db-5e89-4d5f-a57e-9ac05061be40",
+    "statut": "traduite",
+    "enonce": "Which 19th-century German mathematician developed set theory and proved that there are different “sizes” of infinity?",
+    "reponse": "Georg Cantor",
+    "choix": [
+      "Georg Cantor",
+      "David Hilbert",
+      "Richard Dedekind",
+      "Bernhard Riemann"
+    ],
+    "notesParChoix": null,
+    "explication": "Born in Saint Petersburg but settled in Germany from childhood, Cantor saw his work, controversial at the time, rejected by some of his contemporaries such as Kronecker; yet today it counts among the foundations of modern mathematics. Hilbert came to his defense: “No one shall expel us from the Paradise that Cantor has created.”\n\nSource: https://fr.wikipedia.org/wiki/Georg_Cantor",
+    "astuce": null
+  },
+  {
+    "id": "0e44cb0e-5161-4530-8f52-c1719717ae5a",
+    "statut": "traduite",
+    "enonce": "Which 19th-century German mathematician, nicknamed the “Prince of Mathematicians,” contributed to fields as varied as algebra, number theory and magnetism?",
+    "reponse": "Carl Friedrich Gauss",
+    "choix": [
+      "Carl Friedrich Gauss",
+      "Leonhard Euler",
+      "Bernhard Riemann",
+      "David Hilbert"
+    ],
+    "notesParChoix": null,
+    "explication": "A child prodigy, Gauss is said, according to a famous anecdote, to have mentally added up the numbers from 1 to 100 in a few seconds in elementary school, noticing that they could be grouped into pairs each worth 101. After his death, the King of Hanover had medals struck in his honor bearing “Mathematicorum Principi,” “to the prince of mathematicians.”\n\nSource: https://fr.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+    "astuce": "The gauss, a unit of magnetism, bears his name: the “Prince of Mathematicians” is Gauss."
+  },
+  {
+    "id": "64018e08-b5cc-4dc2-9f5a-54b17fd61a42",
+    "statut": "traduite",
+    "enonce": "Which 19th-century English mathematician, a forerunner of computing, designed the plans for a programmable mechanical calculating machine, the Analytical Engine?",
+    "reponse": "Charles Babbage",
+    "choix": [
+      "Charles Babbage",
+      "Alan Turing",
+      "George Boole",
+      "Augustus De Morgan"
+    ],
+    "notesParChoix": {
+      "Alan Turing": "A 20th-century British mathematician (1912-1954), whose work laid the scientific foundations of computer science.",
+      "George Boole": "A 19th-century British mathematician, creator of the algebraic logic that bears his name: Boolean algebra.",
+      "Augustus De Morgan": "A 19th-century British mathematician and logician (De Morgan's laws), Ada Lovelace's mathematics tutor."
+    },
+    "explication": "His collaborator Ada Lovelace, who wrote for this machine — never completed — what is often considered the first computer program in history, is now recognized as a pioneer of programming.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Babbage",
+    "astuce": null
+  },
+  {
+    "id": "62b6bd64-2df1-45d3-b2f6-e9bae9d1825c",
+    "statut": "traduite",
+    "enonce": "Which 20th-century British mathematician published “A Mathematician's Apology” in 1940, a defense of the beauty of pure mathematics studied for its own sake?",
+    "reponse": "G. H. Hardy",
+    "choix": [
+      "G. H. Hardy",
+      "Bertrand Russell",
+      "John Edensor Littlewood",
+      "Alan Turing"
+    ],
+    "notesParChoix": {
+      "Bertrand Russell": "A contemporary British philosopher and logician, author of other works, not of this essay.",
+      "John Edensor Littlewood": "Hardy's longtime collaborator, for a time tasked with teaching Ramanujan rigor before being called up for the war; but the 1940 essay is not his.",
+      "Alan Turing": "A British mathematician of a later generation, with no connection to this 1940 essay."
+    },
+    "explication": "In it, Hardy contrasts “pure” mathematics, which he considers aesthetically superior, with applied mathematics; he regarded his discovery of Ramanujan as his greatest contribution to mathematics.\n\nSource: https://fr.wikipedia.org/wiki/Godfrey_Harold_Hardy",
+    "astuce": null
+  },
+  {
+    "id": "cf6988ff-0943-4fbe-9ad4-a542fe225f74",
+    "statut": "traduite",
+    "enonce": "Which 17th-century mathematician introduced the symbol ∞ to represent infinity?",
+    "reponse": "John Wallis",
+    "choix": [
+      "John Wallis",
+      "Isaac Newton",
+      "John Napier",
+      "Brook Taylor"
+    ],
+    "notesParChoix": null,
+    "explication": "He is said to have chosen this shape, like a “8” lying on its side, possibly inspired by a Roman numeral used to represent very large numbers.\n\nSource: https://fr.wikipedia.org/wiki/John_Wallis",
+    "astuce": "WALLIS also wrote the Arithmetica Infinitorum: infinity right down to his book titles."
+  },
+  {
+    "id": "3df188ac-4660-43e9-980d-de39d018b470",
+    "statut": "traduite",
+    "enonce": "Which early 17th-century mathematician invented logarithms, greatly simplifying the astronomical and navigational calculations of his time?",
+    "reponse": "John Napier",
+    "choix": [
+      "John Napier",
+      "James Gregory",
+      "Colin Maclaurin",
+      "John Wallis"
+    ],
+    "notesParChoix": {
+      "James Gregory": "Scottish mathematician and astronomer (1638-1675), born after logarithms were published; the Gregorian telescope is his.",
+      "Colin Maclaurin": "An 18th-century Scottish mathematician (1698-1746), known for the series that bears his name.",
+      "John Wallis": "English mathematician (1616-1703), born two years after logarithms were published; the symbol ∞ is his."
+    },
+    "explication": "Before calculators were invented, the tables of logarithms this Scottish mathematician published in 1614 made it possible to turn complex multiplications into simple additions.\n\nSource: https://fr.wikipedia.org/wiki/John_Napier",
+    "astuce": "Natural logarithms are also called NAPIERian logarithms: they carry John Napier's name."
+  },
+  {
+    "id": "eed0c68b-0371-4814-b0eb-3fa0b893aa5c",
+    "statut": "traduite",
+    "enonce": "Which British mathematician and logician founded, in his 1854 work “The Laws of Thought,” the binary algebra that now bears his name and underlies digital electronics?",
+    "reponse": "George Boole",
+    "choix": [
+      "George Boole",
+      "Augustus De Morgan",
+      "Charles Babbage",
+      "Alan Turing"
+    ],
+    "notesParChoix": {
+      "Augustus De Morgan": "A contemporary and correspondent of Boole, known for De Morgan's laws, but not the author of this algebra.",
+      "Charles Babbage": "A British mathematician contemporary with Boole, but this algebra is not his.",
+      "Alan Turing": "Born in 1912, long after the 1854 work appeared."
+    },
+    "explication": "Boolean algebra, which handles true/false values with operators such as AND, OR and NOT, would not find its electronic applications until nearly a century later, with the work of Claude Shannon.\n\nSource: https://fr.wikipedia.org/wiki/George_Boole",
+    "astuce": "Programmers' BOOLean, true or false, owes its name to George BOOLE."
+  },
+  {
+    "id": "a4407ef8-09df-4f29-8223-dcbaa9c76f3e",
+    "statut": "traduite",
+    "enonce": "Which mathematician and physicist laid the foundations of modern game theory (the minimax theorem, 1928) while also describing the logical architecture still used in most of today's computers?",
+    "reponse": "John von Neumann",
+    "choix": [
+      "John von Neumann",
+      "Alan Turing",
+      "Claude Shannon",
+      "Norbert Wiener"
+    ],
+    "notesParChoix": {
+      "Alan Turing": "Formalized computability (the Turing machine), which von Neumann drew on, but did not found game theory.",
+      "Claude Shannon": "Father of information theory, a neighboring but different field.",
+      "Norbert Wiener": "Founder of cybernetics, a related discipline but distinct from these two specific contributions."
+    },
+    "explication": "Born in Budapest in 1903 and naturalized American in 1937, von Neumann also co-wrote with Oskar Morgenstern the founding book “Theory of Games and Economic Behavior” (1944). The architecture that bears his name unifies instruction and data memory.\n\nSource: https://fr.wikipedia.org/wiki/John_von_Neumann",
+    "astuce": null
+  },
+  {
+    "id": "c895d59a-5920-4ab9-9a85-b90acd29b240",
+    "statut": "traduite",
+    "enonce": "Which French Renaissance mathematician introduced, in his work In artem analyticem isagoge (1591), the systematic use of letters to represent both the unknowns and the parameters of an equation?",
+    "reponse": "François Viète",
+    "choix": [
+      "François Viète",
+      "René Descartes",
+      "Nicolas Chuquet",
+      "Blaise Pascal"
+    ],
+    "notesParChoix": {
+      "René Descartes": "Refined and simplified Viète's notation in the following century, but did not originate it.",
+      "Nicolas Chuquet": "A 15th-century French mathematician, predating this systematic symbolic notation.",
+      "Blaise Pascal": "Born in 1623, twenty years after Viète's death: he cannot be the author of a work from 1591."
+    },
+    "explication": "This “logistica speciosa” marks the beginning of modern symbolic algebraic notation; Descartes would later simplify its conventions (x, y for unknowns, a, b for parameters).\n\nSource: https://fr.wikipedia.org/wiki/François_Viète",
+    "astuce": "For VIÈTE, unknowns are written as Vowels, parameters as consonants."
+  },
+  {
+    "id": "d2aa8eec-0770-4a5a-a9df-70c3d1b12bec",
+    "statut": "traduite",
+    "enonce": "Which 17th-century French mathematician stated the optical principle of “least time,” according to which light travels from one point to another along the fastest path?",
+    "reponse": "Pierre de Fermat",
+    "choix": [
+      "Pierre de Fermat",
+      "Blaise Pascal",
+      "René Descartes",
+      "Girard Desargues"
+    ],
+    "notesParChoix": {
+      "Blaise Pascal": "Also a 17th-century French mathematician, but this optical principle is not his.",
+      "René Descartes": "A contemporary of Fermat, who disputed his views on light: this principle is not his.",
+      "Girard Desargues": "A 17th-century geometer and architect from Lyon, unconnected to this optical principle."
+    },
+    "explication": "This “Fermat's principle” allowed him to derive the law of refraction of light, in a 1662 memoir, the “Synthèse pour les réfractions.”\n\nSource: https://fr.wikipedia.org/wiki/Pierre_de_Fermat",
+    "astuce": null
+  },
+  {
+    "id": "e22658de-6d21-4e42-8330-ab03d110cf6f",
+    "statut": "traduite",
+    "enonce": "Which French mathematician, author of the “Cours d'analyse” (1821), in which he rigorously defines the convergence of series, published nearly 800 works, making him one of the most prolific in the history of mathematics?",
+    "reponse": "Augustin-Louis Cauchy",
+    "choix": [
+      "Augustin-Louis Cauchy",
+      "Joseph-Louis Lagrange",
+      "Pierre-Simon Laplace",
+      "Siméon Denis Poisson"
+    ],
+    "notesParChoix": {
+      "Joseph-Louis Lagrange": "Died in 1813, he cannot be the author of this 1821 course.",
+      "Pierre-Simon Laplace": "A contemporary of Cauchy, but this 1821 course is not his.",
+      "Siméon Denis Poisson": "Also a contemporary of Cauchy, but not the author of this course."
+    },
+    "explication": "The Cauchy criterion, which characterizes the convergence of a sequence without knowing its limit in advance, bears his name; he also gave a rigorous definition of the integral.\n\nSource: https://fr.wikipedia.org/wiki/Augustin_Louis_Cauchy",
+    "astuce": "CAUCHY, born in 1789, the year of the Revolution, wrote 789 papers: his birth year minus the 1."
+  },
+  {
+    "id": "4db70688-5ead-4f1d-bc48-ec437aca0816",
+    "statut": "traduite",
+    "enonce": "Which French mathematician, killed in a duel at 20, laid the foundations of group theory while trying to solve equations of degree higher than 4?",
+    "reponse": "Évariste Galois",
+    "choix": [
+      "Évariste Galois",
+      "Augustin-Louis Cauchy",
+      "Joseph-Louis Lagrange",
+      "Siméon Denis Poisson"
+    ],
+    "notesParChoix": {
+      "Augustin-Louis Cauchy": "Referee at the Academy for the memoirs Galois submitted to him in 1829, which went unanswered; he died in 1857, aged 67.",
+      "Joseph-Louis Lagrange": "A forerunner, with his “Réflexions sur la résolution algébrique des équations” (1771), but died in 1813, when Galois was one year old.",
+      "Siméon Denis Poisson": "In 1831, with Lacroix, he delivered an unfavorable report on Galois's memoir, judged unclear; he died in 1840, aged 58."
+    },
+    "explication": "The night before his fatal duel, in May 1832, he summarized his discoveries in a letter to his friend Auguste Chevalier, which stands as his mathematical testament — his work, published by Liouville in 1846, would not be fully understood and recognized until decades after his death.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89variste_Galois",
+    "astuce": "We still speak of “GALOIS groups”: his name stuck to what he founded."
+  },
+  {
+    "id": "c9058de9-0268-49e9-9270-500756288fdc",
+    "statut": "traduite",
+    "enonce": "Which ancient Greek mathematician is considered the father of axiomatic geometry thanks to his work the Elements?",
+    "reponse": "Euclid",
+    "choix": [
+      "Euclid",
+      "Pythagoras",
+      "Archimedes",
+      "Thales"
+    ],
+    "notesParChoix": null,
+    "explication": "His work, composed around 300 BC, remained a standard textbook for more than two thousand years, building geometry from a small number of basic axioms.\n\nSource: https://fr.wikipedia.org/wiki/Euclide",
+    "astuce": "School geometry is called “Euclidean”: it comes straight out of EUCLID's Elements."
+  },
+  {
+    "id": "7da230a6-3096-4f36-a130-bf63523e4400",
+    "statut": "traduite",
+    "enonce": "Which ancient Greek mathematician, considered one of the greatest scientists of his time, calculated an approximate value of π and determined the formula for the volume of a sphere?",
+    "reponse": "Archimedes",
+    "choix": [
+      "Archimedes",
+      "Euclid",
+      "Pythagoras",
+      "Eratosthenes"
+    ],
+    "notesParChoix": {
+      "Euclid": "Author of the “Elements,” one of the oldest treatises of proof-based geometry, around 300 BC.",
+      "Pythagoras": "A 6th-century BC philosopher, whose name remains attached to the theorem of the right triangle.",
+      "Eratosthenes": "Head of the Library of Alexandria, famous for estimating the circumference of the Earth; he corresponded with Archimedes."
+    },
+    "explication": "According to an anecdote reported by Vitruvius, he is said to have run naked through the streets of Syracuse shouting “Eureka!” (“I have found it!”) after realizing, in his bath, how to check that the crown of the tyrant Hiero II was pure gold. The story is doubtful, and unrelated to the buoyancy principle that bears his name.\n\nSource: https://fr.wikipedia.org/wiki/Archim%C3%A8de",
+    "astuce": "On ARCHIMEDES' tomb, a sphere inside a cylinder: the volume of the sphere is his work."
+  },
+  {
+    "id": "cecbbacb-f7b7-4bd4-b493-b0d2651e8c32",
+    "statut": "traduite",
+    "enonce": "Which Greek mathematician is famous for his theorem relating the lengths of the three sides of a right triangle?",
+    "reponse": "Pythagoras",
+    "choix": [
+      "Pythagoras",
+      "Euclid",
+      "Archimedes",
+      "Thales"
+    ],
+    "notesParChoix": null,
+    "explication": "The theorem states that the square of the hypotenuse equals the sum of the squares of the other two sides — although it bears Pythagoras's name, the relationship was already known to the Babylonians more than a thousand years earlier.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Pythagore",
+    "astuce": null
+  },
+  {
+    "id": "5384dfe0-1f4c-4d8d-b506-3cfe28fe7513",
+    "statut": "traduite",
+    "enonce": "Which 7th-century Indian mathematician is credited with being the first to formalize zero as a number in its own right, with its own rules of calculation?",
+    "reponse": "Brahmagupta",
+    "choix": [
+      "Brahmagupta",
+      "Aryabhata",
+      "Bhāskara II",
+      "Madhava"
+    ],
+    "notesParChoix": {
+      "Aryabhata": "Indian astronomer and mathematician born in 476, author of the Āryabhaṭīya: he predates Brahmagupta by a good century.",
+      "Bhāskara II": "A 12th-century Indian mathematician (1114-1185): he extended Brahmagupta's work five centuries later, and called a number divided by zero infinite.",
+      "Madhava": "Madhava of Sangamagrama (1350-1425), founder of the Kerala school, known for his infinite series, including one for π: more than seven centuries after Brahmagupta."
+    },
+    "explication": "In his treatise of 628, he notably defines the rules of addition and subtraction involving zero and negative numbers.\n\nSource: https://fr.wikipedia.org/wiki/Brahmagupta",
+    "astuce": null
+  },
+  {
+    "id": "e85cb941-5189-4ac9-aff4-748932f22a46",
+    "statut": "traduite",
+    "enonce": "Which Italian mathematician formalized in 1889, through a system of axioms, a rigorous construction of the natural numbers based on the notion of successor?",
+    "reponse": "Giuseppe Peano",
+    "choix": [
+      "Giuseppe Peano",
+      "Richard Dedekind",
+      "Gottlob Frege",
+      "Georg Cantor"
+    ],
+    "notesParChoix": {
+      "Richard Dedekind": "Proposed a similar, earlier construction (1888), but the axioms bear Peano's name.",
+      "Gottlob Frege": "A German logician, not Italian: these axioms are not his.",
+      "Georg Cantor": "A German mathematician, not Italian: these axioms are not his."
+    },
+    "explication": "Published in “Arithmetices principia, nova methodo exposita,” these axioms are now presented as five statements, starting from 0 and a successor function.\n\nSource: https://fr.wikipedia.org/wiki/Axiomes_de_Peano",
+    "astuce": "PEANO sounds like PIANO: the integers roll out key after key, each the successor of the one before."
+  },
+  {
+    "id": "446392d5-ee13-4506-a3d1-0ca45b7dc79e",
+    "statut": "traduite",
+    "enonce": "Which Italian mathematician published in 1545, in his book Ars Magna, the method for solving cubic equations, obtained from a colleague under a broken promise never to reveal it?",
+    "reponse": "Gerolamo Cardano",
+    "choix": [
+      "Gerolamo Cardano",
+      "Niccolò Tartaglia",
+      "Scipione del Ferro",
+      "Rafael Bombelli"
+    ],
+    "notesParChoix": {
+      "Niccolò Tartaglia": "Had rediscovered the method and entrusted it to Cardano under an oath of secrecy, but was not the first to publish it.",
+      "Scipione del Ferro": "Is said to have discovered it first but never published it in his lifetime.",
+      "Rafael Bombelli": "A later Italian mathematician, known for his work on complex numbers applied to cubic equations."
+    },
+    "explication": "Gerolamo Cardano (Jérôme Cardan in French) had the method from Niccolò Tartaglia, who had entrusted it to him in 1539 in exchange for an oath never to publish it. Having learned that Scipione del Ferro had found it before Tartaglia, he considered himself released from his promise and published it; a bitter dispute with Tartaglia followed.\n\nSource: https://fr.wikipedia.org/wiki/Jérôme_Cardan",
+    "astuce": "Cardano's formula bears the name of who published it, not of who found it: Gerolamo Cardano."
+  },
+  {
+    "id": "fcabaaff-a74b-4ab2-9336-5a6e1961dba0",
+    "statut": "traduite",
+    "enonce": "Which 9th-century Persian mathematician gave his name to the word “algorithm”?",
+    "reponse": "Al-Khwarizmi",
+    "choix": [
+      "Al-Khwarizmi",
+      "Al-Kindi",
+      "Ibn Sina",
+      "Omar Khayyam"
+    ],
+    "notesParChoix": null,
+    "explication": "His treatise on solving equations also gave us the word “algebra” (from the Arabic al-jabr). And it was above all through the 12th-century Latin translations of his book on Indian arithmetic that Hindu-Arabic numerals and zero spread across Europe.\n\nSource: https://fr.wikipedia.org/wiki/Al-Khwarizmi",
+    "astuce": "Al-Khwarizmi, Latinized as ALGORITMI: the word ALGORITHM can already be heard in it."
+  },
+  {
+    "id": "c936f3ad-61af-4dda-a18b-a8a4aacfe357",
+    "statut": "traduite",
+    "enonce": "Which mathematician, one of the most prolific in history, introduced the notation “e” for the base of the natural logarithm?",
+    "reponse": "Leonhard Euler",
+    "choix": [
+      "Leonhard Euler",
+      "Carl Friedrich Gauss",
+      "Blaise Pascal",
+      "Isaac Newton"
+    ],
+    "notesParChoix": null,
+    "explication": "Born in Basel in 1707, Euler became almost completely blind in the last part of his life; helped by his sons and assistants, he nonetheless kept producing major work, his output barely slowing down.\n\nSource: https://fr.wikipedia.org/wiki/Leonhard_Euler",
+    "astuce": "The letter e wasn't chosen for his initial, but the memory aid fits: e for EULER."
+  },
+  {
+    "id": "82fcd18a-11d7-4df8-b95e-6ccc0a499053",
+    "statut": "traduite",
+    "enonce": "Which mathematician, born in Berlin in 1928, stateless for many years and then naturalized French in 1971, revolutionized algebraic geometry before turning down the Crafoord Prize in 1988?",
+    "reponse": "Alexander Grothendieck",
+    "choix": [
+      "Alexander Grothendieck",
+      "André Weil",
+      "Jean-Pierre Serre",
+      "Laurent Schwartz"
+    ],
+    "notesParChoix": {
+      "André Weil": "French mathematician, founding member of the Bourbaki group, but with neither this background nor this refused prize.",
+      "Jean-Pierre Serre": "French mathematician who in 1954, at 27, became the youngest Fields Medal winner; a close interlocutor of Grothendieck, but born in France.",
+      "Laurent Schwartz": "French mathematician known for the theory of distributions, unconnected to this refused prize."
+    },
+    "explication": "Grothendieck considered his professor's salary quite sufficient, denounced the declining ethical standards of the scientific community and objected that the prize rewarded work 25 years old; he had distanced himself from the scientific world as early as 1970.\n\nSource: https://fr.wikipedia.org/wiki/Alexandre_Grothendieck",
+    "astuce": null
+  },
+  {
+    "id": "1db6d8bc-5c16-4a7a-af8d-83202226e87d",
+    "statut": "traduite",
+    "enonce": "Which gigantic integer, defined using Knuth's up-arrow notation and linked to a Ramsey theory problem about coloring the segments joining the vertices of a hypercube, was long the largest integer ever used in a mathematical proof?",
+    "reponse": "Graham's number",
+    "choix": [
+      "Graham's number",
+      "Skewes's number",
+      "The googolplex",
+      "Cantor's aleph-null"
+    ],
+    "notesParChoix": {
+      "Skewes's number": "Another extremely large number, linked to the distribution of prime numbers, not to Ramsey theory.",
+      "The googolplex": "Equal to 10 to the power of a googol: a named curiosity, unrelated to Ramsey theory and far smaller than Graham's number.",
+      "Cantor's aleph-null": "An infinite cardinal, whereas Graham's number remains a finite integer, however immense."
+    },
+    "explication": "This number is so gigantic that even writing it in ordinary exponential notation would be impossible within the observable universe; Knuth's up-arrow notation nonetheless makes it possible to define it precisely in a finite number of steps, 64 in all.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Graham",
+    "astuce": null
+  },
+  {
+    "id": "942cb523-d8fb-4411-a644-fcb1a6f09ab0",
+    "statut": "traduite",
+    "enonce": "Which mathematical paradox, published in 1924 and based on the axiom of choice, states that a ball can be cut into a finite number of pieces and reassembled into two balls identical to the original?",
+    "reponse": "The Banach–Tarski paradox",
+    "choix": [
+      "The Banach–Tarski paradox",
+      "Zeno's paradox",
+      "Russell's paradox",
+      "Hilbert's paradox of the Grand Hotel"
+    ],
+    "notesParChoix": {
+      "Zeno's paradox": "Concerns motion and infinity in ancient Greece, an entirely different subject.",
+      "Russell's paradox": "Concerns “the set of all sets that are not members of themselves,” contradictory in naive set theory.",
+      "Hilbert's paradox of the Grand Hotel": "Illustrates the counterintuitive properties of countably infinite sets, with no geometric cutting."
+    },
+    "explication": "This result is only possible by using non-measurable pieces (with no definable volume), a surprising but logically valid consequence of the axiom of choice.\n\nSource: https://fr.wikipedia.org/wiki/Paradoxe_de_Banach-Tarski",
+    "astuce": "Joke: an anagram of “Banach-Tarski” would be “Banach-Tarski Banach-Tarski,” doubled like the ball."
+  },
+  {
+    "id": "11b64084-198b-4414-89dd-bd1fe7edd36e",
+    "statut": "traduite",
+    "enonce": "Which French philosopher and mathematician invented, in the 17th century, one of the first mechanical calculating machines?",
+    "reponse": "Blaise Pascal",
+    "choix": [
+      "Blaise Pascal",
+      "René Descartes",
+      "Pierre de Fermat",
+      "Nicolas de Condorcet"
+    ],
+    "notesParChoix": null,
+    "explication": "Pascal designed his “Pascaline” around 1642, when he was barely 19, to help his father, a tax commissioner in Normandy, with his repetitive calculations.\n\nSource: https://fr.wikipedia.org/wiki/Pascaline",
+    "astuce": null
+  },
+  {
+    "id": "9c417abf-b8db-4793-a102-ec6b091171d2",
+    "statut": "traduite",
+    "enonce": "Which Greek philosopher of the 5th century BC is the author of the paradox according to which Achilles, however fast, could never catch a tortoise that started with a head start, since he must first reach the tortoise's previous position, by which time it has moved on?",
+    "reponse": "Zeno of Elea",
+    "choix": [
+      "Zeno of Elea",
+      "Parmenides of Elea",
+      "Pythagoras of Samos",
+      "Heraclitus of Ephesus"
+    ],
+    "notesParChoix": {
+      "Parmenides of Elea": "The teacher of Zeno, whose theses on the immobility of being inspired these paradoxes, but he is not their author.",
+      "Pythagoras of Samos": "An earlier mathematician and philosopher, founder of a different school.",
+      "Heraclitus of Ephesus": "A Greek philosopher known, on the contrary, for his doctrine of perpetual change, the opposite of Parmenides."
+    },
+    "explication": "Zeno developed this paradox, along with several others, to defend his teacher Parmenides' theses on the impossibility of motion — a problem that would only find a rigorous resolution with the modern concept of a convergent infinite sum.\n\nSource: https://fr.wikipedia.org/wiki/Paradoxes_de_Zénon",
+    "astuce": "ZeNO says NO to motion: Achilles will never catch the tortoise."
+  },
+  {
+    "id": "3151087a-2d67-44e1-87d4-58a3065e14f4",
+    "statut": "traduite",
+    "enonce": "Which prize, often considered the equivalent of the Nobel for mathematics, is awarded every four years to researchers under 40?",
+    "reponse": "The Fields Medal",
+    "choix": [
+      "The Fields Medal",
+      "The Abel Prize",
+      "The Turing Award",
+      "The Wolf Prize"
+    ],
+    "notesParChoix": null,
+    "explication": "There is no Nobel Prize in mathematics — the Fields Medal, awarded since 1936, takes its place along with the Abel Prize, awarded annually since 2003, which rather honors a lifetime's work; the Fields Medal has the strict particularity of being awarded only to mathematicians under 40, four at most, every four years.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9daille_Fields",
+    "astuce": null
+  },
+  {
+    "id": "d8406390-c52e-4b14-941d-b720ceee3841",
+    "statut": "traduite",
+    "enonce": "Which famous geometric problem, more than 2,000 years old, did Ferdinand von Lindemann's 1882 proof of the transcendence of π settle once and for all, by proving it impossible?",
+    "reponse": "Squaring the circle",
+    "choix": [
+      "Squaring the circle",
+      "Trisecting the angle",
+      "Doubling the cube",
+      "Constructing the regular heptagon"
+    ],
+    "notesParChoix": {
+      "Trisecting the angle": "This ancient problem was settled differently, by field-theory arguments about the degrees of extensions.",
+      "Doubling the cube": "Another classic ancient problem settled by field theory, with no direct link to the transcendence of π.",
+      "Constructing the regular heptagon": "Settled by the Gauss–Wantzel theorem on constructible polygons, a different subject."
+    },
+    "explication": "Constructing with straightedge and compass a square with the same area as a given circle would amount to constructing a segment of length square root of π, a transcendental number and therefore not constructible — Lindemann thus put a definitive end to centuries of attempts.\n\nSource: https://fr.wikipedia.org/wiki/Quadrature_du_cercle",
+    "astuce": "π only concerns the CIRCLE: Wantzel had already proved the cube and the angle impossible in 1837."
+  },
+  {
+    "id": "1c212805-8b65-4209-bed9-6830de6c166a",
+    "statut": "traduite",
+    "enonce": "Which result, conjectured in 1845 after being checked up to 6 million and then proved by Pafnuty Chebyshev in 1850, guarantees that there is always at least one prime number between an integer n > 1 and its double 2n?",
+    "reponse": "Bertrand's postulate",
+    "choix": [
+      "Bertrand's postulate",
+      "The prime number theorem",
+      "Legendre's conjecture",
+      "Goldbach's conjecture"
+    ],
+    "notesParChoix": {
+      "The prime number theorem": "Gives an overall asymptotic estimate of the density of prime numbers, a finer but different result.",
+      "Legendre's conjecture": "Concerns the existence of a prime number between two consecutive perfect squares, still unproven.",
+      "Goldbach's conjecture": "Concerns the decomposition of even numbers into the sum of two prime numbers."
+    },
+    "explication": "Stated in 1845 by Joseph Bertrand, this “postulate” has been a theorem since Chebyshev proved it, hence its other name, Chebyshev's theorem.\n\nSource: https://fr.wikipedia.org/wiki/Postulat_de_Bertrand",
+    "astuce": "Bertrand, between n and 2n, is proven; Legendre, between n² and (n+1)², still isn't."
+  },
+  {
+    "id": "5f4e2812-ad82-4297-895e-f88f6e020347",
+    "statut": "traduite",
+    "enonce": "Which theorem states that a subalgebra containing the constants and separating the points of a compact space is dense in the space of continuous functions?",
+    "reponse": "The Stone–Weierstrass theorem",
+    "choix": [
+      "The Stone–Weierstrass theorem",
+      "The Baire category theorem",
+      "The residue theorem",
+      "Abel's theorem"
+    ],
+    "notesParChoix": {
+      "The Baire category theorem": "This theorem concerns the density of countable intersections of dense open sets, not the approximation of functions.",
+      "The residue theorem": "This theorem makes it possible to compute complex integrals from the residues at singular points.",
+      "Abel's theorem": "This theorem concerns the radial convergence of power series at the boundary of their disk of convergence."
+    },
+    "explication": "The original case, due to Weierstrass in 1885, shows that every continuous function on a closed interval [a, b] is a uniform limit of polynomials; Marshall Stone extended it to continuous functions on a compact space.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Stone-Weierstrass",
+    "astuce": null
+  },
+  {
+    "id": "74b900a2-7039-4807-86d3-bb952e0597b1",
+    "statut": "traduite",
+    "enonce": "Which linear algebra theorem states that every square matrix is annihilated by its own characteristic polynomial?",
+    "reponse": "The Cayley–Hamilton theorem",
+    "choix": [
+      "The Cayley–Hamilton theorem",
+      "The spectral theorem",
+      "The Perron–Frobenius theorem",
+      "The basis extension theorem"
+    ],
+    "notesParChoix": {
+      "The spectral theorem": "Concerns the diagonalizability of symmetric or normal matrices.",
+      "The Perron–Frobenius theorem": "Concerns the eigenvalues of matrices with positive entries.",
+      "The basis extension theorem": "Concerns extending a linearly independent set to a basis, a different subject."
+    },
+    "explication": "Named after Arthur Cayley and William Rowan Hamilton, this theorem is used in particular to compute the inverse or powers of a matrix.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Cayley-Hamilton",
+    "astuce": null
+  },
+  {
+    "id": "dccecad8-d31b-4d64-9876-cdd9ec7a58a1",
+    "statut": "traduite",
+    "enonce": "Which theorem of algebra, the subject of Carl Friedrich Gauss's 1799 doctoral thesis, states that every non-constant polynomial with complex coefficients has at least one complex root?",
+    "reponse": "The fundamental theorem of algebra",
+    "choix": [
+      "The fundamental theorem of algebra",
+      "Sturm's theorem",
+      "Bézout's theorem",
+      "Descartes' rule of signs"
+    ],
+    "notesParChoix": {
+      "Sturm's theorem": "It does not guarantee that a non-constant polynomial has a complex root.",
+      "Bézout's theorem": "It does not say that a non-constant polynomial always has a root.",
+      "Descartes' rule of signs": "It does not guarantee the existence of any root."
+    },
+    "explication": "Also called the d'Alembert–Gauss theorem, it amounts to saying that the field of complex numbers is algebraically closed. Gauss's 1799 proof still had gaps; the Swiss Jean-Robert Argand published a more solid one in 1814.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_fondamental_de_l'algèbre",
+    "astuce": null
+  },
+  {
+    "id": "12a242fd-e90d-43f9-990d-c0d11afc0078",
+    "statut": "traduite",
+    "enonce": "Which theorem of complex analysis states that every entire function (holomorphic on the whole complex plane) that is bounded must be constant?",
+    "reponse": "Liouville's theorem",
+    "choix": [
+      "Liouville's theorem",
+      "The residue theorem",
+      "The fundamental theorem of algebra",
+      "Abel's theorem"
+    ],
+    "notesParChoix": {
+      "The residue theorem": "This theorem computes contour integrals from the residues at a function's singular points.",
+      "The fundamental theorem of algebra": "This theorem guarantees that a non-constant polynomial with complex coefficients has a root; Liouville's theorem gives a short proof of it.",
+      "Abel's theorem": "This theorem concerns the radial convergence of power series at the boundary of their disk of convergence."
+    },
+    "explication": "Its proof relies on Cauchy's inequalities; in particular, it gives an elegant new proof of the fundamental theorem of algebra.\n\nSource: https://fr.wikipedia.org/wiki/Fonction_entière",
+    "astuce": "LiouVILLE, as in Louisville: a bounded entire function never leaves town, so it stays constant."
+  },
+  {
+    "id": "0fac4dde-5163-4dd9-ba9d-7afd6b3833f8",
+    "statut": "traduite",
+    "enonce": "Which theorem of complex analysis, due to Augustin-Louis Cauchy, reduces the integral of a holomorphic function along a closed contour to a sum over the singular points it encloses?",
+    "reponse": "The residue theorem",
+    "choix": [
+      "The residue theorem",
+      "Liouville's theorem",
+      "Rouché's theorem",
+      "Cauchy's integral formula"
+    ],
+    "notesParChoix": {
+      "Liouville's theorem": "This theorem states that an entire function bounded on the whole complex plane must be constant.",
+      "Rouché's theorem": "This theorem compares the number of zeros of two nearby holomorphic functions on a contour, with no sum of residues.",
+      "Cauchy's integral formula": "This formula expresses the value of a holomorphic function at a point from an integral over a contour surrounding it."
+    },
+    "explication": "It generalizes Cauchy's integral theorem and Cauchy's integral formula, and is used in particular to compute improper real integrals.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_des_résidus",
+    "astuce": "Residue, from Latin residuum, “what remains”: around each singularity, it's all the integral keeps."
+  },
+  {
+    "id": "e0c0419a-3bad-4161-9f0a-0b577faed4db",
+    "statut": "traduite",
+    "enonce": "Which theorem of analysis states that if a power series ∑aₙzⁿ converges at a point z₀ on its circle of convergence, then the convergence is uniform on the segment [0, z₀], making the sum function continuous along that segment?",
+    "reponse": "Abel's theorem",
+    "choix": [
+      "Abel's theorem",
+      "Liouville's theorem",
+      "The Abel–Ruffini theorem",
+      "The Stone–Weierstrass theorem"
+    ],
+    "notesParChoix": {
+      "Liouville's theorem": "Another result of complex analysis, but it says nothing about the convergence of a series at the boundary of its disk.",
+      "The Abel–Ruffini theorem": "By the same Abel, but it's a result in algebra: it does not concern power series.",
+      "The Stone–Weierstrass theorem": "It concerns neither power series nor their behavior at the boundary of the disk of convergence."
+    },
+    "explication": "It makes it possible, for example, to compute the sum of the alternating harmonic series by studying the behavior at the boundary of the associated logarithmic series.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_d'Abel_(analyse)",
+    "astuce": null
+  },
+  {
+    "id": "84f61421-312a-447a-8ad1-8bc8f1736bfd",
+    "statut": "traduite",
+    "enonce": "Which theorem of analysis states that every continuous function on an interval [a, b] takes every value between f(a) and f(b) at least once?",
+    "reponse": "The intermediate value theorem",
+    "choix": [
+      "The intermediate value theorem",
+      "Rolle's theorem",
+      "The Bolzano–Weierstrass theorem",
+      "Weierstrass's theorem"
+    ],
+    "notesParChoix": {
+      "Rolle's theorem": "Concerns the vanishing of the derivative, not the values taken by the function.",
+      "The Bolzano–Weierstrass theorem": "Concerns bounded sequences, not continuous functions on an interval. It's the IVT that is sometimes called “Bolzano's theorem.”",
+      "Weierstrass's theorem": "This extreme value theorem guarantees a maximum and a minimum, not an intermediate value."
+    },
+    "explication": "This theorem notably underpins the bisection method for approximating the roots of a continuous function.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_des_valeurs_intermédiaires",
+    "astuce": null
+  },
+  {
+    "id": "c2c23be3-329b-45ac-8a67-36cd8009642f",
+    "statut": "traduite",
+    "enonce": "Which theorem of analysis states that every bounded real sequence has at least one convergent subsequence?",
+    "reponse": "The Bolzano–Weierstrass theorem",
+    "choix": [
+      "The Bolzano–Weierstrass theorem",
+      "Rolle's theorem",
+      "The intermediate value theorem",
+      "Cauchy's theorem"
+    ],
+    "notesParChoix": {
+      "Rolle's theorem": "Concerns the vanishing of the derivative between two points with the same image, not sequences.",
+      "The intermediate value theorem": "Concerns continuous functions on an interval, not bounded sequences.",
+      "Cauchy's theorem": "Refers to several different results, none of which concerns convergent subsequences."
+    },
+    "explication": "Named after Bernard Bolzano and Karl Weierstrass, this fundamental theorem of real analysis guarantees that a bounded sequence, even if it does not itself converge, always contains a subsequence that does.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Bolzano-Weierstrass",
+    "astuce": null
+  },
+  {
+    "id": "f37fa4ab-5afe-4757-ad82-553890b2107b",
+    "statut": "traduite",
+    "enonce": "Which theorem of analysis states that, in a complete metric space, every countable intersection of dense open sets remains dense?",
+    "reponse": "The Baire category theorem",
+    "choix": [
+      "The Baire category theorem",
+      "The Stone–Weierstrass theorem",
+      "The Banach fixed-point theorem",
+      "The Heine–Borel theorem"
+    ],
+    "notesParChoix": {
+      "The Stone–Weierstrass theorem": "It says nothing about a countable intersection of dense open sets.",
+      "The Banach fixed-point theorem": "It concerns fixed points, not the density of an intersection of open sets.",
+      "The Heine–Borel theorem": "This theorem characterizes the compact subsets of R^n as the closed and bounded ones."
+    },
+    "explication": "One consequence is that a non-empty complete metric space with no isolated point is necessarily uncountable.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Baire",
+    "astuce": null
+  },
+  {
+    "id": "cb946cf3-3261-4c29-8c4b-940aa1607755",
+    "statut": "traduite",
+    "enonce": "Which theorem of analysis, stated by a French mathematician in 1691, says that if a differentiable function takes the same value at two points, its derivative vanishes at least once between them?",
+    "reponse": "Rolle's theorem",
+    "choix": [
+      "Rolle's theorem",
+      "The mean value theorem",
+      "The Bolzano–Weierstrass theorem",
+      "The intermediate value theorem"
+    ],
+    "notesParChoix": {
+      "The mean value theorem": "Generalizes Rolle to different values at a and b; Rolle is the case f(a)=f(b).",
+      "The Bolzano–Weierstrass theorem": "It says nothing about the derivative of a function.",
+      "The intermediate value theorem": "It too says nothing about the derivative of a function."
+    },
+    "explication": "Michel Rolle stated this result in 1691 in an algebraic setting; it was later reformulated in the modern language of analysis. It is a special case of the mean value theorem.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Rolle",
+    "astuce": "Rolle, as in ROLLER coaster: a track that leaves a height and returns to it must have a flat point."
+  }
+]

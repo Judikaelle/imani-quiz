@@ -1,0 +1,913 @@
+[
+  {
+    "id": "59516d5f-ca85-48d1-b288-e4ecdcf92856",
+    "statut": "traduite",
+    "enonce": "Which American painter, dubbed “the painter of loneliness,” painted “Nighthawks,” which shows customers sitting alone in a late-night diner?",
+    "reponse": "Edward Hopper",
+    "choix": [
+      "Edward Hopper",
+      "Norman Rockwell",
+      "Grant Wood",
+      "Andrew Wyeth"
+    ],
+    "notesParChoix": {
+      "Norman Rockwell": "American illustrator of warm, popular scenes, the very opposite of Hopper.",
+      "Grant Wood": "American Regionalist painter, creator of American Gothic, in a different style.",
+      "Andrew Wyeth": "American realist painter of rural scenes, not this late-night diner."
+    },
+    "explication": "Edward Hopper (1882–1967) painted Nighthawks in 1942; it is now at the Art Institute of Chicago. His work explores loneliness and urban alienation.\n\nSource: https://fr.wikipedia.org/wiki/Edward_Hopper",
+    "astuce": null
+  },
+  {
+    "id": "e2cf10cc-b9d5-40a3-b2f1-c30cc8716a97",
+    "statut": "traduite",
+    "enonce": "Which Austrian painter, close to the Vienna Secession and dead in 1918 at age 28, is known for his distorted nudes charged with raw expressive tension?",
+    "reponse": "Egon Schiele",
+    "choix": [
+      "Egon Schiele",
+      "Gustav Klimt",
+      "Oskar Kokoschka",
+      "Koloman Moser"
+    ],
+    "notesParChoix": {
+      "Gustav Klimt": "He too died in 1918, but at 55.",
+      "Oskar Kokoschka": "A contemporary Austrian Expressionist painter, who died much older.",
+      "Koloman Moser": "He too died in 1918, but at 50."
+    },
+    "explication": "A few months before his death, in March 1918, the 49th Vienna Secession exhibition gave him its central hall: he sold almost everything there.\n\nSource: https://fr.wikipedia.org/wiki/Egon_Schiele",
+    "astuce": null
+  },
+  {
+    "id": "60493dc3-a36b-46a9-a5eb-f95e9ad9f6fd",
+    "statut": "traduite",
+    "enonce": "Which Italian Renaissance painter, obsessed with research into perspective, painted “The Battle of San Romano”?",
+    "reponse": "Paolo Uccello",
+    "choix": [
+      "Paolo Uccello",
+      "Piero della Francesca",
+      "Andrea Mantegna",
+      "Sandro Botticelli"
+    ],
+    "notesParChoix": {
+      "Piero della Francesca": "Another master of perspective, but the painter of The Flagellation of Christ.",
+      "Andrea Mantegna": "A contemporary painter from Mantua, but the creator of the Camera degli Sposi.",
+      "Sandro Botticelli": "Florentine Renaissance painter, creator of The Birth of Venus."
+    },
+    "explication": "Paolo Uccello (1397–1475) was obsessed with perspective. According to Vasari, his nickname, “Uccello” (“bird”), came from his love of birds. The Battle of San Romano, three panels painted around 1438–1456, is now split among the Uffizi, the National Gallery in London, and the Louvre. On the battlefield ground, the broken lances trace a perspective grid.\n\nSource: https://fr.wikipedia.org/wiki/Paolo_Uccello",
+    "astuce": null
+  },
+  {
+    "id": "f54a47f3-7dbb-4b61-b51f-5f272584303b",
+    "statut": "traduite",
+    "enonce": "Which 17th-century Spanish painter, official painter to King Philip IV, painted the portrait of Pope Innocent X in Rome in 1650?",
+    "reponse": "Diego Velázquez",
+    "choix": [
+      "Diego Velázquez",
+      "Francisco de Goya",
+      "El Greco",
+      "Bartolomé Esteban Murillo"
+    ],
+    "notesParChoix": {
+      "Francisco de Goya": "Born in 1746, he belongs to the following century.",
+      "El Greco": "Died in 1614, thirty years before this pope's election.",
+      "Bartolomé Esteban Murillo": "A Sevillian painter of the same century, who never received a commission from the Spanish court."
+    },
+    "explication": "On seeing the canvas, the pope is said to have exclaimed “È troppo vero!” (“It's too true!”). The portrait still hangs in Rome, in the Galleria Doria Pamphilj.\n\nSource: https://fr.wikipedia.org/wiki/Portrait_d%27Innocent_X",
+    "astuce": null
+  },
+  {
+    "id": "81f2b957-f329-404c-8103-888381abd2f0",
+    "statut": "traduite",
+    "enonce": "Which Spanish painter created the “Black Paintings” and “The Third of May 1808,” denouncing the crackdown on the 1808 Madrid uprising?",
+    "reponse": "Francisco de Goya",
+    "choix": [
+      "Francisco de Goya",
+      "Diego Velázquez",
+      "El Greco",
+      "Joaquín Sorolla"
+    ],
+    "notesParChoix": {
+      "Diego Velázquez": "A 17th-century Baroque painter (1599–1660), court painter to Philip IV, who died long before 1808.",
+      "El Greco": "A Crete-born painter (1541–1614), active in Toledo, a leading figure of the 16th-century Spanish school.",
+      "Joaquín Sorolla": "A Valencian painter (1863–1923), master of light and beach scenes, born after Goya's death."
+    },
+    "explication": "Left deaf by a serious illness in 1792–1793 and haunted by the violence of the Napoleonic Wars he had lived through, Goya spent his last years painting a series of dark, nightmarish works directly onto the walls of his own house, the Quinta del Sordo.\n\nSource: https://fr.wikipedia.org/wiki/Francisco_de_Goya",
+    "astuce": null
+  },
+  {
+    "id": "55cf61e6-4c3e-4050-8546-fdbb6dfa2c00",
+    "statut": "traduite",
+    "enonce": "Which painter is considered one of the two founders of Cubism?",
+    "reponse": "Georges Braque",
+    "choix": [
+      "Georges Braque",
+      "Henri Matisse",
+      "Fernand Léger",
+      "Juan Gris"
+    ],
+    "notesParChoix": {
+      "Henri Matisse": "The leader of Fauvism: he is said to have called the houses Braque painted at L'Estaque “cubist,” without becoming a Cubist himself.",
+      "Fernand Léger": "An early Cubist, one of the first to exhibit Cubist canvases, but not one of the two founders; his style was dubbed “Tubism.”",
+      "Juan Gris": "A Spanish painter who came to Cubism around 1910, after its two founders: in 1912 he exhibited a “Homage to Picasso.”"
+    },
+    "explication": "Braque and Picasso invented Cubism together around 1907–1908. Between 1910 and 1912, their canvases look so alike that it is sometimes hard to tell them apart. The word “Cubism” is said to come from the “cubes” a critic saw in Braque's canvases in 1908.\n\nSource: https://fr.wikipedia.org/wiki/Georges_Braque",
+    "astuce": null
+  },
+  {
+    "id": "6b6ffa06-5b70-4a47-b04c-027ca24d4fcb",
+    "statut": "traduite",
+    "enonce": "Which painter is famous for his “Blue Period” and then his “Rose Period,” in the early 20th century?",
+    "reponse": "Pablo Picasso",
+    "choix": [
+      "Pablo Picasso",
+      "Henri Matisse",
+      "Georges Braque",
+      "Amedeo Modigliani"
+    ],
+    "notesParChoix": null,
+    "explication": "His Blue Period (1901–1904), marked by poverty and melancholy, began with the suicide of his friend Carles Casagemas; the Rose Period (1904–1906), in warmer tones, filled his canvases with harlequins and clowns. Next came Cubism, which he invented with Georges Braque. In all, Picasso produced nearly 50,000 works.\n\nSource: https://fr.wikipedia.org/wiki/Pablo_Picasso",
+    "astuce": null
+  },
+  {
+    "id": "01213add-5469-4ada-9668-7c0f7c8892c4",
+    "statut": "traduite",
+    "enonce": "Which painter is famous for his paintings of melting watches, notably “The Persistence of Memory”?",
+    "reponse": "Salvador Dalí",
+    "choix": [
+      "Salvador Dalí",
+      "René Magritte",
+      "Max Ernst",
+      "Joan Miró"
+    ],
+    "notesParChoix": null,
+    "explication": "A major figure of Surrealism, Dalí cultivated an eccentric public persona almost as much as his painting, marked by dreamlike images and a meticulous technique. He himself said the melting watches in “The Persistence of Memory” were inspired by a runny Camembert.\n\nSource: https://fr.wikipedia.org/wiki/Salvador_Dal%C3%AD",
+    "astuce": null
+  },
+  {
+    "id": "ac05450a-e84e-40d4-b951-82377e151cc8",
+    "statut": "traduite",
+    "enonce": "Which painter created “Liberty Leading the People,” inspired by the July Revolution of 1830, the “Three Glorious Days”?",
+    "reponse": "Eugène Delacroix",
+    "choix": [
+      "Eugène Delacroix",
+      "Théodore Géricault",
+      "Jacques-Louis David",
+      "Jean-Auguste-Dominique Ingres"
+    ],
+    "notesParChoix": {
+      "Théodore Géricault": "Painter of “The Raft of the Medusa,” whose pyramidal composition Delacroix borrowed; he died in 1824, six years before the Three Glorious Days.",
+      "Jacques-Louis David": "Leader of Neoclassicism, painter of “The Coronation of Napoleon”; he died in Brussels in 1825.",
+      "Jean-Auguste-Dominique Ingres": "A champion of classicism, pitted against Delacroix at the Salon of 1824; painter of “La Grande Odalisque.”"
+    },
+    "explication": "The allegorical figure of Liberty, bare-breasted and holding the tricolor flag, has become one of the most recognizable images of the French Republic, and appeared on 100-franc banknotes.\n\nSource: https://fr.wikipedia.org/wiki/La_Libert%C3%A9_guidant_le_peuple",
+    "astuce": null
+  },
+  {
+    "id": "9f945101-b88c-4042-b915-01c0b580a859",
+    "statut": "traduite",
+    "enonce": "Which painter created “Wanderer above the Sea of Fog”?",
+    "reponse": "Caspar David Friedrich",
+    "choix": [
+      "Caspar David Friedrich",
+      "J. M. W. Turner",
+      "John Constable",
+      "Philipp Otto Runge"
+    ],
+    "notesParChoix": {
+      "J. M. W. Turner": "British Romantic painter, a master of light, but of other paintings.",
+      "John Constable": "British landscape painter, creator of The Hay Wain.",
+      "Philipp Otto Runge": "A contemporary German Romantic painter, less famous."
+    },
+    "explication": "Caspar David Friedrich (1774–1840), a major figure of German Romanticism, painted Wanderer above the Sea of Fog around 1818.\n\nSource: https://fr.wikipedia.org/wiki/Caspar_David_Friedrich",
+    "astuce": null
+  },
+  {
+    "id": "38ffe228-ab3e-4e4c-962b-b560ff66ea82",
+    "statut": "traduite",
+    "enonce": "Which painter and sculptor of the School of Paris is famous for his portraits and nudes with elongated faces and stretched necks?",
+    "reponse": "Amedeo Modigliani",
+    "choix": [
+      "Amedeo Modigliani",
+      "Chaim Soutine",
+      "Marc Chagall",
+      "Moïse Kisling"
+    ],
+    "notesParChoix": {
+      "Chaim Soutine": "A School of Paris painter with a tormented Expressionist style, not these elongated faces.",
+      "Marc Chagall": "A School of Paris painter with a different, dreamlike world, not these distortions.",
+      "Moïse Kisling": "A School of Paris painter and portraitist, with a more realistic style than Modigliani's."
+    },
+    "explication": "Amedeo Modigliani (1884–1920), an Italian painter of the School of Paris, developed a style recognizable by forms stretched to the point of distortion, especially elongated necks, already present in the stone heads he carved between 1909 and 1914.\n\nSource: https://fr.wikipedia.org/wiki/Amedeo_Modigliani",
+    "astuce": null
+  },
+  {
+    "id": "0aa13eb7-70b3-4168-9021-e4008acf2243",
+    "statut": "traduite",
+    "enonce": "Which Flemish Baroque painter, active in Antwerp and creator of the cathedral's “Descent from the Cross,” ran a huge workshop and worked for Europe's greatest courts?",
+    "reponse": "Peter Paul Rubens",
+    "choix": [
+      "Peter Paul Rubens",
+      "Anthony van Dyck",
+      "Jacob Jordaens",
+      "Frans Hals"
+    ],
+    "notesParChoix": {
+      "Anthony van Dyck": "A pupil of Rubens, a portraitist who became court painter in England.",
+      "Jacob Jordaens": "A contemporary Flemish painter, less prestigious than Rubens.",
+      "Frans Hals": "A Dutch Golden Age painter, born in Antwerp but settled in Haarlem from childhood, where he spent his whole career as a portraitist."
+    },
+    "explication": "Peter Paul Rubens (1577–1640), a leading Flemish Baroque painter, painted “The Descent from the Cross” for Antwerp Cathedral between 1611 and 1614. His house and studio in Antwerp is now a museum.\n\nSource: https://fr.wikipedia.org/wiki/Pierre_Paul_Rubens",
+    "astuce": null
+  },
+  {
+    "id": "a9d9de1c-a99f-43d9-b931-a5df6e81cfe3",
+    "statut": "traduite",
+    "enonce": "Which 17th-century French painter, famous for his candlelit night scenes, painted “The Cheat with the Ace of Diamonds”?",
+    "reponse": "Georges de La Tour",
+    "choix": [
+      "Georges de La Tour",
+      "Nicolas Poussin",
+      "Valentin de Boulogne",
+      "Philippe de Champaigne"
+    ],
+    "notesParChoix": {
+      "Nicolas Poussin": "A classical French painter based in Rome, with no candlelit night scenes.",
+      "Valentin de Boulogne": "A French Caravaggist who died in Rome in 1632: he too painted “Cheats” (Dresden), but not the one with the ace of diamonds.",
+      "Philippe de Champaigne": "A French painter of Flemish origin, close to the Jansenists, with a very different style."
+    },
+    "explication": "The Louvre dates its “Cheat with the Ace of Diamonds” to around 1636–1640 and bought it in 1972; La Tour painted another version, “The Cheat with the Ace of Clubs,” now in Fort Worth.\n\nSource: https://fr.wikipedia.org/wiki/Le_Tricheur_%C3%A0_l%27as_de_carreau",
+    "astuce": null
+  },
+  {
+    "id": "5fadb494-db35-487b-b203-5b05309d3c5c",
+    "statut": "traduite",
+    "enonce": "Which French Neoclassical painter, who upheld the primacy of drawing over color, painted “La Grande Odalisque”?",
+    "reponse": "Jean-Auguste-Dominique Ingres",
+    "choix": [
+      "Jean-Auguste-Dominique Ingres",
+      "Jacques-Louis David",
+      "Eugène Delacroix",
+      "Théodore Chassériau"
+    ],
+    "notesParChoix": {
+      "Jacques-Louis David": "Ingres's teacher, leader of Neoclassicism, painter of The Oath of the Horatii.",
+      "Eugène Delacroix": "Leader of Romanticism, Ingres's rival, a champion of color.",
+      "Théodore Chassériau": "A French painter and pupil of Ingres, blending classicism and Romanticism."
+    },
+    "explication": "Jean-Auguste-Dominique Ingres (1780–1867), a pupil of David, painted La Grande Odalisque in 1814 (shown at the Salon of 1819); he championed the primacy of drawing, against Delacroix's Romanticism, and readily sacrificed anatomy to line: his Odalisque's back is several vertebrae too long.\n\nSource: https://fr.wikipedia.org/wiki/Jean-Auguste-Dominique_Ingres",
+    "astuce": null
+  },
+  {
+    "id": "1ba1211f-f8e6-4c4f-8b9d-086441dd4d73",
+    "statut": "traduite",
+    "enonce": "Which French Post-Impressionist painter, who went to live in Tahiti and then the Marquesas, considered “Where Do We Come From? What Are We? Where Are We Going?” his pictorial testament?",
+    "reponse": "Paul Gauguin",
+    "choix": [
+      "Paul Gauguin",
+      "Paul Cézanne",
+      "Henri Rousseau",
+      "Émile Bernard"
+    ],
+    "notesParChoix": {
+      "Paul Cézanne": "A Post-Impressionist painter who stayed in France and never went to Polynesia.",
+      "Henri Rousseau": "A French naïve painter who never went to Tahiti; he painted his jungles in Paris.",
+      "Émile Bernard": "A French painter, Gauguin's friend and correspondent, co-founder of Synthetism."
+    },
+    "explication": "Paul Gauguin (1848–1903) painted “Where Do We Come From? What Are We? Where Are We Going?” in 1897–1898; he himself considered it his major work, and it is now at the Museum of Fine Arts, Boston.\n\nSource: https://fr.wikipedia.org/wiki/Paul_Gauguin",
+    "astuce": null
+  },
+  {
+    "id": "17416a54-2fca-4e7f-8f23-830fd2d95f59",
+    "statut": "traduite",
+    "enonce": "Which French painter, leader of Neoclassicism and close to the Revolution, painted “The Death of Marat” and “The Coronation of Napoleon”?",
+    "reponse": "Jacques-Louis David",
+    "choix": [
+      "Jacques-Louis David",
+      "Jean-Auguste-Dominique Ingres",
+      "Antoine-Jean Gros",
+      "François Gérard"
+    ],
+    "notesParChoix": {
+      "Jean-Auguste-Dominique Ingres": "A pupil of David who carried on Neoclassicism after him; painter of La Grande Odalisque.",
+      "Antoine-Jean Gros": "A pupil of David, painter of the Napoleonic epics (Bonaparte Visiting the Plague Victims of Jaffa), which herald Romanticism.",
+      "François Gérard": "A pupil of David, a Neoclassical portraitist of the Empire (Madame Récamier), nicknamed “the painter of kings, the king of painters.”"
+    },
+    "explication": "Jacques-Louis David (1748–1825), a deputy who voted for the death of Louis XVI, is considered the leader of Neoclassicism; The Oath of the Horatii (1785) and The Death of Marat (1793) are among his major works.\n\nSource: https://fr.wikipedia.org/wiki/Jacques-Louis_David",
+    "astuce": null
+  },
+  {
+    "id": "d3fcd2c4-be10-4ec4-84b7-6baf7f0504ca",
+    "statut": "traduite",
+    "enonce": "Which French painter, considered “the father of modern art,” urged artists to treat nature “by means of the cylinder, the sphere, the cone” and painted a series of pictures of Mont Sainte-Victoire?",
+    "reponse": "Paul Cézanne",
+    "choix": [
+      "Paul Cézanne",
+      "Claude Monet",
+      "Vincent van Gogh",
+      "Paul Gauguin"
+    ],
+    "notesParChoix": {
+      "Claude Monet": "Neither the geometric formula nor the Sainte-Victoire series is his.",
+      "Vincent van Gogh": "Not French, and neither the formula nor the Sainte-Victoire is his.",
+      "Paul Gauguin": "French too, but neither the formula nor the Sainte-Victoire series is his."
+    },
+    "explication": "The formula comes from a 1904 letter to the painter Émile Bernard, and the Cubists would claim him as their forebear. From 1886 on, he depicted Mont Sainte-Victoire in nearly eighty works, half of them in watercolor.\n\nSource: https://fr.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "astuce": null
+  },
+  {
+    "id": "e16bb975-5d2d-45cd-8009-14c3d5c24f7a",
+    "statut": "traduite",
+    "enonce": "Which French painter, who died in 1891 aged just 31, painted “A Sunday Afternoon on the Island of La Grande Jatte”?",
+    "reponse": "Georges Seurat",
+    "choix": [
+      "Georges Seurat",
+      "Paul Signac",
+      "Camille Pissarro",
+      "Paul Cézanne"
+    ],
+    "notesParChoix": null,
+    "explication": "Seurat worked on it from 1884 to 1886 and showed it in 1886 at the eighth Impressionist exhibition; the canvas, more than three meters wide, is in the Art Institute of Chicago.\n\nSource: https://fr.wikipedia.org/wiki/Un_dimanche_apr%C3%A8s-midi_%C3%A0_l%27%C3%AEle_de_la_Grande_Jatte",
+    "astuce": null
+  },
+  {
+    "id": "4c745c3b-9421-45df-8083-4ac8ca9f6bb7",
+    "statut": "traduite",
+    "enonce": "Which French painter, who died at 32, painted “The Raft of the Medusa,” inspired by the 1816 wreck of a French frigate?",
+    "reponse": "Théodore Géricault",
+    "choix": [
+      "Théodore Géricault",
+      "Eugène Delacroix",
+      "Jacques-Louis David",
+      "Horace Vernet"
+    ],
+    "notesParChoix": {
+      "Eugène Delacroix": "A Romantic painter of the next generation, creator of Liberty Leading the People.",
+      "Jacques-Louis David": "An earlier Neoclassical painter, not a Romantic.",
+      "Horace Vernet": "A contemporary French painter specializing in military scenes."
+    },
+    "explication": "Théodore Géricault (1791–1824), a figure of Romanticism, painted The Raft of the Medusa (1818–1819), inspired by the wreck of the frigate Méduse off Mauritania in 1816.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9odore_G%C3%A9ricault",
+    "astuce": null
+  },
+  {
+    "id": "add6761a-60ad-4acc-8edd-eae1128be8d6",
+    "statut": "traduite",
+    "enonce": "Which Italian Quattrocento painter, a master of perspective and geometry, painted “The Flagellation of Christ” and “The Legend of the True Cross”?",
+    "reponse": "Piero della Francesca",
+    "choix": [
+      "Piero della Francesca",
+      "Paolo Uccello",
+      "Andrea Mantegna",
+      "Fra Angelico"
+    ],
+    "notesParChoix": {
+      "Paolo Uccello": "A Florentine painter also passionate about perspective, but the creator of The Battle of San Romano.",
+      "Andrea Mantegna": "A painter from Mantua, master of foreshortening, not the painter of The Flagellation of Christ.",
+      "Fra Angelico": "A Dominican friar and painter, creator of The Annunciation, not The Flagellation."
+    },
+    "explication": "A painter and mathematician, Piero della Francesca (c. 1415–1492) also wrote “De prospectiva pingendi,” a treatise explaining to artists how to use perspective in their paintings.\n\nSource: https://fr.wikipedia.org/wiki/Piero_della_Francesca",
+    "astuce": null
+  },
+  {
+    "id": "b53bf16e-6886-4632-9e53-19f605cd3410",
+    "statut": "traduite",
+    "enonce": "Which Japanese painter, a master of the woodblock print, created “The Great Wave off Kanagawa”?",
+    "reponse": "Katsushika Hokusai",
+    "choix": [
+      "Katsushika Hokusai",
+      "Utagawa Hiroshige",
+      "Kitagawa Utamaro",
+      "Utagawa Kuniyoshi"
+    ],
+    "notesParChoix": null,
+    "explication": "This print, made around 1831, belongs to a series titled Thirty-Six Views of Mount Fuji — the mountain is visible in the background beneath the wave —, a series that inspired European painters such as Monet and Van Gogh.\n\nSource: https://fr.wikipedia.org/wiki/La_Grande_Vague_de_Kanagawa",
+    "astuce": null
+  },
+  {
+    "id": "ea36a554-0ecb-42fe-b88b-8db806b0bf76",
+    "statut": "traduite",
+    "enonce": "Which Mexican painter, leader of Muralism, painted the fresco “Epic of the Mexican People” in Mexico City's National Palace between 1929 and 1935?",
+    "reponse": "Diego Rivera",
+    "choix": [
+      "Diego Rivera",
+      "David Alfaro Siqueiros",
+      "José Clemente Orozco",
+      "Rufino Tamayo"
+    ],
+    "notesParChoix": {
+      "David Alfaro Siqueiros": "Another great Mexican muralist, but not the painter of this particular fresco.",
+      "José Clemente Orozco": "Another major Mexican muralist, with a darker, more dramatic style.",
+      "Rufino Tamayo": "A Mexican painter who kept his distance from politically committed Muralism."
+    },
+    "explication": "The fresco covers the walls of the palace's main staircase, over 276 m²: pre-Hispanic Mexico on the north wall, from the Conquest to the Revolution on the west, and a Marxist vision of the 20th century on the south.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89pop%C3%A9e_du_peuple_mexicain",
+    "astuce": null
+  },
+  {
+    "id": "ee1b07a4-ce7d-401d-9ac3-cf0d66f9d0b3",
+    "statut": "traduite",
+    "enonce": "Which Kyiv-born painter, founder of Suprematism, painted “Black Square,” a black square on a white ground, in 1915, now in Moscow's Tretyakov Gallery?",
+    "reponse": "Kazimir Malevich",
+    "choix": [
+      "Kazimir Malevich",
+      "Wassily Kandinsky",
+      "Vladimir Tatlin",
+      "El Lissitzky"
+    ],
+    "notesParChoix": {
+      "Wassily Kandinsky": "A Russian painter too, but Suprematism is not his.",
+      "Vladimir Tatlin": "An artist of the Russian avant-garde, but the Black Square is not his.",
+      "El Lissitzky": "A Russian artist influenced by Malevich, not the painter of the Black Square."
+    },
+    "explication": "First shown in late 1915 in Petrograd, at the “0,10” exhibition, the painting hung high in a corner of the room: the spot reserved for icons in Russian peasant homes.\n\nSource: https://fr.wikipedia.org/wiki/Carr%C3%A9_noir_sur_fond_blanc",
+    "astuce": null
+  },
+  {
+    "id": "bc820337-ca4e-45d5-8b5e-b5c34b491d29",
+    "statut": "traduite",
+    "enonce": "Which Dutch painter, co-founder of the De Stijl movement, theorized “Neoplasticism,” made of black horizontal and vertical lines and flat areas of primary color?",
+    "reponse": "Piet Mondrian",
+    "choix": [
+      "Piet Mondrian",
+      "Theo van Doesburg",
+      "Wassily Kandinsky",
+      "Kazimir Malevich"
+    ],
+    "notesParChoix": {
+      "Theo van Doesburg": "Co-founder of De Stijl with Mondrian, he later brought the diagonal into his canvases, which drove Mondrian to leave the group.",
+      "Wassily Kandinsky": "A pioneer of abstraction, but in a lyrical style, not strictly geometric.",
+      "Kazimir Malevich": "Founder of Russian Suprematism, not of Dutch Neoplasticism."
+    },
+    "explication": "Piet Mondrian (1872–1944) gradually forbade himself the curve and the diagonal, keeping only the straight line and primary color; the magazine De Stijl, founded in 1917, became the outlet for his writings.\n\nSource: https://fr.wikipedia.org/wiki/Piet_Mondrian",
+    "astuce": null
+  },
+  {
+    "id": "233e750d-0547-40cc-8de5-d084fa0f2e80",
+    "statut": "traduite",
+    "enonce": "Which Dutch painter, famous for “The Starry Night,” once cut off part of his own ear?",
+    "reponse": "Vincent van Gogh",
+    "choix": [
+      "Vincent van Gogh",
+      "Rembrandt",
+      "Johannes Vermeer",
+      "Piet Mondrian"
+    ],
+    "notesParChoix": null,
+    "explication": "Van Gogh mutilated his ear in Arles in December 1888; a few months later, he entered the asylum at Saint-Rémy, where he painted The Starry Night in 1889. In his lifetime he sold only a handful of works, including a single documented painting, The Red Vineyard, which the painter Anna Boch bought for 400 francs in 1890 — despite producing more than 2,000 works. His posthumous fame stands in stark contrast to the poverty and mental illness that marked his life.\n\nSource: https://fr.wikipedia.org/wiki/Vincent_van_Gogh",
+    "astuce": null
+  },
+  {
+    "id": "5ff42a41-1470-475c-a7b3-0b5d34ac7dc5",
+    "statut": "traduite",
+    "enonce": "Which French Rococo painter created “The Swing” (“The Happy Accidents of the Swing”), a gallant scene showing a young woman on a swing?",
+    "reponse": "Jean-Honoré Fragonard",
+    "choix": [
+      "Jean-Honoré Fragonard",
+      "Antoine Watteau",
+      "François Boucher",
+      "Jean-Baptiste Greuze"
+    ],
+    "notesParChoix": {
+      "Antoine Watteau": "An earlier Rococo painter, creator of the fête galante.",
+      "François Boucher": "A Rococo painter, Fragonard's teacher, in an equally gallant style.",
+      "Jean-Baptiste Greuze": "An 18th-century French painter, rather moralizing, not gallant Rococo."
+    },
+    "explication": "Jean-Honoré Fragonard (1732–1806) painted The Swing around 1767–1768; it is now in the Wallace Collection in London. The young woman's slipper flies off toward the lover hidden in the bushes.\n\nSource: https://fr.wikipedia.org/wiki/Jean-Honor%C3%A9_Fragonard",
+    "astuce": null
+  },
+  {
+    "id": "03afad28-e54a-44de-ab18-232409fcb3f9",
+    "statut": "traduite",
+    "enonce": "Which Belgian Surrealist painter created “The Treachery of Images,” showing a pipe above the words “Ceci n'est pas une pipe” (“This is not a pipe”)?",
+    "reponse": "René Magritte",
+    "choix": [
+      "René Magritte",
+      "Salvador Dalí",
+      "Max Ernst",
+      "Yves Tanguy"
+    ],
+    "notesParChoix": null,
+    "explication": "The painting plays on the distinction between a real object and its mere pictorial representation. Dalí, for his part, was Spanish.\n\nSource: https://fr.wikipedia.org/wiki/Ren%C3%A9_Magritte",
+    "astuce": null
+  },
+  {
+    "id": "529b7842-6416-4198-b23d-fd7c0225add8",
+    "statut": "traduite",
+    "enonce": "Which painter, settled in Toledo, where he painted “The Burial of the Count of Orgaz,” is known for his elongated figures and unearthly light?",
+    "reponse": "El Greco",
+    "choix": [
+      "El Greco",
+      "Diego Velázquez",
+      "Francisco de Goya",
+      "Bartolomé Esteban Murillo"
+    ],
+    "notesParChoix": {
+      "Diego Velázquez": "A later Spanish painter (17th century), creator of Las Meninas.",
+      "Francisco de Goya": "A Spanish painter of the 18th and 19th centuries, long after El Greco.",
+      "Bartolomé Esteban Murillo": "A Baroque painter from Seville (1617–1682), known for “The Young Beggar”: he was born more than three years after El Greco's death."
+    },
+    "explication": "El Greco (Domenikos Theotokopoulos, 1541–1614), “the Greek,” born in Crete, worked in Toledo from 1577 and lived there until his death; there he painted “The Burial of the Count of Orgaz” (1586–1588). He signed his canvases in Greek letters.\n\nSource: https://fr.wikipedia.org/wiki/Le_Greco",
+    "astuce": null
+  },
+  {
+    "id": "355d7018-23d5-4f69-987c-55ab9b83f964",
+    "statut": "traduite",
+    "enonce": "Which painter, a theorist of the spiritual in art, is considered one of the pioneers of abstract painting in the early 1910s?",
+    "reponse": "Wassily Kandinsky",
+    "choix": [
+      "Wassily Kandinsky",
+      "Kazimir Malevich",
+      "Piet Mondrian",
+      "Marc Chagall"
+    ],
+    "notesParChoix": {
+      "Kazimir Malevich": "Another Russian pioneer of abstraction, but a later one: he showed his Black Square, the emblem of Suprematism, in late 1915. “Concerning the Spiritual in Art” (1911) is by Kandinsky.",
+      "Piet Mondrian": "Dutch painter, a pioneer of geometric abstraction, founder of Neoplasticism.",
+      "Marc Chagall": "Also born in the Russian Empire and a contemporary of Kandinsky, but he remained figurative and dreamlike."
+    },
+    "explication": "The Russian painter Wassily Kandinsky (1866–1944), author of “Concerning the Spiritual in Art” (1911), is recognized as one of the pioneers of abstract art. He titled many of his canvases like pieces of music, “Improvisation” or “Composition”: his Composition VII (1913) marks a key stage in his move toward non-figuration.\n\nSource: https://fr.wikipedia.org/wiki/Vassily_Kandinsky",
+    "astuce": null
+  },
+  {
+    "id": "25ba63d0-d651-4c43-816f-2f7348f3ecc5",
+    "statut": "traduite",
+    "enonce": "Which French photographer systematically documented the streets and neighborhoods of old Paris before their transformation, selling his prints in his lifetime to the Bibliothèque nationale and the Musée Carnavalet?",
+    "reponse": "Eugène Atget",
+    "choix": [
+      "Eugène Atget",
+      "Nadar",
+      "Robert Doisneau",
+      "Brassaï"
+    ],
+    "notesParChoix": {
+      "Nadar": "An earlier French photographer, a pioneer of portraiture, not this record of old Paris.",
+      "Robert Doisneau": "A later French photographer (20th century), street scenes but from another era.",
+      "Brassaï": "A Hungarian-French photographer famous for Paris by night, a different approach."
+    },
+    "explication": "Eugène Atget (1857–1927) methodically documented old Paris before its modernization, leaving a body of work of several thousand negatives, including the series “Paris pittoresque.” At his death, the French historic monuments service (Monuments historiques) acquired 2,000 of his plates; in 1928, the American Berenice Abbott bought part of the rest of his studio, which MoMA acquired in 1968. The sign on his studio advertised “Documents pour artistes” (“Documents for artists”): his views served as models, and painters such as Utrillo and Braque bought them from him.\n\nSource: https://fr.wikipedia.org/wiki/Eug%C3%A8ne_Atget",
+    "astuce": null
+  },
+  {
+    "id": "5030e0ee-83d3-4e70-aa54-52d74e255141",
+    "statut": "traduite",
+    "enonce": "Which sculptor invented the “mobile,” a hanging sculpture set in motion by air currents, a term suggested by Marcel Duchamp?",
+    "reponse": "Alexander Calder",
+    "choix": [
+      "Alexander Calder",
+      "Isamu Noguchi",
+      "David Smith",
+      "Jean Tinguely"
+    ],
+    "notesParChoix": {
+      "Isamu Noguchi": "American-Japanese sculptor and designer, not the inventor of the mobile.",
+      "David Smith": "American sculptor of welded metal structures, but not these hanging mobiles.",
+      "Jean Tinguely": "Swiss sculptor of kinetic machines, later than Calder's invention of the mobile."
+    },
+    "explication": "The American sculptor Alexander Calder (1898–1976), trained as an engineer, created moving sculptures that Marcel Duchamp dubbed “mobiles” in 1931; Calder exhibited them under that name in Paris, at the Galerie Vignon, in 1932. Those that stay still Arp called “stabiles.”\n\nSource: https://calder.org/historical-photos/calder-ses-mobiles-1932",
+    "astuce": null
+  },
+  {
+    "id": "b77176a1-7ba5-4a05-b33a-9d1fad7f54c6",
+    "statut": "traduite",
+    "enonce": "Which Italian Baroque sculptor and architect, nicknamed “the second Michelangelo,” designed the colonnade of St. Peter's Square in Rome and sculpted “The Ecstasy of Saint Teresa”?",
+    "reponse": "Gian Lorenzo Bernini",
+    "choix": [
+      "Gian Lorenzo Bernini",
+      "Alessandro Algardi",
+      "Francesco Borromini",
+      "Donatello"
+    ],
+    "notesParChoix": {
+      "Alessandro Algardi": "A Bolognese Baroque sculptor and architect, Bernini's rival in Rome and Pope Innocent X's favorite.",
+      "Francesco Borromini": "A Baroque architect born in Ticino, active in Rome, Bernini's rival.",
+      "Donatello": "An Early Renaissance sculptor, long before the Baroque."
+    },
+    "explication": "Gian Lorenzo Bernini (1598–1680) designed the colonnade of St. Peter's Square and sculpted The Ecstasy of Saint Teresa, an emblematic work of the Roman Baroque.\n\nSource: https://fr.wikipedia.org/wiki/Gian_Lorenzo_Bernini",
+    "astuce": null
+  },
+  {
+    "id": "d1230173-393a-4f05-b4d9-b3bd1df75af2",
+    "statut": "traduite",
+    "enonce": "Which sculptor and designer created the “Akari” lamps, inspired by the traditional lanterns of the Japanese city of Gifu?",
+    "reponse": "Isamu Noguchi",
+    "choix": [
+      "Isamu Noguchi",
+      "George Nakashima",
+      "Yoshitomo Nara",
+      "Takashi Murakami"
+    ],
+    "notesParChoix": {
+      "George Nakashima": "American-Japanese designer and woodworker, wooden furniture, not these lamps.",
+      "Yoshitomo Nara": "Born in 1959, after the first Akari.",
+      "Takashi Murakami": "Born in 1962, well after the first Akari."
+    },
+    "explication": "Isamu Noguchi (1904–1988), an American-Japanese sculptor and designer, created the Akari lamps from the 1950s on, inspired by the lanterns used for cormorant fishing in Gifu.\n\nSource: https://fr.wikipedia.org/wiki/Isamu_Noguchi",
+    "astuce": null
+  },
+  {
+    "id": "d7db9c40-04e5-48c6-a8ce-d4d6c1aa9d38",
+    "statut": "traduite",
+    "enonce": "Which architectural style, with its pointed arches, dominates Europe's great cathedrals from the 12th to the 15th century?",
+    "reponse": "Gothic",
+    "choix": [
+      "Gothic",
+      "Romanesque",
+      "Baroque",
+      "Neoclassical"
+    ],
+    "notesParChoix": null,
+    "explication": "With the pointed arch and the new vaults, the building's weight is concentrated on piers: relieved of the load, the walls open up into large windows, hence the immense stained glass of cathedrals such as Notre-Dame de Paris or Chartres.\n\nSource: https://fr.wikipedia.org/wiki/Architecture_gothique",
+    "astuce": null
+  },
+  {
+    "id": "a88a71fd-7fbe-4b95-aebf-84e4df9af98e",
+    "statut": "traduite",
+    "enonce": "Which artistic and architectural style, fashionable in the 1920s and 1930s, stands out for its clean geometric forms and luxurious materials, exemplified by New York's Chrysler Building?",
+    "reponse": "Art Deco",
+    "choix": [
+      "Art Deco",
+      "Art Nouveau",
+      "Bauhaus",
+      "Brutalism"
+    ],
+    "notesParChoix": {
+      "Art Nouveau": "The style of scrolls and organic forms, dominant around 1900; Art Deco answered it with geometry.",
+      "Bauhaus": "German school of architecture and applied arts founded in 1919 by Walter Gropius, more functional than luxurious.",
+      "Brutalism": "An unornamented architectural style that showcases concrete, fashionable from the 1950s to the 1970s."
+    },
+    "explication": "The name comes from the 1925 International Exhibition of Decorative Arts (Arts Décoratifs), held in Paris.\n\nSource: https://fr.wikipedia.org/wiki/Art_d%C3%A9co",
+    "astuce": null
+  },
+  {
+    "id": "aebd1f80-52af-4d67-8257-c27120d4b6fe",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : la note du piège « Reggae » dit que le hip-hop a hérité « du dub » la technique des breaks, alors que le break prolongé sur deux platines est l'invention de DJ Kool Herc à New York ; du sound system jamaïcain, le hip-hop tient plutôt le toasting et la culture des fêtes.",
+    "enonce": "Which musical style, born in the 1970s in the Bronx, New York, combines rap, DJing, and dance (breakdancing)?",
+    "reponse": "Hip-hop",
+    "choix": [
+      "Hip-hop",
+      "Funk",
+      "Disco",
+      "Reggae"
+    ],
+    "notesParChoix": {
+      "Funk": "Block-party DJs played funk and soul, isolating their “breaks”: a raw material of hip-hop, not the genre born in the Bronx.",
+      "Disco": "Hip-hop was born partly against it, as a “direct response to Europeanized disco.”",
+      "Reggae": "Jamaican music: hip-hop inherited the technique of breaks from dub, popularized in New York by DJ Kool Herc."
+    },
+    "explication": "Born at block parties thrown by young African American and Latino DJs, hip-hop spread from the 1980s on to working-class neighborhoods around the world, to the point of becoming one of the dominant urban cultures.\n\nSource: https://fr.wikipedia.org/wiki/Hip-hop",
+    "astuce": null
+  },
+  {
+    "id": "26176568-94c9-43d4-aa78-a01f0add6806",
+    "statut": "traduite",
+    "enonce": "Which type of vault, emblematic of Gothic art, rests on crisscrossing arches that meet at the keystone?",
+    "reponse": "Rib vault",
+    "choix": [
+      "Rib vault",
+      "Barrel vault",
+      "Semi-dome",
+      "Groin vault"
+    ],
+    "notesParChoix": {
+      "Barrel vault": "A continuous half-cylinder vault with no crossing arches: widely used in the Romanesque period, it bears down on the whole length of the walls.",
+      "Semi-dome": "A half dome (a quarter sphere) covering apses, from Antiquity to the end of Romanesque art.",
+      "Groin vault": "Born from the intersection of two barrel vaults: its groins are mere lines of intersection, with no load-bearing arches. The rib vault derives from it, but its ribs are true arches that carry the vault."
+    },
+    "explication": "In a rib vault, diagonal arches, the ribs, cross at the keystone and carry light webs; the thrusts are concentrated on the piers, braced by flying buttresses, and the walls can open up into large windows. Appearing as early as the late 11th century, in the middle of the Romanesque period (Durham, Lessay), it became the emblem of Gothic architecture.\n\nSource: https://fr.wikipedia.org/wiki/Croisée_d'ogives",
+    "astuce": null
+  },
+  {
+    "id": "c8485615-9e85-4d19-8050-c1802e31fdac",
+    "statut": "traduite",
+    "enonce": "Which architect, the first woman to receive the prestigious Pritzker Prize, in 2004, is known for her fluid, futuristic architectural forms?",
+    "reponse": "Zaha Hadid",
+    "choix": [
+      "Zaha Hadid",
+      "Kazuyo Sejima",
+      "Odile Decq",
+      "Denise Scott Brown"
+    ],
+    "notesParChoix": null,
+    "explication": "For a long time, she was better known for her unbuilt projects than for her buildings: her Hong Kong club, which won a prize in 1983, was never built, and her first major completed work, the Vitra Fire Station in Germany, dates from 1993.\n\nSource: https://fr.wikipedia.org/wiki/Zaha_Hadid",
+    "astuce": null
+  },
+  {
+    "id": "70a5d99b-f652-4805-9ef1-f0ed9dea20b5",
+    "statut": "traduite",
+    "enonce": "Which French artist, later a naturalized American, created “Maman,” a monumental sculpture of a giant spider, in 1999?",
+    "reponse": "Louise Bourgeois",
+    "choix": [
+      "Louise Bourgeois",
+      "Niki de Saint Phalle",
+      "Camille Claudel",
+      "Germaine Richier"
+    ],
+    "notesParChoix": {
+      "Niki de Saint Phalle": "Also a French-American artist, but the creator of the colorful Nanas.",
+      "Camille Claudel": "French sculptor (1864–1943), Rodin's collaborator, who died long before “Maman.”",
+      "Germaine Richier": "French sculptor (1902–1959) of hybrid figures, including a “Spider” as early as 1946 — but not “Maman.”"
+    },
+    "explication": "“The spider is an ode to my mother,” Louise Bourgeois said: her mother restored tapestries, a weaver like the spider. The original version of Maman, in stainless steel, belongs to Tate in London.\n\nSource: https://fr.wikipedia.org/wiki/Maman_(sculpture)",
+    "astuce": null
+  },
+  {
+    "id": "8bded073-ed46-4abc-8be7-098a1c6182e9",
+    "statut": "traduite",
+    "enonce": "Which opera singer, born in New York in 1923 and nicknamed “La Divina,” is considered one of the greatest sopranos of the 20th century?",
+    "reponse": "Maria Callas",
+    "choix": [
+      "Maria Callas",
+      "Renata Tebaldi",
+      "Joan Sutherland",
+      "Montserrat Caballé"
+    ],
+    "notesParChoix": {
+      "Renata Tebaldi": "Italian soprano born in Pesaro, billed for a time as Callas's great rival.",
+      "Joan Sutherland": "Australian soprano born in Sydney, nicknamed “La Stupenda.”",
+      "Montserrat Caballé": "Spanish soprano born in Barcelona, nicknamed “La Superba.”"
+    },
+    "explication": "The daughter of Greek immigrants, she renounced her American citizenship in 1966; her affair with the shipowner Aristotle Onassis left as strong a mark as her operatic career.\n\nSource: https://fr.wikipedia.org/wiki/Maria_Callas",
+    "astuce": null
+  },
+  {
+    "id": "016641f9-f640-4f95-85c5-97683c215ff9",
+    "statut": "traduite",
+    "enonce": "Which American dancer, a pioneer of modern dance, danced barefoot in a Greek-style tunic, rejecting the conventions of classical ballet and pointe shoes?",
+    "reponse": "Isadora Duncan",
+    "choix": [
+      "Isadora Duncan",
+      "Martha Graham",
+      "Loïe Fuller",
+      "Ruth St. Denis"
+    ],
+    "notesParChoix": {
+      "Martha Graham": "An American dancer of the next generation, another pioneer of modern dance.",
+      "Loïe Fuller": "An American dancer of the same era, another pioneer, famous for her “Serpentine Dance” and her veils.",
+      "Ruth St. Denis": "An American dancer of the same era, another pioneer, known for her Oriental-inspired dances such as “Radha” (1906)."
+    },
+    "explication": "Isadora Duncan (born in 1877 or 1878, died in 1927) rejected the conventions of classical ballet, dancing barefoot in a style inspired by ancient Greek figures and laying the foundations of modern dance.\n\nSource: https://fr.wikipedia.org/wiki/Isadora_Duncan",
+    "astuce": null
+  },
+  {
+    "id": "ec473d92-940c-48fb-b36a-1c9a6127a5a7",
+    "statut": "traduite",
+    "enonce": "Which American dancer and choreographer, named “Dancer of the Century” by Time magazine in 1998, developed the “contraction and release” technique, which makes the pelvis the center of movement?",
+    "reponse": "Martha Graham",
+    "choix": [
+      "Martha Graham",
+      "Isadora Duncan",
+      "Doris Humphrey",
+      "Katherine Dunham"
+    ],
+    "notesParChoix": {
+      "Isadora Duncan": "American too, but neither “contraction and release” nor Time's title belongs to her.",
+      "Doris Humphrey": "An American dancer and choreographer of the same generation, but “contraction and release” is not her technique.",
+      "Katherine Dunham": "An American dancer and choreographer too, but not the one Time honored in 1998."
+    },
+    "explication": "Time honored her posthumously: she had died in 1991, after creating 181 choreographic works.\n\nSource: https://fr.wikipedia.org/wiki/Martha_Graham",
+    "astuce": null
+  },
+  {
+    "id": "b25b3a5e-a551-4af7-b1cb-0600c1644327",
+    "statut": "traduite",
+    "enonce": "Which Mexican painter, who learned to paint while bedridden after a serious bus accident in 1925, left 55 self-portraits?",
+    "reponse": "Frida Kahlo",
+    "choix": [
+      "Frida Kahlo",
+      "Remedios Varo",
+      "Leonora Carrington",
+      "Tina Modotti"
+    ],
+    "notesParChoix": null,
+    "explication": "Confined to her bed after the accident, she painted with the help of a mirror fixed above her: of her 143 paintings, 55 are self-portraits. In 1929 she married the muralist Diego Rivera.\n\nSource: https://fr.wikipedia.org/wiki/Frida_Kahlo",
+    "astuce": null
+  },
+  {
+    "id": "e4979886-e9cd-468a-b044-7c8dc8f8ef1e",
+    "statut": "traduite",
+    "enonce": "Which marble statue, at the center of Pope Julius II's tomb in San Pietro in Vincoli in Rome, depicts a prophet with horns?",
+    "reponse": "Moses",
+    "choix": [
+      "Moses",
+      "David",
+      "The Thinker",
+      "Lo Zuccone"
+    ],
+    "notesParChoix": {
+      "David": "A biblical hero without horns, who is not part of Julius II's tomb.",
+      "The Thinker": "It does not depict a prophet and is not part of Julius II's tomb.",
+      "Lo Zuccone": "Also a marble statue of a prophet, but without horns, and carved for a bell tower, not a tomb."
+    },
+    "explication": "The horns come from the Vulgate, Saint Jerome's Latin Bible, which calls the face of Moses “horned” when he comes down from Sinai, where the Hebrew rather suggests a radiant face; the statue is one of the last to follow this tradition.\n\nSource: https://en.wikipedia.org/wiki/Horns_of_Moses",
+    "astuce": null
+  },
+  {
+    "id": "9292e01d-5777-4ffe-b438-3f030fcde76e",
+    "statut": "traduite",
+    "enonce": "Which song structure, exemplified by “Over the Rainbow,” presents the same section three times, with a bridge before the last one?",
+    "reponse": "AABA form",
+    "choix": [
+      "AABA form",
+      "Verse–chorus form",
+      "ABAB form",
+      "AABABA form"
+    ],
+    "notesParChoix": {
+      "Verse–chorus form": "It alternates verses and a chorus; AABA form has no chorus, but a bridge.",
+      "ABAB form": "Two sections alternating equally: the main section returns only twice.",
+      "AABABA form": "An AABA extended by a second bridge and a final return of A, like the Beatles' “Yesterday.”"
+    },
+    "explication": "Section A carries the main melody; section B, the bridge (or “middle eight”), provides contrast before the final return of A. With eight-bar sections, it is also called 32-bar form: the form of most jazz standards that came out of Broadway.\n\nSource: https://fr.wikipedia.org/wiki/Forme_AABA",
+    "astuce": null
+  },
+  {
+    "id": "5490e730-dff3-4378-8ee0-f58bf67a2fa9",
+    "statut": "traduite",
+    "enonce": "Which work by Masaccio, painted in Florence around 1425–1428, is one of the first paintings to apply linear perspective, with its trompe-l'œil coffered vault?",
+    "reponse": "The Holy Trinity",
+    "choix": [
+      "The Holy Trinity",
+      "The Tribute Money",
+      "The Adoration of the Magi",
+      "The Expulsion from Eden"
+    ],
+    "notesParChoix": {
+      "The Tribute Money": "A fresco by Masaccio in the Brancacci Chapel (1424–1427), also in perspective, its vanishing lines converging on Christ's face; but with no trompe-l'œil vault.",
+      "The Adoration of the Magi": "The central panel of the predella of the Pisa Polyptych, painted by Masaccio in 1426, now in Berlin.",
+      "The Expulsion from Eden": "A fresco by Masaccio in the Brancacci Chapel (1424–1425), famous for Adam and Eve's despair."
+    },
+    "explication": "In the church of Santa Maria Novella, God the Father holds up the cross of Christ beneath a coffered barrel vault painted in trompe-l'œil: according to Vasari, “the vault seems to be sunk into the wall.” The Tribute Money, also by Masaccio, applies perspective as well.\n\nSource: https://fr.wikipedia.org/wiki/La_Trinit%C3%A9_(Masaccio)",
+    "astuce": null
+  },
+  {
+    "id": "37e79af5-e5d6-4a97-8b00-f05bf10a1841",
+    "statut": "traduite",
+    "enonce": "Who painted the Mona Lisa?",
+    "reponse": "Leonardo da Vinci",
+    "choix": [
+      "Leonardo da Vinci",
+      "Michelangelo",
+      "Raphael",
+      "Sandro Botticelli"
+    ],
+    "notesParChoix": {
+      "Michelangelo": "Leonardo's rival and contemporary, sculptor of David (1504) and painter of the Sistine Chapel ceiling (1508–1512), but not of the Mona Lisa.",
+      "Raphael": "He drew inspiration from it: around 1504, he drew a “Mona Lisa” after Leonardo, which he is thought to have used for his “Young Woman with a Unicorn” (1505).",
+      "Sandro Botticelli": "A Florentine of the previous generation (1445–1510), painter of “The Birth of Venus”; he did not paint the Mona Lisa."
+    },
+    "explication": "Painted around 1503–1519, it never left Leonardo, who still had it with him in Amboise, where he died in 1519. It is now protected behind bulletproof glass at the Louvre after several acts of vandalism. Its enigmatic smile, achieved through the sfumato technique, has fueled interpretations for centuries.\n\nSource: https://fr.wikipedia.org/wiki/La_Joconde",
+    "astuce": null
+  },
+  {
+    "id": "ae11291f-287f-4e30-814c-f3223cf10d65",
+    "statut": "traduite",
+    "enonce": "Who painted “Guernica,” denouncing the bombings of the Spanish Civil War?",
+    "reponse": "Pablo Picasso",
+    "choix": [
+      "Pablo Picasso",
+      "Salvador Dalí",
+      "Francisco de Goya",
+      "Joan Miró"
+    ],
+    "notesParChoix": null,
+    "explication": "Painted in a few weeks in 1937 for the International Exposition in Paris, this monumental painting in black, white, and gray denounces the bombing of the Basque town of Guernica by the German and Italian air forces.\n\nSource: https://fr.wikipedia.org/wiki/Guernica_(Picasso)",
+    "astuce": null
+  },
+  {
+    "id": "80bf1406-d70d-4bc1-b7cf-ce89d28600db",
+    "statut": "traduite",
+    "enonce": "Who painted “The Creation of Adam,” on the vault of a Vatican chapel, between 1508 and 1512?",
+    "reponse": "Michelangelo",
+    "choix": [
+      "Michelangelo",
+      "Raphael",
+      "Titian",
+      "Leonardo da Vinci"
+    ],
+    "notesParChoix": {
+      "Raphael": "At the same time, he was painting the Room of the Segnatura (1508–1511) in the Vatican, not the Creation of Adam.",
+      "Titian": "A Venetian master of color, he had no part in this vault.",
+      "Leonardo da Vinci": "His great mural is The Last Supper, in Milan; he did not work on this vault."
+    },
+    "explication": "Contrary to legend, Michelangelo did not paint the Sistine Chapel ceiling lying on his back: he worked standing, head tilted back, on a scaffold of his own design. Almost single-handedly, he painted some 350 figures there.\n\nSource: https://fr.wikipedia.org/wiki/Plafond_de_la_chapelle_Sixtine",
+    "astuce": null
+  },
+  {
+    "id": "4a947a9f-f443-4260-b2be-1189fa878e28",
+    "statut": "traduite",
+    "enonce": "Who sculpted the marble David, more than five meters tall?",
+    "reponse": "Michelangelo",
+    "choix": [
+      "Michelangelo",
+      "Donatello",
+      "Bernini",
+      "Auguste Rodin"
+    ],
+    "notesParChoix": {
+      "Donatello": "His famous bronze David, 1.58 m tall, is also on display in Florence, at the Bargello, but the marble giant of more than five meters is by Michelangelo.",
+      "Bernini": "His marble David (1623–1624), caught in the act of slinging the stone, is 1.70 m tall and stands in Rome, in the Galleria Borghese.",
+      "Auguste Rodin": "A 19th-century French sculptor, creator of “The Thinker”: he went to Italy to study Michelangelo in 1875, nearly four centuries after the David."
+    },
+    "explication": "Carved from a single block of Carrara marble between 1501 and 1504, this statue more than 5 meters tall depicts the biblical hero just before his fight with Goliath.\n\nSource: https://fr.wikipedia.org/wiki/David_(Michel-Ange)",
+    "astuce": null
+  }
+]

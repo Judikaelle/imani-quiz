@@ -1,0 +1,868 @@
+[
+  {
+    "id": "a2a2c7c3-6b43-4be3-91ae-d86a204439f1",
+    "statut": "traduite",
+    "enonce": "Which physical quantity measures the amount of electrical energy consumed or produced per unit of time?",
+    "reponse": "Electric power",
+    "choix": [
+      "Electric power",
+      "Voltage",
+      "Electric charge",
+      "Electrical resistance"
+    ],
+    "notesParChoix": {
+      "Voltage": "Measured in volts: it's one of the two factors of power (P = U × I), not power itself.",
+      "Electric charge": "Measured in coulombs: it's an amount of electricity, not a rate of energy flow.",
+      "Electrical resistance": "Measured in ohms: it tells how strongly a conductor opposes the flow of current."
+    },
+    "explication": "Expressed in watts, in direct current it equals voltage multiplied by current: P = U × I. The electricity bill, however, counts energy, in kilowatt-hours: a power multiplied by a duration.\n\nSource: https://fr.wikipedia.org/wiki/Puissance_%C3%A9lectrique",
+    "astuce": "Remember PIE: P = I × E, power equals current times voltage (written E or U)."
+  },
+  {
+    "id": "b83dbf1a-40cc-4697-8981-aa6e9a6d7ce1",
+    "statut": "traduite",
+    "enonce": "Which physical quantity, expressed in volts, measures the electric potential difference between two points in a circuit?",
+    "reponse": "Voltage",
+    "choix": [
+      "Voltage",
+      "Current",
+      "Resistance",
+      "Power"
+    ],
+    "notesParChoix": null,
+    "explication": "It's this potential difference that “pushes” electrons to flow around a closed circuit, a bit like a pressure difference pushes water through a pipe.\n\nSource: https://fr.wikipedia.org/wiki/Tension_%C3%A9lectrique",
+    "astuce": "Measured in VOLTS, named for Volta: VOLTage is the electrical “pressure” in a circuit."
+  },
+  {
+    "id": "2f2b0db9-c1fb-40a5-963c-d10b5f7279b5",
+    "statut": "traduite",
+    "enonce": "Which fundamental interaction holds protons and neutrons together in the atomic nucleus?",
+    "reponse": "The strong interaction",
+    "choix": [
+      "The strong interaction",
+      "The weak interaction",
+      "Gravity",
+      "Electromagnetism"
+    ],
+    "notesParChoix": null,
+    "explication": "It's the most powerful of the four fundamental interactions of physics, but it acts only over very short distances — at the scale of the atomic nucleus, it far outweighs the electric repulsion between protons.\n\nSource: https://fr.wikipedia.org/wiki/Interaction_forte",
+    "astuce": "It takes a STRONG force to glue together protons that repel each other: the strong interaction."
+  },
+  {
+    "id": "1592467d-9fe5-41fd-82b3-fd91dfab1bb5",
+    "statut": "traduite",
+    "enonce": "Which physical law states that, at constant temperature, the pressure and volume of a gas are inversely proportional?",
+    "reponse": "Boyle's law",
+    "choix": [
+      "Boyle's law",
+      "Coulomb's law",
+      "Ohm's law",
+      "Snell's law"
+    ],
+    "notesParChoix": {
+      "Coulomb's law": "It gives the force between two electrically charged particles (Coulomb, 1785).",
+      "Ohm's law": "It relates the voltage across an electrical component to the current flowing through it (Ohm, 1827).",
+      "Snell's law": "It describes the reflection and refraction of light at the boundary between two media."
+    },
+    "explication": "Robert Boyle published it in 1662, and Edme Mariotte rediscovered it in 1676 (hence “Boyle–Mariotte law” in French): the product P × V stays constant as long as the temperature doesn't change. It only holds well at low pressures, generally below 10 bar.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Boyle-Mariotte",
+    "astuce": null
+  },
+  {
+    "id": "222a2249-ccdf-47d7-a4ce-0a2211d8d43a",
+    "statut": "traduite",
+    "enonce": "Which physical law states that in an electric circuit, current is proportional to the applied voltage and inversely proportional to the resistance?",
+    "reponse": "Ohm's law",
+    "choix": [
+      "Ohm's law",
+      "Coulomb's law",
+      "Faraday's law",
+      "Joule's law"
+    ],
+    "notesParChoix": null,
+    "explication": "Formulated by Georg Ohm in 1827, this fundamental law of electricity is written U = R × I.\n\nSource: https://fr.wikipedia.org/wiki/Loi_d%27Ohm",
+    "astuce": "Resistance is measured in ohms (Ω): the law linking it to current and voltage is Ohm's."
+  },
+  {
+    "id": "adc70279-d94b-4e46-b99c-ef59f11a3d1a",
+    "statut": "traduite",
+    "enonce": "Which physical law, stated in 1785, relates the electric force between two point charges to the distance between them?",
+    "reponse": "Coulomb's law",
+    "choix": [
+      "Coulomb's law",
+      "Gauss's law",
+      "Lenz's law",
+      "Kirchhoff's law"
+    ],
+    "notesParChoix": null,
+    "explication": "French physicist Charles-Augustin de Coulomb established it with a torsion balance of his own invention: the force is proportional to the product of the charges and to the inverse square of the distance, like Newton's gravitation.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Coulomb_(%C3%A9lectrostatique)",
+    "astuce": "A force between two CHARGES? Think of the unit of electric charge: the COULOMB."
+  },
+  {
+    "id": "54c6a073-8ad2-42d4-ab8b-0f51ef2cd232",
+    "statut": "traduite",
+    "enonce": "Which law states that the pressure of a mixture of ideal gases equals the sum of the partial pressures of its components?",
+    "reponse": "Dalton's law",
+    "choix": [
+      "Dalton's law",
+      "Raoult's law",
+      "Henry's law",
+      "Avogadro's law"
+    ],
+    "notesParChoix": {
+      "Raoult's law": "In an ideal solution, it relates the partial vapor pressure of a component to its mole fraction in the liquid.",
+      "Henry's law": "It relates the amount of gas dissolved in a liquid to the partial pressure of that gas above the liquid.",
+      "Avogadro's law": "It says that equal volumes of gases, at the same temperature and pressure, contain the same number of molecules."
+    },
+    "explication": "A gas's partial pressure is the pressure it would have if it alone filled the whole volume: in air, about 78% of the pressure thus comes from nitrogen and 21% from oxygen. John Dalton discovered this law in 1801.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Dalton",
+    "astuce": "Like the outlaw Dalton Gang riding together, the gases in a mix add up their pressures."
+  },
+  {
+    "id": "08f1b405-3ec9-40e7-8de0-2db1ad6b612c",
+    "statut": "traduite",
+    "enonce": "Which mission put the first humans on the Moon, in 1969?",
+    "reponse": "Apollo 11",
+    "choix": [
+      "Apollo 11",
+      "Apollo 13",
+      "Sputnik 1",
+      "Gemini 4"
+    ],
+    "notesParChoix": null,
+    "explication": "Neil Armstrong and Buzz Aldrin walked on the Moon on July 21, 1969 (UTC), while Michael Collins stayed in lunar orbit aboard the command module — a feat watched live by some 600 million viewers.\n\nSource: https://fr.wikipedia.org/wiki/Apollo_11",
+    "astuce": "The “11” in Apollo 11 is two figures standing on the Moon: Armstrong and Aldrin."
+  },
+  {
+    "id": "7ca52067-5420-440b-82b9-bd0f5ad9b19e",
+    "statut": "traduite",
+    "enonce": "Which space mission landed the first probe on a comet, in 2014?",
+    "reponse": "Rosetta",
+    "choix": [
+      "Rosetta",
+      "Voyager 1",
+      "Cassini–Huygens",
+      "New Horizons"
+    ],
+    "notesParChoix": {
+      "Voyager 1": "NASA probe launched in 1977 to study the outer planets, such as Jupiter and Saturn, not comets.",
+      "Cassini–Huygens": "Its European lander, Huygens, touched down in 2005 on Titan, a moon of Saturn, not on a comet.",
+      "New Horizons": "NASA probe that flew past Pluto in 2015, without landing."
+    },
+    "explication": "The Philae lander, released by the European Space Agency's Rosetta probe, touched down on comet Churyumov–Gerasimenko after a journey of more than ten years.\n\nSource: https://fr.wikipedia.org/wiki/Rosetta_(sonde_spatiale)",
+    "astuce": "As the ROSETTA Stone cracked hieroglyphs, ROSETTA was meant to crack the secrets of comets."
+  },
+  {
+    "id": "a7aad8de-c172-4923-8a05-9ed5ee8e2601",
+    "statut": "traduite",
+    "enonce": "Which subatomic particle, with no electric charge, makes up the atomic nucleus along with protons?",
+    "reponse": "The neutron",
+    "choix": [
+      "The neutron",
+      "The electron",
+      "The photon",
+      "The positron"
+    ],
+    "notesParChoix": {
+      "The electron": "A negatively charged particle, found around the nucleus, not inside it.",
+      "The photon": "A particle of light, also uncharged, but not a building block of the nucleus.",
+      "The positron": "The electron's antiparticle, positively charged, emitted in β+ decay."
+    },
+    "explication": "Discovered by James Chadwick in 1932, the neutron has a mass very close to the proton's but no electric charge — its number in the nucleus determines an element's isotope. Made of three quarks, it is not an elementary particle.\n\nSource: https://fr.wikipedia.org/wiki/Neutron",
+    "astuce": "NEUTRon, as in NEUTRal: the particle in the nucleus that carries no charge."
+  },
+  {
+    "id": "1d6c5e28-a2f2-4523-b09e-86734625650b",
+    "statut": "traduite",
+    "enonce": "Which particle, predicted in theory in 1964 and discovered at CERN in 2012, explains why some elementary particles have mass?",
+    "reponse": "The Higgs boson",
+    "choix": [
+      "The Higgs boson",
+      "The W boson",
+      "The top quark",
+      "The neutrino"
+    ],
+    "notesParChoix": null,
+    "explication": "Its discovery at the Large Hadron Collider confirmed the prediction of François Englert and Peter Higgs, who were awarded the 2013 Nobel Prize in Physics. It's also called the BEH boson, for Brout, Englert, and Higgs, who postulated it in 1964.\n\nSource: https://fr.wikipedia.org/wiki/Boson_de_Higgs",
+    "astuce": null
+  },
+  {
+    "id": "5e1f7a04-0504-45e4-bd1f-e28b029b20d9",
+    "statut": "traduite",
+    "enonce": "Which planet in the Solar System spins “on its side,” with its rotation axis almost lying flat?",
+    "reponse": "Uranus",
+    "choix": [
+      "Uranus",
+      "Neptune",
+      "Venus",
+      "Mars"
+    ],
+    "notesParChoix": {
+      "Neptune": "Its neighbor, another ice giant, has an axis tilted about 28°, close to Earth's (23°): it spins “upright.”",
+      "Venus": "Axis tilted about 177°: Venus spins almost “upside down,” in retrograde, but not lying on its side.",
+      "Mars": "Axis tilted about 25°, close to Earth's: hence seasons, as on our planet."
+    },
+    "explication": "Its axis is tilted about 98 degrees, probably as the result of a major collision in its past: lying almost in the plane of its orbit, the planet turns first one pole, then the other, toward the Sun, and each pole gets about 42 years of continuous daylight, followed by as many of night.\n\nSource: https://fr.wikipedia.org/wiki/Uranus_(plan%C3%A8te)",
+    "astuce": null
+  },
+  {
+    "id": "459d20e0-62b6-4423-a191-7bf53ca40303",
+    "statut": "traduite",
+    "enonce": "Which planet is nicknamed the “Red Planet”?",
+    "reponse": "Mars",
+    "choix": [
+      "Mars",
+      "Venus",
+      "Jupiter",
+      "Mercury"
+    ],
+    "notesParChoix": {
+      "Venus": "The “Morning Star” or “Evening Star,” the brightest object in the night sky after the Moon, veiled in thick clouds of sulfuric acid.",
+      "Jupiter": "A gas giant: its Great Red Spot is an anticyclonic storm, not the color of the planet.",
+      "Mercury": "The planet closest to the Sun, its surface riddled with craters like the Moon's."
+    },
+    "explication": "Its color comes from the iron oxide (rust) that coats its rocks and dust. Lifted by the winds, this dust also tints its sky, which turns blue only around the setting Sun, as the Viking probes discovered.\n\nSource: https://fr.wikipedia.org/wiki/Mars_(plan%C3%A8te)",
+    "astuce": "Mars, god of war, has the color of blood: red."
+  },
+  {
+    "id": "30af3463-56e1-4d00-af4f-5ea125f722a7",
+    "statut": "traduite",
+    "enonce": "Which planet has the most visible and spectacular rings in the Solar System?",
+    "reponse": "Saturn",
+    "choix": [
+      "Saturn",
+      "Jupiter",
+      "Uranus",
+      "Neptune"
+    ],
+    "notesParChoix": null,
+    "explication": "These rings, made mostly of ice and rocky dust, stretch over hundreds of thousands of kilometers but are, in places, only about ten meters thick. Jupiter, Uranus, and Neptune have rings too, but so faint that they were only discovered from 1977 onward; Saturn's were glimpsed by Galileo as early as 1610.\n\nSource: https://fr.wikipedia.org/wiki/Saturne_(plan%C3%A8te)",
+    "astuce": null
+  },
+  {
+    "id": "2928a8c7-e056-4335-b53c-dcbd0adc98e2",
+    "statut": "traduite",
+    "enonce": "Which property of an object is its resistance to any change in motion, all the greater as its mass is large?",
+    "reponse": "Inertia",
+    "choix": [
+      "Inertia",
+      "Acceleration",
+      "Velocity",
+      "Momentum"
+    ],
+    "notesParChoix": null,
+    "explication": "It's this property that throws passengers forward when a car brakes suddenly: the body “resists” the change in speed as long as no force acts on it.\n\nSource: https://fr.wikipedia.org/wiki/Inertie",
+    "astuce": "INERTia, as in INERT: left to itself, a body changes nothing about its motion."
+  },
+  {
+    "id": "843c216a-8746-4b4d-b8bf-3cf4ef1abbc6",
+    "statut": "traduite",
+    "enonce": "Which unit measures the distance light travels in one year?",
+    "reponse": "The light-year",
+    "choix": [
+      "The light-year",
+      "The parsec",
+      "The astronomical unit",
+      "The megaparsec"
+    ],
+    "notesParChoix": {
+      "The parsec": "About 3.26 light-years; its name is a contraction of “parallax second.”",
+      "The astronomical unit": "Roughly the distance from Earth to the Sun, about 150 million kilometers.",
+      "The megaparsec": "A million parsecs, about 3.26 million light-years: the scale of distances between galaxies."
+    },
+    "explication": "A light-year is about 9.46 trillion kilometers. Observing a star 1,000 light-years away therefore means seeing the light it emitted 1,000 years ago.\n\nSource: https://fr.wikipedia.org/wiki/Ann%C3%A9e-lumi%C3%A8re",
+    "astuce": null
+  },
+  {
+    "id": "50c974ff-b4de-48de-a8ce-9f8f27dc493e",
+    "statut": "traduite",
+    "enonce": "Which unit measures the frequency of a wave?",
+    "reponse": "The hertz",
+    "choix": [
+      "The hertz",
+      "The watt",
+      "The volt",
+      "The newton"
+    ],
+    "notesParChoix": {
+      "The watt": "Unit of power: one watt equals one joule per second.",
+      "The volt": "Unit of voltage, named after Alessandro Volta, inventor of the battery.",
+      "The newton": "Unit of force, named after Isaac Newton."
+    },
+    "explication": "One hertz is one cycle per second. Sound audible to the human ear ranges from about 20 Hz to 20,000 Hz, while home Wi-Fi operates at around 2.4 or 5 billion hertz (GHz).\n\nSource: https://fr.wikipedia.org/wiki/Hertz_(unit%C3%A9)",
+    "astuce": "Hertz sounds like German Herz, “heart”: a heart beating once per second beats at 1 hertz."
+  },
+  {
+    "id": "ccce6f96-dc57-4728-b6c8-71eb6f179438",
+    "statut": "traduite",
+    "enonce": "Which three Soviet physicists received the 1958 Nobel Prize in Physics for discovering and interpreting the effect that makes the water in nuclear reactors glow blue?",
+    "reponse": "Pavel Cherenkov, Ilya Frank and Igor Tamm",
+    "choix": [
+      "Pavel Cherenkov, Ilya Frank and Igor Tamm",
+      "Lev Landau, Pyotr Kapitsa and Nikolay Bogolyubov",
+      "Andrei Sakharov, Igor Kurchatov and Yulii Khariton",
+      "Vitaly Ginzburg, Alexei Abrikosov and Pyotr Kapitsa"
+    ],
+    "notesParChoix": {
+      "Lev Landau, Pyotr Kapitsa and Nikolay Bogolyubov": "Real Soviet physicists, but none of them received the 1958 Nobel.",
+      "Andrei Sakharov, Igor Kurchatov and Yulii Khariton": "Physicists associated with the Soviet nuclear program, unrelated to the 1958 Nobel.",
+      "Vitaly Ginzburg, Alexei Abrikosov and Pyotr Kapitsa": "Real Soviet physicists too, but none was honored in 1958."
+    },
+    "explication": "Cherenkov studied the phenomenon from 1934; Frank and Tamm gave its theoretical explanation in 1937: a charged particle exceeds, in a medium, the speed of light in that medium. This is the Cherenkov effect.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Tcherenkov",
+    "astuce": null
+  },
+  {
+    "id": "66224cbf-83e3-4692-92b0-4bfe4e16b35f",
+    "statut": "traduite",
+    "enonce": "Who formulated the theory of general relativity?",
+    "reponse": "Albert Einstein",
+    "choix": [
+      "Albert Einstein",
+      "Isaac Newton",
+      "Niels Bohr",
+      "Max Planck"
+    ],
+    "notesParChoix": {
+      "Isaac Newton": "Author of universal gravitation, which general relativity encompasses and supersedes.",
+      "Niels Bohr": "Danish physicist, a builder of quantum mechanics, Nobel Prize 1922.",
+      "Max Planck": "Founder of quantum theory, Nobel Prize 1918."
+    },
+    "explication": "Published in 1915, this theory describes gravity not as a classical force but as a curvature of spacetime caused by the mass of objects — confirmed experimentally as early as 1919.\n\nSource: https://fr.wikipedia.org/wiki/Relativit%C3%A9_g%C3%A9n%C3%A9rale",
+    "astuce": "Einstein sounds like “ein Stein,” a stone: on a taut sheet, it dents it as mass curves spacetime."
+  },
+  {
+    "id": "cad749ad-f79e-400b-ba50-581289bd7b09",
+    "statut": "traduite",
+    "enonce": "Who proposed, in 1964, the name “quark” for these elementary particles, borrowing it from James Joyce's novel Finnegans Wake?",
+    "reponse": "Murray Gell-Mann",
+    "choix": [
+      "Murray Gell-Mann",
+      "Richard Feynman",
+      "Sheldon Glashow",
+      "Steven Weinberg"
+    ],
+    "notesParChoix": {
+      "Richard Feynman": "Coined the name “partons” for the constituents of hadrons, later identified with quarks, but did not come up with the name “quark.”",
+      "Sheldon Glashow": "Predicted with James Bjorken, in 1964, a fourth quark flavor, “charm,” but did not come up with the name “quark.”",
+      "Steven Weinberg": "Contributed to electroweak unification, unrelated to the choice of the name “quark.”"
+    },
+    "explication": "Gell-Mann took the word “quark” from the line “Three quarks for Muster Mark!” in Joyce's novel, to name the elementary constituents of hadrons.\n\nSource: https://fr.wikipedia.org/wiki/Quark",
+    "astuce": null
+  },
+  {
+    "id": "fdbc2a5b-4dd7-42e1-8105-4e88ec4a2fb0",
+    "statut": "traduite",
+    "enonce": "Who was the first human being to travel into space, in 1961?",
+    "reponse": "Yuri Gagarin",
+    "choix": [
+      "Yuri Gagarin",
+      "Neil Armstrong",
+      "Valentina Tereshkova",
+      "Alan Shepard"
+    ],
+    "notesParChoix": null,
+    "explication": "The Soviet cosmonaut completed one full orbit of Earth aboard Vostok 1 on April 12, 1961, a 108-minute flight that marked a decisive turning point in the space race.\n\nSource: https://fr.wikipedia.org/wiki/Youri_Gagarine",
+    "astuce": null
+  },
+  {
+    "id": "eddb14b3-f6e9-4586-bc35-45f2135fec63",
+    "statut": "traduite",
+    "enonce": "Without relativistic corrections, by how much would GPS satellite clocks drift each day relative to clocks on Earth?",
+    "reponse": "About 38 microseconds per day",
+    "choix": [
+      "About 38 microseconds per day",
+      "About 3.8 microseconds per day",
+      "About 380 microseconds per day",
+      "About 38 milliseconds per day"
+    ],
+    "notesParChoix": {
+      "About 3.8 microseconds per day": "This value is ten times too small compared with the relativistic drift actually calculated.",
+      "About 380 microseconds per day": "This value is ten times too large compared with the relativistic drift actually calculated.",
+      "About 38 milliseconds per day": "This value, a thousand times too large, would correspond to a positioning error of several thousand kilometers."
+    },
+    "explication": "Special relativity slows GPS satellite clocks by 7 µs/day, while general relativity speeds them up by 45 µs/day; the net result is a gain of 38 µs/day, corrected to keep the system accurate.\n\nSource: https://fr.wikipedia.org/wiki/Global_Positioning_System",
+    "astuce": null
+  },
+  {
+    "id": "583f6dd4-5eef-42c7-b559-7448587887bf",
+    "statut": "traduite",
+    "enonce": "According to the Stefan–Boltzmann law, established experimentally by Josef Stefan in 1879, the total power radiated per unit area by an ideal body that absorbs all the radiation it receives is proportional to which power of its absolute temperature?",
+    "reponse": "The fourth power (T⁴)",
+    "choix": [
+      "The fourth power (T⁴)",
+      "The second power (T²)",
+      "The square root of T",
+      "Temperature itself (T¹)"
+    ],
+    "notesParChoix": {
+      "The second power (T²)": "Too low: with T², doubling the temperature would multiply the power by only 4, instead of 16.",
+      "The square root of T": "Power would grow more and more slowly, whereas it soars as the temperature rises.",
+      "Temperature itself (T¹)": "A simple linear proportionality would badly underestimate the radiation at high temperatures."
+    },
+    "explication": "M = σT⁴: doubling the absolute temperature multiplies the radiated power by 16. Stefan derived it from John Tyndall's measurements; his student Ludwig Boltzmann proved it from thermodynamics in 1884.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Stefan-Boltzmann",
+    "astuce": "Ste-fan-Boltz-mann: four syllables, like the exponent in T⁴."
+  },
+  {
+    "id": "790a7a86-db35-4736-baf9-c619fbb1d1a2",
+    "statut": "traduite",
+    "enonce": "According to the theory of relativity, which speed is the absolute limit at which matter and information can travel in the universe?",
+    "reponse": "The speed of light in a vacuum",
+    "choix": [
+      "The speed of light in a vacuum",
+      "The speed of sound",
+      "Earth's rotational speed",
+      "The Moon's orbital speed"
+    ],
+    "notesParChoix": {
+      "The speed of sound": "The “sound barrier” can be broken: supersonic aircraft fly faster than sound.",
+      "Earth's rotational speed": "A satellite in orbit moves much faster than the ground turns.",
+      "The Moon's orbital speed": "Probes sent to other planets already travel faster than the Moon in its orbit."
+    },
+    "explication": "It is exactly 299,792,458 m/s, or about 300,000 km/s. In 1905, Einstein postulated that it is the same for every non-accelerating observer, whatever the motion of the source; special relativity deduces from this that no object with mass can reach it, and no signal can exceed it.\n\nSource: https://fr.wikipedia.org/wiki/Vitesse_de_la_lumi%C3%A8re",
+    "astuce": null
+  },
+  {
+    "id": "49248e4a-a547-4c1c-91e3-9a4bf9650ac3",
+    "statut": "traduite",
+    "enonce": "According to Bernoulli's principle for an ideal fluid in steady flow, what happens when the speed of a fluid increases in a horizontal pipe?",
+    "reponse": "Its pressure decreases",
+    "choix": [
+      "Its pressure decreases",
+      "Its pressure increases",
+      "Its density increases",
+      "Its temperature rises proportionally"
+    ],
+    "notesParChoix": {
+      "Its pressure increases": "That's the reverse of the actual relationship between speed and pressure according to Bernoulli.",
+      "Its density increases": "Classic Bernoulli's principle assumes an incompressible fluid, with constant density.",
+      "Its temperature rises proportionally": "Bernoulli's principle does not directly relate speed and temperature."
+    },
+    "explication": "Bernoulli's principle, established by Daniel Bernoulli in 1738, shows that the sum of kinetic, potential, and pressure energy is conserved along a streamline: a higher speed goes with a lower pressure.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Bernoulli",
+    "astuce": null
+  },
+  {
+    "id": "486b0e8b-c09f-43f7-89eb-4414e2241da4",
+    "statut": "traduite",
+    "enonce": "On what exact date did the kilogram stop being defined by a metal cylinder (the “Big K”) and get redefined using the Planck constant?",
+    "reponse": "May 20, 2019",
+    "choix": [
+      "May 20, 2019",
+      "November 16, 2018",
+      "May 20, 1875",
+      "June 22, 1799"
+    ],
+    "notesParChoix": {
+      "November 16, 2018": "The day of the vote at the 26th General Conference on Weights and Measures, in Versailles: the new definition only took effect six months later, on May 20, 2019.",
+      "May 20, 1875": "The right day, but not the right year: on that day, seventeen states signed the Metre Convention, which World Metrology Day celebrates every May 20.",
+      "June 22, 1799": "On that day, the “Kilogram of the Archives,” a platinum standard, was deposited in the Archives: the start of defining the kilogram by a metal object, not its end."
+    },
+    "explication": "Voted on November 16, 2018, by the 26th General Conference on Weights and Measures, the revision of the International System of Units took effect on May 20, 2019: since then, the kilogram has been defined using the Planck constant, no longer by the mass of the international prototype, the “Big K.” May 20 is also the anniversary of the Metre Convention, signed in 1875.\n\nSource: https://fr.wikipedia.org/wiki/Kilogramme",
+    "astuce": "The new kilogram took effect on a holiday: May 20, 2019, World Metrology Day."
+  },
+  {
+    "id": "bf43c957-d5d7-45a9-b497-7349e4ff1f23",
+    "statut": "traduite",
+    "enonce": "What is the reasoning error of ignoring how common a phenomenon is in the general population and focusing on a specific case, such as a medical test result?",
+    "reponse": "Base rate neglect",
+    "choix": [
+      "Base rate neglect",
+      "The gambler's fallacy",
+      "Regression to the mean",
+      "Simpson's paradox"
+    ],
+    "notesParChoix": null,
+    "explication": "With a 99% reliable test and a disease that affects 1 person in 10,000, fewer than 1% of positive tests point to someone actually sick: the false positives, drawn from the huge healthy population, swamp them.\n\nSource: https://fr.wikipedia.org/wiki/Oubli_de_la_fréquence_de_base",
+    "astuce": null
+  },
+  {
+    "id": "d7164a6d-369c-4d74-8c43-85ded940af63",
+    "statut": "traduite",
+    "enonce": "What is the error of judging the odds of success by studying only the companies still in business or the investment funds still open, forgetting all those that disappeared?",
+    "reponse": "Survivorship bias",
+    "choix": [
+      "Survivorship bias",
+      "Confirmation bias",
+      "The gambler's fallacy",
+      "Base rate neglect"
+    ],
+    "notesParChoix": null,
+    "explication": "Studying only the start-ups that succeeded to deduce a recipe for success ignores all those, often far more numerous, that followed the same recipe and failed.\n\nSource: https://fr.wikipedia.org/wiki/Biais_des_survivants",
+    "astuce": "Think of the bullet-riddled planes returning from missions: only the SURVIVORS get studied."
+  },
+  {
+    "id": "e9ad8f88-47f8-48d3-b611-30ef6168e93b",
+    "statut": "traduite",
+    "enonce": "What is the name of the 1967 experiment in which Ron Jones, a history teacher at a Palo Alto high school, created an authoritarian movement among his students within a few days?",
+    "reponse": "The Third Wave experiment",
+    "choix": [
+      "The Third Wave experiment",
+      "The Stanford prison experiment",
+      "The Milgram experiment",
+      "The Robbers Cave experiment"
+    ],
+    "notesParChoix": null,
+    "explication": "To show how ordinary Germans could have followed Nazism, Jones imposed discipline, a salute, and membership cards; overwhelmed, he stopped everything after five days. The story inspired the German film Die Welle (The Wave, 2008).\n\nSource: https://fr.wikipedia.org/wiki/Exp%C3%A9rience_de_la_Troisi%C3%A8me_Vague",
+    "astuce": "Per Jones, the name comes from surfing: the THIRD WAVE in a set is supposedly the strongest."
+  },
+  {
+    "id": "e05ea090-81b3-43aa-936c-85628da336db",
+    "statut": "traduite",
+    "enonce": "What is the cognitive bias that changes a decision depending on how the same choice is worded, for example “200 lives saved out of 600” or “400 deaths out of 600”?",
+    "reponse": "The framing effect",
+    "choix": [
+      "The framing effect",
+      "Confirmation bias",
+      "Anchoring bias",
+      "The halo effect"
+    ],
+    "notesParChoix": {
+      "Confirmation bias": "No opinion is being reinforced here: both wordings give exactly the same information.",
+      "Anchoring bias": "The numbers are the same in both wordings: only the words “saved” and “deaths” change.",
+      "The halo effect": "No one is being judged here: only the presentation of the choice changes."
+    },
+    "explication": "Two psychologists demonstrated it in 1981 with an imaginary epidemic: worded as lives saved, the safe option wins; worded as deaths, most people prefer the gamble, even though the numbers are identical.\n\nSource: https://fr.wikipedia.org/wiki/Cadrage_(d%C3%A9cision)",
+    "astuce": "Same picture, different FRAME: that's the FRAMING effect."
+  },
+  {
+    "id": "5dfc33a1-050e-48c4-a3d2-16dc2b2b9133",
+    "statut": "traduite",
+    "enonce": "What is the cognitive bias in which an overall positive (or negative) impression of a person influences judgments about their specific qualities?",
+    "reponse": "The halo effect",
+    "choix": [
+      "The halo effect",
+      "The Pygmalion effect",
+      "Availability bias",
+      "Cognitive dissonance"
+    ],
+    "notesParChoix": {
+      "The Pygmalion effect": "Another well-known effect in social psychology, but not a judgment error born of an overall impression.",
+      "Availability bias": "Judging an event more frequent or more likely when examples come easily to mind.",
+      "Cognitive dissonance": "The discomfort felt when beliefs, or beliefs and actions, contradict each other, and the urge to ease it."
+    },
+    "explication": "This bias explains, for example, why a person judged physically attractive is often seen, without evidence, as more competent or more likable.\n\nSource: https://fr.wikipedia.org/wiki/Effet_de_halo",
+    "astuce": "HALO effect: the glow of a single quality wrongly lights up all the others."
+  },
+  {
+    "id": "e6872881-e547-4367-b18e-e49f010bf946",
+    "statut": "traduite",
+    "enonce": "What is the cognitive bias by which a radical proposal seems moderate once it's compared with an even more extreme one?",
+    "reponse": "The contrast effect",
+    "choix": [
+      "The contrast effect",
+      "The halo effect",
+      "Confirmation bias",
+      "The mere-exposure effect"
+    ],
+    "notesParChoix": null,
+    "explication": "The same stimulus seems bigger or smaller depending on what it was just compared with, and ideas are no exception. To shift the Overton window, some deliberately promote even more extreme ideas, so that the ones they are aiming for seem acceptable by comparison.\n\nSource: https://en.wikipedia.org/wiki/Contrast_effect",
+    "astuce": "Like a gray that looks light against a black background: that's the CONTRAST effect."
+  },
+  {
+    "id": "8bdcce53-419d-46de-9ada-5633cdaacc9d",
+    "statut": "traduite",
+    "enonce": "What is the mental block that prevents seeing an object beyond its usual use — illustrated by Karl Duncker's candle problem (1945)?",
+    "reponse": "Functional fixedness",
+    "choix": [
+      "Functional fixedness",
+      "Cognitive load",
+      "The serial position effect",
+      "The law of proximity"
+    ],
+    "notesParChoix": {
+      "Cognitive load": "John Sweller's theory about how much information working memory can process at once.",
+      "The serial position effect": "The tendency to remember the first and last items on a list better than those in the middle.",
+      "The law of proximity": "A Gestalt principle: elements close to one another seem to form a group."
+    },
+    "explication": "In the candle problem, a lit candle must be attached to the wall using a box of thumbtacks and matches: many people don't think of emptying the box to use it as a holder, because in their eyes it remains a mere container.\n\nSource: https://fr.wikipedia.org/wiki/Problème_de_la_bougie",
+    "astuce": null
+  },
+  {
+    "id": "275d72ab-44bf-4437-9abc-c3108dc2bd02",
+    "statut": "traduite",
+    "enonce": "What is the term for feeling, after an event has happened, that one “knew it all along,” despite not having predicted it at the time?",
+    "reponse": "Hindsight bias",
+    "choix": [
+      "Hindsight bias",
+      "The availability heuristic",
+      "Negativity bias",
+      "The Barnum effect"
+    ],
+    "notesParChoix": null,
+    "explication": "Hindsight bias distorts the memory of one's own past uncertainty once the outcome is known.\n\nSource: https://fr.wikipedia.org/wiki/Biais_rétrospectif",
+    "astuce": "HINDsight looks back from BEHIND: from there, everything seems to have been obvious all along."
+  },
+  {
+    "id": "cb1e8b5a-68b1-470e-93d9-ea892d319990",
+    "statut": "traduite",
+    "enonce": "What is the belief that after a long run of “heads” in a coin toss, “tails” becomes more likely on the next flip?",
+    "reponse": "The gambler's fallacy",
+    "choix": [
+      "The gambler's fallacy",
+      "Base rate neglect",
+      "Confirmation bias",
+      "The availability heuristic"
+    ],
+    "notesParChoix": null,
+    "explication": "Each toss being independent, the probability stays 50/50 whatever the history — the gambler's fallacy wrongly assumes that chance “evens itself out.”\n\nSource: https://fr.wikipedia.org/wiki/Erreur_du_parieur",
+    "astuce": null
+  },
+  {
+    "id": "8bfe7ff1-c861-41e9-9720-0cfdbd669484",
+    "statut": "traduite",
+    "enonce": "What is the error of judging an event likely simply because it resembles the typical case of a category, ignoring the actual probabilities?",
+    "reponse": "The representativeness bias",
+    "choix": [
+      "The representativeness bias",
+      "The gambler's fallacy",
+      "Simpson's paradox",
+      "Regression to the mean"
+    ],
+    "notesParChoix": {
+      "The gambler's fallacy": "Believing that an outcome long absent from a random draw will “catch up” on the next draw; Tversky and Kahneman also link it to representativeness.",
+      "Simpson's paradox": "A statistical paradox: a trend seen in several groups reverses when they are combined.",
+      "Regression to the mean": "A statistical phenomenon: an extreme measurement is usually followed by one closer to the average; forgetting this is another bias tied to representativeness."
+    },
+    "explication": "Judging that Steve — described as shy, withdrawn, with a love of order and detail — is more likely a librarian than a farmer, while ignoring that there are far more farmers than librarians in the population, is Tversky and Kahneman's (1974) classic example of this bias.\n\nSource: https://doi.org/10.1126/science.185.4157.1124",
+    "astuce": null
+  },
+  {
+    "id": "6cfbc391-91af-41ca-8d63-7928b7cacd6a",
+    "statut": "traduite",
+    "enonce": "What is it called to present or analyze only the data that support a desired conclusion, while setting aside the data that contradict it?",
+    "reponse": "Cherry picking",
+    "choix": [
+      "Cherry picking",
+      "Simpson's paradox",
+      "Survivorship bias",
+      "The law of small numbers"
+    ],
+    "notesParChoix": {
+      "Simpson's paradox": "A trend seen in several groups reverses when they are combined: an effect of grouping the data, not of sorting it.",
+      "Survivorship bias": "Looking only at the cases that succeeded, the “survivors,” because the failures can't be seen: the data are missing, not set aside to support a claim.",
+      "The law of small numbers": "The mistaken belief that a small sample must resemble the whole, described by Tversky and Kahneman in 1971."
+    },
+    "explication": "The practice, not necessarily intentional, is typical of confirmation bias.\n\nSource: https://fr.wikipedia.org/wiki/Cherry_picking",
+    "astuce": "Cherry picking: pick only the ripe cherries, and suggest the whole tree is ripe."
+  },
+  {
+    "id": "f73c8031-d085-432c-91c7-70c951fbde7a",
+    "statut": "traduite",
+    "enonce": "What is the phenomenon by which an observer's expectations of a person unconsciously influence that person's actual performance?",
+    "reponse": "The Pygmalion effect",
+    "choix": [
+      "The Pygmalion effect",
+      "The halo effect",
+      "The Barnum effect",
+      "The Dunning–Kruger effect"
+    ],
+    "notesParChoix": null,
+    "explication": "A famous experiment showed that teachers told (wrongly) that certain students were more promising did indeed get better results from them.\n\nSource: https://fr.wikipedia.org/wiki/Effet_Pygmalion",
+    "astuce": "Pygmalion so loved his statue that Aphrodite brought it to life: expectations take shape."
+  },
+  {
+    "id": "498f0aff-33bf-4f06-b839-676cdbf93a7e",
+    "statut": "traduite",
+    "enonce": "What is the phenomenon, demonstrated in 1968 by John Darley and Bibb Latané after the murder of Kitty Genovese, whereby the likelihood that any given person helps a victim decreases as the number of people present increases?",
+    "reponse": "The bystander effect",
+    "choix": [
+      "The bystander effect",
+      "Groupthink",
+      "Cognitive dissonance",
+      "The halo effect"
+    ],
+    "notesParChoix": {
+      "Groupthink": "Theorized by Irving Janis: a close-knit group makes bad decisions through excessive conformity.",
+      "Cognitive dissonance": "Theorized by Leon Festinger: the discomfort felt when facing contradictory beliefs.",
+      "The halo effect": "A bias in which an overall impression influences judgments about a person's specific qualities."
+    },
+    "explication": "The more people around a victim, the more each one waits for someone else to act: responsibility is diluted in the crowd. In 1968, social psychologists John Darley and Bibb Latané demonstrated the bystander effect in the lab, after the outcry over the murder of Kitty Genovese in New York (1964), supposedly witnessed passively by 38 neighbors. That account, greatly exaggerated, has since been corrected: there were fewer witnesses, and some did call the police.\n\nSource: https://fr.wikipedia.org/wiki/Effet_du_t%C3%A9moin",
+    "astuce": null
+  },
+  {
+    "id": "0db898ba-eb1f-47d8-a3f3-642fb6634b83",
+    "statut": "traduite",
+    "enonce": "Continuing a project or relationship only because a lot has already been invested in it (time, money), rather than weighing its future value, illustrates:",
+    "reponse": "The sunk cost fallacy",
+    "choix": [
+      "The sunk cost fallacy",
+      "Anchoring bias",
+      "Availability bias",
+      "The endowment effect"
+    ],
+    "notesParChoix": null,
+    "explication": "Rationally, only what remains to be gained or lost should count in a decision — what has already been spent (the “sunk cost”) can no longer be recovered, whatever the decision.\n\nSource: https://fr.wikipedia.org/wiki/Co%C3%BBt_irr%C3%A9cup%C3%A9rable",
+    "astuce": "Sitting through a bad movie because the ticket is already paid for: the sunk cost fallacy."
+  },
+  {
+    "id": "7323f983-748a-4533-ad6e-797ab8d3008a",
+    "statut": "traduite",
+    "enonce": "According to a famous study published in Science in 1975, which American university's 1973 admissions seemed to disadvantage women, even though, department by department, they did not?",
+    "reponse": "UC Berkeley",
+    "choix": [
+      "UC Berkeley",
+      "Stanford University",
+      "University of Chicago",
+      "University of Michigan"
+    ],
+    "notesParChoix": {
+      "Stanford University": "Another major California university, but the study published in Science was about Berkeley's admissions.",
+      "University of Chicago": "The 1975 study doesn't concern it: it was about Berkeley's admissions in fall 1973.",
+      "University of Michigan": "The 1975 study doesn't concern it: it was about Berkeley's admissions in fall 1973."
+    },
+    "explication": "In fall 1973, 44% of male applicants to master's or doctoral programs were admitted, versus 35% of women. But women mostly applied to the most selective departments: once departments were taken into account, the study by Bickel, Hammel, and O'Connell even found a slight bias in their favor. It is the textbook example of Simpson's paradox.\n\nSource: https://en.wikipedia.org/wiki/Simpson%27s_paradox",
+    "astuce": null
+  },
+  {
+    "id": "30003f8d-b7e4-4ff4-96c2-ea7bc303c0de",
+    "statut": "traduite",
+    "enonce": "In Urie Bronfenbrenner's bioecological theory, what is the name for the set of values, ideologies, and guiding patterns of a society (economic and educational systems, laws) that influence a person's development?",
+    "reponse": "The macrosystem",
+    "choix": [
+      "The macrosystem",
+      "The microsystem",
+      "The mesosystem",
+      "The exosystem"
+    ],
+    "notesParChoix": {
+      "The microsystem": "The person's immediate environment: family, school, peer group, neighborhood.",
+      "The mesosystem": "The network of links between microsystems, such as the relationship between family and school.",
+      "The exosystem": "Settings the person doesn't take part in but that weigh on them indirectly, such as the parents' workplace."
+    },
+    "explication": "The macrosystem is the model's most encompassing system — a society's culture, values, and ideologies — as opposed to the microsystem (the immediate environment), the mesosystem (the interrelations between microsystems), or the exosystem (settings the person doesn't take part in but that influence them, such as the parents' workplace).\n\nSource: https://fr.wikipedia.org/wiki/%C3%89cologie_du_d%C3%A9veloppement_humain",
+    "astuce": "MACRO, from Greek makros, “large”: the largest circle, that of society as a whole."
+  },
+  {
+    "id": "a2b6e3b2-1d4f-4b2e-ac2d-39b5cb4cdba3",
+    "statut": "traduite",
+    "enonce": "In John Sweller's cognitive load theory, what is so-called germane load for?",
+    "reponse": "Integrating new knowledge into long-term memory",
+    "choix": [
+      "Integrating new knowledge into long-term memory",
+      "Measuring the difficulty of a single instruction",
+      "Reducing the number of choices offered to the learner",
+      "Assessing the stress felt during the task"
+    ],
+    "notesParChoix": {
+      "Measuring the difficulty of a single instruction": "No load “measures” anything: the difficulty inherent in the material is intrinsic load.",
+      "Reducing the number of choices offered to the learner": "Removing what's unnecessary lightens extraneous load, tied to presentation; that's not the role of germane load.",
+      "Assessing the stress felt during the task": "Sweller's three loads describe the use of working memory, not stress."
+    },
+    "explication": "Sweller distinguishes three loads: intrinsic, inherent in the material; extraneous, due to the way it's presented; and germane, which builds mental schemas. Lightening the extraneous load leaves room for it.\n\nSource: https://fr.wikipedia.org/wiki/Charge_cognitive",
+    "astuce": "GERMane, as in GERMinate: the load where knowledge takes root in long-term memory."
+  },
+  {
+    "id": "23132890-de9d-44f5-a8fc-93c52c64107c",
+    "statut": "traduite",
+    "enonce": "In Alan Baddeley's model of working memory, which subsystem specifically handles verbal and auditory information?",
+    "reponse": "The phonological loop",
+    "choix": [
+      "The phonological loop",
+      "The visuospatial sketchpad",
+      "The episodic buffer",
+      "The central executive"
+    ],
+    "notesParChoix": null,
+    "explication": "In the model of Alan Baddeley and Graham Hitch (1974), the central executive coordinates two subsystems: the phonological loop (verbal and auditory information) and the visuospatial sketchpad (visual and spatial information). In 2000, Baddeley added the episodic buffer, which links this information together and to long-term memory; Allen, Baddeley, and Hitch renamed it the “awareness buffer” in 2026.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9moire_de_travail",
+    "astuce": "A phone number repeated under the breath goes round in a LOOP: that's the phonological loop."
+  },
+  {
+    "id": "d49f178b-48d0-46a8-a290-ee6b4bf9e973",
+    "statut": "traduite",
+    "enonce": "In his 1956 paper “The Magical Number Seven, Plus or Minus Two,” which cognitive psychologist estimated the average capacity of short-term memory at about seven items (or “chunks”)?",
+    "reponse": "George Miller",
+    "choix": [
+      "George Miller",
+      "Alan Baddeley",
+      "Endel Tulving",
+      "Ulric Neisser"
+    ],
+    "notesParChoix": null,
+    "explication": "In one of the most cited papers in the history of psychology, George Miller proposed that immediate memory can hold about seven units of information (“chunks”), give or take two. Later research (Cowan, 2001) revised this figure downward.\n\nSource: https://fr.wikipedia.org/wiki/Le_nombre_magique_sept,_plus_ou_moins_deux",
+    "astuce": null
+  },
+  {
+    "id": "b002d30f-581b-4372-a69d-cced42335fe6",
+    "statut": "traduite",
+    "enonce": "In Remembering (1932), which psychologist showed, by having people retell the Native American folk tale “The War of the Ghosts,” that recall of a story gradually distorts to fit the subject's cultural schemas, founding the theory of reconstructive memory?",
+    "reponse": "Frederic Bartlett",
+    "choix": [
+      "Frederic Bartlett",
+      "Elizabeth Loftus",
+      "Ulric Neisser",
+      "Endel Tulving"
+    ],
+    "notesParChoix": null,
+    "explication": "Among his English subjects, the tale's “canoes” sooner or later turned into “boats”: for Bartlett, remembering is not reviving a fixed trace but an imaginative reconstruction.\n\nSource: https://en.wikipedia.org/wiki/Frederic_Bartlett",
+    "astuce": null
+  },
+  {
+    "id": "f4c7024c-3f82-4474-9875-81c529e7c7c0",
+    "statut": "traduite",
+    "enonce": "Since which revision of its International Classification of Diseases has the WHO no longer listed being transgender among mental disorders?",
+    "reponse": "ICD-11",
+    "choix": [
+      "ICD-11",
+      "ICD-10",
+      "ICD-9",
+      "DSM-5"
+    ],
+    "notesParChoix": {
+      "ICD-10": "Adopted in 1990, ICD-10 still listed “transsexualism” in its chapter on mental disorders.",
+      "ICD-9": "ICD-9 came before ICD-10, which itself still classified “transsexualism” among mental disorders.",
+      "DSM-5": "DSM-5 isn't a revision of the ICD: it's the American Psychiatric Association's manual, published in 2013."
+    },
+    "explication": "Adopted in May 2019 and in effect since January 1, 2022, ICD-11 speaks of “gender incongruence” and places it in a new chapter on sexual health. It replaces ICD-10's “transsexualism,” which appeared in the chapter on mental and behavioral disorders.\n\nSources: https://fr.wikipedia.org/wiki/Dysphorie_de_genre ; https://www.who.int/standards/classifications/frequently-asked-questions/gender-incongruence-and-transgender-health-in-the-icd",
+    "astuce": "Homosexuality was removed with ICD-10; for being transgender, it took the next revision."
+  },
+  {
+    "id": "e8d4d927-7484-4486-8201-9dfb964e395f",
+    "statut": "traduite",
+    "enonce": "Described by its author in 1967, which social psychology experiment asked volunteers in Nebraska to get a letter to a stranger in the Boston area, from acquaintance to acquaintance?",
+    "reponse": "The small-world experiment",
+    "choix": [
+      "The small-world experiment",
+      "The Stanford prison experiment",
+      "The Asch experiment",
+      "The Pygmalion effect"
+    ],
+    "notesParChoix": {
+      "The Stanford prison experiment": "Another classic of social psychology, but no letter is passed along in it.",
+      "The Asch experiment": "No letter to forward in this one either.",
+      "The Pygmalion effect": "An effect, not this chain of letters."
+    },
+    "explication": "The letters that reached their target had changed hands about six times: enough to popularize the idea of “six degrees of separation,” put forward as early as 1929 by Hungarian writer Frigyes Karinthy.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89tude_du_petit_monde",
+    "astuce": "The same Milgram as the electric shocks: in 1967, he showed the world is SMALL."
+  },
+  {
+    "id": "e8730612-dcf2-4773-9339-47b62b384754",
+    "statut": "traduite",
+    "enonce": "In 1977, which social psychologist coined the term “fundamental attribution error” for the tendency to overestimate dispositional factors and underestimate situational factors when explaining other people's behavior?",
+    "reponse": "Lee Ross",
+    "choix": [
+      "Lee Ross",
+      "Fritz Heider",
+      "Harold Kelley",
+      "Edward E. Jones"
+    ],
+    "notesParChoix": null,
+    "explication": "In his paper “The Intuitive Psychologist and His Shortcomings” (1977), Lee Ross introduced the term “fundamental attribution error,” drawing in particular on earlier work by Edward Jones and Victor Harris.\n\nSource: https://fr.wikipedia.org/wiki/Erreur_fondamentale_d%27attribution",
+    "astuce": null
+  },
+  {
+    "id": "faef66b2-fb97-4183-8b2d-3f272a11b79e",
+    "statut": "traduite",
+    "enonce": "In 2000, Alan Baddeley added a fourth component to the working memory model he had proposed in 1974 with Graham Hitch. Which one?",
+    "reponse": "The episodic buffer",
+    "choix": [
+      "The episodic buffer",
+      "The phonological loop",
+      "The visuospatial sketchpad",
+      "The central executive"
+    ],
+    "notesParChoix": {
+      "The phonological loop": "Present since the 1974 model: it's one of the two slave systems.",
+      "The visuospatial sketchpad": "Present since the 1974 model: it's the other slave system.",
+      "The central executive": "Present since the 1974 model: it coordinates the two slave systems."
+    },
+    "explication": "The episodic buffer is a temporary, limited-capacity store that binds information from the subsystems and from long-term memory into a single episode. It joined the three components of 1974: the central executive and its two slave systems, the phonological loop and the visuospatial sketchpad.\n\nSource: https://fr.wikipedia.org/wiki/Mémoire_de_travail",
+    "astuce": "Added in 2000, like a new EPISODE of the model: the EPISODic buffer."
+  }
+]

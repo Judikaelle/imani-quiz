@@ -1,0 +1,909 @@
+[
+  {
+    "id": "721fc19c-2c14-4fb4-97b9-12c0cabecdef",
+    "statut": "traduite",
+    "enonce": "Who lends his likeness and performance to the main character, Sam Porter Bridges, in Death Stranding (Kojima Productions, 2019)?",
+    "reponse": "Norman Reedus",
+    "choix": [
+      "Norman Reedus",
+      "Mads Mikkelsen",
+      "Léa Seydoux",
+      "Guillermo del Toro"
+    ],
+    "notesParChoix": {
+      "Mads Mikkelsen": "Appears in the game, but as Cliff, not Sam.",
+      "Léa Seydoux": "A French actress in the cast, but she plays Fragile.",
+      "Guillermo del Toro": "A director whose looks inspired a character, but not Sam."
+    },
+    "explication": "Norman Reedus plays Sam Porter Bridges in Death Stranding, developed by Kojima Productions and released on November 8, 2019. Mads Mikkelsen, Léa Seydoux, and Guillermo del Toro also appear in the game, but in other roles.\n\nSource: https://fr.wikipedia.org/wiki/Death_Stranding",
+    "astuce": "After The Walking DEAD, DEATH Stranding: Norman Reedus never leaves the world of the dead."
+  },
+  {
+    "id": "fff0b331-97d1-4bd0-9259-087a9c93851f",
+    "statut": "traduite",
+    "enonce": "Return of the Obra Dinn (2018), a deduction game in monochrome 3D, was developed single-handedly by which creator, already behind Papers, Please?",
+    "reponse": "Lucas Pope",
+    "choix": [
+      "Lucas Pope",
+      "Toby Fox",
+      "Jonathan Blow",
+      "Tarn Adams"
+    ],
+    "notesParChoix": {
+      "Toby Fox": "Also an American indie developer, but neither Papers, Please nor Obra Dinn is his.",
+      "Jonathan Blow": "Another American indie figure, with no link to Papers, Please or Obra Dinn.",
+      "Tarn Adams": "An American indie programmer, unconnected to Papers, Please and to Obra Dinn alike."
+    },
+    "explication": "Lucas Pope wrote its story, programmed the code, drew the images, and composed the music; for the crew's voices, he recruited actors online. The game came out on October 18, 2018.\n\nSource: https://fr.wikipedia.org/wiki/Return_of_the_Obra_Dinn",
+    "astuce": null
+  },
+  {
+    "id": "2163b992-f1a6-4dbc-b918-56d8b1a91c11",
+    "statut": "traduite",
+    "enonce": "Rovio Entertainment, creator of Angry Birds, was founded in 2003 in which country?",
+    "reponse": "Finland",
+    "choix": [
+      "Finland",
+      "Sweden",
+      "Norway",
+      "Iceland"
+    ],
+    "notesParChoix": {
+      "Sweden": "Home of King (Candy Crush), not Rovio.",
+      "Norway": "No connection to Rovio's founding.",
+      "Iceland": "No connection to Rovio's founding."
+    },
+    "explication": "Rovio Entertainment was founded in Finland in 2003, the same year as Sweden's King.\n\nSource: https://fr.wikipedia.org/wiki/Rovio_Entertainment",
+    "astuce": "Rovio means “bonfire” in Finnish: the Angry Birds studio is Finnish."
+  },
+  {
+    "id": "fdb276ea-2c45-4929-81e4-e7ff14052e78",
+    "statut": "traduite",
+    "enonce": "According to Nintendo, how many copies of Animal Crossing: New Horizons had sold on Switch as of June 30, 2026?",
+    "reponse": "About 50 million",
+    "choix": [
+      "About 50 million",
+      "About 20 million",
+      "About 80 million",
+      "About 35 million"
+    ],
+    "notesParChoix": {
+      "About 20 million": "Far underestimates the game's actual sales.",
+      "About 80 million": "Overestimates the actual sales of Animal Crossing: New Horizons.",
+      "About 35 million": "Below the actual sales the game reached."
+    },
+    "explication": "Nintendo counted 50.29 million at the time: it is the console's second best-seller, behind Mario Kart 8 Deluxe. Its release, in the middle of the COVID-19 lockdowns, did a lot for its success.\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_jeux_vid%C3%A9o_les_plus_vendus",
+    "astuce": null
+  },
+  {
+    "id": "f5a6be21-d9e1-49ea-92e1-70be86a28e17",
+    "statut": "traduite",
+    "enonce": "According to Nintendo, how many copies of The Legend of Zelda: Breath of the Wild had sold on Switch as of June 30, 2026?",
+    "reponse": "About 34 million",
+    "choix": [
+      "About 34 million",
+      "About 15 million",
+      "About 45 million",
+      "About 22 million"
+    ],
+    "notesParChoix": {
+      "About 15 million": "Less than half of Nintendo's count.",
+      "About 45 million": "Beyond the actual count, even including Wii U (35.76 million in all).",
+      "About 22 million": "That's roughly the count for its sequel, Tears of the Kingdom (22.71 million)."
+    },
+    "explication": "With about 1.70 million copies on Wii U, the game tops 35.7 million in all: it is the best-selling Zelda.\n\nSource: https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
+    "astuce": null
+  },
+  {
+    "id": "2b7fd485-6bf2-4224-afd0-d2532784f800",
+    "statut": "traduite",
+    "enonce": "According to Chinese studio Game Science, how many copies of its game Black Myth: Wukong had sold three days after its release, in August 2024?",
+    "reponse": "More than 10 million",
+    "choix": [
+      "More than 10 million",
+      "About 1 million",
+      "About 4 million",
+      "More than 30 million"
+    ],
+    "notesParChoix": {
+      "About 1 million": "Far below: on its release day, the game already topped 2 million concurrent players on Steam.",
+      "About 4 million": "That's the scale the studio hoped for over the game's whole life: between 3 and 5 million copies.",
+      "More than 30 million": "That's the total credited to it, nearly two years after release, by an official Chinese report from June 2026, which the studio has not confirmed."
+    },
+    "explication": "Released on August 20, 2024, Black Myth: Wukong sold more than 10 million copies in three days, according to Game Science, and drew more than 2.4 million concurrent players on Steam: a record for a single-player game.\n\nSource: https://en.wikipedia.org/wiki/Black_Myth:_Wukong",
+    "astuce": null
+  },
+  {
+    "id": "cad806c2-f5ff-490d-bb73-e78d37d03036",
+    "statut": "traduite",
+    "enonce": "Released in 2011, which Western (non-Japanese) game earned Famitsu's rare perfect score of 40/40?",
+    "reponse": "The Elder Scrolls V: Skyrim",
+    "choix": [
+      "The Elder Scrolls V: Skyrim",
+      "Fallout 3",
+      "Mass Effect 2",
+      "The Witcher 2"
+    ],
+    "notesParChoix": {
+      "Fallout 3": "Another Bethesda game, but it did not get 40/40 from Famitsu.",
+      "Mass Effect 2": "An acclaimed Western game, but without a perfect Famitsu score.",
+      "The Witcher 2": "A critically praised Polish game, but without a 40/40 from Famitsu."
+    },
+    "explication": "Developed by the American studio Bethesda, Skyrim was the first game of Western origin to receive 40/40 from Famitsu, in the December 1, 2011 issue.\n\nSource: https://fr.wikipedia.org/wiki/Famitsu",
+    "astuce": null
+  },
+  {
+    "id": "142c9101-a326-40b5-bc2e-d37fa6409003",
+    "statut": "traduite",
+    "enonce": "Under what title were the very first Pokémon games, released in Japan in 1996 on Game Boy, published in Europe in 1999?",
+    "reponse": "Pokémon Red and Blue",
+    "choix": [
+      "Pokémon Red and Blue",
+      "Pokémon Gold and Silver",
+      "Pokémon Ruby and Sapphire",
+      "Pokémon Yellow"
+    ],
+    "notesParChoix": null,
+    "explication": "Created by Satoshi Tajiri, inspired by his childhood passion for collecting insects, the series was born in Japan in 1996 with Pokémon Red and Pokémon Green, which became Red and Blue in the West. It has since become the highest-grossing media franchise of all time, across all categories, ahead of Mickey and Friends, Winnie the Pooh, and Star Wars.\n\nSource: https://fr.wikipedia.org/wiki/Pok%C3%A9mon_Rouge_et_Bleu",
+    "astuce": "First two colors, then metals, then gems: the first Pokémon games are Red and Blue."
+  },
+  {
+    "id": "eb34f09a-1576-4e73-9309-07d65ce90233",
+    "statut": "traduite",
+    "enonce": "The Legend of Zelda: Tears of the Kingdom (2023) broke a series record by selling how many copies in just three days?",
+    "reponse": "10 million",
+    "choix": [
+      "10 million",
+      "5 million",
+      "15 million",
+      "3 million"
+    ],
+    "notesParChoix": {
+      "5 million": "Underestimates the game's actual launch.",
+      "15 million": "Overestimates the number of copies sold in three days.",
+      "3 million": "Far below the actual record set by the game."
+    },
+    "explication": "Released on May 12, 2023, the game then topped 18.5 million copies in under two months, according to Nintendo.\n\nSource: https://fr.wikipedia.org/wiki/The_Legend_of_Zelda:_Tears_of_the_Kingdom",
+    "astuce": null
+  },
+  {
+    "id": "21712286-df90-4f51-9e08-e7f32e9d6d11",
+    "statut": "traduite",
+    "enonce": "Undertale, released on September 15, 2015, was designed almost entirely single-handedly by which American creator?",
+    "reponse": "Toby Fox",
+    "choix": [
+      "Toby Fox",
+      "Lucas Pope",
+      "Eric Barone",
+      "Edmund McMillen"
+    ],
+    "notesParChoix": {
+      "Lucas Pope": "Also an indie developer, but Undertale isn't his.",
+      "Eric Barone": "He too did everything alone, but on another game.",
+      "Edmund McMillen": "Co-creator of The Binding of Isaac and Super Meat Boy."
+    },
+    "explication": "Toby Fox wrote, composed, and designed Undertale almost alone, with art assistance from Temmie Chang. His next game, Deltarune, is its anagram.\n\nSource: https://fr.wikipedia.org/wiki/Undertale",
+    "astuce": "A TALE told by a FOX sounds like a fable: UnderTALE, by Toby FOX."
+  },
+  {
+    "id": "7c48adfb-e61f-4190-b843-4c91051ed986",
+    "statut": "traduite",
+    "enonce": "ZA/UM, the independent studio behind Disco Elysium (released October 15, 2019), was founded in which country?",
+    "reponse": "Estonia",
+    "choix": [
+      "Estonia",
+      "Latvia",
+      "Lithuania",
+      "Poland"
+    ],
+    "notesParChoix": {
+      "Latvia": "A neighboring Baltic country, not to be confused with Estonia.",
+      "Lithuania": "Home of the studio No Brakes Games (Human: Fall Flat).",
+      "Poland": "Home of CD Projekt Red, with no link to ZA/UM."
+    },
+    "explication": "Estonian novelist Robert Kurvitz founded ZA/UM in 2016 to turn the world he had created for a tabletop role-playing game into a video game; during development, the studio moved to London.\n\nSource: https://fr.wikipedia.org/wiki/Disco_Elysium",
+    "astuce": null
+  },
+  {
+    "id": "984ca2cc-d1f4-46a3-8bc3-3c1851ef1942",
+    "statut": "traduite",
+    "enonce": "How many copies had Red Dead Redemption II (Rockstar Games, 2018) sold by summer 2026, according to publisher Take-Two?",
+    "reponse": "About 87 million",
+    "choix": [
+      "About 87 million",
+      "About 50 million",
+      "About 120 million",
+      "About 200 million"
+    ],
+    "notesParChoix": {
+      "About 50 million": "Clearly underestimates the game's actual sales.",
+      "About 120 million": "Overestimates RDR2's actual sales.",
+      "About 200 million": "The scale of GTA V (230 million), not RDR2."
+    },
+    "explication": "This figure, published by Take-Two in August 2026, puts it third in the sales rankings, behind Minecraft and GTA V — fourth if all versions of Tetris are added together.\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_jeux_vid%C3%A9o_les_plus_vendus",
+    "astuce": null
+  },
+  {
+    "id": "defd128e-a9d3-44ad-b45f-18bd644eb2fb",
+    "statut": "traduite",
+    "enonce": "At the time of Ori and the Blind Forest (2015), what set Moon Studios apart, even though it was officially based in Austria?",
+    "reponse": "Its team of about ten was spread worldwide, working online",
+    "choix": [
+      "Its team of about ten was spread worldwide, working online",
+      "It was a worker co-op where everyone earned the same pay",
+      "It employed more than 500 people across five offices",
+      "It had been founded by former Nintendo employees"
+    ],
+    "notesParChoix": {
+      "It was a worker co-op where everyone earned the same pay": "This co-op setup better describes the French studio Motion Twin (Dead Cells).",
+      "It employed more than 500 people across five offices": "Moon Studios was, on the contrary, a lean outfit, far from such a headcount.",
+      "It had been founded by former Nintendo employees": "Moon Studios was founded by Thomas Mahler, from Blizzard, and Gennadiy Korol, with no link to Nintendo."
+    },
+    "explication": "This “virtual” studio, with no shared offices, released Ori and the Blind Forest on March 11, 2015, with Microsoft's backing; the game turned a profit within a week, and the team then grew.\n\nSource: https://fr.wikipedia.org/wiki/Ori_and_the_Blind_Forest",
+    "astuce": null
+  },
+  {
+    "id": "9800126f-52a0-4520-8d1e-2742c878e632",
+    "statut": "traduite",
+    "enonce": "On what exact date was Diablo II released on Windows?",
+    "reponse": "June 29, 2000",
+    "choix": [
+      "June 29, 2000",
+      "December 31, 1999",
+      "June 29, 2001",
+      "March 15, 2000"
+    ],
+    "notesParChoix": {
+      "December 31, 1999": "Before the game's actual release.",
+      "June 29, 2001": "Release date of the Lord of Destruction expansion, one year later to the day.",
+      "March 15, 2000": "Several months before the actual release."
+    },
+    "explication": "Its expansion, Lord of Destruction, would come out one year later to the day, on June 29, 2001; the Mac version had followed as early as July 26, 2000.\n\nSource: https://fr.wikipedia.org/wiki/Diablo_II",
+    "astuce": null
+  },
+  {
+    "id": "2d2e60b2-04e1-4a5e-809b-86bfe6c4b8bf",
+    "statut": "traduite",
+    "enonce": "On what exact date was Elden Ring, developed by FromSoftware, released?",
+    "reponse": "February 25, 2022",
+    "choix": [
+      "February 25, 2022",
+      "June 21, 2024",
+      "January 12, 2022",
+      "March 8, 2022"
+    ],
+    "notesParChoix": {
+      "June 21, 2024": "Release date of the Shadow of the Erdtree expansion, not the base game.",
+      "January 12, 2022": "Several weeks before the actual release.",
+      "March 8, 2022": "A few weeks after the actual release."
+    },
+    "explication": "Elden Ring was released on February 25, 2022, on PC, PlayStation, and Xbox. Its expansion, Shadow of the Erdtree, came out later, on June 21, 2024. First announced for January 21, 2022, it had been pushed back five weeks.\n\nSource: https://fr.wikipedia.org/wiki/Elden_Ring",
+    "astuce": null
+  },
+  {
+    "id": "61cf090d-0ef5-48a8-b636-a3579bf1a69c",
+    "statut": "traduite",
+    "enonce": "On what exact date was World of Warcraft Classic, which brings back the game in its original version, released?",
+    "reponse": "August 26, 2019",
+    "choix": [
+      "August 26, 2019",
+      "August 26, 2018",
+      "November 14, 2019",
+      "June 2, 2021"
+    ],
+    "notesParChoix": {
+      "August 26, 2018": "One year before the actual release date.",
+      "November 14, 2019": "Close to the original game's anniversary (released in November 2004), but Classic had been live for nearly three months.",
+      "June 2, 2021": "Release of Burning Crusade Classic, the re-release of the first expansion, nearly two years later."
+    },
+    "explication": "World of Warcraft Classic, which recreates the game as it was before its first expansion (the 2006 version), was released on August 26, 2019, at 3 p.m. Pacific Time — that is, midnight on August 27 in Paris.\n\nSource: https://fr.wikipedia.org/wiki/World_of_Warcraft_Classic",
+    "astuce": null
+  },
+  {
+    "id": "cb899ca9-b37a-456a-934f-be457a410718",
+    "statut": "traduite",
+    "enonce": "On what exact date was the Shadow of the Erdtree expansion for Elden Ring released?",
+    "reponse": "June 21, 2024",
+    "choix": [
+      "June 21, 2024",
+      "February 25, 2024",
+      "February 14, 2025",
+      "June 21, 2023"
+    ],
+    "notesParChoix": {
+      "February 25, 2024": "The base game's second anniversary to the day (released February 25, 2022): not the expansion's date.",
+      "February 14, 2025": "Well after the expansion's actual release.",
+      "June 21, 2023": "One year before the DLC's actual release date."
+    },
+    "explication": "The Shadow of the Erdtree expansion was released on June 21, 2024, more than two years after the base game.\n\nSource: https://fr.wikipedia.org/wiki/Elden_Ring",
+    "astuce": "Shadow of the Erdtree came out on the summer solstice, in the Paris Olympics year: June 21, 2024."
+  },
+  {
+    "id": "ddbd41b3-3799-48de-9426-f2c7b79bc104",
+    "statut": "traduite",
+    "enonce": "On what exact date was the Nintendo Switch 2 released worldwide?",
+    "reponse": "June 5, 2025",
+    "choix": [
+      "June 5, 2025",
+      "March 3, 2017",
+      "November 12, 2020",
+      "April 2, 2025"
+    ],
+    "notesParChoix": {
+      "March 3, 2017": "Far too early: the Switch 2 didn't exist yet.",
+      "November 12, 2020": "Too early: the Switch 2 wasn't unveiled until January 2025.",
+      "April 2, 2025": "Day of the Nintendo Direct that announced the console's date and price, two months before release."
+    },
+    "explication": "In four days, it sold more than 3.5 million units, a record for a Nintendo console.\n\nSource: https://fr.wikipedia.org/wiki/Nintendo_Switch_2",
+    "astuce": null
+  },
+  {
+    "id": "f64150c5-74ab-40a0-b98b-56252f8d646f",
+    "statut": "traduite",
+    "enonce": "On what exact date was the Nintendo Switch released worldwide?",
+    "reponse": "March 3, 2017",
+    "choix": [
+      "March 3, 2017",
+      "March 12, 2017",
+      "March 3, 2016",
+      "April 15, 2017"
+    ],
+    "notesParChoix": {
+      "March 12, 2017": "A few days after the actual release date.",
+      "March 3, 2016": "One year before the actual release date.",
+      "April 15, 2017": "More than a month after the console's actual release."
+    },
+    "explication": "Nintendo launched it on the same day in Japan, the United States, Canada, the major European countries, Australia, and Hong Kong.\n\nSource: https://www.nintendo.co.jp/corporate/release/en/2017/170113.html",
+    "astuce": "March 3 = 3/3: a double three for the Switch's launch, in 2017."
+  },
+  {
+    "id": "eca00730-0afc-4e1f-a591-e0cb1508c081",
+    "statut": "traduite",
+    "enonce": "On what exact date was the PlayStation 5 released in North America and Japan?",
+    "reponse": "November 12, 2020",
+    "choix": [
+      "November 12, 2020",
+      "November 19, 2020",
+      "November 12, 2021",
+      "November 15, 2019"
+    ],
+    "notesParChoix": {
+      "November 19, 2020": "European release date, one week later.",
+      "November 12, 2021": "One year after the actual release date.",
+      "November 15, 2019": "Well before the console's actual release."
+    },
+    "explication": "That same November 12, 2020, it was also released in Australia, New Zealand, and South Korea; Europe and the rest of the world followed on November 19.\n\nSource: https://fr.wikipedia.org/wiki/PlayStation_5",
+    "astuce": "The PS5 came out the day after Armistice Day, in the year of the first lockdown: November 12, 2020."
+  },
+  {
+    "id": "572dc00c-2cd3-471e-ab43-fea881163a1c",
+    "statut": "traduite",
+    "enonce": "On what exact date did Japanese studio Pocketpair launch version 1.0 of Palworld, taking the game out of early access?",
+    "reponse": "July 10, 2026",
+    "choix": [
+      "July 10, 2026",
+      "January 19, 2024",
+      "August 20, 2024",
+      "June 5, 2025"
+    ],
+    "notesParChoix": {
+      "January 19, 2024": "Palworld's early access launch date, not its version 1.0.",
+      "August 20, 2024": "Release date of Black Myth: Wukong, a different game.",
+      "June 5, 2025": "Worldwide release date of the Nintendo Switch 2, not Palworld 1.0."
+    },
+    "explication": "Palworld, released in early access on January 19, 2024, left early access with its version 1.0 on July 10, 2026 (the evening of the 9th in the Americas).\n\nSource: https://fr.wikipedia.org/wiki/Palworld",
+    "astuce": "Version 1.0, day 10: Palworld left early access on July 10, 2026."
+  },
+  {
+    "id": "fd1e0f1e-6b2a-4e8f-92c1-6545fc56987e",
+    "statut": "traduite",
+    "enonce": "On what exact date were the Xbox Series X and Series S consoles released?",
+    "reponse": "November 10, 2020",
+    "choix": [
+      "November 10, 2020",
+      "November 12, 2020",
+      "November 10, 2021",
+      "November 19, 2020"
+    ],
+    "notesParChoix": {
+      "November 12, 2020": "Two days too late: both Xboxes were already on sale.",
+      "November 10, 2021": "One year after the actual release date.",
+      "November 19, 2020": "Nine days after the actual release date."
+    },
+    "explication": "Both models came out on the same day: the Series X, the more powerful one, with a disc drive, at €499, and the Series S, without a drive, at €299.\n\nSource: https://fr.wikipedia.org/wiki/Xbox_Series",
+    "astuce": "Roman numeral X equals 10: the Series X came out on November 10, 2020."
+  },
+  {
+    "id": "cd44d596-3750-47ea-8dca-4f9446854136",
+    "statut": "traduite",
+    "enonce": "Along with Léopold Sédar Senghor and Léon-Gontran Damas, which Martinican poet, author of “Notebook of a Return to the Native Land” (1939), founded the Négritude literary movement in the 1930s?",
+    "reponse": "Aimé Césaire",
+    "choix": [
+      "Aimé Césaire",
+      "Frantz Fanon",
+      "Édouard Glissant",
+      "René Depestre"
+    ],
+    "notesParChoix": {
+      "Frantz Fanon": "A Martinican essayist, schooled at the Lycée Schœlcher where Césaire taught, author of “The Wretched of the Earth” (1961).",
+      "Édouard Glissant": "A Martinican writer, theorist of “Antillanité” (Caribbeanness) and of the “Tout-Monde,” who came after Négritude.",
+      "René Depestre": "A Haitian poet close to the movement, but not a co-founder of Négritude."
+    },
+    "explication": "Césaire coined the term “négritude” in the journal L'Étudiant noir in 1935 before popularizing it in his “Notebook.”\n\nSource: https://fr.wikipedia.org/wiki/Négritude",
+    "astuce": null
+  },
+  {
+    "id": "b329458e-2dd5-448f-9349-bf9391d34b56",
+    "statut": "traduite",
+    "enonce": "With which other writer and mathematician did Raymond Queneau found the Oulipo in 1960?",
+    "reponse": "François Le Lionnais",
+    "choix": [
+      "François Le Lionnais",
+      "Georges Perec",
+      "Italo Calvino",
+      "Marcel Duchamp"
+    ],
+    "notesParChoix": {
+      "Georges Perec": "A famous Oulipo member, but he joined the group after its founding.",
+      "Italo Calvino": "An Italian writer, an Oulipo member from 1973, not a co-founder.",
+      "Marcel Duchamp": "A visual artist, who joined the Oulipo in 1962 as its American correspondent, two years after its founding."
+    },
+    "explication": "The Ouvroir de littérature potentielle (Workshop of Potential Literature) was founded on November 24, 1960, by Raymond Queneau and François Le Lionnais.\n\nSource: https://fr.wikipedia.org/wiki/Oulipo",
+    "astuce": null
+  },
+  {
+    "id": "90f34058-6aa9-41e3-8e6a-45b3045a12a5",
+    "statut": "traduite",
+    "enonce": "How many cantos in all make up the “Divine Comedy,” the poem that leads its narrator from Hell to Paradise by way of Purgatory?",
+    "reponse": "100",
+    "choix": [
+      "100",
+      "99",
+      "33",
+      "150"
+    ],
+    "notesParChoix": {
+      "99": "Three canticles of 33 cantos make 99: that forgets the introductory canto at the head of the Inferno.",
+      "33": "That's the number of cantos in each of the three canticles, not in the whole poem.",
+      "150": "Too many: the whole poem has only 100."
+    },
+    "explication": "Each of the three canticles has 33 cantos, and an introductory canto opens the Inferno: 1 + 33 + 33 + 33. The 3 refers to the Trinity, the 100 to unity.\n\nSource: https://fr.wikipedia.org/wiki/Divine_Com%C3%A9die",
+    "astuce": null
+  },
+  {
+    "id": "ea650f30-e4e0-41d9-82d2-030ed13a2e83",
+    "statut": "traduite",
+    "enonce": "What is the figure of speech that attributes human feelings or behavior to an object, an animal, or an abstract idea?",
+    "reponse": "Personification",
+    "choix": [
+      "Personification",
+      "Metonymy",
+      "Euphemism",
+      "Oxymoron"
+    ],
+    "notesParChoix": null,
+    "explication": "Example: “The branches of the trees howled in the wind” lends a human cry to the trees.\n\nSource: https://fr.wikipedia.org/wiki/Personnification",
+    "astuce": "PERSON hides in PERSONification: a thing is turned into a person."
+  },
+  {
+    "id": "9f956649-5081-46a4-95aa-b68d72ff7123",
+    "statut": "traduite",
+    "enonce": "What is a short tale, often in verse, featuring talking animals to deliver a moral?",
+    "reponse": "A fable",
+    "choix": [
+      "A fable",
+      "A short story",
+      "A philosophical tale",
+      "An epic"
+    ],
+    "notesParChoix": {
+      "A short story": "A narrative that is usually short, often realist in inspiration, as with Maupassant.",
+      "A philosophical tale": "A genre born in the 18th century, illustrated by Voltaire (Candide, Zadig): a fiction that criticizes society and power.",
+      "An epic": "A long poem recounting the historical or mythical exploits of a hero or a people."
+    },
+    "explication": "The genre goes back to Antiquity with Aesop, before being popularized in France by La Fontaine.\n\nSource: https://fr.wikipedia.org/wiki/Fable",
+    "astuce": "FABLE comes from the Latin fabula, “speech”: in a fable, even the animals get to speak."
+  },
+  {
+    "id": "d9b6ae2a-f410-4fec-88ed-6a45759a565d",
+    "statut": "traduite",
+    "enonce": "What is a fourteen-line poem, often made up of two quatrains and two tercets, widely used in the Renaissance?",
+    "reponse": "A sonnet",
+    "choix": [
+      "A sonnet",
+      "An ode",
+      "A ballade",
+      "A rondeau"
+    ],
+    "notesParChoix": null,
+    "explication": "The sonnet, born in Italy, was popularized in France by the poets of the Pléiade, such as Ronsard and Du Bellay.\n\nSource: https://fr.wikipedia.org/wiki/Sonnet",
+    "astuce": "SONNET, from the Provençal sonet, “little song”: a little SONg of fourteen lines."
+  },
+  {
+    "id": "d68a6b1d-fa80-4721-850d-b1fabf8bf450",
+    "statut": "traduite",
+    "enonce": "What is a novel that traces a character's formation and moral growth, from youth to adulthood?",
+    "reponse": "A coming-of-age novel",
+    "choix": [
+      "A coming-of-age novel",
+      "An epistolary novel",
+      "A serial novel",
+      "A roman à clef"
+    ],
+    "notesParChoix": null,
+    "explication": "This genre, also called “Bildungsroman,” includes works such as Flaubert's “Sentimental Education.”\n\nSource: https://fr.wikipedia.org/wiki/Roman_d%27apprentissage",
+    "astuce": "The genre's model follows a certain MEISTER (“master” in German) through his APPRENTICESHIP years."
+  },
+  {
+    "id": "c68876c4-47bc-4db7-93c9-061ae55e7dcf",
+    "statut": "traduite",
+    "enonce": "What is a narrative in which the author appears under their own name, mixing real facts with fictional elements?",
+    "reponse": "Autofiction",
+    "choix": [
+      "Autofiction",
+      "Autobiography",
+      "An epistolary novel",
+      "A diary"
+    ],
+    "notesParChoix": null,
+    "explication": "The term was coined by Serge Doubrovsky in 1977 to describe his own novel “Fils.”\n\nSource: https://fr.wikipedia.org/wiki/Autofiction",
+    "astuce": "AUTO, “self” in Greek, + FICTION: telling one's own story by inventing it is AUTOFICTION."
+  },
+  {
+    "id": "cec7364a-0b21-4226-9c71-94263561c51d",
+    "statut": "traduite",
+    "enonce": "What is a text that imitates the style of a work or an author, usually for comic or critical purposes?",
+    "reponse": "A parody",
+    "choix": [
+      "A parody",
+      "An allegory",
+      "A prosopopoeia",
+      "An antiphrasis"
+    ],
+    "notesParChoix": null,
+    "explication": "Parody twists the recognizable codes of a source work to draw a comic effect from them.\n\nSource: https://fr.wikipedia.org/wiki/Parodie",
+    "astuce": "PARODY, from the Greek para (“beside”) and ōidē (“song”): a song that counterfeits another."
+  },
+  {
+    "id": "7094845b-00bd-4425-ae55-e7dbe9e58b70",
+    "statut": "a-adapter",
+    "raison": "Question sur la versification française (le compte des syllabes y repose sur la langue) ; l'alexandrin anglais, lui, se décrit en iambes.",
+    "enonce": "What is a twelve-syllable line of verse, especially used in French classical poetry and drama?",
+    "reponse": "The alexandrine",
+    "choix": [
+      "The alexandrine",
+      "The decasyllable",
+      "The octosyllable",
+      "Free verse"
+    ],
+    "notesParChoix": {
+      "The decasyllable": "A ten-syllable line: it was the French heroic line before the alexandrine took over.",
+      "The octosyllable": "An eight-syllable line, shorter and livelier.",
+      "Free verse": "Verse with no fixed number of syllables and no required rhyme: the very opposite of a regular meter."
+    },
+    "explication": "Its name comes from the “Roman d'Alexandre,” a 12th-century poem written in twelve-syllable lines; but this line remained rare until the Pléiade established it in the 16th century.\n\nSource: https://fr.wikipedia.org/wiki/Alexandrin",
+    "astuce": null
+  },
+  {
+    "id": "f17e8e28-9f9b-4b1c-a806-3a3263ac25fc",
+    "statut": "traduite",
+    "enonce": "In theater, what is the passage a character speaks alone on stage, revealing their innermost thoughts to the audience?",
+    "reponse": "A monologue",
+    "choix": [
+      "A monologue",
+      "A line",
+      "An aside",
+      "A chorus"
+    ],
+    "notesParChoix": null,
+    "explication": "The most famous example is probably Hamlet's “To be or not to be.”\n\nSource: https://fr.wikipedia.org/wiki/Monologue",
+    "astuce": "MONOlogue, from the Greek mono, “single,” and logos, “speech”: a single character speaks."
+  },
+  {
+    "id": "e2118464-3fc5-44e4-936c-1df4b15e51a3",
+    "statut": "traduite",
+    "enonce": "In poetry, what is the repetition of the same consonant sound at the beginning or inside several nearby words?",
+    "reponse": "Alliteration",
+    "choix": [
+      "Alliteration",
+      "Assonance",
+      "Anaphora",
+      "Paronomasia"
+    ],
+    "notesParChoix": null,
+    "explication": "Assonance, by contrast, refers to the repetition of the same vowel sound.\n\nSource: https://fr.wikipedia.org/wiki/Allit%C3%A9ration",
+    "astuce": "ALLITERATION hides the Latin littera, “letter”: like the same consonant hammered from word to word."
+  },
+  {
+    "id": "9f149f83-2934-4840-9d34-339f8126eadb",
+    "statut": "traduite",
+    "enonce": "In the library of which king, in Nineveh, were the tablets of the most complete version of the Epic of Gilgamesh found?",
+    "reponse": "Ashurbanipal",
+    "choix": [
+      "Ashurbanipal",
+      "Nebuchadnezzar II",
+      "Hammurabi",
+      "Sargon of Akkad"
+    ],
+    "notesParChoix": {
+      "Nebuchadnezzar II": "King of the Neo-Babylonian Empire from 605 to 562 BC: he reigned in Babylon, not Nineveh.",
+      "Hammurabi": "King of Babylon around 1792–1750 BC, known for his code: the first Akkadian version of the epic dates from his time, not the Nineveh tablets.",
+      "Sargon of Akkad": "Founder of the Akkadian Empire in the 24th century BC, nearly seventeen centuries before Ashurbanipal."
+    },
+    "explication": "One of the last great kings of Assyria, in the 7th century BC, Ashurbanipal had a great many scholarly texts collected and copied: his library gathered nearly 25,000 tablets, often fragmentary, all deposited in the British Museum after their discovery.\n\nSource: https://fr.wikipedia.org/wiki/Bibliothèque_d'Assurbanipal",
+    "astuce": "ASHURbanipal bears the name of the god Ashur, that of ASSYRIA, whose capital was Nineveh."
+  },
+  {
+    "id": "0235edf3-5624-453f-ac5b-92236ac3117c",
+    "statut": "traduite",
+    "enonce": "In Mary Shelley's novel, what is the name of the scientist who creates the creature, a name often wrongly given to the creature itself?",
+    "reponse": "Victor Frankenstein",
+    "choix": [
+      "Victor Frankenstein",
+      "Henry Jekyll",
+      "Victor Hugo",
+      "Adam Frankenstein"
+    ],
+    "notesParChoix": null,
+    "explication": "In the novel, the creature has no proper name: “Frankenstein” refers to the scientist who created it, not to the monster itself.\n\nSource: https://fr.wikipedia.org/wiki/Victor_Frankenstein",
+    "astuce": "VICTOR is Latin for “conqueror”: an ironic first name for a scientist overwhelmed by his creature."
+  },
+  {
+    "id": "38d1ac68-a563-476a-83a2-d74282fb0d99",
+    "statut": "traduite",
+    "enonce": "In which newspaper did Émile Zola publish his open letter “J'accuse…!” on January 13, 1898, during the Dreyfus affair?",
+    "reponse": "L'Aurore",
+    "choix": [
+      "L'Aurore",
+      "Le Figaro",
+      "Le Temps",
+      "La Libre Parole"
+    ],
+    "notesParChoix": {
+      "Le Figaro": "Zola had published three pro-Dreyfus articles there in late 1897, before the paper closed its columns to him; not the one for “J'accuse…!”",
+      "Le Temps": "A leading daily of record of the time, distinct from L'Aurore.",
+      "La Libre Parole": "Édouard Drumont's antisemitic paper, opposed to Zola and to Dreyfus."
+    },
+    "explication": "“J'accuse…!” appeared on the front page of L'Aurore on January 13, 1898. The daily, founded three months earlier, was run by Ernest Vaughan; Georges Clemenceau was its editorialist, and he came up with the title: Zola had written “Letter to the President of the Republic.”\n\nSource: https://fr.wikipedia.org/wiki/J%27accuse%E2%80%A6%21",
+    "astuce": "“J'accuse…!” ran in L'AURORE, French for “dawn”: like day breaking over the Dreyfus affair."
+  },
+  {
+    "id": "2f43e36a-c6e6-47f4-a206-80ed25a9b1e6",
+    "statut": "traduite",
+    "enonce": "In what language did Miguel de Cervantes write “Don Quixote”?",
+    "reponse": "Spanish",
+    "choix": [
+      "Spanish",
+      "Portuguese",
+      "Italian",
+      "Catalan"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in two parts (1605 and 1615), the novel left such a mark on letters that Spanish is often nicknamed “the language of Cervantes.” Its hero is a hidalgo from La Mancha, in Castile.\n\nSource: https://fr.wikipedia.org/wiki/Miguel_de_Cervantes",
+    "astuce": null
+  },
+  {
+    "id": "c6b0dfd2-b3a2-4444-a7a4-d80781386c28",
+    "statut": "traduite",
+    "enonce": "In what language were the Iliad and the Odyssey composed?",
+    "reponse": "Ancient Greek",
+    "choix": [
+      "Ancient Greek",
+      "Latin",
+      "Sanskrit",
+      "Akkadian"
+    ],
+    "notesParChoix": null,
+    "explication": "Both epics are composed in an artificial poetic language, never spoken day to day: mostly Ionic, mixed with Aeolic and other ancient Greek dialects.\n\nSource: https://fr.wikipedia.org/wiki/Iliade",
+    "astuce": "The ODYSSEY takes its title from ODYSSEUS, his Greek name; in Latin, he was Ulixes, hence Ulysses."
+  },
+  {
+    "id": "913427cd-a4bc-426a-8ad8-feb7b7d4df5c",
+    "statut": "traduite",
+    "enonce": "In what year did Aleksandr Solzhenitsyn publish “One Day in the Life of Ivan Denisovich,” a short novel about a Gulag camp?",
+    "reponse": "1962",
+    "choix": [
+      "1962",
+      "1970",
+      "1973",
+      "1956"
+    ],
+    "notesParChoix": {
+      "1970": "The year Solzhenitsyn received the Nobel Prize in Literature, not of this publication.",
+      "1973": "Year of publication of “The Gulag Archipelago,” a later work.",
+      "1956": "The year his internal exile in Kazakhstan ended; he had left the camp in February 1953."
+    },
+    "explication": "Published in November 1962 in the Soviet journal Novy Mir thanks to Khrushchev's personal approval.\n\nSource: https://fr.wikipedia.org/wiki/Une_journée_d'Ivan_Denissovitch",
+    "astuce": "1962, the year of the Cuban Missile Crisis: the same Khrushchev let Ivan Denisovich appear."
+  },
+  {
+    "id": "4898a6c3-9567-4b72-b913-287d25a63051",
+    "statut": "traduite",
+    "enonce": "In what year did Daniel Defoe publish “Robinson Crusoe,” often cited among the very first adventure novels in English literature?",
+    "reponse": "1719",
+    "choix": [
+      "1719",
+      "1740",
+      "1667",
+      "1697"
+    ],
+    "notesParChoix": {
+      "1740": "Year of publication of Samuel Richardson's “Pamela,” a later English novel.",
+      "1667": "Year of John Milton's “Paradise Lost,” an epic poem, not a novel.",
+      "1697": "Year of Charles Perrault's “Tales of Mother Goose.”"
+    },
+    "explication": "Published on April 25, 1719, in London, the novel was an immediate success.\n\nSource: https://fr.wikipedia.org/wiki/Robinson_Crusoé",
+    "astuce": null
+  },
+  {
+    "id": "bd24da26-1781-413e-a92f-b32aedac8b76",
+    "statut": "traduite",
+    "enonce": "In what year did John Milton publish “Paradise Lost,” a biblical epic in verse recounting the fall of Adam and Eve?",
+    "reponse": "1667",
+    "choix": [
+      "1667",
+      "1611",
+      "1704",
+      "1750"
+    ],
+    "notesParChoix": {
+      "1611": "Year of publication of the King James Version of the Bible, not Paradise Lost.",
+      "1704": "Year Antoine Galland's French translation of the Thousand and One Nights appeared.",
+      "1750": "A much later date, unrelated to Milton."
+    },
+    "explication": "First published in ten books in 1667, the poem was reorganized into twelve books in the 1674 edition.\n\nSource: https://fr.wikipedia.org/wiki/Le_Paradis_perdu",
+    "astuce": "1666, London in flames; 1667, Paradise Lost: hell first, then paradise."
+  },
+  {
+    "id": "a8a51a51-6923-43d8-85a1-d4c324b7614c",
+    "statut": "traduite",
+    "enonce": "In what year did Margaret Mitchell publish “Gone with the Wind,” the only novel she would publish in her lifetime?",
+    "reponse": "1936",
+    "choix": [
+      "1936",
+      "1929",
+      "1945",
+      "1951"
+    ],
+    "notesParChoix": {
+      "1929": "The year of the stock market crash: the novel, begun in 1926, was then being written, not yet published.",
+      "1945": "A much later date, after the end of World War II.",
+      "1951": "An unrelated date, several years after the author's death in 1949."
+    },
+    "explication": "Awarded the Pulitzer Prize as early as 1937, this novel about the American Civil War was an immediate success.\n\nSource: https://fr.wikipedia.org/wiki/Autant_en_emporte_le_vent",
+    "astuce": "“Gone with the Wind” blew in in 1936, the year of the Berlin Olympics."
+  },
+  {
+    "id": "ffc2adde-4e03-4c75-9c40-285d3c1072ad",
+    "statut": "traduite",
+    "enonce": "In what year did Marguerite Yourcenar become the first woman elected to the Académie française?",
+    "reponse": "1980",
+    "choix": [
+      "1980",
+      "1971",
+      "1985",
+      "1963"
+    ],
+    "notesParChoix": {
+      "1971": "Around 1970–1971, it was the Royal Academy of Belgium that elected her, not yet the Académie française.",
+      "1985": "A later date; Yourcenar had already been an academician for several years.",
+      "1963": "A date earlier than her actual election to the Académie française."
+    },
+    "explication": "Elected on March 6, 1980, to Roger Caillois's seat, she was the first woman admitted to the Académie.\n\nSource: https://fr.wikipedia.org/wiki/Marguerite_Yourcenar",
+    "astuce": "Founded in 1635, the Académie waited 345 years for its first woman: 1980."
+  },
+  {
+    "id": "57262396-1d7c-4f83-9f2c-b05d449d0adc",
+    "statut": "traduite",
+    "enonce": "In what year did Nigerian writer Chinua Achebe publish, in English, “Things Fall Apart,” a founding novel of anglophone African literature?",
+    "reponse": "1958",
+    "choix": [
+      "1958",
+      "1960",
+      "1966",
+      "1975"
+    ],
+    "notesParChoix": {
+      "1960": "The year of Nigeria's independence and of “No Longer at Ease,” the novel's sequel.",
+      "1966": "Year of the first French translation, “Le Monde s'effondre” (Présence Africaine), eight years after the original, and of a military coup in Nigeria.",
+      "1975": "The year Achebe gave his controversial lecture accusing Joseph Conrad of racism (“An Image of Africa”)."
+    },
+    "explication": "Published in June 1958 by Heinemann, the novel tells the story of Okonkwo, a yam farmer, at the time of Nigeria's colonization.\n\nSource: https://fr.wikipedia.org/wiki/Chinua_Achebe",
+    "astuce": "“Things Fall Apart” came out in 1958, two years before Nigeria's independence, in 1960."
+  },
+  {
+    "id": "f1ae3cfa-709a-496d-96ea-068dc1bf3bbd",
+    "statut": "traduite",
+    "enonce": "In what year did the novel “Madame Bovary” come out in book form, after the trial for offending public morals?",
+    "reponse": "1857",
+    "choix": [
+      "1857",
+      "1856",
+      "1862",
+      "1869"
+    ],
+    "notesParChoix": {
+      "1856": "“Madame Bovary” ran as a serial in the Revue de Paris in 1856, but the book came out only after the 1857 trial.",
+      "1862": "The novel had been in bookstores for five years: 1862 is only the year of a reissue by the same publisher.",
+      "1869": "Twelve years too late: 1869 is only the year of another reissue by the same publisher."
+    },
+    "explication": "With the author acquitted on February 7, 1857, the novel came out in two volumes on April 15, 1857, from Michel Lévy frères.\n\nSource: https://fr.wikipedia.org/wiki/Madame_Bovary",
+    "astuce": null
+  },
+  {
+    "id": "a477ab25-61de-40cf-9ab9-fee5578dbdfc",
+    "statut": "traduite",
+    "enonce": "In what year did the Brothers Grimm publish the first volume of their “Children's and Household Tales”?",
+    "reponse": "1812",
+    "choix": [
+      "1812",
+      "1697",
+      "1835",
+      "1857"
+    ],
+    "notesParChoix": {
+      "1697": "Year of Charles Perrault's “Tales of Mother Goose,” a century earlier.",
+      "1835": "The year Hans Christian Andersen published his first tales.",
+      "1857": "Year of the last revised edition of the Grimms' tales, not the first."
+    },
+    "explication": "On December 20, 1812, the first volume, containing 86 stories, came out in Berlin.\n\nSource: https://fr.wikipedia.org/wiki/Contes_de_l'enfance_et_du_foyer",
+    "astuce": "The Grimms published their first tales the year of Napoleon's retreat from Russia: 1812."
+  },
+  {
+    "id": "69ba5e36-5209-45c7-b588-bfd008ed75db",
+    "statut": "traduite",
+    "enonce": "In what language was the first unified version of the Mesopotamian epic of the king of Uruk who sets out in search of immortality, one of the oldest known literary texts, written?",
+    "reponse": "Akkadian",
+    "choix": [
+      "Akkadian",
+      "Sumerian",
+      "Ancient Egyptian",
+      "Hebrew"
+    ],
+    "notesParChoix": {
+      "Sumerian": "Language of the first poems about Gilgamesh, independent of one another, but not of the unified epic.",
+      "Ancient Egyptian": "Language of pharaonic Egypt, foreign to this Mesopotamian work.",
+      "Hebrew": "Language of the Bible, whose flood story, much later, recalls the epic's."
+    },
+    "explication": "It is the Epic of Gilgamesh. The first poems about this hero, in Sumerian, date from the late 3rd millennium BC, but they are independent stories: the epic that brings them together was written in Akkadian in the 18th or 17th century BC, and its standard version dates from around 1200 BC. Its flood story closely resembles that of the biblical Genesis, written much later.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89pop%C3%A9e_de_Gilgamesh",
+    "astuce": "Gilgamesh: scattered poems in SUMERIAN, an epic assembled in AKKADIAN."
+  },
+  {
+    "id": "4c6ea55f-7f08-4b4a-8b12-ccec4d13da09",
+    "statut": "traduite",
+    "enonce": "In what language did Irishman Samuel Beckett first write his play “Waiting for Godot,” in 1948–1949?",
+    "reponse": "French",
+    "choix": [
+      "French",
+      "English",
+      "Irish (Gaelic)",
+      "German"
+    ],
+    "notesParChoix": {
+      "English": "Beckett's mother tongue, but used only for his own later translation.",
+      "Irish (Gaelic)": "Language of his native country, but Beckett wrote his work in English and French.",
+      "German": "A language Beckett had mastered, but did not use for this play."
+    },
+    "explication": "Settled in France, Beckett chose French to strip away an overly virtuosic style; the play premiered in Paris in 1953, and Beckett translated it into English himself (“Waiting for Godot”).\n\nSource: https://fr.wikipedia.org/wiki/En_attendant_Godot",
+    "astuce": null
+  },
+  {
+    "id": "ab080bd4-cf9e-4663-90de-c82521100e13",
+    "statut": "traduite",
+    "enonce": "Which 19th-century storyteller wrote “The Little Mermaid” (1837) and “The Ugly Duckling”?",
+    "reponse": "Hans Christian Andersen",
+    "choix": [
+      "Hans Christian Andersen",
+      "Jacob Grimm",
+      "Charles Perrault",
+      "Selma Lagerlöf"
+    ],
+    "notesParChoix": {
+      "Jacob Grimm": "A German philologist, co-author with his brother Wilhelm of Grimms' tales, not of Andersen's.",
+      "Charles Perrault": "A 17th-century French storyteller, author of “Cinderella,” more than a century earlier.",
+      "Selma Lagerlöf": "A Swedish novelist, 1909 Nobel laureate, author of “The Wonderful Adventures of Nils.”"
+    },
+    "explication": "The tale appeared on April 7, 1837, in the third booklet of “Fairy Tales Told for Children,” along with “The Emperor's New Clothes.”\n\nSource: https://fr.wikipedia.org/wiki/La_Petite_Sir%C3%A8ne",
+    "astuce": null
+  }
+]

@@ -1,0 +1,890 @@
+[
+  {
+    "id": "e5919cf7-c183-4ebc-bcaf-23922ddf71fe",
+    "statut": "traduite",
+    "enonce": "In Interaction Ritual Chains (2004), which American sociologist proposes a microsociology in which individuals seek out the interactions that give them the most “emotional energy”?",
+    "reponse": "Randall Collins",
+    "choix": [
+      "Randall Collins",
+      "Erving Goffman",
+      "Peter Blau",
+      "Jeffrey Alexander"
+    ],
+    "notesParChoix": null,
+    "explication": "Collins develops a “radical microsociology” in which successful interaction rituals charge individuals with emotional energy and cultural capital, steering their later choices toward the most emotionally rewarding situations; the book draws explicitly on Durkheim's theory of ritual.\n\nSource: https://en.wikipedia.org/wiki/Randall_Collins",
+    "astuce": null
+  },
+  {
+    "id": "7cfeab1c-a6ee-4c90-ac77-980c239a8a7b",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : Lahire, Dubet et Martuccelli sont peu lus hors de France (L'Homme pluriel rendu par son titre anglais, The Plural Actor, paru en anglais en 2011).",
+    "enonce": "In The Plural Actor (1998), which French sociologist shows that, in our differentiated societies, the individual is the product of multiple, sometimes contradictory socializations?",
+    "reponse": "Bernard Lahire",
+    "choix": [
+      "Bernard Lahire",
+      "Pierre Bourdieu",
+      "François Dubet",
+      "Danilo Martuccelli"
+    ],
+    "notesParChoix": {
+      "Pierre Bourdieu": "It is his habitus, conceived as a unified system of dispositions, that Lahire takes issue with in The Plural Actor.",
+      "François Dubet": "A French sociologist of schooling and youth marginality; he did not write The Plural Actor.",
+      "Danilo Martuccelli": "A sociologist of the individual (Grammaires de l'individu, 2002), professor at Paris-Descartes, but The Plural Actor is not his."
+    },
+    "explication": "In The Plural Actor (1998), Bernard Lahire proposes no longer seeing the individual as the mere representative of a group but as the complex, singular product of multiple socializing experiences, thereby challenging Bourdieu's notion of habitus as a unified system of dispositions.\n\nSource: https://fr.wikipedia.org/wiki/L'Homme_pluriel",
+    "astuce": null
+  },
+  {
+    "id": "f4738815-7e89-4cdd-9925-73712eb53d23",
+    "statut": "traduite",
+    "enonce": "In The Consumer Society (1970), which French sociologist and philosopher analyzes modern consumption as a system of signs rather than the mere satisfaction of needs?",
+    "reponse": "Jean Baudrillard",
+    "choix": [
+      "Jean Baudrillard",
+      "Guy Debord",
+      "Henri Lefebvre",
+      "Gilles Lipovetsky"
+    ],
+    "notesParChoix": null,
+    "explication": "In this 1970 essay, Baudrillard argues that we consume objects less for their use value than as signs carrying social differentiation, in a logic close to semiology, with abundance working as a myth that masks real inequalities.\n\nSource: https://fr.wikipedia.org/wiki/La_Société_de_consommation_(ouvrage)",
+    "astuce": null
+  },
+  {
+    "id": "2444178a-60aa-435e-870c-e6537ed3de7c",
+    "statut": "traduite",
+    "enonce": "In Men and Women of the Corporation (1977), which American sociologist theorizes “tokenism” to describe the harmful effects suffered by numerical minorities (under 15% of a group) within organizations?",
+    "reponse": "Rosabeth Moss Kanter",
+    "choix": [
+      "Rosabeth Moss Kanter",
+      "Arlie Hochschild",
+      "Viviana Zelizer",
+      "Dorothy Smith"
+    ],
+    "notesParChoix": null,
+    "explication": "Drawing on a study conducted in a large industrial corporation (“Indsco”), Kanter shows that “tokens,” members of a minority group making up less than 15% of the workforce, suffer excessive visibility and heightened performance pressure; the book, winner of the 1977 C. Wright Mills Award, has become a classic of gender studies and management.\n\nSource: https://fr.wikipedia.org/wiki/Rosabeth_Moss_Kanter",
+    "astuce": "Rosabeth Moss KANTER, think COUNTER: tokenism is a matter of headcount, under 15% of a group."
+  },
+  {
+    "id": "8f77cfdb-8beb-486f-8983-e588eb019c35",
+    "statut": "traduite",
+    "enonce": "In The Lonely Crowd (1950), which American sociologist distinguishes three social characters, “tradition-directed,” “inner-directed,” and “other-directed,” the last guided by the expectations of others?",
+    "reponse": "David Riesman",
+    "choix": [
+      "David Riesman",
+      "William H. Whyte",
+      "Daniel Bell",
+      "Charles Wright Mills"
+    ],
+    "notesParChoix": {
+      "William H. Whyte": "American journalist and urbanist, author of The Organization Man (1956), another portrait of postwar conformity.",
+      "Daniel Bell": "Harvard sociologist, known for The End of Ideology (1960) and his work on post-industrial society.",
+      "Charles Wright Mills": "Author of White Collar (1951), on the middle classes, and of The Power Elite (1956)."
+    },
+    "explication": "Cowritten with Nathan Glazer and Reuel Denney, The Lonely Crowd (1950) distinguishes the tradition-directed character of older societies, the inner-directed character guided by an internal “gyroscope” instilled in childhood, and the other-directed character of postwar America, steered by a social “radar” that picks up the expectations of others.\n\nSource: https://www.encyclopedia.com/history/united-states-and-canada/us-history/lonely-crowd",
+    "astuce": null
+  },
+  {
+    "id": "c2096b17-d708-4d78-ab9a-39b76e157462",
+    "statut": "traduite",
+    "enonce": "In The Organization Man (1956), which American urbanist and journalist analyzes the growing conformity of managers within large corporations and their residential suburbs?",
+    "reponse": "William H. Whyte",
+    "choix": [
+      "William H. Whyte",
+      "David Riesman",
+      "Daniel Bell",
+      "William Foote Whyte"
+    ],
+    "notesParChoix": null,
+    "explication": "Not to be confused with the sociologist William Foote Whyte (Street Corner Society): William H. Whyte, urbanist and journalist, published this 1956 bestseller based on interviews with executives of large corporations, analyzing the links between prosperity, corporate culture, and social conformity.\n\nSource: https://en.wikipedia.org/wiki/The_Organization_Man",
+    "astuce": null
+  },
+  {
+    "id": "e94e6f5e-6117-4270-90e0-b6b9699d021e",
+    "statut": "traduite",
+    "enonce": "In The Urban Villagers (1962), which American sociologist studies Boston's West End, an Italian American working-class neighborhood with dense social networks, razed in the name of urban renewal despite its community vitality?",
+    "reponse": "Herbert Gans",
+    "choix": [
+      "Herbert Gans",
+      "William Foote Whyte",
+      "Louis Wirth",
+      "Nels Anderson"
+    ],
+    "notesParChoix": null,
+    "explication": "Gans had lived in the neighborhood from October 1957 to May 1958, just before its demolition began, to observe it from the inside; he concluded that the planners had been wrong to see it as a slum.\n\nSource: https://thewestendmuseum.org/history/era/new-boston/herbert-gans/",
+    "astuce": null
+  },
+  {
+    "id": "06915977-8fca-417d-a4f5-9afe60bc584c",
+    "statut": "a-adapter",
+    "raison": "Œuvre peu connue hors de France (cours de Sorbonne d'Aron) ; titres rendus par ceux des traductions anglaises (Les Étapes de la pensée sociologique = Main Currents in Sociological Thought, Paix et guerre = Peace and War).",
+    "enonce": "In which book, drawn from lectures given at the Sorbonne in 1955–1956, does Raymond Aron compare the dynamics of the capitalist and Soviet models?",
+    "reponse": "Eighteen Lectures on Industrial Society",
+    "choix": [
+      "Eighteen Lectures on Industrial Society",
+      "Main Currents in Sociological Thought",
+      "Peace and War",
+      "The Opium of the Intellectuals"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in 1962, Eighteen Lectures on Industrial Society collects the lectures Aron gave at the Sorbonne in 1955–1956; the first lectures define sociology and compare Marx, Tocqueville, and Montesquieu, before contrasting the paths of capitalist and Soviet industrial societies.\n\nSource: https://fr.wikipedia.org/wiki/Dix-huit_Leçons_sur_la_société_industrielle",
+    "astuce": "Sorbonne courses, hence a schoolroom title: eighteen LECTURES on industrial society."
+  },
+  {
+    "id": "7d0e9d71-8e2a-4450-82a1-fb16fd49e90b",
+    "statut": "traduite",
+    "enonce": "In a landmark 1973 article, which American sociologist, a network specialist, shows from a study of how people find jobs that distant relationships (“weak ties”) are often more useful than close ones for accessing new information?",
+    "reponse": "Mark Granovetter",
+    "choix": [
+      "Mark Granovetter",
+      "Robert Putnam",
+      "James Coleman",
+      "Ronald Burt"
+    ],
+    "notesParChoix": {
+      "Robert Putnam": "American political scientist, known for his work on civic engagement and social capital.",
+      "James Coleman": "American sociologist, one of the first to use the notion of social capital, and author of the Coleman Report on schools (1966).",
+      "Ronald Burt": "American network sociologist, known for the notion of “structural holes,” not for weak ties."
+    },
+    "explication": "Published in 1973 in the American Journal of Sociology, “The Strength of Weak Ties” shows, from a study of 282 men who had changed jobs, that weak ties (casual acquaintances) serve more than strong ties (family, close friends) as bridges to new information and opportunities.\n\nSource: https://news.stanford.edu/stories/2023/07/strength-weak-ties",
+    "astuce": null
+  },
+  {
+    "id": "5b19ef98-78ad-4dae-adf5-8529bbac656b",
+    "statut": "traduite",
+    "enonce": "In Causes of Delinquency (1969), which American criminologist explains delinquency by the weakening of the social bond: attachment, commitment, involvement, and belief?",
+    "reponse": "Travis Hirschi",
+    "choix": [
+      "Travis Hirschi",
+      "Edwin Sutherland",
+      "Robert Agnew",
+      "David Matza"
+    ],
+    "notesParChoix": {
+      "Edwin Sutherland": "American criminologist (1883–1950), father of differential association theory — delinquency is learned in contact with others — and of the notion of “white-collar crime.”",
+      "Robert Agnew": "American criminologist born in 1953, author in 1992 of general strain theory: delinquency stems from frustrations and negative experiences.",
+      "David Matza": "American sociologist (1930–2018), known for the “techniques of neutralization” described with Gresham Sykes: the justifications that silence guilt over an offense."
+    },
+    "explication": "Unlike theories that look for the motivations behind delinquency, Hirschi asks what holds people back from deviant acts: he identifies four elements of the social bond (attachment to others, commitment to conventional activities, involvement, belief in norms) whose weakening makes offending more likely.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9orie_du_contr%C3%B4le_social",
+    "astuce": null
+  },
+  {
+    "id": "56545d56-2c5d-4e4c-bc5b-6d5f6ee90724",
+    "statut": "traduite",
+    "enonce": "In Suicide (1897), what name is given, in a mere footnote, to the suicide born of excessive regulation, that of persons whose futures are “pitilessly blocked”?",
+    "reponse": "Fatalistic suicide",
+    "choix": [
+      "Fatalistic suicide",
+      "Egoistic suicide",
+      "Altruistic suicide",
+      "Anomic suicide"
+    ],
+    "notesParChoix": {
+      "Egoistic suicide": "It stems from a lack of integration, when the individual is no longer bound closely enough to others.",
+      "Altruistic suicide": "It stems from excessive integration, not regulation.",
+      "Anomic suicide": "The reverse: it stems from a lack of regulation, when desires are no longer kept within bounds."
+    },
+    "explication": "Durkheim contrasts it with anomic suicide, which stems instead from a lack of regulation. He places in it the suicide of very young husbands and of the childless married woman, wonders whether that of slaves belongs to it, but judges it of too little importance to dwell on.\n\nSource: https://fr.wikisource.org/wiki/Page:Durkheim_-_Le_Suicide,_Alcan,_1897.djvu/333",
+    "astuce": "FATALISTIC, as in fate: an inflexible rule against which nothing can be done."
+  },
+  {
+    "id": "861d7d88-cf06-42dc-9893-dc980b417904",
+    "statut": "traduite",
+    "enonce": "In Suicide (1897), what type of suicide does Émile Durkheim attribute to an individual's excessive integration into the group?",
+    "reponse": "Altruistic suicide",
+    "choix": [
+      "Altruistic suicide",
+      "Egoistic suicide",
+      "Anomic suicide",
+      "Fatalistic suicide"
+    ],
+    "notesParChoix": {
+      "Egoistic suicide": "The reverse: it stems from a lack of integration, when the individual is no longer bound closely enough to others.",
+      "Anomic suicide": "It stems from a lack of regulation, when norms become blurred, for example during an economic crisis.",
+      "Fatalistic suicide": "It comes from excessive regulation, not integration: a social life too tightly regulated."
+    },
+    "explication": "Individuals no longer belong to themselves and may go as far as killing themselves out of duty: Durkheim sees an example of this in the army.\n\nSource: https://fr.wikipedia.org/wiki/Le_Suicide",
+    "astuce": "ALTRUISTIC, from Latin alter, “other”: too bound to the group; its opposite, EGOistic, not enough."
+  },
+  {
+    "id": "1495ce76-dc75-42c3-88dd-7f6d90bfbf94",
+    "statut": "traduite",
+    "enonce": "In Learning to Labour (1977), based on an ethnographic study of twelve teenagers nicknamed “the lads” in an industrial town in the Midlands, which British sociologist shows that these working-class boys' anti-school culture paradoxically helps prepare them for manual jobs?",
+    "reponse": "Paul Willis",
+    "choix": [
+      "Paul Willis",
+      "Basil Bernstein",
+      "Pierre Bourdieu",
+      "Howard Becker"
+    ],
+    "notesParChoix": null,
+    "explication": "Between 1972 and 1975, Willis followed twelve boys at a secondary school in “Hammertown,” the name he gives to an industrial town in the West Midlands, through interviews and participant observation: their resistance to school authority, experienced as a free choice, in fact leads them to internalize their future position in a subordinate working class.\n\nSource: https://fr.wikipedia.org/wiki/Paul_Willis",
+    "astuce": "WILLis, as in WILL: his lads believe they CHOOSE the factory, of their own free will."
+  },
+  {
+    "id": "8a54c5eb-0be0-43a4-ae53-36102df328aa",
+    "statut": "traduite",
+    "enonce": "In The Elementary Forms of Religious Life (1912), which pair of notions does Durkheim use to define religion as a system of beliefs and practices relating to things “set apart and forbidden”?",
+    "reponse": "The sacred and the profane",
+    "choix": [
+      "The sacred and the profane",
+      "The pure and the impure",
+      "Mana and taboo",
+      "The totem and animism"
+    ],
+    "notesParChoix": {
+      "The pure and the impure": "For Durkheim, these are two varieties of the sacred itself, not the opposition that defines religion.",
+      "Mana and taboo": "Oceanic words that the Durkheimian school likened to the sacred; Durkheim calls “mana” the force born of collective effervescence.",
+      "The totem and animism": "Durkheim studies Australian totemism: the totem is a sacred object there, not a term of the definition."
+    },
+    "explication": "Durkheim defines religion as a system relating to sacred things, set apart and forbidden, as opposed to the profane, the realm of the ordinary; sacred objects (totem, flag, cross) have nothing intrinsically supernatural about them — it is collective ritual treatment that makes them sacred, notably during moments of “collective effervescence.”\n\nSource: https://fr.wikipedia.org/wiki/Les_Formes_élémentaires_de_la_vie_religieuse",
+    "astuce": "PROFANE is from Latin pro fanum, “in front of the temple”: what stays outside the sacred precinct."
+  },
+  {
+    "id": "54e6cdcb-e082-4717-9952-90d3572f6e86",
+    "statut": "traduite",
+    "enonce": "In The Truly Disadvantaged (1987), which sociologist explains the poverty of America's Black ghettos by deindustrialization and the exodus of the middle classes, rather than by a “culture of poverty”?",
+    "reponse": "William Julius Wilson",
+    "choix": [
+      "William Julius Wilson",
+      "Elijah Anderson",
+      "Loïc Wacquant",
+      "Robert Sampson"
+    ],
+    "notesParChoix": {
+      "Elijah Anderson": "Yale sociologist, ethnographer of Black neighborhoods in Philadelphia, author of Code of the Street (1999).",
+      "Loïc Wacquant": "French sociologist who did his research in Chicago under Wilson's guidance, author of Urban Outcasts (2006 in French).",
+      "Robert Sampson": "Harvard sociologist, author of Great American City (2012) on neighborhood effects in Chicago."
+    },
+    "explication": "Wilson shows that the decline of industrial jobs, which moved to suburbs out of reach of inner-city residents, and the exodus of the Black middle classes concentrated poverty: long-term unemployment, weakened neighborhood institutions — rather than a supposed “culture of poverty.” He returned to the subject in 1996 in When Work Disappears.\n\nSource: https://fr.wikipedia.org/wiki/William_Julius_Wilson",
+    "astuce": null
+  },
+  {
+    "id": "55033d68-21e8-484a-bfee-bb772ab048b8",
+    "statut": "traduite",
+    "enonce": "In Wayward Puritans (1966), which sociologist studies three episodes in the Massachusetts Bay Colony, including the Salem trials, to show that deviance serves to draw a group's moral boundaries?",
+    "reponse": "Kai Erikson",
+    "choix": [
+      "Kai Erikson",
+      "Stanley Cohen",
+      "Howard Becker",
+      "Edwin Lemert"
+    ],
+    "notesParChoix": {
+      "Stanley Cohen": "South African–born sociologist, professor at the London School of Economics, author of Folk Devils and Moral Panics (1972) on moral panics.",
+      "Howard Becker": "American sociologist of the Chicago School, author of Outsiders (1963), a landmark text of labeling theory.",
+      "Edwin Lemert": "American sociologist who distinguished primary deviance from secondary deviance."
+    },
+    "explication": "Building on Durkheim's thesis that deviance serves to define a group's normative boundaries, Erikson studies the Antinomian controversy, the persecution of Quakers, and the Salem witch trials to show how these episodes allowed the Puritan colony to reaffirm its founding values.\n\nSource: https://en.wikipedia.org/wiki/Kai_T._Erikson",
+    "astuce": null
+  },
+  {
+    "id": "6a559923-76cc-49ec-a644-237ec3bafed9",
+    "statut": "traduite",
+    "enonce": "In sociology, which concept refers to the set of lasting dispositions, acquired from childhood according to social background, that unconsciously structure an individual's tastes and behavior?",
+    "reponse": "Habitus",
+    "choix": [
+      "Habitus",
+      "Field",
+      "Distinction",
+      "Symbolic violence"
+    ],
+    "notesParChoix": {
+      "Field": "Another of Bourdieu's concepts: a sphere of activity that has become autonomous (political, literary, scientific field…), not individual dispositions.",
+      "Distinction": "Title of his 1979 book on tastes and lifestyles, in which habitus plays a large role; it is not the name of these dispositions.",
+      "Symbolic violence": "A concept of Bourdieu and Passeron: a nonphysical domination that those who undergo it accept as self-evident."
+    },
+    "explication": "Popularized by Pierre Bourdieu, this concept helps explain how social inequalities tend to reproduce themselves without individuals being fully aware of it.\n\nSource: https://fr.wikipedia.org/wiki/Habitus_(sociologie)",
+    "astuce": "HABITus, as in HABITs: the ones picked up in childhood, without even thinking about it."
+  },
+  {
+    "id": "f291450d-2aaa-4dff-8a81-bab710af7fab",
+    "statut": "traduite",
+    "enonce": "Published in 1938, which landmark article by Louis Wirth argues that the size, density, and social heterogeneity of the city produce anonymity, superficial relationships, and rational individualism?",
+    "reponse": "Urbanism as a Way of Life",
+    "choix": [
+      "Urbanism as a Way of Life",
+      "The Hobo",
+      "The Urban Villagers",
+      "The Global City"
+    ],
+    "notesParChoix": null,
+    "explication": "A member of the Chicago School, Louis Wirth published “Urbanism as a Way of Life” in the American Journal of Sociology in 1938, a founding text of urban sociology that links the city's size, density, and heterogeneity to specific forms of social life.\n\nSource: https://fr.wikipedia.org/wiki/Louis_Wirth",
+    "astuce": "Double W: Louis WIRTH wrote “Urbanism as a WAY of Life.”"
+  },
+  {
+    "id": "a570d14b-eb61-4cc9-a3dc-7120e4311bf3",
+    "statut": "traduite",
+    "enonce": "Which researcher coauthored with William Dickson Management and the Worker (1939), the book reporting on the studies conducted at the Western Electric plant in Cicero (Illinois)?",
+    "reponse": "Fritz Roethlisberger",
+    "choix": [
+      "Fritz Roethlisberger",
+      "Elton Mayo",
+      "Kurt Lewin",
+      "Chester Barnard"
+    ],
+    "notesParChoix": {
+      "Elton Mayo": "Australian psychologist at Harvard Business School, a leading figure of the Hawthorne studies, who drew his own book from them in 1933, The Human Problems of an Industrial Civilization.",
+      "Kurt Lewin": "German-born American psychologist, credited with the concept of “group dynamics.”",
+      "Chester Barnard": "American business executive, author of The Functions of the Executive (1938)."
+    },
+    "explication": "This 600-page tome, written with two supervisors from the Hawthorne plant, William Dickson and Harold Wright, ranks among the classic texts on these experiments; Elton Mayo had offered his own interpretation as early as 1933.\n\nSource: https://www.library.hbs.edu/hc/hawthorne/08.html",
+    "astuce": null
+  },
+  {
+    "id": "ca924eae-4913-4998-90c5-356756903cee",
+    "statut": "traduite",
+    "enonce": "Which sociological concept, named in 1948 by an American sociologist, refers to a prediction that, even if false at first, ends up coming true because people believed it and acted accordingly?",
+    "reponse": "Self-fulfilling prophecy",
+    "choix": [
+      "Self-fulfilling prophecy",
+      "Anomie",
+      "Total social fact",
+      "Symbolic domination"
+    ],
+    "notesParChoix": null,
+    "explication": "The classic example is an unfounded rumor that a bank is failing which, by driving panicked customers to withdraw their money en masse, ends up causing the bank's actual failure, confirming the original rumor after the fact.\n\nSource: https://fr.wikipedia.org/wiki/Proph%C3%A9tie_autor%C3%A9alisatrice",
+    "astuce": null
+  },
+  {
+    "id": "86bf0023-c61b-4e27-84fa-75639f34e0ee",
+    "statut": "traduite",
+    "enonce": "Which concept, born of interwar Italian Marxism, refers to a social class's domination obtained not by coercion alone but through the cultural and ideological consent of the dominated?",
+    "reponse": "Cultural hegemony",
+    "choix": [
+      "Cultural hegemony",
+      "Symbolic violence",
+      "False consciousness",
+      "Alienation"
+    ],
+    "notesParChoix": null,
+    "explication": "Written in prison between 1929 and 1935, Gramsci's Prison Notebooks theorize cultural hegemony: the ruling class spreads its worldview through institutions (school, media, Church) until it is perceived as natural, thereby winning consent rather than relying on coercion alone.\n\nSource: https://en.wikipedia.org/wiki/Cultural_hegemony",
+    "astuce": null
+  },
+  {
+    "id": "32adc7f4-730d-44f1-91eb-3880426ffea5",
+    "statut": "traduite",
+    "enonce": "Which methodological tool devised by Max Weber is an abstract construct that accentuates certain features of a social phenomenon to serve as a yardstick against empirical reality, without ever existing in pure form?",
+    "reponse": "The ideal type",
+    "choix": [
+      "The ideal type",
+      "The social fact",
+      "Habitus",
+      "Organic solidarity"
+    ],
+    "notesParChoix": {
+      "The social fact": "A concept of Émile Durkheim (The Rules of Sociological Method, 1895): any way of acting that exerts external constraint on the individual.",
+      "Habitus": "A notion going back to Aristotle, taken up by Mauss and Elias, then popularized by Pierre Bourdieu: the lasting, acquired dispositions that guide our practices.",
+      "Organic solidarity": "A concept of Émile Durkheim (The Division of Labor in Society, 1893): the bond of modern societies, based on the interdependence of different individuals."
+    },
+    "explication": "Weber defines it this way: an ideal type is obtained “by the one-sided accentuation of one or more points of view” and by arranging a multitude of isolated phenomena into a “unified analytical construct.” It is not a moral ideal but an analytical tool, for instance to define bureaucracy or capitalism, which are never encountered as such.\n\nSource: https://fr.wikipedia.org/wiki/Id%C3%A9al-type",
+    "astuce": "IDEAL type: ideal, because it is never found in pure form in reality."
+  },
+  {
+    "id": "8e9f19fc-371c-4771-8a40-9995b8df0e55",
+    "statut": "traduite",
+    "enonce": "Which 1923 book, about the vagrants and itinerant workers of Chicago, is considered the first field monograph of the Chicago School?",
+    "reponse": "The Hobo, by Nels Anderson",
+    "choix": [
+      "The Hobo, by Nels Anderson",
+      "Street Corner Society, by William Foote Whyte",
+      "The Urban Villagers, by Herbert Gans",
+      "The Ghetto, by Louis Wirth"
+    ],
+    "notesParChoix": {
+      "Street Corner Society, by William Foote Whyte": "An ethnography published in 1943, about an Italian neighborhood in Boston, the North End, not Chicago.",
+      "The Urban Villagers, by Herbert Gans": "A 1962 book about the Italian Americans of Boston's West End.",
+      "The Ghetto, by Louis Wirth": "A Chicago School monograph, but published in 1928, five years after The Hobo."
+    },
+    "explication": "A student of Robert Park and Ernest Burgess, Nels Anderson published The Hobo in 1923, based on participant observation and his own experience as a hobo: he describes “Hobohemia,” Chicago's homeless district, whose “main stem” is West Madison Street.\n\nSource: https://en.wikipedia.org/wiki/Nels_Anderson",
+    "astuce": "The American HOBO rides hidden in freight trains: the drifter Anderson studied."
+  },
+  {
+    "id": "5cdbcc7c-11ff-4482-87f6-579eab63a884",
+    "statut": "traduite",
+    "enonce": "Which thinker of the medieval Muslim world, author of the Muqaddimah, is often considered a forerunner of sociology and demography?",
+    "reponse": "Ibn Khaldun",
+    "choix": [
+      "Ibn Khaldun",
+      "Al-Farabi",
+      "Averroes",
+      "Avicenna"
+    ],
+    "notesParChoix": {
+      "Al-Farabi": "10th-century philosopher, a great commentator on Aristotle; the Muqaddimah is not his.",
+      "Averroes": "12th-century Andalusian philosopher, born in Córdoba, famous for his commentaries on Aristotle.",
+      "Avicenna": "Persian philosopher and physician (980–1037), author of The Canon of Medicine."
+    },
+    "explication": "In it, as early as the 14th century, he develops in particular the concept of “asabiyyah,” the group cohesion that in his view explains the rise and fall of dynasties, long before the word “sociology” existed.\n\nSource: https://fr.wikipedia.org/wiki/Ibn_Khaldoun",
+    "astuce": null
+  },
+  {
+    "id": "3514646a-bd38-4a42-a02b-098a35430664",
+    "statut": "traduite",
+    "enonce": "Which 19th-century French political thinker, author of Democracy in America, analyzed the risks and virtues of modern democratic societies?",
+    "reponse": "Alexis de Tocqueville",
+    "choix": [
+      "Alexis de Tocqueville",
+      "Auguste Comte",
+      "Émile Durkheim",
+      "Benjamin Constant"
+    ],
+    "notesParChoix": null,
+    "explication": "Sent to the United States in 1831 to study its prisons, he brought back this work, in which he warns in particular against the risk of a “tyranny of the majority” inherent in democratic regimes.\n\nSource: https://fr.wikipedia.org/wiki/Alexis_de_Tocqueville",
+    "astuce": null
+  },
+  {
+    "id": "d750c13e-ca39-4d22-850f-9b1a6a294dba",
+    "statut": "traduite",
+    "enonce": "Which American philosopher and sociologist, who died in 1931, is considered the founder of symbolic interactionism, distinguishing within the individual the “I” (the spontaneous self) from the “me” (the internalized social self)?",
+    "reponse": "George Herbert Mead",
+    "choix": [
+      "George Herbert Mead",
+      "Herbert Blumer",
+      "Erving Goffman",
+      "Charles Horton Cooley"
+    ],
+    "notesParChoix": {
+      "Herbert Blumer": "American sociologist who died in 1987, not 1931.",
+      "Erving Goffman": "American-Canadian sociologist born in 1922 and died in 1982: long after 1931.",
+      "Charles Horton Cooley": "American sociologist who died in 1929; he influenced Mead, but the distinction between the “I” and the “me” is not his."
+    },
+    "explication": "Mead published no book of philosophy in his lifetime: Mind, Self, and Society (1934), in which he sets out this distinction, appeared after his death, compiled from student notes and manuscripts.\n\nSource: https://plato.stanford.edu/entries/mead/",
+    "astuce": "The “ME” is in his name: MEad separates the “I” from the “ME.”"
+  },
+  {
+    "id": "6e95d3eb-e732-4f18-b6c7-c27e0dbf8a71",
+    "statut": "traduite",
+    "enonce": "Which political scientist and sociologist theorized, in Bowling Alone (2000), the erosion of social capital in the United States, measured by the decline in associational and civic participation?",
+    "reponse": "Robert Putnam",
+    "choix": [
+      "Robert Putnam",
+      "Pierre Bourdieu",
+      "James Coleman",
+      "Francis Fukuyama"
+    ],
+    "notesParChoix": {
+      "Pierre Bourdieu": "Also theorized social capital, but in connection with the reproduction of class inequalities, not American civic decline.",
+      "James Coleman": "American sociologist who contributed to the concept of social capital before Putnam, but did not write Bowling Alone.",
+      "Francis Fukuyama": "American political scientist who popularized the concept of social trust (Trust, 1995), distinct from Bowling Alone."
+    },
+    "explication": "The title comes from an image: Americans were bowling more and more, but bowling leagues were losing members massively — people bowl alone. Putnam had launched the idea in 1995 in an article in the Journal of Democracy.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Putnam",
+    "astuce": null
+  },
+  {
+    "id": "81e93ed2-7253-45e1-bc13-a8430c7670bb",
+    "statut": "traduite",
+    "enonce": "Which social psychologist demonstrated “in-group bias” using the minimal group paradigm?",
+    "reponse": "Henri Tajfel",
+    "choix": [
+      "Henri Tajfel",
+      "Gordon Allport",
+      "Kurt Lewin",
+      "Solomon Asch"
+    ],
+    "notesParChoix": {
+      "Gordon Allport": "Author of The Nature of Prejudice (1954) and of the contact hypothesis, not of the minimal group paradigm.",
+      "Kurt Lewin": "Father of “group dynamics” and action research, died in 1947, before the minimal groups.",
+      "Solomon Asch": "Known for his experiment on conformity in groups, in the early 1950s."
+    },
+    "explication": "A professor at Bristol, Henri Tajfel split schoolboys into two groups on an arbitrary criterion, such as a supposed preference for Klee or Kandinsky: with nothing at stake and no contact, they immediately favored their own group when sharing out rewards.\n\nSource: https://fr.wikipedia.org/wiki/Théorie_de_l'identité_sociale",
+    "astuce": null
+  },
+  {
+    "id": "9faa946b-ca8a-4c86-a8bc-01ab4f3795ac",
+    "statut": "traduite",
+    "enonce": "Which sociologist analyzed, in The Corrosion of Character (1998), the destructive psychological and identity effects of the flexibility imposed by contemporary capitalism?",
+    "reponse": "Richard Sennett",
+    "choix": [
+      "Richard Sennett",
+      "Zygmunt Bauman",
+      "Ulrich Beck",
+      "Loïc Wacquant"
+    ],
+    "notesParChoix": {
+      "Zygmunt Bauman": "Theorist of “liquid modernity,” a related thesis on contemporary instability but in a separate work.",
+      "Ulrich Beck": "Theorist of the “risk society,” focused on technological risks rather than flexible work.",
+      "Loïc Wacquant": "Sociologist of urban marginality and mass incarceration, a subject distinct from the world of work."
+    },
+    "explication": "Born in Chicago in 1943, a professor at the London School of Economics and New York University, Richard Sennett bases his analysis on the life stories of workers condemned to mobility, deprived of lasting ties.\n\nSource: https://fr.wikipedia.org/wiki/Richard_Sennett",
+    "astuce": null
+  },
+  {
+    "id": "b96d3bbf-ea6c-4700-a21c-fb48a5c269ea",
+    "statut": "traduite",
+    "enonce": "Which sociologist coauthored with Thomas Luckmann The Social Construction of Reality (1966), a founding work of social constructionism?",
+    "reponse": "Peter Berger",
+    "choix": [
+      "Peter Berger",
+      "Talcott Parsons",
+      "Robert K. Merton",
+      "Anthony Giddens"
+    ],
+    "notesParChoix": null,
+    "explication": "The two authors show how what is perceived as objective reality is in fact produced and maintained by social processes.\n\nSource: https://fr.wikipedia.org/wiki/Peter_Berger",
+    "astuce": null
+  },
+  {
+    "id": "de9f8281-3871-4ce8-baa6-1e4fea1bf22f",
+    "statut": "traduite",
+    "enonce": "Which sociologist spent ten months as a worker in a Chicago factory for his study Manufacturing Consent (1979), analyzing the game of “making out” through which workers themselves consent to the intensification of their labor?",
+    "reponse": "Michael Burawoy",
+    "choix": [
+      "Michael Burawoy",
+      "Georges Friedmann",
+      "Renaud Sainsaulieu",
+      "Robert Castel"
+    ],
+    "notesParChoix": null,
+    "explication": "Michael Burawoy published Manufacturing Consent in 1979 after ten months as a machine operator in a Chicago factory already studied thirty years earlier by Donald Roy; he describes the game of “making out,” through which workers, trying to beat their quotas, themselves buy into the logic of production.\n\nSource: https://press.uchicago.edu/ucp/books/book/chicago/M/bo23899991.html",
+    "astuce": null
+  },
+  {
+    "id": "583f45b1-34ff-4a82-bf61-e2f9284905fc",
+    "statut": "traduite",
+    "enonce": "Which sociologist theorized in 1972, in Folk Devils and Moral Panics, the concept of “moral panic,” describing how the media amplify and demonize certain behaviors deemed deviant?",
+    "reponse": "Stanley Cohen",
+    "choix": [
+      "Stanley Cohen",
+      "Howard Becker",
+      "Erving Goffman",
+      "David Matza"
+    ],
+    "notesParChoix": {
+      "Howard Becker": "Theorist of the social labeling of deviance (labeling theory), earlier than and distinct from the concept of moral panic.",
+      "Erving Goffman": "Theorist of social stigma, with no direct link to the amplifying role of the media.",
+      "David Matza": "Theorist of techniques of neutralization and of delinquency as “drift,” not of moral panic."
+    },
+    "explication": "Stanley Cohen (1942–2013), a South African–born sociologist who settled in the United Kingdom in 1963, theorized the concept of moral panic in 1972 in Folk Devils and Moral Panics, based on press reactions to the Mods and Rockers: excessive media coverage of deviant behavior helps define it and spread it socially.\n\nSource: https://en.wikipedia.org/wiki/Stanley_Cohen_(sociologist)",
+    "astuce": null
+  },
+  {
+    "id": "2e3d011d-aec1-42e1-9233-60c7999ae918",
+    "statut": "traduite",
+    "enonce": "Which sociologist theorized in 1986, in Risk Society, the idea that advanced industrial societies are now structured around the production and distribution of risks rather than of wealth alone?",
+    "reponse": "Ulrich Beck",
+    "choix": [
+      "Ulrich Beck",
+      "Zygmunt Bauman",
+      "Anthony Giddens",
+      "Jürgen Habermas"
+    ],
+    "notesParChoix": {
+      "Zygmunt Bauman": "Theorist of “liquid modernity,” a related concept on contemporary instability but distinct from the risk society.",
+      "Anthony Giddens": "Theorist of structuration, also worked on reflexive modernity, but the founding 1986 book is Beck's.",
+      "Jürgen Habermas": "Theorist of the public sphere and communicative action, with no direct link to the concept of risk society."
+    },
+    "explication": "Ulrich Beck (1944–2015), a German sociologist, theorized in 1986 in Risk Society the idea that advanced industrial societies are now organized around the management and distribution of technological and environmental risks more than of wealth. Published a few months after Chernobyl, the book already discusses the disaster.\n\nSource: https://fr.wikipedia.org/wiki/Ulrich_Beck",
+    "astuce": null
+  },
+  {
+    "id": "bdb77396-f637-4d4e-b7d4-b2c2aebe43db",
+    "statut": "traduite",
+    "enonce": "Which sociologist theorized the notion of “liquid modernity” to describe the instability of contemporary institutions and social bonds?",
+    "reponse": "Zygmunt Bauman",
+    "choix": [
+      "Zygmunt Bauman",
+      "Anthony Giddens",
+      "Ulrich Beck",
+      "Alain Touraine"
+    ],
+    "notesParChoix": {
+      "Anthony Giddens": "British sociologist, known for his structuration theory and his “Third Way.”",
+      "Ulrich Beck": "German sociologist, author of Risk Society (1986).",
+      "Alain Touraine": "French sociologist, author of The Post-Industrial Society (1969)."
+    },
+    "explication": "Born in Poland and later a British citizen, Zygmunt Bauman coined this notion: in his view, the stable landmarks of modern societies are dissolving in favor of more fluid and uncertain social relations.\n\nSource: https://fr.wikipedia.org/wiki/Zygmunt_Bauman",
+    "astuce": null
+  },
+  {
+    "id": "7fa4764a-b14a-4e8e-8fa3-72ad508398fc",
+    "statut": "traduite",
+    "enonce": "Which sociologist theorized the concept of social mobility in his book Social Mobility (1927), studying the movements of individuals and groups between different social positions and strata?",
+    "reponse": "Pitirim Sorokin",
+    "choix": [
+      "Pitirim Sorokin",
+      "Talcott Parsons",
+      "Robert K. Merton",
+      "Erving Goffman"
+    ],
+    "notesParChoix": {
+      "Talcott Parsons": "Leading figure of American structural functionalism, a Heidelberg doctor, then Sorokin's colleague in Harvard's sociology department.",
+      "Robert K. Merton": "Sorokin's direct student, whose doctoral thesis at Harvard Sorokin supervised; known for manifest and latent functions, not for Social Mobility.",
+      "Erving Goffman": "Sociologist of face-to-face interaction, with no link to theorizing social mobility."
+    },
+    "explication": "Pitirim Sorokin (1889–1968), a Russian-born sociologist naturalized American, theorized the concept of social mobility in Social Mobility (1927), analyzing the vertical and horizontal movements of individuals between social positions, before founding Harvard's sociology department.\n\nSource: https://fr.wikipedia.org/wiki/Pitirim_Sorokin",
+    "astuce": null
+  },
+  {
+    "id": "80f0215d-957d-4e40-9289-dde563ed9ca5",
+    "statut": "traduite",
+    "enonce": "Which sociologist theorized the concepts of charismatic, legal, and traditional authority to explain the legitimacy of power?",
+    "reponse": "Max Weber",
+    "choix": [
+      "Max Weber",
+      "Karl Marx",
+      "Émile Durkheim",
+      "Georg Simmel"
+    ],
+    "notesParChoix": {
+      "Karl Marx": "Theorist of class struggle, for whom the social derives from the economic; this typology of legitimacy is not his.",
+      "Émile Durkheim": "French sociologist, the other great founder of the discipline: credited with the “social fact” and a study of suicide.",
+      "Georg Simmel": "German sociologist and contemporary of Weber, author of The Philosophy of Money (1900)."
+    },
+    "explication": "Weber is also known for The Protestant Ethic and the Spirit of Capitalism, in which he explores the link between Protestant religious values and the development of modern capitalism in Northern Europe.\n\nSource: https://fr.wikipedia.org/wiki/Max_Weber",
+    "astuce": null
+  },
+  {
+    "id": "9b36d1cd-2809-467d-be67-cf2ca1c7d823",
+    "statut": "traduite",
+    "enonce": "Which sociologist theorized, in “The Problem of Generations” (1928), the idea that each generation forms a social unit shaped by the historical events experienced at a pivotal age?",
+    "reponse": "Karl Mannheim",
+    "choix": [
+      "Karl Mannheim",
+      "Norbert Elias",
+      "Georg Simmel",
+      "Max Weber"
+    ],
+    "notesParChoix": {
+      "Norbert Elias": "German sociologist of the “civilizing process” and the self-control of impulses, a separate theme.",
+      "Georg Simmel": "German sociologist and philosopher of urban social life and of the figure of the stranger.",
+      "Max Weber": "German sociologist of charismatic, legal, and traditional authority, with no direct link to generations."
+    },
+    "explication": "Mannheim lays the foundations of the sociology of generations there; his sociology of knowledge, which extends Max Scheler's, came into its own the following year with Ideology and Utopia (1929).\n\nSource: https://fr.wikipedia.org/wiki/Karl_Mannheim",
+    "astuce": null
+  },
+  {
+    "id": "eec50a2f-1bad-486e-bbd1-ae841cc223c4",
+    "statut": "traduite",
+    "enonce": "Which African American sociologist theorized in 1903, in The Souls of Black Folk, the concept of “double consciousness,” the tension African Americans experience between their own view of themselves and the way white society sees them?",
+    "reponse": "W.E.B. Du Bois",
+    "choix": [
+      "W.E.B. Du Bois",
+      "Robert Park",
+      "Erving Goffman",
+      "Howard Becker"
+    ],
+    "notesParChoix": {
+      "Robert Park": "White American sociologist, a contemporary of Du Bois: double consciousness is not his.",
+      "Erving Goffman": "Born in 1922, long after the book came out.",
+      "Howard Becker": "Born in 1928, long after the book came out."
+    },
+    "explication": "The first African American to earn a Harvard doctorate (1895), Du Bois had already put forward the idea in 1897 in the article “Strivings of the Negro People,” before taking it up again in the book.\n\nSource: https://plato.stanford.edu/entries/dubois/",
+    "astuce": null
+  },
+  {
+    "id": "9ee6cb68-4e63-49d5-8117-9b34abfa4295",
+    "statut": "traduite",
+    "enonce": "Which German sociologist developed a theory of social systems based on the concept of autopoiesis, in which each social system (law, economy, politics) reproduces itself through its own communication?",
+    "reponse": "Niklas Luhmann",
+    "choix": [
+      "Niklas Luhmann",
+      "Jürgen Habermas",
+      "Ulrich Beck",
+      "Ferdinand Tönnies"
+    ],
+    "notesParChoix": {
+      "Jürgen Habermas": "Sociologist and philosopher of communicative action and the public sphere, Luhmann's theoretical rival.",
+      "Ulrich Beck": "Sociologist of the “risk society,” a theme different from systems theory.",
+      "Ferdinand Tönnies": "Sociologist of the community/society distinction (Gemeinschaft/Gesellschaft), with no link to autopoiesis."
+    },
+    "explication": "Luhmann developed this theory of social systems at Bielefeld University.\n\nSource: https://fr.wikipedia.org/wiki/Niklas_Luhmann",
+    "astuce": null
+  },
+  {
+    "id": "e12f710c-7805-4cc0-a9db-67d69bd1c674",
+    "statut": "traduite",
+    "enonce": "Which German sociologist theorized, in the late 19th century, the distinction between “community” (Gemeinschaft) and “society” (Gesellschaft)?",
+    "reponse": "Ferdinand Tönnies",
+    "choix": [
+      "Ferdinand Tönnies",
+      "Georg Simmel",
+      "Max Weber",
+      "Norbert Elias"
+    ],
+    "notesParChoix": null,
+    "explication": "This distinction contrasts traditional community bonds with the contractual relations typical of modern societies.\n\nSource: https://fr.wikipedia.org/wiki/Ferdinand_T%C3%B6nnies",
+    "astuce": null
+  },
+  {
+    "id": "f21c06ab-d2bf-4d22-b2be-70e142ac9475",
+    "statut": "traduite",
+    "enonce": "Which German sociologist, author of The Civilizing Process, studied how European societies gradually internalized the self-control of impulses?",
+    "reponse": "Norbert Elias",
+    "choix": [
+      "Norbert Elias",
+      "Georg Simmel",
+      "Ferdinand Tönnies",
+      "Jürgen Habermas"
+    ],
+    "notesParChoix": null,
+    "explication": "He links this evolution of manners to the gradual centralization of power in modern states.\n\nSource: https://fr.wikipedia.org/wiki/Norbert_Elias",
+    "astuce": null
+  },
+  {
+    "id": "018716f8-1d45-40e0-8fa4-ec286f54f410",
+    "statut": "traduite",
+    "enonce": "Which American sociologist founded ethnomethodology, the approach that analyzes the ordinary methods by which people make sense of their everyday interactions, set out in Studies in Ethnomethodology (1967)?",
+    "reponse": "Harold Garfinkel",
+    "choix": [
+      "Harold Garfinkel",
+      "Erving Goffman",
+      "Howard Becker",
+      "Herbert Blumer"
+    ],
+    "notesParChoix": {
+      "Erving Goffman": "Theorist of social dramaturgy (the presentation of self in everyday life), close to but distinct from ethnomethodology.",
+      "Howard Becker": "Theorist of labeling and deviance, not of ethnomethodology.",
+      "Herbert Blumer": "Theorist of symbolic interactionism, a school earlier than and distinct from Garfinkel's ethnomethodology."
+    },
+    "explication": "Harold Garfinkel (1917–2011) founded ethnomethodology, set out in Studies in Ethnomethodology (1967), which studies the ordinary methods by which social actors construct and interpret the meaning of everyday life. To make these tacit rules visible, he had his students act as overly polite guests in their parents' homes: the family's discomfort revealed them.\n\nSource: https://fr.wikipedia.org/wiki/Harold_Garfinkel",
+    "astuce": "His experiments breaking tacit rules took his name: people speak of “Garfinkeling.”"
+  },
+  {
+    "id": "d0b584aa-aab7-4f53-a9fd-960b2b15a58a",
+    "statut": "traduite",
+    "enonce": "Which American sociologist coined the term “symbolic interactionism” in 1937 for the Chicago School approach holding that people act on the basis of the meaning they give to things?",
+    "reponse": "Herbert Blumer",
+    "choix": [
+      "Herbert Blumer",
+      "Charles Horton Cooley",
+      "Erving Goffman",
+      "Howard Becker"
+    ],
+    "notesParChoix": {
+      "Charles Horton Cooley": "Died in 1929, so could not have coined a term that appeared in 1937.",
+      "Erving Goffman": "Born in 1922, he was fifteen when the term appeared.",
+      "Howard Becker": "Born in 1928, he was still a child when the term appeared."
+    },
+    "explication": "Herbert Blumer (1900–1987), trained in social psychology, headed Berkeley's new sociology department from 1952; his book Symbolic Interactionism (1969) sums up its principles.\n\nSource: https://fr.wikipedia.org/wiki/Herbert_Blumer",
+    "astuce": null
+  },
+  {
+    "id": "edb59c86-1d61-4edd-9681-cd6efc8dff1b",
+    "statut": "traduite",
+    "enonce": "Which American sociologist theorized in 1922 the concept of “cultural lag,” the gap between the rapid pace of technological innovation and the slower adaptation of social norms and institutions?",
+    "reponse": "William Ogburn",
+    "choix": [
+      "William Ogburn",
+      "Robert Park",
+      "Talcott Parsons",
+      "Robert K. Merton"
+    ],
+    "notesParChoix": {
+      "Robert Park": "Also an American sociologist, but cultural lag is not his.",
+      "Talcott Parsons": "In 1922, he was still a student, in biology and philosophy.",
+      "Robert K. Merton": "Born in 1910, he was still only a child in 1922."
+    },
+    "explication": "He sets it out in Social Change with Respect to Culture and Original Nature (1922); his classic example is the automobile, which became faster well before society built infrastructure to match.\n\nSource: https://en.wikipedia.org/wiki/Cultural_lag",
+    "astuce": null
+  },
+  {
+    "id": "419120b7-f13d-42c6-a014-a2960edc58e0",
+    "statut": "traduite",
+    "enonce": "Which American sociologist theorized the concept of the “looking-glass self,” according to which our self-image is built through the way others see us?",
+    "reponse": "Charles Horton Cooley",
+    "choix": [
+      "Charles Horton Cooley",
+      "George Herbert Mead",
+      "Erving Goffman",
+      "William Ogburn"
+    ],
+    "notesParChoix": {
+      "George Herbert Mead": "Theorized a related process (the “me” as social self), but the term “looking-glass self” is Cooley's.",
+      "Erving Goffman": "Studied the presentation of self as a staging (The Presentation of Self in Everyday Life, 1956, then 1959), half a century after Cooley.",
+      "William Ogburn": "Theorist of cultural lag, with no link to the construction of the self."
+    },
+    "explication": "Charles Horton Cooley (1864–1929), an American sociologist, theorized the concept of the “looking-glass self” in 1902: self-image is built through the perception we imagine others have of us.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Horton_Cooley",
+    "astuce": "We think we're COOL if others think so: that's the looking-glass self of Charles Horton COOLEY."
+  },
+  {
+    "id": "1c0e31d2-9f78-4f9d-9668-a16ea1213647",
+    "statut": "traduite",
+    "enonce": "Which American sociologist theorized, with Gresham Sykes, the “techniques of neutralization” (1957) by which delinquents morally justify their acts without openly rejecting dominant social norms?",
+    "reponse": "David Matza",
+    "choix": [
+      "David Matza",
+      "Edwin Sutherland",
+      "Howard Becker",
+      "Robert K. Merton"
+    ],
+    "notesParChoix": {
+      "Edwin Sutherland": "Earlier theorist of differential association: crime is learned through contact with others, rationalizations included — Sykes and Matza built their theory on his.",
+      "Howard Becker": "Theorist of social labeling (labeling theory), who explains deviance by social reaction, not by its internal justification.",
+      "Robert K. Merton": "Theorist of anomie as a strain between cultural goals and legitimate means, a distinct structural approach."
+    },
+    "explication": "David Matza (1930–2018), with Gresham Sykes, theorized in 1957 the “techniques of neutralization”: the accounts (denial of responsibility, denial of injury...) by which delinquents morally neutralize their acts without openly rejecting social norms, remaining in “drift” between conformity and deviance.\n\nSource: https://en.wikipedia.org/wiki/David_Matza",
+    "astuce": "Becker labeling, Merton anomie, Sutherland learning; Matza neutralization."
+  },
+  {
+    "id": "ccd76791-4ec3-4995-af89-f49b89c2ae1f",
+    "statut": "traduite",
+    "enonce": "Which American sociologist theorized, in The Coming of Post-Industrial Society (1973), the shift from an economy based on producing goods to one based on services and knowledge?",
+    "reponse": "Daniel Bell",
+    "choix": [
+      "Daniel Bell",
+      "Alvin Toffler",
+      "Manuel Castells",
+      "Ulrich Beck"
+    ],
+    "notesParChoix": null,
+    "explication": "Bell describes the shift to a post-industrial society marked by the move from manufacturing to services, the centrality of science-based industries, and the rise of new technical elites as a principle of stratification.\n\nSource: https://fr.wikipedia.org/wiki/Société_post-industrielle",
+    "astuce": "Like a bell, Daniel BELL tolls the end of industrial society."
+  },
+  {
+    "id": "6bcc2be4-eafb-43e8-bfc0-c0423ce79f94",
+    "statut": "traduite",
+    "enonce": "Which American sociologist lived for several years in Boston's North End, an Italian American neighborhood, for his study Street Corner Society (1943)?",
+    "reponse": "William Foote Whyte",
+    "choix": [
+      "William Foote Whyte",
+      "Everett Hughes",
+      "Herbert Gans",
+      "Robert Park"
+    ],
+    "notesParChoix": {
+      "Everett Hughes": "Chicago School figure, teacher of Erving Goffman and Howard Becker.",
+      "Herbert Gans": "He too studied Italian Americans in Boston, but not those of the North End.",
+      "Robert Park": "Founder of the first Chicago School, a former journalist, died in 1944."
+    },
+    "explication": "Published in 1943, William Foote Whyte's ethnography maps the social structure of the “corner boys” and street gangs of the North End, which he renames “Cornerville,” and shows that a poor neighborhood is not necessarily disorganized. Its method, participant observation, made it a classic of fieldwork.\n\nSource: https://en.wikipedia.org/wiki/Street_Corner_Society",
+    "astuce": null
+  },
+  {
+    "id": "855f457b-4c03-44b4-963a-5b205f1603dd",
+    "statut": "traduite",
+    "enonce": "Which American sociologist distinguished, as early as 1951 in Social Pathology, “primary” deviance (a departure from norms with no lasting effect on identity) from “secondary” deviance (when the individual comes to internalize deviant status as a master identity)?",
+    "reponse": "Edwin Lemert",
+    "choix": [
+      "Edwin Lemert",
+      "Howard Becker",
+      "Edwin Sutherland",
+      "David Matza"
+    ],
+    "notesParChoix": {
+      "Howard Becker": "A figure of labeling theory with Outsiders (1963), which extends Lemert twelve years later.",
+      "Edwin Sutherland": "Criminologist of “differential association”: criminal behavior is learned through contact with others. Died in 1950.",
+      "David Matza": "Known for the “techniques of neutralization,” written with Gresham Sykes."
+    },
+    "explication": "For Lemert, deviance becomes secondary when the social reaction to repeated departures stigmatizes the individual to the point of shaping identity and closing off conventional paths; Howard Becker and labeling theory would extend the idea in the 1960s.\n\nSource: https://study.sagepub.com/system/files/Lemert,_Edwin_M._-_Primary_and_Secondary_Deviance.pdf",
+    "astuce": null
+  },
+  {
+    "id": "2fa58645-59cd-42ce-a497-c32ed427db0a",
+    "statut": "traduite",
+    "enonce": "Which 20th-century American sociologist is the leading representative of structural functionalism, analyzing society as a system of interdependent parts?",
+    "reponse": "Talcott Parsons",
+    "choix": [
+      "Talcott Parsons",
+      "Robert K. Merton",
+      "Erving Goffman",
+      "C. Wright Mills"
+    ],
+    "notesParChoix": {
+      "Robert K. Merton": "Parsons's student at Harvard and a functionalist too, but an advocate of “middle-range” theories: he qualifies and criticizes his teacher's general theory.",
+      "Erving Goffman": "A figure of the second Chicago School, he studies face-to-face interaction (The Presentation of Self in Everyday Life), not large social systems.",
+      "C. Wright Mills": "A critic of Parsons, whose theory he denounces as too abstract in The Sociological Imagination (1959)."
+    },
+    "explication": "His student Robert K. Merton would later qualify several aspects of his theory.\n\nSource: https://fr.wikipedia.org/wiki/Talcott_Parsons",
+    "astuce": null
+  }
+]

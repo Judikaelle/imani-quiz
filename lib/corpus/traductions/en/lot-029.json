@@ -1,0 +1,884 @@
+[
+  {
+    "id": "6dcb4aa8-fd03-4060-b210-10cfb51da37b",
+    "statut": "traduite",
+    "enonce": "Which river flows through Egypt from south to north?",
+    "reponse": "The Nile",
+    "choix": [
+      "The Nile",
+      "The Niger",
+      "The Congo",
+      "The Zambezi"
+    ],
+    "notesParChoix": {
+      "The Niger": "A West African river: it rises in Guinea and empties into the Gulf of Guinea, in Nigeria.",
+      "The Congo": "A Central African river, second in the world by discharge after the Amazon; it empties into the Atlantic.",
+      "The Zambezi": "A southern African river that empties into the Indian Ocean, in Mozambique."
+    },
+    "explication": "More than 6,650 km long, the Nile is one of the world's two longest rivers, along with the Amazon — its annual flood made farming, and with it ancient Egyptian civilization, possible.\n\nSource: https://fr.wikipedia.org/wiki/Nil",
+    "astuce": null
+  },
+  {
+    "id": "79f7f41d-d22c-4a0b-b247-7b107e484929",
+    "statut": "traduite",
+    "enonce": "Which river, Europe's second longest, flows through or along ten countries, including Germany, Austria, Slovakia and Hungary?",
+    "reponse": "The Danube",
+    "choix": [
+      "The Danube",
+      "The Rhine",
+      "The Elbe",
+      "The Oder"
+    ],
+    "notesParChoix": {
+      "The Rhine": "About 1,230 km to the North Sea; it passes through neither Slovakia nor Hungary.",
+      "The Elbe": "About 1,090 km, from Czechia to the North Sea, by way of Hamburg.",
+      "The Oder": "About 850 km, from Czechia to the Baltic; it marks the border between Germany and Poland."
+    },
+    "explication": "About 2,850 km long, from the Black Forest to the Black Sea, it flows through four capitals: Vienna, Bratislava, Budapest and Belgrade. Its delta, shared by Romania and Ukraine, is a UNESCO World Heritage Site.\n\nSource: https://fr.wikipedia.org/wiki/Danube",
+    "astuce": null
+  },
+  {
+    "id": "b6556b18-4950-452f-b41e-de44e4834f1d",
+    "statut": "traduite",
+    "enonce": "Which large African lake lost more than 90% of its open-water area between the 1960s and the 1980s, as a result of severe droughts?",
+    "reponse": "Lake Chad",
+    "choix": [
+      "Lake Chad",
+      "Lake Turkana",
+      "Lake Assal",
+      "Lake Nasser"
+    ],
+    "notesParChoix": {
+      "Lake Turkana": "A large desert lake in Kenya, untouched by this drying-up.",
+      "Lake Assal": "A salt lake in Djibouti, the lowest point in Africa.",
+      "Lake Nasser": "A huge artificial reservoir created by the Aswan Dam, in Egypt."
+    },
+    "explication": "In the 1960s, Lake Chad covered about 25,000 km² of open water; the droughts of the 1970s and 1980s shrank it to less than 2,000 km². The return of the rains since the 1990s has given back part of its area, stable since the early 2000s: it is no longer shrinking, but remains fragile for the millions of people who depend on it.\n\nSource: https://fr.wikipedia.org/wiki/Lac_Tchad",
+    "astuce": null
+  },
+  {
+    "id": "7c10ebc9-abc2-495e-9a90-eceee983d54d",
+    "statut": "traduite",
+    "enonce": "Which lake, the deepest in the world at more than 1,600 meters, holds about 20% of Earth's unfrozen fresh water on its own?",
+    "reponse": "Lake Baikal",
+    "choix": [
+      "Lake Baikal",
+      "Lake Tanganyika",
+      "The Caspian Sea",
+      "Lake Malawi"
+    ],
+    "notesParChoix": {
+      "Lake Tanganyika": "The world's second-deepest lake (1,470 m), in East Africa.",
+      "The Caspian Sea": "The largest inland body of water in the world, but far less deep.",
+      "Lake Malawi": "A lake of the East African Rift, deep but far behind Baikal."
+    },
+    "explication": "Located in Siberia, Lake Baikal is also one of the oldest lakes in the world, at about 25 million years old. Its exceptionally pure water is home to hundreds of endemic species, such as the Baikal seal.\n\nSource: https://fr.wikipedia.org/wiki/Lac_Ba%C3%AFkal",
+    "astuce": null
+  },
+  {
+    "id": "e00ada5c-a23b-41c6-9244-7be63400ca2c",
+    "statut": "traduite",
+    "enonce": "Which ocean borders both the east coast of the Americas and the west coast of Europe and Africa?",
+    "reponse": "The Atlantic Ocean",
+    "choix": [
+      "The Atlantic Ocean",
+      "The Pacific Ocean",
+      "The Indian Ocean",
+      "The Arctic Ocean"
+    ],
+    "notesParChoix": null,
+    "explication": "Born from the spreading apart of tectonic plates about 180 million years ago, it is still widening by a few centimeters a year.\n\nSource: https://fr.wikipedia.org/wiki/Oc%C3%A9an_Atlantique",
+    "astuce": null
+  },
+  {
+    "id": "51244d70-58bc-4883-9d9d-dfaf5943c6cc",
+    "statut": "traduite",
+    "enonce": "Which country's capital is the largest city in Africa, with a metropolitan area of more than 20 million people?",
+    "reponse": "Egypt",
+    "choix": [
+      "Egypt",
+      "Sudan",
+      "Libya",
+      "Ethiopia"
+    ],
+    "notesParChoix": {
+      "Sudan": "Its capital, Khartoum, at the confluence of the White Nile and the Blue Nile, has a metropolitan area of about seven million people.",
+      "Libya": "Its capital, Tripoli, has barely more than a million inhabitants; the whole country has fewer than eight million.",
+      "Ethiopia": "Its capital, Addis Ababa, seat of the African Union, is only expected to pass 10 million inhabitants by 2050, according to the UN."
+    },
+    "explication": "Cairo is the largest city in Africa and the Arab world, with a metropolitan area of more than 20 million people, right next to the pyramids of Giza. Its Arabic name, Al-Qahira, means “the Victorious.”\n\nSource: https://fr.wikipedia.org/wiki/Grand_Caire",
+    "astuce": null
+  },
+  {
+    "id": "4db0fd3b-699a-4158-900a-4afd0d026cd8",
+    "statut": "traduite",
+    "enonce": "Which African country is entirely enclosed within the territory of South Africa?",
+    "reponse": "Lesotho",
+    "choix": [
+      "Lesotho",
+      "Eswatini",
+      "Botswana",
+      "Malawi"
+    ],
+    "notesParChoix": {
+      "Eswatini": "Another landlocked kingdom of southern Africa, almost surrounded by South Africa, but it also borders Mozambique.",
+      "Botswana": "A landlocked republic that borders South Africa, but also Namibia, Zambia and Zimbabwe.",
+      "Malawi": "A landlocked republic between Mozambique, Zambia and Tanzania: it does not touch South Africa."
+    },
+    "explication": "Nicknamed the “Kingdom in the Sky,” Lesotho is the only country in the world lying entirely above 1,000 meters: its lowest point is around 1,400 meters.\n\nSource: https://fr.wikipedia.org/wiki/Lesotho",
+    "astuce": null
+  },
+  {
+    "id": "4379d43a-7494-46d9-be8b-fb634f041fda",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "India",
+    "choix": [
+      "India",
+      "Niger",
+      "Ireland",
+      "Myanmar"
+    ],
+    "notesParChoix": {
+      "Niger": "Horizontal orange, white and green stripes, like India, but with an orange disk — the sun — in the center, not a blue wheel.",
+      "Ireland": "Green, white and orange too, but in vertical stripes and with no emblem in the center.",
+      "Myanmar": "Horizontal yellow, green and red stripes, bearing a large white five-pointed star."
+    },
+    "explication": "The blue wheel in the center, the “Ashoka Chakra,” has twenty-four spokes and symbolizes perpetual motion.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_de_l%27Inde",
+    "astuce": null
+  },
+  {
+    "id": "56398514-653d-4ab9-94ed-bd149b9c78ac",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "Kenya",
+    "choix": [
+      "Kenya",
+      "Malawi",
+      "Tanzania",
+      "South Sudan"
+    ],
+    "notesParChoix": {
+      "Malawi": "Same black, red and green stripes, but with a red rising sun on the black stripe, and no shield or spears.",
+      "Tanzania": "A black diagonal edged in yellow separates a green triangle from a blue one.",
+      "South Sudan": "Modeled on the Kenyan flag, it keeps the white-edged stripes, but with a blue triangle and a yellow star instead of the shield."
+    },
+    "explication": "The Maasai shield and the two spears in the center symbolize the defense of the freedom won at independence in 1963.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_du_Kenya",
+    "astuce": null
+  },
+  {
+    "id": "6610d7d6-bfaf-4283-ba06-38351c6b748a",
+    "statut": "traduite",
+    "enonce": "Which country's flag is this?",
+    "reponse": "South Korea",
+    "choix": [
+      "South Korea",
+      "Japan",
+      "Mongolia",
+      "Taiwan"
+    ],
+    "notesParChoix": {
+      "Japan": "Its flag, the Hinomaru, is a large red disk on a white field, with no trigrams.",
+      "Mongolia": "Three vertical stripes, red, blue, red, with the yellow Soyombo near the hoist, which also contains a yin-yang.",
+      "Taiwan": "A red field, with a navy-blue canton bearing a white sun with twelve rays."
+    },
+    "explication": "The red and blue circle in the center represents the “Taegeuk,” the balance of yin and yang; the four trigrams in the corners come from the I Ching.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_de_la_Cor%C3%A9e_du_Sud",
+    "astuce": null
+  },
+  {
+    "id": "87fce39a-762d-422b-9fa7-2f84272f8460",
+    "statut": "traduite",
+    "enonce": "Which African country has more ancient pyramids than Egypt, with over 200 still standing?",
+    "reponse": "Sudan",
+    "choix": [
+      "Sudan",
+      "Ethiopia",
+      "Algeria",
+      "Mali"
+    ],
+    "notesParChoix": {
+      "Ethiopia": "The Kingdom of Aksum raised giant stelae there, not pyramids.",
+      "Algeria": "Its Djedars, Berber mausoleums with a pyramidal superstructure near Tiaret, number only thirteen.",
+      "Mali": "The Tomb of Askia, in Gao, is just a single pyramidal tomb, built in 1495."
+    },
+    "explication": "Built in Nubia for the kings and queens of Napata and Meroë, the Nubian pyramids are smaller and more pointed than the Egyptian ones. There are about 255 of them; Guinness World Records counts at least 230 still standing, compared with 120 to 140 in Egypt.\n\nSource: https://fr.wikipedia.org/wiki/Pyramides_nubiennes",
+    "astuce": null
+  },
+  {
+    "id": "a0eeeabd-1c9a-4a8e-8d0c-e86e464cb96d",
+    "statut": "traduite",
+    "enonce": "Which Central American country officially abolished its army in 1948, redirecting its military budget to education and health?",
+    "reponse": "Costa Rica",
+    "choix": [
+      "Costa Rica",
+      "Panama",
+      "Belize",
+      "Honduras"
+    ],
+    "notesParChoix": {
+      "Panama": "It disbanded its army in 1990, a decision confirmed in 1994: more than forty years after Costa Rica.",
+      "Belize": "It has an army, the Belize Defence Force.",
+      "Honduras": "It still has an army: the army overthrew the elected government in 1963."
+    },
+    "explication": "On December 1, 1948, José Figueres, head of the junta that emerged from the civil war, announced the dissolution of the army; the 1949 Constitution bans it “as a permanent institution” and keeps only a police force. December 1 has remained Army Abolition Day.\n\nSource: https://fr.wikipedia.org/wiki/Costa_Rica",
+    "astuce": null
+  },
+  {
+    "id": "170ec7b3-9666-4793-b551-0942b0d4e173",
+    "statut": "traduite",
+    "enonce": "Which South American country is the only one in the world crossed by both the equator and a tropic (the Tropic of Capricorn)?",
+    "reponse": "Brazil",
+    "choix": [
+      "Brazil",
+      "Argentina",
+      "Peru",
+      "Bolivia"
+    ],
+    "notesParChoix": null,
+    "explication": "Brazil, the fifth-largest country in the world by area, stretches from about 5° north latitude to nearly 34° south: the equator crosses it in the north, at Macapá, and the Tropic of Capricorn in the south, near São Paulo. It does not reach the Tropic of Cancer, and no other country is crossed by both the equator and a tropic.\n\nSource: https://fr.wikipedia.org/wiki/G%C3%A9ographie_du_Br%C3%A9sil",
+    "astuce": null
+  },
+  {
+    "id": "2c5a0407-a5b3-4051-a395-05da7b574688",
+    "statut": "traduite",
+    "enonce": "Which South American country is named after the imaginary geographic line that runs through it?",
+    "reponse": "Ecuador",
+    "choix": [
+      "Ecuador",
+      "Colombia",
+      "Peru",
+      "Venezuela"
+    ],
+    "notesParChoix": null,
+    "explication": "Ecuador means “equator” in Spanish: the country takes its name from the work of the French-Spanish geodesic mission that came in the 18th century to measure an arc of meridian near the line. Its capital, Quito, lies about 25 km south of the equator. Neighboring Colombia, for its part, is named after Christopher Columbus.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89quateur_(pays)",
+    "astuce": null
+  },
+  {
+    "id": "5fc86b77-beb2-418b-aea5-226a2aa49934",
+    "statut": "traduite",
+    "enonce": "Which Central Asian country, the most populous in the region, has Tashkent as its capital?",
+    "reponse": "Uzbekistan",
+    "choix": [
+      "Uzbekistan",
+      "Kazakhstan",
+      "Turkmenistan",
+      "Kyrgyzstan"
+    ],
+    "notesParChoix": {
+      "Kazakhstan": "Capital: Astana. Larger, but far less populous: 20.6 million inhabitants in 2024, against 36.4 million for Uzbekistan.",
+      "Turkmenistan": "Capital: Ashgabat; about 7.5 million inhabitants in 2024.",
+      "Kyrgyzstan": "Capital: Bishkek; about 7.2 million inhabitants in 2024."
+    },
+    "explication": "Along with Liechtenstein, the country is also one of only two in the world that are “doubly landlocked” — surrounded only by countries that are themselves landlocked. The name of its capital, Tashkent, means “stone city” in the Turkic languages (tash, stone; kent, city).\n\nSource: https://fr.wikipedia.org/wiki/Ouzb%C3%A9kistan",
+    "astuce": null
+  },
+  {
+    "id": "df2df1fb-9ccd-4d30-a823-2936f03e6fc9",
+    "statut": "traduite",
+    "enonce": "Which Central Asian country, the largest with no access to the sea, is rich in natural resources such as uranium and oil?",
+    "reponse": "Kazakhstan",
+    "choix": [
+      "Kazakhstan",
+      "Uzbekistan",
+      "Turkmenistan",
+      "Kyrgyzstan"
+    ],
+    "notesParChoix": null,
+    "explication": "It borders an enclosed sea with no outlet to the ocean, so it remains landlocked. The ninth-largest country in the world by area, it is also the world's leading producer of uranium.\n\nSource: https://fr.wikipedia.org/wiki/Kazakhstan",
+    "astuce": null
+  },
+  {
+    "id": "869ad845-ff64-4027-b284-2a1ebe03de0c",
+    "statut": "traduite",
+    "enonce": "Which Southeast Asian country is made up of more than 7,000 islands, the two main ones being Luzon and Mindanao?",
+    "reponse": "The Philippines",
+    "choix": [
+      "The Philippines",
+      "Indonesia",
+      "Malaysia",
+      "Vietnam"
+    ],
+    "notesParChoix": {
+      "Indonesia": "The world's largest archipelago, with some 17,000 islands, but its large islands are Sumatra, Sulawesi and its parts of Borneo and New Guinea.",
+      "Malaysia": "It spans the Malay Peninsula and northern Borneo: neither Luzon nor Mindanao.",
+      "Vietnam": "A country on the eastern side of the Indochinese Peninsula, with a long coastline, but not an archipelago."
+    },
+    "explication": "An archipelago colonized by Spain, which named it in honor of the future King Philip II, and then by the United States, the country today has the third-largest Catholic population in the world, after Brazil and Mexico.\n\nSource: https://fr.wikipedia.org/wiki/Philippines",
+    "astuce": null
+  },
+  {
+    "id": "f001427d-ea80-4fcc-858f-89f9ab016df4",
+    "statut": "traduite",
+    "enonce": "Which Northern European country is made up of the Jutland Peninsula and hundreds of islands?",
+    "reponse": "Denmark",
+    "choix": [
+      "Denmark",
+      "The Netherlands",
+      "Belgium",
+      "Ireland"
+    ],
+    "notesParChoix": null,
+    "explication": "Its capital, Copenhagen, lies on Zealand, the largest of these islands; and the country is so flat that its highest point barely exceeds 170 meters.\n\nSource: https://fr.wikipedia.org/wiki/Danemark",
+    "astuce": null
+  },
+  {
+    "id": "c645dcfc-39c2-4691-a8cc-d1890fda4710",
+    "statut": "traduite",
+    "enonce": "Which Northern European country is nicknamed the “Land of the Midnight Sun,” because of the phenomenon visible in summer beyond the Arctic Circle?",
+    "reponse": "Norway",
+    "choix": [
+      "Norway",
+      "Denmark",
+      "Estonia",
+      "Latvia"
+    ],
+    "notesParChoix": {
+      "Denmark": "Apart from Greenland, an autonomous territory within the kingdom, Denmark lies entirely south of the Arctic Circle.",
+      "Estonia": "South of the Arctic Circle: Tallinn has white nights, not the midnight sun.",
+      "Latvia": "South of the Arctic Circle: Riga has white nights, not the midnight sun."
+    },
+    "explication": "In the north of the country, the Sun does not set at all for several weeks around the summer solstice.\n\nSource: https://fr.wikipedia.org/wiki/Norv%C3%A8ge",
+    "astuce": null
+  },
+  {
+    "id": "db78d0ae-74a3-46de-8f30-beb85ba9a2fd",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : la source citée (Wikipedia anglais, Greece) donne 13 676 km de littoral, non « environ 15 000 km » — et 227 îles habitées.",
+    "enonce": "Which European country has several thousand islands and islets, and a coastline of about 15,000 km?",
+    "reponse": "Greece",
+    "choix": [
+      "Greece",
+      "Italy",
+      "Croatia",
+      "Malta"
+    ],
+    "notesParChoix": null,
+    "explication": "Only about two hundred of these islands are inhabited. This scattering of islands gives Greece the longest coastline in the Mediterranean Basin.\n\nSource: https://en.wikipedia.org/wiki/Greece",
+    "astuce": "The word ARCHIPELAGO first meant the Aegean Sea, dotted with the islands of Greece."
+  },
+  {
+    "id": "71b126a2-b675-47f2-9c82-79f10c99256c",
+    "statut": "traduite",
+    "enonce": "Which island nation in Oceania, made up of two main islands, has about four times as many sheep as people?",
+    "reponse": "New Zealand",
+    "choix": [
+      "New Zealand",
+      "Australia",
+      "Fiji",
+      "Samoa"
+    ],
+    "notesParChoix": {
+      "Australia": "A continent-country: most of its territory lies on a single continental landmass, not on two islands.",
+      "Fiji": "Two large islands too, Viti Levu and Vanua Levu, but its foreign earnings come mainly from sugar and tourism, not sheep.",
+      "Samoa": "Two large islands too, Savai'i and Upolu, but its main exports are copra, cocoa, bananas and coffee."
+    },
+    "explication": "The ratio peaked in 1982, at 22 sheep per person. As of June 30, 2025, Stats NZ counted 23.3 million sheep for 5.3 million people, or just over four per person.\n\nSource: https://fr.wikipedia.org/wiki/Nouvelle-Z%C3%A9lande",
+    "astuce": null
+  },
+  {
+    "id": "d05d9a2a-d014-4b08-a986-ae52894d3080",
+    "statut": "traduite",
+    "enonce": "Which Nordic country has nearly 188,000 lakes, counting all those larger than 500 m²?",
+    "reponse": "Finland",
+    "choix": [
+      "Finland",
+      "Sweden",
+      "Norway",
+      "Denmark"
+    ],
+    "notesParChoix": {
+      "Sweden": "It has nearly 100,000 lakes larger than one hectare, more than Finland at that threshold (about 57,000).",
+      "Norway": "Its national register lists about 243,000 lakes larger than 2,500 m²: a different figure, and an even larger one."
+    },
+    "explication": "These lakes were born from melting glaciers, which flooded the hollows in the terrain; most are connected to one another, and the country also has nearly 180,000 islands.\n\nSource: https://fr.wikipedia.org/wiki/Finlande",
+    "astuce": "Finland, the “Land of a Thousand Lakes”, has 188,000: the nickname is quite an understatement."
+  },
+  {
+    "id": "57dd5252-6068-461d-825d-25783b1d66c2",
+    "statut": "traduite",
+    "enonce": "Which country has the distinction of having three separate capitals: executive, legislative and judicial?",
+    "reponse": "South Africa",
+    "choix": [
+      "South Africa",
+      "Nigeria",
+      "Kenya",
+      "Tanzania"
+    ],
+    "notesParChoix": {
+      "Nigeria": "A single capital, Abuja, which replaced Lagos in 1991.",
+      "Kenya": "A single capital, Nairobi.",
+      "Tanzania": "Official capital Dodoma; Dar es Salaam, the former capital, remains the economic hub: two cities, not three capitals."
+    },
+    "explication": "Pretoria houses the government, Cape Town the parliament, and Bloemfontein the Supreme Court of Appeal — a legacy of compromise between former colonies when the country was unified in 1910.\n\nSource: https://fr.wikipedia.org/wiki/Afrique_du_Sud",
+    "astuce": null
+  },
+  {
+    "id": "30a541aa-7084-4336-814e-58bd46f06314",
+    "statut": "traduite",
+    "enonce": "Which country has the most time zones across a single contiguous territory, not counting overseas territories?",
+    "reponse": "Russia",
+    "choix": [
+      "Russia",
+      "The United States",
+      "China",
+      "Canada"
+    ],
+    "notesParChoix": null,
+    "explication": "Russia has 11 time zones, from Kaliningrad (UTC+2) to Kamchatka (UTC+12); but Kaliningrad is an exclave, wedged between Lithuania and Poland. On contiguous territory, 10 remain, from UTC+3 to UTC+12: no other country lines up as many.\n\nSource: https://fr.wikipedia.org/wiki/Liste_des_fuseaux_horaires_par_pays",
+    "astuce": null
+  },
+  {
+    "id": "ef3bc938-fe4d-44df-853a-2bc5853c5312",
+    "statut": "traduite",
+    "enonce": "Which country has the most land neighbors in the world, tied with Russia (14 each)?",
+    "reponse": "China",
+    "choix": [
+      "China",
+      "Brazil",
+      "India",
+      "Democratic Republic of the Congo"
+    ],
+    "notesParChoix": null,
+    "explication": "From North Korea to Vietnam, by way of Russia, India and Kazakhstan, its borders touch an exceptional mosaic of countries and cultures.\n\nSource: https://fr.wikipedia.org/wiki/Chine",
+    "astuce": null
+  },
+  {
+    "id": "9db8117d-9fa3-4e32-a837-a134af36b170",
+    "statut": "traduite",
+    "enonce": "Which country has the most historically active volcanoes, those with an eruption known from written accounts?",
+    "reponse": "Indonesia",
+    "choix": [
+      "Indonesia",
+      "Japan",
+      "The Philippines",
+      "Chile"
+    ],
+    "notesParChoix": {
+      "Japan": "Second, ahead of the United States, according to the USGS.",
+      "The Philippines": "Outside the USGS top three: Indonesia, Japan, the United States.",
+      "Chile": "Highly volcanic too, but outside the USGS top three: Indonesia, Japan, the United States."
+    },
+    "explication": "There are about 75 of them, including Tambora and Krakatoa, whose eruptions of 1815 and 1883 remain famous; Japan follows, then the United States.\n\nSource: https://pubs.usgs.gov/publication/fs20193074",
+    "astuce": null
+  },
+  {
+    "id": "57d8b377-52a9-4d20-a878-13eaf2b68e2d",
+    "statut": "traduite",
+    "enonce": "Which country has the longest coastline in the world, counting all its shores and its countless islands?",
+    "reponse": "Canada",
+    "choix": [
+      "Canada",
+      "Russia",
+      "Indonesia",
+      "Australia"
+    ],
+    "notesParChoix": {
+      "Russia": "The largest country in the world by area, but only about 37,650 km of coastline.",
+      "Indonesia": "An archipelago of thousands of islands, with about 54,700 km of coastline: far behind Canada.",
+      "Australia": "An island continent with about 25,760 km of coastline, excluding external territories."
+    },
+    "explication": "With more than 200,000 km of coastline, mainly thanks to the 36,563 islands of its Arctic Archipelago, it is far ahead of every other country in the world on this measure.\n\nSource: https://fr.wikipedia.org/wiki/G%C3%A9ographie_du_Canada",
+    "astuce": null
+  },
+  {
+    "id": "589b5969-09f0-476f-aa36-a27808ceb302",
+    "statut": "traduite",
+    "enonce": "Which country has, off its northeast coast, the largest barrier reef in the world, visible even from space?",
+    "reponse": "Australia",
+    "choix": [
+      "Australia",
+      "The Philippines",
+      "Indonesia",
+      "Belize"
+    ],
+    "notesParChoix": {
+      "The Philippines": "A Coral Triangle country, the richest area in the world for marine biodiversity, but with no barrier comparable to the Great Barrier Reef.",
+      "Indonesia": "At the heart of the Coral Triangle, which concentrates the greatest marine biodiversity in the world and about 30% of its reefs, but not the largest barrier reef.",
+      "Belize": "Its barrier, a section of the Mesoamerican Reef, is the largest barrier reef in the Northern Hemisphere, or the second-largest coral system in the world, behind the Great Barrier Reef."
+    },
+    "explication": "Stretching more than 2,300 km, this ecosystem is now threatened by global warming and coral bleaching.\n\nSource: https://fr.wikipedia.org/wiki/Grande_Barri%C3%A8re_de_corail",
+    "astuce": "Nemo lives by the Great Barrier Reef, and Marlin searches for Nemo as far as Sydney: Australia."
+  },
+  {
+    "id": "03e66206-e23f-4845-b49c-94ad67f0260a",
+    "statut": "traduite",
+    "enonce": "Which country, thanks to its overseas territories, has the most time zones in the world?",
+    "reponse": "France",
+    "choix": [
+      "France",
+      "Russia",
+      "The United States",
+      "The United Kingdom"
+    ],
+    "notesParChoix": null,
+    "explication": "France, thanks to its overseas territories spread across the globe, has 12 time zones (13 with daylight saving time in Saint Pierre and Miquelon) — more than any other country, even Russia, which has 11. Its territories stretch from Tahiti (UTC−10) to Wallis and Futuna (UTC+12).\n\nSource: https://fr.wikipedia.org/wiki/Heure_en_France",
+    "astuce": null
+  },
+  {
+    "id": "c9682382-fb09-4591-b21e-29e8136cabc8",
+    "statut": "traduite",
+    "enonce": "Which Andean peak, 6,962 meters high, is the highest point in the whole of the Americas?",
+    "reponse": "Aconcagua",
+    "choix": [
+      "Aconcagua",
+      "Chimborazo",
+      "Ojos del Salado",
+      "Huascarán"
+    ],
+    "notesParChoix": {
+      "Chimborazo": "An Ecuadorian volcano (6,263 m), the point farthest from Earth's center.",
+      "Ojos del Salado": "The second-highest peak in the Americas, on the border between Chile and Argentina: it is Chile's highest point.",
+      "Huascarán": "Peru's highest peak (6,768 m), in the Cordillera Blanca."
+    },
+    "explication": "Located entirely in Argentine territory, not far from the Chilean border, Aconcagua is also the highest peak in the Southern Hemisphere and the highest mountain in the world outside Asia.\n\nSource: https://fr.wikipedia.org/wiki/Aconcagua",
+    "astuce": null
+  },
+  {
+    "id": "b43dfd74-4180-4310-a7de-fedff19b6021",
+    "statut": "traduite",
+    "enonce": "Which peak, 3,404 meters high, is the highest point of the Pyrenees?",
+    "reponse": "Aneto",
+    "choix": [
+      "Aneto",
+      "Pic du Midi d'Ossau",
+      "Canigou",
+      "Vignemale"
+    ],
+    "notesParChoix": {
+      "Pic du Midi d'Ossau": "An iconic peak of the French Pyrenees, but only 2,884 m.",
+      "Canigou": "A peak in the Pyrénées-Orientales, 2,785 m.",
+      "Vignemale": "The highest point of the French Pyrenees, but only 3,298 m."
+    },
+    "explication": "Aneto lies in the Maladeta massif, in Aragon (Spain), and carries the largest glacier in the Pyrenees on its north face.\n\nSource: https://fr.wikipedia.org/wiki/Pic_d'Aneto",
+    "astuce": "3,404 m, like the 404 error: not found in France — the roof of the Pyrenees is Aneto, in Spain."
+  },
+  {
+    "id": "eebfaa85-6c89-418e-9668-24284832bc11",
+    "statut": "traduite",
+    "enonce": "Which Chinese railway viaduct, the world record holder since 2011 at about 164.8 km long, is part of the Beijing–Shanghai high-speed railway?",
+    "reponse": "The Danyang–Kunshan Grand Bridge",
+    "choix": [
+      "The Danyang–Kunshan Grand Bridge",
+      "The Lake Pontchartrain Causeway",
+      "The Jiaozhou Bay Bridge",
+      "The Hong Kong–Zhuhai–Macau Bridge"
+    ],
+    "notesParChoix": {
+      "The Lake Pontchartrain Causeway": "A long road bridge in Louisiana (~38 km), much shorter.",
+      "The Jiaozhou Bay Bridge": "A Chinese road bridge of 26.7 km (41.6 km with its connecting roads), much shorter.",
+      "The Hong Kong–Zhuhai–Macau Bridge": "A sea bridge-tunnel (~55 km), shorter too."
+    },
+    "explication": "This viaduct notably crosses Yangcheng Lake for nearly 9 km. Its construction mobilized more than 10,000 workers on a project completed in just four years.\n\nSource: https://fr.wikipedia.org/wiki/Pont_Danyang-Kunshan",
+    "astuce": null
+  },
+  {
+    "id": "f446b58e-b2f6-4946-b547-2ee57d95d77a",
+    "statut": "traduite",
+    "enonce": "Which village in eastern Siberia, Russia, claims the record for the lowest temperature ever recorded in a permanently inhabited place (-67.8°C in 1933)?",
+    "reponse": "Oymyakon",
+    "choix": [
+      "Oymyakon",
+      "Verkhoyansk",
+      "Norilsk",
+      "Yakutsk"
+    ],
+    "notesParChoix": {
+      "Verkhoyansk": "It shares the record, but its reading dates from 1892, not 1933.",
+      "Norilsk": "A large Siberian industrial city, very cold but not the record holder.",
+      "Yakutsk": "The largest city built on continuous permafrost, very cold but not the record."
+    },
+    "explication": "Oymyakon shares this record with Verkhoyansk, more than 600 km to the northwest, where equally cold temperatures had been recorded in 1892. The village owes its extreme temperatures to its location in a valley between two mountain ranges, which trap cold, dense air there.\n\nSource: https://fr.wikipedia.org/wiki/O%C3%AFmiakon",
+    "astuce": null
+  },
+  {
+    "id": "920082d2-498e-4642-9509-36c4d181eb8c",
+    "statut": "traduite",
+    "enonce": "Which village in northeastern India, in the state of Meghalaya, is reputed to receive the highest average annual rainfall on the planet, with about 11,872 mm of rain per year?",
+    "reponse": "Mawsynram",
+    "choix": [
+      "Mawsynram",
+      "Cherrapunji",
+      "Mumbai",
+      "Chennai"
+    ],
+    "notesParChoix": {
+      "Cherrapunji": "A neighboring village, about fifteen kilometers to the east, the former record holder, often cited as the official reference.",
+      "Mumbai": "A very rainy city during the monsoon, but far below this level.",
+      "Chennai": "A large coastal city in southern India, with a much less rainy climate."
+    },
+    "explication": "Mawsynram narrowly beats neighboring Cherrapunji, long considered the wettest place in the world. With no official weather station in Mawsynram, however, the record remains disputed by climatologists.\n\nSource: https://fr.wikipedia.org/wiki/Mawsynram",
+    "astuce": null
+  },
+  {
+    "id": "e5e22324-6420-479b-8b84-a9e99a86eea7",
+    "statut": "traduite",
+    "enonce": "Which Italian volcano buried Pompeii and Herculaneum?",
+    "reponse": "Vesuvius",
+    "choix": [
+      "Vesuvius",
+      "Etna",
+      "Stromboli",
+      "Vulcano"
+    ],
+    "notesParChoix": null,
+    "explication": "The same eruption of Vesuvius also buried Oplontis and Stabiae; still active, the volcano overlooking the Bay of Naples last erupted in 1944.\n\nSource: https://fr.wikipedia.org/wiki/V%C3%A9suve",
+    "astuce": null
+  },
+  {
+    "id": "eeda8c33-3afa-4df9-a1fb-f32965783282",
+    "statut": "traduite",
+    "enonce": "Which Italian volcano, almost continuously active for centuries, is nicknamed the “Lighthouse of the Mediterranean”?",
+    "reponse": "Stromboli",
+    "choix": [
+      "Stromboli",
+      "Etna",
+      "Vesuvius",
+      "Vulcano"
+    ],
+    "notesParChoix": {
+      "Etna": "Very active too, but this nickname belongs to another volcano.",
+      "Vesuvius": "Dormant since the mid-20th century: nothing like continuous activity.",
+      "Vulcano": "A neighbor in the Aeolian Islands, but with no eruption since the late 19th century."
+    },
+    "explication": "Its moderate explosions, which hurl sprays of glowing lava several times an hour, can be seen from afar at night; they gave their name to so-called “Strombolian” eruptions.\n\nSource: https://fr.wikipedia.org/wiki/Stromboli",
+    "astuce": "STROMBOli sounds like STROBOscope: short, regular flashes, like those of a lighthouse."
+  },
+  {
+    "id": "631b9e19-cd2e-4e30-9df9-deeb27d47958",
+    "statut": "traduite",
+    "enonce": "Which rocky Norman islet, topped by a medieval abbey and surrounded by the sea at spring tides, is one of the most visited sites in France?",
+    "reponse": "Mont-Saint-Michel",
+    "choix": [
+      "Mont-Saint-Michel",
+      "Tombelaine Islet",
+      "Tatihou Island",
+      "The Chausey Islands"
+    ],
+    "notesParChoix": {
+      "Tombelaine Islet": "A granite islet in the same bay, a few kilometers north of the Mont: the sea surrounds it too, but no abbey tops it.",
+      "Tatihou Island": "A 29-hectare Norman island, off the northeast of the Cotentin, reachable on foot at some low tides; no abbey stands there.",
+      "The Chausey Islands": "A Norman archipelago off Granville, north of the Bay of Mont-Saint-Michel: some twenty islands and about a hundred islets, not a rock topped by an abbey."
+    },
+    "explication": "The site has one of the largest tidal ranges (differences between high and low tide) in continental Europe, reaching up to fifteen meters during spring tides.\n\nSource: https://fr.wikipedia.org/wiki/Mont-Saint-Michel",
+    "astuce": null
+  },
+  {
+    "id": "b6ab05ac-6726-4a4c-93ff-0ebb11063825",
+    "statut": "traduite",
+    "enonce": "Which Southeast Asian capital, built on several canals, is sometimes nicknamed the “Venice of the East”?",
+    "reponse": "Bangkok",
+    "choix": [
+      "Bangkok",
+      "Hanoi",
+      "Jakarta",
+      "Phnom Penh"
+    ],
+    "notesParChoix": null,
+    "explication": "Many canals (“khlongs”) once crisscrossed the city, though most have since been filled in to make way for roads.\n\nSource: https://fr.wikipedia.org/wiki/Bangkok",
+    "astuce": "In Thai, BANG means a village by the water: BANGkok, the Venice of the East."
+  },
+  {
+    "id": "9908a870-e25b-4197-92a1-261df1f669ad",
+    "statut": "traduite",
+    "enonce": "Which Central European capital is nicknamed the “City of a Hundred Spires” because of its many churches?",
+    "reponse": "Prague",
+    "choix": [
+      "Prague",
+      "Vienna",
+      "Warsaw",
+      "Bratislava"
+    ],
+    "notesParChoix": {
+      "Vienna": "The capital of Austria, bombed during World War II, when Prague suffered little.",
+      "Warsaw": "The capital of Poland, nicknamed the “Phoenix City”: 84% of its buildings were destroyed during World War II.",
+      "Bratislava": "The capital of Slovakia, on the Danube, on the border with Austria and Hungary."
+    },
+    "explication": "The Czech capital escaped massive destruction in both world wars, preserving an exceptionally well-kept medieval and Baroque historic center, a UNESCO World Heritage Site.\n\nSource: https://fr.wikipedia.org/wiki/Prague",
+    "astuce": null
+  },
+  {
+    "id": "3b999a28-add3-444f-9d25-9029849308fc",
+    "statut": "traduite",
+    "enonce": "Which capital in the Americas is built at high altitude, on a former lake drained from the colonial era onward, and ranks among the most populous urban areas in the world?",
+    "reponse": "Mexico City",
+    "choix": [
+      "Mexico City",
+      "Bogotá",
+      "Guatemala City",
+      "Ottawa"
+    ],
+    "notesParChoix": {
+      "Bogotá": "The third-highest capital in the world (2,640 m); its savanna was once a lake, but a prehistoric one, gone some 30,000 years ago, long before colonial times.",
+      "Guatemala City": "The highest capital in Central America, but only at about 1,500 m, far lower than Mexico City, in the Valley of the Hermitage.",
+      "Ottawa": "The capital of Canada, at the confluence of the Ottawa River and the Rideau River, at low altitude; its metropolitan area has fewer than 1.5 million people."
+    },
+    "explication": "Built on the ruins of Tenochtitlan, the Aztec capital founded on an islet in Lake Texcoco — a lake drained over four centuries to fight flooding — the city sinks a little more every year because of the pumping of its groundwater.\n\nSource: https://fr.wikipedia.org/wiki/Mexico",
+    "astuce": null
+  },
+  {
+    "id": "ef70a9de-627e-4fde-84aa-e3dc08c8463a",
+    "statut": "traduite",
+    "enonce": "Which European capital does the Thames flow through?",
+    "reponse": "London",
+    "choix": [
+      "London",
+      "Paris",
+      "Amsterdam",
+      "Dublin"
+    ],
+    "notesParChoix": null,
+    "explication": "This river, about 340 km long, has been essential to the development of the Port of London and its trade since Roman times.\n\nSource: https://fr.wikipedia.org/wiki/Tamise",
+    "astuce": null
+  },
+  {
+    "id": "2f407004-7741-4763-8f58-5e78e7066a0a",
+    "statut": "traduite",
+    "enonce": "Which European capital, on the Danube, was born in 1873 from the merger of three towns, two of which gave it its name?",
+    "reponse": "Budapest",
+    "choix": [
+      "Budapest",
+      "Vienna",
+      "Belgrade",
+      "Bratislava"
+    ],
+    "notesParChoix": null,
+    "explication": "Buda, Óbuda (“Old Buda”) and Pest, on either side of the river, officially merged in 1873 to form today's Hungarian capital; the new name keeps only Buda and Pest.\n\nSource: https://fr.wikipedia.org/wiki/Budapest",
+    "astuce": null
+  },
+  {
+    "id": "953801a3-cb7d-4b65-868d-75bf1b79b2d8",
+    "statut": "traduite",
+    "enonce": "Which Scandinavian capital is built on some fourteen islands?",
+    "reponse": "Stockholm",
+    "choix": [
+      "Stockholm",
+      "Copenhagen",
+      "Oslo",
+      "Helsinki"
+    ],
+    "notesParChoix": {
+      "Copenhagen": "Built on the east coast of the island of Zealand and on the island of Amager: two islands, not fourteen.",
+      "Oslo": "At the head of the Oslofjord, on the mainland; some forty islands surround it without carrying it.",
+      "Helsinki": "Built on a peninsula surrounded by some 330 islands."
+    },
+    "explication": "Its islands, linked by 57 bridges where Lake Mälaren meets the Baltic Sea, earn Stockholm its nickname, the “Venice of the North.”\n\nSource: https://fr.wikipedia.org/wiki/Stockholm",
+    "astuce": "STOCKHOLM ends in HOLM, Swedish for “islet”: a capital of islands right down to its name."
+  },
+  {
+    "id": "8eb57323-49ba-4419-89b2-2cb985739301",
+    "statut": "traduite",
+    "enonce": "Which capital, built on the Vistula, was more than 80% destroyed during World War II, before its Old Town was rebuilt exactly as it had been?",
+    "reponse": "Warsaw",
+    "choix": [
+      "Warsaw",
+      "Kraków",
+      "Gdańsk",
+      "Wrocław"
+    ],
+    "notesParChoix": {
+      "Kraków": "A former capital, also on the Vistula, but the royal court left it for Warsaw in 1596.",
+      "Gdańsk": "A Baltic port, partly destroyed in 1945 and then rebuilt; but it is not a capital.",
+      "Wrocław": "A Silesian city on the Oder, not the Vistula; it was the German city of Breslau until 1945."
+    },
+    "explication": "The meticulous reconstruction of its Old Town, based on paintings and archival plans, earned it a place on the UNESCO World Heritage List.\n\nSource: https://fr.wikipedia.org/wiki/Varsovie",
+    "astuce": null
+  },
+  {
+    "id": "aebc49f3-5210-4784-8514-a91105fd61e7",
+    "statut": "traduite",
+    "enonce": "Which continental mountain range, the longest in the world, runs along the west coast of South America?",
+    "reponse": "The Andes",
+    "choix": [
+      "The Andes",
+      "The Rockies",
+      "The Appalachians",
+      "The Sierra Madre"
+    ],
+    "notesParChoix": null,
+    "explication": "About 7,000 km long, this range crosses seven countries and is home to Aconcagua, the highest peak in the Americas at 6,962 meters.\n\nSource: https://fr.wikipedia.org/wiki/Andes",
+    "astuce": null
+  },
+  {
+    "id": "107d96ce-942e-4460-9b28-7507dbadcb83",
+    "statut": "traduite",
+    "enonce": "Which mountain range separates France from Spain?",
+    "reponse": "The Pyrenees",
+    "choix": [
+      "The Pyrenees",
+      "The Alps",
+      "The Massif Central",
+      "The Jura"
+    ],
+    "notesParChoix": null,
+    "explication": "This range of more than 400 km, running from the Mediterranean to the Atlantic, is also home to the small sovereign state of Andorra, nestled between the two countries; its highest point is Aneto, at 3,404 meters, on the Spanish side.\n\nSource: https://fr.wikipedia.org/wiki/Pyr%C3%A9n%C3%A9es",
+    "astuce": null
+  },
+  {
+    "id": "8d53d099-b319-4542-9dc9-a5e4b4605940",
+    "statut": "traduite",
+    "enonce": "Which mountain range traditionally separates Europe from Asia in Russia?",
+    "reponse": "The Urals",
+    "choix": [
+      "The Urals",
+      "The Altai",
+      "The Carpathians",
+      "The Alps"
+    ],
+    "notesParChoix": {
+      "The Altai": "A range shared by Russia, Kazakhstan, Mongolia and China, entirely in Asia.",
+      "The Carpathians": "A range in Central and Eastern Europe (Romania, Ukraine, Slovakia…), outside Russia.",
+      "The Alps": "A Western European range, far from Russia."
+    },
+    "explication": "More than 2,000 km long, from the Kara Sea to the Ural River, which then takes over as far as the Caspian, the range traditionally marks the boundary between Europe and Asia.\n\nSource: https://fr.wikipedia.org/wiki/Monts_Oural",
+    "astuce": "Add an M and URAL becomes MURAL, from Latin murus, “wall”: a wall between Europe and Asia."
+  },
+  {
+    "id": "9273dedb-d7e3-4f03-ba80-61343ab600ca",
+    "statut": "traduite",
+    "enonce": "Which waterfall holds the world record for the highest uninterrupted drop, at about 807 meters?",
+    "reponse": "Angel Falls",
+    "choix": [
+      "Angel Falls",
+      "Kaieteur Falls",
+      "Tugela Falls",
+      "Iguazu Falls"
+    ],
+    "notesParChoix": {
+      "Kaieteur Falls": "A waterfall in Guyana, impressive for its flow, but much less high (~226 m).",
+      "Tugela Falls": "In South Africa: 948 m in total, perhaps more than Angel Falls, but in several drops, the highest about 411 m.",
+      "Iguazu Falls": "Famous for their width and flow, not their height (~80 m)."
+    },
+    "explication": "Located in Canaima National Park, in Venezuela, Angel Falls plunges from the top of Auyán-tepui. It is often credited with 979 meters in total, but that 1949 measurement, taken far from the foot of the falls, is very probably an overestimate: in total, Tugela Falls, in South Africa, could be higher.\n\nSource: https://fr.wikipedia.org/wiki/Salto_%C3%81ngel",
+    "astuce": "Like an ANGEL falling from heaven: Angel Falls makes the longest leap in a single drop."
+  },
+  {
+    "id": "bd9c36fb-7227-4155-8b0c-7e31b521b86e",
+    "statut": "traduite",
+    "enonce": "What is the largest island in Oceania?",
+    "reponse": "New Guinea",
+    "choix": [
+      "New Guinea",
+      "Tasmania",
+      "North Island",
+      "South Island"
+    ],
+    "notesParChoix": null,
+    "explication": "New Guinea — 785,753 km² — is ahead of South Island (150,437 km²), North Island (113,729 km²) and Tasmania (65,022 km²).\n\nSource: https://www.wikidata.org/wiki/Q40285",
+    "astuce": "New Guinea is the world's second-largest island after Greenland; Australia counts as a continent."
+  },
+  {
+    "id": "cb1a64c5-9fb8-4db4-864f-2a2dddc44a2b",
+    "statut": "traduite",
+    "enonce": "What is the northernmost capital of a sovereign state in the world?",
+    "reponse": "Reykjavík",
+    "choix": [
+      "Reykjavík",
+      "Helsinki",
+      "Oslo",
+      "Ottawa"
+    ],
+    "notesParChoix": null,
+    "explication": "Only Nuuk, the capital of Greenland, which is not a sovereign state, lies a few kilometers farther north. The city is heated largely by local geothermal energy.\n\nSource: https://fr.wikipedia.org/wiki/Reykjavik",
+    "astuce": null
+  }
+]

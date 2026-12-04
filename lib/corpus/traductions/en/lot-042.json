@@ -1,0 +1,928 @@
+[
+  {
+    "id": "8cf5059f-267c-4af3-8726-7bf279868e06",
+    "statut": "traduite",
+    "enonce": "Which novel by Boris Pasternak, published in Italy in 1957 because it could not be published in the USSR, helped earn him the Nobel Prize he was forced to decline under Soviet pressure?",
+    "reponse": "Doctor Zhivago",
+    "choix": [
+      "Doctor Zhivago",
+      "My Sister, Life",
+      "Safe Conduct",
+      "The Childhood of Luvers"
+    ],
+    "notesParChoix": {
+      "My Sister, Life": "A collection of poems by Pasternak published in 1922, not a novel.",
+      "Safe Conduct": "An autobiographical narrative by Pasternak, published in 1931.",
+      "The Childhood of Luvers": "A 1922 story about a little girl discovering the world, not a novel."
+    },
+    "explication": "The Swedish Academy awarded him the prize in 1958 “for his important achievement both in contemporary lyrical poetry and in the field of the great Russian epic tradition”; Pasternak first accepted, then had to refuse under pressure from the authorities.\n\nSource: https://fr.wikipedia.org/wiki/Le_Docteur_Jivago_(roman)",
+    "astuce": null
+  },
+  {
+    "id": "7004428f-1d1a-4e84-95a8-577e15c50b54",
+    "statut": "a-adapter",
+    "raison": "Œuvre française peu connue hors de France, sous un titre anglais flottant (Froth on the Daydream, Mood Indigo, Foam of the Daze).",
+    "enonce": "Which novel by Boris Vian, published in 1947, tells the love story of Colin and Chloé, eaten away by a flower growing in the young woman's lung?",
+    "reponse": "Froth on the Daydream",
+    "choix": [
+      "Froth on the Daydream",
+      "Vercoquin and the Plankton",
+      "Red Grass",
+      "Autumn in Peking"
+    ],
+    "notesParChoix": {
+      "Vercoquin and the Plankton": "A Boris Vian novel from 1946: a farce about the surprise parties of 1945.",
+      "Red Grass": "A Boris Vian novel published in 1950, centered on a machine for exploring the past.",
+      "Autumn in Peking": "A Boris Vian novel published in 1947, unrelated to Colin and Chloé."
+    },
+    "explication": "Raymond Queneau called it “the most poignant of contemporary love novels.”\n\nSource: https://fr.wikipedia.org/wiki/L'Écume_des_jours",
+    "astuce": null
+  },
+  {
+    "id": "0bee5314-3253-4d5b-ab29-b5b43be680f8",
+    "statut": "traduite",
+    "enonce": "Which novel by D. H. Lawrence, published in Florence in 1928, could not be published unabridged in the United Kingdom until a landmark trial in 1960?",
+    "reponse": "Lady Chatterley's Lover",
+    "choix": [
+      "Lady Chatterley's Lover",
+      "Sons and Lovers",
+      "Women in Love",
+      "The Plumed Serpent"
+    ],
+    "notesParChoix": {
+      "Sons and Lovers": "An earlier, autobiographical Lawrence novel (1913), not censored the same way.",
+      "Women in Love": "A Lawrence novel published in 1920, the sequel to The Rainbow.",
+      "The Plumed Serpent": "A Lawrence novel published in 1926, set in Mexico."
+    },
+    "explication": "The novel tells of a lady's affair with her gamekeeper. The acquittal of the publisher Penguin Books in 1960 set a precedent for freedom of expression in the United Kingdom.\n\nSource: https://fr.wikipedia.org/wiki/L'Amant_de_lady_Chatterley",
+    "astuce": null
+  },
+  {
+    "id": "58715b3a-c0b4-46df-8ca8-008732a9b107",
+    "statut": "a-adapter",
+    "raison": "Question qui repose sur la langue (lipogramme en « e », lettre la plus fréquente du français), et astuce bâtie sur le titre français « La Disparition », adaptée au titre anglais A Void.",
+    "enonce": "Which novel by Georges Perec, published in 1969, is a lipogram written without ever using the letter “e”?",
+    "reponse": "A Void",
+    "choix": [
+      "A Void",
+      "Things",
+      "Life: A User's Manual",
+      "W, or the Memory of Childhood"
+    ],
+    "notesParChoix": {
+      "Things": "Perec's first novel (1965), with no lipogrammatic constraint.",
+      "Life: A User's Manual": "Perec's most famous novel (1978), structured differently.",
+      "W, or the Memory of Childhood": "An autobiographical narrative by Perec (1975), not a lipogram."
+    },
+    "explication": "An Oulipian feat, La Disparition contains not a single occurrence of the letter “e,” the most frequent in French.\n\nSource: https://fr.wikipedia.org/wiki/La_Disparition_(roman)",
+    "astuce": "In A Void, the “e” is what has gone missing: not a single one, not even in the title."
+  },
+  {
+    "id": "59903ab6-9e33-4cab-98ac-475b61c36105",
+    "statut": "traduite",
+    "enonce": "Which novel by Harper Lee, published in 1960 and awarded the Pulitzer Prize in 1961, denounces racism in the American South through the eyes of a young girl?",
+    "reponse": "To Kill a Mockingbird",
+    "choix": [
+      "To Kill a Mockingbird",
+      "Go Set a Watchman",
+      "The Sound and the Fury",
+      "Absalom, Absalom!"
+    ],
+    "notesParChoix": {
+      "Go Set a Watchman": "An early draft of To Kill a Mockingbird, written in the 1950s but published only in 2015.",
+      "The Sound and the Fury": "A William Faulkner novel published in 1929, a different Southern world.",
+      "Absalom, Absalom!": "A William Faulkner novel published in 1936, not by Harper Lee."
+    },
+    "explication": "Inspired by the author's childhood in Alabama, the novel became an American school classic. The title comes from a line of Atticus's: “it's a sin to kill a mockingbird,” a bird that does nothing but sing, as innocent as Tom Robinson.\n\nSource: https://fr.wikipedia.org/wiki/Ne_tirez_pas_sur_l'oiseau_moqueur",
+    "astuce": null
+  },
+  {
+    "id": "98506ad6-858e-4e63-b9ca-89477a5cef8c",
+    "statut": "traduite",
+    "enonce": "Which novel by Kazuo Ishiguro, published in 1989 and awarded the Booker Prize, takes the point of view of an English butler reassessing his life of service?",
+    "reponse": "The Remains of the Day",
+    "choix": [
+      "The Remains of the Day",
+      "An Artist of the Floating World",
+      "Never Let Me Go",
+      "Klara and the Sun"
+    ],
+    "notesParChoix": {
+      "An Artist of the Floating World": "An earlier Ishiguro novel (1986), set in postwar Japan.",
+      "Never Let Me Go": "An Ishiguro novel published in 2005, in a science-fiction world.",
+      "Klara and the Sun": "A late Ishiguro novel published in 2021."
+    },
+    "explication": "James Ivory adapted it for the screen in 1993, with Anthony Hopkins as the butler Stevens.\n\nSource: https://fr.wikipedia.org/wiki/Kazuo_Ishiguro",
+    "astuce": null
+  },
+  {
+    "id": "e0b291ef-b3f9-4f7c-bf72-9b4a4cf76162",
+    "statut": "a-adapter",
+    "raison": "Œuvre française peu connue hors de France : la question, facile en français, devient obscure pour un public anglophone.",
+    "enonce": "Which novel by Madame de La Fayette, published anonymously in 1678, is often considered the first French psychological novel?",
+    "reponse": "The Princess of Cleves",
+    "choix": [
+      "The Princess of Cleves",
+      "The Princess of Montpensier",
+      "Zayde",
+      "Clelia"
+    ],
+    "notesParChoix": {
+      "The Princess of Montpensier": "An earlier, shorter novella by Madame de La Fayette (1662).",
+      "Zayde": "An earlier novel by Madame de La Fayette (1670), set in Spain.",
+      "Clelia": "A long précieux novel by Madeleine de Scudéry, not by Madame de La Fayette."
+    },
+    "explication": "At the court of Henry II, the heroine, married without love to the Prince of Cleves, confesses to her husband her passion for the Duke of Nemours; once widowed, she nonetheless refuses to marry the duke.\n\nSource: https://fr.wikipedia.org/wiki/La_Princesse_de_Clèves",
+    "astuce": null
+  },
+  {
+    "id": "dc82888a-7331-4fc1-83d5-fc078c946f59",
+    "statut": "a-adapter",
+    "raison": "Œuvre française peu connue hors de France (titre anglais sans le « V. »), et astuce sur le double sens de « ravissement », approchée par l'anglais « ravishing » ; à relire.",
+    "enonce": "Which novel by Marguerite Duras, published in 1964, follows a young woman whose fiancé is taken from her by another woman at a ball?",
+    "reponse": "The Ravishing of Lol Stein",
+    "choix": [
+      "The Ravishing of Lol Stein",
+      "The Lover",
+      "Moderato Cantabile",
+      "The Sea Wall"
+    ],
+    "notesParChoix": {
+      "The Lover": "Also a Duras novel, a later one, in which Lol V. Stein does not appear.",
+      "Moderato Cantabile": "A Duras novel published a few years earlier, without Lol V. Stein.",
+      "The Sea Wall": "A Duras novel published much earlier, without Lol V. Stein."
+    },
+    "explication": "The heroine is named Lola Valérie Stein, known as Lol V. Stein; her story is told by Jacques Hold, a man in love with her who reconstructs it and partly invents it.\n\nSource: https://fr.wikipedia.org/wiki/Le_Ravissement_de_Lol_V._Stein",
+    "astuce": "The RAVISHING of Lol Stein, as in carrying off: at the ball, another woman steals her fiancé."
+  },
+  {
+    "id": "1fc5f15d-9f54-4af6-b497-135fe3c39557",
+    "statut": "traduite",
+    "enonce": "Which novel by Marguerite Yourcenar, published in 1951, gives voice to a Roman emperor who, near the end of his life, writes to the young Marcus Aurelius?",
+    "reponse": "Memoirs of Hadrian",
+    "choix": [
+      "Memoirs of Hadrian",
+      "The Abyss",
+      "Alexis",
+      "Coup de Grâce"
+    ],
+    "notesParChoix": {
+      "The Abyss": "A Yourcenar novel published in 1968, set in the Renaissance, unrelated to Hadrian.",
+      "Alexis": "Yourcenar's first novel, published in 1929, in epistolary form.",
+      "Coup de Grâce": "A Yourcenar novel published in 1939, set during the civil war in the Baltic countries."
+    },
+    "explication": "This summa of a novel, the fruit of long years of gestation — Yourcenar rescued a draft at the last minute from among old papers she was burning — established Yourcenar's worldwide reputation.\n\nSource: https://fr.wikipedia.org/wiki/Marguerite_Yourcenar",
+    "astuce": null
+  },
+  {
+    "id": "776fa473-d7fd-4423-a330-304c682eb73b",
+    "statut": "a-adapter",
+    "raison": "Œuvre française peu connue hors de France, sous deux titres anglais (A Change of Heart, Second Thoughts), et question qui repose sur le « vous » français, que l'anglais « you » ne distingue pas.",
+    "enonce": "Which novel by Michel Butor, published in 1957 and awarded the Prix Renaudot, is written almost entirely in the second person plural (“vous”)?",
+    "reponse": "A Change of Heart",
+    "choix": [
+      "A Change of Heart",
+      "Jealousy",
+      "Tropisms",
+      "The Opposing Shore"
+    ],
+    "notesParChoix": {
+      "Jealousy": "A Robbe-Grillet novel (1957), narrated with no identifiable personal pronoun, not in the second person.",
+      "Tropisms": "A collection by Nathalie Sarraute (1939), not written in the second person plural.",
+      "The Opposing Shore": "A Julien Gracq novel (1951), a classic first-person narrative."
+    },
+    "explication": "This unusual narrative choice places the reader inside the mind of the main character, a traveler on a train to Rome.\n\nSource: https://fr.wikipedia.org/wiki/La_Modification",
+    "astuce": "Addressed as “vous,” a traveler changes heart between Paris and Rome: that is the whole Change."
+  },
+  {
+    "id": "352127d0-90a2-4bb6-a203-c8ff3a279b61",
+    "statut": "a-adapter",
+    "raison": "Œuvre française peu connue hors de France : la question, facile en français, devient obscure pour un public anglophone ; et le titre anglais, plus long, distingue la bonne réponse.",
+    "enonce": "Which novel by Michel Tournier, published in 1967, rewrites the Robinson Crusoe myth by reversing the relationship between the castaway and the Indigenous man he saved?",
+    "reponse": "Friday, or The Other Island",
+    "choix": [
+      "Friday, or The Other Island",
+      "The Erl-King",
+      "The Golden Droplet",
+      "Gemini"
+    ],
+    "notesParChoix": {
+      "The Erl-King": "A Tournier novel published in 1970, awarded the Prix Goncourt, on a different subject.",
+      "The Golden Droplet": "A Tournier novel published in 1985, unrelated to the Robinson myth.",
+      "Gemini": "A Tournier novel published in 1975, centered on twins, not on a desert island."
+    },
+    "explication": "Tournier's first major novel won him the Grand Prix du roman of the Académie française.\n\nSource: https://fr.wikipedia.org/wiki/Michel_Tournier",
+    "astuce": "In Defoe, Friday serves Robinson; in Tournier, Friday takes the title: Friday, or The Other Island."
+  },
+  {
+    "id": "874cb7af-e1b9-4afc-8a9a-96d3093694e8",
+    "statut": "traduite",
+    "enonce": "Which novel by Mikhail Bulgakov, written under Stalin but published only after its author's death, depicts the devil visiting Moscow?",
+    "reponse": "The Master and Margarita",
+    "choix": [
+      "The Master and Margarita",
+      "Heart of a Dog",
+      "The White Guard",
+      "The Fatal Eggs"
+    ],
+    "notesParChoix": {
+      "Heart of a Dog": "A satirical 1925 novella in which a Moscow surgeon transplants human organs into a dog; no devil.",
+      "The White Guard": "Bulgakov's first novel (1925), about the Russian Civil War.",
+      "The Fatal Eggs": "A satirical science-fiction novella by Bulgakov, published in 1925."
+    },
+    "explication": "Written by Bulgakov from 1928 until his death in 1940, the novel was published, at first censored, only from 1966-1967.\n\nSource: https://fr.wikipedia.org/wiki/Le_Maître_et_Marguerite",
+    "astuce": "The devil and a MARGARITA, like Margarete in Goethe's Faust, the source of Bulgakov's epigraph."
+  },
+  {
+    "id": "bf7a2ffb-3a5e-4fc3-96ff-1931ad0e0349",
+    "statut": "traduite",
+    "enonce": "Which novel by Salman Rushdie, published in 1981 and awarded the Booker Prize, was named the “best novel in the prize's history” in 2008 for its fortieth anniversary?",
+    "reponse": "Midnight's Children",
+    "choix": [
+      "Midnight's Children",
+      "The Satanic Verses",
+      "Shame",
+      "The Moor's Last Sigh"
+    ],
+    "notesParChoix": {
+      "The Satanic Verses": "A Rushdie novel published in 1988, which led to a fatwa against him.",
+      "Shame": "A Rushdie novel published in 1983, set in Pakistan.",
+      "The Moor's Last Sigh": "A Rushdie novel published in 1995."
+    },
+    "explication": "Midnight's Children won the Booker Prize as soon as it came out in 1981, was crowned the “Booker of Bookers” in 1993 for the prize's 25th anniversary, then the “Best of the Booker” in 2008, by public vote.\n\nSource: https://fr.wikipedia.org/wiki/Les_Enfants_de_minuit",
+    "astuce": null
+  },
+  {
+    "id": "75f30aa4-5857-42cb-b05b-cec72c3e45c6",
+    "statut": "traduite",
+    "enonce": "Which novel by Thomas Mann, published in 1924 and set in a Swiss sanatorium, explores our relationship to time and illness?",
+    "reponse": "The Magic Mountain",
+    "choix": [
+      "The Magic Mountain",
+      "Buddenbrooks",
+      "Death in Venice",
+      "Doctor Faustus"
+    ],
+    "notesParChoix": {
+      "Buddenbrooks": "Thomas Mann's first major novel, published in 1901.",
+      "Death in Venice": "A short novella by Thomas Mann published in 1912.",
+      "Doctor Faustus": "A late Thomas Mann novel published in 1947."
+    },
+    "explication": "Having come to spend three weeks with his cousin at the sanatorium in Davos, young Hans Castorp comes back down only seven years later.\n\nSource: https://fr.wikipedia.org/wiki/La_Montagne_magique",
+    "astuce": null
+  },
+  {
+    "id": "a89b1946-9ef1-4b8a-896b-6211f48443d5",
+    "statut": "traduite",
+    "enonce": "Which novel by Toni Morrison, published in 1987 and awarded the Pulitzer Prize in 1988, is inspired by the true story of an escaped slave?",
+    "reponse": "Beloved",
+    "choix": [
+      "Beloved",
+      "Sula",
+      "The Bluest Eye",
+      "Paradise"
+    ],
+    "notesParChoix": {
+      "Sula": "An earlier Toni Morrison novel, published in 1973.",
+      "The Bluest Eye": "Toni Morrison's first novel, published in 1970.",
+      "Paradise": "A Toni Morrison novel published in 1998, the last part of the trilogy that Beloved began."
+    },
+    "explication": "The novel is inspired by the fate of Margaret Garner, an enslaved woman who killed her daughter in 1856 to spare her from slavery.\n\nSource: https://fr.wikipedia.org/wiki/Beloved_(roman)",
+    "astuce": null
+  },
+  {
+    "id": "27307ca8-cd30-4048-abb9-a44c44c91326",
+    "statut": "traduite",
+    "enonce": "Which novel by Virginia Woolf, published in 1928, follows over more than three centuries a character who wakes up one day as a woman, after having lived as a man?",
+    "reponse": "Orlando",
+    "choix": [
+      "Orlando",
+      "Mrs Dalloway",
+      "The Waves",
+      "To the Lighthouse"
+    ],
+    "notesParChoix": {
+      "Mrs Dalloway": "Mrs Dalloway, published in 1925, recounts a single day in the life of an English high-society woman.",
+      "The Waves": "The Waves came out only in 1931, three years after Orlando.",
+      "To the Lighthouse": "To the Lighthouse came out in 1927, the year before Orlando."
+    },
+    "explication": "The book is dedicated to the poet Vita Sackville-West, with whom Virginia Woolf had a love affair, and three photographs of her illustrate the first edition. Nigel Nicolson, Vita's son, saw in it “the longest and most charming love letter in literature.”\n\nSources: https://fr.wikipedia.org/wiki/Orlando_(roman) ; https://www.smith.edu/libraries/libs/rarebook/exhibitions/penandpress/case11a.htm",
+    "astuce": "On film in 1992, Tilda Swinton gives a single face to both of Orlando's lives."
+  },
+  {
+    "id": "14514abb-8450-4531-a4f0-e2c9503715ca",
+    "statut": "traduite",
+    "enonce": "Which novel by Vladimir Nabokov, published in Paris in 1955 after being rejected by American publishers, tells of a man's obsession with a young girl?",
+    "reponse": "Lolita",
+    "choix": [
+      "Lolita",
+      "Pale Fire",
+      "Ada or Ardor",
+      "Despair"
+    ],
+    "notesParChoix": {
+      "Pale Fire": "An experimental Nabokov novel published in 1962, structured as an annotated poem.",
+      "Ada or Ardor": "A late Nabokov novel published in 1969, a different world.",
+      "Despair": "A Russian Nabokov novel serialized in 1934, then published as a book in 1936, unrelated to Lolita."
+    },
+    "explication": "Lolita is the nickname Humbert gives Dolores. Rejected by several major American publishers, including Viking, Simon & Schuster, and Doubleday, the manuscript came out from Olympia Press in Paris in 1955 before its American publication in 1958.\n\nSource: https://fr.wikipedia.org/wiki/Lolita",
+    "astuce": null
+  },
+  {
+    "id": "f68017f5-b806-48da-b36d-f68100a15c86",
+    "statut": "traduite",
+    "enonce": "Which novel by the Argentine writer Julio Cortázar, published in 1963, can be read in two different chapter orders, one linear and the other not?",
+    "reponse": "Hopscotch",
+    "choix": [
+      "Hopscotch",
+      "Secret Weapons",
+      "62: A Model Kit",
+      "A Manual for Manuel"
+    ],
+    "notesParChoix": {
+      "Secret Weapons": "A short-story collection by Cortázar published in 1959.",
+      "62: A Model Kit": "A later Cortázar novel (1968), with another experimental structure.",
+      "A Manual for Manuel": "A Cortázar novel published in 1973, political in nature."
+    },
+    "explication": "Rayuela comprises 155 chapters that can be read linearly (1 to 56) or following a table of instructions starting from chapter 73.\n\nSource: https://fr.wikipedia.org/wiki/Marelle_(roman)",
+    "astuce": "HOPSCOTCH is read like the game is played: hopping from square to square, here chapter to chapter."
+  },
+  {
+    "id": "6ec47d17-6148-4536-9a2c-88dd99ce325f",
+    "statut": "a-adapter",
+    "raison": "Astuce à réécrire : la française repose sur « écarlate », absent du titre anglais ; proposition de remplacement à relire.",
+    "enonce": "Which dystopian novel by the Canadian writer Margaret Atwood, published in 1985, depicts a theocracy in which fertile women are reduced to forced reproduction?",
+    "reponse": "The Handmaid's Tale",
+    "choix": [
+      "The Handmaid's Tale",
+      "Alias Grace",
+      "Oryx and Crake",
+      "The Blind Assassin"
+    ],
+    "notesParChoix": {
+      "Alias Grace": "A historical novel by Atwood published in 1996, based on a 19th-century crime case.",
+      "Oryx and Crake": "A post-apocalyptic Atwood novel (2003), with no theocracy.",
+      "The Blind Assassin": "The Atwood novel that won the Booker Prize in 2000."
+    },
+    "explication": "First published in Canada in the fall of 1985, the novel has become a landmark of feminist dystopia.\n\nSource: https://fr.wikipedia.org/wiki/La_Servante_écarlate",
+    "astuce": "Gilead's HANDMAIDS wear long red dresses: the Tale is told by one of these women in red."
+  },
+  {
+    "id": "e4718164-0381-40a6-8f5b-cbf25684961e",
+    "statut": "traduite",
+    "enonce": "Which novel in verse by Alexander Pushkin came out in chapters from 1825 to 1832, then in a complete edition in 1833?",
+    "reponse": "Eugene Onegin",
+    "choix": [
+      "Eugene Onegin",
+      "Boris Godunov",
+      "The Queen of Spades",
+      "The Bronze Horseman"
+    ],
+    "notesParChoix": {
+      "Boris Godunov": "A historical play by Pushkin published in 1831, not a novel in verse.",
+      "The Queen of Spades": "A fantastic tale in prose by Pushkin published in 1834.",
+      "The Bronze Horseman": "A narrative poem written in 1833 but published in full only in 1837, after Pushkin's death: not a novel in verse."
+    },
+    "explication": "Almost the entire novel consists of 389 fourteen-line stanzas, an original form since called the “Onegin stanza”; Pushkin burned most of a tenth chapter that was too critical of the authorities.\n\nSource: https://en.wikipedia.org/wiki/Eugene_Onegin",
+    "astuce": null
+  },
+  {
+    "id": "7fa6e611-bec5-4100-b248-58d678cb9215",
+    "statut": "traduite",
+    "enonce": "Which unfinished novel by Franz Kafka depicts a man arrested and tried by an absurd court without ever learning the nature of his crime?",
+    "reponse": "The Trial",
+    "choix": [
+      "The Trial",
+      "The Castle",
+      "Amerika",
+      "A Hunger Artist"
+    ],
+    "notesParChoix": {
+      "The Castle": "Another unfinished Kafka novel, published in 1926: the land surveyor K. tries in vain to reach the castle authorities, without being tried.",
+      "Amerika": "Kafka's first novel, unfinished, published by Max Brod in 1927: its hero, Karl Rossmann, is a young exile, not a defendant.",
+      "A Hunger Artist": "A Kafka story published in 1922: neither a novel nor a trial."
+    },
+    "explication": "Published posthumously in 1925 by Max Brod, Kafka's friend who refused to destroy his manuscripts.\n\nSource: https://fr.wikipedia.org/wiki/Le_Proc%C3%A8s",
+    "astuce": null
+  },
+  {
+    "id": "84a188e5-b975-4a32-8c11-0fb0cf1abb9b",
+    "statut": "traduite",
+    "enonce": "Which Italian novel, published posthumously in 1958, traces the decline of the Sicilian aristocracy through Prince Fabrizio Salina?",
+    "reponse": "The Leopard",
+    "choix": [
+      "The Leopard",
+      "The Name of the Rose",
+      "The Ragazzi",
+      "The Tartar Steppe"
+    ],
+    "notesParChoix": {
+      "The Name of the Rose": "A novel by Umberto Eco published in 1980, a different, medieval world.",
+      "The Ragazzi": "A novel by Pier Paolo Pasolini (Ragazzi di vita) published in 1955, about the poor youth of Rome.",
+      "The Tartar Steppe": "A novel by Dino Buzzati published in 1940, a different, military world."
+    },
+    "explication": "Giuseppe Tomasi di Lampedusa died a year after his manuscript was rejected by two publishers; Giorgio Bassani had it published by Feltrinelli in 1958.\n\nSource: https://fr.wikipedia.org/wiki/Le_Guépard",
+    "astuce": "“We were the Leopards, the Lions,” says the prince; then will come “the jackals, the hyenas.”"
+  },
+  {
+    "id": "ffd92f30-c944-4d3c-be01-30ee4915ee32",
+    "statut": "traduite",
+    "enonce": "Which novel tells the tragic love story of a married woman of the Russian aristocracy?",
+    "reponse": "Anna Karenina",
+    "choix": [
+      "Anna Karenina",
+      "War and Peace",
+      "The Kreutzer Sonata",
+      "Resurrection"
+    ],
+    "notesParChoix": {
+      "War and Peace": "It follows several families at once, without making an adulterous wife its heroine.",
+      "The Kreutzer Sonata": "In it, a husband confesses to killing his wife out of jealousy: the story is his, not that of a woman in love.",
+      "Resurrection": "Its heroine is a former servant, not a wife from the aristocracy."
+    },
+    "explication": "Serialized from 1875 to 1877, the novel opens with a famous line: “Happy families are all alike; every unhappy family is unhappy in its own way.”\n\nSource: https://fr.wikipedia.org/wiki/Anna_Kar%C3%A9nine",
+    "astuce": null
+  },
+  {
+    "id": "eb1b5a6f-f37c-4d67-a184-4b607f19683a",
+    "statut": "traduite",
+    "enonce": "Which novel tells the adventures of a hidalgo turned knight-errant, accompanied by his squire Sancho Panza?",
+    "reponse": "Don Quixote",
+    "choix": [
+      "Don Quixote",
+      "El Cid",
+      "La Celestina",
+      "Lazarillo de Tormes"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in two parts (1605 and 1615), Don Quixote is considered one of the first modern novels.\n\nSource: https://fr.wikipedia.org/wiki/Don_Quichotte_de_la_Manche",
+    "astuce": "QUIXOTE evokes quijote, Spanish for the armor's thigh piece: a knight named for his scrap metal."
+  },
+  {
+    "id": "63b7ebcd-3e64-499b-843b-84006f2a5cff",
+    "statut": "traduite",
+    "enonce": "Which novel recounts the romantic tribulations of Elizabeth Bennet and Mr. Darcy in England at the turn of the 19th century?",
+    "reponse": "Pride and Prejudice",
+    "choix": [
+      "Pride and Prejudice",
+      "Sense and Sensibility",
+      "Emma",
+      "Persuasion"
+    ],
+    "notesParChoix": {
+      "Sense and Sensibility": "Jane Austen's first published novel (1811), centered on the sisters Elinor and Marianne Dashwood.",
+      "Emma": "An Austen novel published in late 1815, whose heroine busies herself matchmaking the single people around her.",
+      "Persuasion": "Austen's last novel, published after her death, in late 1817: Anne Elliot is reunited with Captain Wentworth."
+    },
+    "explication": "Published in 1813, this Jane Austen novel opens with a famous line, according to which a single man in possession of a good fortune must be in want of a wife.\n\nSource: https://fr.wikipedia.org/wiki/Orgueil_et_Pr%C3%A9jug%C3%A9s",
+    "astuce": "Darcy's pride, Elizabeth's prejudice: the whole couple fits in the title, Pride and Prejudice."
+  },
+  {
+    "id": "19e48de6-2ccc-465d-87f9-3868ab978ad1",
+    "statut": "traduite",
+    "enonce": "Which Latin satirical novel, traditionally attributed to Petronius, a member of Nero's inner circle, contains the famous episode of “Trimalchio's Feast”?",
+    "reponse": "The Satyricon",
+    "choix": [
+      "The Satyricon",
+      "The Golden Ass",
+      "Ovid's Metamorphoses",
+      "Pharsalia"
+    ],
+    "notesParChoix": {
+      "The Golden Ass": "Another name for Apuleius's Metamorphoses, a distinct and later Latin novel.",
+      "Ovid's Metamorphoses": "A mythological Latin poem, not a satirical novel in prose.",
+      "Pharsalia": "A historical Latin epic by Lucan about the Roman civil war."
+    },
+    "explication": "The feast episode takes up a large part of the surviving text, a satire of the nouveaux riches of imperial Rome. Petronius was the “arbiter of elegance” at Nero's court.\n\nSource: https://fr.wikipedia.org/wiki/Satyricon",
+    "astuce": null
+  },
+  {
+    "id": "8956bdc4-b09d-4178-8f29-576f25211360",
+    "statut": "traduite",
+    "enonce": "Which novel follows the journey of the convict Jean Valjean, pursued by Inspector Javert?",
+    "reponse": "Les Misérables",
+    "choix": [
+      "Les Misérables",
+      "The Hunchback of Notre-Dame",
+      "The Toilers of the Sea",
+      "The Man Who Laughs"
+    ],
+    "notesParChoix": {
+      "The Hunchback of Notre-Dame": "A Hugo novel published in 1831, centered on Quasimodo and Esmeralda.",
+      "The Toilers of the Sea": "A Hugo novel published in 1866, written in exile on Guernsey.",
+      "The Man Who Laughs": "A Hugo novel published in 1869, whose hero, Gwynplaine, bears a mutilated grin."
+    },
+    "explication": "Published in 1862, this sprawling novel by Victor Hugo paints a vast social portrait of 19th-century France.\n\nSource: https://fr.wikipedia.org/wiki/Les_Mis%C3%A9rables",
+    "astuce": "A stolen loaf, then nineteen years in prison: Valjean is truly one of LES MISÉRABLES, the wretched."
+  },
+  {
+    "id": "402a429c-6876-4cc2-9fad-45137253c57b",
+    "statut": "traduite",
+    "enonce": "Which German novelist, winner of the 1999 Nobel Prize in Literature, wrote The Tin Drum, published in 1959 and featuring Oskar, who refuses to grow up?",
+    "reponse": "Günter Grass",
+    "choix": [
+      "Günter Grass",
+      "Heinrich Böll",
+      "Martin Walser",
+      "Siegfried Lenz"
+    ],
+    "notesParChoix": {
+      "Heinrich Böll": "A German novelist, winner of the 1972 Nobel Prize in Literature, with a distinct body of work.",
+      "Martin Walser": "A German novelist and contemporary of Grass, not a Nobel laureate.",
+      "Siegfried Lenz": "A German novelist, author of The German Lesson (1968), not a Nobel laureate."
+    },
+    "explication": "Die Blechtrommel made Günter Grass famous from 1959; he received the Nobel forty years later, in 1999.\n\nSource: https://fr.wikipedia.org/wiki/Günter_Grass",
+    "astuce": "GRASS keeps growing; Oskar does not."
+  },
+  {
+    "id": "b80e9afc-e0db-4bd3-b41c-c9270e546b30",
+    "statut": "traduite",
+    "enonce": "Which American novelist wrote The Great Gatsby, a portrait of the excesses of the Roaring Twenties?",
+    "reponse": "Francis Scott Fitzgerald",
+    "choix": [
+      "Francis Scott Fitzgerald",
+      "Ernest Hemingway",
+      "William Faulkner",
+      "John Dos Passos"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in 1925, the novel has become one of the literary symbols of the American Jazz Age.\n\nSource: https://fr.wikipedia.org/wiki/Francis_Scott_Fitzgerald",
+    "astuce": "Two FITZGERALDS for jazz: Ella sings it, Scott tells its age with Gatsby."
+  },
+  {
+    "id": "a6859de9-bc2f-4ff9-aae9-122af82bba1a",
+    "statut": "traduite",
+    "enonce": "Which American novelist, Nobel laureate in 1954, wrote The Old Man and the Sea and For Whom the Bell Tolls?",
+    "reponse": "Ernest Hemingway",
+    "choix": [
+      "Ernest Hemingway",
+      "William Faulkner",
+      "John Steinbeck",
+      "F. Scott Fitzgerald"
+    ],
+    "notesParChoix": {
+      "William Faulkner": "An American novelist, winner of the 1949 Nobel Prize in Literature, author of The Sound and the Fury.",
+      "John Steinbeck": "An American novelist, winner of the 1962 Nobel Prize in Literature, author of The Grapes of Wrath.",
+      "F. Scott Fitzgerald": "Author of The Great Gatsby (1925), whom Hemingway met in Paris; he never received the Nobel."
+    },
+    "explication": "His spare style, known as the “iceberg” (showing only the surface and leaving the essentials implicit), deeply influenced 20th-century literature — Hemingway took his own life in 1961, as his father had before him.\n\nSource: https://fr.wikipedia.org/wiki/Ernest_Hemingway",
+    "astuce": null
+  },
+  {
+    "id": "1df88b6b-69b4-4a4b-a793-8ee0bec15b33",
+    "statut": "traduite",
+    "enonce": "Which American novelist, winner of the 1962 Nobel Prize in Literature, wrote Of Mice and Men and The Grapes of Wrath?",
+    "reponse": "John Steinbeck",
+    "choix": [
+      "John Steinbeck",
+      "Ernest Hemingway",
+      "William Faulkner",
+      "Sinclair Lewis"
+    ],
+    "notesParChoix": null,
+    "explication": "The Grapes of Wrath (1939) describes the exodus to California of farmers ruined by the Dust Bowl.\n\nSource: https://fr.wikipedia.org/wiki/John_Steinbeck",
+    "astuce": null
+  },
+  {
+    "id": "179d91d8-a6be-49cf-8132-cbf81b7260f6",
+    "statut": "traduite",
+    "enonce": "Which Australian novelist became, in 1973, the first writer from his country to receive the Nobel Prize in Literature?",
+    "reponse": "Patrick White",
+    "choix": [
+      "Patrick White",
+      "Thomas Keneally",
+      "Peter Carey",
+      "Colleen McCullough"
+    ],
+    "notesParChoix": {
+      "Thomas Keneally": "An Australian novelist, author of Schindler's Ark (Schindler's List), never a Nobel laureate.",
+      "Peter Carey": "An Australian novelist, two-time Booker Prize winner, never a Nobel laureate.",
+      "Colleen McCullough": "An Australian novelist, author of The Thorn Birds, never a Nobel laureate."
+    },
+    "explication": "The Swedish Academy hailed “an epic and psychological narrative art” that had introduced a new continent into literature.\n\nSource: https://fr.wikipedia.org/wiki/Patrick_White",
+    "astuce": "He gave his Nobel money to a prize for overlooked writers: the Patrick White Award."
+  },
+  {
+    "id": "f33a94ea-f6f9-4189-8aad-8148cdb55796",
+    "statut": "traduite",
+    "enonce": "Which British novelist created the detective Sherlock Holmes and his faithful sidekick Dr. Watson?",
+    "reponse": "Arthur Conan Doyle",
+    "choix": [
+      "Arthur Conan Doyle",
+      "Wilkie Collins",
+      "G. K. Chesterton",
+      "Edgar Allan Poe"
+    ],
+    "notesParChoix": null,
+    "explication": "Sherlock Holmes first appears in A Study in Scarlet (1887).\n\nSource: https://fr.wikipedia.org/wiki/Arthur_Conan_Doyle",
+    "astuce": null
+  },
+  {
+    "id": "e88cf97d-0655-445b-9d2b-b5f57cadb79f",
+    "statut": "traduite",
+    "enonce": "Which 19th-century British novelist created the characters of Dr. Jekyll and Mr. Hyde?",
+    "reponse": "Robert Louis Stevenson",
+    "choix": [
+      "Robert Louis Stevenson",
+      "Bram Stoker",
+      "H. G. Wells",
+      "Wilkie Collins"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in 1886, this short novel explores the duality of good and evil within a single individual.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Louis_Stevenson",
+    "astuce": null
+  },
+  {
+    "id": "3e831dbf-bdf1-4b8f-b8d4-5c1a93e20e15",
+    "statut": "traduite",
+    "enonce": "Which 19th-century British novelist, author of Oliver Twist and David Copperfield, denounced the social misery of the Victorian era?",
+    "reponse": "Charles Dickens",
+    "choix": [
+      "Charles Dickens",
+      "Thomas Hardy",
+      "Anthony Trollope",
+      "Wilkie Collins"
+    ],
+    "notesParChoix": {
+      "Thomas Hardy": "A later English novelist (1840-1928), painter of the Wessex countryside (Tess of the d'Urbervilles, Jude the Obscure).",
+      "Anthony Trollope": "A very prolific Victorian novelist, known for the Chronicles of Barsetshire, centered on an imaginary county.",
+      "Wilkie Collins": "Dickens's friend and collaborator, master of the sensation novel (The Woman in White, The Moonstone)."
+    },
+    "explication": "His novels came out in installments, monthly for most, weekly for some (Hard Times, Great Expectations), a format that forced him to build suspense at the end of each installment to keep his readers — a bit like modern TV series.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Dickens",
+    "astuce": "David Copperfield, D. C.: the initials of Charles Dickens, C. D., reversed."
+  },
+  {
+    "id": "369a2bfd-8656-4890-9921-82485bd42818",
+    "statut": "traduite",
+    "enonce": "Which British novelist wrote 1984 and Animal Farm, critiques of totalitarianism?",
+    "reponse": "George Orwell",
+    "choix": [
+      "George Orwell",
+      "Aldous Huxley",
+      "H. G. Wells",
+      "Anthony Burgess"
+    ],
+    "notesParChoix": {
+      "Aldous Huxley": "Also British, and Orwell's French teacher at Eton: his Brave New World (1932) imagines a totalitarian society held together by pleasure and conditioning.",
+      "H. G. Wells": "British, a pioneer of science fiction (The Time Machine, The War of the Worlds), who died in 1946, three years before 1984.",
+      "Anthony Burgess": "British, author of A Clockwork Orange (1962); his novel 1985 (1978) pays tribute to 1984, but he did not write it."
+    },
+    "explication": "A former colonial police officer in Burma, then a volunteer fighter in the Spanish Civil War, Orwell drew on his direct experience of authoritarian systems to build his most famous works.\n\nSource: https://fr.wikipedia.org/wiki/George_Orwell",
+    "astuce": "“Orwellian” surveillance: Orwell's name became the adjective for the totalitarianism he denounced."
+  },
+  {
+    "id": "463a6c11-647a-4e1f-b536-b6172633a62e",
+    "statut": "traduite",
+    "enonce": "Which British novelist wrote A Passage to India (1924), which depicts tensions between British colonists and Indians under the Raj?",
+    "reponse": "E. M. Forster",
+    "choix": [
+      "E. M. Forster",
+      "Rudyard Kipling",
+      "George Orwell",
+      "Somerset Maugham"
+    ],
+    "notesParChoix": {
+      "Rudyard Kipling": "A British writer born in Bombay, author of The Jungle Book and Kim (1901), another novel of British India.",
+      "George Orwell": "A British writer who served in Burma, author of 1984.",
+      "Somerset Maugham": "A prolific British novelist, author of Of Human Bondage."
+    },
+    "explication": "The novel explores colonial incomprehension through the impossible friendship between an Indian doctor and some British people.\n\nSource: https://fr.wikipedia.org/wiki/Route_des_Indes_(roman)",
+    "astuce": null
+  },
+  {
+    "id": "7d8e9687-1f10-4597-89b5-55356cb5177e",
+    "statut": "traduite",
+    "enonce": "Which British novelist wrote Lord of the Flies?",
+    "reponse": "William Golding",
+    "choix": [
+      "William Golding",
+      "George Orwell",
+      "Aldous Huxley",
+      "Graham Greene"
+    ],
+    "notesParChoix": {
+      "George Orwell": "Author of 1984 and Animal Farm.",
+      "Aldous Huxley": "Author of Brave New World (1932).",
+      "Graham Greene": "Author of The Power and the Glory; he also wrote the screenplay for The Third Man."
+    },
+    "explication": "Golding's first novel, published in 1954, shows children left to their own devices on a desert island who gradually sink into savagery. In 1983, the Nobel Prize in Literature honored his novels as a whole.\n\nSource: https://fr.wikipedia.org/wiki/Sa_Majest%C3%A9_des_mouches",
+    "astuce": "The Lord of the Flies wears a crown of GOLD: GOLDing."
+  },
+  {
+    "id": "e39d03ae-60ae-4f41-9ed7-f4d898bec385",
+    "statut": "traduite",
+    "enonce": "Which British novelist wrote Tess of the d'Urbervilles (1891), a novel that caused controversy by presenting its seduced heroine as a victim rather than a sinner?",
+    "reponse": "Thomas Hardy",
+    "choix": [
+      "Thomas Hardy",
+      "George Eliot",
+      "Anthony Trollope",
+      "Wilkie Collins"
+    ],
+    "notesParChoix": {
+      "George Eliot": "A 19th-century English novelist, author of Middlemarch, not of Tess.",
+      "Anthony Trollope": "A prolific Victorian novelist, author of the Chronicles of Barsetshire.",
+      "Wilkie Collins": "A British novelist, a pioneer of the detective novel with The Moonstone."
+    },
+    "explication": "First published as a censored serial in The Graphic, the novel bears a subtitle that defied Victorian morality: “A Pure Woman Faithfully Presented.”\n\nSource: https://fr.wikipedia.org/wiki/Tess_d'Urberville",
+    "astuce": "HARDY, as in bold: it took nerve to subtitle Tess “a pure woman.”"
+  },
+  {
+    "id": "c0ff237c-a60b-4dce-9975-9466c34d2e11",
+    "statut": "traduite",
+    "enonce": "Which British novelist, author of the dystopian novel Brave New World, imagined a future society controlled by genetic conditioning and pleasure?",
+    "reponse": "Aldous Huxley",
+    "choix": [
+      "Aldous Huxley",
+      "George Orwell",
+      "H. G. Wells",
+      "Ray Bradbury"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in 1932, the novel envisions a dystopia founded not on terror, as in Orwell, but on pleasure and constant distraction — a vision some commentators now find strikingly prescient.\n\nSource: https://fr.wikipedia.org/wiki/Le_Meilleur_des_mondes",
+    "astuce": null
+  },
+  {
+    "id": "96d98c0f-4b00-4b96-b98d-06e2b30524c1",
+    "statut": "traduite",
+    "enonce": "Which 18th-century novelist wrote Pamela, or Virtue Rewarded (1740), an epistolary novel that helped establish the genre in England?",
+    "reponse": "Samuel Richardson",
+    "choix": [
+      "Samuel Richardson",
+      "Henry Fielding",
+      "Tobias Smollett",
+      "Oliver Goldsmith"
+    ],
+    "notesParChoix": {
+      "Henry Fielding": "A rival English novelist, author of Tom Jones (1749), who parodied Pamela as early as 1741 in Shamela.",
+      "Tobias Smollett": "An 18th-century Scottish novelist, author of picaresque novels.",
+      "Oliver Goldsmith": "An 18th-century Irish writer, author of The Vicar of Wakefield."
+    },
+    "explication": "A young servant girl recounts, in letters and then a journal addressed to her parents, her resistance to her master's advances. It was the greatest bestseller of its time.\n\nSource: https://fr.wikipedia.org/wiki/Paméla_ou_la_Vertu_récompensée",
+    "astuce": "RICHardson rewards Pamela's virtue with a RICH marriage to her master."
+  },
+  {
+    "id": "b59ce16e-9ab3-4e10-89d4-b2a9d04294f7",
+    "statut": "a-adapter",
+    "raison": "Œuvre française peu connue hors de France : la question, facile en français, devient obscure pour un public anglophone.",
+    "enonce": "Which French novelist and poet, a founding member of Surrealism before breaking with the movement, wrote the novel Aurélien (1944)?",
+    "reponse": "Louis Aragon",
+    "choix": [
+      "Louis Aragon",
+      "André Breton",
+      "Philippe Soupault",
+      "René Char"
+    ],
+    "notesParChoix": {
+      "André Breton": "Founder and theorist of Surrealism, author of the Manifesto of Surrealism (1924).",
+      "Philippe Soupault": "Cofounder of Surrealism with Breton, but not the author of Aurélien.",
+      "René Char": "A poet close to Surrealism for a time, never the author of the novel Aurélien."
+    },
+    "explication": "A member of the Communist Party since 1927, Aragon broke with Surrealism in the early 1930s, after his poem “Red Front”; Aurélien belongs to his novel cycle The Real World.\n\nSource: https://fr.wikipedia.org/wiki/Louis_Aragon",
+    "astuce": null
+  },
+  {
+    "id": "689cd23c-4c72-49fb-bfa0-3b54db387d35",
+    "statut": "traduite",
+    "enonce": "Which Italian novelist and semiotician published The Name of the Rose in 1980, a medieval whodunit set in a Benedictine abbey?",
+    "reponse": "Umberto Eco",
+    "choix": [
+      "Umberto Eco",
+      "Italo Calvino",
+      "Antonio Tabucchi",
+      "Alessandro Baricco"
+    ],
+    "notesParChoix": {
+      "Italo Calvino": "An Italian novelist, author of The Baron in the Trees (1957), not of this medieval whodunit.",
+      "Antonio Tabucchi": "An Italian writer of the next generation, author of Pereira Maintains.",
+      "Alessandro Baricco": "A later Italian novelist, author of Silk (1996)."
+    },
+    "explication": "It was the first novel by this academic specializing in semiotics, and a worldwide success: its investigator, the Franciscan William of Baskerville, nods to both William of Ockham and Sherlock Holmes.\n\nSource: https://fr.wikipedia.org/wiki/Le_Nom_de_la_rose_(roman)",
+    "astuce": null
+  },
+  {
+    "id": "7ac0ae19-8495-40d2-a217-8af936daba8d",
+    "statut": "traduite",
+    "enonce": "Which 19th-century French novelist wrote The Human Comedy, a vast collection of novels depicting the society of his time?",
+    "reponse": "Honoré de Balzac",
+    "choix": [
+      "Honoré de Balzac",
+      "Gustave Flaubert",
+      "Stendhal",
+      "Guy de Maupassant"
+    ],
+    "notesParChoix": {
+      "Gustave Flaubert": "Author of Madame Bovary and Sentimental Education, novels that do not form a cycle.",
+      "Stendhal": "Author of The Red and the Black and The Charterhouse of Parma.",
+      "Guy de Maupassant": "Flaubert's disciple, master of the short story and author of Bel-Ami."
+    },
+    "explication": "The cycle brings together more than 90 works — novels, novellas, tales, and essays — including Père Goriot and Eugénie Grandet; the same characters, such as Rastignac, reappear from one book to the next.\n\nSource: https://fr.wikipedia.org/wiki/La_Com%C3%A9die_humaine",
+    "astuce": null
+  },
+  {
+    "id": "36712ba9-7a50-4464-94d4-4e148b11cdd2",
+    "statut": "traduite",
+    "enonce": "Which 19th-century French novelist wrote Madame Bovary, the portrait of a woman consumed by boredom and romantic illusions?",
+    "reponse": "Gustave Flaubert",
+    "choix": [
+      "Gustave Flaubert",
+      "Stendhal",
+      "Honoré de Balzac",
+      "Guy de Maupassant"
+    ],
+    "notesParChoix": {
+      "Stendhal": "Also a 19th-century French novelist, but of the previous generation: he wrote The Red and the Black and The Charterhouse of Parma.",
+      "Honoré de Balzac": "Master of the realist novel, whom Flaubert admired: his A Woman of Thirty already deals with a disappointed wife, but Madame Bovary is not his.",
+      "Guy de Maupassant": "Flaubert's disciple, who regarded him as his master; his first novel, A Woman's Life (1883), also tells of a woman's disillusionment."
+    },
+    "explication": "Flaubert was prosecuted for offending public morals after the novel was serialized in the Revue de Paris in late 1856; acquitted on February 7, 1857, he published it as a book in April, with a dedication to the lawyer who had won his acquittal.\n\nSource: https://fr.wikipedia.org/wiki/Gustave_Flaubert",
+    "astuce": null
+  },
+  {
+    "id": "4fe40120-ece5-41f5-b295-d4e6593a5fc6",
+    "statut": "traduite",
+    "enonce": "Which 19th-century French novelist, author of The Red and the Black, is considered a forerunner of the modern psychological novel?",
+    "reponse": "Stendhal",
+    "choix": [
+      "Stendhal",
+      "Gustave Flaubert",
+      "Honoré de Balzac",
+      "Prosper Mérimée"
+    ],
+    "notesParChoix": {
+      "Gustave Flaubert": "Author of Madame Bovary (1857) and Sentimental Education; he was twenty when Stendhal died.",
+      "Honoré de Balzac": "Stendhal's contemporary and author of The Human Comedy; in 1840 he wrote a long tribute to The Charterhouse of Parma.",
+      "Prosper Mérimée": "Stendhal's friend, mainly a writer of novellas (Carmen, Colomba); he attended his funeral."
+    },
+    "explication": "In The Red and the Black (1830), he probes the soul of Julien Sorel, torn between the army (the red) and the Church (the black). Little recognized in his lifetime, Stendhal bet on posterity: “I am taking a ticket in a lottery whose grand prize comes down to this: being read in 1935,” he wrote in The Life of Henry Brulard (1835-1836). The bet paid off: he ranks among the great French novelists of the 19th century.\n\nSource: https://musee-stendhal.bm-grenoble.fr/musee-stendhal/henri-beyle-dit-stendhal-1783-1842.aspx",
+    "astuce": null
+  },
+  {
+    "id": "e176c4e2-39a8-4d76-97c0-44a5ddd5ae63",
+    "statut": "traduite",
+    "enonce": "Which French novelist, author of Journey to the End of the Night, developed a writing style close to speech, punctuated with ellipses?",
+    "reponse": "Louis-Ferdinand Céline",
+    "choix": [
+      "Louis-Ferdinand Céline",
+      "Jean Genet",
+      "Georges Bataille",
+      "Jean Giono"
+    ],
+    "notesParChoix": null,
+    "explication": "This 1932 novel, radically pessimistic and dark about war, colonization, and urban poverty, revolutionized French literary style by bringing in a slangy, spoken language unprecedented at that level of literature.\n\nSource: https://fr.wikipedia.org/wiki/Voyage_au_bout_de_la_nuit",
+    "astuce": null
+  },
+  {
+    "id": "2fd023be-ca2a-4d86-b66e-e13f3ab4f3f7",
+    "statut": "traduite",
+    "enonce": "Which French novelist, leader of Naturalism, wrote Germinal, depicting the lives of miners in northern France?",
+    "reponse": "Émile Zola",
+    "choix": [
+      "Émile Zola",
+      "Guy de Maupassant",
+      "Alphonse Daudet",
+      "Honoré de Balzac"
+    ],
+    "notesParChoix": null,
+    "explication": "Germinal is named after the spring month of the French Republican calendar, the one in which everything germinates: in the novel, it is the miners' revolt that germinates underground. Zola also made his mark through his resounding political engagement in the Dreyfus affair, publishing in 1898 his open letter “J'accuse…!”, which earned him a conviction for libel and an exile in England.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89mile_Zola",
+    "astuce": null
+  },
+  {
+    "id": "e1e49e8f-a892-49f3-ad5e-0afdf72eb252",
+    "statut": "traduite",
+    "enonce": "Which French novelist, a figure of the Nouveau Roman and author of The Flanders Road (1960), received the Nobel Prize in Literature in 1985?",
+    "reponse": "Claude Simon",
+    "choix": [
+      "Claude Simon",
+      "Michel Butor",
+      "Alain Robbe-Grillet",
+      "Julien Gracq"
+    ],
+    "notesParChoix": {
+      "Michel Butor": "Never received the Nobel Prize in Literature.",
+      "Alain Robbe-Grillet": "Never a Nobel laureate in literature either.",
+      "Julien Gracq": "Stayed on the margins of the Nouveau Roman, and never a Nobel laureate."
+    },
+    "explication": "Claude Simon was honored for a body of work blending memory, war, and narrative experimentation.\n\nSource: https://fr.wikipedia.org/wiki/Claude_Simon",
+    "astuce": null
+  },
+  {
+    "id": "88b11e52-078f-4788-83ea-3894e3f34c4c",
+    "statut": "traduite",
+    "enonce": "Which Hungarian novelist, a Holocaust survivor and winner of the 2002 Nobel Prize in Literature, wrote Fatelessness?",
+    "reponse": "Imre Kertész",
+    "choix": [
+      "Imre Kertész",
+      "Sándor Márai",
+      "György Konrád",
+      "Péter Esterházy"
+    ],
+    "notesParChoix": {
+      "Sándor Márai": "Hungarian novelist of Embers (1942), who died in exile in the United States in 1989, never a Nobel laureate.",
+      "György Konrád": "A Hungarian novelist, a dissident under the communist regime, author of The Case Worker; never a Nobel laureate.",
+      "Péter Esterházy": "A Hungarian novelist born in 1950, author of Celestial Harmonies; never a Nobel laureate."
+    },
+    "explication": "Written in the 1960s and published in 1975 to indifference, this autobiographically inspired novel follows a teenager deported to Auschwitz and then Buchenwald, as Kertész was at 14.\n\nSource: https://fr.wikipedia.org/wiki/Imre_Kert%C3%A9sz",
+    "astuce": null
+  }
+]

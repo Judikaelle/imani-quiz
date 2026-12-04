@@ -1,0 +1,891 @@
+[
+  {
+    "id": "6ceeda62-2a93-4245-a2ec-bba375a286db",
+    "statut": "traduite",
+    "enonce": "Which American sociologist, author of The Sociological Imagination (1959) and The Power Elite (1956), criticized the concentration of power in the hands of a minority of interlocking political, economic, and military elites?",
+    "reponse": "Charles Wright Mills",
+    "choix": [
+      "Charles Wright Mills",
+      "Talcott Parsons",
+      "Robert K. Merton",
+      "David Riesman"
+    ],
+    "notesParChoix": {
+      "Talcott Parsons": "The leading figure of structural functionalism, which Mills criticized precisely for its theoretical abstraction.",
+      "Robert K. Merton": "Theorist of manifest and latent functions and of the self-fulfilling prophecy, separate from Mills's critique of elites.",
+      "David Riesman": "American sociologist, author of The Lonely Crowd (1950), about social conformity rather than elites."
+    },
+    "explication": "A professor at Columbia University who died at 45 in 1962, he signed his books C. Wright Mills. He had already studied salaried middle classes in White Collar (1951).\n\nSource: https://fr.wikipedia.org/wiki/Charles_Wright_Mills",
+    "astuce": null
+  },
+  {
+    "id": "f4cb9fbd-338b-4920-9fd1-2c64391f79b3",
+    "statut": "traduite",
+    "enonce": "Which American sociologist, in The Coming Crisis of Western Sociology (1970), called for a “reflexive sociology” that turns on sociologists themselves the critical scrutiny they apply to what they study?",
+    "reponse": "Alvin Gouldner",
+    "choix": [
+      "Alvin Gouldner",
+      "Talcott Parsons",
+      "Charles Wright Mills",
+      "Robert K. Merton"
+    ],
+    "notesParChoix": null,
+    "explication": "Gouldner diagnoses a crisis in American sociology rooted in its own internal contradictions and in its uncritical service to the institutions of the liberal welfare state; his reflexive sociology requires researchers to question their own position, an idea he sums up with the question of where the “cameraman” stands in the observation.\n\nSource: https://en.wikipedia.org/wiki/Alvin_Gouldner",
+    "astuce": null
+  },
+  {
+    "id": "198fac38-7ac0-43e3-ba4a-2759b1d55e7b",
+    "statut": "traduite",
+    "enonce": "Which American sociologist, in his article “Social Behavior as Exchange” (1958), founded social exchange theory, analyzing human interactions as a calculation of costs and benefits?",
+    "reponse": "George Homans",
+    "choix": [
+      "George Homans",
+      "Peter Blau",
+      "Erving Goffman",
+      "Harold Garfinkel"
+    ],
+    "notesParChoix": {
+      "Peter Blau": "A sociologist who also theorized social exchange, but in Exchange and Power in Social Life (1964), after Homans.",
+      "Erving Goffman": "Sociologist of the theatrical staging of social interactions, an approach distinct from social exchange.",
+      "Harold Garfinkel": "Sociologist who founded ethnomethodology, a different school from exchange theory."
+    },
+    "explication": "Homans laid the foundations of social exchange theory in this 1958 article, then developed it in his book Social Behavior: Its Elementary Forms (1961).\n\nSource: https://fr.wikipedia.org/wiki/George_C._Homans",
+    "astuce": "Hear “homo economicus” in Homans: every relationship becomes a trade of costs and benefits."
+  },
+  {
+    "id": "6a41f0c1-630e-4e40-8af1-328af35f1aff",
+    "statut": "traduite",
+    "enonce": "Which American sociologist of the Chicago school formulated in 1928 the principle that “if men define situations as real, they are real in their consequences”?",
+    "reponse": "William Isaac Thomas",
+    "choix": [
+      "William Isaac Thomas",
+      "Robert K. Merton",
+      "Erving Goffman",
+      "Herbert Blumer"
+    ],
+    "notesParChoix": {
+      "Robert K. Merton": "A sociologist who formalized the “self-fulfilling prophecy” from this principle, without being its original author.",
+      "Erving Goffman": "Sociologist of the presentation of self in everyday life, unrelated to this principle.",
+      "Herbert Blumer": "Sociologist who coined the term “symbolic interactionism,” not the author of this principle."
+    },
+    "explication": "Thomas formulated this principle with Dorothy Swaine Thomas in 1928; it is the “Thomas theorem,” which inspired Merton's self-fulfilling prophecy.\n\nSource: https://fr.wikipedia.org/wiki/William_Isaac_Thomas",
+    "astuce": "Doubting Thomas must see to believe; for sociologist THOMAS, what's believed real is real in effect."
+  },
+  {
+    "id": "81153cbb-fb89-4a27-bf69-22a6d89a3fe2",
+    "statut": "traduite",
+    "enonce": "Which American sociologist, a founding figure of the Chicago school, treated the city as a laboratory for observing collective behavior and developed human ecology in The City (1925)?",
+    "reponse": "Robert Park",
+    "choix": [
+      "Robert Park",
+      "Robert Putnam",
+      "Louis Wirth",
+      "Robert K. Merton"
+    ],
+    "notesParChoix": {
+      "Robert Putnam": "A contemporary political scientist of social capital (Bowling Alone), with no link to the historical Chicago school.",
+      "Louis Wirth": "Also a Chicago school sociologist, author of “Urbanism as a Way of Life,” but later than Park; in The City, he wrote only the bibliography.",
+      "Robert K. Merton": "A functionalist sociologist at Columbia, with no direct link to the Chicago school's urban ecology."
+    },
+    "explication": "A former journalist, Robert Park (1864–1944) saw the sociologist as a kind of “super-reporter” and urged his students to leave the libraries and do fieldwork. The City, cowritten with Ernest Burgess and Roderick McKenzie, divides Chicago into concentric zones around its center, the Loop.\n\nSource: https://fr.wikipedia.org/wiki/Robert_Ezra_Park",
+    "astuce": "The University of Chicago sits in Hyde PARK: the right neighborhood for Robert PARK."
+  },
+  {
+    "id": "a75c382b-535d-420b-895e-924fafe7939d",
+    "statut": "traduite",
+    "enonce": "Which American sociologist, a pioneer of labeling theory, studied the social construction of deviance in Outsiders (1963)?",
+    "reponse": "Howard Becker",
+    "choix": [
+      "Howard Becker",
+      "Erving Goffman",
+      "Robert K. Merton",
+      "Talcott Parsons"
+    ],
+    "notesParChoix": {
+      "Erving Goffman": "Sociologist of interaction, author of Stigma (1963), often linked to labeling theory too, but he did not write Outsiders.",
+      "Robert K. Merton": "He explains deviance by the gap between aspirations and the means of reaching them (strain theory), not by a label applied by others.",
+      "Talcott Parsons": "A major theorist of structural functionalism and action theory, far from the interactionism to which labeling belongs."
+    },
+    "explication": "Drawing on his fieldwork among jazz musicians and marijuana smokers, Outsiders shows that a behavior is not deviant in itself: it becomes deviant when a social group labels it as such.\n\nSource: https://fr.wikipedia.org/wiki/Howard_Becker",
+    "astuce": null
+  },
+  {
+    "id": "c58c58c8-24f2-4d6f-9957-454149a38443",
+    "statut": "traduite",
+    "enonce": "Which American sociologist, a student of Talcott Parsons, distinguished the “manifest functions” from the “latent functions” of a social institution?",
+    "reponse": "Robert K. Merton",
+    "choix": [
+      "Robert K. Merton",
+      "C. Wright Mills",
+      "Howard Becker",
+      "Erving Goffman"
+    ],
+    "notesParChoix": null,
+    "explication": "He thereby qualified his teacher's functionalism by showing that an institution can have unintended effects, distinct from its official functions.\n\nSource: https://fr.wikipedia.org/wiki/Robert_King_Merton",
+    "astuce": null
+  },
+  {
+    "id": "2529cfe4-a185-479f-b4d6-20e9379de826",
+    "statut": "traduite",
+    "enonce": "Which Canadian-American sociologist, author of The Presentation of Self in Everyday Life, compares social interactions to a theatrical performance?",
+    "reponse": "Erving Goffman",
+    "choix": [
+      "Erving Goffman",
+      "Talcott Parsons",
+      "Robert K. Merton",
+      "Howard Becker"
+    ],
+    "notesParChoix": null,
+    "explication": "He distinguishes a “front stage,” where the individual plays a social role, from a “backstage,” where that performance can be relaxed. During his fieldwork in the Shetland Islands, he had watched hotel staff play their part in the dining room and unwind in the kitchen.\n\nSource: https://fr.wikipedia.org/wiki/Erving_Goffman",
+    "astuce": null
+  },
+  {
+    "id": "0027d143-ebff-46a3-a945-91519f7ddcae",
+    "statut": "traduite",
+    "enonce": "Which Chicago school sociologist coined, in 1951, the concept of “dirty work” for the tasks of an occupation seen as degrading or morally dubious?",
+    "reponse": "Everett Hughes",
+    "choix": [
+      "Everett Hughes",
+      "Erving Goffman",
+      "Howard Becker",
+      "Robert Park"
+    ],
+    "notesParChoix": null,
+    "explication": "In a 1951 article, Everett Hughes shows that every occupation includes physically repugnant or symbolically degrading tasks that are delegated to some people, wounding their dignity; the concept has had a lasting influence on the sociology of work and occupations.\n\nSource: https://en.wikipedia.org/wiki/Everett_Hughes_(sociologist)",
+    "astuce": "Hughes, Chicago school: in every trade, the dirty work isn't abolished — it's handed to someone."
+  },
+  {
+    "id": "de5bef17-6f06-4480-beca-818182867774",
+    "statut": "traduite",
+    "enonce": "Which sociologist of education distinguished the “restricted code,” implicit and based on shared references, from the more explicit “elaborated code” to explain part of the class-based inequalities in schooling?",
+    "reponse": "Basil Bernstein",
+    "choix": [
+      "Basil Bernstein",
+      "Pierre Bourdieu",
+      "Raymond Boudon",
+      "Paul Willis"
+    ],
+    "notesParChoix": null,
+    "explication": "This British sociologist observed that working-class pupils, as good as the others at mathematics, did less well in language-based subjects, where school expects the elaborated code.\n\nSource: https://en.wikipedia.org/wiki/Basil_Bernstein",
+    "astuce": null
+  },
+  {
+    "id": "be5d1218-2d2b-43f3-834b-44b8f0d2c4ec",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : sociologue et essai (non traduit) peu connus hors de France.",
+    "enonce": "Which sociologist of digital practices, author of À quoi rêvent les algorithmes (2015), analyzes information-ranking algorithms as carriers of societal choices rather than simple neutral tools?",
+    "reponse": "Dominique Cardon",
+    "choix": [
+      "Dominique Cardon",
+      "Antonio Casilli",
+      "Manuel Castells",
+      "Bruno Latour"
+    ],
+    "notesParChoix": null,
+    "explication": "Published by Seuil in 2015, the essay preceded his appointment, in 2016, as head of the médialab at Sciences Po, the lab founded by Bruno Latour.\n\nSource: https://fr.wikipedia.org/wiki/Dominique_Cardon_(sociologue)",
+    "astuce": null
+  },
+  {
+    "id": "3d626446-1f99-4016-abbc-c5c8f042d96e",
+    "statut": "traduite",
+    "enonce": "Which Durkheimian sociologist, who died in the Buchenwald concentration camp in March 1945, developed the concept of “collective memory”?",
+    "reponse": "Maurice Halbwachs",
+    "choix": [
+      "Maurice Halbwachs",
+      "Marc Bloch",
+      "Georges Gurvitch",
+      "Marcel Mauss"
+    ],
+    "notesParChoix": {
+      "Marc Bloch": "A historian, cofounder of the Annales and Halbwachs's colleague in Strasbourg; a Resistance member, he was shot by the Gestapo on June 16, 1944, in the Ain, not at Buchenwald.",
+      "Georges Gurvitch": "A Russian-born sociologist who succeeded Halbwachs in Strasbourg in 1935; dismissed by Vichy, he left France and died in Paris in 1965.",
+      "Marcel Mauss": "Durkheim's nephew and the “father of French anthropology” (The Gift); he died in Paris in 1950."
+    },
+    "explication": "A student of Durkheim, Maurice Halbwachs developed the notion of the social frameworks of memory (The Social Frameworks of Memory, 1925), then that of collective memory (The Collective Memory, published posthumously in 1950): individual memories always rest on frameworks provided by social groups (family, religion, nation). Deported, he died at Buchenwald in March 1945.\n\nSource: https://en.wikipedia.org/wiki/Maurice_Halbwachs",
+    "astuce": "HALBWACHS: hear German “halb wach,” half awake — alone, memories doze; the group wakes them."
+  },
+  {
+    "id": "e7f16f74-4d9d-45e3-af70-636befc91ecd",
+    "statut": "traduite",
+    "enonce": "Which Spanish sociologist, a professor at Berkeley, theorized the concept of the “network society” in his trilogy The Information Age (1996–1998), analyzing the social changes brought by information technology?",
+    "reponse": "Manuel Castells",
+    "choix": [
+      "Manuel Castells",
+      "Zygmunt Bauman",
+      "Ulrich Beck",
+      "Anthony Giddens"
+    ],
+    "notesParChoix": {
+      "Zygmunt Bauman": "A sociologist born in Poland, not Spain: the trilogy is not his.",
+      "Ulrich Beck": "A German sociologist, not a Spanish one: the trilogy is not his.",
+      "Anthony Giddens": "A British sociologist, not a Spanish one: the trilogy is not his."
+    },
+    "explication": "Born in 1942 in Hellín, he joined Berkeley in 1979, received the Holberg Prize in 2012, then became Spain's minister of higher education in 2020.\n\nSource: https://fr.wikipedia.org/wiki/Manuel_Castells",
+    "astuce": "CASTELLS, like the Catalan human towers: bodies linked to one another, in a NETWORK."
+  },
+  {
+    "id": "9c139dd6-87f9-427a-b404-b4a0b96b361b",
+    "statut": "traduite",
+    "enonce": "Which sociologist is best known for structuration theory, which links individual actions and social structures?",
+    "reponse": "Anthony Giddens",
+    "choix": [
+      "Anthony Giddens",
+      "Zygmunt Bauman",
+      "Talcott Parsons",
+      "Erving Goffman"
+    ],
+    "notesParChoix": {
+      "Zygmunt Bauman": "A Polish-born sociologist who became British, known for his “liquid modernity.”",
+      "Talcott Parsons": "An American sociologist of structural functionalism, the very school Giddens criticized.",
+      "Erving Goffman": "An American-Canadian sociologist, analyst of everyday interactions."
+    },
+    "explication": "This British sociologist, who advised Tony Blair, also theorized the “reflexivity” characteristic of advanced modern societies.\n\nSource: https://fr.wikipedia.org/wiki/Anthony_Giddens",
+    "astuce": null
+  },
+  {
+    "id": "7e46a4f4-d251-42ab-9bfc-efb35ac87d3c",
+    "statut": "traduite",
+    "enonce": "Which American sociologist and criminologist set out, in Principles of Criminology (1947), the theory of differential association, which holds that criminal behavior is learned by spending time in circles that value it, just like conforming behavior?",
+    "reponse": "Edwin Sutherland",
+    "choix": [
+      "Edwin Sutherland",
+      "Howard Becker",
+      "David Matza",
+      "Robert K. Merton"
+    ],
+    "notesParChoix": {
+      "Howard Becker": "Theorist of labeling theory, later than and distinct from differential association.",
+      "David Matza": "Theorist of techniques of neutralization and of delinquency as “drift,” in line with Sutherland but distinct from him.",
+      "Robert K. Merton": "Theorist of anomie as a strain between cultural goals and legitimate means, a different approach from the social learning of crime."
+    },
+    "explication": "Sutherland stated differential association as early as 1939, in the third edition of this textbook, and restated it as nine propositions in the 1947 edition. He also gave us the phrase “white-collar criminal,” launched in 1939.\n\nSource: https://en.wikipedia.org/wiki/Edwin_Sutherland",
+    "astuce": null
+  },
+  {
+    "id": "fc6e3ab5-a1c0-47e8-ac0e-fcc29c0b35a6",
+    "statut": "traduite",
+    "enonce": "Which French sociologist and magistrate argued in The Laws of Imitation (1890) that social phenomena are explained above all by imitation, which spreads behaviors and ideas from the elites down to the rest of the population?",
+    "reponse": "Gabriel Tarde",
+    "choix": [
+      "Gabriel Tarde",
+      "Gustave Le Bon",
+      "Émile Durkheim",
+      "Auguste Comte"
+    ],
+    "notesParChoix": {
+      "Gustave Le Bon": "A contemporary of Tarde, but trained as a physician, not a magistrate.",
+      "Émile Durkheim": "His great rival, a university professor and not a magistrate.",
+      "Auguste Comte": "He died in 1857, thirty-three years before The Laws of Imitation."
+    },
+    "explication": "Tarde compared society to a “social water tower” from which the cascade of imitation flows down from the elites to the people; his thinking was later eclipsed by the school of his rival Durkheim.\n\nSource: https://fr.wikipedia.org/wiki/Gabriel_Tarde",
+    "astuce": "Imitating always means coming in TARDy behind the model: that's TARDE and his laws of imitation."
+  },
+  {
+    "id": "d7450120-c97a-48fd-b714-9876b003055e",
+    "statut": "traduite",
+    "enonce": "Which German sociologist and philosopher from around the turn of the 20th century notably studied social life in big cities and the figure of “the stranger”?",
+    "reponse": "Georg Simmel",
+    "choix": [
+      "Georg Simmel",
+      "Max Weber",
+      "Ferdinand Tönnies",
+      "Norbert Elias"
+    ],
+    "notesParChoix": null,
+    "explication": "His essay “The Metropolis and Mental Life” (1903) fed into the Chicago school, which took up his themes, such as individualism and the “blasé” city dweller.\n\nSource: https://www.universalis.fr/encyclopedie/anthropologie-urbaine/",
+    "astuce": null
+  },
+  {
+    "id": "e0ef666f-d9a4-49d1-b8c3-9fd21fb94a05",
+    "statut": "traduite",
+    "enonce": "Which French sociologist and philosopher, author of We Have Never Been Modern (1991), proposed treating technical objects and nonhumans as full-fledged actors in social and scientific phenomena?",
+    "reponse": "Bruno Latour",
+    "choix": [
+      "Bruno Latour",
+      "Michel Callon",
+      "Luc Boltanski",
+      "Edgar Morin"
+    ],
+    "notesParChoix": {
+      "Michel Callon": "Cofounder of actor-network theory with Latour, but We Have Never Been Modern is not his.",
+      "Luc Boltanski": "Also a French sociologist, but a stranger to actor-network theory as to this book.",
+      "Edgar Morin": "Also a French sociologist and philosopher, but this book is not his."
+    },
+    "explication": "In the late 1980s, Bruno Latour (1947–2022) became, with Michel Callon and John Law, one of the main advocates of actor-network theory. He championed a “nonmodern” way of thinking, opposed to the moderns and postmoderns alike.\n\nSource: https://fr.wikipedia.org/wiki/Bruno_Latour",
+    "astuce": null
+  },
+  {
+    "id": "acedec85-03cd-40a8-80fd-164a4e884f95",
+    "statut": "traduite",
+    "enonce": "Which Italian sociologist and economist theorized the “circulation of elites,” whereby changes of regime result from one elite replacing another rather than from a popular uprising?",
+    "reponse": "Vilfredo Pareto",
+    "choix": [
+      "Vilfredo Pareto",
+      "Gaetano Mosca",
+      "Robert Michels",
+      "Antonio Gramsci"
+    ],
+    "notesParChoix": {
+      "Gaetano Mosca": "An Italian jurist and political scientist, theorist of the “political class” (Elementi di scienza politica, 1896), another pillar of the Italian elite school.",
+      "Robert Michels": "A German-Italian sociologist, author of the “iron law of oligarchy.”",
+      "Antonio Gramsci": "An Italian Marxist theorist, known for his theory of “cultural hegemony.”"
+    },
+    "explication": "Pareto developed it in his Treatise on General Sociology (1916): history becomes “a graveyard of aristocracies,” each ruling elite ending up defeated and replaced by another risen from the masses.\n\nSource: https://fr.wikipedia.org/wiki/Vilfredo_Pareto",
+    "astuce": "Pareto of the “80-20” rule: a small minority that weighs heavily — like his elites, taking turns."
+  },
+  {
+    "id": "5aa7d952-7ac2-47ae-886f-15d21a41a08c",
+    "statut": "traduite",
+    "enonce": "Which French sociologist theorized the concept of “anomie” as a breakdown of social norms, especially during sudden economic crises?",
+    "reponse": "Émile Durkheim",
+    "choix": [
+      "Émile Durkheim",
+      "Auguste Comte",
+      "Alexis de Tocqueville",
+      "Gabriel Tarde"
+    ],
+    "notesParChoix": {
+      "Auguste Comte": "Founder of positivism, to whom sociology owes its name; he died in 1857 and did not theorize anomie.",
+      "Alexis de Tocqueville": "Author of Democracy in America, a forerunner of sociology who died in 1859; anomie is not his concept.",
+      "Gabriel Tarde": "Durkheim's great rival, he explained social behavior through imitation (The Laws of Imitation, 1890)."
+    },
+    "explication": "Durkheim notably linked this concept to one of the types of suicide he identified in his statistical study Suicide (1897): “anomic suicide,” which occurs when an individual's social and moral bearings suddenly collapse. The word comes from Greek: a-nomia, “without law.”\n\nSource: https://fr.wikipedia.org/wiki/Anomie",
+    "astuce": null
+  },
+  {
+    "id": "e01bac20-7260-4748-8765-3498468f3425",
+    "statut": "traduite",
+    "enonce": "Which French sociologist cowrote The Inheritors (1964), a study showing that the school system favors students from cultured backgrounds?",
+    "reponse": "Pierre Bourdieu",
+    "choix": [
+      "Pierre Bourdieu",
+      "Émile Durkheim",
+      "Alain Touraine",
+      "Raymond Boudon"
+    ],
+    "notesParChoix": {
+      "Émile Durkheim": "He died in 1917, so he could not have written a book published in 1964.",
+      "Alain Touraine": "A French sociologist of the same generation, but this book is not his.",
+      "Raymond Boudon": "A French sociologist who argued against Bourdieu in the debates of the 1960s and 1970s: this book is not his."
+    },
+    "explication": "Written with Jean-Claude Passeron, the book shows that what teachers take for a lack of “gifts” in working-class students is merely the effect of a different socialization. It left a lasting mark on the sociology of education.\n\nSource: https://fr.wikipedia.org/wiki/Les_H%C3%A9ritiers_(sociologie)",
+    "astuce": null
+  },
+  {
+    "id": "7184791c-1b38-43e3-8219-ae07aa9e8611",
+    "statut": "traduite",
+    "enonce": "Which French sociologist is considered the leading figure of methodological individualism, explaining collective social phenomena as the aggregate result of rational individual decisions?",
+    "reponse": "Raymond Boudon",
+    "choix": [
+      "Raymond Boudon",
+      "Michel Crozier",
+      "Pierre Bourdieu",
+      "Alain Touraine"
+    ],
+    "notesParChoix": {
+      "Michel Crozier": "The main architect of strategic analysis in organizational sociology, close in its logic of the actor but distinct from Boudon's methodological individualism.",
+      "Pierre Bourdieu": "Theorist of habitus and social determinism, a position opposed to Boudon's methodological individualism.",
+      "Alain Touraine": "Founder of the sociology of action, stressing collective social movements rather than individual rationality."
+    },
+    "explication": "In Education, Opportunity, and Social Inequality (1973), Boudon explains gaps in schooling first by families' educational ambitions, where Pierre Bourdieu emphasizes social origin. He also theorized “perverse effects”: consequences nobody intended.\n\nSource: https://fr.wikipedia.org/wiki/Raymond_Boudon",
+    "astuce": null
+  },
+  {
+    "id": "505d3b6e-49f7-4571-9077-2b105aee69fe",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : sociologue et ouvrage (non traduit) peu connus hors de France.",
+    "enonce": "Which French sociologist, in Sociologie de l'expérience (1994), describes social experience as a combination of heterogeneous logics of action (integration, strategy, subjectivation) rather than as the product of an integrated system?",
+    "reponse": "François Dubet",
+    "choix": [
+      "François Dubet",
+      "Alain Touraine",
+      "Michel Crozier",
+      "Bernard Lahire"
+    ],
+    "notesParChoix": {
+      "Alain Touraine": "Sociologist of action and social movements, in whose wake Dubet trained: the mentor, not the author of this book.",
+      "Michel Crozier": "Sociologist of organizations, author with Erhard Friedberg of Actors and Systems (1977).",
+      "Bernard Lahire": "Sociologist of the actor with plural dispositions, but in The Plural Actor, published in 1998."
+    },
+    "explication": "Trained in the wake of Alain Touraine, François Dubet offers in this book, published by Seuil in 1994, a theory of social action in which experience combines heterogeneous logics (community integration, strategic calculation, the quest for authenticity), the only unifying principle being the work each person does on the self.\n\nSource: https://www.persee.fr/doc/rfsoc_0035-2969_1996_num_37_1_7102",
+    "astuce": null
+  },
+  {
+    "id": "b29e28f6-ccfb-49da-9194-c638be23c0ee",
+    "statut": "traduite",
+    "enonce": "Which French sociologist, with Laurent Thévenot, theorized in On Justification: Economies of Worth (1991) the different regimes of justification that people use to legitimize their actions in society?",
+    "reponse": "Luc Boltanski",
+    "choix": [
+      "Luc Boltanski",
+      "Pierre Bourdieu",
+      "Bruno Latour",
+      "Michel Crozier"
+    ],
+    "notesParChoix": {
+      "Pierre Bourdieu": "Theorist of social reproduction through habitus, from whom Boltanski partly distanced himself with the sociology of justification.",
+      "Bruno Latour": "Theorist of actor-network theory, a separate school centered on technical objects and nonhumans.",
+      "Michel Crozier": "The main architect of strategic analysis in organizational sociology, a school earlier than and distinct from the sociology of justification."
+    },
+    "explication": "The book describes several “cités,” or worlds (market, civic, industrial…), each a way of being “great” in the social world; in 1999, with Ève Chiapello, Boltanski added one more, the “projective city.”\n\nSource: https://fr.wikipedia.org/wiki/Luc_Boltanski",
+    "astuce": null
+  },
+  {
+    "id": "0f045c22-991d-40bc-8938-94a18c0732c5",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : fondateur de la sociologie du travail « en France », face à des choix (Sainsaulieu…) peu connus ailleurs.",
+    "enonce": "Which French sociologist, considered the founder of the sociology of work in France, denounced in Le Travail en miettes (1956) the fragmentation of tasks by assembly-line work?",
+    "reponse": "Georges Friedmann",
+    "choix": [
+      "Georges Friedmann",
+      "Alain Touraine",
+      "Michel Crozier",
+      "Renaud Sainsaulieu"
+    ],
+    "notesParChoix": null,
+    "explication": "Published in 1956 and revised in 1964, Le Travail en miettes (The Anatomy of Work) is one of the first major works on the effects of technical progress on work: Friedmann shows how assembly-line work empties tasks of their meaning. It played a founding role for French sociology of work, and he trained Alain Touraine and Michel Crozier.\n\nSource: https://www.persee.fr/doc/reco_0035-2764_1965_num_16_5_407682_t1_0822_0000_001",
+    "astuce": "Two Ns and a sociologist: Georges Friedmann; one N and a free-marketeer: Milton Friedman."
+  },
+  {
+    "id": "a41380b7-75cb-4262-a8f4-09ab05ce249f",
+    "statut": "a-adapter",
+    "raison": "référence surtout française : sociologue et ouvrage peu connus hors de France (enquête à Saint-Brieuc, ouvrages non traduits).",
+    "enonce": "Which French sociologist, in La Disqualification sociale (1991), based on a study carried out in Saint-Brieuc, distinguishes the “fragile,” the “assisted,” and the “marginal” according to their relationship with social services?",
+    "reponse": "Serge Paugam",
+    "choix": [
+      "Serge Paugam",
+      "Robert Castel",
+      "Pierre Bourdieu",
+      "François Dubet"
+    ],
+    "notesParChoix": {
+      "Robert Castel": "Sociologist of “disaffiliation,” set out in Les Métamorphoses de la question sociale (1995).",
+      "Pierre Bourdieu": "He directed The Weight of the World (1993), a collection of interviews and testimonies.",
+      "François Dubet": "Author of La Galère : jeunes en survie (1987)."
+    },
+    "explication": "A research director at the CNRS and director of studies at the EHESS, Serge Paugam drew this book from his 1988 thesis, supervised by Dominique Schnapper; in it he defines the poor as the people whom social services designate as such.\n\nSource: https://www.persee.fr/doc/rfsoc_0035-2969_1992_num_33_1_4131",
+    "astuce": "PAUgam starts like PAUper: poverty is the subject studied."
+  },
+  {
+    "id": "6f5fba59-80a2-4f4c-a89e-4477f2456d02",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : sociologue et ouvrage, comme les autres choix (Paugam, Dubet), peu connus hors de France.",
+    "enonce": "Which French sociologist, in Les Métamorphoses de la question sociale (1995), developed the concept of “disaffiliation” to describe the process combining a broken link to employment with weakened social ties?",
+    "reponse": "Robert Castel",
+    "choix": [
+      "Robert Castel",
+      "Serge Paugam",
+      "François Dubet",
+      "Loïc Wacquant"
+    ],
+    "notesParChoix": {
+      "Serge Paugam": "Sociologist of “social disqualification” (1991), a neighboring notion on poverty and broken ties, but distinct from disaffiliation.",
+      "François Dubet": "Sociologist of youth marginality and of school, author of La Galère (1987).",
+      "Loïc Wacquant": "Sociologist of urban marginality and the “hyperghetto,” author of Urban Outcasts (2006 in French)."
+    },
+    "explication": "Castel crosses two axes, work and relational integration: between the zone of integration (stable job, solid social life) and that of disaffiliation (no work, isolation) lies a zone of vulnerability. He thus rejects the sharp opposition between the “excluded” and the integrated.\n\nSource: https://fr.wikipedia.org/wiki/Vuln%C3%A9rabilit%C3%A9_sociale",
+    "astuce": null
+  },
+  {
+    "id": "78bce41a-242a-46b5-ab82-e7126fe335be",
+    "statut": "traduite",
+    "enonce": "Which French sociologist, a leading figure in the sociology of organizations, published with Erhard Friedberg Actors and Systems (1977), which shows that actors keep a margin of strategic freedom even within the most constraining structures?",
+    "reponse": "Michel Crozier",
+    "choix": [
+      "Michel Crozier",
+      "Raymond Boudon",
+      "Alain Touraine",
+      "Luc Boltanski"
+    ],
+    "notesParChoix": {
+      "Raymond Boudon": "The leading figure of methodological individualism in French sociology, distinct from Crozier's sociology of organizations.",
+      "Alain Touraine": "Founder of the sociology of action and of new social movements, with no link to Actors and Systems.",
+      "Luc Boltanski": "Cofounder of the sociology of justification with Thévenot, a later and separate school."
+    },
+    "explication": "Michel Crozier (1922–2013) had laid the foundations of strategic analysis as early as The Bureaucratic Phenomenon, drawn from his studies of the postal checking service and SEITA, the state tobacco company; Actors and Systems theorizes it: every actor keeps room to maneuver, and power arises from the zones of uncertainty the actor controls.\n\nSource: https://fr.wikipedia.org/wiki/Michel_Crozier",
+    "astuce": null
+  },
+  {
+    "id": "ac1233b7-cf4f-45c9-96ac-bf2ea439d2f2",
+    "statut": "traduite",
+    "enonce": "Which French sociologist, theorist of “post-industrial society” and of the sociology of action, studied new social movements (the students of 1968, feminism, Solidarity in Poland) as historical actors?",
+    "reponse": "Alain Touraine",
+    "choix": [
+      "Alain Touraine",
+      "Raymond Boudon",
+      "Edgar Morin",
+      "Michel Crozier"
+    ],
+    "notesParChoix": {
+      "Raymond Boudon": "The leading figure of methodological individualism, an approach focused more on individual rationality than on social movements.",
+      "Edgar Morin": "Sociologist and philosopher of complexity, with no specific theory of post-industrial society.",
+      "Michel Crozier": "Founder of the sociology of organizations, distinct from Touraine's sociology of action."
+    },
+    "explication": "To study these movements, Alain Touraine (1925–2023) devised a method, “sociological intervention.” He was the father of Marisol Touraine, France's minister of social affairs and health from 2012 to 2017.\n\nSource: https://fr.wikipedia.org/wiki/Alain_Touraine",
+    "astuce": null
+  },
+  {
+    "id": "f373c3fe-8ab4-437e-918f-e83d7765201f",
+    "statut": "traduite",
+    "enonce": "Which American historical sociologist, a specialist in social movements, coined the concept of the “repertoire of collective action” to describe the set of means a group has to press its claims in a given era?",
+    "reponse": "Charles Tilly",
+    "choix": [
+      "Charles Tilly",
+      "Theda Skocpol",
+      "Charles Wright Mills",
+      "Barrington Moore Jr."
+    ],
+    "notesParChoix": null,
+    "explication": "In Popular Contention in Great Britain, 1758–1834 (1995), he shows how, between 1750 and 1840, the British moved away from grain seizures and sackings toward marches, petitions, and public meetings: protest became national.\n\nSource: https://www.hup.harvard.edu/books/9780674689800",
+    "astuce": null
+  },
+  {
+    "id": "43e74568-2b11-4613-8109-cf5072e340a1",
+    "statut": "traduite",
+    "enonce": "Which sociologist, cofounder in the 1990s of the “strong program” in cultural sociology, argues that culture should be studied as an autonomous force directly shaping actions and institutions, rather than as a mere reflection of the economy or politics?",
+    "reponse": "Jeffrey Alexander",
+    "choix": [
+      "Jeffrey Alexander",
+      "Pierre Bourdieu",
+      "Luc Boltanski",
+      "Niklas Luhmann"
+    ],
+    "notesParChoix": {
+      "Pierre Bourdieu": "A French sociologist: he ties culture (habitus, cultural capital) to the reproduction of social hierarchies; Alexander ranks his work among the “weak” programs.",
+      "Luc Boltanski": "A French sociologist, a figure of pragmatic sociology (On Justification, with Laurent Thévenot, 1991), not of the strong program.",
+      "Niklas Luhmann": "A German sociologist, founder of social systems theory, with no link to the strong program in cultural sociology."
+    },
+    "explication": "In the 1990s, Alexander developed the strong program in cultural sociology, asserting the causal autonomy of culture (symbols, narratives, rituals) in shaping societies; he is also known for the concept of cultural trauma, according to which an event becomes traumatic through a cultural process of collective interpretation.\n\nSource: https://en.wikipedia.org/wiki/Jeffrey_C._Alexander",
+    "astuce": null
+  },
+  {
+    "id": "b0cc4121-770f-4cab-ad8d-779b4b397d76",
+    "statut": "traduite",
+    "enonce": "Which sociologist, a disciple of Pierre Bourdieu based in the United States, theorized the concept of the “hyperghetto” to describe the urban marginality of Black American neighborhoods since the 1970s?",
+    "reponse": "Loïc Wacquant",
+    "choix": [
+      "Loïc Wacquant",
+      "Michel Crozier",
+      "Alain Touraine",
+      "Edwin Sutherland"
+    ],
+    "notesParChoix": {
+      "Michel Crozier": "The main architect of strategic analysis in organizational sociology, with no link to American urban marginality.",
+      "Alain Touraine": "Theorist of new social movements, distinct from Wacquant's ethnographic work on the ghetto.",
+      "Edwin Sutherland": "An American criminologist of differential association, earlier and with no direct link to the concept of the hyperghetto."
+    },
+    "explication": "For Loïc Wacquant, the Black ghetto, where every social class lived, gave way from the late 1970s to a “hyperghetto” where only the poorest remain, after the twin withdrawal of the labor market and the state; he contrasts it with the French banlieues in Urban Outcasts (2006 in French).\n\nSource: https://fr.wikipedia.org/wiki/Lo%C3%AFc_Wacquant",
+    "astuce": null
+  },
+  {
+    "id": "369e8750-6a8b-4b0f-8b41-4e3f8153c91b",
+    "statut": "traduite",
+    "enonce": "Which sociologist, founder of modern sociology as an academic discipline, theorized the concept of the “social fact”?",
+    "reponse": "Émile Durkheim",
+    "choix": [
+      "Émile Durkheim",
+      "Auguste Comte",
+      "Max Weber",
+      "Herbert Spencer"
+    ],
+    "notesParChoix": {
+      "Auguste Comte": "Also French and the founder of positivism, he popularized the word “sociology” from 1839 on; the “social fact” is Durkheim's concept.",
+      "Max Weber": "A German, another founder of sociology, but of an “interpretive” sociology, attentive to the meaning individuals give their actions.",
+      "Herbert Spencer": "A British evolutionist philosopher and sociologist who popularized the idea of “survival of the fittest.”"
+    },
+    "explication": "In Suicide (1897), the Frenchman Émile Durkheim showed, with statistics to back it up, that even an act as intimate as suicide follows measurable social regularities, thereby establishing the scientific legitimacy of sociology as an autonomous discipline.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89mile_Durkheim",
+    "astuce": "DURkheim, DURable as stone: social facts are to be treated “as things.”"
+  },
+  {
+    "id": "ef8e6027-46dd-4663-bd6d-6fa0185c318b",
+    "statut": "traduite",
+    "enonce": "Which sociologist, a professor at Télécom Paris, shows in Waiting for Robots (2019) that AI-driven automation actually relies on a mass of underpaid “click work,” often outsourced to countries of the Global South?",
+    "reponse": "Antonio Casilli",
+    "choix": [
+      "Antonio Casilli",
+      "Dominique Cardon",
+      "Manuel Castells",
+      "danah boyd"
+    ],
+    "notesParChoix": null,
+    "explication": "Casilli distinguishes three forms of digital labor: on-demand platforms like Uber, microwork like Amazon Mechanical Turk, and social networks, where every “like” refines a profile sold to advertisers.\n\nSource: https://fr.wikipedia.org/wiki/Antonio_Casilli",
+    "astuce": null
+  },
+  {
+    "id": "f7dd1830-245f-4aa3-952f-e4bed6f00fd8",
+    "statut": "traduite",
+    "enonce": "Which American economist and sociologist coined the concept of “conspicuous consumption” in The Theory of the Leisure Class (1899)?",
+    "reponse": "Thorstein Veblen",
+    "choix": [
+      "Thorstein Veblen",
+      "William H. Whyte",
+      "Daniel Bell",
+      "David Riesman"
+    ],
+    "notesParChoix": null,
+    "explication": "For Veblen, the leisure class displays its wealth through deliberately unproductive, visible consumption and leisure, in a logic of status rivalry (“pecuniary emulation”).\n\nSource: https://en.wikipedia.org/wiki/The_Theory_of_the_Leisure_Class",
+    "astuce": null
+  },
+  {
+    "id": "9eb1cbf5-4e93-42f6-a3b5-07fcad449b76",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : sociologue, texte et concept (« rapports sociaux de sexe ») propres à la sociologie française, comme les autres choix.",
+    "enonce": "Which French sociologist, author in 1984 of a “Plaidoyer pour une sociologie des rapports sociaux,” made the “sexual division of labor” the stake of “social relations of sex”?",
+    "reponse": "Danièle Kergoat",
+    "choix": [
+      "Danièle Kergoat",
+      "Christine Delphy",
+      "Colette Guillaumin",
+      "Margaret Maruani"
+    ],
+    "notesParChoix": {
+      "Christine Delphy": "A French sociologist, a figure of materialist feminism (“The Main Enemy”), cofounder of the journal Nouvelles Questions féministes.",
+      "Colette Guillaumin": "A French sociologist, theorist of racism and sexism, who coined the term “sexage.”",
+      "Margaret Maruani": "A French sociologist of women's employment, who founded the journal Travail, genre et sociétés in 1999."
+    },
+    "explication": "A former head of the Gedisst (a CNRS study group on the social and sexual division of labor), Danièle Kergoat describes the sexual division of labor through two principles: separation (there is men's work and women's work) and hierarchy (men's work is “worth” more than women's work).\n\nSource: https://laviedesidees.fr/Femmes-travail-lutte",
+    "astuce": null
+  },
+  {
+    "id": "d60e2fb9-3903-4ced-a917-193cb85c79b0",
+    "statut": "traduite",
+    "enonce": "Which two American sociologists formalized in 1967, in The Discovery of Grounded Theory, a method for letting theory emerge inductively from field data rather than testing it a priori?",
+    "reponse": "Barney Glaser and Anselm Strauss",
+    "choix": [
+      "Barney Glaser and Anselm Strauss",
+      "Harold Garfinkel and Aaron Cicourel",
+      "Everett Hughes and Erving Goffman",
+      "Howard Becker and David Matza"
+    ],
+    "notesParChoix": null,
+    "explication": "Glaser and Strauss drew this method from their study of dying in hospitals, Awareness of Dying (1965); their book founded grounded theory and sought to legitimize qualitative research.\n\nSource: https://en.wikipedia.org/wiki/The_Discovery_of_Grounded_Theory",
+    "astuce": null
+  },
+  {
+    "id": "2aaa8651-7b20-4f6a-8b44-f549ebb0bf69",
+    "statut": "a-adapter",
+    "raison": "Référence surtout française : sociologues et ouvrages non traduits, peu connus hors de France.",
+    "enonce": "Which CNRS sociologists studied, in Les Ghettos du Gotha (2007), how the French upper bourgeoisie defends and protects its residential spaces through chosen social exclusivity?",
+    "reponse": "Michel Pinçon and Monique Pinçon-Charlot",
+    "choix": [
+      "Michel Pinçon and Monique Pinçon-Charlot",
+      "Pierre Bourdieu and Jean-Claude Passeron",
+      "Christian Baudelot and Roger Establet",
+      "Luc Boltanski and Ève Chiapello"
+    ],
+    "notesParChoix": {
+      "Pierre Bourdieu and Jean-Claude Passeron": "A duo of sociologists of education who inspired the Pinçons, but not the authors of this book.",
+      "Christian Baudelot and Roger Establet": "The duo behind L'École capitaliste en France (1971) and Le Niveau monte (1989), two books about school.",
+      "Luc Boltanski and Ève Chiapello": "Authors of The New Spirit of Capitalism (1999), on capitalism and management since 1968, not on wealthy neighborhoods."
+    },
+    "explication": "After Dans les beaux quartiers (1989), the Pinçon-Charlots, a married couple of sociologists, continued their sociology of the upper bourgeoisie with Les Ghettos du Gotha (2007): far from the ghettos endured by the working classes, they study the chosen ghettos of the well-off, who segregate themselves spatially to preserve their social exclusivity. The “Gotha” takes its name from the Almanach de Gotha, a directory of the high nobility.\n\nSource: https://fr.wikipedia.org/wiki/Monique_Pinçon-Charlot",
+    "astuce": null
+  },
+  {
+    "id": "02c0abb2-f824-4c9b-a002-64e6ee3d5951",
+    "statut": "traduite",
+    "enonce": "Who compared the French, Russian, and Chinese revolutions in States and Social Revolutions (1979) to show that state structures, class relations, and international pressures, rather than popular mobilization alone, explain their outcomes?",
+    "reponse": "Theda Skocpol",
+    "choix": [
+      "Theda Skocpol",
+      "Charles Tilly",
+      "Barrington Moore Jr.",
+      "Seymour Martin Lipset"
+    ],
+    "notesParChoix": null,
+    "explication": "Skocpol carries out a comparative historical analysis of the French Revolution (1789), the Russian Revolution (1917), and the Chinese Revolution (1911–1949), showing that state structures, international forces, and class relations jointly explain the origins and outcomes of these revolutionary transformations.\n\nSource: https://en.wikipedia.org/wiki/States_and_Social_Revolutions",
+    "astuce": null
+  },
+  {
+    "id": "1bf5e097-820a-414e-8d5c-b1a8ecb101cf",
+    "statut": "traduite",
+    "enonce": "Who coined the concept of the “global city” in The Global City (1991), studying New York, London, and Tokyo as command centers of the globalized economy?",
+    "reponse": "Saskia Sassen",
+    "choix": [
+      "Saskia Sassen",
+      "Manuel Castells",
+      "Sharon Zukin",
+      "Richard Florida"
+    ],
+    "notesParChoix": null,
+    "explication": "In her 1991 book, the Dutch-American sociologist Saskia Sassen shows how New York, London, and Tokyo became command centers of the world economy, connected to one another in strategic transnational networks rather than to their own national hinterlands.\n\nSource: https://fr.wikipedia.org/wiki/Saskia_Sassen",
+    "astuce": null
+  },
+  {
+    "id": "6236900b-27c8-4c20-80c1-c4969a3601d2",
+    "statut": "traduite",
+    "enonce": "Who showed, in The Social Meaning of Money (1994), that money is not a neutral, fungible medium, but that people attach different moral and social meanings to it depending on its source and use?",
+    "reponse": "Viviana Zelizer",
+    "choix": [
+      "Viviana Zelizer",
+      "Karl Polanyi",
+      "Mark Granovetter",
+      "Georg Simmel"
+    ],
+    "notesParChoix": {
+      "Karl Polanyi": "An Austro-Hungarian thinker of the “embeddedness” of the economy (The Great Transformation, 1944); he died in 1964, thirty years before this book.",
+      "Mark Granovetter": "An American sociologist of embeddedness and “the strength of weak ties,” another figure of the new economic sociology, but not the author of this book.",
+      "Georg Simmel": "A German sociologist, author of The Philosophy of Money (1900), who sees money as a universal instrument: the thesis Zelizer challenges."
+    },
+    "explication": "Against economic theories that treat money as neutral and fungible, Viviana Zelizer shows, drawing on American history (1870–1930), that people “earmark” money according to its source and use (wives' pin money, wages, relief for the poor): culture finds its way into the economy. It was translated into French in 2005 as La Signification sociale de l'argent.\n\nSource: https://fr.wikipedia.org/wiki/Viviana_Zelizer",
+    "astuce": null
+  },
+  {
+    "id": "75597ec1-e284-4c0e-94bd-449bbccc561c",
+    "statut": "traduite",
+    "enonce": "Who theorized, in The Managed Heart (1983), the concept of “emotional labor,” meaning the management and display of emotions required by certain service jobs (flight attendants, etc.)?",
+    "reponse": "Arlie Hochschild",
+    "choix": [
+      "Arlie Hochschild",
+      "Erving Goffman",
+      "Christina Maslach",
+      "Judith Butler"
+    ],
+    "notesParChoix": {
+      "Erving Goffman": "Sociologist of the presentation of self in everyday life, a neighboring approach but distinct from emotional labor.",
+      "Christina Maslach": "A psychologist of occupational burnout, a related but distinct concept from emotional labor.",
+      "Judith Butler": "An American figure of the theory of gender performativity, a separate topic from emotional labor."
+    },
+    "explication": "The American sociologist contrasts two jobs: flight attendants, trained to soothe passengers' fear as well as their own irritation, and bill collectors, trained to hold back their compassion. The book was translated into French in 2017 as Le prix des sentiments.\n\nSource: https://fr.wikipedia.org/wiki/Arlie_Russell_Hochschild",
+    "astuce": null
+  },
+  {
+    "id": "2886c614-3eca-4c48-aafe-d170bd37fea1",
+    "statut": "traduite",
+    "enonce": "Who developed, in Religion as a Chain of Memory (1993), the concept of the believing “chain of memory” to analyze religious transmission in modern secularized societies?",
+    "reponse": "Danièle Hervieu-Léger",
+    "choix": [
+      "Danièle Hervieu-Léger",
+      "Peter Berger",
+      "Maurice Halbwachs",
+      "Émile Durkheim"
+    ],
+    "notesParChoix": null,
+    "explication": "Published by Cerf in 1993, the book by French sociologist Danièle Hervieu-Léger seeks to grasp both the steady erosion of the hold of historical religions and the resurgence of new forms of belief, through the concept of a believing chain of memory that ensures the continuity of religious transmission. Maurice Halbwachs had conceived of “collective memory,” but he died in 1945.\n\nSource: https://fr.wikipedia.org/wiki/Dani%C3%A8le_Hervieu-L%C3%A9ger",
+    "astuce": "Hervieu-LÉGER, almost LEGACY: the “chain of memory” is faith handed down the line."
+  },
+  {
+    "id": "280d5892-c0a1-420c-aa9c-130ce287d685",
+    "statut": "traduite",
+    "enonce": "According to Durkheim in The Division of Labor in Society (1893), which type of solidarity characterizes traditional, little-differentiated societies, where individuals resemble one another and share a strong collective consciousness?",
+    "reponse": "Mechanical solidarity",
+    "choix": [
+      "Mechanical solidarity",
+      "Organic solidarity",
+      "Contractual solidarity",
+      "Class solidarity"
+    ],
+    "notesParChoix": {
+      "Organic solidarity": "That of modern societies, where the division of labor makes individuals different and interdependent.",
+      "Contractual solidarity": "Durkheim discusses it in Spencer, for whom the bond of industrial societies came down to contracts.",
+      "Class solidarity": "A labor-movement expression, foreign to Durkheim's typology."
+    },
+    "explication": "Durkheim contrasts mechanical solidarity, based on the likeness of individuals and a weak division of labor (traditional societies), with organic solidarity, typical of modern societies where differentiated individuals become interdependent.\n\nSource: https://fr.wikipedia.org/wiki/De_la_division_du_travail_social",
+    "astuce": "MECHANICAL: identical parts welded together; ORGANIC: different ORGANS, each relying on the rest."
+  },
+  {
+    "id": "ff8208cf-89b0-4dd6-b5f0-f15314578c4f",
+    "statut": "traduite",
+    "enonce": "According to Durkheim, which type of solidarity rests on the growing differentiation of individuals and their interdependence through the division of labor in modern societies?",
+    "reponse": "Organic solidarity",
+    "choix": [
+      "Organic solidarity",
+      "Mechanical solidarity",
+      "Social capital",
+      "Anomie"
+    ],
+    "notesParChoix": null,
+    "explication": "Durkheim set it out in 1893 in The Division of Labor in Society, drawn from his doctoral thesis: for him, the division of labor has above all a moral and social function, making individuals interdependent, far more than an economic one.\n\nSource: https://fr.wikipedia.org/wiki/De_la_division_du_travail_social",
+    "astuce": "ORGANIC as in a body's ORGANS: each has its own function, and none lives without the others."
+  },
+  {
+    "id": "c7c0f71f-9fc3-4655-a655-30e83907f129",
+    "statut": "traduite",
+    "enonce": "According to Patricia Devine, what distinguishes a stereotype from a prejudice?",
+    "reponse": "Stereotype: automatic; prejudice: controlled beliefs",
+    "choix": [
+      "Stereotype: automatic; prejudice: controlled beliefs",
+      "Prejudice: automatic; stereotype: controlled beliefs",
+      "Stereotype targets one person; prejudice a whole group",
+      "Stereotype: always positive; prejudice: always negative"
+    ],
+    "notesParChoix": {
+      "Prejudice: automatic; stereotype: controlled beliefs": "It's the reverse: for Devine, knowledge of the stereotype activates on its own, and personal beliefs hold back its expression.",
+      "Stereotype targets one person; prejudice a whole group": "A stereotype is precisely about a group: it is the shared image of the traits attributed to its members.",
+      "Stereotype: always positive; prejudice: always negative": "A stereotype can be flattering as well as pejorative: that is not what sets it apart from prejudice for Devine."
+    },
+    "explication": "Everyone knows the stereotypes of their culture, but not everyone endorses them: it is personal, controlled beliefs that make prejudice. The model thus explains how an egalitarian person can, under certain conditions, let a stereotype slip through.\n\nSource: https://www.spsp.org/membership/awards/heritage-wall/patricia-devine",
+    "astuce": null
+  },
+  {
+    "id": "a531ee7c-7ffe-4bee-a079-b0e701b92aa3",
+    "statut": "traduite",
+    "enonce": "Under what fictitious name does the study Street Corner Society (1943) refer to the Italian-American neighborhood of Boston it examines?",
+    "reponse": "Cornerville",
+    "choix": [
+      "Cornerville",
+      "Middletown",
+      "Yankee City",
+      "Zone in Transition"
+    ],
+    "notesParChoix": {
+      "Middletown": "The fictitious name given to Muncie, Indiana, by Robert and Helen Lynd in their 1929 study.",
+      "Yankee City": "The fictitious name given to Newburyport, Massachusetts, by the anthropologist W. Lloyd Warner.",
+      "Zone in Transition": "The “zone in transition” of Ernest Burgess's concentric model of the city (1925), not the pseudonym of a neighborhood."
+    },
+    "explication": "Its author thus renamed Boston's North End, where he lived for more than three years, from 1937 to 1940, to the point of becoming a member of several of the neighborhood's gangs.\n\nSource: https://fr.wikipedia.org/wiki/Street_Corner_Society",
+    "astuce": "The “corner boys” of Street CORNER Society live in CORNERville."
+  },
+  {
+    "id": "b9fd73a5-ee12-4d91-a196-9e01e9d51613",
+    "statut": "traduite",
+    "enonce": "In American football, what is it called when a team carries the ball into the opponent's end zone, scoring six points?",
+    "reponse": "Touchdown",
+    "choix": [
+      "Touchdown",
+      "Field goal",
+      "Safety",
+      "Fumble"
+    ],
+    "notesParChoix": null,
+    "explication": "The scoring team then gets the chance to try a conversion worth one or two extra points.\n\nSource: https://fr.wikipedia.org/wiki/Touchdown",
+    "astuce": "TOUCHdown: originally the ball had to TOUCH the ground in the end zone, like a try in rugby."
+  },
+  {
+    "id": "e93cd26f-4eca-43fb-8493-122ed48463d9",
+    "statut": "traduite",
+    "enonce": "In snooker, how many points is a “maximum break” worth, the highest possible run under normal playing conditions?",
+    "reponse": "147 points",
+    "choix": [
+      "147 points",
+      "155 points",
+      "140 points",
+      "100 points"
+    ],
+    "notesParChoix": {
+      "155 points": "Only possible with a “free ball” awarded after an opponent's foul, before the first red: outside normal conditions.",
+      "140 points": "It's 7 points short, the value of one black, of the maximum.",
+      "100 points": "That's the threshold for a “century,” a break of at least 100 points: impressive, but far from the maximum."
+    },
+    "explication": "This score is achieved by potting all 15 reds, each followed by the black (120 points), then the six remaining colors in ascending order (27 points).\n\nSource: https://fr.wikipedia.org/wiki/Snooker",
+    "astuce": null
+  },
+  {
+    "id": "92192753-7529-4fc5-a2b2-4b8fc911075c",
+    "statut": "traduite",
+    "enonce": "With three titles each, Brazil and the USSR hold the record for Olympic gold medals in men's volleyball. Which other nation shares it?",
+    "reponse": "The United States",
+    "choix": [
+      "The United States",
+      "Italy",
+      "France",
+      "Poland"
+    ],
+    "notesParChoix": {
+      "Italy": "Three lost finals (1996, 2004, 2016) and three bronze medals, but never the Olympic title.",
+      "France": "Only two titles, but back to back: at the Tokyo 2020 Games (held in 2021) and at Paris 2024.",
+      "Poland": "Just one Olympic title, in Montreal in 1976, and a lost final in 2024."
+    },
+    "explication": "The United States won gold in 1984, 1988, and 2008, as many times as Brazil (1992, 2004, 2016) and the USSR (1964, 1968, 1980).\n\nSource: https://fr.wikipedia.org/wiki/Volley-ball_aux_Jeux_olympiques",
+    "astuce": null
+  }
+]

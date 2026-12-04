@@ -1,0 +1,639 @@
+[
+ {
+  "id": "52f6b8e8-9f32-422c-afc5-5d00ef9fb1ce",
+  "statut": "traduite",
+  "enonce": "What do you call an integer whose proper divisors add up to more than the number itself, like 12 (1 + 2 + 3 + 4 + 6 = 16)?",
+  "reponse": "An abundant number",
+  "choix": ["An abundant number", "A deficient number", "A perfect number", "A prime number"],
+  "notesParChoix": {
+   "A deficient number": "On the contrary, a number whose proper divisors add up to less than the number itself.",
+   "A perfect number": "A number whose proper divisors add up to exactly the number itself, like 6 or 28.",
+   "A prime number": "Has only two divisors (1 and itself), so its proper divisors always add up to 1 — never abundant."
+  },
+  "explication": "12 is the smallest abundant number. Conversely, a deficient number's proper divisors add up to less than the number itself, and a perfect number's add up to exactly the number.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_abondant",
+  "astuce": "ABUNDANT, as in abundance: the divisors overflow, and their sum exceeds the number."
+ },
+ {
+  "id": "a1e84daa-53e8-469c-8cc6-ff9b2b93789f",
+  "statut": "traduite",
+  "enonce": "What do you call an integer that divides another one exactly, with no remainder — 4 for 12, for example?",
+  "reponse": "A divisor",
+  "choix": ["A divisor", "A multiple", "A prime factor", "An exponent"],
+  "notesParChoix": {
+   "A multiple": "That's the other direction of the relationship: 12 is a multiple of 4, since 12 = 4 × 3.",
+   "A prime factor": "A divisor that is also a prime number, like 2 or 3 for 12; 4 is not prime.",
+   "An exponent": "It tells how many times a number is multiplied by itself, like the 3 in 2³."
+  },
+  "explication": "The relationship works both ways: if d divides n, then n is a multiple of d. The divisors of 10, for example, are 1, 2, 5, and 10.\n\nSource: https://fr.wikipedia.org/wiki/Diviseur",
+  "astuce": null
+ },
+ {
+  "id": "a43c3085-88d2-40e0-bbaf-fd9c44ce0e15",
+  "statut": "traduite",
+  "enonce": "What do you call an integer greater than 1 that is divisible only by 1 and by itself?",
+  "reponse": "A prime number",
+  "choix": ["A prime number", "An even number", "A composite number", "A rational number"],
+  "notesParChoix": {
+   "An even number": "A multiple of 2: apart from 2, no prime number is even.",
+   "A composite number": "The opposite: as a product of two integers greater than 1, it has at least three divisors, like 4 or 12.",
+   "A rational number": "A quotient of two integers: every integer is rational, and the word says nothing about its divisors."
+  },
+  "explication": "There are infinitely many prime numbers, as Euclid proved back in antiquity — and they remain at the heart of modern cryptography, notably for securing online banking transactions.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_premier",
+  "astuce": null
+ },
+ {
+  "id": "aa729a65-925d-4e40-8b29-920048974c8a",
+  "statut": "traduite",
+  "enonce": "What do you call a number that equals the sum of all its proper divisors, like 6 (1+2+3) or 28?",
+  "reponse": "A perfect number",
+  "choix": ["A perfect number", "A prime number", "A triangular number", "An amicable number"],
+  "notesParChoix": {
+   "A prime number": "Divisible only by 1 and itself: its proper divisors always add up to 1.",
+   "A triangular number": "6 and 28 are triangular too (1+2+3, then 1+2+…+7), but that name comes from summing consecutive integers, not divisors.",
+   "An amicable number": "Describes a pair in which each is the sum of the other's proper divisors, like 220 and 284."
+  },
+  "explication": "These numbers already fascinated the mathematicians of ancient Greece — only about fifty are known to date, all of them even, and whether an odd perfect number exists remains an unsolved mathematical problem.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_parfait",
+  "astuce": "Too many divisors: abundant; too few: deficient; exactly the right count: PERFECT."
+ },
+ {
+  "id": "e30ee5ee-3365-4014-8155-6483933c3be8",
+  "statut": "traduite",
+  "enonce": "What do you call a number that reads the same from left to right and from right to left, like 121 or 12321?",
+  "reponse": "A palindromic number",
+  "choix": ["A palindromic number", "A prime number", "A perfect number", "A triangular number"],
+  "notesParChoix": null,
+  "explication": "The term, borrowed from literature (“kayak” and “radar” are palindromic words), applies to numbers just as well as to strings of letters.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_palindrome",
+  "astuce": "PALINDROME comes from Greek palindromos, “running back again”: it reads the same in reverse."
+ },
+ {
+  "id": "0323d09e-6fe3-4864-b83e-f66832edf863",
+  "statut": "traduite",
+  "enonce": "What do you call a real number that cannot be written as a fraction of two integers, like pi or the square root of 2?",
+  "reponse": "An irrational number",
+  "choix": ["An irrational number", "An imaginary number", "A negative number", "A decimal number"],
+  "notesParChoix": null,
+  "explication": "According to legend, the discovery that the square root of 2 is irrational deeply shocked the Pythagorean school in ancient Greece, which believed every number could be expressed as a ratio of integers.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_irrationnel",
+  "astuce": "Irrational = no RATIO possible (no fraction a/b): π and √2 refuse to fall in line."
+ },
+ {
+  "id": "50b08d1f-4459-49b9-9fd1-add082640d13",
+  "statut": "traduite",
+  "enonce": "What do you call a number equal to an integer multiplied by itself, like 1, 4, 9, or 16?",
+  "reponse": "A perfect square",
+  "choix": ["A perfect square", "A prime number", "A triangular number", "A perfect cube"],
+  "notesParChoix": {
+   "A prime number": "An integer with exactly two divisors, 1 and itself, like 2, 3, 5, or 7: none of 1, 4, 9, or 16 is one.",
+   "A triangular number": "A number of dots that can be arranged in a triangle: 1, 3, 6, 10, 15…; 4, 9, and 16 are not.",
+   "A perfect cube": "The cube of an integer, like 1, 8, 27, or 64: 4, 9, and 16 are not."
+  },
+  "explication": "Geometrically, that many dots can be arranged in a square: 16 dots form 4 rows of 4.\n\nSource: https://fr.wikipedia.org/wiki/Carr%C3%A9_parfait",
+  "astuce": "Multiplying an integer by itself is SQUARING it: 1, 4, 9, and 16 are perfect SQUARES."
+ },
+ {
+  "id": "e9e288c0-d3c0-49d7-b5ad-12a979301cae",
+  "statut": "traduite",
+  "enonce": "What do you call a polygon whose sides are all equal and whose angles are all equal?",
+  "reponse": "A regular polygon",
+  "choix": ["A regular polygon", "A convex polygon", "A concave polygon", "An irregular polygon"],
+  "notesParChoix": null,
+  "explication": "The equilateral triangle and the square are the simplest examples of regular polygons, with three and four sides.\n\nSource: https://fr.wikipedia.org/wiki/Polygone_r%C3%A9gulier",
+  "astuce": null
+ },
+ {
+  "id": "dfe5d963-8406-4601-8441-f5db57504d68",
+  "statut": "traduite",
+  "enonce": "What do you call a solid with four triangular faces, like a pyramid with a triangular base?",
+  "reponse": "A tetrahedron",
+  "choix": ["A tetrahedron", "An octahedron", "An icosahedron", "A dodecahedron"],
+  "notesParChoix": null,
+  "explication": "It has 4 vertices and 6 edges; in its regular form, with four equilateral triangles, it is one of the five Platonic solids. Built from rigid bars, it cannot be deformed.\n\nSource: https://fr.wikipedia.org/wiki/T%C3%A9tra%C3%A8dre",
+  "astuce": "TETRA is Greek for “four”: four faces make a TETRAhedron."
+ },
+ {
+  "id": "ecd118ce-aed9-46b4-81c4-79430b3748d2",
+  "statut": "traduite",
+  "enonce": "What do you call a triangle in which one of the three angles measures exactly 90°?",
+  "reponse": "A right triangle",
+  "choix": ["A right triangle", "An obtuse triangle", "An acute triangle", "An isosceles triangle"],
+  "notesParChoix": null,
+  "explication": "A right triangle is half of a rectangle cut along its diagonal: its area is therefore half the product of the two sides that form the right angle.\n\nSource: https://fr.wikipedia.org/wiki/Triangle_rectangle",
+  "astuce": "RIGHT, rectus in Latin, as in RECTangle: cut one along its diagonal to get a right triangle."
+ },
+ {
+  "id": "9081a834-f0a7-43b9-bb1d-61cf0ad3608a",
+  "statut": "traduite",
+  "enonce": "What do you call a triangle whose three sides all have different lengths?",
+  "reponse": "A scalene triangle",
+  "choix": ["A scalene triangle", "An isosceles triangle", "An equilateral triangle", "A right triangle"],
+  "notesParChoix": {
+   "An isosceles triangle": "It has at least two sides of the same length.",
+   "An equilateral triangle": "Its three sides have the same length, and its three angles measure 60°.",
+   "A right triangle": "It is defined by a right angle, not by its sides: it can in fact be scalene, like the 3-4-5 triangle."
+  },
+  "explication": "Its three angles are also all different from one another, unlike the isosceles triangle, which has at least two equal angles.\n\nSource: https://fr.wikipedia.org/wiki/Triangle_scal%C3%A8ne",
+  "astuce": "SCALENE comes from Greek skalēnos, “limping”: a lopsided triangle, with no two sides equal."
+ },
+ {
+  "id": "cc1ae84c-1c81-43fa-b8f7-155bb2fc02c8",
+  "statut": "traduite",
+  "enonce": "What do you call a triangle whose three sides are of equal length?",
+  "reponse": "Equilateral",
+  "choix": ["Equilateral", "Isosceles", "Scalene", "Right"],
+  "notesParChoix": null,
+  "explication": "An equilateral triangle also has three equal angles, each exactly 60 degrees — it is a special case of the isosceles triangle, which has at least two equal sides.\n\nSource: https://fr.wikipedia.org/wiki/Triangle_%C3%A9quilat%C3%A9ral",
+  "astuce": "EQUI-, equal, and LATERAL, of the side: equilateral, the triangle with all sides equal."
+ },
+ {
+  "id": "bfbec923-f928-4a18-a7b7-ac11514cc5c6",
+  "statut": "traduite",
+  "enonce": "What do you call a geometric figure with five sides?",
+  "reponse": "A pentagon",
+  "choix": ["A pentagon", "A hexagon", "An octagon", "A heptagon"],
+  "notesParChoix": null,
+  "explication": "The word comes from Greek pénte, “five,” and gōnía, “angle”: five angles, hence five sides. A hexagon has six, a heptagon seven, an octagon eight.\n\nSource: https://fr.wikipedia.org/wiki/Pentagone",
+  "astuce": "The headquarters of the US Department of Defense has five sides: it's the PENTAGON."
+ },
+ {
+  "id": "05ab3756-2966-4171-8738-4b6ecd348079",
+  "statut": "traduite",
+  "enonce": "What do you call a three-dimensional geometric figure whose faces are all flat polygons?",
+  "reponse": "A polyhedron",
+  "choix": ["A polyhedron", "A polygon", "A sphere", "A cylinder"],
+  "notesParChoix": null,
+  "explication": "The five Platonic solids (tetrahedron, cube, octahedron, dodecahedron, icosahedron) are the only possible convex regular polyhedra in three-dimensional Euclidean space.\n\nSource: https://fr.wikipedia.org/wiki/Poly%C3%A8dre",
+  "astuce": "TETRAHEDRON, OCTAHEDRON: -HEDRON means a solid, like a POLYHEDRON; a polyGON stays flat."
+ },
+ {
+  "id": "7cb768be-5810-4e3a-a9c8-0e374ed48ae2",
+  "statut": "traduite",
+  "enonce": "What do you call a six-sided figure, the characteristic shape of the cells in a beehive?",
+  "reponse": "A hexagon",
+  "choix": ["A hexagon", "A pentagon", "An octagon", "A rhombus"],
+  "notesParChoix": {
+   "A pentagon": "Only five sides: penta means “five” in Greek.",
+   "An octagon": "Eight sides, like a stop sign.",
+   "A rhombus": "Four sides of the same length."
+  },
+  "explication": "This shape lets bees tile a surface with no gaps at all, using as little wax as possible for the same storage area: a property already discussed by Pappus in antiquity and proven in 1999 by Thomas Hales (the “honeycomb conjecture”).\n\nSource: https://fr.wikipedia.org/wiki/Hexagone",
+  "astuce": "HEXAgon: from Greek hex, “six,” and gōnia, “angle” — six angles, so six sides."
+ },
+ {
+  "id": "84e3674e-f587-4257-bce8-bc99a4f45a67",
+  "statut": "traduite",
+  "enonce": "What do you call a fraction whose numerator is greater than its denominator?",
+  "reponse": "An improper fraction",
+  "choix": ["An improper fraction", "A proper fraction", "An irreducible fraction", "A decimal fraction"],
+  "notesParChoix": {
+   "A proper fraction": "The opposite: a numerator smaller than the denominator, like 2/3, a value less than 1.",
+   "An irreducible fraction": "A fraction that can't be simplified further, its numerator and denominator sharing no common divisor, whatever its value.",
+   "A decimal fraction": "A fraction whose denominator is a power of 10, like 27/100."
+  },
+  "explication": "An improper fraction, like 7/3, represents a value greater than 1 and can be rewritten as a whole number followed by a proper fraction, here 2 and 1/3.\n\nSource: https://fr.wikipedia.org/wiki/Fraction_(math%C3%A9matiques)",
+  "astuce": "Fraction comes from “to break”: a piece. Bigger than the whole, 7/3 isn't a PROPER piece."
+ },
+ {
+  "id": "3f0f30bb-1fa2-43bd-9a75-c03d2e4c94a0",
+  "statut": "traduite",
+  "enonce": "What do you call a square matrix whose entries are all zero, except possibly those lined up from the top-left corner to the bottom-right corner?",
+  "reponse": "A diagonal matrix",
+  "choix": ["A diagonal matrix", "An identity matrix", "A symmetric matrix", "An invertible matrix"],
+  "notesParChoix": {
+   "An identity matrix": "A special case of the diagonal matrix, whose diagonal entries all equal 1: it's not the name of the whole family.",
+   "A symmetric matrix": "A matrix equal to its transpose: every diagonal matrix is one, but a symmetric matrix can have nonzero entries off the diagonal.",
+   "An invertible matrix": "A diagonal matrix is invertible only if none of its diagonal entries is zero: that's not what names it."
+  },
+  "explication": "Only the entries on its main diagonal can be nonzero; when they all equal 1, it is more precisely called the identity matrix, the identity element of matrix multiplication.\n\nSource: https://fr.wikipedia.org/wiki/Matrice_diagonale",
+  "astuce": null
+ },
+ {
+  "id": "63344672-5eae-4272-ac1b-5f98a8912a9a",
+  "statut": "traduite",
+  "enonce": "What do you call a sequence of numbers in which each term is obtained by multiplying the previous one by a constant number?",
+  "reponse": "A geometric sequence",
+  "choix": ["A geometric sequence", "An arithmetic sequence", "A harmonic sequence", "A Fibonacci sequence"],
+  "notesParChoix": {
+   "An arithmetic sequence": "There, the same value is always added to the previous term (2, 4, 6, 8…): it adds, it doesn't multiply.",
+   "A harmonic sequence": "A sequence whose reciprocals form an arithmetic sequence, like 1, 1/2, 1/3, 1/4…",
+   "A Fibonacci sequence": "Each term is the sum of the two before it (1, 1, 2, 3, 5, 8…): no multiplying by a constant."
+  },
+  "explication": "By contrast, an arithmetic sequence progresses by systematically adding the same constant value to each previous term.\n\nSource: https://fr.wikipedia.org/wiki/Suite_g%C3%A9om%C3%A9trique",
+  "astuce": "A for Arithmetic, A for Addition; the sequence that multiplies is the other one: geometric."
+ },
+ {
+  "id": "04a24f8c-3eb0-4063-95d9-c923170a6ee6",
+  "statut": "traduite",
+  "enonce": "What do you call an equation of the form ax² + bx + c = 0?",
+  "reponse": "A quadratic equation",
+  "choix": ["A quadratic equation", "A linear equation", "An exponential equation", "A differential equation"],
+  "notesParChoix": null,
+  "explication": "Solving it involves computing the discriminant (b² - 4ac), a method taught in high school and already known, in a different form, to Babylonian mathematicians some 4,000 years ago.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89quation_du_second_degr%C3%A9",
+  "astuce": null
+ },
+ {
+  "id": "19f908b8-c75a-4cb1-b89d-a7aadbba9e75",
+  "statut": "traduite",
+  "enonce": "In geometry, what do you call two figures that have exactly the same shape, but not necessarily the same size or orientation?",
+  "reponse": "Similar figures",
+  "choix": ["Similar figures", "Congruent figures", "Symmetric figures", "Homothetic figures"],
+  "notesParChoix": null,
+  "explication": "Two congruent figures (also called isometric), by comparison, have not only the same shape but also exactly the same size; homothetic figures are just a special case of similar figures.\n\nSource: https://fr.wikipedia.org/wiki/Similitude_(g%C3%A9om%C3%A9trie)",
+  "astuce": null
+ },
+ {
+  "id": "1f02611a-e935-44a5-9277-77807769112c",
+  "statut": "traduite",
+  "enonce": "In geometry, what do you call the segment connecting the center of a circle to any point on its circumference?",
+  "reponse": "The radius",
+  "choix": ["The radius", "The diameter", "The chord", "The tangent"],
+  "notesParChoix": null,
+  "explication": "The diameter, which crosses the entire circle through its center, is exactly twice as long as the radius.\n\nSource: https://fr.wikipedia.org/wiki/Rayon_(g%C3%A9om%C3%A9trie)",
+  "astuce": "RADIUS is Latin for “ray”: like a ray of sunlight, it shoots from the center out to the edge."
+ },
+ {
+  "id": "0f5366ea-7226-48e7-b798-f7d165f8e43d",
+  "statut": "traduite",
+  "enonce": "In geometry, what do you call a straight line that touches a circle at a single point without crossing it?",
+  "reponse": "A tangent",
+  "choix": ["A tangent", "A secant", "A radius", "A diameter"],
+  "notesParChoix": null,
+  "explication": "A secant, by contrast, cuts the circle at two distinct points — the tangent is perpendicular to the radius at the exact point of contact.\n\nSource: https://fr.wikipedia.org/wiki/Tangente_(g%C3%A9om%C3%A9trie)",
+  "astuce": "Tangent, from Latin tangere, “to touch”: it only touches the circle, at a single point."
+ },
+ {
+  "id": "9b021aeb-51ec-448f-9cc4-d8fd3f040a49",
+  "statut": "traduite",
+  "enonce": "In logic and mathematics, what do you call a statement that has been proven true from axioms?",
+  "reponse": "A theorem",
+  "choix": ["A theorem", "A hypothesis", "A postulate", "A conjecture"],
+  "notesParChoix": {
+   "A hypothesis": "A condition laid down at the start of an argument, accepted without being proven.",
+   "A postulate": "A proposition one is asked to accept without proof (from Latin postulatum, “demand”), close to an axiom.",
+   "A conjecture": "A statement not yet known to be true, for lack of a proof."
+  },
+  "explication": "A conjecture, by contrast, is a claim believed to be true without a rigorous proof yet — once proven, it becomes a theorem.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me",
+  "astuce": null
+ },
+ {
+  "id": "48daf142-0784-4114-bcf4-375946c0584b",
+  "statut": "traduite",
+  "enonce": "In probability, what do you call two events where the occurrence of one has no effect whatsoever on the probability of the other?",
+  "reponse": "Independent events",
+  "choix": ["Independent events", "Mutually exclusive events", "Complementary events", "Equally likely events"],
+  "notesParChoix": {
+   "Mutually exclusive events": "They cannot happen together (heads and tails on the same toss): one rules out the other, which on the contrary makes them dependent as soon as each is possible.",
+   "Complementary events": "One is the opposite of the other (“even” and “odd” on a die): exactly one of the two happens, and their probabilities add up to 1.",
+   "Equally likely events": "They have the same probability (heads and tails with a fair coin), which says nothing about whether one affects the other."
+  },
+  "explication": "The result of a die roll and that of a coin toss, carried out separately, are a classic example of events independent of each other.\n\nSource: https://fr.wikipedia.org/wiki/Ind%C3%A9pendance_(probabilit%C3%A9s)",
+  "astuce": null
+ },
+ {
+  "id": "ee0786c1-6247-4fd6-b23d-493828eef6f5",
+  "statut": "traduite",
+  "enonce": "In statistics, what do you call the value that appears most frequently in a data set?",
+  "reponse": "The mode",
+  "choix": ["The mode", "The mean", "The median", "The standard deviation"],
+  "notesParChoix": null,
+  "explication": "The mean, the median, and the mode can give very different results on the same data set — which is why the choice of indicator can strongly steer how a statistic is interpreted.\n\nSource: https://fr.wikipedia.org/wiki/Mode_(statistiques)",
+  "astuce": "MOde = MOst: the value that turns up MOst often in the data."
+ },
+ {
+  "id": "d694eb15-0981-471b-acaf-1a5aaa2fb5c3",
+  "statut": "traduite",
+  "enonce": "In statistics, what do you call the difference between the highest and lowest values in a data set?",
+  "reponse": "The range",
+  "choix": ["The range", "The variance", "The median", "The quartile"],
+  "notesParChoix": null,
+  "explication": "It is one of the simplest measures of dispersion to calculate, though very sensitive to isolated extreme values.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89tendue_(statistiques)",
+  "astuce": "How far does the data RANGE? From minimum to maximum: that span is its RANGE."
+ },
+ {
+  "id": "0f95b213-d56a-4ffc-82a8-87f23d43f454",
+  "statut": "traduite",
+  "enonce": "In statistics, what do you call the mean of the squared deviations from the mean, a measure of the spread of a data set?",
+  "reponse": "The variance",
+  "choix": ["The variance", "The median", "The standard deviation", "The mode"],
+  "notesParChoix": null,
+  "explication": "Its square root gives the standard deviation, a measure of dispersion that is easier to interpret since it is expressed in the same unit as the original data.\n\nSource: https://fr.wikipedia.org/wiki/Variance_(math%C3%A9matiques)",
+  "astuce": null
+ },
+ {
+  "id": "e173bdf7-6049-4ca9-aaf3-fac3f82631ed",
+  "statut": "traduite",
+  "enonce": "In statistics, what do you call the middle value of an ordered data set, which separates the lower half from the upper half?",
+  "reponse": "The median",
+  "choix": ["The median", "The mean", "The mode", "The standard deviation"],
+  "notesParChoix": null,
+  "explication": "Unlike the mean, it is not influenced by isolated extreme values, which often makes it more representative for data such as salaries.\n\nSource: https://fr.wikipedia.org/wiki/M%C3%A9diane_(statistiques)",
+  "astuce": "Like a triangle's median through the midpoint of a side, the MEDIAN cuts the data in half."
+ },
+ {
+  "id": "7b3e65ea-650a-40be-b0e1-b6318bc0cf77",
+  "statut": "traduite",
+  "enonce": "In the Monty Hall problem — three doors, one car, two goats, and a host who knows where the car is and opens a losing door after the first pick — what is the probability of winning the car by switching doors?",
+  "reponse": "2/3, versus 1/3 by sticking with the first pick",
+  "choix": ["2/3, versus 1/3 by sticking with the first pick", "1/2, the same probability either way", "1/3, versus 2/3 by sticking with the first pick", "3/4, versus 1/4 by sticking with the first pick"],
+  "notesParChoix": {
+   "1/2, the same probability either way": "The most common intuitive mistake; the two remaining doors do not have the same probability.",
+   "1/3, versus 2/3 by sticking with the first pick": "Exactly reverses the right result: it's by switching, not sticking, that the probability is 2/3.",
+   "3/4, versus 1/4 by sticking with the first pick": "Matches no correct calculation of this three-door problem."
+  },
+  "explication": "This counterintuitive result comes from the fact that the initial pick had only a 1/3 chance of being the right door; by opening a losing door, the host concentrates the remaining 2/3 probability on the single door that was neither picked nor opened.\n\nSource: https://fr.wikipedia.org/wiki/Problème_de_Monty_Hall",
+  "astuce": "100 doors, 98 opened: switching is a no-brainer. With 3 doors, switching still wins 2 times in 3."
+ },
+ {
+  "id": "ffe46a7a-40aa-4b0d-affa-09a2dd60d9a6",
+  "statut": "traduite",
+  "enonce": "In a plane, what do you call two lines that never meet, even when extended to infinity?",
+  "reponse": "Parallel lines",
+  "choix": ["Parallel lines", "Perpendicular lines", "Intersecting lines", "Coincident lines"],
+  "notesParChoix": {
+   "Perpendicular lines": "They cross, and at a right angle.",
+   "Intersecting lines": "They have one point in common, and only one.",
+   "Coincident lines": "They have all their points in common. In the broad sense, they are in fact counted among parallel lines: those that never meet are called “strictly parallel.”"
+  },
+  "explication": "This concept, familiar from elementary school, nevertheless kept mathematicians busy for more than two thousand years: the parallel postulate, long thought to be provable, was only cleared up in the 19th century, with consistent geometries that do without it.\n\nSource: https://fr.wikipedia.org/wiki/Axiome_des_parall%C3%A8les",
+  "astuce": "In paraLLel, the two L's stand side by side and never touch, like two parallel lines."
+ },
+ {
+  "id": "e39e290e-bfca-4846-bb88-7f275965fa11",
+  "statut": "traduite",
+  "enonce": "Proven as early as 1624 by Claude-Gaspard Bachet de Méziriac, which result in arithmetic states that for two integers a and b with GCD d, there exist integers x and y such that ax + by = d?",
+  "reponse": "Bézout's identity",
+  "choix": ["Bézout's identity", "Euclid's lemma", "Fermat's little theorem", "Wilson's theorem"],
+  "notesParChoix": {
+   "Euclid's lemma": "Also a result in arithmetic, but it says nothing about the equation ax + by = d.",
+   "Fermat's little theorem": "It says nothing about the equation ax + by = d or the GCD of two integers.",
+   "Wilson's theorem": "It, too, says nothing about the equation ax + by = d."
+  },
+  "explication": "It is also called the Bachet–Bézout theorem: Étienne Bézout generalized it in the 18th century, notably to polynomials. The result guarantees that solutions exist, but not that they are unique.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Bachet-Bézout",
+  "astuce": null
+ },
+ {
+  "id": "50ce4fb5-3228-40df-acd0-262d9fd8fba9",
+  "statut": "traduite",
+  "enonce": "Proven in 2004 using methods inspired by ergodic theory, which theorem states that the sequence of prime numbers contains arbitrarily long arithmetic progressions?",
+  "reponse": "The Green–Tao theorem",
+  "choix": ["The Green–Tao theorem", "Dirichlet's theorem on arithmetic progressions", "Szemerédi's theorem", "Bertrand's postulate"],
+  "notesParChoix": {
+   "Dirichlet's theorem on arithmetic progressions": "It guarantees infinitely many primes in any progression whose first term and common difference are coprime, not progressions made up only of primes.",
+   "Szemerédi's theorem": "Proven in 1975, it guarantees such progressions in any set of integers with positive density; the primes have none, hence Green and Tao's tour de force.",
+   "Bertrand's postulate": "This result guarantees that a prime exists between an integer n>1 and its double 2n."
+  },
+  "explication": "It is named after its authors, Ben Green and Terence Tao. For example, (5, 11, 17, 23, 29) is an arithmetic progression of five primes; the theorem guarantees that such progressions exist for every length.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Green-Tao",
+  "astuce": null
+ },
+ {
+  "id": "167214bb-94af-40e7-8f60-a2de645c3555",
+  "statut": "traduite",
+  "enonce": "Proven in the late 1830s, which theorem states that if a and n are two coprime integers, the sequence a, a+n, a+2n, ... contains infinitely many primes?",
+  "reponse": "Dirichlet's theorem",
+  "choix": ["Dirichlet's theorem", "The Green–Tao theorem", "Bertrand's postulate", "The prime number theorem"],
+  "notesParChoix": {
+   "The Green–Tao theorem": "This theorem (2004) guarantees arbitrarily long arithmetic progressions made up only of primes: a completely different statement.",
+   "Bertrand's postulate": "This result guarantees that a prime exists between an integer n>1 and its double 2n.",
+   "The prime number theorem": "This theorem describes the asymptotic density of the primes, without dealing with arithmetic progressions."
+  },
+  "explication": "Dirichlet proved it by combining Gauss's modular arithmetic with analysis, through the L-series that now bear his name; it is also called the theorem on arithmetic progressions.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_la_progression_arithmétique",
+  "astuce": "DiRICHlet: every sequence a, a+n, a+2n… is RICH in infinitely many primes."
+ },
+ {
+  "id": "5b2e8b46-d539-468e-8d2e-ade1f25d2bcb",
+  "statut": "traduite",
+  "enonce": "Proven by Preda Mihăilescu in 2002, which conjecture from 1844 states that 8 and 9 are the only consecutive perfect powers?",
+  "reponse": "Catalan's conjecture",
+  "choix": ["Catalan's conjecture", "The Mordell conjecture", "The Beal conjecture", "Fermat's Last Theorem"],
+  "notesParChoix": {
+   "The Mordell conjecture": "Proven by Faltings in 1983, it states that a curve of genus at least 2 has only finitely many rational points.",
+   "The Beal conjecture": "This conjecture, still unproven, concerns the solutions of x^m + y^n = z^k with exponents ≥ 3.",
+   "Fermat's Last Theorem": "Proven by Wiles in 1994, it concerns the absence of solutions to x^n+y^n=z^n for n greater than 2."
+  },
+  "explication": "In other words, the only solution in integers strictly greater than 1 of the equation x^a − y^b = 1 is 3² − 2³ = 1. Stated by Eugène Catalan in 1844, the conjecture was proven by Preda Mihăilescu in 2002; his proof was published in 2004.\n\nSource: https://fr.wikipedia.org/wiki/Conjecture_de_Catalan",
+  "astuce": null
+ },
+ {
+  "id": "cede8c1d-bd64-430f-a197-9429c6c89d1f",
+  "statut": "traduite",
+  "enonce": "In 1900, after the second International Congress of Mathematicians in Paris, how many unsolved problems were on the full list David Hilbert published to guide the mathematical research of the coming century?",
+  "reponse": "23",
+  "choix": ["23", "10", "42", "7"],
+  "notesParChoix": {
+   "10": "That's the number of problems Hilbert presented in person at the congress; the full list was only published afterward.",
+   "42": "A number far higher than Hilbert's actual list.",
+   "7": "That's the number of the Clay Institute's Millennium Prize Problems, formulated in 2000, a century later."
+  },
+  "explication": "This list, published after the congress, did indeed shape much of 20th-century mathematical research — not to be confused with the Clay Institute's seven Millennium Prize Problems, formulated a century later.\n\nSource: https://fr.wikipedia.org/wiki/Problèmes_de_Hilbert",
+  "astuce": null
+ },
+ {
+  "id": "563ac0d1-fb37-4615-8c03-25440ed4928d",
+  "statut": "traduite",
+  "enonce": "In what year did Alan Turing introduce, in the paper “On Computable Numbers,” the abstract theoretical model now called the “Turing machine,” giving a rigorous definition of the notion of an algorithm?",
+  "reponse": "1936",
+  "choix": ["1936", "1950", "1928", "1943"],
+  "notesParChoix": {
+   "1950": "That's the year Turing published his paper on the famous “Turing test” in artificial intelligence, a different subject.",
+   "1928": "That year, Hilbert and Ackermann posed the Entscheidungsproblem in its modern form; Turing would answer it eight years later.",
+   "1943": "In the middle of the war, Turing was then serving British codebreaking, which he had joined at Bletchley Park in 1939; his theoretical machine dates from seven years earlier."
+  },
+  "explication": "This paper, published in the Proceedings of the London Mathematical Society, answered “no” to the Entscheidungsproblem, the decision problem posed by Hilbert — the same answer Alonzo Church reached independently that same year.\n\nSource: https://fr.wikipedia.org/wiki/Machine_de_Turing",
+  "astuce": null
+ },
+ {
+  "id": "51dfb092-37cb-4dfb-8270-3e9e29a0e165",
+  "statut": "traduite",
+  "enonce": "In what year did Bernhard Riemann deliver his habilitation lecture on the foundations of geometry, a text that some sixty years later would provide the mathematical framework for Einstein's general relativity?",
+  "reponse": "1854",
+  "choix": ["1854", "1826", "1900", "1866"],
+  "notesParChoix": {
+   "1826": "The year Bernhard Riemann was born, not the year of his habilitation.",
+   "1900": "The year Hilbert presented his list of problems in Paris (23 in the published version), including the Riemann hypothesis.",
+   "1866": "That's the year Riemann died, long after his habilitation."
+  },
+  "explication": "Delivered on June 10, 1854, in Göttingen, on a topic chosen by Gauss, the lecture “On the Hypotheses Which Lie at the Bases of Geometry” founded Riemannian geometry, which describes curved spaces more general than classical Euclidean geometry; Einstein would find in it the framework for general relativity.\n\nSource: https://fr.wikipedia.org/wiki/Bernhard_Riemann",
+  "astuce": null
+ },
+ {
+  "id": "b3373efd-cd0a-4dbf-b0f4-946127b67692",
+  "statut": "traduite",
+  "enonce": "In what year did Ernst Zermelo explicitly formulate the axiom of choice, which guarantees that an element can be selected simultaneously from each set in a collection, even an infinite one, without an explicit selection rule?",
+  "reponse": "1904",
+  "choix": ["1904", "1874", "1931", "1963"],
+  "notesParChoix": {
+   "1874": "That's roughly when Cantor's set theory began, but well before the axiom was explicitly formulated.",
+   "1931": "That's the year of Gödel's incompleteness theorems, a different result.",
+   "1963": "That's the year Paul Cohen, using forcing, proved that the axiom of choice does not follow from the other axioms of ZF: a result about the axiom, not its formulation."
+  },
+  "explication": "Zermelo used it to prove his well-ordering theorem; the axiom, controversial at the time, is now the “C” in ZFC set theory, but it remains optional: it is independent of the other axioms of ZF.\n\nSource: https://fr.wikipedia.org/wiki/Axiome_du_choix",
+  "astuce": null
+ },
+ {
+  "id": "a7161432-646d-440c-b790-3243c1c2349c",
+  "statut": "traduite",
+  "enonce": "In what year did Grigori Perelman begin publishing his proof of the Poincaré conjecture, the first of the seven Millennium Prize Problems to be solved, before turning down both the Fields Medal (2006) and the $1 million Clay prize (2010)?",
+  "reponse": "2002",
+  "choix": ["2002", "1994", "2010", "1982"],
+  "notesParChoix": {
+   "1994": "That's the year Andrew Wiles completed the proof of Fermat's Last Theorem, a different result.",
+   "2010": "That's the year Perelman turned down the Clay prize, not the year of his initial proof.",
+   "1982": "That's the year Richard Hamilton introduced the Ricci flow, the tool Perelman would use twenty years later."
+  },
+  "explication": "Perelman posted his proof on arXiv starting in November 2002, building on the Ricci flow. The conjecture states that every compact, simply connected 3-dimensional manifold without boundary is topologically equivalent to a 3-dimensional sphere.\n\nSource: https://fr.wikipedia.org/wiki/Grigori_Perelman",
+  "astuce": "A sphere conjecture, a mirror year: 2002 reads the same both ways."
+ },
+ {
+  "id": "c992ccfb-915d-4d84-a1f3-6b268b7e30ad",
+  "statut": "a-adapter",
+  "raison": "Fait douteux, traduit tel quel : en 1844, Liouville prouve l'existence des nombres transcendants avec des exemples par fractions continues ; la constante de Liouville (0,110001000…) n'apparaît qu'en 1851.",
+  "enonce": "In what year did Joseph Liouville prove the existence of transcendental numbers, by explicitly constructing the first known example (now called Liouville's constant)?",
+  "reponse": "1844",
+  "choix": ["1844", "1873", "1882", "1900"],
+  "notesParChoix": {
+   "1873": "Too late: Liouville had established the existence of these numbers nearly thirty years earlier.",
+   "1882": "Too late, by nearly forty years.",
+   "1900": "A year with no particular connection to this result of Liouville's."
+  },
+  "explication": "Before Liouville, the very existence of transcendental numbers (numbers that are not solutions of any polynomial equation with rational coefficients) had never been proven.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Liouville",
+  "astuce": null
+ },
+ {
+  "id": "f0021c3d-8ef5-4bf9-8cab-5de2f057e7ce",
+  "statut": "traduite",
+  "enonce": "In what year did Leonardo Fibonacci publish the Liber Abaci, a book that played a decisive role in Western Europe's adoption of the Hindu–Arabic decimal numeral system?",
+  "reponse": "1202",
+  "choix": ["1202", "1150", "1300", "1096"],
+  "notesParChoix": {
+   "1150": "Some twenty years before Fibonacci's birth, around 1170: the book didn't exist yet.",
+   "1300": "Fibonacci was already dead by then (he died around 1240–1250).",
+   "1096": "A date well before Fibonacci's birth, around 1170."
+  },
+  "explication": "In it, Fibonacci brings together the mathematical knowledge he gained on his travels, notably in Béjaïa (in present-day Algeria), to convince European merchants and scholars of the advantages of the decimal system over Roman numerals.\n\nSource: https://fr.wikipedia.org/wiki/Liber_abaci",
+  "astuce": null
+ },
+ {
+  "id": "0441cf8b-3597-4ee2-b054-a3f2ed3b6234",
+  "statut": "traduite",
+  "enonce": "In what year did the Irishman William Rowan Hamilton carve into Broom Bridge, in Dublin, the fundamental formula of quaternions (i² = j² = k² = ijk = −1), which he had just discovered while walking along the Royal Canal?",
+  "reponse": "1843",
+  "choix": ["1843", "1854", "1830", "1866"],
+  "notesParChoix": {
+   "1854": "That's the year Boole published The Laws of Thought, not the year of the quaternions.",
+   "1830": "Thirteen years too early: the quaternions date from 1843, after years of searching in vain for a way to multiply “triplets.”",
+   "1866": "Hamilton died in 1865."
+  },
+  "explication": "On October 16, 1843, along the Royal Canal, Hamilton had a sudden flash of insight about this formula and carved it into Brougham (now Broom) Bridge. Every October 16, mathematicians retrace his walk to the bridge.\n\nSource: https://fr.wikipedia.org/wiki/William_Rowan_Hamilton",
+  "astuce": "18-4-3: in 1843, Hamilton realizes he needs 4 numbers, not 3 — the quaternions."
+ },
+ {
+  "id": "3eec9a20-5f13-4d54-a464-08ad6181d970",
+  "statut": "traduite",
+  "enonce": "In what year was the four color theorem — which states that any planar map can be colored with only four colors so that no two neighboring regions share a color — proven by Kenneth Appel and Wolfgang Haken?",
+  "reponse": "1976",
+  "choix": ["1976", "1852", "1904", "1998"],
+  "notesParChoix": {
+   "1852": "That's the year the problem was posed by Francis Guthrie, not the year it was proven.",
+   "1904": "No valid proof existed by then; several flawed proofs had already been published and refuted.",
+   "1998": "No milestone that year: the simplified proof by Robertson, Sanders, Seymour, and Thomas dates from 1996–1997, and Gonthier's formal verification from 2005."
+  },
+  "explication": "The first major theorem proven with the help of a computer: the two Americans had the machine check more than 1,400 critical configurations, at the cost of some 1,200 hours of computing. The problem had been posed as early as 1852 by Francis Guthrie.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_des_quatre_couleurs",
+  "astuce": null
+ },
+ {
+  "id": "5abe7c5d-0fb2-4ce4-a8f0-e560c9504a83",
+  "statut": "traduite",
+  "enonce": "In trigonometry, what do you call the ratio of the length of the side opposite an angle to the length of the hypotenuse, in a right triangle?",
+  "reponse": "The sine",
+  "choix": ["The sine", "The cosine", "The tangent", "The cotangent"],
+  "notesParChoix": {
+   "The cosine": "The ratio of the adjacent side to the hypotenuse, not of the opposite side.",
+   "The tangent": "The ratio of the opposite side to the adjacent side: the hypotenuse doesn't come into it.",
+   "The cotangent": "The reciprocal of the tangent: adjacent side ÷ opposite side."
+  },
+  "explication": "The cosine, for its part, is the ratio of the side adjacent to the angle to the hypotenuse — the two functions are complementary in trigonometry.\n\nSource: https://fr.wikipedia.org/wiki/Sinus_(math%C3%A9matiques)",
+  "astuce": "Think SOH-CAH-TOA: SOH is Sine = Opposite ÷ Hypotenuse."
+ },
+ {
+  "id": "e4210786-9b68-4be9-b4a3-8856c6830ef6",
+  "statut": "traduite",
+  "enonce": "Roughly how many different mathematicians did Paul Erdős, one of the most prolific researchers in history with about 1,500 published papers, have as coauthors over his career — giving rise to the playful concept of the “Erdős number”?",
+  "reponse": "About 500",
+  "choix": ["About 500", "About 50", "About 5,000", "About 20"],
+  "notesParChoix": {
+   "About 50": "Greatly underestimates the scale of Erdős's collaborations; he was famous for a nomadic life devoted to collective research.",
+   "About 5,000": "Greatly overestimates the number, even for a mathematician as collaborative as Erdős.",
+   "About 20": "Far below the reality; Erdős is famous precisely for the unusual breadth of his network of coauthors."
+  },
+  "explication": "Erdős had 511 coauthors: all of them have an “Erdős number” of 1. His nomadic life, moving from university to university, explains this extraordinary network.\n\nSource: https://fr.wikipedia.org/wiki/Paul_Erdős",
+  "astuce": "Erdős: about 1,500 papers and about 500 coauthors — one coauthor for every three papers."
+ },
+ {
+  "id": "b30b3464-00f6-466d-911b-e626de573369",
+  "statut": "traduite",
+  "enonce": "Formulated in 1611 by a German astronomer, which conjecture on packing equal spheres — stating that a maximum density of about 74% (π/(3√2)) is reached by close packing — did Thomas Hales announce he had proven in 1998 with a computer program?",
+  "reponse": "The Kepler conjecture",
+  "choix": ["The Kepler conjecture", "The Kelvin conjecture", "The four color theorem", "Catalan's conjecture"],
+  "notesParChoix": {
+   "The Kelvin conjecture": "This conjecture concerns the optimal division of space into cells of equal volume and minimal surface area.",
+   "The four color theorem": "This theorem, also proven by computer, states that four colors are enough to color any planar map.",
+   "Catalan's conjecture": "This conjecture in arithmetic, proven by Mihailescu in 2002, concerns consecutive perfect powers."
+  },
+  "explication": "His proof, long and computer-assisted, was only formally verified by the Flyspeck project years later.\n\nSource: https://fr.wikipedia.org/wiki/Conjecture_de_Kepler",
+  "astuce": null
+ },
+ {
+  "id": "dfe6e5e3-dfd0-499e-94af-c48bcfad67cd",
+  "statut": "traduite",
+  "enonce": "Formulated by André Weil in the late 1940s and dealing with counting points on algebraic varieties over finite fields, the Weil conjectures included an analogue of the Riemann hypothesis. In what year did Pierre Deligne fully prove them, earning him the Fields Medal?",
+  "reponse": "1974",
+  "choix": ["1974", "1950", "2000", "1990"],
+  "notesParChoix": {
+   "1950": "The conjectures had only just been formulated by then, not yet proven.",
+   "2000": "Long after Deligne's complete proof.",
+   "1990": "Sixteen years after Deligne's complete proof, published in 1974."
+  },
+  "explication": "The “rationality” part had already been established by Bernard Dwork in 1959–1960, but it was Deligne who proved the analogue of the Riemann hypothesis over finite fields in 1974, completing the full proof of the conjectures. He was awarded the Fields Medal in 1978.\n\nSource: https://fr.wikipedia.org/wiki/Conjectures_de_Weil",
+  "astuce": null
+ },
+ {
+  "id": "edcaa6e2-9c2e-4368-95f1-8de2073ebf50",
+  "statut": "traduite",
+  "enonce": "Published in 1922, which theorem states that every contraction mapping of a nonempty complete space into itself has a unique fixed point?",
+  "reponse": "The Banach fixed-point theorem",
+  "choix": ["The Banach fixed-point theorem", "The Brouwer fixed-point theorem", "The Picard–Lindelöf theorem", "The Baire category theorem"],
+  "notesParChoix": {
+   "The Brouwer fixed-point theorem": "Another fixed-point theorem, but not the one about contraction mappings.",
+   "The Picard–Lindelöf theorem": "It is often proven using this fixed point, but it's not the theorem that states it.",
+   "The Baire category theorem": "This theorem concerns the density of countable intersections of dense open sets in a complete metric space."
+  },
+  "explication": "Stefan Banach stated it in his thesis in Lviv, for complete normed vector spaces; the general form, for any complete metric space, came later from Renato Caccioppoli. Any associated iterated sequence converges to this fixed point.\n\nSource: https://fr.wikipedia.org/wiki/Application_contractante",
+  "astuce": null
+ },
+ {
+  "id": "c244a784-e287-4a21-a59a-54d03e4bc3ee",
+  "statut": "traduite",
+  "enonce": "What does Cayley's theorem in group theory state?",
+  "reponse": "Every group is isomorphic to a subgroup of a symmetric group",
+  "choix": ["Every group is isomorphic to a subgroup of a symmetric group", "The order of any subgroup divides the order of the group", "If a prime p divides |G|, G has an element of order p", "No general formula by radicals solves degree-5 equations"],
+  "notesParChoix": {
+   "The order of any subgroup divides the order of the group": "That's the statement of Lagrange's theorem, a different result.",
+   "If a prime p divides |G|, G has an element of order p": "That's Cauchy's theorem (for a finite group G), a different result.",
+   "No general formula by radicals solves degree-5 equations": "That's the Abel–Ruffini theorem: some degree-5 equations can be solved by radicals, but no formula works for all of them."
+  },
+  "explication": "This theorem of Arthur Cayley shows that a finite group of order n can always be represented concretely as a subgroup of the symmetric group Sn, making permutation groups a universal setting.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Cayley",
+  "astuce": null
+ },
+ {
+  "id": "3d51e1bc-e8d1-4cff-aac6-9caeb4659abe",
+  "statut": "traduite",
+  "enonce": "In combinatorics, what do the Bell numbers (1, 1, 2, 5, 15, 52...) count?",
+  "reponse": "The number of partitions of an n-element set",
+  "choix": ["The number of partitions of an n-element set", "The number of possible permutations of an n-element set", "The number of subsets of an n-element set", "The number of ways to arrange n elements in a circle"],
+  "notesParChoix": {
+   "The number of possible permutations of an n-element set": "Equals n! (n factorial), a notion different from partitions into subsets.",
+   "The number of subsets of an n-element set": "Equals 2^n, the size of the power set, a different notion.",
+   "The number of ways to arrange n elements in a circle": "Equals (n−1)!, a different notion: circular permutations."
+  },
+  "explication": "A partition splits the set into nonempty, pairwise disjoint parts. A three-element set has exactly 5 of them: that's B3, the fourth term of the sequence, which starts at B0 = 1 for the empty set. These numbers are named after the mathematician Eric Temple Bell.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_de_Bell",
+  "astuce": null
+ }
+]
