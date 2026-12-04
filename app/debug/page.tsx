@@ -2,14 +2,13 @@ import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import { AnimationsPanel } from "@/components/debug/animations-panel";
 import { AstucesDeLot } from "@/components/debug/astuces-de-lot";
 import { JournalErreurs } from "@/components/debug/journal-erreurs";
 import { ReseauPanel } from "@/components/debug/reseau-panel";
 import { ProgressionDuCorpus } from "@/components/debug/progression-du-corpus";
 import { QuestionsTable } from "@/components/debug/questions-table";
 import { RevueDesDessins } from "@/components/debug/revue-des-dessins";
-import { ScoreSimulator } from "@/components/debug/score-simulator";
+import { AutocollantAEprouver } from "@/components/debug/autocollant-a-eprouver";
 import { Signalements } from "@/components/debug/signalements";
 import { SurveillancePanel } from "@/components/debug/surveillance";
 import { chargerLaSurveillance } from "@/lib/surveillance/donnees";
@@ -22,7 +21,7 @@ import { chargerLaRelecture } from "@/lib/corpus/relecture";
 import { DESSIN_DU_CORPUS } from "@/lib/dessins/corpus";
 import { compterErreurs, listerErreurs } from "@/lib/erreurs/journal";
 import { peutDebugger } from "@/lib/debug/acces";
-import { ONGLETS, OUTILS, lienDOnglet, ongletDemande, outilDemande } from "@/lib/debug/onglets";
+import { ONGLETS, lienDOnglet, ongletDemande } from "@/lib/debug/onglets";
 import { filtreDeDouteDemande, questionsEnDoute } from "@/lib/debug/doutes";
 import { lotDemande } from "@/lib/debug/lots";
 import {
@@ -38,7 +37,7 @@ import {
 import { chargerLaProgression, resteDemande } from "@/lib/debug/progression";
 import { dernieresRetouches } from "@/lib/debug/retouche";
 import { chargerLaRevueDesDessins } from "@/lib/debug/revue-des-dessins";
-import { compterARelire, getCorpusStats, getJeuStats } from "@/lib/debug/stats";
+import { compterARelire, getCorpusStats } from "@/lib/debug/stats";
 import { playerName } from "@/lib/duel/display";
 import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
@@ -93,7 +92,6 @@ export default async function DebugPage({
 
   const params = await searchParams;
   const onglet = ongletDemande(params.onglet);
-  const outil = outilDemande(params.outil, params.onglet);
   const statut = (STATUTS.includes(params.statut as Statut) ? params.statut : "toutes") as Statut;
   const theme = params.theme || null;
   const texte = params.q?.trim() || null;
@@ -115,14 +113,11 @@ export default async function DebugPage({
    * l'on passe ses soirées et où ils ne servent à rien.
    */
   const corpusOuvert = onglet === "corpus";
-  const systeme = onglet === "systeme";
+  const surveillanceOuverte = onglet === "surveillance";
   // La progression d'abord : c'est elle qui sait ce qui reste, que la fouille liste.
   const avancee = corpusOuvert ? await chargerLaProgression() : null;
-  const [corpus, jeu, tousLesThemes, trouvees] = await Promise.all([
+  const [corpus, tousLesThemes, trouvees] = await Promise.all([
     corpusOuvert ? getCorpusStats() : null,
-    // Les chiffres des parties de tous les comptes : l'écran Statistiques ne
-    // montre que celles de qui le regarde. Ils vivent dans Système.
-    systeme ? getJeuStats() : null,
     corpusOuvert ? listQuizThemes() : [],
     corpusOuvert
       ? chercherQuestions(statut, theme, texte, page, {
@@ -142,15 +137,15 @@ export default async function DebugPage({
   // jeu, vingt identifiants au plus.
   const retouches = trouvees ? await dernieresRetouches(trouvees.questions.map((q) => q.id)) : new Map();
   const [erreurs, compteErreurs] = await Promise.all([
-    systeme ? listerErreurs(40) : [],
-    systeme ? compterErreurs() : { total: 0, derniere: null },
+    surveillanceOuverte ? listerErreurs(40) : [],
+    surveillanceOuverte ? compterErreurs() : { total: 0, derniere: null },
   ]);
 
   // Debug › Astuces : un lot, une vue, une page — et le bilan de chaque lot.
   const relecture = onglet === "astuces" ? await chargerLaRelecture(params.lot, params.vue, page) : null;
 
   // Debug › Surveillance : la santé des bases, la fréquentation, les erreurs, l'estimation des appels.
-  const surveillance = onglet === "surveillance" ? await chargerLaSurveillance() : null;
+  const surveillance = surveillanceOuverte ? await chargerLaSurveillance() : null;
   const hote = (await headers()).get("host") ?? "tricky-quiz.vercel.app";
   const urlDeSante = `${hote.startsWith("localhost") || hote.startsWith("127.") ? "http" : "https"}://${hote}/api/sante`;
 
@@ -258,84 +253,8 @@ export default async function DebugPage({
 
           {revue && <RevueDesDessins {...revue} />}
 
-          {onglet === "eprouver" && (
-            <div className="flex flex-col gap-6">
-              {/* Un outil à la fois, choisi dans l'adresse.
-                  Les quatre d'alors, montés ensemble, faisaient une page entière à
-                  hydrater — le panneau des pièces monte à lui seul le
-                  décompte, la course, le tableau et la frappe — et deux
-                  parcours sont tombés en dépassement de temps le jour où la
-                  section les a réunis. */}
-              <nav aria-label="Outils d'épreuve" className="flex flex-wrap gap-2">
-                {OUTILS.map((o) => (
-                  <Link
-                    key={o.id}
-                    href={`/debug?onglet=eprouver&outil=${o.id}`}
-                    aria-current={outil === o.id ? "page" : undefined}
-                    className="rounded-lg border-2 px-3 py-1.5 text-xs font-black"
-                    style={
-                      outil === o.id
-                        ? { background: "var(--accent)", borderColor: "var(--candy-magic)", color: "var(--foreground)" }
-                        : { background: "var(--card)", borderColor: "var(--border)", color: "var(--muted-foreground)" }
-                    }
-                  >
-                    {o.label}
-                  </Link>
-                ))}
-              </nav>
-
-              {outil === "pieces" && <AnimationsPanel />}
-              {outil === "bareme" && <ScoreSimulator />}
-            </div>
-          )}
-
-          {onglet === "signalements" && (
-            <Signalements
-              questions={signalees}
-              vue={vueSignalements}
-              aRelire={aRelire && { ...aRelire, pages: nombreDePages(aRelire.total) }}
-              compteARelire={compteARelire}
-              page={page}
-            />
-          )}
-
-          {surveillance && <SurveillancePanel donnees={surveillance} url={urlDeSante} />}
-
-          {onglet === "systeme" && (
+          {onglet === "outils" && (
             <div className="flex flex-col gap-8">
-              {/* Les erreurs d'abord : c'est la question qu'on se pose en
-                  arrivant ici, et la seule dont la réponse peut être « oui,
-                  hier soir, chez l'autre ». */}
-              <section>
-                <h2 className="mb-3 text-xl font-black">Erreurs remontées</h2>
-                <JournalErreurs erreurs={erreurs} total={compteErreurs.total} />
-              </section>
-
-              {/* Les parties de tous les comptes, venues du Corpus le 5 octobre
-                  2026 : les Statistiques ne montrent que celles de qui les
-                  regarde. */}
-              {jeu && (
-                <section>
-                  <h2 className="mb-1 text-xl font-black">Parties</h2>
-                  <p className="mb-3 text-xs text-muted-foreground">
-                    Vrais comptes seulement : ni démonstration, ni parties fabriquées ici, ni réponses des bots.
-                  </p>
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    {/* Le duel est retiré depuis le 4 octobre 2026 : ses trois
-                        chiffres ne bougent plus, ils disent ce qui a été joué. */}
-                    <Chiffre valeur={jeu.duels} quoi="duels (retirés)" />
-                    <Chiffre valeur={jeu.duelsTermines} quoi="duels terminés" />
-                    <Chiffre valeur={jeu.playoffs} quoi="Playoffs en duel" />
-                    <Chiffre valeur={jeu.multi} quoi="parties à plusieurs" />
-                    <Chiffre valeur={jeu.reponses} quoi="réponses données" />
-                    <Chiffre
-                      valeur={jeu.reponses ? `${Math.round((jeu.bonnesReponses / jeu.reponses) * 100)} %` : "—"}
-                      quoi="de réussite"
-                    />
-                  </div>
-                </section>
-              )}
-
               {/* Le brouilleur : on a écrit un sondage qui ralentit et une
                   bande qui prévient sans jamais pouvoir les regarder
                   autrement qu'en coupant vraiment le Wi-Fi. */}
@@ -356,6 +275,29 @@ export default async function DebugPage({
                 </div>
               </section>
 
+              <AutocollantAEprouver />
+            </div>
+          )}
+
+          {onglet === "signalements" && (
+            <Signalements
+              questions={signalees}
+              vue={vueSignalements}
+              aRelire={aRelire && { ...aRelire, pages: nombreDePages(aRelire.total) }}
+              compteARelire={compteARelire}
+              page={page}
+            />
+          )}
+
+          {surveillance && (
+            <div className="flex flex-col gap-8">
+              <SurveillancePanel donnees={surveillance} url={urlDeSante} aTraiter={aTraiter} />
+              {/* Le détail des erreurs, sous leurs graphiques : il vivait dans
+                  Système, fondu ici le 4 décembre 2026. */}
+              <section>
+                <h2 className="mb-3 text-xl font-black">Erreurs remontées</h2>
+                <JournalErreurs erreurs={erreurs} total={compteErreurs.total} />
+              </section>
               <p className="text-xs text-muted-foreground">
                 Version {VERSION} · compte {playerName(username!)}
               </p>

@@ -45,7 +45,7 @@ test("la connexion perdue se voit, et la reprise se fait toute seule", async ({ 
  */
 test("le brouilleur du debug suit la navigation jusqu'à la partie, et se retire", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
-  await page.goto("/debug?onglet=systeme");
+  await page.goto("/debug?onglet=outils");
   await page.getByRole("button", { name: "Coupé", exact: true }).click();
 
   // Une vraie navigation — la page de la partie se charge de zéro. La
@@ -105,11 +105,14 @@ test("une erreur remontée se retrouve dans le mode debug", async ({ page }) => 
     });
   }, marque);
 
-  await page.goto("/debug?onglet=systeme");
+  // Le journal vit sous la Surveillance depuis le 4 décembre 2026, qui
+  // s'ouvre en arrivant sur le debug.
+  await page.goto("/debug");
   await expect(page.getByRole("heading", { name: "Erreurs remontées" })).toBeVisible();
   await expect(page.getByText(marque)).toBeVisible({ timeout: 20_000 });
 
-  // Et le brouilleur de réseau est à portée, sur le même écran.
+  // Et le brouilleur de réseau est à portée, dans les Outils.
+  await page.goto("/debug?onglet=outils");
   await expect(page.getByRole("heading", { name: "Réseau" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Coupé" })).toBeVisible();
 });

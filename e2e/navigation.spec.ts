@@ -106,8 +106,8 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
   await page.locator('a[href="/debug"]').click();
   await expect(page.getByRole("heading", { level: 1, name: "Debug" })).toBeVisible();
-  // L'onglet d'accueil est Éprouver depuis que le Banc d'essai est retiré
-  // (27 novembre 2026).
+  // L'onglet d'accueil est la Surveillance depuis le 4 décembre 2026.
+  await expect(page.locator("[data-surveillance]")).toBeVisible();
 
   const sections = page.getByRole("navigation", { name: "Sections du debug" });
 
@@ -134,15 +134,12 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await page.getByRole("link", { name: "Vérifiées sans astuce" }).click();
   await expect(page).toHaveURL(/statut=sans-astuce/);
 
-  // Le contrôle élément par élément vit dans « Éprouver », avec le barème.
-  await sections.getByRole("link", { name: "Éprouver" }).click();
-  // Un outil à la fois : la section s'ouvre sur les pièces du reveal.
-  await page.getByRole("link", { name: "Les pièces du reveal" }).click();
-  await expect(page.getByRole("button", { name: "la-chatte" })).toBeVisible();
-  await page.getByRole("button", { name: "double-faute" }).click();
-  await expect(page.getByText(/sticker « /)).toBeVisible();
-  // Et les pièces du reveal se rejouent chacune de son côté.
-  await expect(page.getByRole("heading", { name: "La course des temps" })).toBeVisible();
+  // Les Outils : le brouilleur de réseau, la manette, un autocollant à
+  // décoller. « Éprouver » est parti le 4 décembre 2026.
+  await sections.getByRole("link", { name: "Outils" }).click();
+  await expect(page).toHaveURL(/onglet=outils/);
+  await expect(page.getByRole("heading", { name: "Réseau" })).toBeVisible();
+  await expect(page.locator('[data-bloc="stickers"]')).toBeVisible();
 
   // Une question se joue depuis sa fiche : le seul chemin pour la voir rendue
   // en jeu sans attendre qu'elle tombe au tirage.
@@ -155,10 +152,6 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await expect(page).toHaveURL(/\/solo\/[0-9a-f-]{36}$/, { timeout: 60_000 });
   await expect(page.locator('[data-testid="proposition"]:enabled').first()).toBeVisible({ timeout: 40_000 });
 
-  // Le barème est un outil de la même section : il calcule avec la vraie
-  // fonction du jeu, et une réponse instantanée en série vaut plus que zéro.
-  await aller(page, "/debug?onglet=eprouver&outil=bareme");
-  await expect(page.getByText("points pour cette réponse")).toBeVisible();
 });
 
 /**
