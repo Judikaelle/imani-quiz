@@ -1,0 +1,905 @@
+[
+  {
+    "id": "e6456da2-c461-4ed9-9f0a-7a6968aede67",
+    "statut": "traduite",
+    "enonce": "Since 1982, IUPAC has defined standard conditions for gases as 0 °C and 100 kPa, instead of 1 atm: what, then, is the molar volume of an ideal gas?",
+    "reponse": "22.7 L/mol",
+    "choix": [
+      "22.7 L/mol",
+      "22.4 L/mol",
+      "24.5 L/mol",
+      "20.0 L/mol"
+    ],
+    "notesParChoix": {
+      "22.4 L/mol": "This value matches the old definition of STP, which used a reference pressure of 1 atm (101,325 Pa), abandoned by IUPAC in 1982.",
+      "24.5 L/mol": "This is the molar volume at 25 °C and 1 atm (101.3 kPa), a room-temperature convention, not standard conditions at 0 °C.",
+      "20.0 L/mol": "This value matches no standard convention for the molar volume of an ideal gas."
+    },
+    "explication": "Calculating V = RT/P at 273.15 K and 100 kPa gives 22.71 L/mol, a value NIST publishes among the CODATA constants. Yet “STP” with no further detail is still often taken to mean 0 °C at 1 atm, hence the 22.4 L/mol found in textbooks.\n\nSource: https://fr.wikipedia.org/wiki/Conditions_normales_de_température_et_de_pression",
+    "astuce": "A little less pressure, a little more volume: at 100 kPa, 22.4 L/mol becomes 22.7."
+  },
+  {
+    "id": "c8db0127-022a-4cae-a737-b919be0b63dd",
+    "statut": "traduite",
+    "enonce": "Now that it is fixed by convention, what is the exact value of the Avogadro number?",
+    "reponse": "6.02214076 × 10²³",
+    "choix": [
+      "6.02214076 × 10²³",
+      "6.02214076 × 10²²",
+      "6.02214076 × 10²⁴",
+      "1.380649 × 10²³"
+    ],
+    "notesParChoix": {
+      "6.02214076 × 10²²": "The right digits, but one power of ten too small: it takes 10²³.",
+      "6.02214076 × 10²⁴": "The right digits, but one power of ten too large: it takes 10²³.",
+      "1.380649 × 10²³": "These are the digits of the Boltzmann constant, fixed at 1.380649 × 10⁻²³ J/K."
+    },
+    "explication": "It used to be defined as the number of atoms in 12 grams of carbon-12, and was therefore measured; it is now fixed exactly, in mol⁻¹, and it is what defines the mole.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_d%27Avogadro",
+    "astuce": "Mole Day: October 23 (10/23), from 6:02 a.m. to 6:02 p.m., for 6.02 × 10²³."
+  },
+  {
+    "id": "0d9f35d7-03a3-4720-97a2-4f543b6d2510",
+    "statut": "traduite",
+    "enonce": "Emil Fischer won the 1902 Nobel Prize in Chemistry for his work on synthesizing which families of molecules?",
+    "reponse": "Sugars and purines",
+    "choix": [
+      "Sugars and purines",
+      "Fatty acids and steroids",
+      "Alkaloids and terpenes",
+      "Polymers and resins"
+    ],
+    "notesParChoix": {
+      "Fatty acids and steroids": "That is not the subject Fischer's 1902 Nobel rewarded.",
+      "Alkaloids and terpenes": "That is not the field that earned Fischer his Nobel.",
+      "Polymers and resins": "Polymer chemistry developed mainly in the 20th century, after Fischer."
+    },
+    "explication": "Fischer won the 1902 Nobel Prize in Chemistry for his work on the synthesis of carbohydrates (sugars) and purines (adenine, xanthine, caffeine, uric acid).\n\nSource: https://fr.wikipedia.org/wiki/Emil_Fischer",
+    "astuce": "Fischer means sugar and coffee: sugars, and the purines of caffeine."
+  },
+  {
+    "id": "2395f88c-ea4d-4c69-977b-11cd92cc3548",
+    "statut": "traduite",
+    "enonce": "In 1848, which scientist separated by hand two crystal forms of tartrate, mirror images of each other, laying the foundations of molecular chirality?",
+    "reponse": "Louis Pasteur",
+    "choix": [
+      "Louis Pasteur",
+      "Justus von Liebig",
+      "August Kekulé",
+      "Jacobus van 't Hoff"
+    ],
+    "notesParChoix": {
+      "Justus von Liebig": "Liebig is known for his work in agricultural chemistry, not molecular chirality.",
+      "August Kekulé": "Kekulé proposed the ring structure of benzene in 1865, later than Pasteur's work.",
+      "Jacobus van 't Hoff": "Van 't Hoff developed three-dimensional stereochemistry in the 1870s, after Pasteur."
+    },
+    "explication": "In 1848, Pasteur separated by hand two crystal forms of tartrate, one levorotatory and the other dextrorotatory, and deduced that the asymmetry of the crystal reflected an internal asymmetry of the molecule — thereby founding stereochemistry. The word “chirality” comes from the Greek kheir, “hand”: like our two hands, the two forms are mirror images of each other.\n\nSource: https://fr.wikipedia.org/wiki/Louis_Pasteur",
+    "astuce": "TARTRATE, like the TARTAR in wine vats — and wine was PASTEUR's business, father of pasteurization."
+  },
+  {
+    "id": "21787ce4-81c4-4532-a930-bf7a1b857e4d",
+    "statut": "traduite",
+    "enonce": "In what year did Humphry Davy isolate sodium and potassium by electrolysis?",
+    "reponse": "1807",
+    "choix": [
+      "1807",
+      "1774",
+      "1898",
+      "1932"
+    ],
+    "notesParChoix": {
+      "1774": "The year Priestley discovered oxygen.",
+      "1898": "The year the Curies discovered radium and polonium.",
+      "1932": "The year Chadwick discovered the neutron."
+    },
+    "explication": "Humphry Davy isolated potassium, from potash, and sodium, from soda, by electrolysis in 1807, then, in 1808, barium, strontium, calcium and magnesium.\n\nSource: https://fr.wikipedia.org/wiki/Humphry_Davy",
+    "astuce": "Volta's battery dates from 1800: by 1807, Davy was using it to isolate sodium and potassium."
+  },
+  {
+    "id": "6969f790-b0dd-4126-b289-995262d5a810",
+    "statut": "traduite",
+    "enonce": "In what year did Joseph Priestley isolate oxygen by heating mercury oxide with concentrated sunlight?",
+    "reponse": "1774",
+    "choix": [
+      "1774",
+      "1786",
+      "1798",
+      "1804"
+    ],
+    "notesParChoix": {
+      "1786": "The year publication of his “Experiments and Observations on Different Kinds of Air” (1774–1786) was completed.",
+      "1798": "Priestley was then living in Pennsylvania, where he had emigrated in 1794.",
+      "1804": "The year Priestley died, in Pennsylvania."
+    },
+    "explication": "In August 1774, Joseph Priestley isolated an unknown “air,” oxygen, which he described as better than ordinary air for breathing and combustion.\n\nSource: https://fr.wikipedia.org/wiki/Joseph_Priestley",
+    "astuce": "1774: Priestley's oxygen came two years before American independence (1776)."
+  },
+  {
+    "id": "5e262de6-ebe6-4a0b-be11-430307e15eba",
+    "statut": "traduite",
+    "enonce": "In what year did the French chemist Marguerite Perey discover francium?",
+    "reponse": "1939",
+    "choix": [
+      "1939",
+      "1898",
+      "1921",
+      "1952"
+    ],
+    "notesParChoix": {
+      "1898": "The year the Curies discovered radium and polonium.",
+      "1921": "The year Frederick Soddy won the Nobel Prize in Chemistry for his work on isotopes.",
+      "1952": "The year of einsteinium, an artificial element spotted in the debris of the first American H-bomb, whereas francium occurs in nature."
+    },
+    "explication": "In 1939, at the Radium Institute, Marguerite Perey spotted element 87 while purifying a sample of actinium. She later named it francium, after her country (a name adopted in 1949): it is the last element discovered in nature.\n\nSource: https://fr.wikipedia.org/wiki/Marguerite_Perey",
+    "astuce": "1939, on the eve of war: Marguerite Perey discovers francium."
+  },
+  {
+    "id": "9293d743-cf34-41d2-a854-f6d86cc4fa9a",
+    "statut": "traduite",
+    "enonce": "In what year was the equation linking the rate of a chemical reaction to temperature and activation energy published?",
+    "reponse": "1889",
+    "choix": [
+      "1889",
+      "1903",
+      "1896",
+      "1913"
+    ],
+    "notesParChoix": {
+      "1896": "Seven years too late: the equation was published in 1889.",
+      "1903": "Fourteen years too late.",
+      "1913": "Twenty-four years too late."
+    },
+    "explication": "In 1889, Svante Arrhenius proposed the equation that bears his name, describing how the rate of a chemical reaction increases with temperature as a function of the activation energy.\n\nSource: https://fr.wikipedia.org/wiki/Loi_d%27Arrhenius",
+    "astuce": "The Arrhenius equation is as old as the Eiffel Tower: 1889."
+  },
+  {
+    "id": "05770092-4e40-49af-8d95-a4372571be9d",
+    "statut": "traduite",
+    "enonce": "Fritz Haber won the 1918 Nobel Prize in Chemistry for synthesizing ammonia, a controversial award given his role during World War I in developing what?",
+    "reponse": "Chemical weapons",
+    "choix": [
+      "Chemical weapons",
+      "Nitrated explosives",
+      "Synthetic fuels",
+      "Armor-piercing ammunition"
+    ],
+    "notesParChoix": {
+      "Nitrated explosives": "The Haber-Bosch process indirectly enabled their production, but the controversy around Haber himself concerns poison gas.",
+      "Synthetic fuels": "That is not the historical role attributed to Haber.",
+      "Armor-piercing ammunition": "That is not the historical role attributed to Haber."
+    },
+    "explication": "In 1915, Haber oversaw the German army's first chlorine gas attack, at Ypres, which earned him the nickname “father of chemical warfare”; the 1920 Nobel ceremony at which he received his prize was held amid protests from the Allies.\n\nSource: https://fr.wikipedia.org/wiki/Fritz_Haber",
+    "astuce": "Haber, CHEMISTRY Nobel and father of CHEMICAL warfare: one science fed fields and gassed trenches."
+  },
+  {
+    "id": "a8839bbf-6b9e-4072-91b0-f6424b130559",
+    "statut": "traduite",
+    "enonce": "Isolated in 2004 by Andre Geim and Konstantin Novoselov, graphene — a sheet of carbon one atom thick — earned them a Nobel Prize in 2010. In which scientific field was the prize awarded?",
+    "reponse": "Physics",
+    "choix": [
+      "Physics",
+      "Chemistry",
+      "Physiology or Medicine",
+      "Economic Sciences"
+    ],
+    "notesParChoix": {
+      "Chemistry": "Unlike fullerene (Nobel Prize in Chemistry 1996), graphene was honored with a Nobel in physics, not chemistry.",
+      "Physiology or Medicine": "Graphene has never received a Nobel in medicine; its discovery was rewarded with the 2010 Nobel Prize in Physics.",
+      "Economic Sciences": "The “Nobel in economics,” the Sveriges Riksbank prize, rewards economists: nothing to do with a material."
+    },
+    "explication": "Andre Geim's group obtained it at the University of Manchester's physics department, peeling ever-thinner layers off graphite with adhesive tape: the prize honors those experiments, not a discovery in chemistry.\n\nSource: https://fr.wikipedia.org/wiki/Graphène",
+    "astuce": "Geim levitated a frog: Ig Nobel in PHYSICS in 2000, then the real Nobel, ten years later."
+  },
+  {
+    "id": "4bbabae2-0a84-4fde-96bc-2b115f63967e",
+    "statut": "traduite",
+    "enonce": "Besides iron, which two other common chemical elements are ferromagnetic at room temperature?",
+    "reponse": "Cobalt and nickel",
+    "choix": [
+      "Cobalt and nickel",
+      "Copper and zinc",
+      "Aluminum and titanium",
+      "Lead and tin"
+    ],
+    "notesParChoix": {
+      "Copper and zinc": "Both diamagnetic: a magnet repels them very weakly instead of attracting them.",
+      "Aluminum and titanium": "These metals are paramagnetic, not ferromagnetic.",
+      "Lead and tin": "Lead is diamagnetic, white tin weakly paramagnetic: neither is ferromagnetic."
+    },
+    "explication": "Iron, cobalt and nickel, along with most of their alloys, are ferromagnetic at room temperature; gadolinium, a rare earth, is ferromagnetic only below about 20 °C.\n\nSource: https://fr.wikipedia.org/wiki/Ferromagn%C3%A9tisme",
+    "astuce": "Iron, cobalt, nickel: neighbors 26, 27, 28 in the periodic table, the trio that sticks to magnets."
+  },
+  {
+    "id": "26ea5ee4-6ee9-46ea-91d3-7ea57ec9fefe",
+    "statut": "traduite",
+    "enonce": "Paul Sabatier shared the 1912 Nobel Prize in Chemistry with Victor Grignard for his method of hydrogenating organic compounds in the presence of what?",
+    "reponse": "Finely divided metals",
+    "choix": [
+      "Finely divided metals",
+      "Concentrated strong acids",
+      "Ultraviolet rays",
+      "Molten salts"
+    ],
+    "notesParChoix": {
+      "Concentrated strong acids": "Strong acids catalyze other reactions, such as esterification; Sabatier's hydrogenation takes place in contact with a metal, mainly nickel.",
+      "Ultraviolet rays": "UV light triggers photochemical reactions; in Sabatier's method, a finely divided metal helps hydrogen attach to organic molecules.",
+      "Molten salts": "Molten salts serve as the bath for industrial electrolysis (sodium, aluminum); Sabatier's method relies on a metal catalyst, nickel above all."
+    },
+    "explication": "Sabatier developed a method for the catalytic hydrogenation of organic compounds in the presence of finely divided metals, notably nickel, which earned him the 1912 Nobel Prize in Chemistry.\n\nSource: https://fr.wikipedia.org/wiki/Paul_Sabatier_(chimiste)",
+    "astuce": "Think margarine: oils are hardened with hydrogen over fine nickel powder, Sabatier-style."
+  },
+  {
+    "id": "ea9e2d5f-533e-4473-86af-41aa1bd1bbeb",
+    "statut": "traduite",
+    "enonce": "Which organic acid is the main compound behind the sharp taste of vinegar?",
+    "reponse": "Acetic acid",
+    "choix": [
+      "Acetic acid",
+      "Citric acid",
+      "Lactic acid",
+      "Tartaric acid"
+    ],
+    "notesParChoix": null,
+    "explication": "Ordinary vinegar usually contains between 4 and 8%; pure acetic acid freezes at around 16 to 17 °C into ice-like crystals, hence its name, “glacial” acetic acid.\n\nSource: https://fr.wikipedia.org/wiki/Acide_ac%C3%A9tique",
+    "astuce": "ACETic comes from ACETUM, Latin for vinegar."
+  },
+  {
+    "id": "6457d755-5782-45be-958f-c674d5d44edb",
+    "statut": "traduite",
+    "enonce": "Which acid was once called “spirit of salt”?",
+    "reponse": "Hydrochloric acid",
+    "choix": [
+      "Hydrochloric acid",
+      "Sulfuric acid",
+      "Nitric acid",
+      "Acetic acid"
+    ],
+    "notesParChoix": {
+      "Sulfuric acid": "Its old name is “oil of vitriol.”",
+      "Nitric acid": "Alchemists called it “spirit of niter,” and engravers “aqua fortis.”",
+      "Acetic acid": "This is the acid in vinegar: its name comes from the Latin acetum, “vinegar.”"
+    },
+    "explication": "Naturally present in human gastric juice, this strong acid is also produced industrially for pickling metals and for chemical synthesis.\n\nSource: https://fr.wikipedia.org/wiki/Acide_chlorhydrique",
+    "astuce": "Spirit of SALT: it was made from salt, sodium CHLORide, hence hydroCHLORic acid."
+  },
+  {
+    "id": "0287d7b9-cd73-4140-ad0f-a3e578057ad7",
+    "statut": "traduite",
+    "enonce": "Which biopolymer, the main component of plant cell walls, is considered the most abundant organic material on Earth?",
+    "reponse": "Cellulose",
+    "choix": [
+      "Cellulose",
+      "Starch",
+      "Chitin",
+      "Keratin"
+    ],
+    "notesParChoix": {
+      "Starch": "Also a plant polysaccharide, but far less abundant overall than cellulose.",
+      "Chitin": "The structural polysaccharide of arthropod shells and fungal cell walls, less abundant than cellulose.",
+      "Keratin": "A structural protein (hair, nails, horns), not a polysaccharide."
+    },
+    "explication": "Cellulose and hemicellulose make up the most abundant organic material on Earth, accounting on their own for most of the plant biomass produced each year.\n\nSource: https://fr.wikipedia.org/wiki/Cellulose",
+    "astuce": "CELLULOSE = CELL + -ose, the suffix for sugars: it builds the walls of plant cells."
+  },
+  {
+    "id": "53c485ce-9e15-41fa-b10e-c0dc0f2cfc11",
+    "statut": "traduite",
+    "enonce": "Which 19th-century German chemist, author in 1840 of a book on chemistry applied to agriculture and physiology, is considered a founder of modern agricultural chemistry and of the use of mineral fertilizers?",
+    "reponse": "Justus von Liebig",
+    "choix": [
+      "Justus von Liebig",
+      "Robert Bunsen",
+      "Friedrich Wöhler",
+      "Emil Fischer"
+    ],
+    "notesParChoix": {
+      "Robert Bunsen": "Bunsen is known for the Bunsen burner and spectroscopy, not agricultural chemistry.",
+      "Friedrich Wöhler": "Wöhler is known for synthesizing urea in 1828, marking the birth of organic chemistry.",
+      "Emil Fischer": "Fischer is known for his work on sugars and purines, not agricultural chemistry."
+    },
+    "explication": "In 1840, Liebig published “Die organische Chemie in ihrer Anwendung auf Agricultur und Physiologie,” the founding work of agricultural chemistry, which went through eight editions up to 1865.\n\nSource: https://fr.wikipedia.org/wiki/Justus_von_Liebig",
+    "astuce": "Liebig fed fields with fertilizer, and kitchens with his meat extract, which became a brand."
+  },
+  {
+    "id": "32f4bd80-53ca-47dd-8a6a-67eb1d81649a",
+    "statut": "traduite",
+    "enonce": "Which British chemist discovered argon, neon, krypton and xenon, earning the Nobel Prize in Chemistry in 1904?",
+    "reponse": "William Ramsay",
+    "choix": [
+      "William Ramsay",
+      "Humphry Davy",
+      "Frederick Soddy",
+      "John Dalton"
+    ],
+    "notesParChoix": {
+      "Humphry Davy": "Davy isolated sodium and potassium by electrolysis, not the noble gases.",
+      "Frederick Soddy": "Soddy worked with Ramsay in 1903, showing that radium produces helium; his 1921 Nobel Prize in Chemistry rewarded his work on radioactivity and isotopes.",
+      "John Dalton": "Dalton formulated modern atomic theory in the early 19th century."
+    },
+    "explication": "William Ramsay discovered argon, neon, krypton and xenon (and helped identify helium on Earth), which earned him the 1904 Nobel Prize in Chemistry.\n\nSource: https://fr.wikipedia.org/wiki/William_Ramsay",
+    "astuce": "Ramsay, like chef Gordon: William served the noble gases on the… periodic table."
+  },
+  {
+    "id": "1ee84fb7-600a-4819-833f-e6019446e827",
+    "statut": "traduite",
+    "enonce": "Which Italian chemist put forward the hypothesis that equal volumes of different gases, at the same temperature and pressure, contain the same number of molecules?",
+    "reponse": "Amedeo Avogadro",
+    "choix": [
+      "Amedeo Avogadro",
+      "Antoine Lavoisier",
+      "Joseph Gay-Lussac",
+      "John Dalton"
+    ],
+    "notesParChoix": null,
+    "explication": "This 1811 hypothesis, long ignored during his lifetime, gave its name to the Avogadro constant, the basis of the modern definition of the mole.\n\nSource: https://fr.wikipedia.org/wiki/Amedeo_Avogadro",
+    "astuce": "Equal VOlumes, same number of molecules: the hypothesis is hiding in AVOgadro's name."
+  },
+  {
+    "id": "c7627e04-9a5b-4b70-87d2-9a84f248ba8d",
+    "statut": "traduite",
+    "enonce": "What stable complex forms in red blood cells when the toxic gas from incomplete combustion binds to hemoglobin in place of oxygen?",
+    "reponse": "Carboxyhemoglobin",
+    "choix": [
+      "Carboxyhemoglobin",
+      "Carbaminohemoglobin",
+      "Methemoglobin",
+      "Oxyhemoglobin"
+    ],
+    "notesParChoix": {
+      "Carbaminohemoglobin": "Hemoglobin carrying carbon dioxide, attached to the globin rather than to the iron as oxygen is.",
+      "Methemoglobin": "Hemoglobin whose iron has switched to the ferric state, under the effect of nitrites for example: it no longer binds oxygen, without any gas having displaced it.",
+      "Oxyhemoglobin": "Oxygen-loaded hemoglobin, the very one the toxic gas pushes aside."
+    },
+    "explication": "Its level in the blood is used to confirm poisoning. Fingertip pulse oximeters can't tell it apart from oxygen-loaded hemoglobin: they then show a falsely reassuring saturation.\n\nSource: https://fr.wikipedia.org/wiki/Carboxyhémoglobine",
+    "astuce": "CARBOXYhemoglobin: a CARBon slipped in front of OXYhemoglobin, like the CO that drives out oxygen."
+  },
+  {
+    "id": "5425d944-5077-41ea-8567-970860cf0a4a",
+    "statut": "traduite",
+    "enonce": "Which organic compound, secreted by soil bacteria (actinomycetes), is responsible for the distinctive smell of earth after rain?",
+    "reponse": "Geosmin",
+    "choix": [
+      "Geosmin",
+      "Limonene",
+      "Methanal",
+      "Ethanol"
+    ],
+    "notesParChoix": {
+      "Limonene": "A terpene with an orange scent, typical of citrus fruit: nothing to do with wet earth.",
+      "Methanal": "Another name for formaldehyde, or formalin, a gas that comes mainly from incomplete combustion, not from soil bacteria.",
+      "Ethanol": "The alcohol in drinks, produced when yeasts ferment sugars, not the smell of rain."
+    },
+    "explication": "The human nose is extraordinarily sensitive to this molecule, detecting it at concentrations of a few parts per trillion. It contributes to the smell of rain on dry ground, known as “petrichor.”\n\nSource: https://fr.wikipedia.org/wiki/G%C3%A9osmine",
+    "astuce": "Geosmin, from the Greek gê (earth) and osmê (smell): the smell of earth after rain."
+  },
+  {
+    "id": "b6e3e063-fcc3-4473-9573-8b88e7a1329d",
+    "statut": "traduite",
+    "enonce": "Which concept, describing atoms of the same chemical element with different atomic masses, did Frederick Soddy introduce, earning him the 1921 Nobel Prize in Chemistry?",
+    "reponse": "The concept of isotopes",
+    "choix": [
+      "The concept of isotopes",
+      "The concept of allotropy",
+      "The concept of valence",
+      "The concept of the mole"
+    ],
+    "notesParChoix": {
+      "The concept of allotropy": "This concept refers to the different structural forms of a single element, not to variations in atomic mass.",
+      "The concept of valence": "This concept describes an atom's bonding capacity, and was formulated before Soddy.",
+      "The concept of the mole": "This is the unit of amount of substance, unrelated to Soddy's work."
+    },
+    "explication": "Soddy coined the word in 1913, at the suggestion of the physician Margaret Todd, and received the 1921 Nobel Prize in Chemistry “for his contributions to our knowledge of the chemistry of radioactive substances, and his investigations into the origin and nature of isotopes.”\n\nSource: https://fr.wikipedia.org/wiki/Frederick_Soddy",
+    "astuce": "ISOtope means “same place” in Greek: same square of the periodic table, despite different masses."
+  },
+  {
+    "id": "506ac891-9bb6-4f33-ada5-c93f0b33b96e",
+    "statut": "traduite",
+    "enonce": "What is the natural mineral name for sodium chloride?",
+    "reponse": "Halite",
+    "choix": [
+      "Halite",
+      "Calcite",
+      "Quartz",
+      "Gypsum"
+    ],
+    "notesParChoix": {
+      "Calcite": "Calcium carbonate (CaCO3), very common in carbonate rocks such as limestone.",
+      "Quartz": "Silicon dioxide (SiO2), the most common mineral in the Earth's crust, found in granite and sand.",
+      "Gypsum": "Hydrated calcium sulfate, the stone used for plaster: an evaporite like halite, often found with it, but with no sodium."
+    },
+    "explication": "Halite forms when salt water evaporates and makes up vast underground deposits, mined as rock salt since Antiquity.\n\nSource: https://fr.wikipedia.org/wiki/Halite",
+    "astuce": "HALite comes from the Greek “hals,” salt."
+  },
+  {
+    "id": "5e6090b0-534e-4789-a695-63b0d2b63130",
+    "statut": "traduite",
+    "enonce": "What is the atomic number of uranium, the heaviest natural element found in significant quantities on Earth?",
+    "reponse": "92",
+    "choix": [
+      "92",
+      "82",
+      "79",
+      "94"
+    ],
+    "notesParChoix": {
+      "79": "The atomic number of gold.",
+      "82": "The atomic number of lead.",
+      "94": "The atomic number of plutonium, a synthetic transuranic element."
+    },
+    "explication": "Uranium has atomic number 92; it was discovered in 1789 by Martin Heinrich Klaproth, who named it after the planet Uranus.\n\nSource: https://fr.wikipedia.org/wiki/Uranium",
+    "astuce": "Uranium 92, neptunium 93, plutonium 94: they follow each other like Uranus, Neptune and Pluto."
+  },
+  {
+    "id": "0b1d24be-57ff-4abc-bd51-35d38658b077",
+    "statut": "traduite",
+    "enonce": "What is the pH of a neutral solution at 25 °C?",
+    "reponse": "7",
+    "choix": [
+      "7",
+      "0",
+      "14",
+      "1"
+    ],
+    "notesParChoix": null,
+    "explication": "In practice, the pH scale runs from 0 (very acidic) to 14 (very basic); 7 corresponds to pure water, where the concentrations of H+ and OH- ions are equal.\n\nSource: https://fr.wikipedia.org/wiki/Potentiel_hydrog%C3%A8ne",
+    "astuce": "Neutral means right in the middle: pH 7, dead center on the 0–14 scale."
+  },
+  {
+    "id": "59d6cc73-5da4-4415-b37b-4ee991044336",
+    "statut": "traduite",
+    "enonce": "What is the normal pH of human blood, kept within a very narrow range by the body?",
+    "reponse": "Between 7.35 and 7.45",
+    "choix": [
+      "Between 7.35 and 7.45",
+      "Between 6.0 and 6.5",
+      "Between 5.0 and 5.5",
+      "Between 8.5 and 9.0"
+    ],
+    "notesParChoix": {
+      "Between 6.0 and 6.5": "This range is too acidic for normal blood pH.",
+      "Between 5.0 and 5.5": "This range is far too acidic for normal blood pH.",
+      "Between 8.5 and 9.0": "This range is too basic for normal blood pH."
+    },
+    "explication": "Blood is slightly basic: its pH stays between 7.35 and 7.45, around 7.40. A lower pH is acidosis, a higher one alkalosis; these imbalances signal a serious disorder, because a small deviation is enough to damage many organs.\n\nSource: https://www.msdmanuals.com/fr/accueil/troubles-hormonaux-et-métaboliques/équilibre-acidobasique/présentation-de-l-équilibre-acidobasique",
+    "astuce": "Blood sits just above neutral (7): a pH of about 7.4, between 7.35 and 7.45."
+  },
+  {
+    "id": "51598a41-c0ca-4799-b6e5-30266bad636b",
+    "statut": "traduite",
+    "enonce": "What is the melting point of mercury?",
+    "reponse": "About −39 °C",
+    "choix": [
+      "About −39 °C",
+      "About 0 °C",
+      "About −100 °C",
+      "About 30 °C"
+    ],
+    "notesParChoix": {
+      "About 0 °C": "That is the melting point of ice, not of mercury.",
+      "About −100 °C": "Far too cold: at −100 °C, mercury has long since frozen; for that kind of cold, you use an alcohol thermometer.",
+      "About 30 °C": "That is closer to the melting point of gallium (29.76 °C), a metal that melts in your hand."
+    },
+    "explication": "Mercury melts at about −38.8 °C, which explains why it is liquid under ordinary room conditions: it is the only metal that is.\n\nSource: https://fr.wikipedia.org/wiki/Mercure_(chimie)",
+    "astuce": "Mercury freezes at about −39 °C, almost −40 °C, where Celsius and Fahrenheit read the same number."
+  },
+  {
+    "id": "61bad35e-e3aa-4d80-8d10-43f5e2c45e5b",
+    "statut": "traduite",
+    "enonce": "What is the only nonmetal that is liquid at room temperature?",
+    "reponse": "Bromine",
+    "choix": [
+      "Bromine",
+      "Chlorine",
+      "Iodine",
+      "Sulfur"
+    ],
+    "notesParChoix": {
+      "Chlorine": "It is a gas at room temperature, not a liquid.",
+      "Iodine": "It is a solid at room temperature, and sublimes easily.",
+      "Sulfur": "It is a yellow solid at room temperature."
+    },
+    "explication": "Bromine (Br2) is, along with mercury, the only element that is liquid at room temperature; it is a red-brown liquid that gives off suffocating fumes.\n\nSource: https://fr.wikipedia.org/wiki/Brome",
+    "astuce": "Among the halogens, chlorine is a gas, iodine a solid: bromine, wedged between them, is a liquid."
+  },
+  {
+    "id": "bd269d55-4515-4e45-a0f2-f7f42909e5b7",
+    "statut": "traduite",
+    "enonce": "What is the chemical symbol for antimony, inherited from the Latin “stibium”?",
+    "reponse": "Sb",
+    "choix": [
+      "Sb",
+      "Sn",
+      "At",
+      "Sm"
+    ],
+    "notesParChoix": {
+      "Sn": "The symbol for tin, from the Latin stannum, not antimony.",
+      "At": "The symbol for astatine, not antimony.",
+      "Sm": "The symbol for samarium, not antimony."
+    },
+    "explication": "The symbol Sb, chosen by Berzelius, refers to the Latin stibium, itself from the Greek stímmi, which referred to antimony minerals.\n\nSource: https://fr.wikipedia.org/wiki/Antimoine",
+    "astuce": "Sb: the S and B of stibium, the black kohl that people in Antiquity used to line their eyes."
+  },
+  {
+    "id": "c1273991-65b7-441f-ab9e-b16ad70915ae",
+    "statut": "traduite",
+    "enonce": "What is the chemical symbol for silver?",
+    "reponse": "Ag",
+    "choix": [
+      "Ag",
+      "Ar",
+      "Au",
+      "Al"
+    ],
+    "notesParChoix": {
+      "Ar": "The symbol for argon, a noble gas.",
+      "Au": "The symbol for gold, from its Latin name aurum.",
+      "Al": "The symbol for aluminum."
+    },
+    "explication": "Silver, element 47, is thought to take its name from an Indo-European root, *arg-, evoking brilliant white: the very color of the metal.\n\nSource: https://fr.wikipedia.org/wiki/Argent_(m%C3%A9tal)",
+    "astuce": "Ag: the A and G of ArGentum, the Latin name for silver."
+  },
+  {
+    "id": "ea577370-eb01-4067-8718-274b7565341f",
+    "statut": "a-adapter",
+    "raison": "Le leurre « Or » est le nom français de l'or : sans effet pour un public anglais (à remplacer, par exemple par Gd) ; astuce réécrite (« aurifère » remplacé par « auréole »).",
+    "enonce": "What is the chemical symbol for gold?",
+    "reponse": "Au",
+    "choix": [
+      "Au",
+      "Ag",
+      "Or",
+      "Go"
+    ],
+    "notesParChoix": null,
+    "explication": "The symbol Au comes from the Latin aurum. Gold does not oxidize in air or in water: it is found in its native state, as nuggets or flakes, which made it one of the first metals ever worked.\n\nSource: https://fr.wikipedia.org/wiki/Or",
+    "astuce": "Au, as in AURUM — and as in the golden AUREOLE around a saint's head."
+  },
+  {
+    "id": "a17e9358-674b-45c3-b49a-8d99a496d78d",
+    "statut": "traduite",
+    "enonce": "What is the chemical symbol for copper?",
+    "reponse": "Cu",
+    "choix": [
+      "Cu",
+      "Co",
+      "Cr",
+      "Ce"
+    ],
+    "notesParChoix": {
+      "Co": "The symbol for cobalt, not copper.",
+      "Cr": "The symbol for chromium, not copper.",
+      "Ce": "The symbol for cerium, not copper."
+    },
+    "explication": "The symbol Cu comes from the Latin cuprum, from the Roman expression “aes cyprium” (metal of Cyprus), an island that was a major source of copper in Antiquity.\n\nSource: https://fr.wikipedia.org/wiki/Cuivre",
+    "astuce": "Cu, from CUprum: the metal of CYprus, the copper island of Antiquity."
+  },
+  {
+    "id": "473d9ffe-ca55-4e3a-a8ad-2243d3630199",
+    "statut": "traduite",
+    "enonce": "What is the chemical symbol for iron?",
+    "reponse": "Fe",
+    "choix": [
+      "Fe",
+      "Fr",
+      "Ir",
+      "F"
+    ],
+    "notesParChoix": {
+      "Fr": "The symbol for francium, a radioactive alkali metal discovered in 1939 by Marguerite Perey and named in honor of France.",
+      "Ir": "The symbol for iridium, a platinum-group metal: it looks like “iron,” but iron's symbol comes from the Latin ferrum.",
+      "F": "The symbol for fluorine, the first of the halogens; iron, for its part, takes the first two letters of its Latin name, ferrum."
+    },
+    "explication": "The symbol Fe comes from the Latin ferrum. Iron is the most abundant element on Earth by mass, concentrated mainly in the Earth's core.\n\nSource: https://fr.wikipedia.org/wiki/Fer",
+    "astuce": "Fe, as in FErrum in Latin, and FErrous in English."
+  },
+  {
+    "id": "789fbe66-13ba-4b4d-b864-165a6f14b25d",
+    "statut": "traduite",
+    "enonce": "What is the chemical symbol for lead, inherited from the Latin “plumbum”?",
+    "reponse": "Pb",
+    "choix": [
+      "Pb",
+      "Pl",
+      "Po",
+      "Pt"
+    ],
+    "notesParChoix": {
+      "Pl": "This is not the symbol of any element in the periodic table.",
+      "Po": "The symbol for polonium, not lead.",
+      "Pt": "The symbol for platinum, not lead."
+    },
+    "explication": "The symbol Pb comes from the Latin plumbum, the name of this metal since Antiquity; its atomic number is 82.\n\nSource: https://fr.wikipedia.org/wiki/Plomb",
+    "astuce": "Pb, from PlumBum: the same root gave us PLUMBER, from the days of lead pipes."
+  },
+  {
+    "id": "4d7ad67a-cdbb-40e3-9758-ae9ef01ef174",
+    "statut": "traduite",
+    "enonce": "What is the chemical symbol for potassium?",
+    "reponse": "K",
+    "choix": [
+      "K",
+      "P",
+      "Po",
+      "Pt"
+    ],
+    "notesParChoix": {
+      "P": "The symbol for phosphorus, from the Greek phosphoros, “light-bearer”: it glows in the dark.",
+      "Po": "The symbol for polonium, discovered in 1898 by Marie Curie and named after Poland, her native country.",
+      "Pt": "The symbol for platinum, a precious metal that the Spanish astronomer Antonio de Ulloa found in Peru in 1735."
+    },
+    "explication": "The symbol K comes from the Latin kalium, itself derived from the Arabic “al-qali” (plant ash), from which potassium was historically extracted.\n\nSource: https://fr.wikipedia.org/wiki/Potassium",
+    "astuce": "K, as in kalium, from the same family as “alkali”: both come from the Arabic al-qali."
+  },
+  {
+    "id": "36f72f22-eb94-4dd8-ad8f-5b5eeae1f118",
+    "statut": "traduite",
+    "enonce": "What is the chemical symbol for sodium?",
+    "reponse": "Na",
+    "choix": [
+      "Na",
+      "K",
+      "Sn",
+      "S"
+    ],
+    "notesParChoix": {
+      "K": "The symbol for potassium, the other alkali metal with a Latin symbol (kalium).",
+      "Sn": "The symbol for tin, from the Latin stannum.",
+      "S": "The symbol for sulfur."
+    },
+    "explication": "The symbol Na comes from the Latin natrium, from natron, which the Egyptians used for mummification. Pure sodium metal reacts violently with water: the reaction releases hydrogen gas, which can catch fire or even explode.\n\nSource: https://fr.wikipedia.org/wiki/Sodium",
+    "astuce": "Table salt, sodium chloride, is written NaCl: the Na is sodium."
+  },
+  {
+    "id": "029bf5c2-4a6e-4c8a-82ee-fda2d589b109",
+    "statut": "traduite",
+    "enonce": "Which gas was detected in the spectrum of the Sun's chromosphere in 1868, before it had even been isolated on Earth?",
+    "reponse": "Helium",
+    "choix": [
+      "Helium",
+      "Neon",
+      "Argon",
+      "Xenon"
+    ],
+    "notesParChoix": null,
+    "explication": "Its name, in fact, comes from the Greek “hélios” (sun) — it was not isolated on Earth until 1895, in a uranium ore.\n\nSource: https://fr.wikipedia.org/wiki/H%C3%A9lium",
+    "astuce": "HELIum comes from HELIos, the Sun: the gas is named after the star where it was first seen."
+  },
+  {
+    "id": "066735cc-cc85-484a-9ec8-fe5971ba3f1f",
+    "statut": "traduite",
+    "enonce": "Which gas is the most abundant in Earth's atmosphere, by volume?",
+    "reponse": "Nitrogen",
+    "choix": [
+      "Nitrogen",
+      "Oxygen",
+      "Carbon dioxide",
+      "Argon"
+    ],
+    "notesParChoix": null,
+    "explication": "Nitrogen (N2) makes up about 78% of the atmosphere, compared with about 21% for oxygen — a proportion often underestimated in the popular imagination.\n\nSource: https://fr.wikipedia.org/wiki/Diazote",
+    "astuce": "Lavoisier called it azote, “lifeless”: yet it fills nearly four-fifths of every breath."
+  },
+  {
+    "id": "1c779e5d-cbe2-4af3-bbe2-6f39a81e5bea",
+    "statut": "traduite",
+    "enonce": "Which colorless, odorless and particularly dangerous gas results from incomplete combustion and can be deadly in an enclosed space?",
+    "reponse": "Carbon monoxide",
+    "choix": [
+      "Carbon monoxide",
+      "Carbon dioxide",
+      "Methane",
+      "Ozone"
+    ],
+    "notesParChoix": null,
+    "explication": "Its danger lies in its ability to bind to the hemoglobin in the blood in place of oxygen, without the victim noticing any warning smell.\n\nSource: https://fr.wikipedia.org/wiki/Monoxyde_de_carbone",
+    "astuce": "MONOxide: a single oxygen, when combustion runs short of air — CO instead of CO2."
+  },
+  {
+    "id": "1c8a13cf-c75e-4557-ad64-3eb96040f112",
+    "statut": "traduite",
+    "enonce": "Which noble gas traditionally produces the red-orange light of illuminated signs?",
+    "reponse": "Neon",
+    "choix": [
+      "Neon",
+      "Helium",
+      "Argon",
+      "Xenon"
+    ],
+    "notesParChoix": null,
+    "explication": "Neon gives off a characteristic red-orange light when an electric current passes through the ionized gas — other noble gases produce different colors in the same kind of tube. Blue, for its part, comes from argon mixed with a little mercury.\n\nSource: https://fr.wikipedia.org/wiki/N%C3%A9on",
+    "astuce": "If we call any glowing sign a “neon sign,” it's thanks to neon, which shines red-orange inside."
+  },
+  {
+    "id": "b5547704-8413-43af-a092-08d5533fdaf6",
+    "statut": "traduite",
+    "enonce": "Which gas makes up about 78% of Earth's atmosphere?",
+    "reponse": "Nitrogen",
+    "choix": [
+      "Nitrogen",
+      "Oxygen",
+      "Carbon dioxide",
+      "Argon"
+    ],
+    "notesParChoix": null,
+    "explication": "The nitrogen in the air is dinitrogen (N2), a very unreactive gas. Next come oxygen (about 21%), argon (0.93%) and, far behind, carbon dioxide (0.04%).\n\nSource: https://fr.wikipedia.org/wiki/Atmosph%C3%A8re_terrestre",
+    "astuce": "N for Nitrogen, and for Nearly four-fifths of the air: about 78%."
+  },
+  {
+    "id": "9615a2c3-c49c-4f50-a4d9-fb9bead1aa08",
+    "statut": "traduite",
+    "enonce": "Which gas, the second-largest contributor to the extra greenhouse effect caused by human activity, is emitted notably by livestock farming and rice paddies?",
+    "reponse": "Methane",
+    "choix": [
+      "Methane",
+      "Nitrous oxide",
+      "Sulfur hexafluoride",
+      "Sulfur dioxide"
+    ],
+    "notesParChoix": {
+      "Nitrous oxide": "Its human emissions come mainly from nitrogen fertilizers; it ranks far behind methane.",
+      "Sulfur hexafluoride": "The most warming gas per unit of mass (about 23,000 times CO2 over a hundred years), but present only in tiny amounts.",
+      "Sulfur dioxide": "A pollutant from coal and fuel oil: its aerosols reflect sunlight and tend to cool the climate instead."
+    },
+    "explication": "It accounts for about one-sixth of the warming caused by human greenhouse gases, compared with two-thirds for CO2. Mass for mass, it warms far more than CO2, but it stays in the atmosphere for only about ten years.\n\nSource: https://fr.wikipedia.org/wiki/Gaz_%C3%A0_effet_de_serre",
+    "astuce": "Cows burp methane: the silver medal of the greenhouse effect, behind CO2."
+  },
+  {
+    "id": "28e11db4-1fde-4de6-9488-2dd9509a1e4a",
+    "statut": "traduite",
+    "enonce": "Which inventor discovered the process for vulcanizing rubber by serendipity in 1839?",
+    "reponse": "Charles Goodyear",
+    "choix": [
+      "Charles Goodyear",
+      "Thomas Hancock",
+      "John Dunlop",
+      "Alexander Parkes"
+    ],
+    "notesParChoix": {
+      "Thomas Hancock": "Hancock understood the mechanism better and filed the first patent, but the initial chance discovery goes to Goodyear.",
+      "John Dunlop": "Dunlop is known for the pneumatic tire (patented in 1888), not for vulcanization.",
+      "Alexander Parkes": "Parkes patented “cold” vulcanization in 1846, but he is best known for Parkesine, one of the first plastics; the 1839 discovery goes to Goodyear."
+    },
+    "explication": "The American Charles Goodyear discovered the principle of vulcanization by chance in 1839, but it was the Briton Thomas Hancock who better understood its mechanism and obtained the first patent, in 1844, a few weeks ahead of Goodyear.\n\nSource: https://fr.wikipedia.org/wiki/Vulcanisation",
+    "astuce": "Charles GOODYEAR's good year was 1839: the year of vulcanization."
+  },
+  {
+    "id": "91b830f5-31aa-41c6-a4e8-f48c300f0083",
+    "statut": "traduite",
+    "enonce": "Which metal is the best conductor of electricity and heat?",
+    "reponse": "Silver",
+    "choix": [
+      "Silver",
+      "Copper",
+      "Gold",
+      "Aluminum"
+    ],
+    "notesParChoix": {
+      "Copper": "It comes right after silver in conductivity, and is widely used for its better cost/performance ratio.",
+      "Gold": "Its conductivity is lower than that of silver and copper.",
+      "Aluminum": "Its conductivity is markedly lower than that of silver."
+    },
+    "explication": "Silver is the best metallic conductor of heat and electricity under normal conditions, ahead of copper.\n\nSource: https://fr.wikipedia.org/wiki/Argent",
+    "astuce": "Top conductor, top price: silver is too costly for our wiring, so we settle for copper."
+  },
+  {
+    "id": "03f280aa-3d3a-40e6-917a-978a590415f9",
+    "statut": "traduite",
+    "enonce": "Which metal is liquid at room temperature?",
+    "reponse": "Mercury",
+    "choix": [
+      "Mercury",
+      "Lead",
+      "Tin",
+      "Zinc"
+    ],
+    "notesParChoix": null,
+    "explication": "Mercury stays liquid down to -39 °C thanks to particularly weak metallic bonds between its atoms. Its toxicity has led to it being gradually banned from thermometers.\n\nSource: https://fr.wikipedia.org/wiki/Mercure_(chimie)",
+    "astuce": "Hg, from hydrargyrus, Greek for “liquid silver”: the metal that flows at room temperature."
+  },
+  {
+    "id": "752985a0-32c8-4ad8-80c6-132d7b7add25",
+    "statut": "traduite",
+    "enonce": "Which metal has the highest melting point, at 3,422 °C?",
+    "reponse": "Tungsten",
+    "choix": [
+      "Tungsten",
+      "Platinum",
+      "Titanium",
+      "Chromium"
+    ],
+    "notesParChoix": {
+      "Platinum": "Its melting point (about 1,768 °C) is far lower than tungsten's.",
+      "Titanium": "Its melting point (about 1,668 °C) is far lower than tungsten's.",
+      "Chromium": "Its melting point (about 1,907 °C) is far lower than tungsten's."
+    },
+    "explication": "Its name comes from the Swedish tung sten, “heavy stone”: it is a steel-gray metal, very hard and heavy.\n\nSource: https://fr.wikipedia.org/wiki/Tungst%C3%A8ne",
+    "astuce": "Incandescent bulb filaments are made of tungsten: heated white-hot, it glows without melting."
+  },
+  {
+    "id": "6ddb8686-729e-409d-8476-930fcdd1d336",
+    "statut": "traduite",
+    "enonce": "Which very light, corrosion-resistant metal is used in aerospace and to make food-wrapping foil?",
+    "reponse": "Aluminum",
+    "choix": [
+      "Aluminum",
+      "Titanium",
+      "Magnesium",
+      "Zinc"
+    ],
+    "notesParChoix": {
+      "Titanium": "Also corrosion-resistant and a mainstay of aerospace, but denser than aluminum, and it isn't made into food wrapping.",
+      "Magnesium": "Even lighter and used in aerospace (aircraft wheels, engine casings), but it isn't used to wrap food.",
+      "Zinc": "Dense (about 7.1), it is mainly used to protect iron from corrosion, through galvanizing."
+    },
+    "explication": "Aluminum is about three times lighter than steel, and a thin oxide layer, which forms on its own in air, protects it from corrosion.\n\nSource: https://fr.wikipedia.org/wiki/Aluminium",
+    "astuce": "Wrap your leftovers in ALUMINUM foil: the same light metal that flies in airplanes."
+  },
+  {
+    "id": "098df602-6f38-4481-b96e-96c36f5e09d0",
+    "statut": "traduite",
+    "enonce": "Which process, at work in the core of the Sun, releases energy by joining light atomic nuclei into a heavier one?",
+    "reponse": "Nuclear fusion",
+    "choix": [
+      "Nuclear fusion",
+      "Nuclear fission",
+      "Radioactivity",
+      "Ionization"
+    ],
+    "notesParChoix": null,
+    "explication": "In the Sun's core, hydrogen nuclei fuse into helium at temperatures of several million degrees, releasing the energy that, all the way to Earth, lights and warms us.\n\nSource: https://fr.wikipedia.org/wiki/Fusion_nucl%C3%A9aire",
+    "astuce": "FISSion splits (Latin fissus, “split”); the Sun welds its nuclei together: that's FUSion."
+  },
+  {
+    "id": "7f11e0f7-7918-4235-bd45-e5863dd04669",
+    "statut": "traduite",
+    "enonce": "Which British scientist described, in 1794, the color vision deficiency he himself had?",
+    "reponse": "John Dalton",
+    "choix": [
+      "John Dalton",
+      "Robert Boyle",
+      "Joseph Priestley",
+      "Humphry Davy"
+    ],
+    "notesParChoix": {
+      "Robert Boyle": "Anglo-Irish physicist and chemist who died in 1691, more than a century before the 1794 study.",
+      "Joseph Priestley": "English chemist who produced oxygen in 1774; it was to Priestley that Joseph Huddart wrote in 1777 about a shoemaker and his brothers who could not tell certain colors apart.",
+      "Humphry Davy": "Born in December 1778, Davy was only fifteen at the time of the 1794 study; he isolated sodium and potassium by electrolysis in 1807."
+    },
+    "explication": "Dalton presented his study on October 31, 1794, to the Manchester Literary and Philosophical Society; he had noticed the same deficiency in his brother and assumed it was hereditary. In 1995, DNA analysis of his eyes confirmed deuteranopia.\n\nSource: https://fr.wikipedia.org/wiki/John_Dalton",
+    "astuce": "Color blindness is still called DALTONISM, after John DALTON."
+  },
+  {
+    "id": "40d109a7-9c02-4852-80b2-4cb98a014819",
+    "statut": "traduite",
+    "enonce": "Which type of chemical compound, now banned under the Montreal Protocol (1987), was mainly responsible for the ozone “hole” that opens over Antarctica every southern spring?",
+    "reponse": "Chlorofluorocarbons (CFCs)",
+    "choix": [
+      "Chlorofluorocarbons (CFCs)",
+      "Aromatic hydrocarbons",
+      "Sulfur compounds",
+      "Heavy metals"
+    ],
+    "notesParChoix": {
+      "Aromatic hydrocarbons": "These are not the compounds targeted by the Montreal Protocol.",
+      "Sulfur compounds": "They are responsible for acid rain rather than for ozone depletion.",
+      "Heavy metals": "They pose other environmental problems, but they do not destroy the ozone layer."
+    },
+    "explication": "The Montreal Protocol, signed on September 16, 1987, aims to phase out chlorofluorocarbons and the other substances responsible for depleting the ozone layer.\n\nSource: https://fr.wikipedia.org/wiki/Protocole_de_Montr%C3%A9al",
+    "astuce": "CHLOROfluorocarbons carry CHLORINE in their name: released high up, it destroys the ozone."
+  },
+  {
+    "id": "b9cc7028-4bef-419e-b4cc-03a528490554",
+    "statut": "traduite",
+    "enonce": "Which chemical element has the symbol “W,” from its German name “Wolfram”?",
+    "reponse": "Tungsten",
+    "choix": [
+      "Tungsten",
+      "Tantalum",
+      "Vanadium",
+      "Zirconium"
+    ],
+    "notesParChoix": null,
+    "explication": "Its name, tungsten, comes from the Swedish “tung sten,” “heavy stone.” The Elhuyar brothers isolated it in 1783, in Spain, from wolframite.\n\nSource: https://fr.wikipedia.org/wiki/Tungst%C3%A8ne",
+    "astuce": "W, like the zigzag of a light bulb filament: a filament made of TUNGSTEN."
+  }
+]

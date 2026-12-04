@@ -1,0 +1,893 @@
+[
+  {
+    "id": "0af2c097-5e33-4f88-9bb3-f279493d8c56",
+    "statut": "traduite",
+    "enonce": "Which chemical element alone accounts for about 74% of the mass of ordinary (baryonic) matter in the universe?",
+    "reponse": "Hydrogen",
+    "choix": [
+      "Hydrogen",
+      "Helium",
+      "Oxygen",
+      "Carbon"
+    ],
+    "notesParChoix": {
+      "Helium": "It comes second, with about 24% of the mass of ordinary matter.",
+      "Oxygen": "It is very abundant in Earth's crust, but makes up a tiny share of the mass of the universe.",
+      "Carbon": "It is essential to life, but makes up a tiny share of the mass of the universe."
+    },
+    "explication": "Hydrogen and helium account for about 74% and 24%, respectively, of all the baryonic matter in the universe, leaving about 2% for all the other elements.\n\nSource: https://fr.wikipedia.org/wiki/Abondance_des_%C3%A9l%C3%A9ments_chimiques",
+    "astuce": "Hydrogen is No. 1 on the periodic table and No. 1 by mass: about three quarters of ordinary matter."
+  },
+  {
+    "id": "154a9429-f255-4622-85c9-290bbd6bcf53",
+    "statut": "traduite",
+    "enonce": "Which chemical element, discovered in 1886 by Clemens Winkler, matches the one Mendeleev had predicted as early as 1871 under the name “eka-silicon”?",
+    "reponse": "Germanium",
+    "choix": [
+      "Germanium",
+      "Gallium",
+      "Silicon",
+      "Scandium"
+    ],
+    "notesParChoix": {
+      "Gallium": "It matches the “eka-aluminium” Mendeleev predicted, not “eka-silicon.”",
+      "Silicon": "It is the reference element of the prediction, not the predicted element itself.",
+      "Scandium": "It matches the “eka-boron” Mendeleev predicted."
+    },
+    "explication": "In 1886, Winkler isolated germanium from the mineral argyrodite, confirming the properties Mendeleev had foreseen fifteen years earlier for his “eka-silicon.”\n\nSource: https://fr.wikipedia.org/wiki/Germanium",
+    "astuce": "Winkler, a German, named it after Germania, Latin for Germany: GERMANIUM."
+  },
+  {
+    "id": "05107207-1ebc-4717-8d83-68499ab1115d",
+    "statut": "traduite",
+    "enonce": "Which chemical element, discovered in 1937 by Carlo Perrier and Emilio Segrè, was the first to be produced artificially, before it was even detected in trace amounts in nature?",
+    "reponse": "Technetium",
+    "choix": [
+      "Technetium",
+      "Francium",
+      "Astatine",
+      "Promethium"
+    ],
+    "notesParChoix": {
+      "Francium": "It was discovered in 1939 by Marguerite Perey, in its natural state, not first produced artificially.",
+      "Astatine": "It was first produced in 1940, after technetium.",
+      "Promethium": "It was first isolated in 1945, after technetium."
+    },
+    "explication": "Technetium, whose name comes from the Greek for “artificial,” was isolated in 1937 by Perrier and Segrè from molybdenum irradiated in the Berkeley cyclotron.\n\nSource: https://fr.wikipedia.org/wiki/Technetium",
+    "astuce": "TECHNetium shares its Greek root with TECHNology: the first element made by human hands."
+  },
+  {
+    "id": "bd452388-196f-4350-b25f-cfd4f3b73ca6",
+    "statut": "traduite",
+    "enonce": "Which chemical element, the second most abundant in the universe, accounts for about 24% of the mass of ordinary matter?",
+    "reponse": "Helium",
+    "choix": [
+      "Helium",
+      "Oxygen",
+      "Carbon",
+      "Neon"
+    ],
+    "notesParChoix": {
+      "Oxygen": "It is far rarer than helium on the scale of the universe.",
+      "Carbon": "It is far rarer than helium on the scale of the universe.",
+      "Neon": "It is far rarer than helium on the scale of the universe."
+    },
+    "explication": "Produced mostly in the first minutes of the universe, during primordial nucleosynthesis, helium accounts for about 24% of the mass of baryonic matter, far ahead of the heavier elements.\n\nSource: https://fr.wikipedia.org/wiki/Abondance_des_%C3%A9l%C3%A9ments_chimiques",
+    "astuce": "HELIUM is named after hēlios, the Sun: rare on Earth, it abounds in the universe."
+  },
+  {
+    "id": "f8642958-76bc-443b-b759-1fb87b32a4d1",
+    "statut": "traduite",
+    "enonce": "Which chemical element, used in semiconductors, is the second most abundant in Earth's crust by mass, after oxygen?",
+    "reponse": "Silicon",
+    "choix": [
+      "Silicon",
+      "Iron",
+      "Aluminum",
+      "Carbon"
+    ],
+    "notesParChoix": null,
+    "explication": "Its industrial mastery gave its name to Silicon Valley, the cradle of the semiconductor and microprocessor industry.\n\nSource: https://fr.wikipedia.org/wiki/Silicium",
+    "astuce": "SILICON comes from the Latin SILEX, “pebble”: the pebble element abounds in Earth's crust."
+  },
+  {
+    "id": "ff0ee031-1def-4df8-9d01-ec001acd9a8c",
+    "statut": "traduite",
+    "enonce": "Which state of matter, predicted in the 1920s, was first achieved in 1995 in a gas of rubidium atoms cooled to near absolute zero?",
+    "reponse": "A Bose-Einstein condensate",
+    "choix": [
+      "A Bose-Einstein condensate",
+      "A plasma",
+      "A liquid crystal",
+      "A supercritical fluid"
+    ],
+    "notesParChoix": {
+      "A plasma": "It usually forms at high temperature, and was studied long before 1995.",
+      "A liquid crystal": "Studied as early as 1888, it can be observed without any extreme cold.",
+      "A supercritical fluid": "Discovered in 1822, it is obtained by heating and compressing a fluid, not by cooling it."
+    },
+    "explication": "Near absolute zero, the atoms gather in a single quantum state, the lowest-energy one; the feat earned Eric Cornell, Carl Wieman and Wolfgang Ketterle the 2001 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Condensat_de_Bose-Einstein",
+    "astuce": "Just as steam CONDENSES into droplets, very cold atoms gather together: hence the name CONDENSATE."
+  },
+  {
+    "id": "3f91c86d-722e-488e-941b-5da5f793f7d5",
+    "statut": "traduite",
+    "enonce": "What flame color is characteristic of sodium in a flame test, and is used notably in some fireworks?",
+    "reponse": "Yellow-orange",
+    "choix": [
+      "Yellow-orange",
+      "Bright green",
+      "Crimson red",
+      "Violet"
+    ],
+    "notesParChoix": {
+      "Bright green": "The color of barium, which gives fireworks their green; copper, for its part, turns the flame blue-green.",
+      "Crimson red": "The color of lithium and strontium, the latter giving fireworks their red.",
+      "Violet": "The color of potassium, which sodium's yellow is enough to mask: it is then observed through cobalt glass, which filters out that yellow."
+    },
+    "explication": "This hue, so intense it can mask the color of other elements present in a sample, comes from an electronic transition characteristic of the sodium atom.\n\nSource: https://fr.wikipedia.org/wiki/Sodium",
+    "astuce": "Old orange streetlights are SODIUM lamps: their light is the color of its flame."
+  },
+  {
+    "id": "031018b7-7dec-4c72-85e0-b5cdc3a3e399",
+    "statut": "traduite",
+    "enonce": "What is the SI base unit for amount of substance?",
+    "reponse": "The mole",
+    "choix": [
+      "The mole",
+      "The gram",
+      "The liter",
+      "The ampere"
+    ],
+    "notesParChoix": null,
+    "explication": "Under its current definition, one mole contains exactly 6.022 140 76 × 10²³ elementary entities — the Avogadro number.\n\nSource: https://fr.wikipedia.org/wiki/Mole_(unit%C3%A9)",
+    "astuce": "MOLE comes from MOLecule: it counts matter in batches, where the gram weighs it."
+  },
+  {
+    "id": "80a59838-2a11-44b1-a9b8-bf7159424929",
+    "statut": "traduite",
+    "enonce": "What is the SI unit of luminous intensity?",
+    "reponse": "The candela",
+    "choix": [
+      "The candela",
+      "The lumen",
+      "The lux",
+      "The watt"
+    ],
+    "notesParChoix": {
+      "The lumen": "It is the unit of luminous flux, one candela multiplied by one steradian.",
+      "The lux": "It is the unit of illuminance, one lumen per square meter.",
+      "The watt": "It is the unit of power: it tells you what a bulb consumes, not how intense its light is."
+    },
+    "explication": "An SI base unit, the candela is the name given in 1948 to the former “new candle.” The lumen (luminous flux) and the lux (illuminance) derive from it.\n\nSource: https://fr.wikipedia.org/wiki/Candela",
+    "astuce": "CANDELA means “candle” in Latin: a candle shines at about one candela."
+  },
+  {
+    "id": "7afb2944-6473-409a-80d2-09168cc24493",
+    "statut": "traduite",
+    "enonce": "What is the usual unit of the molar concentration of a solution?",
+    "reponse": "Moles per liter",
+    "choix": [
+      "Moles per liter",
+      "Grams per cubic meter",
+      "Kilograms per liter",
+      "Liters per mole"
+    ],
+    "notesParChoix": {
+      "Grams per cubic meter": "A mass per volume: a unit of mass concentration, not molar concentration.",
+      "Kilograms per liter": "Another mass per volume: mass concentration or density, not an amount of substance.",
+      "Liters per mole": "The inverse of the right answer: a volume per amount of substance, not a concentration."
+    },
+    "explication": "Written mol/L or M, this unit tells how many moles of a dissolved substance are in one liter of solution.\n\nSource: https://fr.wikipedia.org/wiki/Concentration_molaire",
+    "astuce": "MOLar concentration: MOLes per liter — the mole first, the liter second (mol/L)."
+  },
+  {
+    "id": "108e3676-d813-4f18-a8dd-c8a11527c87a",
+    "statut": "traduite",
+    "enonce": "What is the electric charge of a proton?",
+    "reponse": "Positive",
+    "choix": [
+      "Positive",
+      "Negative",
+      "Zero",
+      "Varies by element"
+    ],
+    "notesParChoix": null,
+    "explication": "A neutral atom has as many protons (positive charge) as electrons (negative charge), which balances its overall charge to zero.\n\nSource: https://fr.wikipedia.org/wiki/Proton",
+    "astuce": "P for proton, P for positive."
+  },
+  {
+    "id": "e620e0ae-5aad-4ea3-b200-c706b7728cc4",
+    "statut": "traduite",
+    "enonce": "What is the molecular formula of ethanol, the alcohol found in alcoholic beverages?",
+    "reponse": "C2H6O",
+    "choix": [
+      "C2H6O",
+      "CH4O",
+      "C3H8O",
+      "C2H4O2"
+    ],
+    "notesParChoix": {
+      "CH4O": "That's the formula of methanol, a more toxic alcohol with a simpler structure.",
+      "C3H8O": "That's the formula of propanol, a three-carbon alcohol.",
+      "C2H4O2": "That's the formula of acetic acid, not ethanol."
+    },
+    "explication": "Ethanol has the molecular formula C2H6O (often written C2H5OH), and is obtained notably by fermenting sugars.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89thanol",
+    "astuce": "ETHanol: “eth-” counts two carbons and “-ol” an OH group, hence C2H6O."
+  },
+  {
+    "id": "f31f095b-aaba-49f0-8946-89f71fb02e82",
+    "statut": "traduite",
+    "enonce": "What is the molecular formula of glucose, a simple sugar essential to cells' energy metabolism?",
+    "reponse": "C6H12O6",
+    "choix": [
+      "C6H12O6",
+      "C12H22O11",
+      "C6H10O5",
+      "C2H6O"
+    ],
+    "notesParChoix": {
+      "C12H22O11": "Twelve carbon atoms: twice too many for glucose.",
+      "C6H10O5": "One water molecule fewer than glucose: it's the repeating unit of a polysaccharide chain, not a free sugar.",
+      "C2H6O": "Only two carbon atoms: nothing like a six-carbon sugar."
+    },
+    "explication": "From bacteria to humans, most living things draw their energy from it; in us, it supplies nearly all the energy the brain uses.\n\nSource: https://fr.wikipedia.org/wiki/Glucose",
+    "astuce": "Glucose = 6 C + 6 H2O, hence the old name “carbohydrate”: C6H12O6."
+  },
+  {
+    "id": "ff32e6d3-3014-4af4-b3d6-71bb84d4c6cf",
+    "statut": "traduite",
+    "enonce": "What is the molecular formula of sucrose (table sugar), a disaccharide made of one glucose molecule and one fructose molecule?",
+    "reponse": "C12H22O11",
+    "choix": [
+      "C12H22O11",
+      "C6H12O6",
+      "C6H10O5",
+      "C12H24O12"
+    ],
+    "notesParChoix": {
+      "C6H12O6": "That's the formula of a simple sugar, not a disaccharide.",
+      "C6H10O5": "That's the formula of a repeating unit of polysaccharides such as starch.",
+      "C12H24O12": "It forgets the water molecule released when the two sugars join."
+    },
+    "explication": "Sucrose, formed by the condensation of a glucose and a fructose with the loss of one water molecule, has the molecular formula C12H22O11.\n\nSource: https://fr.wikipedia.org/wiki/Saccharose",
+    "astuce": "Table sugar: nothing but 1s and 2s in its formula, C12H22O11."
+  },
+  {
+    "id": "1e966379-1622-47df-acc9-be5e55e1b30b",
+    "statut": "traduite",
+    "enonce": "What is the chemical formula of water?",
+    "reponse": "H2O",
+    "choix": [
+      "H2O",
+      "CO2",
+      "NaCl",
+      "O2"
+    ],
+    "notesParChoix": null,
+    "explication": "Each water molecule joins two hydrogen atoms to one oxygen atom by covalent bonds; its bent shape makes it polar, which makes water a powerful solvent.\n\nSource: https://fr.wikipedia.org/wiki/Eau",
+    "astuce": "H2O: two hydrogens holding hands with one oxygen, in a V shape."
+  },
+  {
+    "id": "1e2f384b-42f9-4542-b79f-e79ba74f7630",
+    "statut": "traduite",
+    "enonce": "What is the chemical formula of baking soda?",
+    "reponse": "NaHCO₃",
+    "choix": [
+      "NaHCO₃",
+      "Na₂CO₃",
+      "NaOH",
+      "NaCl"
+    ],
+    "notesParChoix": null,
+    "explication": "Sodium hydrogen carbonate, its exact chemical name, is used in baking as well as in fire extinguishers and antacids.\n\nSource: https://fr.wikipedia.org/wiki/Hydrog%C3%A9nocarbonate_de_sodium",
+    "astuce": "Sodium HYDROGEN CARBONATE: one Na, one H, one CO₃ — NaHCO₃ is spelled out in its name."
+  },
+  {
+    "id": "e5fbc8bf-0b6c-474f-8f4b-72841db788dd",
+    "statut": "traduite",
+    "enonce": "What is the chemical formula of sulfur dioxide, a colorless, pungent-smelling gas used as a food preservative, notably in wine?",
+    "reponse": "SO2",
+    "choix": [
+      "SO2",
+      "SO3",
+      "H2SO4",
+      "S2O"
+    ],
+    "notesParChoix": {
+      "SO3": "That's sulfur trioxide, produced by the oxidation of SO2 in the atmosphere, not SO2 itself.",
+      "H2SO4": "That's sulfuric acid, the end product after SO3 reacts with water.",
+      "S2O": "Disulfur monoxide does exist, but it is a rare, unstable compound, with two sulfurs for one oxygen."
+    },
+    "explication": "Its molecule is bent; as a food additive, sulfur dioxide bears the code E220.\n\nSource: https://fr.wikipedia.org/wiki/Dioxyde_de_soufre",
+    "astuce": "DIoxide: “di,” from Greek, means two — two O for one S, hence SO2."
+  },
+  {
+    "id": "03f53d2c-96ab-48c0-af86-13ebba43ea17",
+    "statut": "traduite",
+    "enonce": "What is the chemical formula of hydrogen peroxide, used in dilute solution as an antiseptic and bleach?",
+    "reponse": "H2O2",
+    "choix": [
+      "H2O2",
+      "H2O",
+      "HO2",
+      "H3O2"
+    ],
+    "notesParChoix": {
+      "H2O": "That's the formula of water, a different compound with a single oxygen atom.",
+      "HO2": "It isn't a stable formula for a common compound.",
+      "H3O2": "It isn't a stable formula for a common compound."
+    },
+    "explication": "Hydrogen peroxide has the formula H2O2; its unstable oxygen-oxygen bond makes it a powerful oxidizer.\n\nSource: https://fr.wikipedia.org/wiki/Peroxyde_d%27hydrog%C3%A8ne",
+    "astuce": "PERoxide: water (H2O) with one extra oxygen, H2O2."
+  },
+  {
+    "id": "37eeb3ce-2812-4885-9911-648f21358c8c",
+    "statut": "traduite",
+    "enonce": "What is the chemical formula of nitrous oxide, nicknamed “laughing gas” for its euphoric effects?",
+    "reponse": "N₂O",
+    "choix": [
+      "N₂O",
+      "NO₂",
+      "N₂O₅",
+      "NO"
+    ],
+    "notesParChoix": {
+      "NO₂": "That's nitrogen dioxide, an air pollutant different from nitrous oxide.",
+      "N₂O₅": "That's dinitrogen pentoxide, a compound different from nitrous oxide.",
+      "NO": "That's nitric oxide, a compound different from nitrous oxide."
+    },
+    "explication": "Nitrous oxide, N₂O, has two nitrogen atoms for one oxygen. Its euphoric effects, which earned it its nickname, first made it a fairground attraction, before dentists and surgeons turned it into an anesthetic.\n\nSource: https://fr.wikipedia.org/wiki/Protoxyde_d%27azote",
+    "astuce": "The -OUS ending marks the lower oxide: NITROUS oxide has one O for two N, N₂O."
+  },
+  {
+    "id": "be58a7d1-cd82-4ad7-b6f7-81aae3e4a15d",
+    "statut": "traduite",
+    "enonce": "What is the chemical formula of table salt, sodium chloride?",
+    "reponse": "NaCl",
+    "choix": [
+      "NaCl",
+      "KCl",
+      "CaCl2",
+      "NaOH"
+    ],
+    "notesParChoix": null,
+    "explication": "Table salt is an ionic crystal in which each sodium ion is surrounded by chloride ions — its regular cubic structure can be seen with the naked eye in large grains of salt.\n\nSource: https://fr.wikipedia.org/wiki/Chlorure_de_sodium",
+    "astuce": "Sodium is written Na, for NAtrium, its Latin name: table salt is NaCl."
+  },
+  {
+    "id": "29dc456c-1819-4e71-8700-f72495142fc0",
+    "statut": "traduite",
+    "enonce": "What is the exact value, in pascals, of one standard atmosphere (atm), as defined in 1954 by the General Conference on Weights and Measures?",
+    "reponse": "101,325 Pa",
+    "choix": [
+      "101,325 Pa",
+      "100,000 Pa",
+      "1,013.25 Pa",
+      "760 Pa"
+    ],
+    "notesParChoix": {
+      "100,000 Pa": "This round value of 100 kPa is the bar, a pressure unit close to but distinct from the standard atmosphere.",
+      "1,013.25 Pa": "A hundred times too low: 1,013.25 is the atmosphere's value in hectopascals (hPa), not in pascals.",
+      "760 Pa": "760 is the number of millimeters of mercury (mmHg) equivalent to one atmosphere, not its value in pascals."
+    },
+    "explication": "Since 1954, the standard atmosphere (atm) has been defined as exactly 101,325 Pa, roughly the average atmospheric pressure at sea level.\n\nSource: https://fr.wikipedia.org/wiki/Atmosphère_(unité)",
+    "astuce": "At sea level, pressure is close to 1,013 hPa; hecto means hundred, hence 101,325 Pa."
+  },
+  {
+    "id": "7abd4146-4a1b-47e4-bcf8-ea4637debcdc",
+    "statut": "traduite",
+    "enonce": "Roughly what is the half-life of uranium-238, the most abundant isotope of natural uranium?",
+    "reponse": "About 4.5 billion years",
+    "choix": [
+      "About 4.5 billion years",
+      "About 5,730 years",
+      "About 24,000 years",
+      "About 700 million years"
+    ],
+    "notesParChoix": {
+      "About 5,730 years": "That's the half-life of carbon-14, far shorter.",
+      "About 24,000 years": "That's close to the half-life of plutonium-239, not uranium-238.",
+      "About 700 million years": "That's closer to the half-life of uranium-235, the minor isotope of natural uranium."
+    },
+    "explication": "Uranium-238 has a half-life of about 4.468 billion years, which explains why it persists in Earth's crust, where it makes up more than 99% of natural uranium.\n\nSource: https://fr.wikipedia.org/wiki/Uranium",
+    "astuce": "Uranium-238: a half-life roughly equal to the age of Earth, 4.5 billion years."
+  },
+  {
+    "id": "7c381cbe-e2a8-434e-9e82-8707ad92918c",
+    "statut": "a-adapter",
+    "raison": "Fait douteux, traduit tel quel : Pasteur a décrit en 1864 la bactérie sous le nom de Mycoderma aceti ; le genre Acetobacter n'a été créé qu'en 1898 (Beijerinck). « identified the bacterium now called Acetobacter aceti » serait juste.",
+    "enonce": "Which fermentation, carried out by bacteria, turns wine into vinegar?",
+    "reponse": "Acetic fermentation",
+    "choix": [
+      "Acetic fermentation",
+      "Alcoholic fermentation",
+      "Lactic fermentation",
+      "Malolactic fermentation"
+    ],
+    "notesParChoix": {
+      "Alcoholic fermentation": "The work of yeasts: it turns sugars into alcohol, must into wine, not wine into vinegar.",
+      "Lactic fermentation": "It produces lactic acid, the acid of soured milk or sauerkraut.",
+      "Malolactic fermentation": "It does take place in wine, through lactic bacteria, but it softens it (malic acid into lactic acid) without turning it into vinegar."
+    },
+    "explication": "In contact with air, acetic bacteria oxidize the ethanol in wine into acetic acid, the compound that gives vinegar its sour taste; they form a film on the surface, the “mother of vinegar.” Pasteur described the mechanism and identified Acetobacter aceti in 1864.\n\nSource: https://fr.wikipedia.org/wiki/Vinaigre",
+    "astuce": "ACETIC comes from the Latin ACETUM, “vinegar”: vinegar's fermentation bears its name."
+  },
+  {
+    "id": "4ef8a63b-42a4-4509-a527-9947ed791478",
+    "statut": "traduite",
+    "enonce": "Which allotrope of carbon is thermodynamically stable at standard temperature and pressure?",
+    "reponse": "Graphite",
+    "choix": [
+      "Graphite",
+      "Diamond",
+      "Fullerene",
+      "Graphene"
+    ],
+    "notesParChoix": {
+      "Diamond": "It is stable at high pressure and high temperature, but only metastable under ambient conditions.",
+      "Fullerene": "It is an allotrope discovered in 1985, not thermodynamically stable under ambient conditions.",
+      "Graphene": "It is a sheet of graphite one atom thick, not the thermodynamically stable reference form."
+    },
+    "explication": "Graphite is the stable form of carbon at ambient temperature and pressure; diamond, stable at high pressure and high temperature, is only metastable under our everyday conditions.\n\nSource: https://fr.wikipedia.org/wiki/Carbone",
+    "astuce": "A diamond is not forever: at ordinary pressure, it tends, very slowly, to turn into graphite."
+  },
+  {
+    "id": "8887ddcb-24cb-40ad-9776-fea106b22d53",
+    "statut": "traduite",
+    "enonce": "Which institution awards the Nobel Prize in Chemistry each year?",
+    "reponse": "The Royal Swedish Academy of Sciences",
+    "choix": [
+      "The Royal Swedish Academy of Sciences",
+      "The Swedish Academy",
+      "The Karolinska Institute",
+      "The Norwegian Nobel Committee"
+    ],
+    "notesParChoix": {
+      "The Swedish Academy": "It awards the Nobel Prize in Literature.",
+      "The Karolinska Institute": "It awards the Nobel Prize in Physiology or Medicine.",
+      "The Norwegian Nobel Committee": "It awards the Nobel Peace Prize."
+    },
+    "explication": "In his will, Alfred Nobel entrusted both chemistry and physics to this same academy. Awarded since 1901, the prize honored the development of lithium-ion batteries in 2019.\n\nSource: https://fr.wikipedia.org/wiki/Prix_Nobel_de_chimie",
+    "astuce": "Chemistry is a science: its Nobel goes to the Royal Swedish Academy of SCIENCES."
+  },
+  {
+    "id": "07949343-883e-4a1e-9d94-69cc8eeb935c",
+    "statut": "traduite",
+    "enonce": "Which physical-chemistry law states that, at constant volume, the pressure of a gas is proportional to its absolute temperature?",
+    "reponse": "Gay-Lussac's law",
+    "choix": [
+      "Gay-Lussac's law",
+      "Boyle's law",
+      "Avogadro's law",
+      "Charles's law"
+    ],
+    "notesParChoix": null,
+    "explication": "At constant volume, the pressure of a gas is proportional to its absolute temperature: this is Gay-Lussac's law. Charles's law, for its part, links volume and temperature at constant pressure. Gay-Lussac was also a balloonist: in 1804, he rose alone in a balloon to 7,016 m, an altitude record for the time.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Gay-Lussac",
+    "astuce": "Aerosol can in a fire: fixed volume, so the heat makes the pressure soar — Gay-Lussac's law."
+  },
+  {
+    "id": "90b0f04d-b883-4aad-9ed3-9db03bcd9b9e",
+    "statut": "traduite",
+    "enonce": "Which physical law relates a solution's absorbance to its concentration, and underlies the technique of spectrophotometry in analytical chemistry?",
+    "reponse": "The Beer-Lambert law",
+    "choix": [
+      "The Beer-Lambert law",
+      "Henry's law",
+      "Raoult's law",
+      "Fick's law"
+    ],
+    "notesParChoix": {
+      "Henry's law": "It relates the solubility of a gas in a liquid to its partial pressure, not absorbance.",
+      "Raoult's law": "It describes the vapor pressure of an ideal mixture of liquids, not absorbance.",
+      "Fick's law": "It describes the diffusion of matter, not the absorbance of light."
+    },
+    "explication": "The Beer-Lambert law establishes a proportional relationship between a solution's absorbance, the concentration of the absorbing species and the length of the optical path — the foundation of spectrophotometry.\n\nSource: https://fr.wikipedia.org/wiki/Loi_de_Beer-Lambert",
+    "astuce": "Think BEER: the stronger the beer or the thicker the glass, the less light gets through."
+  },
+  {
+    "id": "0df0022a-d606-4300-92c1-d4932ad71bb2",
+    "statut": "traduite",
+    "enonce": "Which law states that, at the same temperature and pressure, equal volumes of different gases contain the same number of molecules?",
+    "reponse": "Avogadro's law",
+    "choix": [
+      "Avogadro's law",
+      "Boyle's law",
+      "Charles's law",
+      "Gay-Lussac's law"
+    ],
+    "notesParChoix": null,
+    "explication": "Stated in 1811, Avogadro's hypothesis was long met with indifference: it was Cannizzaro who, in 1858 and then at the Karlsruhe Congress in 1860, used it to establish the relative atomic masses of the elements, a key step toward Mendeleev's periodic table.\n\nSource: https://fr.wikipedia.org/wiki/Loi_d%27Avogadro",
+    "astuce": "Avogadro's number counts the molecules in a mole; his law counts molecules too."
+  },
+  {
+    "id": "75c79a73-ad01-4fc7-9fb8-d43bfa61980c",
+    "statut": "traduite",
+    "enonce": "Which negatively charged subatomic particle forms the cloud surrounding the nucleus of an atom?",
+    "reponse": "The electron",
+    "choix": [
+      "The electron",
+      "The proton",
+      "The neutron",
+      "The positron"
+    ],
+    "notesParChoix": {
+      "The proton": "Positively charged, it sits in the nucleus, along with the neutrons.",
+      "The neutron": "With no electric charge, it forms the nucleus together with the protons.",
+      "The positron": "The electron's antiparticle, with a positive charge; it is also called a positon."
+    },
+    "explication": "It is the outer electrons that determine an element's chemical properties and its ability to form bonds with other atoms.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89lectron",
+    "astuce": "The Proton is Positive, the NEUTron NEUTral: the electron carries the negative."
+  },
+  {
+    "id": "ec8684d9-456e-425e-a096-452ea0b3e325",
+    "statut": "traduite",
+    "enonce": "Which elementary particle, discovered in 1936 in cosmic rays, resembles an electron about 200 times heavier?",
+    "reponse": "The muon",
+    "choix": [
+      "The muon",
+      "The pion",
+      "The tau",
+      "The neutrino"
+    ],
+    "notesParChoix": {
+      "The pion": "It isn't elementary: it's a meson, made of a quark and an antiquark.",
+      "The tau": "Another cousin of the electron, but some 3,500 times heavier.",
+      "The neutrino": "Electrically neutral and almost massless: nothing like a beefed-up electron."
+    },
+    "explication": "Unstable, it lives only about 2.2 microseconds: if it still reaches the ground from the upper atmosphere, that's thanks to the time dilation predicted by special relativity.\n\nSource: https://fr.wikipedia.org/wiki/Muon",
+    "astuce": "An electron that MUtated into a heavyweight: the MUon."
+  },
+  {
+    "id": "336020fe-9ac2-42e2-9dca-d2b8d649a319",
+    "statut": "traduite",
+    "enonce": "Which scientist is famous for discovering radium and polonium with Pierre Curie?",
+    "reponse": "Marie Curie",
+    "choix": [
+      "Marie Curie",
+      "Rosalind Franklin",
+      "Lise Meitner",
+      "Irène Joliot-Curie"
+    ],
+    "notesParChoix": null,
+    "explication": "Marie Curie remains the only person to have received two Nobel Prizes in two different scientific fields (physics in 1903, chemistry in 1911).\n\nSource: https://fr.wikipedia.org/wiki/Marie_Curie",
+    "astuce": "POLOnium, as in POLand: Marie Curie named the element after her native country."
+  },
+  {
+    "id": "a0bc206c-d7a7-4109-9afa-a4375351ece0",
+    "statut": "traduite",
+    "enonce": "Which technique separates the components of a liquid mixture according to their boiling points?",
+    "reponse": "Distillation",
+    "choix": [
+      "Distillation",
+      "Filtration",
+      "Decantation",
+      "Chromatography"
+    ],
+    "notesParChoix": {
+      "Filtration": "It holds back, with a filter, what is suspended in a liquid or gas: it sorts by size, without boiling anything.",
+      "Decantation": "It lets immiscible products separate by gravity, according to their density: nothing boils.",
+      "Chromatography": "It separates substances by how fast they migrate between a mobile phase and a stationary phase."
+    },
+    "explication": "This is the principle used to make strong spirits from fermented wine, or to split crude oil into gasoline, kerosene and fuel oil in a refinery.\n\nSource: https://fr.wikipedia.org/wiki/Distillation",
+    "astuce": "A moonshiner's STILL gets its name from distill: it sorts liquids by BOILING them."
+  },
+  {
+    "id": "ff1b23b4-0749-4b19-a12a-ec62428f6590",
+    "statut": "traduite",
+    "enonce": "Which vitamin is essential for blood clotting?",
+    "reponse": "Vitamin K",
+    "choix": [
+      "Vitamin K",
+      "Vitamin C",
+      "Vitamin A",
+      "Vitamin B12"
+    ],
+    "notesParChoix": null,
+    "explication": "The Danish biochemist Henrik Dam discovered it in the 1930s in chickens on a low-fat diet that bled for a long time; it earned him the 1943 Nobel Prize in Physiology or Medicine, shared with Edward Doisy.\n\nSource: https://fr.wikipedia.org/wiki/Vitamine_K",
+    "astuce": "K for “Koagulation,” the word for coagulation in German and Danish."
+  },
+  {
+    "id": "1cd32395-7e13-42b7-a7f7-b78593d0f77c",
+    "statut": "traduite",
+    "enonce": "In the general equation of photosynthesis (6 CO2 + 6 H2O + light → ...), what are the two products?",
+    "reponse": "Glucose and oxygen",
+    "choix": [
+      "Glucose and oxygen",
+      "Glucose and carbon dioxide",
+      "Starch and nitrogen",
+      "Ethanol and oxygen"
+    ],
+    "notesParChoix": {
+      "Glucose and carbon dioxide": "CO2 is a reactant consumed by photosynthesis, not a product it releases.",
+      "Starch and nitrogen": "Starch is a reserve derived from glucose, not the direct product; nitrogen plays no part in this equation.",
+      "Ethanol and oxygen": "Ethanol is not a product of photosynthesis, but of fermentation."
+    },
+    "explication": "The general equation of photosynthesis is 6 CO2 + 6 H2O + light → C6H12O6 + 6 O2: plants produce glucose and release oxygen.\n\nSource: https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+    "astuce": "Your breath in reverse: plants take the CO2 you breathe out and release the oxygen you breathe in."
+  },
+  {
+    "id": "d3732fe2-b81a-4bf5-b1f0-3e1c423eda40",
+    "statut": "traduite",
+    "enonce": "Who discovered iodine in 1811, by noticing violet vapors rising from seaweed ashes meant for making saltpeter?",
+    "reponse": "Bernard Courtois",
+    "choix": [
+      "Bernard Courtois",
+      "Antoine Balard",
+      "Humphry Davy",
+      "Joseph Louis Gay-Lussac"
+    ],
+    "notesParChoix": {
+      "Antoine Balard": "Also a French chemist, but born in 1802: he wasn't even ten in 1811.",
+      "Humphry Davy": "Davy helped confirm the elemental nature of iodine, but he wasn't the first to isolate it.",
+      "Joseph Louis Gay-Lussac": "Gay-Lussac formally named iodine in 1814 and confirmed its elemental nature, but he wasn't its original discoverer."
+    },
+    "explication": "Bernard Courtois, a saltpeter manufacturer, isolated iodine in 1811 from seaweed ashes; Gay-Lussac and Davy then confirmed it was a new element.\n\nSource: https://fr.wikipedia.org/wiki/Iode",
+    "astuce": "As if out of COURTesy, COURTois left the study of his newly found iodine to other chemists."
+  },
+  {
+    "id": "88321eba-147f-4d2a-9465-3de3f297e6d4",
+    "statut": "traduite",
+    "enonce": "Who published, in 1869, the periodic table of the elements on which the modern version is based?",
+    "reponse": "Dmitri Mendeleev",
+    "choix": [
+      "Dmitri Mendeleev",
+      "Antoine Lavoisier",
+      "Marie Curie",
+      "John Dalton"
+    ],
+    "notesParChoix": {
+      "Antoine Lavoisier": "The father of modern chemistry, guillotined in 1794, three quarters of a century before the 1869 table.",
+      "Marie Curie": "Born in 1867, she would discover polonium and radium long after the table.",
+      "John Dalton": "Author of the atomic theory published in 1808; he died in 1844."
+    },
+    "explication": "Mendeleev left empty boxes in his table for elements still unknown, successfully predicting their properties — gallium and germanium, discovered soon after, confirmed his method.\n\nSource: https://fr.wikipedia.org/wiki/Dmitri_Mendele%C3%AFev",
+    "astuce": "The table saved him a box: element 101, MENDELEvium, is named after MENDELEev."
+  },
+  {
+    "id": "ce6eb8ee-3146-48a0-a478-b45f87d5e497",
+    "statut": "traduite",
+    "enonce": "On the Mohs scale, which measures the scratch hardness of minerals, what value is given to diamond, the hardest known natural material?",
+    "reponse": "10",
+    "choix": [
+      "10",
+      "9",
+      "7",
+      "12"
+    ],
+    "notesParChoix": {
+      "7": "The value 7 corresponds to quartz, which scratches glass but is still far softer than diamond.",
+      "9": "The value 9 corresponds to corundum (ruby and sapphire), just below diamond on the Mohs scale.",
+      "12": "The Mohs scale has only 10 levels, from 1 (talc) to 10 (diamond)."
+    },
+    "explication": "The Mohs scale ranks mineral hardness from 1 (talc, which crumbles under a fingernail) to 10 (diamond, which can only be scratched by another diamond).\n\nSource: https://fr.wikipedia.org/wiki/Échelle_de_Mohs",
+    "astuce": "A perfect 10: nothing natural can scratch a diamond except another diamond."
+  },
+  {
+    "id": "f27056e4-7868-4236-b873-299bef70952e",
+    "statut": "traduite",
+    "enonce": "On which carbon isotope is the definition of the atomic mass unit (dalton) based?",
+    "reponse": "Carbon-12",
+    "choix": [
+      "Carbon-12",
+      "Carbon-14",
+      "Carbon-13",
+      "Carbon-11"
+    ],
+    "notesParChoix": null,
+    "explication": "By definition, a carbon-12 atom weighs exactly 12 atomic mass units — the reference for every atomic mass in the periodic table.\n\nSource: https://fr.wikipedia.org/wiki/Unit%C3%A9_de_masse_atomique",
+    "astuce": "One TWELFTH of a carbon-TWELVE atom: that's the dalton."
+  },
+  {
+    "id": "e44b1fec-a5d6-4227-9f86-21d6cd02ef2f",
+    "statut": "traduite",
+    "enonce": "In the discovery of how many chemical elements, including plutonium, did the American chemist Glenn Seaborg take part?",
+    "reponse": "Ten",
+    "choix": [
+      "Ten",
+      "Two",
+      "Five",
+      "Twenty"
+    ],
+    "notesParChoix": {
+      "Two": "Far too few: Seaborg took part in the discovery of ten elements.",
+      "Five": "Those are the first five, from plutonium (94) to californium (98); the series continued up to nobelium (102), then seaborgium (106).",
+      "Twenty": "Far too many: Seaborg is credited with ten elements."
+    },
+    "explication": "From plutonium (94) to nobelium (102), then element 106: ten elements in all. The last, named seaborgium in his honor, was the first element named after a living person.\n\nSource: https://fr.wikipedia.org/wiki/Glenn_Theodore_Seaborg",
+    "astuce": "Seaborg can count his elements on his TEN fingers, from plutonium to seaborgium."
+  },
+  {
+    "id": "fdbe4419-aeca-416c-a7b9-46f26e458e64",
+    "statut": "traduite",
+    "enonce": "At roughly what temperature does nitrogen become liquid, at standard atmospheric pressure?",
+    "reponse": "About -196 °C",
+    "choix": [
+      "About -196 °C",
+      "About -78 °C",
+      "About -273 °C",
+      "About -100 °C"
+    ],
+    "notesParChoix": {
+      "About -78 °C": "That's the sublimation temperature of dry ice (solid CO2), not the liquefaction temperature of nitrogen.",
+      "About -273 °C": "That's a value close to absolute zero, far below nitrogen's liquefaction temperature.",
+      "About -100 °C": "This temperature is too high to liquefy nitrogen."
+    },
+    "explication": "Nitrogen liquefies at -195.8 °C (77 K) at standard atmospheric pressure, a temperature commonly used in cryogenics.\n\nSource: https://fr.wikipedia.org/wiki/Diazote",
+    "astuce": "Dry ice (-78 °C) is scorching next to liquid nitrogen, which boils at -196 °C."
+  },
+  {
+    "id": "bb60f383-3f3a-4269-80f5-b88ebe544629",
+    "statut": "traduite",
+    "enonce": "At what temperature does pure water reach its maximum density, an unusual behavior among liquids?",
+    "reponse": "4 °C",
+    "choix": [
+      "4 °C",
+      "0 °C",
+      "10 °C",
+      "20 °C"
+    ],
+    "notesParChoix": {
+      "0 °C": "That's the melting point of ice, but not the temperature of liquid water's maximum density.",
+      "10 °C": "That's not the temperature of water's maximum density.",
+      "20 °C": "That's close to room temperature, but not the temperature of water's maximum density."
+    },
+    "explication": "Water at 4 °C, denser than water at 0 °C, sinks to the bottom of lakes: that's why they freeze from the surface down. That ice floats is due to another anomaly: solid water is less dense than liquid water.\n\nSource: https://www.usgs.gov/special-topics/water-science-school/science/water-density",
+    "astuce": "4 °C, the threshold of the coldest spot in the fridge: that's also where water is densest."
+  },
+  {
+    "id": "89f64b7c-177c-4101-93e5-d06ba7b7136b",
+    "statut": "traduite",
+    "enonce": "How many vertices does a cube have?",
+    "reponse": "8",
+    "choix": [
+      "8",
+      "6",
+      "12",
+      "10"
+    ],
+    "notesParChoix": {
+      "6": "That's the number of faces of a cube.",
+      "10": "Nothing in a cube counts 10: 6 faces, 12 edges, 8 vertices.",
+      "12": "That's the number of edges of a cube."
+    },
+    "explication": "It also has 12 edges and 6 square faces, in keeping with Euler's formula for convex polyhedra: vertices - edges + faces = 2.\n\nSource: https://fr.wikipedia.org/wiki/Cube",
+    "astuce": "Two CUBED is 8: as many as the vertices of a CUBE."
+  },
+  {
+    "id": "09572de7-0c9b-4073-b3eb-5878b8ebd762",
+    "statut": "traduite",
+    "enonce": "What is the value of the golden ratio, the proportion often associated with aesthetic harmony?",
+    "reponse": "About 1.618",
+    "choix": [
+      "About 1.618",
+      "About 3.14",
+      "About 2.718",
+      "About 1.414"
+    ],
+    "notesParChoix": null,
+    "explication": "This irrational number, often written phi (φ), is closely tied to the Fibonacci sequence — the ratio between two consecutive terms of the sequence gets closer and closer to it.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_d%27or",
+    "astuce": "The golden ratio, 1.618, has a magic trick: its reciprocal is 0.618, same decimals."
+  },
+  {
+    "id": "c902090c-8201-48a9-adba-0d31cb2f1727",
+    "statut": "traduite",
+    "enonce": "What did Isaac Newton call his own version of calculus?",
+    "reponse": "The method of fluxions",
+    "choix": [
+      "The method of fluxions",
+      "The method of indivisibles",
+      "The method of exhaustion",
+      "The method of least squares"
+    ],
+    "notesParChoix": {
+      "The method of indivisibles": "A method for computing areas and volumes devised by Bonaventura Cavalieri in the 17th century, a forerunner of integral calculus.",
+      "The method of exhaustion": "An ancient method for computing areas, attributed to Eudoxus of Cnidus and illustrated by Archimedes.",
+      "The method of least squares": "A method for fitting data from the early 19th century, long after Newton's death."
+    },
+    "explication": "For Newton, the fluxion is the rate at which a quantity changes: our derivative. His treatise, dated 1671, only appeared in 1736, after his death; it was Buffon who translated it into French, in 1740.\n\nSource: https://fr.wikipedia.org/wiki/Isaac_Newton",
+    "astuce": "FLUXION comes from the Latin fluere, to flow: for Newton, quantities flow over time."
+  },
+  {
+    "id": "bd4f2937-cc2c-4345-b0ec-a3d9a702ef1d",
+    "statut": "traduite",
+    "enonce": "What do you call two angles whose sum is exactly 90°?",
+    "reponse": "Complementary angles",
+    "choix": [
+      "Complementary angles",
+      "Supplementary angles",
+      "Vertical angles",
+      "Alternate angles"
+    ],
+    "notesParChoix": {
+      "Supplementary angles": "Their sum is 180°, not 90°.",
+      "Vertical angles": "Opposite each other at a vertex, they have the same measure: nothing requires their sum to be 90°.",
+      "Alternate angles": "They are defined by their position, on either side of a transversal crossing two lines, not by their sum."
+    },
+    "explication": "Not to be confused with supplementary angles, whose sum is 180°.\n\nSource: https://fr.wikipedia.org/wiki/Angles_compl%C3%A9mentaires",
+    "astuce": "C comes before S in the alphabet, 90° before 180°: Complementary first, Supplementary next."
+  },
+  {
+    "id": "f2703717-026a-475c-9ed0-b6651261fd56",
+    "statut": "traduite",
+    "enonce": "What do you call the set of points in a plane that are all the same distance from a central point?",
+    "reponse": "A circle",
+    "choix": [
+      "A circle",
+      "An ellipse",
+      "A parabola",
+      "A hyperbola"
+    ],
+    "notesParChoix": null,
+    "explication": "In three dimensions, the set of points at the same distance from a center no longer forms a circle but a sphere.\n\nSource: https://fr.wikipedia.org/wiki/Cercle",
+    "astuce": "Point planted, spread locked: a COMPASS draws a CIRCLE."
+  },
+  {
+    "id": "a6d5a2d2-98f0-4663-aca1-e711fd9b3213",
+    "statut": "traduite",
+    "enonce": "What do you call the set made up of exactly the positive whole numbers, the negative whole numbers and zero?",
+    "reponse": "The integers",
+    "choix": [
+      "The integers",
+      "The rational numbers",
+      "The natural numbers",
+      "The real numbers"
+    ],
+    "notesParChoix": {
+      "The rational numbers": "The quotients of integers (ℚ), such as 1/3: they contain all the integers, but also every fraction.",
+      "The natural numbers": "The positive whole numbers and zero (ℕ): they lack the negatives.",
+      "The real numbers": "All the numbers on the line (ℝ), including √2 and π: they contain the integers, and much more."
+    },
+    "explication": "Written ℤ (from the German “Zahlen,” numbers), this set contrasts with the natural numbers (ℕ), which don't include negative values.\n\nSource: https://fr.wikipedia.org/wiki/Entier_relatif",
+    "astuce": "INTEGER is Latin for “whole”: whole numbers on both sides of zero, with no fractions."
+  },
+  {
+    "id": "de653f67-9377-4e8f-9b21-4b9be7bc8ea4",
+    "statut": "traduite",
+    "enonce": "What do you call the number, written i, whose square equals -1, at the root of the complex numbers?",
+    "reponse": "The imaginary unit",
+    "choix": [
+      "The imaginary unit",
+      "The real unit",
+      "The golden ratio",
+      "Euler's constant"
+    ],
+    "notesParChoix": null,
+    "explication": "Introduced to solve equations with no solution in the real numbers, this number was long considered “imaginary” before becoming an essential tool of modern physics and engineering.\n\nSource: https://fr.wikipedia.org/wiki/Nombre_imaginaire_pur",
+    "astuce": "“i” for IMAGINARY: the unit whose square is -1."
+  },
+  {
+    "id": "9fc2fa58-39ae-4392-9eaf-c32ae6d0a489",
+    "statut": "traduite",
+    "enonce": "What do you call the largest whole number that divides two whole numbers at once, used to simplify a fraction?",
+    "reponse": "The GCD (greatest common divisor)",
+    "choix": [
+      "The GCD (greatest common divisor)",
+      "The LCM (least common multiple)",
+      "The common denominator",
+      "The prime factor"
+    ],
+    "notesParChoix": {
+      "The LCM (least common multiple)": "A multiple of both numbers, not a number that divides them.",
+      "The common denominator": "You look for it to add fractions: it's a multiple of the denominators, and simplifies nothing.",
+      "The prime factor": "A common prime factor does divide both numbers, but not necessarily the largest one: dividing by it doesn't always leave the fraction in lowest terms."
+    },
+    "explication": "Its counterpart, the LCM (least common multiple), is used for example to add fractions with different denominators.\n\nSource: https://fr.wikipedia.org/wiki/Plus_grand_commun_diviseur",
+    "astuce": "GCD ends in D for Divisor, LCM in M for Multiple."
+  },
+  {
+    "id": "d7695740-d217-4223-851e-ec05a224012a",
+    "statut": "traduite",
+    "enonce": "What is the constant ratio of a circle's circumference to its diameter called?",
+    "reponse": "Pi (π)",
+    "choix": [
+      "Pi (π)",
+      "The golden ratio",
+      "Euler's constant",
+      "The number e"
+    ],
+    "notesParChoix": null,
+    "explication": "The symbol π only took on this meaning in 1706, from the pen of the Welsh mathematician William Jones; before that, people spoke, for example, of the “circle constant.”\n\nSource: https://fr.wikipedia.org/wiki/Pi",
+    "astuce": "π for Periphery: it's the first letter of the Greek word for the distance around a circle."
+  }
+]

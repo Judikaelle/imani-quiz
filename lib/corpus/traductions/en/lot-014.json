@@ -1,0 +1,897 @@
+[
+  {
+    "id": "155328fd-fbc8-45d3-ba82-4c01d832dc07",
+    "statut": "traduite",
+    "enonce": "Which Italian Renaissance painter, often named alongside Leonardo da Vinci and Michelangelo, painted the fresco “The School of Athens”?",
+    "reponse": "Raphael",
+    "choix": [
+      "Raphael",
+      "Titian",
+      "Botticelli",
+      "Caravaggio"
+    ],
+    "notesParChoix": null,
+    "explication": "The fresco, painted in the Vatican, brings together many philosophers of Antiquity, with Plato and Aristotle at the center of the composition.\n\nSource: https://fr.wikipedia.org/wiki/Rapha%C3%ABl_(peintre)",
+    "astuce": "In the Teenage Mutant Ninja Turtles, Leonardo and Michelangelo have a brother named Raphael."
+  },
+  {
+    "id": "38a52513-b35b-4932-b2c2-22decddee853",
+    "statut": "traduite",
+    "enonce": "Which 14th-century Italian painter, considered the forerunner of the Renaissance for breaking with Byzantine abstraction, painted the frescoes of the Scrovegni Chapel in Padua?",
+    "reponse": "Giotto",
+    "choix": [
+      "Giotto",
+      "Cimabue",
+      "Fra Angelico",
+      "Duccio di Buoninsegna"
+    ],
+    "notesParChoix": {
+      "Cimabue": "Florentine painter, Giotto's presumed teacher, still close to the Byzantine style.",
+      "Fra Angelico": "A later Dominican painter (15th century), not the Scrovegni Chapel.",
+      "Duccio di Buoninsegna": "A contemporary Sienese painter, not the author of these frescoes."
+    },
+    "explication": "Giotto di Bondone (c. 1267–1337) painted the frescoes of the Scrovegni Chapel in Padua around 1303–1305, breaking with Byzantine art through his naturalism.\n\nSource: https://fr.wikipedia.org/wiki/Giotto_di_Bondone",
+    "astuce": "In Padua, Giotto painted the Magi's star as a comet: the probe sent to Halley bears his name."
+  },
+  {
+    "id": "02983e4e-9927-42ff-a459-375b84da9ef0",
+    "statut": "traduite",
+    "enonce": "Which Italian painter from the turn of the 17th century is famous for his dramatic use of chiaroscuro, a technique that would have a lasting influence on Baroque painting?",
+    "reponse": "Caravaggio",
+    "choix": [
+      "Caravaggio",
+      "Titian",
+      "Raphael",
+      "Tintoretto"
+    ],
+    "notesParChoix": null,
+    "explication": "His chiaroscuro, pushed all the way to tenebrism, and his sometimes brutal naturalism revolutionized 17th-century painting and influenced many painters after him: this is Caravaggism. His life was turbulent: in 1606, he fatally wounded an opponent in a duel and had to flee Rome.\n\nSource: https://fr.wikipedia.org/wiki/Le_Caravage",
+    "astuce": "CaRAVAGgio: RAVAGing contrasts of light and shadow, and a life just as RAVAGED."
+  },
+  {
+    "id": "b30cf88f-cb35-4031-87c3-dc292f42f6fb",
+    "statut": "traduite",
+    "enonce": "Which Italian painter, a Dominican friar, painted “The Annunciation” and the frescoes of the convent of San Marco in Florence?",
+    "reponse": "Fra Angelico",
+    "choix": [
+      "Fra Angelico",
+      "Piero della Francesca",
+      "Giotto",
+      "Andrea Mantegna"
+    ],
+    "notesParChoix": {
+      "Piero della Francesca": "A contemporary painter, but a layman, author of The Flagellation of Christ.",
+      "Giotto": "An earlier Florentine painter (14th century), author of the Scrovegni Chapel frescoes.",
+      "Andrea Mantegna": "A painter of Mantua, not a monk, author of the Camera degli Sposi (Bridal Chamber)."
+    },
+    "explication": "Fra Angelico (c. 1395–1455), a Dominican friar, painted The Annunciation around 1430 and the frescoes of the convent of San Marco in Florence between 1440 and 1445.\n\nSource: https://fr.wikipedia.org/wiki/Fra_Angelico",
+    "astuce": "FRA Angelico wears his habit in his name: “fra” is Italian for “brother.”"
+  },
+  {
+    "id": "dd7b4b87-53c5-4246-b996-c67640672dfa",
+    "statut": "traduite",
+    "enonce": "Which painter, born in present-day Belarus into a Hasidic Jewish family, painted the ceiling of the Opéra Garnier in Paris in 1964?",
+    "reponse": "Marc Chagall",
+    "choix": [
+      "Marc Chagall",
+      "Wassily Kandinsky",
+      "Chaim Soutine",
+      "Mikhail Larionov"
+    ],
+    "notesParChoix": {
+      "Wassily Kandinsky": "Born in Moscow, and died in 1944, long before this ceiling.",
+      "Chaim Soutine": "Also born in present-day Belarus, but died in 1943, long before this ceiling.",
+      "Mikhail Larionov": "Born in Tiraspol, in present-day Moldova, not in Belarus."
+    },
+    "explication": "Commissioned by culture minister André Malraux, Chagall paid tribute there to fourteen great opera and ballet composers; his painting, mounted on a removable structure, covers the original ceiling by Jules-Eugène Lenepveu without destroying it.\n\nSource: https://fr.wikipedia.org/wiki/Op%C3%A9ra_Garnier",
+    "astuce": "In Chagall's paintings, people float above the towns: his place was on the ceiling."
+  },
+  {
+    "id": "9991e9f7-fea7-4742-9244-63976a30bc7d",
+    "statut": "traduite",
+    "enonce": "Which 17th-century Dutch painter painted “Girl with a Pearl Earring”?",
+    "reponse": "Johannes Vermeer",
+    "choix": [
+      "Johannes Vermeer",
+      "Rembrandt",
+      "Frans Hals",
+      "Pieter de Hooch"
+    ],
+    "notesParChoix": {
+      "Rembrandt": "Also a painter of the Dutch Golden Age, but not the author of this painting.",
+      "Frans Hals": "Baroque painter of the Golden Age, born in Antwerp and settled in Haarlem.",
+      "Pieter de Hooch": "A master of genre scenes, active in Delft in Vermeer's day, with a style close to his."
+    },
+    "explication": "Nicknamed the “Mona Lisa of the North,” this canvas does not depict an identified person but an imaginary figure, known in Dutch painting of the period as a “tronie.”\n\nSource: https://fr.wikipedia.org/wiki/La_Jeune_Fille_%C3%A0_la_perle",
+    "astuce": "In the 2003 film, Scarlett Johansson wears the pearl and Colin Firth plays Vermeer."
+  },
+  {
+    "id": "082b1cc6-7ab3-4e6b-ac8d-35fc7c9a9ae7",
+    "statut": "traduite",
+    "enonce": "Which British landscape painter, a forerunner of Impressionism, painted “The Hay Wain,” shown at the Paris Salon in 1824?",
+    "reponse": "John Constable",
+    "choix": [
+      "John Constable",
+      "J. M. W. Turner",
+      "Thomas Gainsborough",
+      "Richard Parkes Bonington"
+    ],
+    "notesParChoix": {
+      "J. M. W. Turner": "Another British painter seen as a forerunner of Impressionism, but a different work.",
+      "Thomas Gainsborough": "An earlier British painter, an 18th-century portraitist and landscape painter.",
+      "Richard Parkes Bonington": "A British painter contemporary with Constable, less famous."
+    },
+    "explication": "John Constable (1776–1837) painted The Hay Wain in 1821; its showing at the 1824 Paris Salon had a lasting influence on French painting.\n\nSource: https://fr.wikipedia.org/wiki/John_Constable",
+    "astuce": "TURNER's storms TURN and swirl; ConSTABLE's English countryside stays STABLE: The Hay Wain is his."
+  },
+  {
+    "id": "f7877030-5d20-49b8-b60e-61d142caeda4",
+    "statut": "traduite",
+    "enonce": "Which painter, Seurat's main successor, published the essay “From Eugène Delacroix to Neo-Impressionism” in 1899?",
+    "reponse": "Paul Signac",
+    "choix": [
+      "Paul Signac",
+      "Paul Gauguin",
+      "Paul Cézanne",
+      "Paul Sérusier"
+    ],
+    "notesParChoix": null,
+    "explication": "In it, Signac presents the Neo-Impressionists as heirs to Delacroix, the “father of the colorists,” by way of the Impressionists. He then presided over the Société des Artistes Indépendants from 1908 until his death in 1935.\n\nSource: https://fr.wikipedia.org/wiki/Paul_Signac",
+    "astuce": "The manifesto of Neo-Impressionism? SIGNac SIGNed it."
+  },
+  {
+    "id": "4dff9201-2414-48f1-9171-b5296fd7f9a3",
+    "statut": "traduite",
+    "enonce": "Which American photographer, co-creator of the “Zone System” for controlling exposure, is famous for his black-and-white photographs of Yosemite National Park?",
+    "reponse": "Ansel Adams",
+    "choix": [
+      "Ansel Adams",
+      "Edward Weston",
+      "Paul Strand",
+      "Walker Evans"
+    ],
+    "notesParChoix": {
+      "Edward Weston": "A contemporary American photographer of still lifes and nudes, not this Zone System.",
+      "Paul Strand": "An American photographer, a pioneer of photographic modernism, with a different specialty.",
+      "Walker Evans": "A contemporary American photographer of social documentary, not these Yosemite landscapes."
+    },
+    "explication": "Ansel Adams (1902–1984), photographer of the landscapes of the American West, Yosemite above all, developed with Fred Archer the “Zone System” for controlling exposure, which grades tones from pure black (zone 0) to pure white (zone 10).\n\nSource: https://fr.wikipedia.org/wiki/Ansel_Adams",
+    "astuce": "The Zone System comes down to three A's: Ansel Adams, who developed it with Fred Archer."
+  },
+  {
+    "id": "e13b2cb3-fb15-4e19-a232-1a4e4a50ba67",
+    "statut": "traduite",
+    "enonce": "Which French photographer is famous for his photo “Le Baiser de l'Hôtel de Ville” (The Kiss by the Hôtel de Ville), taken in Paris in 1950?",
+    "reponse": "Robert Doisneau",
+    "choix": [
+      "Robert Doisneau",
+      "Henri Cartier-Bresson",
+      "Brassaï",
+      "Willy Ronis"
+    ],
+    "notesParChoix": null,
+    "explication": "Long believed to be spontaneous, this photo had in fact been posed by two drama students, paid 500 francs to restage their kiss: Doisneau only admitted it in 1992–1993, during the lawsuits the picture gave rise to.\n\nSource: https://fr.wikipedia.org/wiki/Le_Baiser_de_l%27h%C3%B4tel_de_ville",
+    "astuce": "DOISneau's famous kiss was a DO-over: two drama students restaged it for his camera."
+  },
+  {
+    "id": "6752ddec-11b2-4bf9-833d-419535bece5b",
+    "statut": "traduite",
+    "enonce": "Which photographer, active in the Dada and then the Surrealist movement in Paris, perfected the photogram, an image made without a camera?",
+    "reponse": "Man Ray",
+    "choix": [
+      "Man Ray",
+      "Brassaï",
+      "André Kertész",
+      "László Moholy-Nagy"
+    ],
+    "notesParChoix": {
+      "Brassaï": "Hungarian-born photographer who became a French citizen, “the eye of Paris” according to Henry Miller, famous for “Paris by Night” (1932).",
+      "André Kertész": "Hungarian photographer based in Paris from 1925 to 1936, close to the Surrealists without belonging to any movement; known for his “Distortions” (1933).",
+      "László Moholy-Nagy": "Hungarian artist, a master at the Bauhaus from 1923 to 1928: he too made photograms, but far from Parisian Surrealism."
+    },
+    "explication": "Man Ray (1890–1976) made the photogram so much his own that his prints ended up bearing his name; with Lee Miller, he also rediscovered the solarization process.\n\nSource: https://fr.wikipedia.org/wiki/Man_Ray",
+    "astuce": "A photogram signed Man RAY is a RAYograph."
+  },
+  {
+    "id": "be0babec-0586-4972-bec0-bd58625a9ad3",
+    "statut": "traduite",
+    "enonce": "Which king had the Sainte-Chapelle in Paris built, consecrated in 1248, to house the Crown of Thorns?",
+    "reponse": "Saint Louis",
+    "choix": [
+      "Saint Louis",
+      "Philip Augustus",
+      "Philip the Fair",
+      "Louis XI"
+    ],
+    "notesParChoix": null,
+    "explication": "Louis IX acquired the Crown of Thorns in 1239 from Baldwin II, Latin Emperor of Constantinople; the chapel, built in less than seven years, was consecrated on April 26, 1248.\n\nSource: https://fr.wikipedia.org/wiki/Sainte-Chapelle",
+    "astuce": "The SAINTE-Chapelle was built at the wish of a SAINT king: Saint Louis."
+  },
+  {
+    "id": "203b26fa-f64d-4d69-816a-9c5ecf706bb3",
+    "statut": "traduite",
+    "enonce": "Which Italian Renaissance sculptor, a forerunner of Michelangelo, is known above all for his bronze statue of “David,” one of the first freestanding nudes since Antiquity?",
+    "reponse": "Donatello",
+    "choix": [
+      "Donatello",
+      "Verrocchio",
+      "Ghiberti",
+      "Brunelleschi"
+    ],
+    "notesParChoix": {
+      "Verrocchio": "His bronze David (c. 1472–1475), inspired by Donatello's, is dressed as a young page: it is not a nude.",
+      "Ghiberti": "A goldsmith and sculptor, best known for the bronze doors of the Florence Baptistery, including the Gates of Paradise (1425–1452).",
+      "Brunelleschi": "A friend of Donatello, best known as the architect of the dome of Florence Cathedral."
+    },
+    "explication": "His statue, made more than half a century before Michelangelo's, shows the biblical hero just after his victory.\n\nSource: https://fr.wikipedia.org/wiki/Donatello",
+    "astuce": "Donatello and Michelangelo: two Ninja Turtles and two Davids — Donatello's came first."
+  },
+  {
+    "id": "7a68542b-fe95-4651-a77c-241d348d5ef8",
+    "statut": "traduite",
+    "enonce": "Which sculptor, a forerunner of abstraction in sculpture, created the many versions of “Bird in Space”?",
+    "reponse": "Constantin Brâncuși",
+    "choix": [
+      "Constantin Brâncuși",
+      "Alberto Giacometti",
+      "Auguste Rodin",
+      "Ossip Zadkine"
+    ],
+    "notesParChoix": {
+      "Alberto Giacometti": "Swiss sculptor of threadlike figures, not the author of Bird in Space.",
+      "Auguste Rodin": "French sculptor (1840–1917), father of modern sculpture but still figurative; Brâncuși spent only a month in his studio, in 1907.",
+      "Ossip Zadkine": "French sculptor born in Vitebsk, in the Russian Empire, a master of Cubist sculpture, not of these streamlined birds."
+    },
+    "explication": "Constantin Brâncuși (1876–1957), a Romanian sculptor who became a French citizen in 1952, made sixteen versions of “Bird in Space” from 1923 on, seven in marble and nine in bronze; one of them was at the heart of a famous U.S. customs case, which he won in 1928.\n\nSource: https://fr.wikipedia.org/wiki/Oiseau_dans_l%27espace",
+    "astuce": "Bird in Space looks ready to fly off a BRANCh: BRANCuși's."
+  },
+  {
+    "id": "3a81593a-ab28-4b93-8c89-63625ad937a8",
+    "statut": "traduite",
+    "enonce": "Which musical style, born in New Orleans in the early 20th century, blends African and European influences around improvisation?",
+    "reponse": "Jazz",
+    "choix": [
+      "Jazz",
+      "Blues",
+      "Rock",
+      "Gospel"
+    ],
+    "notesParChoix": {
+      "Blues": "Emerged in the 19th century in the rural American South, notably in the Mississippi Delta: it fed into jazz, but was not born in New Orleans.",
+      "Rock": "Emerged in the United States in the 1950s, long after jazz, from which it borrows certain elements.",
+      "Gospel": "Christian song of African American churches, heir to the Negro spirituals: religious music, not a style born in the bands of New Orleans."
+    },
+    "explication": "Jazz was born in New Orleans from the music of enslaved African Americans and European music, branching out over the century into many currents — swing, bebop, free jazz — and spreading around the world.\n\nSource: https://fr.wikipedia.org/wiki/Jazz",
+    "astuce": "We say “New Orleans jazz”: the first style of jazz bears the name of its hometown."
+  },
+  {
+    "id": "0f92ae25-13f3-4e76-b2ee-f1a543a0ecdd",
+    "statut": "traduite",
+    "enonce": "Which painting by Paul Sérusier (1888), painted under Gauguin's direction, helped give birth to the Nabis movement?",
+    "reponse": "The Talisman",
+    "choix": [
+      "The Talisman",
+      "Vision After the Sermon",
+      "The Yellow Christ",
+      "Where Do We Come From? What Are We? Where Are We Going?"
+    ],
+    "notesParChoix": null,
+    "explication": "Painted in October 1888 in Pont-Aven, in the Bois d'Amour, this small landscape on wood bears on its back the inscription “under the direction of Gauguin.” Brought back to Paris, it became the manifesto of the Nabis, who named it The Talisman. The other three paintings are by Gauguin himself.\n\nSource: https://fr.wikipedia.org/wiki/Le_Talisman,_l%27Aven_au_Bois_d%27Amour",
+    "astuce": "The Nabis — “prophets” in Hebrew — kept this small panel like a sacred object: a talisman."
+  },
+  {
+    "id": "67ecdd41-72cb-4a9a-a58b-6b4feda47995",
+    "statut": "traduite",
+    "enonce": "What term describes the apparent ease attributed to Raphael in even his most complex compositions?",
+    "reponse": "Sprezzatura",
+    "choix": [
+      "Sprezzatura",
+      "Terribilità",
+      "Non finito",
+      "Componimento inculto"
+    ],
+    "notesParChoix": {
+      "Terribilità": "The grand, awe-inspiring power that contemporaries saw in Michelangelo, that of the David or the Moses.",
+      "Non finito": "The aesthetic of the unfinished, that of Michelangelo's sculptures, and later Rodin's.",
+      "Componimento inculto": "Leonardo da Vinci's “untutored composition”: sketching by going over the lines again and again."
+    },
+    "explication": "The word comes from The Book of the Courtier (1528) by Baldassare Castiglione, a friend of Raphael: a “certain nonchalance that conceals art” and makes the most difficult things seem effortless.\n\nSource: https://fr.wikipedia.org/wiki/Sprezzatura",
+    "astuce": "SPREZZATURA comes from sprezzare, “to scorn”: you show scorn for effort, as if it all came easily."
+  },
+  {
+    "id": "b557960f-48a7-4d05-abf2-198472e4fcbe",
+    "statut": "traduite",
+    "enonce": "What Italian term describes the grandiose, awe-inspiring quality of Michelangelo's art?",
+    "reponse": "Terribilità",
+    "choix": [
+      "Terribilità",
+      "Sprezzatura",
+      "Maniera",
+      "Sfumato"
+    ],
+    "notesParChoix": {
+      "Sprezzatura": "A nonchalance that hides effort, the courtier's virtue according to Castiglione in “The Book of the Courtier” (1528).",
+      "Maniera": "The “manner,” an artist's own touch; from “bella maniera” comes the word “Mannerism.”",
+      "Sfumato": "A technique of softened outlines, blurred “like smoke,” theorized by Leonardo da Vinci."
+    },
+    "explication": "In the 16th century, his contemporaries used the word for the power of his works, above all his statues with their wrathful gaze, such as the “David” or the “Moses.”\n\nSource: https://fr.wikipedia.org/wiki/Terribilità",
+    "astuce": "TERRIBILità, as in terribile, “terrible”: Julius II found Michelangelo an “uomo terribile.”"
+  },
+  {
+    "id": "5d3bf6fe-bbcf-4325-bd1b-77af5936509d",
+    "statut": "traduite",
+    "enonce": "Which treatise by Leon Battista Alberti (1435) sets out the theory of geometric perspective and compares a painting to an open window onto the story?",
+    "reponse": "De Pictura",
+    "choix": [
+      "De Pictura",
+      "De re aedificatoria",
+      "Le Vite",
+      "I Quattro Libri dell'Architettura"
+    ],
+    "notesParChoix": {
+      "De re aedificatoria": "A treatise by Alberti indeed, but on architecture, and printed in 1485.",
+      "Le Vite": "Giorgio Vasari's Lives of the Most Excellent Painters (1550): artists' biographies, not a treatise on perspective.",
+      "I Quattro Libri dell'Architettura": "Andrea Palladio's treatise on architecture, published in Venice in 1570."
+    },
+    "explication": "Written in Latin in 1435, then in Italian (Della pittura) in 1436, De Pictura sets out the rules of linear perspective for the first time. Alberti describes the painting as an open window through which one looks at the “story” (istoria), that is, the painted scene.\n\nSource: https://fr.wikipedia.org/wiki/De_pictura",
+    "astuce": "“Pictura” is Latin for “painting”: De Pictura is Alberti's treatise on the art of painting."
+  },
+  {
+    "id": "47035e33-c9bf-4d47-8a39-94d838fcb37e",
+    "statut": "traduite",
+    "enonce": "Which American trumpeter, who released the album “Kind of Blue” in 1959, shaped several major turns in jazz over the course of his career?",
+    "reponse": "Miles Davis",
+    "choix": [
+      "Miles Davis",
+      "Louis Armstrong",
+      "Chet Baker",
+      "Freddie Hubbard"
+    ],
+    "notesParChoix": {
+      "Louis Armstrong": "Trumpeter and singer born in New Orleans in 1901, a jazz pioneer known for “What a Wonderful World”: “Kind of Blue” isn't his.",
+      "Chet Baker": "Trumpeter and singer, a leading figure of West Coast cool jazz in the 1950s; he doesn't play on “Kind of Blue.”",
+      "Freddie Hubbard": "Hard bop trumpeter who rose to fame around 1960, an alumnus of Art Blakey's Jazz Messengers; he doesn't play on “Kind of Blue.”"
+    },
+    "explication": "Over the decades he moved through bebop, cool jazz, modal jazz — that of “Kind of Blue,” often cited as the best-selling jazz record of all time — and then jazz fusion.\n\nSource: https://fr.wikipedia.org/wiki/Miles_Davis",
+    "astuce": "MILES Davis covered MILES of jazz: bebop, cool, modal, then fusion."
+  },
+  {
+    "id": "204b572d-ef43-4680-baaa-25ad16bb0b0a",
+    "statut": "traduite",
+    "enonce": "In counterpoint, what type of motion describes two voices that move while keeping the same interval between them?",
+    "reponse": "Parallel motion",
+    "choix": [
+      "Parallel motion",
+      "Oblique motion",
+      "Contrary motion",
+      "Conjunct motion"
+    ],
+    "notesParChoix": {
+      "Oblique motion": "One voice stays on the same note while the other moves up or down.",
+      "Contrary motion": "The two voices move in opposite directions: one rises as the other falls.",
+      "Conjunct motion": "A melodic term: a single voice moves to a neighboring note, saying nothing about the relation between two voices."
+    },
+    "explication": "Two voices in parallel motion keep the same interval from one note to the next. In principle, counterpoint allows this parallelism only in thirds and sixths: in fifths or octaves, the voices tend to merge into one another. If they move in the same direction but the interval changes, it is called similar (or direct) motion.\n\nSource: https://fr.wikipedia.org/wiki/Conduite_des_voix",
+    "astuce": "Parallel motion, like two rails: the two voices move forward without the gap between them changing."
+  },
+  {
+    "id": "cee53ac5-73ec-4a5b-ae6d-cee5435e9ac8",
+    "statut": "traduite",
+    "enonce": "Which French-American artist created the colorful monumental sculptures called “Nanas,” as well as the Stravinsky Fountain in Paris?",
+    "reponse": "Niki de Saint Phalle",
+    "choix": [
+      "Niki de Saint Phalle",
+      "Louise Bourgeois",
+      "Louise Nevelson",
+      "Marisol Escobar"
+    ],
+    "notesParChoix": {
+      "Louise Bourgeois": "Also a French-American sculptor, but not the creator of the Nanas.",
+      "Louise Nevelson": "American sculptor of monochrome wooden assemblages.",
+      "Marisol Escobar": "French-Venezuelan-American Pop Art sculptor, known for assemblages of wood, plaster and clothing: not the Nanas."
+    },
+    "explication": "Niki de Saint Phalle (1930–2002) created the Nanas, colorful monumental female sculptures, and made the Stravinsky Fountain in Paris with Jean Tinguely.\n\nSource: https://fr.wikipedia.org/wiki/Niki_de_Saint_Phalle",
+    "astuce": "N for Nanas, N for Niki de Saint Phalle."
+  },
+  {
+    "id": "c617cd07-8a43-4b64-beb1-cc43786be37b",
+    "statut": "traduite",
+    "enonce": "Which cadence, moving from scale degree V to degree VI, gives an “unstable” feeling and typically serves to keep a musical phrase going?",
+    "reponse": "Deceptive cadence",
+    "choix": [
+      "Deceptive cadence",
+      "Plagal cadence",
+      "Perfect authentic cadence",
+      "Imperfect authentic cadence"
+    ],
+    "notesParChoix": null,
+    "explication": "The dominant calls for degree I: by substituting degree VI, the deceptive cadence delays the conclusion, sometimes only briefly before a perfect cadence. When it leads to a modulation, it is called an avoided cadence.\n\nSource: https://fr.wikipedia.org/wiki/Cadence_harmonique",
+    "astuce": "DECEPTIVE, like a broken promise: the dominant announces a return to I, then slips off to VI."
+  },
+  {
+    "id": "54921eb3-3e1f-4c3c-8fc7-74ab3fdd9345",
+    "statut": "a-adapter",
+    "raison": "Nomenclature des cadences différente en anglais : « imperfect cadence » désigne en Grande-Bretagne la demi-cadence ; traduit en termes américains (perfect/imperfect authentic cadence), dont la définition exige en plus la tonique au soprano, ce que la question et ses notes ne disent pas. À relire par quelqu'un qui connaît la théorie anglophone.",
+    "enonce": "Which cadence, moving from the chord on degree V to the chord on degree I, both in root position, marks the strongest conclusion of a musical phrase?",
+    "reponse": "Perfect authentic cadence",
+    "choix": [
+      "Perfect authentic cadence",
+      "Imperfect authentic cadence",
+      "Plagal cadence",
+      "Half cadence"
+    ],
+    "notesParChoix": {
+      "Imperfect authentic cadence": "The same V–I progression, but with at least one chord inverted: a more passing rest, likened to a semicolon.",
+      "Plagal cadence": "The IV–I progression, from subdominant to tonic: the solemn “Amen” ending, often after the last perfect cadence.",
+      "Half cadence": "A phrase left hanging on the dominant chord (V): a mere breath, likened to a comma."
+    },
+    "explication": "Likened to the period at the end of a sentence, the perfect cadence requires both chords to be in root position (not inverted); otherwise it is called an imperfect cadence.\n\nSource: https://fr.wikipedia.org/wiki/Cadence_harmonique",
+    "astuce": "PERFECT, from Latin perfectus, “completed”: V then I, nothing inverted, the phrase is done."
+  },
+  {
+    "id": "03c78e53-55fd-4bce-bc39-e8d510f58179",
+    "statut": "traduite",
+    "enonce": "Which American painter, who settled in New Mexico, is famous for her close-ups of flowers bordering on abstraction and her desert landscapes?",
+    "reponse": "Georgia O'Keeffe",
+    "choix": [
+      "Georgia O'Keeffe",
+      "Frida Kahlo",
+      "Louise Nevelson",
+      "Lee Krasner"
+    ],
+    "notesParChoix": {
+      "Frida Kahlo": "Mexican painter of painful self-portraits, not these American flowers.",
+      "Louise Nevelson": "American sculptor of wooden assemblages, not a painter of flowers.",
+      "Lee Krasner": "A New York Abstract Expressionist painter, with neither these flowers nor these deserts."
+    },
+    "explication": "Georgia O'Keeffe (1887–1986) became famous for her close-ups of flowers and her landscapes of the New Mexico desert, where she settled for good in 1949.\n\nSource: https://fr.wikipedia.org/wiki/Georgia_O%27Keeffe",
+    "astuce": "Her name is GEORGIA, like a state, and she paints the desert of another one: New Mexico."
+  },
+  {
+    "id": "7e89fb41-0db5-4532-bd58-ee905657d9c5",
+    "statut": "traduite",
+    "enonce": "Which American photographer, hired by the Farm Security Administration during the Great Depression, took the famous 1936 portrait “Migrant Mother”?",
+    "reponse": "Dorothea Lange",
+    "choix": [
+      "Dorothea Lange",
+      "Margaret Bourke-White",
+      "Diane Arbus",
+      "Berenice Abbott"
+    ],
+    "notesParChoix": {
+      "Margaret Bourke-White": "A contemporary American photojournalist, but not the author of this portrait.",
+      "Diane Arbus": "A later American photographer, known for portraits of people on the margins, another generation.",
+      "Berenice Abbott": "A contemporary American photographer, famous for her views of New York."
+    },
+    "explication": "The mother photographed in March 1936 in Nipomo, California, is Florence Owens Thompson, 32, mother of seven. Lange was then working for the Resettlement Administration, the future Farm Security Administration.\n\nSource: https://guides.loc.gov/migrant-mother",
+    "astuce": "Migrant Mother shows a family LANGuishing in the Depression: the photo is by Dorothea LANGE."
+  },
+  {
+    "id": "f23649fd-a3b6-4611-b2d8-011bffc5f9e2",
+    "statut": "traduite",
+    "enonce": "Which artistic and cultural period, beginning in Italy in the 14th century before spreading throughout Europe, marks a return to the aesthetic ideals of Greco-Roman Antiquity?",
+    "reponse": "The Renaissance",
+    "choix": [
+      "The Renaissance",
+      "The Baroque",
+      "Classicism",
+      "Mannerism"
+    ],
+    "notesParChoix": null,
+    "explication": "It went hand in hand with a new outlook on the world, religious reforms, the rise of printing and the great voyages of discovery.\n\nSource: https://fr.wikipedia.org/wiki/Renaissance_(p%C3%A9riode_historique)",
+    "astuce": "RENAISSANCE is French for “rebirth”: Greco-Roman Antiquity reborn in Italy."
+  },
+  {
+    "id": "cbd904d1-a257-44f3-be87-a03e22fccf0d",
+    "statut": "traduite",
+    "enonce": "Which technique of very flat bas-relief, developed by Donatello, uses perspective to create an impression of depth?",
+    "reponse": "Stiacciato",
+    "choix": [
+      "Stiacciato",
+      "Cloisonnism",
+      "Sfumato",
+      "Trompe-l'œil"
+    ],
+    "notesParChoix": {
+      "Cloisonnism": "A painting technique named in 1888: flat areas of color outlined in a dark contour, as in cloisonné enamels.",
+      "Sfumato": "A painting technique, not a sculpted relief.",
+      "Trompe-l'œil": "A pictorial genre that creates the illusion of reality on a painted surface, not a technique of sculpted relief."
+    },
+    "explication": "This relief is sometimes only a few millimeters thick. Its oldest known example is Saint George Freeing the Princess (1416–1417), which Donatello carved in marble beneath his statue of Saint George in Florence.\n\nSource: https://fr.wikipedia.org/wiki/Stiacciato",
+    "astuce": "Stiacciato comes from the Italian schiacciato, “squashed”: a relief squashed against its background."
+  },
+  {
+    "id": "389f7387-60d7-46f0-ba3d-29969d28b47a",
+    "statut": "traduite",
+    "enonce": "Which painting technique consists of applying colors to plaster that is still wet?",
+    "reponse": "Fresco",
+    "choix": [
+      "Fresco",
+      "Watercolor",
+      "Tempera",
+      "Encaustic"
+    ],
+    "notesParChoix": {
+      "Watercolor": "A light, water-based paint, usually applied to paper: not to plaster.",
+      "Tempera": "Colors bound with glue, gum or egg; on a wall, it is applied to plaster that is already dry (“a secco”), the opposite of fresco.",
+      "Encaustic": "Colors mixed with melted wax and applied hot, as in the Fayum portraits."
+    },
+    "explication": "This technique, used notably by Michelangelo in the Sistine Chapel, requires painting quickly before the plaster dries, which makes any correction nearly impossible once a section is done.\n\nSource: https://fr.wikipedia.org/wiki/Fresque",
+    "astuce": "Fresco comes from the Italian fresco, “fresh”: you paint on plaster that is still fresh."
+  },
+  {
+    "id": "f66d1ae6-7e24-4f1b-a965-e79e51d6d950",
+    "statut": "traduite",
+    "enonce": "Which painting technique, adopted by Gauguin in Pont-Aven in 1888, outlines broad flat areas of color with a dark line, like a stained-glass window?",
+    "reponse": "Cloisonnism",
+    "choix": [
+      "Cloisonnism",
+      "Divisionism",
+      "Fauvism",
+      "Sfumato"
+    ],
+    "notesParChoix": null,
+    "explication": "The critic Édouard Dujardin coined the word in 1888 for the canvases of Louis Anquetin, who had developed the method with Émile Bernard; it won over Gauguin when Bernard joined him in Brittany.\n\nSource: https://www.larousse.fr/encyclopedie/peinture/cloisonnisme/151622",
+    "astuce": "CLOISONnism, like CLOISONné enamel: each flat patch of color walled in by a dark line."
+  },
+  {
+    "id": "11838b49-ba99-4e1a-80a7-94b585d0c4d7",
+    "statut": "traduite",
+    "enonce": "Who, with his company, built the “300-meter tower,” the centerpiece of the 1889 World's Fair in Paris?",
+    "reponse": "Gustave Eiffel",
+    "choix": [
+      "Gustave Eiffel",
+      "Georges-Eugène Haussmann",
+      "Le Corbusier",
+      "Auguste Perret"
+    ],
+    "notesParChoix": null,
+    "explication": "Designed by two engineers from the Eiffel company, Maurice Koechlin and Émile Nouguier, with the architect Stephen Sauvestre, the tower was built by Gustave Eiffel, who had bought the patent from them. Criticized by many artists during its construction, who found it ugly, it was only meant to stand for 20 years before being demolished — it was saved by its usefulness for radio transmissions.\n\nSource: https://fr.wikipedia.org/wiki/Gustave_Eiffel",
+    "astuce": "You know the “300-meter tower” by its other name: the EIFFEL Tower."
+  },
+  {
+    "id": "4d1801bd-79a5-409f-a2da-17b70abd365e",
+    "statut": "traduite",
+    "enonce": "Who created “Zebra” in 1937, often considered the first work of Op Art, the geometric art based on optical illusions?",
+    "reponse": "Victor Vasarely",
+    "choix": [
+      "Victor Vasarely",
+      "Bridget Riley",
+      "Jesús Rafael Soto",
+      "François Morellet"
+    ],
+    "notesParChoix": {
+      "Bridget Riley": "A British Op Art artist too, but not the “father” of the movement.",
+      "Jesús Rafael Soto": "Venezuelan artist of kinetic art, close to Op Art, but a different founding figure.",
+      "François Morellet": "French artist of geometric and kinetic art, a contemporary of Vasarely."
+    },
+    "explication": "Victor Vasarely (1906–1997), born in Pécs (then in Austria-Hungary) and naturalized French in 1961, is recognized as the father of Op Art; his “Zebra” (1937) is considered the first work of the genre.\n\nSource: https://fr.wikipedia.org/wiki/Victor_Vasarely",
+    "astuce": "Zebra stripes make the eye swim: Vasarely's black-and-white Zebra heralds Op Art."
+  },
+  {
+    "id": "f88278e8-2eb9-41bf-ba44-fa3a5167e4ff",
+    "statut": "traduite",
+    "enonce": "Who sculpted “Walking Man,” a threadlike figure considered the artist's masterpiece?",
+    "reponse": "Alberto Giacometti",
+    "choix": [
+      "Alberto Giacometti",
+      "Constantin Brâncuși",
+      "Germaine Richier",
+      "César Baldaccini"
+    ],
+    "notesParChoix": {
+      "Constantin Brâncuși": "Romanian sculptor: Walking Man is not his.",
+      "Germaine Richier": "French sculptor: Walking Man is not hers.",
+      "César Baldaccini": "French sculptor of a younger generation: Walking Man is not his."
+    },
+    "explication": "The Swiss sculptor's “Walking Man I” (1960) appeared on the back of the 100-franc note from 1998 to 2019; in 2010, a cast sold for 74.2 million euros at Sotheby's.\n\nSource: https://fr.wikipedia.org/wiki/Alberto_Giacometti",
+    "astuce": "GiacomETTI's figures are as thin as spaghETTI."
+  },
+  {
+    "id": "5806fe20-ea8c-4c73-9630-66765a53b96a",
+    "statut": "traduite",
+    "enonce": "On which degree of the scale is the dominant chord built?",
+    "reponse": "The 5th degree",
+    "choix": [
+      "The 5th degree",
+      "The 3rd degree",
+      "The 2nd degree",
+      "The 7th degree"
+    ],
+    "notesParChoix": {
+      "The 3rd degree": "The mediant: it is where the seventh of the dominant chord resolves down to, not the degree it is built on.",
+      "The 2nd degree": "The supertonic carries a pre-dominant chord, which often comes just before the dominant chord in cadences.",
+      "The 7th degree": "The leading tone: the chord built on it serves as a dominant seventh without its root — its root is still the 5th degree."
+    },
+    "explication": "The dominant chord is built on the 5th degree of the scale, the dominant (G in C major), a perfect fifth above the tonic. Enriched with a seventh (G–B–D–F), it becomes the dominant seventh chord: its third, the leading tone, rises to the tonic and its seventh falls to the 3rd degree, hence the tension that calls for the tonic chord.\n\nSource: https://fr.wikipedia.org/wiki/Dominante",
+    "astuce": "In “V7,” the dominant seventh, the Roman numeral V gives the degree: the 5th."
+  },
+  {
+    "id": "9099336e-4751-45e8-b197-41a03d4e6ac9",
+    "statut": "traduite",
+    "enonce": "On which great pilgrimage route stands the Last Judgment tympanum (12th century) of the Abbey Church of Sainte-Foy in Conques?",
+    "reponse": "The Way of St. James",
+    "choix": [
+      "The Way of St. James",
+      "The Via Francigena",
+      "The Mont-Saint-Michel Way",
+      "The Pilgrims' Way to Canterbury"
+    ],
+    "notesParChoix": {
+      "The Via Francigena": "A pilgrimage route from Canterbury to Rome, through France and Switzerland: it doesn't go through Conques.",
+      "The Mont-Saint-Michel Way": "The pilgrims' “chemins montois,” walked by the “miquelots,” converge on the Norman abbey, not on the Rouergue.",
+      "The Pilgrims' Way to Canterbury": "The Pilgrims' Way leads from Winchester to the tomb of Thomas Becket in Canterbury, England."
+    },
+    "explication": "Conques is a major stop on the Via Podiensis, the route from Le Puy-en-Velay to Santiago de Compostela, and its abbey church has been a UNESCO World Heritage Site since 1998 as part of the Routes of Santiago de Compostela in France.\n\nSource: https://fr.wikipedia.org/wiki/Abbatiale_Sainte-Foy_de_Conques",
+    "astuce": "CONQUES, from the Latin concha, “shell,” for its hollow setting: the shell of Compostela."
+  },
+  {
+    "id": "3c364c96-2c2d-49d3-b315-487ad27fd1cf",
+    "statut": "traduite",
+    "enonce": "A triad is made up of a root, a third and a fifth. Which note determines whether the chord is major or minor?",
+    "reponse": "The third",
+    "choix": [
+      "The third",
+      "The root",
+      "The fifth",
+      "None of the three"
+    ],
+    "notesParChoix": {
+      "The root": "It gives the chord its name (C for C–E–G), whether major or minor.",
+      "The fifth": "Perfect in the major chord as in the minor; altering it gives an augmented or diminished chord.",
+      "None of the three": "Not so: the third, major or minor, is enough to decide."
+    },
+    "explication": "A major third (two whole steps, like C–E): the chord is major; a minor third (a step and a half, like C–E♭): it is minor. The fifth, for its part, is perfect in both; raising or lowering it gives another chord, augmented or diminished.\n\nSource: https://fr.wikipedia.org/wiki/Accord_parfait",
+    "astuce": "The THIRD is the THIRD-party referee: in the middle of the chord, it settles major vs. minor."
+  },
+  {
+    "id": "bf2cbbda-deda-4cb7-aa1a-c8804b20b0e0",
+    "statut": "traduite",
+    "enonce": "How many protons does a carbon atom have?",
+    "reponse": "6",
+    "choix": [
+      "6",
+      "12",
+      "8",
+      "4"
+    ],
+    "notesParChoix": {
+      "12": "The mass number of carbon-12: it counts the protons and neutrons in the nucleus.",
+      "8": "The atomic number of oxygen.",
+      "4": "The number of valence electrons in carbon, hence its four covalent bonds."
+    },
+    "explication": "The number of protons, or atomic number, defines the element: any atom with 6 of them is carbon, whatever its number of neutrons. Carbon is the basic element of all known forms of life.\n\nSource: https://fr.wikipedia.org/wiki/Carbone",
+    "astuce": "Carbon-12 = 6 protons + 6 neutrons: the protons make up only half."
+  },
+  {
+    "id": "208a8a78-bfd8-4578-bf62-4c7f61c6ab52",
+    "statut": "traduite",
+    "enonce": "What do you call two atoms of the same chemical element that have a different number of neutrons?",
+    "reponse": "Isotopes",
+    "choix": [
+      "Isotopes",
+      "Isomers",
+      "Ions",
+      "Allotropes"
+    ],
+    "notesParChoix": null,
+    "explication": "Carbon-12 and carbon-14, used for dating, are two isotopes of the same element, carbon — they have the same number of protons but not the same number of neutrons.\n\nSource: https://fr.wikipedia.org/wiki/Isotope",
+    "astuce": "ISOTOPE, from the Greek isos, “same,” and topos, “place”: the same box in the periodic table."
+  },
+  {
+    "id": "11e755c0-20fa-4349-8f55-6e0ff8e76212",
+    "statut": "traduite",
+    "enonce": "What do you call two atoms of the same chemical element with a different number of neutrons?",
+    "reponse": "Isotopes",
+    "choix": [
+      "Isotopes",
+      "Isomers",
+      "Ions",
+      "Allotropes"
+    ],
+    "notesParChoix": null,
+    "explication": "Carbon-12 and carbon-14 are two isotopes of carbon: they have practically the same chemical properties, but carbon-14, which is radioactive, makes it possible to date ancient organic materials.\n\nSource: https://fr.wikipedia.org/wiki/Isotope",
+    "astuce": "Isotope means “in the same place” in Greek: same box in the periodic table, so same element."
+  },
+  {
+    "id": "32c3074d-0ca2-4d95-a58e-bd832c4a412c",
+    "statut": "traduite",
+    "enonce": "What is the name of the atmospheric layer, named after the O3 molecules concentrated in it, that protects the Earth from ultraviolet rays?",
+    "reponse": "The ozone layer",
+    "choix": [
+      "The ozone layer",
+      "The stratosphere",
+      "The ionosphere",
+      "The troposphere"
+    ],
+    "notesParChoix": {
+      "The stratosphere": "The second layer of the atmosphere: it contains the ozone layer, but ozone there is only a very dilute gas, a few parts per million of the air.",
+      "The ionosphere": "The upper atmosphere, roughly 60 to 1,000 km up, where the gases are partly ionized; it reflects radio waves. The protective ozone lies lower.",
+      "The troposphere": "The lowest layer of the atmosphere, up to 8 to 15 km; the ozone that forms there is a pollutant, not a shield."
+    },
+    "explication": "Located in the stratosphere, this layer absorbs most of the Sun's harmful ultraviolet rays — its partial destruction by CFCs in the 1980s led to the Montreal Protocol.\n\nSource: https://fr.wikipedia.org/wiki/Couche_d%27ozone",
+    "astuce": "OZONE sounds like “O-zone”: the zone of O3 molecules that filters out UV."
+  },
+  {
+    "id": "98a4e94d-bcce-4efd-9ebf-ad7348bef52e",
+    "statut": "traduite",
+    "enonce": "What do you call the chemical breakdown of a substance by an electric current?",
+    "reponse": "Electrolysis",
+    "choix": [
+      "Electrolysis",
+      "Distillation",
+      "Chromatography",
+      "Crystallization"
+    ],
+    "notesParChoix": {
+      "Distillation": "Separates the liquids in a mixture by boiling and then condensation: heat does the work, not current.",
+      "Chromatography": "Separates the substances in a mixture by how they migrate along a medium, with neither current nor breakdown.",
+      "Crystallization": "A substance turning into an ordered solid crystal, without breaking down."
+    },
+    "explication": "This process is used, for example, to produce hydrogen and oxygen gas from water, or to extract aluminum from its ore.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89lectrolyse",
+    "astuce": "ELECTRO-LYSIS: electricity + lysis, Greek for “loosening” — the current that undoes matter."
+  },
+  {
+    "id": "a21b5d48-1098-4147-b730-f6bb448339ab",
+    "statut": "traduite",
+    "enonce": "What is the name of the family of very unreactive chemical elements that includes helium, neon and argon?",
+    "reponse": "The noble gases",
+    "choix": [
+      "The noble gases",
+      "The halogens",
+      "The alkali metals",
+      "The metalloids"
+    ],
+    "notesParChoix": {
+      "The halogens": "Group 17 (fluorine, chlorine, bromine, iodine): elements that are, on the contrary, very reactive.",
+      "The alkali metals": "Group 1 (lithium, sodium, potassium…): so reactive they are stored in oil, away from air.",
+      "The metalloids": "Elements with properties between those of metals and nonmetals, such as boron or silicon."
+    },
+    "explication": "Their outer electron shell, already full, makes them almost chemically inert. They are also called “rare gases,” a misnomer: argon makes up nearly 1% of the atmosphere.\n\nSource: https://fr.wikipedia.org/wiki/Gaz_noble",
+    "astuce": "NOBLE like gold, the noble metal: gases too proud to bond with other elements."
+  },
+  {
+    "id": "db82f854-65cc-4968-a0a2-44b90ccd1f24",
+    "statut": "traduite",
+    "enonce": "What do you call the chemical bond formed when two atoms share one or more pairs of electrons?",
+    "reponse": "Covalent bond",
+    "choix": [
+      "Covalent bond",
+      "Ionic bond",
+      "Metallic bond",
+      "Hydrogen bond"
+    ],
+    "notesParChoix": null,
+    "explication": "This type of bond, typical of molecules such as water (H2O) or methane (CH4), can also be double or triple: the two atoms then share two or three pairs of electrons.\n\nSource: https://fr.wikipedia.org/wiki/Liaison_covalente",
+    "astuce": "COvalent, with the CO- of CO-owner: the atoms jointly own the electrons they share."
+  },
+  {
+    "id": "40f4ca2a-7c65-4851-ae3d-565e15183295",
+    "statut": "traduite",
+    "enonce": "What is the name of the chemical reaction between a fat and a strong base that produces soap and glycerin?",
+    "reponse": "Saponification",
+    "choix": [
+      "Saponification",
+      "Esterification",
+      "Hydrogenation",
+      "Polymerization"
+    ],
+    "notesParChoix": {
+      "Esterification": "It is the reverse reaction, forming an ester from an acid and an alcohol.",
+      "Hydrogenation": "It adds hydrogen to oils to make them solid, as for some margarines: it yields neither soap nor glycerin.",
+      "Polymerization": "It is the reaction that links monomers into a chain, unrelated to soap."
+    },
+    "explication": "Saponification is the reaction between a fatty acid ester (a fat) and a strong base such as lye (sodium hydroxide), producing a soap (a fatty acid salt) and glycerin.\n\nSource: https://fr.wikipedia.org/wiki/Saponification",
+    "astuce": "SAPOnification, from the Latin sapo, “soap”: the reaction that makes soap."
+  },
+  {
+    "id": "860abab1-b7bd-49b3-b425-970a59ec9b49",
+    "statut": "traduite",
+    "enonce": "What is the name of the direct change of state from a solid to a gas, without going through the liquid state?",
+    "reponse": "Sublimation",
+    "choix": [
+      "Sublimation",
+      "Condensation",
+      "Melting",
+      "Deposition"
+    ],
+    "notesParChoix": {
+      "Condensation": "The reverse path: from gas to a condensed state, liquid or solid, like the fog on a mirror.",
+      "Melting": "From solid to liquid: precisely the step that sublimation skips.",
+      "Deposition": "The exact reverse: from gas directly to solid, like frost."
+    },
+    "explication": "Dry ice (solid CO2) and mothballs (naphthalene) sublimate this way at room temperature and normal atmospheric pressure.\n\nSource: https://fr.wikipedia.org/wiki/Sublimation_(physique)",
+    "astuce": "SUBLIMation, from the Latin sublimare, “to raise”: the solid rises straight into vapor."
+  },
+  {
+    "id": "43f4d823-7a62-486e-a162-f1086063887e",
+    "statut": "traduite",
+    "enonce": "What do you call the change from liquid to gas that occurs at the surface of a liquid, at any temperature?",
+    "reponse": "Evaporation",
+    "choix": [
+      "Evaporation",
+      "Boiling",
+      "Sublimation",
+      "Condensation"
+    ],
+    "notesParChoix": {
+      "Boiling": "It occurs throughout the liquid, with bubbles, at a fixed temperature for a given pressure (100 °C for water at standard atmospheric pressure).",
+      "Sublimation": "The direct change from solid to gas, without going through the liquid state, as with dry ice.",
+      "Condensation": "The reverse change: from gas to a condensed state, liquid (also called liquefaction) or solid, like the fog on a cold mirror."
+    },
+    "explication": "Unlike boiling, which occurs throughout the liquid at a specific temperature, evaporation happens only at the surface and can take place at any temperature, even a cold one.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89vaporation",
+    "astuce": "Laundry dries on the line without ever boiling: that's evaporation."
+  },
+  {
+    "id": "2581222f-7b66-4728-883c-95f955d867b2",
+    "statut": "traduite",
+    "enonce": "What is the name of the chemical process by which iron, in contact with moist air, turns into rust?",
+    "reponse": "Corrosion",
+    "choix": [
+      "Corrosion",
+      "Fermentation",
+      "Combustion",
+      "Sublimation"
+    ],
+    "notesParChoix": null,
+    "explication": "The corrosion of iron results from a redox reaction with oxygen and water, forming hydrated iron oxide — unlike aluminum oxide, rust flakes off and does not protect the metal underneath.\n\nSource: https://fr.wikipedia.org/wiki/Corrosion",
+    "astuce": "Corrosion comes from the Latin corrodere, “to gnaw away”: rust GNAWS at iron."
+  },
+  {
+    "id": "f503595e-db4f-4f54-8caf-474af01c97d7",
+    "statut": "traduite",
+    "enonce": "What do you call a chemical species that, like water, can act sometimes as an acid and sometimes as a base?",
+    "reponse": "An ampholyte",
+    "choix": [
+      "An ampholyte",
+      "A buffer solution",
+      "A pH indicator",
+      "A catalyst"
+    ],
+    "notesParChoix": {
+      "A buffer solution": "It is a mixture, not a species: it keeps the pH roughly constant when a little acid or base is added.",
+      "A pH indicator": "It is a pair of two species, one acidic and one basic, with different colors: it signals the pH.",
+      "A catalyst": "It speeds up a reaction without being consumed, unrelated to acidic or basic character."
+    },
+    "explication": "A water molecule can give up a proton H⁺, acting as an acid, or take one in, acting as a base; two water molecules even exchange one between themselves: this is autoprotolysis, 2 H₂O ⇌ H₃O⁺ + HO⁻. Such a species is said to be amphoteric.\n\nSource: https://fr.wikipedia.org/wiki/Ampholyte",
+    "astuce": "AMPHolyte, from the Greek amphí, “on both sides”: acid on one side, base on the other."
+  },
+  {
+    "id": "6fdb85a3-827a-4462-902b-9ebe4143281e",
+    "statut": "traduite",
+    "enonce": "How is the crystal arrangement of sodium chloride described, in which each ion is surrounded by six ions of opposite charge forming an octahedron?",
+    "reponse": "A face-centered cubic structure",
+    "choix": [
+      "A face-centered cubic structure",
+      "A hexagonal close-packed structure",
+      "A body-centered cubic structure",
+      "A linear chain structure"
+    ],
+    "notesParChoix": {
+      "A hexagonal close-packed structure": "That is rather the structure of metals such as magnesium or zinc, not that of NaCl.",
+      "A body-centered cubic structure": "An ion at the center of a cube has eight neighbors there, at the corners: that is the arrangement of cesium chloride, not of salt.",
+      "A linear chain structure": "That is not the actual three-dimensional structure of the NaCl crystal."
+    },
+    "explication": "Sodium chloride forms two interpenetrating face-centered cubic sublattices, with 6:6 coordination between sodium and chloride ions.\n\nSource: https://fr.wikipedia.org/wiki/Chlorure_de_sodium",
+    "astuce": "Six neighbors, like the six FACES of a cube: salt is FACE-centered cubic."
+  },
+  {
+    "id": "6a0611f0-a6ec-436f-ba53-aba430e5e779",
+    "statut": "traduite",
+    "enonce": "Davy, Gay-Lussac and Thénard isolated impure boron as early as 1808: which Swedish chemist identified it as a chemical element in 1824?",
+    "reponse": "Jöns Jacob Berzelius",
+    "choix": [
+      "Jöns Jacob Berzelius",
+      "Anders Gustaf Ekeberg",
+      "Axel Fredrik Cronstedt",
+      "Carl Wilhelm Scheele"
+    ],
+    "notesParChoix": {
+      "Anders Gustaf Ekeberg": "Swedish chemist who discovered tantalum in 1802; he died in 1813, before boron was identified.",
+      "Axel Fredrik Cronstedt": "Cronstedt discovered nickel in 1751, more than seventy years before Berzelius identified boron.",
+      "Carl Wilhelm Scheele": "Scheele, another Swedish chemist, discovered oxygen and chlorine, but not boron."
+    },
+    "explication": "The boron obtained in 1808 was only 50% pure; the first sample of pure boron was not obtained until 1909, by the American chemist Ezekiel Weintraub.\n\nSource: https://fr.wikipedia.org/wiki/Bore",
+    "astuce": "B for Boron and for Berzelius, who proposed the chemical symbols still in use today."
+  }
+]

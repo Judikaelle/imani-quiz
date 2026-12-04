@@ -1,0 +1,910 @@
+[
+  {
+    "id": "bdc0634d-c534-419d-99ba-f5ff23eb8789",
+    "statut": "traduite",
+    "enonce": "How does auxin make a stem lit from one side bend toward the light?",
+    "reponse": "It moves to the shaded side, whose cells elongate faster",
+    "choix": [
+      "It moves to the shaded side, whose cells elongate faster",
+      "It moves to the shaded side, whose cells stop elongating",
+      "It moves to the lit side, whose cells elongate faster",
+      "It moves to the lit side, whose cells stop elongating"
+    ],
+    "notesParChoix": {
+      "It moves to the shaded side, whose cells stop elongating": "Auxin stimulates the elongation of stem cells: the side that receives it grows faster; it doesn't stop.",
+      "It moves to the lit side, whose cells elongate faster": "The reverse: auxin leaves the lit side; if it built up there, the stem would bend away from the light.",
+      "It moves to the lit side, whose cells stop elongating": "Auxin doesn't move toward the light, and it stimulates elongation rather than slowing it: the shaded side is the one that grows."
+    },
+    "explication": "Light is sensed mainly on the lit side by photoreceptors, the phototropins; auxin is then carried sideways to the dark side by PIN proteins, and that side, growing faster, tips the stem toward the light.\n\nSource: https://fr.wikipedia.org/wiki/Auxine",
+    "astuce": "AUXIN comes from the Greek auxein, to grow: it flees to the shade and makes the stem GROW there."
+  },
+  {
+    "id": "10086f9e-492d-4ea3-87f1-e45f01f54d53",
+    "statut": "traduite",
+    "enonce": "In the DNA double helix described by Watson and Crick, which base does adenine always pair with?",
+    "reponse": "Thymine",
+    "choix": [
+      "Thymine",
+      "Guanine",
+      "Cytosine",
+      "Uracil"
+    ],
+    "notesParChoix": {
+      "Guanine": "Always pairs with cytosine, not with adenine.",
+      "Cytosine": "Pairs with guanine in DNA; adenine does not pair with it.",
+      "Uracil": "Replaces thymine in RNA (where it does pair with adenine), but does not exist in DNA."
+    },
+    "explication": "Adenine always pairs with thymine (2 hydrogen bonds) and guanine with cytosine (3 hydrogen bonds) — the complementary pairing that makes semiconservative replication possible. Chargaff's rules, for their part, observe that DNA contains as much adenine as thymine, and as much guanine as cytosine.\n\nSource: https://fr.wikipedia.org/wiki/Paire_de_bases",
+    "astuce": "Straight letters together, round letters together: A with T, G with C."
+  },
+  {
+    "id": "74d9812f-f261-4e44-a872-8b902b464400",
+    "statut": "traduite",
+    "enonce": "In the ABO/Rh system, which blood type is considered the universal red blood cell donor?",
+    "reponse": "O-",
+    "choix": [
+      "O-",
+      "AB+",
+      "O+",
+      "AB-"
+    ],
+    "notesParChoix": {
+      "AB+": "That is the universal recipient (it can receive from every type), not the universal donor.",
+      "O+": "It carries the Rh-positive factor, which makes it incompatible with Rh-negative recipients.",
+      "AB-": "It carries the A and B antigens, incompatible with most recipients other than AB."
+    },
+    "explication": "O- red blood cells carry neither the A nor the B antigen nor the Rh factor, which makes them compatible with every recipient; conversely, AB+ is the universal recipient.\n\nSource: https://fr.wikipedia.org/wiki/Groupe_sanguin",
+    "astuce": "O- is a zero and a minus: zero A or B antigens (Germany writes it 0), and no Rh factor."
+  },
+  {
+    "id": "75d08aa1-6946-4e5b-a902-195b48ff7102",
+    "statut": "traduite",
+    "enonce": "In which direction does DNA polymerase synthesize the new DNA strand during replication?",
+    "reponse": "Always in the 5' to 3' direction",
+    "choix": [
+      "Always in the 5' to 3' direction",
+      "Always in the 3' to 5' direction",
+      "In either direction, depending on the strand",
+      "It synthesizes nothing; it only reads the template"
+    ],
+    "notesParChoix": {
+      "Always in the 3' to 5' direction": "That is the direction in which DNA polymerase reads the template strand, not the one in which it builds the new strand.",
+      "In either direction, depending on the strand": "Synthesis always runs the same way (5' to 3'); it's the orientation of the template strand that varies, forcing continuous or discontinuous synthesis.",
+      "It synthesizes nothing; it only reads the template": "Wrong: DNA polymerase is precisely the enzyme that catalyzes the addition of new nucleotides to the complementary strand."
+    },
+    "explication": "It can only add a nucleotide to the free 3' end of the growing strand, so it reads the template from 3' to 5': one strand is copied in one go, the other in pieces, the Okazaki fragments.\n\nSource: https://fr.wikipedia.org/wiki/ADN_polym%C3%A9rase",
+    "astuce": "Like a countdown: from 5 to 3, never the other way around."
+  },
+  {
+    "id": "9c2837bd-392f-4219-b196-95d65e093dd1",
+    "statut": "traduite",
+    "enonce": "Into how many body parts (tagmata) is an insect's body divided?",
+    "reponse": "3 (head, thorax, abdomen)",
+    "choix": [
+      "3 (head, thorax, abdomen)",
+      "2 (cephalothorax, abdomen)",
+      "4 (head, neck, thorax, abdomen)",
+      "5 distinct segments"
+    ],
+    "notesParChoix": {
+      "2 (cephalothorax, abdomen)": "This describes the body plan of arachnids, whose head and thorax are fused, not that of insects.",
+      "4 (head, neck, thorax, abdomen)": "Insects have no separate “neck” tagma in this three-part classification.",
+      "5 distinct segments": "Overestimates the number of tagmata; an insect's body plan has only three."
+    },
+    "explication": "An insect's body has three tagmata: the head, the thorax (bearing legs and wings) and the abdomen — unlike arachnids, whose head and thorax are fused into a cephalothorax.\n\nSource: https://fr.wikipedia.org/wiki/Insecte",
+    "astuce": "With insects, everything comes in threes: three body parts, three pairs of legs."
+  },
+  {
+    "id": "7c5783f3-2228-4f7c-b6f5-bcb1ab2685b5",
+    "statut": "traduite",
+    "enonce": "In what year was the completion of the Human Genome Project officially announced?",
+    "reponse": "2003",
+    "choix": [
+      "2003",
+      "1996",
+      "1953",
+      "2010"
+    ],
+    "notesParChoix": {
+      "1996": "The year Dolly the sheep was cloned, unrelated to sequencing the genome.",
+      "1953": "The year the DNA double helix was discovered, not when the genome was completed.",
+      "2010": "The project's completion had already been announced seven years earlier, in 2003."
+    },
+    "explication": "Announced on April 14, 2003, this so-called “complete” genome actually covered only about 92% of the DNA: the first sequence with no gaps at all was published only in 2022, by the Telomere-to-Telomere consortium.\n\nSource: https://fr.wikipedia.org/wiki/Projet_Génome_humain",
+    "astuce": "The human genome marked 50 years of the double helix: 1953 + 50 = 2003."
+  },
+  {
+    "id": "1e4239b4-6bd6-4caf-9fde-122ef39c043f",
+    "statut": "traduite",
+    "enonce": "Sickle cell disease (sickle cell anemia) results from a point mutation affecting which protein?",
+    "reponse": "Hemoglobin in the blood",
+    "choix": [
+      "Hemoglobin in the blood",
+      "Keratin in the skin",
+      "Pancreatic insulin",
+      "Collagen in the bones"
+    ],
+    "notesParChoix": {
+      "Keratin in the skin": "Keratin is not involved in sickle cell disease, which affects the hemoglobin in red blood cells.",
+      "Pancreatic insulin": "Insulin is involved in diabetes, not in sickle cell disease, which affects hemoglobin.",
+      "Collagen in the bones": "Collagen is involved in other genetic diseases, not in sickle cell disease."
+    },
+    "explication": "Sickle cell disease is caused by a point mutation in the HBB gene, which replaces a glutamic acid with a valine in the beta chain of hemoglobin; this abnormal hemoglobin (HbS) polymerizes and bends red blood cells into a sickle shape when oxygen is low.\n\nSource: https://fr.wikipedia.org/wiki/Drépanocytose",
+    "astuce": "AnEMia and hEMoglobin share the Greek haima, “blood”: this anemia starts in the hemoglobin."
+  },
+  {
+    "id": "6350b43a-b997-47be-a867-b2c7d57a248e",
+    "statut": "traduite",
+    "enonce": "Is the pancreas an exocrine gland, an endocrine gland, or both?",
+    "reponse": "Both at once",
+    "choix": [
+      "Both at once",
+      "Exocrine only",
+      "Endocrine only",
+      "Neither"
+    ],
+    "notesParChoix": {
+      "Exocrine only": "Leaves out its endocrine role: secreting insulin and glucagon directly into the blood from the islets of Langerhans.",
+      "Endocrine only": "Leaves out its exocrine role: producing pancreatic juice, released into the duodenum.",
+      "Neither": "Wrong: the pancreas actually performs two distinct glandular functions."
+    },
+    "explication": "The pancreas produces pancreatic juice (exocrine function, via the acini) and secretes hormones such as insulin and glucagon directly into the blood (endocrine function, via the islets of Langerhans). Such a gland is called amphicrine; yet its endocrine part makes up only about 1% of the organ.\n\nSource: https://fr.wikipedia.org/wiki/Pancréas",
+    "astuce": "PANcreas, “all flesh” in Greek; remember the PAN, “all”: it does it all, exocrine AND endocrine."
+  },
+  {
+    "id": "1a3d3fca-39f2-4429-a141-a6f261e822bd",
+    "statut": "traduite",
+    "enonce": "Down syndrome is caused by an extra chromosome on which pair?",
+    "reponse": "The 21st pair of chromosomes",
+    "choix": [
+      "The 21st pair of chromosomes",
+      "The sex chromosome pair (X or Y)",
+      "The 13th pair of chromosomes",
+      "The first pair of chromosomes"
+    ],
+    "notesParChoix": {
+      "The sex chromosome pair (X or Y)": "Sex chromosome abnormalities cause other syndromes, such as Klinefelter syndrome (XXY), not trisomy 21.",
+      "The 13th pair of chromosomes": "Trisomy 13 does exist (Patau syndrome), but it is a separate, rarer condition.",
+      "The first pair of chromosomes": "A trisomy of the largest chromosome pair is not viable in humans."
+    },
+    "explication": "Down syndrome, or trisomy 21, is marked by three copies of chromosome 21 instead of two, which, in its most common form (about 95% of cases), means 47 chromosomes in total instead of 46.\n\nSource: https://fr.wikipedia.org/wiki/Trisomie_21",
+    "astuce": "Down syndrome = trisomy 21, hence its world day on 3/21: 21 for the pair, 3 for the copies."
+  },
+  {
+    "id": "ab12fbb5-127f-4a16-94c3-bb7d70bd6e84",
+    "statut": "traduite",
+    "enonce": "During coral bleaching, which symbiotic partners do reef-building corals expel?",
+    "reponse": "Zooxanthellae",
+    "choix": [
+      "Zooxanthellae",
+      "Nitrogen-fixing bacteria",
+      "Clownfish",
+      "Jellyfish"
+    ],
+    "notesParChoix": {
+      "Nitrogen-fixing bacteria": "Coral bleaching is specifically tied to the loss of zooxanthellae, not of nitrogen-fixing bacteria.",
+      "Clownfish": "Clownfish live in symbiosis with sea anemones, not inside coral tissue.",
+      "Jellyfish": "Jellyfish are cnidarians, cousins of corals, but don't live in their tissues."
+    },
+    "explication": "These microalgae live in the coral's tissues: they feed it through photosynthesis and give it its color. Under stress (water too warm, pollution), the coral expels them and its white limestone skeleton shows through; if the stress lasts, it dies.\n\nSource: https://fr.wikipedia.org/wiki/Corail",
+    "astuce": "ZooXANTHellae means “yellow of animals”: without that yellow, the coral turns white."
+  },
+  {
+    "id": "add18077-a7bf-4151-a202-9265f9aa78e1",
+    "statut": "traduite",
+    "enonce": "Where in the body is adrenaline mainly produced?",
+    "reponse": "The adrenal medulla (inner part)",
+    "choix": [
+      "The adrenal medulla (inner part)",
+      "The adrenal cortex (outer part)",
+      "The pituitary gland",
+      "The thyroid"
+    ],
+    "notesParChoix": {
+      "The adrenal cortex (outer part)": "This part mainly produces cortisol and aldosterone, not adrenaline.",
+      "The pituitary gland": "An endocrine gland in the brain that regulates other hormone glands, but doesn't produce adrenaline.",
+      "The thyroid": "Regulates metabolism through thyroid hormones, unrelated to adrenaline production."
+    },
+    "explication": "The core of the adrenal gland, the adrenal medulla secretes mostly adrenaline and a little noradrenaline; the adrenal cortex surrounding it produces cortisol and aldosterone.\n\nSource: https://fr.wikipedia.org/wiki/Glande_surrénale",
+    "astuce": "CORTisol comes from the CORTex; adrenaline, from the MEDULLA."
+  },
+  {
+    "id": "77a79e10-8174-4485-974e-00a6fca6675e",
+    "statut": "traduite",
+    "enonce": "What is special about the hepatic portal vein compared with most veins in the body?",
+    "reponse": "It links two capillary beds: the gut's, then the liver's",
+    "choix": [
+      "It links two capillary beds: the gut's, then the liver's",
+      "It carries the body's only arterial blood found in a vein",
+      "It is the only vein in the body with no wall",
+      "It links the heart to the lungs, like the pulmonary artery"
+    ],
+    "notesParChoix": {
+      "It carries the body's only arterial blood found in a vein": "The portal vein carries venous blood, coming from the digestive organs, not arterial blood.",
+      "It is the only vein in the body with no wall": "Like any vein, it has a wall; what makes it special is that it links two capillary beds, not a missing wall.",
+      "It links the heart to the lungs, like the pulmonary artery": "That describes the pulmonary artery, a completely different vessel from the hepatic portal vein."
+    },
+    "explication": "Formed where the splenic and superior mesenteric veins join, the portal vein carries nutrient-rich blood from the intestine, pancreas and spleen straight to the liver to be processed before it rejoins the general circulation.\n\nSource: https://fr.wikipedia.org/wiki/Veine_porte",
+    "astuce": "The PORTAL vein goes through the liver's “gate”: it links gut capillaries to liver ones."
+  },
+  {
+    "id": "2faca9ea-0539-4592-9798-1da55f56c94f",
+    "statut": "traduite",
+    "enonce": "What chemically sets the membrane lipids of archaea apart from those of bacteria and eukaryotes?",
+    "reponse": "Archaea use ether bonds to glycerol; the others, ester bonds",
+    "choix": [
+      "Archaea use ether bonds to glycerol; the others, ester bonds",
+      "Archaea alone have a lipid membrane; the others lack one",
+      "Bacteria use ether bonds to glycerol; archaea, ester bonds",
+      "Archaeal lipids contain no glycerol, unlike the others'"
+    ],
+    "notesParChoix": {
+      "Archaea alone have a lipid membrane; the others lack one": "All cells — archaea, bacteria and eukaryotes — have a lipid membrane.",
+      "Bacteria use ether bonds to glycerol; archaea, ester bonds": "That is exactly the reverse of the biochemistry observed in these organisms.",
+      "Archaeal lipids contain no glycerol, unlike the others'": "Archaeal lipids do contain glycerol; it's the bond and the chains, which are isoprenoid, that differ."
+    },
+    "explication": "The chains differ too: branched isoprenoid alcohols rather than fatty acids. And some archaea have a monolayer membrane, whereas bacteria and eukaryotes always have a bilayer.\n\nSource: https://fr.wikipedia.org/wiki/Archaea",
+    "astuce": "Think of archaea as ETHER-nal: their membrane lipids are held together by ether bonds."
+  },
+  {
+    "id": "65862375-32a5-485a-a913-9111b703ca8f",
+    "statut": "traduite",
+    "enonce": "What distinguishes active transport from simple diffusion across a cell membrane?",
+    "reponse": "Active transport uses ATP to move things up their gradient",
+    "choix": [
+      "Active transport uses ATP to move things up their gradient",
+      "Active transport never needs energy, unlike diffusion",
+      "Simple diffusion moves molecules against their gradient",
+      "Diffusion needs a carrier protein; active transport doesn't"
+    ],
+    "notesParChoix": {
+      "Active transport never needs energy, unlike diffusion": "The exact reverse: active transport is the one that uses energy, diffusion being passive.",
+      "Simple diffusion moves molecules against their gradient": "That is the definition of active transport; simple diffusion, on the contrary, follows the concentration gradient.",
+      "Diffusion needs a carrier protein; active transport doesn't": "The reverse: simple diffusion passes straight through the lipid bilayer, while active transport goes through proteins (pumps, carriers)."
+    },
+    "explication": "Simple diffusion is a passive movement: molecules go from the more concentrated side to the less concentrated one, with no energy spent. Active transport, by contrast, pushes ions or molecules up their gradient using energy most often supplied by ATP, as in the sodium-potassium pump.\n\nSource: https://fr.wikipedia.org/wiki/Transport_actif",
+    "astuce": "ACTIVE transport swims up its gradient like a salmon upstream: and that costs energy."
+  },
+  {
+    "id": "06883c6e-ed70-40e1-8d62-b161480de8ef",
+    "statut": "traduite",
+    "enonce": "What sets monotremes (platypus, echidna) apart from all other mammals?",
+    "reponse": "They are the only mammals that lay eggs",
+    "choix": [
+      "They are the only mammals that lay eggs",
+      "They are the only mammals with no hair at all",
+      "They are the only cold-blooded mammals",
+      "They are the only mammals with no mammary glands"
+    ],
+    "notesParChoix": {
+      "They are the only mammals with no hair at all": "Wrong: the platypus and the echidna are indeed covered in fur or spines.",
+      "They are the only cold-blooded mammals": "They produce their own heat like other mammals, but at a lower temperature (about 32 °C) and less steadily: this is called imperfect homeothermy.",
+      "They are the only mammals with no mammary glands": "They have mammary glands (mammary patches), just without nipples for suckling."
+    },
+    "explication": "Monotremes lay telolecithal eggs, then nurse their young through mammary patches without nipples, and have a single cloaca combining digestive, urinary and reproductive functions, like reptiles and birds.\n\nSource: https://fr.wikipedia.org/wiki/Monotremata",
+    "astuce": "MONOtreme means “one hole,” as in birds: the eggs come out through that single opening."
+  },
+  {
+    "id": "fb8214b5-94c5-484e-9ba6-27e836244e16",
+    "statut": "traduite",
+    "enonce": "At the level of the cell wall, what mainly distinguishes a Gram-positive bacterium from a Gram-negative one?",
+    "reponse": "Gram-positives have a much thicker peptidoglycan wall",
+    "choix": [
+      "Gram-positives have a much thicker peptidoglycan wall",
+      "Gram-negatives have a much thicker peptidoglycan wall",
+      "Only Gram-negative bacteria have a cell wall",
+      "Gram-positives have an outer membrane Gram-negatives lack"
+    ],
+    "notesParChoix": {
+      "Gram-negatives have a much thicker peptidoglycan wall": "The reverse: Gram-positives are the ones whose wall is richest in peptidoglycan.",
+      "Only Gram-negative bacteria have a cell wall": "Both types of bacteria have a cell wall, just with a different makeup.",
+      "Gram-positives have an outer membrane Gram-negatives lack": "The reverse: the outer membrane is specific to Gram-negatives."
+    },
+    "explication": "The wall of Gram-positive bacteria is 50 to 90% peptidoglycan, which holds the violet dye during Gram staining; that of Gram-negatives contains only about 10%, and these bacteria also have an outer membrane.\n\nSource: https://fr.wikipedia.org/wiki/Coloration_de_Gram",
+    "astuce": "Gram +: PLUS peptidoglycan, so a much thicker wall."
+  },
+  {
+    "id": "c25f5a08-baea-4a6c-95cf-c8455b5fdd48",
+    "statut": "traduite",
+    "enonce": "What structurally distinguishes most veins from arteries?",
+    "reponse": "Veins have one-way valves; arteries don't",
+    "choix": [
+      "Veins have one-way valves; arteries don't",
+      "Arteries have one-way valves; veins don't",
+      "Veins have thicker, more muscular walls than arteries",
+      "Veins have one tunic; arteries have three"
+    ],
+    "notesParChoix": {
+      "Arteries have one-way valves; veins don't": "The exact reverse of the anatomy: veins are the ones with valves.",
+      "Veins have thicker, more muscular walls than arteries": "The reverse: arteries have thicker, elastic walls to withstand high pressure.",
+      "Veins have one tunic; arteries have three": "False: veins and arteries both have a three-layered wall (intima, media, adventitia)."
+    },
+    "explication": "Venous blood flows at low pressure, often against gravity back to the heart; valves keep it from flowing backward, a feature absent from arteries, where high pressure is enough to keep blood moving the right way.\n\nSource: https://fr.wikipedia.org/wiki/Veine",
+    "astuce": "Two Vs that go together: Veins have Valves, arteries don't."
+  },
+  {
+    "id": "957aebf6-6fd2-415c-9214-a26fe9559e56",
+    "statut": "traduite",
+    "enonce": "Which biochemist developed the polymerase chain reaction (PCR), earning the 1993 Nobel Prize in Chemistry?",
+    "reponse": "Kary Mullis",
+    "choix": [
+      "Kary Mullis",
+      "James Watson",
+      "Francis Crick",
+      "Frederick Sanger"
+    ],
+    "notesParChoix": {
+      "James Watson": "Co-discoverer of the structure of DNA with Francis Crick, but not the inventor of PCR.",
+      "Francis Crick": "Co-discoverer of the structure of DNA with James Watson, unrelated to the invention of PCR.",
+      "Frederick Sanger": "A pioneer of DNA sequencing and two-time Nobel laureate, but not the inventor of PCR."
+    },
+    "explication": "Kary Mullis developed and popularized PCR, a technique for rapidly amplifying DNA in the lab, which earned him the 1993 Nobel Prize in Chemistry.\n\nSource: https://fr.wikipedia.org/wiki/Réaction_en_chaîne_par_polymérase",
+    "astuce": "Kary MULlis MULtiplies DNA: his PCR copies it like a chain reaction."
+  },
+  {
+    "id": "53d00b6c-723a-4f43-b9f8-74021c8d5650",
+    "statut": "traduite",
+    "enonce": "Which German biologist formulated modern cell theory with Matthias Schleiden in the 19th century, holding that all life is made of cells?",
+    "reponse": "Theodor Schwann",
+    "choix": [
+      "Theodor Schwann",
+      "Rudolf Virchow",
+      "Ernst Haeckel",
+      "Robert Koch"
+    ],
+    "notesParChoix": {
+      "Rudolf Virchow": "He completed the theory later: every cell arises from another cell (“omnis cellula e cellula”). He did not formulate it with Schleiden.",
+      "Ernst Haeckel": "A Darwinian biologist, he helped introduce the word “ecology”; cell theory is not his.",
+      "Robert Koch": "A physician who discovered the tuberculosis bacillus that bears his name and one of the founders of bacteriology, not of cell theory."
+    },
+    "explication": "This theory, one of the pillars of modern biology, was later completed by Rudolf Virchow with the principle that every cell comes from another cell.\n\nSource: https://fr.wikipedia.org/wiki/Theodor_Schwann",
+    "astuce": "SCHleiden and SCHwann: cell theory rests on a duo of SCHs."
+  },
+  {
+    "id": "63d93370-b4f7-403d-b071-b2bdeba03064",
+    "statut": "traduite",
+    "enonce": "Which phylum of the animal kingdom, which includes insects, arachnids and crustaceans, has the most described species?",
+    "reponse": "Arthropods",
+    "choix": [
+      "Arthropods",
+      "Mollusks",
+      "Vertebrates",
+      "Annelids"
+    ],
+    "notesParChoix": {
+      "Mollusks": "The second-largest animal phylum by number of species (over 117,000: snails, mussels, octopuses…), far behind arthropods.",
+      "Vertebrates": "Animals with a backbone: a subphylum of chordates, with just over 70,000 described species.",
+      "Annelids": "The phylum of segmented worms (earthworms, leeches): rings, but no jointed legs."
+    },
+    "explication": "With more than a million described species, most of them insects, arthropods alone account for over 80% of all known animal species on Earth.\n\nSource: https://fr.wikipedia.org/wiki/Arthropoda",
+    "astuce": "ARTHROpod as in ARTHRitis: arthron, the joint, and pous, the foot. Jointed legs."
+  },
+  {
+    "id": "89c7a4e2-e535-41eb-a486-02c67610cc6f",
+    "statut": "traduite",
+    "enonce": "Which organ filters the blood and produces urine in humans?",
+    "reponse": "The kidney",
+    "choix": [
+      "The kidney",
+      "The liver",
+      "The spleen",
+      "The pancreas"
+    ],
+    "notesParChoix": {
+      "The liver": "It also cleans the blood, but doesn't produce urine.",
+      "The spleen": "It plays a role in immunity and in renewing blood cells, not in urine.",
+      "The pancreas": "A digestive and hormonal gland: it produces pancreatic juice and insulin."
+    },
+    "explication": "Together, the two kidneys filter about 180 liters of blood plasma a day, reabsorbing water and useful nutrients so as to excrete only waste as urine — just 1 to 2 liters in the end.\n\nSource: https://fr.wikipedia.org/wiki/Rein",
+    "astuce": "When the kidneys fail, DIALYSIS takes over: a machine filters the blood in their place."
+  },
+  {
+    "id": "0d668aab-5019-4362-93c5-edae585b2a94",
+    "statut": "traduite",
+    "enonce": "What is the sedimentation coefficient of the bacterial ribosome, compared with the eukaryotic ribosome (80S)?",
+    "reponse": "70S",
+    "choix": [
+      "70S",
+      "80S, as in eukaryotes",
+      "60S",
+      "50S"
+    ],
+    "notesParChoix": {
+      "80S, as in eukaryotes": "That is the coefficient of the eukaryotic ribosome; the bacterial one is smaller.",
+      "60S": "That is the large subunit of the eukaryotic ribosome, not a whole bacterial ribosome.",
+      "50S": "That is the coefficient of the large subunit alone, not of the whole ribosome."
+    },
+    "explication": "The prokaryotic (bacterial) ribosome has a sedimentation coefficient of 70S, versus 80S in eukaryotes — a difference exploited by some antibiotics, which block the 70S ribosomes of bacteria without affecting the 80S ribosomes of our cells. Its two subunits, 50S and 30S, don't add up to 80: sedimentation coefficients are not additive.\n\nSource: https://fr.wikipedia.org/wiki/Ribosome",
+    "astuce": "Chloroplasts, once bacteria, have kept 70S ribosomes: a trace of their origin."
+  },
+  {
+    "id": "3db98b38-c8f6-4bfe-97d7-cd39e5a2005d",
+    "statut": "traduite",
+    "enonce": "What is the net ATP yield of glycolysis per molecule of glucose broken down?",
+    "reponse": "2 net ATP",
+    "choix": [
+      "2 net ATP",
+      "8 net ATP",
+      "0 net ATP",
+      "32 net ATP"
+    ],
+    "notesParChoix": {
+      "8 net ATP": "Greatly overstates the actual net yield of the glycolysis step alone.",
+      "0 net ATP": "Wrong: glycolysis does produce a net energy gain in the form of ATP, in addition to pyruvate.",
+      "32 net ATP": "Matches the order of magnitude for complete cellular respiration, not for glycolysis alone."
+    },
+    "explication": "Glycolysis uses up 2 ATP at the start (phosphorylations) but produces 4 later on, for a net gain of 2 ATP per glucose — a modest yield compared with the roughly 32 ATP that complete cellular respiration provides in all.\n\nSource: https://fr.wikipedia.org/wiki/Glycolyse",
+    "astuce": "Glycolysis is all about TWOS: 2 pyruvates, 2 NADH and 2 net ATP per glucose."
+  },
+  {
+    "id": "df45a498-4ed3-4691-bed7-ebcadf681255",
+    "statut": "traduite",
+    "enonce": "What is the name of the clear fluid that surrounds and cushions the brain and spinal cord?",
+    "reponse": "Cerebrospinal fluid",
+    "choix": [
+      "Cerebrospinal fluid",
+      "Blood plasma",
+      "Lymph",
+      "Synovial fluid"
+    ],
+    "notesParChoix": null,
+    "explication": "Besides its mechanical, protective role, this fluid also helps clear metabolic waste from the central nervous system.\n\nSource: https://fr.wikipedia.org/wiki/Liquide_c%C3%A9phalo-rachidien",
+    "astuce": "CEREBRO-, the brain; SPINAL, the spine: the fluid that runs from the head down the spinal column."
+  },
+  {
+    "id": "5ebebc30-85f7-4c65-b31e-360abfca06e3",
+    "statut": "traduite",
+    "enonce": "What is the name of the process that makes proteins from messenger RNA, inside the ribosomes?",
+    "reponse": "Translation",
+    "choix": [
+      "Translation",
+      "Transcription",
+      "Replication",
+      "Mutation"
+    ],
+    "notesParChoix": {
+      "Transcription": "The step before: a stretch of DNA is copied into RNA by RNA polymerase, in the nucleus in eukaryotes. No protein is made.",
+      "Replication": "Copying double-stranded DNA into two identical molecules before cell division: no messenger RNA, no ribosome.",
+      "Mutation": "A change in the DNA sequence, not a way of making proteins."
+    },
+    "explication": "Translation follows transcription (copying DNA into messenger RNA) — together, these two steps make up the “central dogma” of molecular biology: from DNA to RNA, then to proteins.\n\nSource: https://fr.wikipedia.org/wiki/Traduction_(biologie)",
+    "astuce": "To transcribe is to copy in the same language; to TRANSLATE, to change it: from RNA to protein."
+  },
+  {
+    "id": "f9b8a02a-885a-4b00-91b4-dd678200a8f6",
+    "statut": "traduite",
+    "enonce": "What is the name of the process by which cells produce energy from glucose and oxygen?",
+    "reponse": "Cellular respiration",
+    "choix": [
+      "Cellular respiration",
+      "Photosynthesis",
+      "Fermentation",
+      "Glycolysis alone"
+    ],
+    "notesParChoix": null,
+    "explication": "Its overall balance resembles combustion: glucose is oxidized into carbon dioxide and water; part of its energy is captured as ATP, and the rest is lost as heat.\n\nSource: https://fr.wikipedia.org/wiki/Respiration_cellulaire",
+    "astuce": "You RESPIRE for your cells: the oxygen you breathe in fuels their RESPIRATION."
+  },
+  {
+    "id": "f1ae6ee2-b738-406d-8dc7-439fd3e10f1c",
+    "statut": "traduite",
+    "enonce": "What is the name of the evolutionary process by which new species form from an ancestral species?",
+    "reponse": "Speciation",
+    "choix": [
+      "Speciation",
+      "Mutation",
+      "Artificial selection",
+      "Domestication"
+    ],
+    "notesParChoix": null,
+    "explication": "In animals, it most often happens when two populations of the same species are geographically isolated long enough that they can no longer interbreed.\n\nSource: https://fr.wikipedia.org/wiki/Sp%C3%A9ciation",
+    "astuce": "SPECIATION comes from species, Latin for “kind”: the process that gives rise to new SPECIES."
+  },
+  {
+    "id": "e7669b5e-e262-4f92-a4ae-df53457e5471",
+    "statut": "traduite",
+    "enonce": "What is the name of the connective tissue that connects bones to each other at the joints?",
+    "reponse": "Ligament",
+    "choix": [
+      "Ligament",
+      "Tendon",
+      "Cartilage",
+      "Muscle"
+    ],
+    "notesParChoix": null,
+    "explication": "Ligaments limit the joint's range of motion and protect it during forced movements; when they are simply overstretched, it's called a sprain.\n\nSource: https://fr.wikipedia.org/wiki/Ligament",
+    "astuce": "LIGAment and LIGAture come from the Latin ligare, “to bind”: the ligament BINDS bones together."
+  },
+  {
+    "id": "cc370115-27d0-4059-9698-569896c4f778",
+    "statut": "traduite",
+    "enonce": "What is the scientific name of the human species?",
+    "reponse": "Homo sapiens",
+    "choix": [
+      "Homo sapiens",
+      "Homo erectus",
+      "Homo habilis",
+      "Homo neanderthalensis"
+    ],
+    "notesParChoix": null,
+    "explication": "Having appeared about 300,000 years ago in Africa, Homo sapiens literally means “wise man” in Latin — it is the only species of the genus Homo still alive today.\n\nSource: https://fr.wikipedia.org/wiki/Homo_sapiens",
+    "astuce": "Homo SAPIENS: sapiens and the English SAPIENT come from the same Latin verb, sapere."
+  },
+  {
+    "id": "7f675e7e-e737-476d-b710-a4af5ea0314c",
+    "statut": "traduite",
+    "enonce": "What is the scientific name of the discipline that studies insects?",
+    "reponse": "Entomology",
+    "choix": [
+      "Entomology",
+      "Ornithology",
+      "Herpetology",
+      "Mycology"
+    ],
+    "notesParChoix": {
+      "Ornithology": "It studies birds (from the Greek órnis, “bird”).",
+      "Herpetology": "It studies reptiles and amphibians.",
+      "Mycology": "It studies fungi (from the Greek múkês, “fungus”)."
+    },
+    "explication": "Insects alone make up about two-thirds of the animal species described on Earth.\n\nSource: https://www.africamuseum.be/research/discover/publications/repository/pub_view?pubid=2550",
+    "astuce": "ENTOMOlogy: the Greek entomon, “cut into parts,” was calqued by the Latin inSECTum, our insect."
+  },
+  {
+    "id": "5662c5b4-b2ee-44d0-b9fd-b19d1a55477d",
+    "statut": "traduite",
+    "enonce": "Setting baleen whales aside, what is the largest marine predator alive today?",
+    "reponse": "The sperm whale",
+    "choix": [
+      "The sperm whale",
+      "The great white shark",
+      "The orca",
+      "The giant squid"
+    ],
+    "notesParChoix": {
+      "The great white shark": "It averages 4 to 6 meters: a large male sperm whale is more than three times as long.",
+      "The orca": "The largest dolphin species, it sometimes attacks young sperm whales, but its males rarely exceed 9.5 meters.",
+      "The giant squid": "It is the sperm whale's prey, not its rival, and the sperm whale is its main predator: its mantle doesn't exceed 2.25 meters."
+    },
+    "explication": "The largest toothed whale, the sperm whale exceeds 20 meters and dives as deep as 2,000 meters to hunt giant squid. It also has the largest brain in the animal kingdom, about 8 kilos. Baleen whales, such as the blue whale, are bigger, but they filter krill.\n\nSource: https://fr.wikipedia.org/wiki/Grand_cachalot",
+    "astuce": "Moby Dick, the giant “whale” of the novel, was in fact a sperm whale."
+  },
+  {
+    "id": "2b9ee691-12df-4935-9e43-0c98cc4afa93",
+    "statut": "traduite",
+    "enonce": "What is the longest and strongest bone in the human body, located in the thigh?",
+    "reponse": "The femur",
+    "choix": [
+      "The femur",
+      "The tibia",
+      "The humerus",
+      "The fibula"
+    ],
+    "notesParChoix": null,
+    "explication": "Able to bear considerable loads, it can still break in violent impacts, such as road accidents; in older people, osteoporosis makes hip fractures at the neck of the femur common.\n\nSource: https://fr.wikipedia.org/wiki/F%C3%A9mur",
+    "astuce": "In Latin, femur means “thigh”: the femur is the thigh bone."
+  },
+  {
+    "id": "904a3562-bfb9-4d01-9e2c-e027e2f5896f",
+    "statut": "traduite",
+    "enonce": "What is the main muscle in the human body used for breathing?",
+    "reponse": "The diaphragm",
+    "choix": [
+      "The diaphragm",
+      "The abdominal muscles",
+      "The trapezius",
+      "The intercostal muscles"
+    ],
+    "notesParChoix": {
+      "The abdominal muscles": "They only help with breathing during exertion, to push air out: at rest, exhaling is passive.",
+      "The trapezius": "A muscle of the upper back and neck that moves the shoulder blade and the head.",
+      "The intercostal muscles": "Stretched between the ribs, they help lift the rib cage, but the diaphragm does most of the work of inhaling."
+    },
+    "explication": "This dome-shaped muscle under the lungs contracts and flattens to create a drop in pressure that draws air into the lungs — it works about 20,000 times a day without our thinking about it.\n\nSource: https://fr.wikipedia.org/wiki/Diaphragme_(organe)",
+    "astuce": "Hiccups are your DIAPHRAGM jumping: the very muscle you breathe with."
+  },
+  {
+    "id": "4338b70e-6194-4fc9-b39d-54dd1d635453",
+    "statut": "traduite",
+    "enonce": "What is the only mammal capable of active flight, rather than just gliding?",
+    "reponse": "The bat",
+    "choix": [
+      "The bat",
+      "The flying squirrel",
+      "The colugo",
+      "The flying phalanger"
+    ],
+    "notesParChoix": {
+      "The flying squirrel": "A rodent that glides from tree to tree by spreading a membrane stretched between its legs, the patagium, using its tail as a rudder: it doesn't flap.",
+      "The colugo": "Also called the flying lemur, it is the mammal best equipped for gliding, but its membrane doesn't allow flapping flight.",
+      "The flying phalanger": "A small tree-dwelling marsupial that glides about a hundred meters thanks to a membrane stretched between its legs, without ever truly flying."
+    },
+    "explication": "Unlike flying squirrels or flying phalangers, which only glide on a skin membrane, bats have true flapping wings, formed by a membrane stretched between their elongated fingers.\n\nSource: https://fr.wikipedia.org/wiki/Chiroptera",
+    "astuce": "A bat truly flaps its wings; a flying squirrel only glides."
+  },
+  {
+    "id": "2cc35560-8dcb-40cc-8a76-0a040a3c7af5",
+    "statut": "traduite",
+    "enonce": "What is the average length of pregnancy in humans?",
+    "reponse": "9 months",
+    "choix": [
+      "9 months",
+      "6 months",
+      "12 months",
+      "7 months"
+    ],
+    "notesParChoix": {
+      "6 months": "Roughly the gestation of a black bear (6 to 7 months): a third of a human pregnancy would still be missing.",
+      "12 months": "A year is the gestation of a female donkey or a bottlenose dolphin; even a mare stops at about 11 months.",
+      "7 months": "A baby born at seven months is premature: about two months of pregnancy are missing."
+    },
+    "explication": "More precisely, a human pregnancy lasts on average 40 weeks from the last menstrual period, or about 38 weeks of actual development of the embryo, then the fetus.\n\nSource: https://fr.wikipedia.org/wiki/Grossesse",
+    "astuce": "9 months, like the 9 letters of PREGNANCY."
+  },
+  {
+    "id": "ec8d2eb6-3b50-4400-8543-2014bafd2821",
+    "statut": "traduite",
+    "enonce": "Roughly what is the optimal pH for pepsin in the stomach, compared with that of trypsin in the intestine (about 7.5–8.5)?",
+    "reponse": "Between 1.5 and 4 (very acidic)",
+    "choix": [
+      "Between 1.5 and 4 (very acidic)",
+      "Between 7.5 and 8.5, like trypsin",
+      "Between 9 and 11 (very basic)",
+      "Exactly 7 (neutral)"
+    ],
+    "notesParChoix": {
+      "Between 7.5 and 8.5, like trypsin": "That is the optimal pH range of intestinal trypsin, not of gastric pepsin, which works in an acidic environment.",
+      "Between 9 and 11 (very basic)": "Far too basic; this pH would completely inactivate pepsin, which is adapted to the acidic environment of the stomach.",
+      "Exactly 7 (neutral)": "Pepsin loses its activity at neutral pH; on the contrary, it needs a strongly acidic environment."
+    },
+    "explication": "Pepsin works in the very acidic environment of the stomach (pH 1.5–4, thanks to gastric hydrochloric acid), while trypsin, secreted by the pancreas, works in the small intestine, neutralized by bicarbonates, at a clearly more alkaline pH.\n\nSource: https://fr.wikipedia.org/wiki/Pepsine",
+    "astuce": "PEPSin soaks in acid, like in a glass of PEPSI."
+  },
+  {
+    "id": "8144606a-d3d5-4bc4-865c-f58505290acf",
+    "statut": "traduite",
+    "enonce": "Which gas do plants mainly absorb during photosynthesis?",
+    "reponse": "Carbon dioxide",
+    "choix": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Nitrogen",
+      "Hydrogen"
+    ],
+    "notesParChoix": {
+      "Oxygen": "That is what photosynthesis releases; plants consume it to breathe, like animals.",
+      "Nitrogen": "The main gas in the air (78%), but photosynthesis doesn't capture it.",
+      "Hydrogen": "A few photosynthetic bacteria use it; plants get their electrons from water."
+    },
+    "explication": "Plants take in atmospheric CO2 through their leaves to make glucose, releasing oxygen as a by-product — roughly the reverse of cellular respiration, which plants also carry out.\n\nSource: https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+    "astuce": "The CARBON in wood comes from the air: the tree pulls it from CARBON dioxide."
+  },
+  {
+    "id": "02d767af-29e9-4e09-bc25-de75922d41a2",
+    "statut": "traduite",
+    "enonce": "Which living group of animals do paleontologists now classify as a group of theropod dinosaurs that survived the Cretaceous extinction, 66 million years ago?",
+    "reponse": "Birds",
+    "choix": [
+      "Birds",
+      "Reptiles",
+      "Mammals",
+      "Amphibians"
+    ],
+    "notesParChoix": {
+      "Reptiles": "A classic trap: dinosaurs are reptiles, and in phylogenetic classification birds are themselves part of them. But the reverse is false: lizards, snakes, turtles and crocodiles are not dinosaurs."
+    },
+    "explication": "Birds are classified by paleontologists as surviving theropod dinosaurs: their kinship with Tyrannosaurus or Velociraptor is now widely established.\n\nSource: https://fr.wikipedia.org/wiki/Oiseau",
+    "astuce": "Your roast chicken descends from a dinosaur: birds survived the asteroid, T. rex didn't."
+  },
+  {
+    "id": "646dec45-d55c-4eca-8256-d10271050eaf",
+    "statut": "traduite",
+    "enonce": "Which group of marine animals (jellyfish, sea anemones, corals) has a diffuse, net-like nervous system (a plexus), with no ganglia or centralized brain?",
+    "reponse": "Cnidarians",
+    "choix": [
+      "Cnidarians",
+      "Echinoderms",
+      "Cephalopod mollusks",
+      "Cartilaginous fish"
+    ],
+    "notesParChoix": {
+      "Echinoderms": "No brain either, but nerves radiating from a ring around the mouth into each arm: these are sea stars and sea urchins, not jellyfish.",
+      "Cephalopod mollusks": "On the contrary, they have a highly centralized and complex nervous system, with a developed brain (octopuses, squid).",
+      "Cartilaginous fish": "Vertebrates with a centralized nervous system, brain and spinal cord, unrelated to the diffuse plexus of cnidarians."
+    },
+    "explication": "The cnidarian nervous system forms a decentralized plexus derived from the ectoderm, with no ganglia or brain, which nonetheless coordinates fast reflexes such as firing the stinging cells.\n\nSource: https://fr.wikipedia.org/wiki/Cnidaria",
+    "astuce": "CNIDARIANS, from the Greek knidē, “nettle”: jellyfish and anemones sting like sea nettles."
+  },
+  {
+    "id": "228ae085-2849-4bb8-ad53-8d4342b1d9c4",
+    "statut": "traduite",
+    "enonce": "Which model of DNA replication was confirmed by the Meselson–Stahl experiment (1958)?",
+    "reponse": "The semiconservative model",
+    "choix": [
+      "The semiconservative model",
+      "The conservative model",
+      "The dispersive model",
+      "The semi-discontinuous model"
+    ],
+    "notesParChoix": {
+      "The conservative model": "Predicted that the original DNA molecule would stay intact and an entirely new copy would be made alongside it — ruled out by the experiment.",
+      "The dispersive model": "Predicted a fragmented mix of old and new strands in each daughter molecule — ruled out by the experiment.",
+      "The semi-discontinuous model": "Describes another, very real property of replication — one strand copied in one piece, the other in Okazaki fragments — shown in the late 1960s, not by Meselson and Stahl."
+    },
+    "explication": "Each strand of the “parent” DNA serves as a template for a new complementary strand: each daughter molecule thus contains one old strand and one new one — ruling out the conservative and dispersive models. Meselson and Stahl showed it by tracking heavy nitrogen over two generations.\n\nSource: https://fr.wikipedia.org/wiki/Expérience_de_Meselson_et_Stahl",
+    "astuce": "SEMICONSERVATIVE, word for word: HALF is CONSERVED — one old strand, one new."
+  },
+  {
+    "id": "90b0c3f0-88b7-486f-87e0-19c45fd24709",
+    "statut": "traduite",
+    "enonce": "What mechanism underlies bioluminescence in organisms such as fireflies or some jellyfish?",
+    "reponse": "Oxidation of luciferin, catalyzed by the enzyme luciferase",
+    "choix": [
+      "Oxidation of luciferin, catalyzed by the enzyme luciferase",
+      "Phosphorus compounds burning directly on contact with air",
+      "Plain reflection of ambient light by crystals in the skin",
+      "Fermentation of sugars stored in specialized organs"
+    ],
+    "notesParChoix": {
+      "Phosphorus compounds burning directly on contact with air": "Confuses it with the glow of white phosphorus, caused by its oxidation in air; bioluminescence is a controlled enzymatic reaction, not combustion.",
+      "Plain reflection of ambient light by crystals in the skin": "Describes passive iridescence (as in some fish or butterflies), not the active production of light by bioluminescence.",
+      "Fermentation of sugars stored in specialized organs": "Fermentation produces chemical energy and metabolic waste, not light directly."
+    },
+    "explication": "Luciferase catalyzes the oxidation of luciferin, a reaction that releases energy as light rather than heat — a mechanism found, with biochemical variations, in species as diverse as fireflies, some deep-sea fish and jellyfish.\n\nSource: https://fr.wikipedia.org/wiki/Bioluminescence",
+    "astuce": "LUCIFERIN comes from the Latin lucifer, “light-bringer”: its name already says what it does."
+  },
+  {
+    "id": "cea16791-02f9-4243-970b-6091f1bda9fa",
+    "statut": "traduite",
+    "enonce": "Which Canadian physician discovered insulin in Toronto in 1921 with his assistant Charles Best, earning the 1923 Nobel Prize in Physiology or Medicine?",
+    "reponse": "Frederick Banting",
+    "choix": [
+      "Frederick Banting",
+      "Norman Bethune",
+      "William Osler",
+      "Alexander Fleming"
+    ],
+    "notesParChoix": {
+      "Norman Bethune": "Also a Canadian physician, who set up a mobile blood transfusion unit during the Spanish Civil War, then died in China in 1939.",
+      "William Osler": "Also a Canadian physician, often called the “father of modern medicine,” who died in 1919, two years before this work.",
+      "Alexander Fleming": "A British physician, born in Scotland: not Canadian."
+    },
+    "explication": "He received the prize with John Macleod, who had welcomed him into his laboratory, and shared the money with Best; the first patient treated with insulin, in January 1922, was a 14-year-old boy.\n\nSource: https://fr.wikipedia.org/wiki/Frederick_Banting",
+    "astuce": "B for Best, B for BANTING: insulin's double-B duo."
+  },
+  {
+    "id": "21d1cc46-0282-4e0b-964e-825310a55df2",
+    "statut": "traduite",
+    "enonce": "Which French naturalist, a forerunner of Darwin, proposed in the early 19th century a theory of evolution based on the inheritance of acquired characteristics?",
+    "reponse": "Jean-Baptiste de Lamarck",
+    "choix": [
+      "Jean-Baptiste de Lamarck",
+      "Georges Cuvier",
+      "Buffon",
+      "Claude Bernard"
+    ],
+    "notesParChoix": null,
+    "explication": "His theory, illustrated by the example of the giraffe's neck supposedly lengthening through use, has been largely disproved by modern genetics, but Lamarck remains a pioneer of the idea that species change over time.\n\nSource: https://fr.wikipedia.org/wiki/Jean-Baptiste_de_Lamarck",
+    "astuce": "LaMARCK: use leaves its MARK on the body, and that mark passes to the young."
+  },
+  {
+    "id": "c05c189b-074b-494d-9d35-83f8ed8358a1",
+    "statut": "traduite",
+    "enonce": "Which organelle in plant cells captures light energy to make sugars?",
+    "reponse": "The chloroplast",
+    "choix": [
+      "The chloroplast",
+      "The mitochondrion",
+      "The nucleus",
+      "The ribosome"
+    ],
+    "notesParChoix": null,
+    "explication": "They are also found in algae. In a leaf, each mesophyll cell can hold several dozen, whereas roots, shielded from light, generally have none.\n\nSource: https://fr.wikipedia.org/wiki/Chloroplaste",
+    "astuce": "CHLOROplast, from the Greek khlōros, “green”: the little grain that makes leaves green."
+  },
+  {
+    "id": "cdb3b5a9-8573-4776-99d2-988010bc860f",
+    "statut": "traduite",
+    "enonce": "Which copper-based respiratory pigment gives octopus blood its bluish tint?",
+    "reponse": "Hemocyanin",
+    "choix": [
+      "Hemocyanin",
+      "Hemoglobin",
+      "Myoglobin",
+      "Chlorocruorin"
+    ],
+    "notesParChoix": {
+      "Hemoglobin": "An iron-based pigment used by vertebrates, giving red blood, not blue.",
+      "Myoglobin": "An iron-based oxygen-storage protein in muscle, different from the octopus's blood pigment.",
+      "Chlorocruorin": "A greenish iron-based respiratory pigment found in some annelids, not in the octopus."
+    },
+    "explication": "Discovered in 1878 by the Belgian Léon Fredericq while studying octopuses, hemocyanin owes its tint to copper, whereas hemoglobin owes its color to iron.\n\nSource: https://fr.wikipedia.org/wiki/Pieuvre",
+    "astuce": "HemoCYANin: you can read CYAN in it, the blue-green of printer ink, the color of this blood."
+  },
+  {
+    "id": "61df91c7-1a54-4b0f-ae40-095a47209d4e",
+    "statut": "traduite",
+    "enonce": "Which green pigment captures sunlight to supply plants with energy?",
+    "reponse": "Chlorophyll",
+    "choix": [
+      "Chlorophyll",
+      "Melanin",
+      "Keratin",
+      "Hemoglobin"
+    ],
+    "notesParChoix": {
+      "Melanin": "The brown-black pigment of skin, hair and eyes: it protects against UV, it plays no part in photosynthesis.",
+      "Keratin": "A fibrous protein in hair, nails and feathers, not a pigment.",
+      "Hemoglobin": "The red pigment of blood, which carries oxygen; yet its heme closely resembles chlorophyll."
+    },
+    "explication": "It mainly absorbs the red and blue light of the visible spectrum while reflecting green, which gives plants their characteristic color.\n\nSource: https://fr.wikipedia.org/wiki/Chlorophylle",
+    "astuce": "Chlorophyll, from the Greek khlōros, “green,” and phullon, “leaf”: the green of leaves."
+  },
+  {
+    "id": "9d0444ce-317a-4645-9819-2b41f0d6d7b9",
+    "statut": "traduite",
+    "enonce": "What process lets bacteria become resistant to antibiotics over time?",
+    "reponse": "Natural selection",
+    "choix": [
+      "Natural selection",
+      "Inheritance of acquired traits",
+      "Speciation",
+      "Mitosis"
+    ],
+    "notesParChoix": {
+      "Inheritance of acquired traits": "A Lamarckian idea: the Luria–Delbrück experiment (1943) showed that bacterial mutations arise at random, before exposure, without being triggered by the environment.",
+      "Speciation": "The formation of new species; a bacterium becomes resistant without changing species.",
+      "Mitosis": "Division of eukaryotic cells; bacteria multiply by binary fission, and multiplying doesn't make them resistant."
+    },
+    "explication": "Bacteria carrying a resistance gene — arisen by mutation or received from another bacterium — survive the treatment and multiply, while the others die: the antibiotic exerts selection pressure. An example of Darwinian evolution observable in real time, and a growing public health concern today.\n\nSource: https://fr.wikipedia.org/wiki/R%C3%A9sistance_bact%C3%A9rienne_aux_antibiotiques",
+    "astuce": "The antibiotic doesn't create resistance: it SELECTS the bacteria that already had it."
+  },
+  {
+    "id": "1c3b9173-61e3-4b79-bdd2-20bf52f88686",
+    "statut": "traduite",
+    "enonce": "What process lets plants turn light into chemical energy?",
+    "reponse": "Photosynthesis",
+    "choix": [
+      "Photosynthesis",
+      "Cellular respiration",
+      "Fermentation",
+      "Osmosis"
+    ],
+    "notesParChoix": null,
+    "explication": "Photosynthesis converts carbon dioxide and water into glucose and oxygen using light energy captured by chlorophyll — it is the source of nearly all the oxygen in the atmosphere.\n\nSource: https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+    "astuce": "Photo = light, synthesis = putting together: photosynthesis builds sugars with light."
+  },
+  {
+    "id": "0f40a3ec-bdd4-43e9-9d51-1762e806bce9",
+    "statut": "traduite",
+    "enonce": "What process lets a cell divide into two identical daughter cells?",
+    "reponse": "Mitosis",
+    "choix": [
+      "Mitosis",
+      "Meiosis",
+      "Mutation",
+      "Apoptosis"
+    ],
+    "notesParChoix": null,
+    "explication": "Mitosis drives the growth and renewal of tissues, whereas meiosis, which produces reproductive cells, yields cells with half as many chromosomes.\n\nSource: https://fr.wikipedia.org/wiki/Mitose",
+    "astuce": "Meiosis, from the Greek for “lessening,” halves the chromosomes; MITOSIS copies the cell exactly."
+  },
+  {
+    "id": "284601d0-abbc-47cc-a3f4-7282544adbae",
+    "statut": "traduite",
+    "enonce": "Which sugar is part of the DNA backbone?",
+    "reponse": "Deoxyribose",
+    "choix": [
+      "Deoxyribose",
+      "Ribose",
+      "Glucose",
+      "Fructose"
+    ],
+    "notesParChoix": {
+      "Ribose": "That is the sugar of RNA (ribonucleic acid), not of DNA.",
+      "Glucose": "A simple sugar central to energy metabolism, but absent from the backbone of DNA or RNA.",
+      "Fructose": "A simple sugar found in fruit, for example, unrelated to the backbone of nucleic acids."
+    },
+    "explication": "The “deoxy” in deoxyribose signals the missing oxygen atom at the 2' position compared with the ribose of RNA — the structural difference that gives DNA (deoxyribonucleic acid) its name.\n\nSource: https://fr.wikipedia.org/wiki/Désoxyribose",
+    "astuce": "The D in DNA is for Deoxyribose; the R in RNA, for Ribose."
+  }
+]

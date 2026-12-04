@@ -1,6 +1,6 @@
 # Ce que la traduction a relevé dans le corpus français
 
-Les traducteurs des lots anglais (`en/lot-001` à `lot-006`, 4 décembre 2026)
+Les traducteurs des lots anglais (`en/lot-001` à `lot-016`, 4 décembre 2026)
 traduisent fidèlement, sans corriger un fait : ce qui leur a paru faux est
 traduit tel quel, marqué `a-adapter` dans le lot, et listé ici. **Ces
 questions sont toutes marquées « vérifiées »** : la correction se fait d'abord
@@ -31,6 +31,14 @@ suit.
 | Abuja (lot 002) | « bâtie en 1991 » : construite dans les années 1980, capitale en 1991 |
 | Accra (lot 002) | « premier pays d'Afrique subsaharienne indépendant » : le Soudan l'est en 1956 |
 | Icosaèdre (lot 002) | « -èdre » veut dire « siège, base » plutôt que « face » |
+| Deucalion, f930fe99 (lot 010) | Ovide écrit « magnae parentis », la grande mère — la Terre —, pas « leur grand-mère » |
+| Elvis, 908a13a9 (lot 012) | la note sur Chuck Berry prête au Rock & Roll Hall of Fame un « seul Elvis l'a devancé » introuvable |
+| Courbet, 99f32c84 (lot 013) | en 1855, c'est le jury de l'Exposition universelle qui écarte « Un enterrement à Ornans », déjà montré au Salon de 1850-1851 |
+| Fermentation acétique, 7c381cbe (lot 016) | Pasteur nommait la bactérie *Mycoderma aceti* ; le genre *Acetobacter* date de 1898 |
+| Typhon, a801fb67 (lot 011) | le motif « venger les Titans » n'est pas dit tel quel dans la *Théogonie* |
+| Estérification, 40f4ca2a (lot 014) | dite « réaction inverse » de la saponification : l'inverse exact est l'hydrolyse acide |
+| Grand requin blanc, 5662c5b4 (lot 008) | « en moyenne 4 à 6 m » paraît haut |
+| Ovule, 5db7367c (lot 009) | le rapport de volume avec le spermatozoïde ne tient que pour un ovule d'environ 0,2 mm |
 
 ## Astuces interverties
 
@@ -48,5 +56,15 @@ Les astuces de **Bissau** (lot 003) et de **« la Norvège hors de l'UE »**
 - **Une seule source** là où les règles en demandent deux (lot 001 entier).
 - **Bosnie-Herzégovine (0366ea27)** : la bonne réponse se reconnaît à sa
   longueur (22 caractères contre 7 à 12).
+- **Support/Surfaces (8f97dc59, lot 013)** : le groupe s'appelle
+  « Supports/Surfaces » ; l'anglais porte le nom exact.
+- **Doublons** : les isotopes, 208a8a78 et 11e755c0 (lot 014), posent la
+  même question ; « diazote » et « azote » (lot 015) en deviennent une seule
+  en anglais, où les deux se disent *nitrogen*.
+- **Symbole de l'or, ea577370 (lot 015)** : le leurre « Or » ne piège
+  personne en anglais — à remplacer là-bas (Gd, par exemple).
+- **Cadence parfaite, 54921eb3 (lot 014)** et **« anatole », e7c66189
+  (lot 012)** : vocabulaire musical qui ne se transpose pas tel quel — à
+  relire par quelqu'un qui connaît la théorie anglophone.
 - **Françoise Héritier (a002f093)** : concept et propositions surtout connus
   en France — à adapter pour un public anglophone, pas faux en français.
