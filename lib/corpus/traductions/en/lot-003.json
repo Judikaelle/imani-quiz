@@ -10,8 +10,12 @@
       "Iraq",
       "Syria"
     ],
-    "notesParChoix": null,
-    "explication": "Amman is the capital of Jordan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q810#inverse",
+    "notesParChoix": {
+      "Saudi Arabia": "Its capital is Riyadh.",
+      "Iraq": "Its capital is Baghdad.",
+      "Syria": "Its capital is Damascus."
+    },
+    "explication": "As Rabbath Ammon it was the capital of the Ammonites, then it was renamed Philadelphia in the Hellenistic period. First built on seven hills, it became the capital of the Emirate of Transjordan, the future Jordan, in 1921.\n\nSource: https://en.wikipedia.org/wiki/Amman ; https://fr.wikipedia.org/wiki/Amman",
     "astuce": "Amman: Jordan, named for the Jordan River on its western border."
   },
   {
@@ -40,8 +44,12 @@
       "Greece",
       "Iran"
     ],
-    "notesParChoix": null,
-    "explication": "Ankara is the capital of Turkey (Asia).\n\nSource: https://www.wikidata.org/wiki/Q43#inverse ; https://en.wikipedia.org/wiki/Ankara",
+    "notesParChoix": {
+      "Azerbaijan": "Its capital is Baku.",
+      "Greece": "Its capital is Athens.",
+      "Iran": "Its capital is Tehran."
+    },
+    "explication": "In antiquity the city was called Ancyra; Westerners later knew it as Angora, a name that lives on in Angora cats, goats and rabbits.\n\nSource: https://en.wikipedia.org/wiki/Ankara ; https://fr.wikipedia.org/wiki/Ankara",
     "astuce": "Atatürk moved the capital from Istanbul to Ankara, in Anatolia: Turkish, no longer Ottoman."
   },
   {
@@ -55,8 +63,12 @@
       "Mauritius",
       "Mozambique"
     ],
-    "notesParChoix": null,
-    "explication": "Antananarivo is the capital of Madagascar (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1019#inverse",
+    "notesParChoix": {
+      "Comoros": "A neighbouring archipelago whose capital is Moroni.",
+      "Mauritius": "A neighbouring island whose capital is Port Louis.",
+      "Mozambique": "On the mainland, across from Madagascar; its capital is Maputo."
+    },
+    "explication": "Around 1610, the Merina king Andrianjaka drove the Vazimba off the hill of Analamanga and built his rova there, the fortified royal compound that grew into the palace of the rulers of Imerina.\n\nSource: https://en.wikipedia.org/wiki/Antananarivo ; https://fr.wikipedia.org/wiki/Antananarivo",
     "astuce": "Antananarivo, “city of the thousand,” for the thousand warriors garrisoned there: Madagascar."
   },
   {
@@ -89,8 +101,12 @@
       "Sudan",
       "Ethiopia"
     ],
-    "notesParChoix": null,
-    "explication": "Asmara is the capital of Eritrea (Africa).\n\nSource: https://www.wikidata.org/wiki/Q986#inverse",
+    "notesParChoix": {
+      "Djibouti": "Its capital shares its name: Djibouti.",
+      "Sudan": "Its capital is Khartoum.",
+      "Ethiopia": "Its capital is Addis Ababa; Eritrea split from it in 1993."
+    },
+    "explication": "At 2,325 metres, it is the second-highest capital in Africa. Its modernist buildings from the Italian colonial era earned it a place on the UNESCO World Heritage List in 2017.\n\nSource: https://en.wikipedia.org/wiki/Asmara ; https://fr.wikipedia.org/wiki/Asmara",
     "astuce": "Asmara: Eritrea, from Greek erythros, “red,” like the Red Sea along its coast."
   },
   {
@@ -104,9 +120,13 @@
       "Mongolia",
       "Uzbekistan"
     ],
-    "notesParChoix": null,
-    "explication": "Astana is the capital of Kazakhstan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q232#inverse ; https://en.wikipedia.org/wiki/Astana",
-    "astuce": "Astana just means “capital” in Kazakh; the city was renamed five times, Kazakhstan never."
+    "notesParChoix": {
+      "Kyrgyzstan": "Its capital is Bishkek.",
+      "Mongolia": "Its capital is Ulaanbaatar.",
+      "Uzbekistan": "Its capital is Tashkent."
+    },
+    "explication": "The capital was moved here in the late 1990s from Almaty, nearly 1,000 km away. In winter, it is the coldest capital in the world after Ulaanbaatar.\n\nSource: https://en.wikipedia.org/wiki/Astana ; https://fr.wikipedia.org/wiki/Astana",
+    "astuce": "Astana simply means “capital” in Kazakh: Kazakhstan's capital is called Capital."
   },
   {
     "id": "9d173a4d-6e42-401d-b698-d09a5d2deb80",
@@ -119,8 +139,12 @@
       "Brazil",
       "Ecuador"
     ],
-    "notesParChoix": null,
-    "explication": "Asunción is the capital of Paraguay (South America).\n\nSource: https://www.wikidata.org/wiki/Q733#inverse",
+    "notesParChoix": {
+      "Argentina": "Its capital is Buenos Aires.",
+      "Brazil": "Its capital is Brasília.",
+      "Ecuador": "Its capital is Quito."
+    },
+    "explication": "Founded on 15 August 1537, the feast of the Assumption, hence its name, it is one of the oldest cities in South America, nicknamed “the Mother of Cities”.\n\nSource: https://en.wikipedia.org/wiki/Asunción ; https://fr.wikipedia.org/wiki/Asuncion",
     "astuce": "Asunción, on the Paraguay River: the country is named after its river."
   },
   {
@@ -134,8 +158,12 @@
       "Bulgaria",
       "Cyprus"
     ],
-    "notesParChoix": null,
-    "explication": "Athens is the capital of Greece (Europe).\n\nSource: https://www.wikidata.org/wiki/Q41#inverse",
+    "notesParChoix": {
+      "Albania": "Its capital is Tirana.",
+      "Bulgaria": "Its capital is Sofia.",
+      "Cyprus": "Its capital is Nicosia."
+    },
+    "explication": "Athenian democracy took shape there around 508 BC; in the following century, it was the city of Socrates and Plato, and of the tragedians Aeschylus, Sophocles and Euripides.\n\nSource: https://en.wikipedia.org/wiki/Athens ; https://fr.wikipedia.org/wiki/Athènes",
     "astuce": "Athens is named for Athena, who won the city from Poseidon with the gift of the olive tree: Greece."
   },
   {
@@ -263,8 +291,12 @@
       "Jordan",
       "Syria"
     ],
-    "notesParChoix": null,
-    "explication": "Baghdad is the capital of Iraq (Asia).\n\nSource: https://www.wikidata.org/wiki/Q796#inverse",
+    "notesParChoix": {
+      "Iran": "Its capital is Tehran.",
+      "Jordan": "Its capital is Amman.",
+      "Syria": "Its capital is Damascus."
+    },
+    "explication": "In the 9th century, its House of Wisdom made it a great centre of learning, where Greek scholarship was translated. In 1258, the Mongols sacked the city.\n\nSource: https://en.wikipedia.org/wiki/Baghdad ; https://fr.wikipedia.org/wiki/Bagdad",
     "astuce": "Baghdad, on the Tigris, Abbasid capital and al-Mansur's “Round City”: Iraq."
   },
   {
@@ -278,9 +310,13 @@
       "Georgia",
       "Turkmenistan"
     ],
-    "notesParChoix": null,
-    "explication": "Baku is the capital of Azerbaijan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q227#inverse",
-    "astuce": "Baku, on the Caspian: Azerbaijan, “land of fire,” where oil seeped up and burned in the open."
+    "notesParChoix": {
+      "Armenia": "Its capital is Yerevan.",
+      "Georgia": "Its capital is Tbilisi.",
+      "Turkmenistan": "Its capital is Ashgabat, across the Caspian."
+    },
+    "explication": "Its walled Old City, with the Maiden Tower and the Palace of the Shirvanshahs, was made a UNESCO World Heritage Site in 2000.\n\nSource: https://en.wikipedia.org/wiki/Baku ; https://fr.wikipedia.org/wiki/Bakou",
+    "astuce": "Baku, 28 m below sea level: Azerbaijan has the lowest capital in the world."
   },
   {
     "id": "266a14da-33ef-4fa9-bc02-de437dacddbd",
@@ -293,8 +329,12 @@
       "Ivory Coast",
       "Senegal"
     ],
-    "notesParChoix": null,
-    "explication": "Bamako is the capital of Mali (Africa).\n\nSource: https://www.wikidata.org/wiki/Q912#inverse",
+    "notesParChoix": {
+      "Burkina Faso": "Its capital is Ouagadougou.",
+      "Ivory Coast": "Its capital is Yamoussoukro; Abidjan is its economic capital.",
+      "Senegal": "Its capital is Dakar."
+    },
+    "explication": "A fortified village on the Niger, Bamako was entered by Borgnis-Desbordes's French troops on 1 February 1883; the railway, which arrived in 1904, made it grow.\n\nSource: https://en.wikipedia.org/wiki/Bamako ; https://fr.wikipedia.org/wiki/Bamako",
     "astuce": "Bamako, on the Niger: Mali, named after the medieval Mali Empire."
   },
   {
@@ -308,8 +348,12 @@
       "Laos",
       "Vietnam"
     ],
-    "notesParChoix": null,
-    "explication": "Bangkok is the capital of Thailand (Asia).\n\nSource: https://www.wikidata.org/wiki/Q869#inverse",
+    "notesParChoix": {
+      "Cambodia": "Its capital is Phnom Penh.",
+      "Laos": "Its capital is Vientiane.",
+      "Vietnam": "Its capital is Hanoi, not Ho Chi Minh City."
+    },
+    "explication": "King Rama I moved the capital here in 1782, to the east bank of the Chao Phraya River, opposite Thonburi, the previous capital.\n\nSource: https://en.wikipedia.org/wiki/Bangkok ; https://fr.wikipedia.org/wiki/Bangkok",
     "astuce": "Bangkok has the world's longest ceremonial name; locals say Krung Thep, “City of Angels.” Thailand."
   },
   {
@@ -323,8 +367,12 @@
       "Republic of the Congo",
       "Chad"
     ],
-    "notesParChoix": null,
-    "explication": "Bangui is the capital of the Central African Republic (Africa).\n\nSource: https://www.wikidata.org/wiki/Q929#inverse",
+    "notesParChoix": {
+      "Cameroon": "Its capital is Yaoundé.",
+      "Republic of the Congo": "Its capital is Brazzaville.",
+      "Chad": "Its capital is N'Djamena."
+    },
+    "explication": "Founded by the French on 26 June 1889, it is named after the Ubangi rapids beside it, which stopped navigation on the river.\n\nSource: https://en.wikipedia.org/wiki/Bangui ; https://fr.wikipedia.org/wiki/Bangui",
     "astuce": "Bangui, on the Ubangi: the Central African Republic, at the continent's geographic heart."
   },
   {
@@ -368,8 +416,12 @@
       "Netherlands",
       "Poland"
     ],
-    "notesParChoix": null,
-    "explication": "Berlin is the capital of Germany (Europe).\n\nSource: https://www.wikidata.org/wiki/Q183#inverse",
+    "notesParChoix": {
+      "Austria": "Its capital is Vienna.",
+      "Netherlands": "Its capital is Amsterdam.",
+      "Poland": "Its capital is Warsaw."
+    },
+    "explication": "Founded in the 13th century, Berlin was the capital of the Kingdom of Prussia, then of the German Empire from 1871; the Wall that split it in two fell in 1989.\n\nSource: https://en.wikipedia.org/wiki/Berlin ; https://fr.wikipedia.org/wiki/Berlin",
     "astuce": "Berlin became the capital of reunified Germany in 1990, after forty years of Bonn."
   },
   {
@@ -383,9 +435,13 @@
       "Belgium",
       "Luxembourg"
     ],
-    "notesParChoix": null,
-    "explication": "Bern is the capital of Switzerland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q39#inverse",
-    "astuce": "Not Zurich, not Geneva: Bern, the bear city (Bär), chosen because it dominated no one. Switzerland."
+    "notesParChoix": {
+      "Austria": "Its capital is Vienna.",
+      "Belgium": "Its capital is Brussels.",
+      "Luxembourg": "Its capital shares its name: Luxembourg."
+    },
+    "explication": "Switzerland has no capital in law: since 1848, Bern has been the “federal city”, seat of the government and parliament. Its medieval old town is a UNESCO World Heritage Site.\n\nSource: https://en.wikipedia.org/wiki/Bern ; https://fr.wikipedia.org/wiki/Berne",
+    "astuce": "Not Zurich, not Geneva: Bern, the bear city (Bär), Switzerland's federal seat."
   },
   {
     "id": "fc17e9da-dd05-4d19-990a-cffc69c81f40",
@@ -398,8 +454,12 @@
       "Jordan",
       "Syria"
     ],
-    "notesParChoix": null,
-    "explication": "Beirut is the capital of Lebanon (Asia).\n\nSource: https://www.wikidata.org/wiki/Q822#inverse",
+    "notesParChoix": {
+      "Cyprus": "A neighbouring island whose capital is Nicosia.",
+      "Jordan": "Its capital is Amman.",
+      "Syria": "Its capital is Damascus."
+    },
+    "explication": "Under Rome, the city, then called Berytus, was home to a law school renowned across the Empire; in 551, a violent earthquake devastated it.\n\nSource: https://en.wikipedia.org/wiki/Beirut ; https://fr.wikipedia.org/wiki/Beyrouth",
     "astuce": "Beirut: Lebanon, named for the snows of Mount Lebanon — laban, “white.”"
   },
   {
@@ -413,8 +473,12 @@
       "Uzbekistan",
       "Tajikistan"
     ],
-    "notesParChoix": null,
-    "explication": "Bishkek is the capital of Kyrgyzstan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q813#inverse",
+    "notesParChoix": {
+      "Kazakhstan": "Its capital is Astana.",
+      "Uzbekistan": "Its capital is Tashkent.",
+      "Tajikistan": "Its capital is Dushanbe."
+    },
+    "explication": "Born from a fortress of the Khanate of Kokand, Pishpek, the city was called Frunze under the USSR, after the Bolshevik leader Mikhail Frunze.\n\nSource: https://en.wikipedia.org/wiki/Bishkek ; https://fr.wikipedia.org/wiki/Bichkek",
     "astuce": "Bishkek: mountainous Kyrgyzstan, not to be confused with vast, flat Kazakhstan."
   },
   {
@@ -428,8 +492,12 @@
       "Guinea",
       "Senegal"
     ],
-    "notesParChoix": null,
-    "explication": "Bissau is the capital of Guinea-Bissau (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1007#inverse",
+    "notesParChoix": {
+      "The Gambia": "Its capital is Banjul.",
+      "Guinea": "Its capital is Conakry.",
+      "Senegal": "Its capital is Dakar."
+    },
+    "explication": "The Portuguese founded it in 1687 as a fortified trading post, on the estuary of the Geba River, facing the Atlantic.\n\nSource: https://en.wikipedia.org/wiki/Bissau ; https://fr.wikipedia.org/wiki/Bissau",
     "astuce": "Bissau: Guinea-Bissau, Portuguese-speaking — not to be confused with Guinea or Equatorial Guinea."
   },
   {
@@ -443,8 +511,12 @@
       "Venezuela",
       "Ecuador"
     ],
-    "notesParChoix": null,
-    "explication": "Bogotá is the capital of Colombia (South America).\n\nSource: https://www.wikidata.org/wiki/Q739#inverse",
+    "notesParChoix": {
+      "Panama": "Its capital shares its name: Panama City.",
+      "Venezuela": "Its capital is Caracas.",
+      "Ecuador": "Its capital is Quito."
+    },
+    "explication": "The conquistador Gonzalo Jiménez de Quesada founded it on 6 August 1538; its name comes from Bacatá, the Chibcha name for the place.\n\nSource: https://en.wikipedia.org/wiki/Bogotá ; https://fr.wikipedia.org/wiki/Bogota",
     "astuce": "Bogotá sits at 2,640 m on a high Andean plateau: Colombia, named for Christopher Columbus."
   },
   {
@@ -473,9 +545,13 @@
       "Hungary",
       "Czech Republic"
     ],
-    "notesParChoix": null,
-    "explication": "Bratislava is the capital of Slovakia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q214#inverse",
-    "astuce": "Bratislava and Vienna, some 60 km apart, are Europe's two closest capitals: Slovakia."
+    "notesParChoix": {
+      "Austria": "Its capital is Vienna, about 50 km away.",
+      "Hungary": "Its capital is Budapest.",
+      "Czech Republic": "Its capital is Prague."
+    },
+    "explication": "Until 1919, the city was called Pressburg in German and Pozsony in Hungarian: the name Bratislava only became official with the birth of Czechoslovakia.\n\nSource: https://en.wikipedia.org/wiki/Bratislava ; https://fr.wikipedia.org/wiki/Bratislava",
+    "astuce": "Bratislava and Vienna, about 50 km apart, are Europe's two closest capitals: Slovakia."
   },
   {
     "id": "bf6d3dd7-1cad-4a08-93b5-f9342bd66b7a",
@@ -503,8 +579,12 @@
       "Luxembourg",
       "Netherlands"
     ],
-    "notesParChoix": null,
-    "explication": "Brussels is the capital of Belgium (Europe).\n\nSource: https://www.wikidata.org/wiki/Q31#inverse",
+    "notesParChoix": {
+      "France": "Capital: Paris.",
+      "Luxembourg": "Its capital shares its name: Luxembourg.",
+      "Netherlands": "Capital: Amsterdam; the government sits in The Hague."
+    },
+    "explication": "Its name comes from Old Dutch and means \"settlement in the marsh\". Its founding is dated to 979, when Charles of Lower Lorraine set up his seat on an island in the river Senne.\n\nSource: https://en.wikipedia.org/wiki/Brussels ; https://fr.wikipedia.org/wiki/Bruxelles",
     "astuce": "Brussels: the capital of Belgium, and the seat of the European institutions as well."
   },
   {
@@ -518,8 +598,12 @@
       "Hungary",
       "Moldova"
     ],
-    "notesParChoix": null,
-    "explication": "Bucharest is the capital of Romania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q218#inverse",
+    "notesParChoix": {
+      "Bulgaria": "Capital: Sofia.",
+      "Hungary": "Capital: Budapest, a similar-sounding name.",
+      "Moldova": "Capital: Chișinău; Romanian is spoken there too."
+    },
+    "explication": "First mentioned in 1459, Bucharest was then a residence of Vlad the Impaler, Prince of Wallachia. It only became Romania's capital in the 19th century.\n\nSource: https://en.wikipedia.org/wiki/Bucharest ; https://fr.wikipedia.org/wiki/Bucarest",
     "astuce": "Bucharest: Romania; neighboring Moldova also speaks Romanian, but its capital is Chișinău."
   },
   {
@@ -548,8 +632,12 @@
       "Paraguay",
       "Uruguay"
     ],
-    "notesParChoix": null,
-    "explication": "Buenos Aires is the capital of Argentina (South America).\n\nSource: https://www.wikidata.org/wiki/Q414#inverse",
+    "notesParChoix": {
+      "Chile": "Capital: Santiago.",
+      "Paraguay": "Capital: Asunción.",
+      "Uruguay": "Capital: Montevideo, across the Río de la Plata."
+    },
+    "explication": "The city was founded twice: by Pedro de Mendoza in 1536, abandoned a few years later, then for good by Juan de Garay in 1580. Its inhabitants are called Porteños.\n\nSource: https://en.wikipedia.org/wiki/Buenos_Aires ; https://fr.wikipedia.org/wiki/Buenos_Aires",
     "astuce": "Buenos Aires: Our Lady of “Good Air,” patron of sailors, on the Río de la Plata. Argentina."
   },
   {
@@ -563,8 +651,12 @@
       "Canada",
       "New Zealand"
     ],
-    "notesParChoix": null,
-    "explication": "Canberra is the capital of Australia (Oceania).\n\nSource: https://www.wikidata.org/wiki/Q408#inverse",
+    "notesParChoix": {
+      "South Africa": "South Africa has three capitals: Pretoria, Cape Town and Bloemfontein.",
+      "Canada": "Canada's capital is Ottawa.",
+      "New Zealand": "New Zealand's capital is Wellington."
+    },
+    "explication": "Planned before it was built, Canberra follows the design of American architects Walter Burley Griffin and Marion Mahony Griffin, winners of an international competition. It was named on 12 March 1913, from a word of the Ngunnawal language.\n\nSource: https://fr.wikipedia.org/wiki/Canberra ; https://en.wikipedia.org/wiki/Canberra",
     "astuce": "Sydney and Melbourne both claimed it, so Australia built Canberra in between, much closer to Sydney."
   },
   {
@@ -578,8 +670,12 @@
       "Guyana",
       "Ecuador"
     ],
-    "notesParChoix": null,
-    "explication": "Caracas is the capital of Venezuela (South America).\n\nSource: https://www.wikidata.org/wiki/Q717#inverse",
+    "notesParChoix": {
+      "Colombia": "Colombia's capital is Bogotá.",
+      "Guyana": "Guyana's capital is Georgetown.",
+      "Ecuador": "Ecuador's capital is Quito."
+    },
+    "explication": "Diego de Losada founded it in 1567 as Santiago de León de Caracas, in a mountain valley close to the Caribbean Sea.\n\nSource: https://fr.wikipedia.org/wiki/Caracas ; https://en.wikipedia.org/wiki/Caracas",
     "astuce": "Caracas: Venezuela, “little Venice,” which the Spanish saw in the stilt houses of Lake Maracaibo."
   },
   {
@@ -593,8 +689,12 @@
       "Romania",
       "Ukraine"
     ],
-    "notesParChoix": null,
-    "explication": "Chișinău is the capital of Moldova (Europe).\n\nSource: https://www.wikidata.org/wiki/Q217#inverse",
+    "notesParChoix": {
+      "Belarus": "Belarus's capital is Minsk.",
+      "Romania": "Romania's capital is Bucharest.",
+      "Ukraine": "Ukraine's capital is Kyiv."
+    },
+    "explication": "When the Russian Empire annexed Bessarabia in 1812, Chișinău became its capital, under the Russian name Kishinev.\n\nSource: https://fr.wikipedia.org/wiki/Chi%C8%99in%C4%83u ; https://en.wikipedia.org/wiki/Chi%C8%99in%C4%83u",
     "astuce": "Chișinău: Moldova, wedged between Romania and Ukraine, Romanian-speaking without being Romania."
   },
   {
@@ -680,8 +780,12 @@
       "India",
       "Nepal"
     ],
-    "notesParChoix": null,
-    "explication": "Dhaka is the capital of Bangladesh (Asia).\n\nSource: https://www.wikidata.org/wiki/Q902#inverse",
+    "notesParChoix": {
+      "Myanmar": "Myanmar's capital is Naypyidaw.",
+      "India": "India's capital is New Delhi.",
+      "Nepal": "Nepal's capital is Kathmandu."
+    },
+    "explication": "In the 17th century, under the name Jahangirnagar, Dhaka was the capital of Mughal Bengal.\n\nSource: https://fr.wikipedia.org/wiki/Dacca ; https://en.wikipedia.org/wiki/Dhaka",
     "astuce": "Dhaka, on the Ganges delta: Bangladesh, “land of Bengal,” which split from Pakistan in 1971."
   },
   {
@@ -695,8 +799,12 @@
       "Mali",
       "Mauritania"
     ],
-    "notesParChoix": null,
-    "explication": "Dakar is the capital of Senegal (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1041#inverse",
+    "notesParChoix": {
+      "Guinea": "Guinea's capital is Conakry.",
+      "Mali": "Mali's capital is Bamako.",
+      "Mauritania": "Mauritania's capital is Nouakchott."
+    },
+    "explication": "In 1902, Dakar took over from Saint-Louis as the capital of French West Africa.\n\nSource: https://fr.wikipedia.org/wiki/Dakar ; https://en.wikipedia.org/wiki/Dakar",
     "astuce": "Dakar, on the Cap-Vert Peninsula, the westernmost point of mainland Africa. Senegal."
   },
   {
@@ -710,8 +818,12 @@
       "Jordan",
       "Lebanon"
     ],
-    "notesParChoix": null,
-    "explication": "Damascus is the capital of Syria (Asia).\n\nSource: https://www.wikidata.org/wiki/Q858#inverse",
+    "notesParChoix": {
+      "Iraq": "Iraq's capital is Baghdad.",
+      "Jordan": "Jordan's capital is Amman.",
+      "Lebanon": "Lebanon's capital is Beirut."
+    },
+    "explication": "From 661 to 750, Damascus was the capital of the Umayyad Caliphate. It is also nicknamed the \"City of Jasmine\".\n\nSource: https://fr.wikipedia.org/wiki/Damas ; https://en.wikipedia.org/wiki/Damascus",
     "astuce": "Damascus is one of the oldest continuously inhabited cities in the world: Syria."
   },
   {
@@ -744,8 +856,12 @@
       "Eritrea",
       "Ethiopia"
     ],
-    "notesParChoix": null,
-    "explication": "Djibouti is the capital of Djibouti (Africa).\n\nSource: https://www.wikidata.org/wiki/Q977#inverse",
+    "notesParChoix": {
+      "Somalia": "Somalia's capital is Mogadishu.",
+      "Eritrea": "Eritrea's capital is Asmara.",
+      "Ethiopia": "Ethiopia's capital is Addis Ababa."
+    },
+    "explication": "The French founded it in 1888, then made it the capital of French Somaliland in 1896.\n\nSource: https://fr.wikipedia.org/wiki/Djibouti_(ville) ; https://en.wikipedia.org/wiki/Djibouti_(city)",
     "astuce": "Djibouti: the city and the country share a name, like Kuwait, Panama or Singapore."
   },
   {
@@ -759,8 +875,12 @@
       "Kyrgyzstan",
       "Uzbekistan"
     ],
-    "notesParChoix": null,
-    "explication": "Dushanbe is the capital of Tajikistan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q863#inverse",
+    "notesParChoix": {
+      "Afghanistan": "Afghanistan's capital is Kabul.",
+      "Kyrgyzstan": "Kyrgyzstan's capital is Bishkek.",
+      "Uzbekistan": "Uzbekistan's capital is Tashkent."
+    },
+    "explication": "From 1929 to 1961 the city was called Stalinabad, after Stalin, before taking back its old name.\n\nSource: https://fr.wikipedia.org/wiki/Douchanb%C3%A9 ; https://en.wikipedia.org/wiki/Dushanbe",
     "astuce": "Dushanbe means “Monday” in Persian: the city grew out of a Monday market. Tajikistan."
   },
   {
@@ -774,8 +894,12 @@
       "Netherlands",
       "United Kingdom"
     ],
-    "notesParChoix": null,
-    "explication": "Dublin is the capital of Ireland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q27#inverse",
+    "notesParChoix": {
+      "Iceland": "Iceland's capital is Reykjavík.",
+      "Netherlands": "The Netherlands' capital is Amsterdam.",
+      "United Kingdom": "The United Kingdom's capital is London."
+    },
+    "explication": "The Vikings set up a fortified base there in the 9th century. In Irish, the city is also called Baile Átha Cliath, \"town of the hurdled ford\".\n\nSource: https://fr.wikipedia.org/wiki/Dublin ; https://en.wikipedia.org/wiki/Dublin",
     "astuce": "Dublin, from Irish dubh linn, “black pool”: the dark pool on the Liffey. Ireland."
   },
   {
@@ -789,8 +913,12 @@
       "Georgia",
       "Turkey"
     ],
-    "notesParChoix": null,
-    "explication": "Yerevan is the capital of Armenia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q399#inverse",
+    "notesParChoix": {
+      "Azerbaijan": "Azerbaijan's capital is Baku.",
+      "Georgia": "Georgia's capital is Tbilisi.",
+      "Turkey": "Turkey's capital is Ankara."
+    },
+    "explication": "Its name comes from Erebuni, the fortress built by King Argishti I of Urartu. Yerevan has been Armenia's capital since 1918.\n\nSource: https://fr.wikipedia.org/wiki/Erevan ; https://en.wikipedia.org/wiki/Yerevan",
     "astuce": "Yerevan, founded in 782 BC, is one of the oldest inhabited cities in the world: Armenia."
   }
 ]

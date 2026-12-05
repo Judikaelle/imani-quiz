@@ -366,8 +366,12 @@
       "Nigeria",
       "Togo"
     ],
-    "notesParChoix": null,
-    "explication": "Accra is the capital of Ghana (Africa).\n\nSource: https://www.wikidata.org/wiki/Q117#inverse",
+    "notesParChoix": {
+      "Ivory Coast": "Its capital is Yamoussoukro; Abidjan is its economic capital.",
+      "Nigeria": "Its capital is Abuja; Lagos is its largest city.",
+      "Togo": "Its capital is Lomé."
+    },
+    "explication": "Accra grew out of the merger of the settlements around three European forts: the Dutch Fort Crèvecoeur, the Danish Christiansborg and the British Fort James.\n\nSource: https://en.wikipedia.org/wiki/Accra ; https://fr.wikipedia.org/wiki/Accra",
     "astuce": "Accra: Ghana, one of the first sub-Saharan African countries to win independence, in 1957."
   },
   {
@@ -544,8 +548,12 @@
       "Somalia",
       "Eritrea"
     ],
-    "notesParChoix": null,
-    "explication": "Addis Ababa is the capital of Ethiopia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q115#inverse",
+    "notesParChoix": {
+      "Kenya": "Its capital is Nairobi.",
+      "Somalia": "Its capital is Mogadishu.",
+      "Eritrea": "Its capital is Asmara; it split from Ethiopia in 1993."
+    },
+    "explication": "Menelik II and Empress Taytu founded it in 1886, near hot springs. At over 2,300 metres above sea level, it is the highest capital in Africa.\n\nSource: https://en.wikipedia.org/wiki/Addis_Ababa ; https://fr.wikipedia.org/wiki/Addis-Abeba",
     "astuce": "Addis Ababa, “the new flower”: Ethiopia, and the seat of the African Union."
   },
   {
@@ -722,8 +730,12 @@
       "Morocco",
       "Tunisia"
     ],
-    "notesParChoix": null,
-    "explication": "Algiers is the capital of Algeria (Africa).\n\nSource: https://www.wikidata.org/wiki/Q262#inverse",
+    "notesParChoix": {
+      "Libya": "Its capital is Tripoli.",
+      "Morocco": "Its capital is Rabat, not Casablanca.",
+      "Tunisia": "Its capital is Tunis."
+    },
+    "explication": "The present city was founded in the 10th century by the Berber ruler Buluggin ibn Ziri, on the ruins of Icosium, a Phoenician trading post later held by Rome. Its whitewashed buildings earned it the nickname “Algiers the White”.\n\nSource: https://en.wikipedia.org/wiki/Algiers ; https://fr.wikipedia.org/wiki/Alger",
     "astuce": "Algiers, Arabic al-Jazā'ir, “the islands,” for the islets off its bay, gave Algeria its name."
   },
   {

@@ -237,8 +237,12 @@
       "Paraguay",
       "Peru"
     ],
-    "notesParChoix": null,
-    "explication": "Quito is the capital of Ecuador (South America).\n\nSource: https://www.wikidata.org/wiki/Q736#inverse",
+    "notesParChoix": {
+      "Colombia": "Northern neighbour, whose capital is Bogotá.",
+      "Paraguay": "A landlocked country whose capital is Asunción.",
+      "Peru": "Southern neighbour, whose capital is Lima."
+    },
+    "explication": "Founded by the Spanish in 1534, Quito became in 1978 one of the very first UNESCO World Heritage Sites.\n\nSource: https://fr.wikipedia.org/wiki/Quito ; https://en.wikipedia.org/wiki/Quito",
     "astuce": "Quito sits at 2,850 m, almost exactly on the line that names the country: Ecuador, the equator."
   },
   {
@@ -297,8 +301,12 @@
       "Qatar",
       "United Arab Emirates"
     ],
-    "notesParChoix": null,
-    "explication": "Riyadh is the capital of Saudi Arabia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q851#inverse",
+    "notesParChoix": {
+      "Kuwait": "An emirate whose capital is also called Kuwait.",
+      "Qatar": "An emirate on the Qatar peninsula; its capital is Doha.",
+      "United Arab Emirates": "A federation of seven emirates; its capital is Abu Dhabi."
+    },
+    "explication": "Its name means \"gardens\", after the oases of the site. It has been the Saudi capital since 1824, when it became the seat of the Second Saudi State.\n\nSource: https://fr.wikipedia.org/wiki/Riyad ; https://en.wikipedia.org/wiki/Riyadh",
     "astuce": "Riyadh, in the heart of the Najd plateau: Saudi Arabia, whose holy city Mecca isn't the capital."
   },
   {
@@ -312,8 +320,12 @@
       "Greece",
       "Portugal"
     ],
-    "notesParChoix": null,
-    "explication": "Rome is the capital of Italy (Europe).\n\nSource: https://www.wikidata.org/wiki/Q38#inverse",
+    "notesParChoix": {
+      "Spain": "A country whose capital is Madrid.",
+      "Greece": "A country whose capital is Athens.",
+      "Portugal": "A country whose capital is Lisbon."
+    },
+    "explication": "According to legend, Rome was founded by Romulus in 753 BC.\n\nSource: https://fr.wikipedia.org/wiki/Rome ; https://en.wikipedia.org/wiki/Rome",
     "astuce": "Rome: Italy, whose capital contains another country, the Vatican."
   },
   {
@@ -361,8 +373,12 @@
       "Nicaragua",
       "Panama"
     ],
-    "notesParChoix": null,
-    "explication": "San José is the capital of Costa Rica (North America).\n\nSource: https://www.wikidata.org/wiki/Q800#inverse",
+    "notesParChoix": {
+      "Honduras": "A country whose capital is Tegucigalpa.",
+      "Nicaragua": "Northern neighbour, whose capital is Managua.",
+      "Panama": "South-eastern neighbour, whose capital is also called Panama."
+    },
+    "explication": "San José only became the capital in 1823, replacing Cartago, the country's first capital.\n\nSource: https://fr.wikipedia.org/wiki/San_José_(Costa_Rica) ; https://en.wikipedia.org/wiki/Cartago,_Costa_Rica",
     "astuce": "San José: Costa Rica, which abolished its army in 1948 and has never brought it back."
   },
   {
@@ -376,8 +392,12 @@
       "Bolivia",
       "Peru"
     ],
-    "notesParChoix": null,
-    "explication": "Santiago is the capital of Chile (South America).\n\nSource: https://www.wikidata.org/wiki/Q298#inverse",
+    "notesParChoix": {
+      "Argentina": "Its capital is Buenos Aires, across the Andes.",
+      "Bolivia": "Its constitutional capital is Sucre; the government sits in La Paz.",
+      "Peru": "Its capital is Lima."
+    },
+    "explication": "The conquistador Pedro de Valdivia founded it on 12 February 1541; its name honours the apostle Saint James, Santiago in Spanish, patron saint of Spain.\n\nSource: https://en.wikipedia.org/wiki/Santiago ; https://fr.wikipedia.org/wiki/Santiago_(Chili)",
     "astuce": "Santiago, at the foot of the Andes: Chile, that long ribbon between the cordillera and the Pacific."
   },
   {
@@ -391,8 +411,12 @@
       "Montenegro",
       "Serbia"
     ],
-    "notesParChoix": null,
-    "explication": "Sarajevo is the capital of Bosnia and Herzegovina (Europe).\n\nSource: https://www.wikidata.org/wiki/Q225#inverse",
+    "notesParChoix": {
+      "Croatia": "Its capital is Zagreb.",
+      "Montenegro": "Its capital is Podgorica.",
+      "Serbia": "Its capital is Belgrade."
+    },
+    "explication": "The Ottomans founded it around 1461: their first governor of Bosnia, Isa-Beg Isaković, built a palace there, a “saray” in Turkish, which gave the city its name.\n\nSource: https://en.wikipedia.org/wiki/Sarajevo ; https://fr.wikipedia.org/wiki/Sarajevo",
     "astuce": "Sarajevo: Bosnia and Herzegovina, where the 1914 assassination set off World War I."
   },
   {
@@ -463,8 +487,12 @@
       "Indonesia",
       "Malaysia"
     ],
-    "notesParChoix": null,
-    "explication": "Singapore is the capital of Singapore (Asia).\n\nSource: https://www.wikidata.org/wiki/Q334#inverse",
+    "notesParChoix": {
+      "Brunei": "Its capital is Bandar Seri Begawan.",
+      "Indonesia": "Its capital is Jakarta.",
+      "Malaysia": "Its capital is Kuala Lumpur; Singapore was part of it from 1963 to 1965."
+    },
+    "explication": "Singapore did not choose independence: it joined the Federation of Malaysia in 1963, was expelled, and became a sovereign state on 9 August 1965.\n\nSource: https://en.wikipedia.org/wiki/Singapore ; https://fr.wikipedia.org/wiki/Singapour",
     "astuce": "Singapore is a city-state: the whole island is the country, there's no other city to name."
   },
   {
@@ -588,8 +616,12 @@
       "Romania",
       "Serbia"
     ],
-    "notesParChoix": null,
-    "explication": "Sofia is the capital of Bulgaria (Europe).\n\nSource: https://www.wikidata.org/wiki/Q219#inverse",
+    "notesParChoix": {
+      "North Macedonia": "Its capital is Skopje.",
+      "Romania": "Its capital is Bucharest.",
+      "Serbia": "Its capital is Belgrade."
+    },
+    "explication": "In antiquity it was called Serdica, after the Serdi people. It only became Bulgaria's capital in 1879, after the Ottomans left.\n\nSource: https://en.wikipedia.org/wiki/Sofia ; https://fr.wikipedia.org/wiki/Sofia",
     "astuce": "Sofia takes its name from its Saint Sophia basilica: Bulgaria."
   },
   {
@@ -618,8 +650,12 @@
       "Japan",
       "Taiwan"
     ],
-    "notesParChoix": null,
-    "explication": "Seoul is the capital of South Korea (Asia).\n\nSource: https://www.wikidata.org/wiki/Q884#inverse",
+    "notesParChoix": {
+      "North Korea": "Its capital is Pyongyang.",
+      "Japan": "Its capital is Tokyo.",
+      "Taiwan": "Its capital is Taipei."
+    },
+    "explication": "A capital since 1394, when the Joseon dynasty settled there, the city bears a Korean name that simply means “capital city.”\n\nSource: https://en.wikipedia.org/wiki/Seoul ; https://fr.wikipedia.org/wiki/Séoul",
     "astuce": "Seoul, on the Han River: South Korea. Pyongyang is in the north."
   },
   {
@@ -633,8 +669,12 @@
       "Tajikistan",
       "Turkmenistan"
     ],
-    "notesParChoix": null,
-    "explication": "Tashkent is the capital of Uzbekistan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q265#inverse",
+    "notesParChoix": {
+      "Kyrgyzstan": "Its capital is Bishkek.",
+      "Tajikistan": "Its capital is Dushanbe.",
+      "Turkmenistan": "Its capital is Ashgabat."
+    },
+    "explication": "The earthquake of 26 April 1966 hit Tashkent hard; a vast rebuilding programme followed, which explains its largely Soviet look.\n\nSource: https://en.wikipedia.org/wiki/1966_Tashkent_earthquake ; https://fr.wikipedia.org/wiki/Tachkent",
     "astuce": "Tashkent, “the stone city”: Uzbekistan, on the Silk Road."
   },
   {
@@ -648,8 +688,12 @@
       "Philippines",
       "People's Republic of China"
     ],
-    "notesParChoix": null,
-    "explication": "Taipei is the capital of Taiwan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q865#inverse",
+    "notesParChoix": {
+      "Japan": "Its capital is Tokyo; Taiwan was a Japanese colony from 1895 to 1945.",
+      "Philippines": "Its capital is Manila.",
+      "People's Republic of China": "Its capital is Beijing; it claims Taiwan but does not govern it."
+    },
+    "explication": "The government of the Republic of China, driven from the mainland by the civil war, made it its capital on 7 December 1949.\n\nSource: https://en.wikipedia.org/wiki/Taipei ; https://fr.wikipedia.org/wiki/Taipei",
     "astuce": "Taipei: “north of Taiwan,” as Tainan is the south. Bei means north, as in Beijing."
   },
   {
@@ -668,7 +712,7 @@
       "Latvia": "Its capital is Riga.",
       "Lithuania": "Its capital is Vilnius."
     },
-    "explication": "Tallinn is the capital of Estonia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q191#inverse",
+    "explication": "Long known as Reval, a name it kept until independence in 1918, the city was a member of the Hanseatic League in the Middle Ages; its Old Town has been a UNESCO site since 1997.\n\nSource: https://en.wikipedia.org/wiki/Tallinn ; https://fr.wikipedia.org/wiki/Tallinn",
     "astuce": "Tallinn likely means “Danish castle,” built there in 1219: Estonia's capital, facing Helsinki."
   },
   {
@@ -682,8 +726,12 @@
       "Azerbaijan",
       "Turkey"
     ],
-    "notesParChoix": null,
-    "explication": "Tbilisi is the capital of Georgia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q230#inverse",
+    "notesParChoix": {
+      "Armenia": "Its capital is Yerevan.",
+      "Azerbaijan": "Its capital is Baku.",
+      "Turkey": "Its capital is Ankara."
+    },
+    "explication": "King Vakhtang Gorgasali founded it in the 5th century, and his successor moved the capital there from Mtskheta.\n\nSource: https://en.wikipedia.org/wiki/Tbilisi ; https://fr.wikipedia.org/wiki/Tbilissi",
     "astuce": "Tbilisi comes from tbili, “warm”: the city grew up around its hot springs. Georgia."
   },
   {
@@ -712,8 +760,12 @@
       "North Macedonia",
       "Montenegro"
     ],
-    "notesParChoix": null,
-    "explication": "Tirana is the capital of Albania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q222#inverse",
+    "notesParChoix": {
+      "Kosovo": "Its capital is Pristina.",
+      "North Macedonia": "Its capital is Skopje.",
+      "Montenegro": "Its capital is Podgorica."
+    },
+    "explication": "It has only been the capital since 1920, when the Congress of Lushnjë, held after the First World War, chose it.\n\nSource: https://en.wikipedia.org/wiki/Tirana ; https://fr.wikipedia.org/wiki/Tirana",
     "astuce": "Tirana, capital of the land of eagles: Shqipëria, Albania, and its double-headed eagle."
   },
   {
@@ -727,9 +779,13 @@
       "Taiwan",
       "Thailand"
     ],
-    "notesParChoix": null,
-    "explication": "Tokyo is the capital of Japan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q17#inverse",
-    "astuce": "Tokyo, “eastern capital”: to = east, kyo = capital; Kyoto, the old capital, flips them. Japan."
+    "notesParChoix": {
+      "South Korea": "Its capital is Seoul.",
+      "Taiwan": "Its capital is Taipei.",
+      "Thailand": "Its capital is Bangkok."
+    },
+    "explication": "It was called Edo, a former fishing village that became the seat of the Tokugawa shogunate in 1603; it took the name Tokyo in 1868.\n\nSource: https://en.wikipedia.org/wiki/Tokyo ; https://fr.wikipedia.org/wiki/Tokyo",
+    "astuce": "Tokyo means “eastern capital”: tō, east, and kyō, capital. Japan."
   },
   {
     "id": "6aa7e0f6-6798-4084-a9d8-470b6b7c4f4d",
@@ -742,8 +798,12 @@
       "Tunisia",
       "Egypt"
     ],
-    "notesParChoix": null,
-    "explication": "Tripoli is the capital of Libya (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1016#inverse",
+    "notesParChoix": {
+      "Algeria": "Its capital is Algiers.",
+      "Tunisia": "Its capital is Tunis.",
+      "Egypt": "Its capital is Cairo."
+    },
+    "explication": "The Phoenicians founded it in the 7th century BC as Oea, one of the three cities, with Sabratha and Leptis Magna, that gave Tripolitania its name.\n\nSource: https://en.wikipedia.org/wiki/Tripoli,_Libya ; https://fr.wikipedia.org/wiki/Tripoli_(Libye)",
     "astuce": "Tripoli, Greek for “three cities”: Libya. Another is in Lebanon; this one's on the Libyan coast."
   },
   {
@@ -757,8 +817,12 @@
       "Libya",
       "Morocco"
     ],
-    "notesParChoix": null,
-    "explication": "Tunis is the capital of Tunisia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q948#inverse",
+    "notesParChoix": {
+      "Algeria": "Its capital is Algiers.",
+      "Libya": "Its capital is Tripoli.",
+      "Morocco": "Its capital is Rabat."
+    },
+    "explication": "A capital since 1159, when the Almohads chose it, it remained one under the Hafsids in the 13th century.\n\nSource: https://en.wikipedia.org/wiki/Tunis ; https://fr.wikipedia.org/wiki/Tunis",
     "astuce": "Tunis: Tunisia, with Carthage in its suburbs."
   },
   {
@@ -772,8 +836,12 @@
       "Iraq",
       "Turkmenistan"
     ],
-    "notesParChoix": null,
-    "explication": "Tehran is the capital of Iran (Asia).\n\nSource: https://www.wikidata.org/wiki/Q794#inverse",
+    "notesParChoix": {
+      "Afghanistan": "Its capital is Kabul.",
+      "Iraq": "Its capital is Baghdad.",
+      "Turkmenistan": "Its capital is Ashgabat."
+    },
+    "explication": "It has only been the capital since 1786, when Agha Mohammad Khan, first ruler of the Qajar dynasty, chose it.\n\nSource: https://en.wikipedia.org/wiki/Tehran ; https://fr.wikipedia.org/wiki/Téhéran",
     "astuce": "Tehran backs onto the Alborz, whose snowy peaks close off the city's northern horizon. Iran."
   },
   {
@@ -817,8 +885,12 @@
       "Monaco",
       "San Marino"
     ],
-    "notesParChoix": null,
-    "explication": "Vatican City is the capital of Vatican City (Europe).\n\nSource: https://www.wikidata.org/wiki/Q237#inverse",
+    "notesParChoix": {
+      "Italy": "Its capital is Rome, which surrounds the Vatican.",
+      "Monaco": "Another city-state, on the French Riviera.",
+      "San Marino": "Its capital is the City of San Marino."
+    },
+    "explication": "Enclosed within Rome, it is also the least populous country in the world, with fewer than a thousand residents.\n\nSource: https://en.wikipedia.org/wiki/Vatican_City ; https://fr.wikipedia.org/wiki/Vatican",
     "astuce": "Vatican City is a city-state: the city is the country, like Monaco or Singapore."
   }
 ]

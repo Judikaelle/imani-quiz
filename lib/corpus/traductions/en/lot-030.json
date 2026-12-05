@@ -10,8 +10,12 @@
       "La Condamine",
       "Monte Carlo"
     ],
-    "notesParChoix": null,
-    "explication": "Monaco is the capital of Monaco (Europe).\n\nSource: https://www.wikidata.org/wiki/Q235",
+    "notesParChoix": {
+      "Fontvieille": "A district of Monaco built on land reclaimed from the sea.",
+      "La Condamine": "Monaco's harbour district, around Port Hercules.",
+      "Monte Carlo": "A district of Monaco famous for its casino."
+    },
+    "explication": "Its heart is Monaco-Ville, \"the Rock\", home to the Prince's Palace and the government. The Grimaldis have ruled since 1297, when François Grimaldi took the fortress disguised as a Franciscan friar.\n\nSource: https://fr.wikipedia.org/wiki/Monaco-Ville ; https://en.wikipedia.org/wiki/Monaco-Ville",
     "astuce": "Monaco is a city-state: the city is the country, there's nothing else to name."
   },
   {
@@ -25,8 +29,12 @@
       "Johor Bahru",
       "Kuala Lumpur"
     ],
-    "notesParChoix": null,
-    "explication": "Singapore is the capital of Singapore (Asia).\n\nSource: https://www.wikidata.org/wiki/Q334",
+    "notesParChoix": {
+      "Batam": "An Indonesian island just south of Singapore.",
+      "Johor Bahru": "A Malaysian city across the Johor Strait.",
+      "Kuala Lumpur": "The capital of Malaysia."
+    },
+    "explication": "Its name comes from the Sanskrit Singapura, “lion city.” The modern city began in 1819, when Stamford Raffles set up a British trading post there.\n\nSource: https://en.wikipedia.org/wiki/Singapore ; https://fr.wikipedia.org/wiki/Singapour",
     "astuce": "Singapore is a city-state: the whole island is the country, there's no other city to name."
   },
   {
@@ -40,8 +48,12 @@
       "Shkodër",
       "Vlorë"
     ],
-    "notesParChoix": null,
-    "explication": "Tirana is the capital of Albania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q222",
+    "notesParChoix": {
+      "Durrës": "Major Adriatic port, Albania's capital from 1914 to 1920.",
+      "Shkodër": "Large city in the north, by the lake of the same name.",
+      "Vlorë": "Southern port where independence was proclaimed in 1912."
+    },
+    "explication": "It was born in 1614, when the Ottoman pasha Sulejman Bargjini built a mosque, a bakery and a Turkish bath there, around which the town grew.\n\nSource: https://en.wikipedia.org/wiki/Tirana ; https://fr.wikipedia.org/wiki/Tirana",
     "astuce": "Tirana, capital of the land of eagles: Shqipëria, Albania, and its double-headed eagle."
   },
   {
@@ -123,8 +135,12 @@
       "Naples",
       "Turin"
     ],
-    "notesParChoix": null,
-    "explication": "Rome is the capital of Italy (Europe).\n\nSource: https://www.wikidata.org/wiki/Q38",
+    "notesParChoix": {
+      "Milan": "Italy's economic capital, in Lombardy.",
+      "Naples": "A major southern Italian city, at the foot of Vesuvius.",
+      "Turin": "The first capital of unified Italy, from 1861 to 1865."
+    },
+    "explication": "Annexed to the Kingdom of Italy in 1870, Rome became its capital; until then it had been the capital of the Papal States, ruled by the pope.\n\nSource: https://fr.wikipedia.org/wiki/Rome ; https://en.wikipedia.org/wiki/Rome",
     "astuce": "Rome: Italy, whose capital contains another country, the Vatican."
   },
   {
@@ -138,9 +154,13 @@
       "Lviv",
       "Odesa"
     ],
-    "notesParChoix": null,
-    "explication": "Kyiv is the capital of Ukraine (Europe).\n\nSource: https://www.wikidata.org/wiki/Q212",
-    "astuce": "Kyiv, on the Dnieper: Kievan Rus', the shared cradle claimed by both Ukraine and Russia."
+    "notesParChoix": {
+      "Kharkiv": "Ukraine's second city, in the north-east near the Russian border.",
+      "Lviv": "A major city of western Ukraine, the former Lemberg, in Galicia.",
+      "Odesa": "Ukraine's great Black Sea port."
+    },
+    "explication": "According to the legend recorded in the Primary Chronicle, Kyiv was founded by three brothers, Kyi, Shchek and Khoryv, and their sister Lybid; the city is said to take its name from the eldest, Kyi.\n\nSource: https://fr.wikipedia.org/wiki/Kiev ; https://en.wikipedia.org/wiki/Kyiv",
+    "astuce": "Kyiv, on the Dnieper, was the capital of medieval Kievan Rus’: Ukraine."
   },
   {
     "id": "a9499354-759b-4738-8a3a-b0e3df0b67bf",
@@ -153,9 +173,13 @@
       "Giza",
       "Luxor"
     ],
-    "notesParChoix": null,
-    "explication": "Cairo is the capital of Egypt (Africa).\n\nSource: https://www.wikidata.org/wiki/Q79",
-    "astuce": "Cairo, al-Qāhira, “the Victorious”: Africa's largest city, set on the Nile. Egypt."
+    "notesParChoix": {
+      "Alexandria": "The great Mediterranean port founded by Alexander the Great.",
+      "Giza": "The city of the Great Pyramids, across the Nile from Cairo.",
+      "Luxor": "The city of the Karnak and Luxor temples, ancient Thebes."
+    },
+    "explication": "Cairo was founded in 969 by Jawhar, a general of the Fatimid dynasty, the very year the Fatimids conquered Egypt.\n\nSource: https://fr.wikipedia.org/wiki/Le_Caire ; https://en.wikipedia.org/wiki/Cairo",
+    "astuce": "Cairo, al-Qāhira, “the Victorious,” set on the Nile: Egypt."
   },
   {
     "id": "1ca3ce51-0db8-4f39-8588-8b1855d75467",
@@ -168,8 +192,12 @@
       "Ghent",
       "Liège"
     ],
-    "notesParChoix": null,
-    "explication": "Brussels is the capital of Belgium (Europe).\n\nSource: https://www.wikidata.org/wiki/Q31",
+    "notesParChoix": {
+      "Antwerp": "Major Flemish port on the Scheldt.",
+      "Ghent": "Flemish city, capital of East Flanders.",
+      "Liège": "Major Walloon city on the Meuse."
+    },
+    "explication": "The Belgian Revolution broke out in Brussels on 25 August 1830, after a performance of the opera La Muette de Portici. The city then became the capital of the new kingdom.\n\nSource: https://en.wikipedia.org/wiki/Brussels ; https://fr.wikipedia.org/wiki/Bruxelles",
     "astuce": "Brussels: the capital of Belgium, and the seat of the European institutions as well."
   },
   {
@@ -183,8 +211,12 @@
       "Tampere",
       "Turku"
     ],
-    "notesParChoix": null,
-    "explication": "Helsinki is the capital of Finland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q33",
+    "notesParChoix": {
+      "Espoo": "Finland's second-largest city, next to Helsinki.",
+      "Tampere": "A large inland Finnish city, once an industrial hub.",
+      "Turku": "Finland's former capital, until 1812."
+    },
+    "explication": "On 8 April 1812, under Russian rule, Finland's capital moved from Turku to Helsinki.\n\nSource: https://fr.wikipedia.org/wiki/Helsinki ; https://en.wikipedia.org/wiki/Helsinki",
     "astuce": "Helsinki faces Tallinn, eighty kilometers to the south: Finland."
   },
   {
@@ -198,8 +230,12 @@
       "Lyon",
       "Marseille"
     ],
-    "notesParChoix": null,
-    "explication": "Paris is the capital of France (Europe).\n\nSource: https://www.wikidata.org/wiki/Q142",
+    "notesParChoix": {
+      "Brussels": "The capital of Belgium.",
+      "Lyon": "A major French city where the Rhône and the Saône meet.",
+      "Marseille": "France's second city, a major Mediterranean port."
+    },
+    "explication": "The Romans called it Lutetia. In the early 6th century, Clovis, king of the Franks, made it the capital of his kingdom.\n\nSource: https://fr.wikipedia.org/wiki/Paris ; https://en.wikipedia.org/wiki/Paris",
     "astuce": "Paris, from the Parisii, the Gaulish tribe that settled on the Île de la Cité."
   },
   {
@@ -213,8 +249,12 @@
       "Patras",
       "Thessaloniki"
     ],
-    "notesParChoix": null,
-    "explication": "Athens is the capital of Greece (Europe).\n\nSource: https://www.wikidata.org/wiki/Q41",
+    "notesParChoix": {
+      "Heraklion": "The largest city on Crete.",
+      "Patras": "A major port in the northern Peloponnese.",
+      "Thessaloniki": "The country's second city, in Greek Macedonia."
+    },
+    "explication": "For all its ancient past, Athens only became the capital of the newly independent Kingdom of Greece in 1834.\n\nSource: https://en.wikipedia.org/wiki/Athens ; https://fr.wikipedia.org/wiki/Athènes",
     "astuce": "Athens is named for Athena, who won the city from Poseidon with the gift of the olive tree: Greece."
   },
   {
@@ -228,8 +268,12 @@
       "Stavanger",
       "Trondheim"
     ],
-    "notesParChoix": null,
-    "explication": "Oslo is the capital of Norway (Europe).\n\nSource: https://www.wikidata.org/wiki/Q20",
+    "notesParChoix": {
+      "Bergen": "Norway's second city, a major port on the west coast.",
+      "Stavanger": "A south-western coastal city, Norway's oil capital.",
+      "Trondheim": "A city in central Norway, the capital in the Viking Age."
+    },
+    "explication": "According to the sagas, Oslo was founded around 1048 by King Harald Hardrada, and it became the capital under Haakon V, from 1299. After the fire of 1624, the Danish king Christian IV rebuilt it.\n\nSource: https://fr.wikipedia.org/wiki/Oslo ; https://en.wikipedia.org/wiki/Oslo",
     "astuce": "Oslo was called Christiania for three centuries before taking back its own name in 1925: Norway."
   },
   {
@@ -258,8 +302,12 @@
       "Novosibirsk",
       "Saint Petersburg"
     ],
-    "notesParChoix": null,
-    "explication": "Moscow is the capital of Russia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q159",
+    "notesParChoix": {
+      "Yekaterinburg": "A major city in the Urals, on the edge of Asia.",
+      "Novosibirsk": "The largest city in Siberia.",
+      "Saint Petersburg": "Russia's capital from 1712 to 1918, founded by Peter the Great."
+    },
+    "explication": "Moscow has not always been the capital: Peter the Great moved it to Saint Petersburg in the early 18th century, and it only returned to Moscow after the 1917 revolution.\n\nSource: https://fr.wikipedia.org/wiki/Moscou ; https://en.wikipedia.org/wiki/Moscow",
     "astuce": "Moscow, on the Moskva, the river that gives the city its name: Russia."
   },
   {
@@ -293,7 +341,7 @@
       "Istanbul": "Turkey's largest city and the former Ottoman capital, but not the capital today.",
       "Izmir": "A major port on the Aegean Sea, not the capital."
     },
-    "explication": "Ankara, in the heart of Anatolia, and so in Asia, is the capital of Turkey.\n\nSource: https://en.wikipedia.org/wiki/Ankara ; https://www.britannica.com/place/Ankara",
+    "explication": "During the War of Independence, Mustafa Kemal made it the centre of the national movement: the Grand National Assembly of Turkey opened there on 23 April 1920. Ankara became the capital in 1923, with the Republic.\n\nSource: https://en.wikipedia.org/wiki/Ankara ; https://fr.wikipedia.org/wiki/Ankara",
     "astuce": "Atatürk moved the capital from Istanbul to Ankara, in Anatolia: Turkish, no longer Ottoman."
   },
   {
@@ -307,8 +355,12 @@
       "Hong Kong",
       "Shanghai"
     ],
-    "notesParChoix": null,
-    "explication": "Beijing is the capital of the People's Republic of China (Asia).\n\nSource: https://www.wikidata.org/wiki/Q148",
+    "notesParChoix": {
+      "Guangzhou": "A major port city in southern China, also called Canton.",
+      "Hong Kong": "A special administrative region, handed back to China by the UK in 1997.",
+      "Shanghai": "China's largest city, but not its capital."
+    },
+    "explication": "In the early 15th century, the Yongle Emperor of the Ming dynasty moved his capital there from Nanjing and had the Forbidden City built.\n\nSource: https://fr.wikipedia.org/wiki/Pékin ; https://en.wikipedia.org/wiki/Beijing",
     "astuce": "Beijing, “the northern capital,” as opposed to Nanjing, “the southern capital.”"
   },
   {
@@ -367,8 +419,12 @@
       "Concepción",
       "Valparaíso"
     ],
-    "notesParChoix": null,
-    "explication": "Santiago is the capital of Chile (South America).\n\nSource: https://www.wikidata.org/wiki/Q298",
+    "notesParChoix": {
+      "Antofagasta": "A port in northern Chile, on the edge of the Atacama Desert.",
+      "Concepción": "A major city in southern Chile.",
+      "Valparaíso": "The Pacific port where the National Congress sits, but not the capital."
+    },
+    "explication": "The conquistador Pedro de Valdivia founded Santiago on 12 February 1541, near Huelén hill, which became Santa Lucía.\n\nSource: https://fr.wikipedia.org/wiki/Santiago_(Chili) ; https://en.wikipedia.org/wiki/Santiago",
     "astuce": "Santiago, at the foot of the Andes: Chile, that long ribbon between the cordillera and the Pacific."
   },
   {
@@ -397,8 +453,12 @@
       "Monterrey",
       "Puebla"
     ],
-    "notesParChoix": null,
-    "explication": "Mexico City is the capital of Mexico (North America).\n\nSource: https://www.wikidata.org/wiki/Q96",
+    "notesParChoix": {
+      "Guadalajara": "A major city in western Mexico, capital of Jalisco state.",
+      "Monterrey": "A major industrial city in northern Mexico.",
+      "Puebla": "A colonial city south-east of Mexico City."
+    },
+    "explication": "The Mexica founded Tenochtitlan around 1325 on an island in Lake Texcoco. The Aztec city fell to the Spanish in August 1521.\n\nSource: https://fr.wikipedia.org/wiki/Mexico ; https://en.wikipedia.org/wiki/Mexico_City",
     "astuce": "Mexico City stands on the drained lake of Tenochtitlan: the Aztec capital became Mexico's."
   },
   {
@@ -412,8 +472,12 @@
       "Manchester",
       "Edinburgh"
     ],
-    "notesParChoix": null,
-    "explication": "London is the capital of the United Kingdom (Europe).\n\nSource: https://www.wikidata.org/wiki/Q145",
+    "notesParChoix": {
+      "Birmingham": "A major city in the Midlands, in central England.",
+      "Manchester": "A major city in north-west England.",
+      "Edinburgh": "The capital of Scotland, not of the UK."
+    },
+    "explication": "London grew from Londinium, founded by the Romans nearly 2,000 years ago. In 2012 it became the first city to host the Summer Olympics three times, after 1908 and 1948.\n\nSource: https://fr.wikipedia.org/wiki/Londres ; https://en.wikipedia.org/wiki/London",
     "astuce": "The UK's capital, not just England's: Edinburgh, Cardiff and Belfast have their own assemblies."
   },
   {
@@ -427,8 +491,12 @@
       "Florence",
       "Rome"
     ],
-    "notesParChoix": null,
-    "explication": "Vatican City is the capital of Vatican City (Europe).\n\nSource: https://www.wikidata.org/wiki/Q237",
+    "notesParChoix": {
+      "Assisi": "Umbrian town, home of Saint Francis.",
+      "Florence": "Capital of Tuscany, Italy's capital from 1865 to 1871.",
+      "Rome": "Italy's capital, which completely surrounds the Vatican."
+    },
+    "explication": "At 44 hectares, it is the smallest state in the world, created by the Lateran Treaty signed on 11 February 1929 between the Holy See and Italy.\n\nSource: https://en.wikipedia.org/wiki/Vatican_City ; https://fr.wikipedia.org/wiki/Vatican",
     "astuce": "Vatican City is a city-state: the city is the country, there's nothing else to name."
   },
   {
@@ -461,8 +529,12 @@
       "diram",
       "renminbi"
     ],
-    "notesParChoix": null,
-    "explication": "The currency of India is the Indian rupee.\n\nSource: https://www.wikidata.org/wiki/Q668",
+    "notesParChoix": {
+      "afghani": "The currency of Afghanistan.",
+      "diram": "One hundredth of the somoni, Tajikistan's currency.",
+      "renminbi": "China's currency, whose unit is the yuan."
+    },
+    "explication": "The word rupee goes back to the Sanskrit rūpya, linked to silver. Since 2010 the Indian rupee has had its own sign, ₹, combining the Devanagari letter र (\"ra\") and the Latin R without its vertical bar.\n\nSource: https://fr.wikipedia.org/wiki/Roupie_indienne ; https://en.wikipedia.org/wiki/Indian_rupee",
     "astuce": "India has the rupee, like Pakistan, Nepal and Sri Lanka: it's the currency of the subcontinent."
   },
   {
@@ -476,8 +548,12 @@
       "dram",
       "lari"
     ],
-    "notesParChoix": null,
-    "explication": "The currency of Turkey is the Turkish lira.\n\nSource: https://www.wikidata.org/wiki/Q43",
+    "notesParChoix": {
+      "dinar": "The currency of Algeria, Tunisia, Iraq or Serbia.",
+      "dram": "The currency of Armenia.",
+      "lari": "The currency of Georgia."
+    },
+    "explication": "On 1 January 2005, Turkey replaced its old lira with a new one, at a rate of one new lira to one million old: six zeros struck off at once.\n\nSource: https://fr.wikipedia.org/wiki/Livre_turque ; https://en.wikipedia.org/wiki/Turkish_lira",
     "astuce": "Turkey has the lira — as Italy once did — and not the euro or the dinar."
   },
   {
@@ -491,8 +567,12 @@
       "euro",
       "ruble"
     ],
-    "notesParChoix": null,
-    "explication": "The currency of the United Kingdom is the pound sterling.\n\nSource: https://www.wikidata.org/wiki/Q145",
+    "notesParChoix": {
+      "dollar": "The currency of the United States, Canada or Australia.",
+      "euro": "The currency of neighbouring Ireland and the eurozone.",
+      "ruble": "The currency of Russia."
+    },
+    "explication": "Sterling is the world's oldest currency still in use. Until 15 February 1971, a pound was 20 shillings of 12 pence each, or 240 pence; since then, 100 pence.\n\nSource: https://fr.wikipedia.org/wiki/Livre_sterling ; https://en.wikipedia.org/wiki/Pound_sterling",
     "astuce": "The UK kept the pound sterling and turned down the euro, long before leaving the Union."
   },
   {

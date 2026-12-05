@@ -41,8 +41,21 @@ Le détail : [`../corrections/2026-12-05-doublons-et-ocde.json`](../corrections/
 - **Forme, sans urgence** :
   - **bonne réponse pas en tête** dans la base pour une partie des questions
     de géographie (23 dans le lot 006) ;
-  - **explications sans source**, ou qui ne font que redire la réponse : la
-    plupart des capitales et des drapeaux ;
   - **une seule source** là où les règles en demandent deux (lot 001 entier) ;
-  - **pas d'astuce** pour environ 1 500 questions — l'anglais les laisse
-    vides, comme le français.
+  - **pas d'astuce** pour 488 questions, dont 105 laissées vides à dessein ;
+    les autres attendent une décision de Pierre dans Debug › Astuces, où
+    chacune porte désormais un avis vérifié.
+
+## Étoffé le 5 décembre 2026
+
+**Les 143 capitales, drapeaux et monnaies** dont l'explication ne faisait que
+redire la réponse en ont une vraie : un ou deux faits qu'on ne devine pas,
+vérifiés contre deux sources citées, en français et en anglais. Chaque
+mauvaise proposition a sa note, et les astuces trop longues ou fausses
+(Bakou, Berne, Bratislava, Astana, Kiev, Le Caire…) sont reprises.
+
+Jérusalem (`7880c1ec`) reste **à trancher par Pierre** : l'énoncé en fait la
+capitale d'Israël sans nuance ; l'explication dit désormais que ce statut
+n'est pas reconnu par la plupart des États.
+
+Le détail : [`../corrections/2026-12-05-capitales-et-drapeaux.json`](../corrections/2026-12-05-capitales-et-drapeaux.json).
