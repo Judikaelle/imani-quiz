@@ -104,7 +104,7 @@
   {
     "id": "0f25b401-e99a-4c47-8559-17e0d3de074c",
     "statut": "traduite",
-    "enonce": "Which Scottish physicist gave his name to the absolute temperature scale of the International System, whose zero is absolute zero?",
+    "enonce": "Which British physicist gave his name to the absolute temperature scale of the International System, whose zero is absolute zero?",
     "reponse": "Lord Kelvin",
     "choix": [
       "Lord Kelvin",
@@ -113,7 +113,7 @@
       "Michael Faraday"
     ],
     "notesParChoix": null,
-    "explication": "Lord Kelvin, born William Thomson, gave his title to the Kelvin scale — a title taken from the Kelvin, a river that flows near the University of Glasgow. Unlike Celsius, this scale has no negative values, since it starts right at absolute zero, the lowest possible temperature, which can be approached but never reached.\n\nSource: https://fr.wikipedia.org/wiki/Lord_Kelvin",
+    "explication": "Lord Kelvin, born William Thomson in Belfast in 1824, spent his whole career in Glasgow; his title comes from the Kelvin, a river that flows near the university. Unlike Celsius, this scale has no negative values: it starts at absolute zero, which can be approached but never reached.\n\nSource: https://fr.wikipedia.org/wiki/William_Thomson_(Lord_Kelvin) ; https://en.wikipedia.org/wiki/Lord_Kelvin",
     "astuce": null
   },
   {

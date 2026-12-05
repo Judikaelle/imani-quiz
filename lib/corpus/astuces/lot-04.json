@@ -1938,14 +1938,9 @@
   "dessin": "non",
   "pourPierre": "Une accroche restait possible : Plath est la seule des quatre propositions à avoir écrit un roman. Mais elle ne marche qu'avec les propositions sous les yeux, et l'astuce s'affiche après coup. J'ai préféré le vide — dis-moi si tu veux qu'on s'autorise ce genre d'astuce, qui aide à éliminer plutôt qu'à retrouver.",
   "avis": {
-   "decision": "corrigee",
-   "astuce": "",
-   "information": "Son unique roman, largement autobiographique, décrit la dépression et l'internement psychiatrique de son héroïne. Plath a reçu à titre posthume le prix Pulitzer de poésie en 1982, pour ses « Collected Poems ».\n\nSource : https://fr.wikipedia.org/wiki/Sylvia_Plath",
-   "pourquoi": "Le vide est juste (Plath est bien la seule romancière du lot). Mais l'explication en place dit le Pulitzer posthume « une première » : Wikipédia (en et fr) en fait la quatrième personne primée à titre posthume. L'information corrigée retire ce mot.",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Sylvia_Plath",
-    "https://fr.wikipedia.org/wiki/Sylvia_Plath"
-   ],
+   "decision": "ecartee",
+   "pourquoi": "Pas d’astuce, c’est le bon choix ; et l’explication a été corrigée en base le 5 décembre 2026 (le Pulitzer posthume n’y est plus « une première »), avec deux sources. Rien à appliquer.",
+   "sources": [],
    "par": "Claude",
    "le": "2026-12-05"
   }

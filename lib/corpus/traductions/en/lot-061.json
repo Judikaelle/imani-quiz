@@ -454,15 +454,20 @@
   {
     "id": "d333e6e2-6368-4c1d-9832-255eae17b4b6",
     "statut": "traduite",
-    "enonce": "Which player holds the record for the most goals scored in Champions League history, with 141?",
+    "enonce": "Which player holds the record for the most goals scored in Champions League history, with 140?",
     "reponse": "Cristiano Ronaldo",
-    "choix": ["Cristiano Ronaldo", "Lionel Messi", "Robert Lewandowski", "Raúl"],
+    "choix": [
+      "Cristiano Ronaldo",
+      "Lionel Messi",
+      "Robert Lewandowski",
+      "Raúl"
+    ],
     "notesParChoix": {
       "Lionel Messi": "The competition's second-highest scorer, behind Ronaldo.",
       "Robert Lewandowski": "Polish striker, among today's top scorers, far behind Ronaldo.",
       "Raúl": "Long the all-time top scorer, before being overtaken by Messi, then Ronaldo."
     },
-    "explication": "Ronaldo scored 105 of them with Real Madrid, the rest with Manchester United and Juventus.\n\nSource: https://fr.wikipedia.org/wiki/Meilleurs_buteurs_de_la_Ligue_des_champions_de_l%27UEFA",
+    "explication": "Ronaldo scored 105 of them with Real Madrid, the rest with Manchester United and Juventus. The figure 141 is sometimes quoted: it counts a qualifying-round goal, which the record leaves out.\n\nSource: https://en.wikipedia.org/wiki/List_of_UEFA_Champions_League_top_scorers ; https://www.guinnessworldrecords.com/world-records/most-champions-league-goals",
     "astuce": null
   },
   {
