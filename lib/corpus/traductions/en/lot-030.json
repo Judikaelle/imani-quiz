@@ -279,8 +279,7 @@
   },
   {
     "id": "6671b102-5179-4937-b343-0d4821c11e39",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'explication range le pays en « (Europe) », alors qu'Ankara est en Anatolie, donc en Asie, comme 97 % de la Turquie.",
+    "statut": "traduite",
     "enonce": "What is the capital of Turkey?",
     "reponse": "Ankara",
     "choix": [
@@ -289,8 +288,12 @@
       "Istanbul",
       "Izmir"
     ],
-    "notesParChoix": null,
-    "explication": "Ankara is the capital of Turkey (Europe).\n\nSource: https://www.wikidata.org/wiki/Q43",
+    "notesParChoix": {
+      "Antalya": "A Mediterranean resort city on the Turkish Riviera, not the capital.",
+      "Istanbul": "Turkey's largest city and the former Ottoman capital, but not the capital today.",
+      "Izmir": "A major port on the Aegean Sea, not the capital."
+    },
+    "explication": "Ankara, in the heart of Anatolia, and so in Asia, is the capital of Turkey.\n\nSource: https://en.wikipedia.org/wiki/Ankara ; https://www.britannica.com/place/Ankara",
     "astuce": "Atatürk moved the capital from Istanbul to Ankara, in Anatolia: Turkish, no longer Ottoman."
   },
   {
@@ -667,11 +670,11 @@
       "The Aral Sea"
     ],
     "notesParChoix": {
-      "The Dead Sea": "Also a salt lake, but only about 810 km²: hundreds of times smaller than the Caspian.",
+      "The Dead Sea": "Also a salt lake, but now just over 600 km²: hundreds of times smaller than the Caspian.",
       "Lake Baikal": "The deepest lake in the world and the largest reserve of liquid fresh water, but fresh water, and only about 31,700 km².",
       "The Aral Sea": "Another salt lake called a “sea,” which covered 67,500 km² in 1960 before losing nearly 90% of its area."
     },
-    "explication": "Although salty and often called a “sea,” the Caspian is entirely surrounded by land and geographically classified as a lake — its area is comparable to that of Germany.\n\nSource: https://fr.wikipedia.org/wiki/Mer_Caspienne",
+    "explication": "Although salty and often called a “sea,” the Caspian is entirely surrounded by land and geographically classified as a lake — its area is comparable to that of Germany.\n\nSource: https://fr.wikipedia.org/wiki/Mer_Caspienne ; https://en.wikipedia.org/wiki/Dead_Sea",
     "astuce": "The Dead Sea is saltier, Baikal deeper: the Caspian is the biggest."
   },
   {

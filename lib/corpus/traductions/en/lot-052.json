@@ -445,8 +445,7 @@
   },
   {
     "id": "ba488624-ee40-48f6-a4c6-93a4d87e4495",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : les notes d'Edwin Hubble et de Jan Oort laissent entendre que Zwicky a forgé le terme « matière noire », que Kapteyn employait déjà en 1922 (et Poincaré « matière obscure » en 1906).",
+    "statut": "traduite",
     "enonce": "In 1933, which astronomer spoke of “dunkle Materie” (dark matter) after observing a shortfall of visible mass in the Coma Cluster?",
     "reponse": "Fritz Zwicky",
     "choix": [
@@ -456,11 +455,11 @@
       "Jan Oort"
     ],
     "notesParChoix": {
-      "Edwin Hubble": "An astronomer known for the law of the expansion of the universe (1929), not for the term “dark matter.”",
+      "Edwin Hubble": "An astronomer known for the law of the expansion of the universe (1929), not for the missing mass of the Coma Cluster.",
       "Vera Rubin": "Provided further evidence in the 1970s through galaxy rotation curves, after Zwicky.",
-      "Jan Oort": "A Dutch astronomer who also suspected missing mass, but he is not the one who coined the term “dark matter.”"
+      "Jan Oort": "A Dutch astronomer who also suspected missing mass, in 1932, but near the Sun, not in a galaxy cluster."
     },
-    "explication": "The Swiss astronomer found that the cluster's dynamical mass, deduced from the speed of its galaxies, appeared 400 times greater than its luminous mass, and postulated invisible matter; the astronomical community would ignore him for decades.\n\nSource: https://fr.wikipedia.org/wiki/Matière_noire",
+    "explication": "The Swiss astronomer found that the cluster's dynamical mass, deduced from the speed of its galaxies, appeared 400 times greater than its luminous mass, and postulated invisible matter; the astronomical community would ignore him for decades.\n\nSource: https://fr.wikipedia.org/wiki/Matière_noire ; https://en.wikipedia.org/wiki/Dark_matter",
     "astuce": "Zwicky called colleagues 'spherical bastards': bastards whichever way you looked at them."
   },
   {

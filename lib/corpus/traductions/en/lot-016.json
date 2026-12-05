@@ -395,8 +395,7 @@
   },
   {
     "id": "7c381cbe-e2a8-434e-9e82-8707ad92918c",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : Pasteur a décrit en 1864 la bactérie sous le nom de Mycoderma aceti ; le genre Acetobacter n'a été créé qu'en 1898 (Beijerinck). « identified the bacterium now called Acetobacter aceti » serait juste.",
+    "statut": "traduite",
     "enonce": "Which fermentation, carried out by bacteria, turns wine into vinegar?",
     "reponse": "Acetic fermentation",
     "choix": [
@@ -410,7 +409,7 @@
       "Lactic fermentation": "It produces lactic acid, the acid of soured milk or sauerkraut.",
       "Malolactic fermentation": "It does take place in wine, through lactic bacteria, but it softens it (malic acid into lactic acid) without turning it into vinegar."
     },
-    "explication": "In contact with air, acetic bacteria oxidize the ethanol in wine into acetic acid, the compound that gives vinegar its sour taste; they form a film on the surface, the “mother of vinegar.” Pasteur described the mechanism and identified Acetobacter aceti in 1864.\n\nSource: https://fr.wikipedia.org/wiki/Vinaigre",
+    "explication": "In contact with air, acetic bacteria oxidize the ethanol in wine into acetic acid, the compound that gives vinegar its sour taste; they form a film on the surface, the “mother of vinegar.” Pasteur described the mechanism and in 1864 identified the bacterium now called Acetobacter aceti.\n\nSource: https://fr.wikipedia.org/wiki/Vinaigre ; https://lpsn.dsmz.de/species/acetobacter-aceti",
     "astuce": "ACETIC comes from the Latin ACETUM, “vinegar”: vinegar's fermentation bears its name."
   },
   {

@@ -540,17 +540,20 @@
   },
   {
     "id": "ea577370-eb01-4067-8718-274b7565341f",
-    "statut": "a-adapter",
-    "raison": "Le leurre « Or » est le nom français de l'or : sans effet pour un public anglais (à remplacer, par exemple par Gd) ; astuce réécrite (« aurifère » remplacé par « auréole »).",
+    "statut": "traduite",
     "enonce": "What is the chemical symbol for gold?",
     "reponse": "Au",
     "choix": [
       "Au",
       "Ag",
-      "Or",
+      "Gd",
       "Go"
     ],
-    "notesParChoix": null,
+    "notesParChoix": {
+      "Ag": "Another metal's symbol, taken from its Latin name, not gold's.",
+      "Gd": "Gadolinium, a rare-earth metal named after the mineral gadolinite.",
+      "Go": "No element has this symbol: gold's comes from Latin, not English."
+    },
     "explication": "The symbol Au comes from the Latin aurum. Gold does not oxidize in air or in water: it is found in its native state, as nuggets or flakes, which made it one of the first metals ever worked.\n\nSource: https://fr.wikipedia.org/wiki/Or",
     "astuce": "Au, as in AURUM — and as in the golden AUREOLE around a saint's head."
   },

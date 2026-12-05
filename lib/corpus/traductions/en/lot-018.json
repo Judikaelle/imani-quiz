@@ -369,17 +369,21 @@
   },
   {
     "id": "41326e58-e595-4bf9-b232-81c4ae055edf",
-    "statut": "a-adapter",
-    "raison": "Vocabulaire de batteur francophone : le leurre « pêche » n'a pas d'équivalent anglais établi (rendu par « crash accent »), et l'explication cite l'usage francophone de « break » et glose l'anglais « to fill ».",
+    "statut": "traduite",
     "enonce": "In drumming, what is a roll at the end of a bar called that announces a transition to a new section of the song?",
     "reponse": "A fill",
-    "choix": ["A fill", "A groove", "A crash accent", "A rimshot"],
+    "choix": [
+      "A fill",
+      "A groove",
+      "A backbeat",
+      "A rimshot"
+    ],
     "notesParChoix": {
       "A groove": "The basic rhythmic pattern, played on a loop, which the fill briefly interrupts.",
-      "A crash accent": "The crash-plus-bass-drum accent that often follows the fill, on the first beat of the new section: it closes the transition rather than playing it.",
+      "A backbeat": "The snare accent on beats two and four that drives the groove bar after bar: no transition there.",
       "A rimshot": "A simultaneous strike of the rim and head of the snare drum, for a sharper crack: a single hit, not a transitional passage."
     },
-    "explication": "A fill (from the English “to fill”) fills in the end of a phrase and announces the next section; many French-speaking drummers also call it a “break.” It is typically followed by a crash accent (a combined crash and bass-drum hit) on the first beat of the next bar, to mark the arrival of the new section.\n\nSource: https://fr.wikipedia.org/wiki/Fill_(musique)",
+    "explication": "A fill briefly breaks off the groove to round off a phrase and announce the next section; drummers often end it with a crash cymbal and bass drum hit together on the first beat of the new section.\n\nSource: https://fr.wikipedia.org/wiki/Fill_(musique) ; https://www.drumeo.com/beat/beginner-drum-fills/",
     "astuce": null
   },
   {
@@ -463,14 +467,19 @@
     "statut": "traduite",
     "enonce": "Which abbot had the Basilica of Saint-Denis rebuilt between 1135 and 1144, considered the first manifestation of Gothic art?",
     "reponse": "Suger",
-    "choix": ["Suger", "Alcuin", "Dionysius the Areopagite", "Bernard of Clairvaux"],
+    "choix": [
+      "Suger",
+      "Alcuin",
+      "Dionysius the Areopagite",
+      "Bernard of Clairvaux"
+    ],
     "notesParChoix": {
       "Alcuin": "English scholar, adviser to Charlemagne and abbot of Saint-Martin de Tours, who died in 804: more than three centuries before Gothic.",
       "Dionysius the Areopagite": "An Athenian converted by Saint Paul in the 1st century. The Middle Ages confused him with Saint Denis, first bishop of Paris, and with Pseudo-Dionysius, whose mysticism of light inspired Suger.",
       "Bernard of Clairvaux": "Cistercian abbot and a contemporary of Suger, who on the contrary advocated bare churches and rejected their luxury."
     },
     "explication": "Abbot of Saint-Denis from 1122 to 1151 and adviser to Louis VI and then Louis VII, Suger had the abbey church rebuilt: the west facade, consecrated in 1140, then the chevet, consecrated in 1144, whose ambulatory, bathed in light from the stained-glass windows, marks the birth of Gothic art.\n\nSource: https://fr.wikipedia.org/wiki/Suger",
-    "astuce": "Saint Denis was the martyr, Bernard scorned lavish churches: the builder abbot is Suger."
+    "astuce": "Dionysius lived in the 1st century, Bernard scorned lavish churches: the builder abbot is Suger."
   },
   {
     "id": "6400fc63-540d-454f-bce1-3b0f4f6dafb9",
@@ -557,13 +566,18 @@
     "statut": "traduite",
     "enonce": "Which architect founded the Bauhaus school in Weimar in 1919, a major influence on modernist design and architecture?",
     "reponse": "Walter Gropius",
-    "choix": ["Walter Gropius", "Ludwig Mies van der Rohe", "Le Corbusier", "Hannes Meyer"],
+    "choix": [
+      "Walter Gropius",
+      "Ludwig Mies van der Rohe",
+      "Le Corbusier",
+      "Hannes Meyer"
+    ],
     "notesParChoix": {
       "Ludwig Mies van der Rohe": "German architect, the Bauhaus's last director, but not its founder.",
       "Le Corbusier": "Swiss-French modernist architect, with no direct link to the founding of the Bauhaus.",
       "Hannes Meyer": "Swiss architect, the Bauhaus's second director, after Gropius."
     },
-    "explication": "Walter Gropius (1883–1969) founded the Staatliches Bauhaus in Weimar on April 1, 1919, a decisive school for 20th-century design and architecture.\n\nSource: https://fr.wikipedia.org/wiki/Walter_Gropius",
+    "explication": "The Bauhaus, the “house of building,” was born in Weimar from the merger of the school of applied arts and the academy of fine arts. Gropius wanted to bring artists and craftspeople together there, and in 1925–1926 he designed the Dessau building to which the school moved. In exile, he taught at Harvard from 1937.\n\nSource: https://fr.wikipedia.org/wiki/Walter_Gropius",
     "astuce": "Gropius founded it in 1919, Meyer took over in 1928, Mies closed it in 1933: three directors."
   },
   {

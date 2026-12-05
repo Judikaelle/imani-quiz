@@ -20,8 +20,7 @@
   },
   {
     "id": "93a0d17b-4242-4260-af90-760837a634b0",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : la note de Foucault dit qu'il a « perfectionné la méthode de la roue dentée », alors que le miroir tournant (idée d'Arago et de Wheatstone) est une méthode distincte.",
+    "statut": "traduite",
     "enonce": "Which French physicist made, in 1849, the first reasonably accurate measurement of the speed of light on Earth, using a toothed wheel?",
     "reponse": "Hippolyte Fizeau",
     "choix": [
@@ -31,11 +30,11 @@
       "Augustin Fresnel"
     ],
     "notesParChoix": {
-      "Léon Foucault": "He measured the speed of light with a rotating mirror, refining the toothed-wheel method (value published in 1862).",
+      "Léon Foucault": "He measured the speed of light with a rotating mirror, a different method from the toothed wheel (value published in 1862).",
       "André-Marie Ampère": "The father of electrodynamics, he died in 1836, thirteen years before the toothed-wheel experiment.",
       "Augustin Fresnel": "A physicist of wave optics, he died in 1827, long before any measurement of the speed of light on Earth."
     },
-    "explication": "His setup sent a beam of light between the teeth of a fast-spinning wheel over a path several kilometers long, so the speed could be calculated from the rotation rate needed to block the returning beam.\n\nSource: https://fr.wikipedia.org/wiki/Hippolyte_Fizeau",
+    "explication": "His setup sent a beam of light between the teeth of a fast-spinning wheel over a path several kilometers long, so the speed could be calculated from the rotation rate needed to block the returning beam.\n\nSource: https://fr.wikipedia.org/wiki/Hippolyte_Fizeau ; https://en.wikipedia.org/wiki/Foucault%27s_measurements_of_the_speed_of_light",
     "astuce": "Fizeau the toothed wheel in 1849, Foucault the rotating mirror in 1850: two ways to clock light."
   },
   {
@@ -85,8 +84,7 @@
   },
   {
     "id": "626562be-4117-4de9-a7d3-aa43c03ed48d",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : Kapitsa est arrivé à Cambridge en 1921 et retenu en URSS en 1934, soit treize ans au Cavendish et non onze.",
+    "statut": "traduite",
     "enonce": "Which Soviet physicist received half of the 1978 Nobel Prize in Physics for his work on low temperatures, including the discovery of helium superfluidity in 1937?",
     "reponse": "Pyotr Kapitsa",
     "choix": [
@@ -100,7 +98,7 @@
       "Vitaly Ginzburg": "Ginzburg received the 2003 Nobel Prize in Physics, with Abrikosov and Leggett, for the theory of superconductors and superfluids.",
       "Andrei Sakharov": "Also a physicist, Sakharov received the 1975 Nobel Peace Prize for his fight for human rights in the Soviet Union."
     },
-    "explication": "Held back in the USSR in 1934 after eleven years at the Cavendish Laboratory, alongside Rutherford, Kapitsa discovered there in 1937 that at very low temperatures liquid helium flows without resistance. The Nobel came to him only forty-one years later.\n\nSource: https://fr.wikipedia.org/wiki/Piotr_Kapitsa",
+    "explication": "Held back in the USSR in 1934 after thirteen years at the Cavendish Laboratory, alongside Rutherford, Kapitsa discovered there in 1937 that at very low temperatures liquid helium flows without resistance. The Nobel came to him only forty-one years later.\n\nSource: https://fr.wikipedia.org/wiki/Piotr_Kapitsa ; https://www.nobelprize.org/prizes/physics/1978/kapitsa/biographical/",
     "astuce": "Kapitsa discovered superfluidity, Landau explained it; and Kapitsa got Landau out of NKVD prison."
   },
   {

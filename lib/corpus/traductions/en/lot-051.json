@@ -190,9 +190,8 @@
   },
   {
     "id": "45c589c9-fad3-4075-a0d2-208fbcbfd1b9",
-    "statut": "a-adapter",
-    "raison": "La question et l'explication reposent sur la traduction française du mot (« abolir », « dépasser », « relève », « sursomption ») ; traduites telles quelles, elles sont à réécrire pour l'anglais, qui dit « sublation » / « to sublate ».",
-    "enonce": "What German term does Hegel use for the dialectical movement by which a moment is at once canceled, preserved, and raised to a higher level, a word French can render only with separate terms such as “abolir” and “dépasser”?",
+    "statut": "traduite",
+    "enonce": "What German term does Hegel use for the dialectical movement by which a moment is at once canceled, preserved, and raised to a higher level, a word English usually renders as “sublation”?",
     "reponse": "Aufhebung",
     "choix": [
       "Aufhebung",
@@ -205,7 +204,7 @@
       "Anerkennung": "“Recognition”: in Hegel, self-consciousness seeks to be recognized by another, up to a struggle to the death.",
       "Sittlichkeit": "“Ethical life”: family, civil society, and the state, in the Elements of the Philosophy of Right (1821)."
     },
-    "explication": "Hegel's Aufhebung combines in a single German word three seemingly contradictory meanings: to abolish, to preserve, and to raise up. No French word renders them all at once: it is translated as “suppression,” “dépassement,” “relève” (Derrida), or by the coinage “sursomption.”\n\nSource: https://fr.wikipedia.org/wiki/Aufhebung",
+    "explication": "Hegel's Aufhebung combines in a single German word three seemingly contradictory meanings: to cancel, to preserve, and to lift up. No English word carries them all at once: translators usually render it as “sublation” (“to sublate”).\n\nSource: https://fr.wikipedia.org/wiki/Aufhebung ; https://en.wikipedia.org/wiki/Aufheben",
     "astuce": "Aufheben means 'to lift': lift a ban (abolish), lift an object (keep), raise it higher."
   },
   {

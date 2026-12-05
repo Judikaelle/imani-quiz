@@ -115,8 +115,7 @@
   },
   {
     "id": "89a497a3-ee63-4e7c-8c51-91be88d35f78",
-    "statut": "a-adapter",
-    "raison": "La note de Pascal dit la pascaline « première machine à calculer », alors que l'horloge à calculer de Schickard (1623) la précède : à nuancer (« la première à être commercialisée », par exemple).",
+    "statut": "traduite",
     "enonce": "Who developed calculus independently of Isaac Newton?",
     "reponse": "Gottfried Leibniz",
     "choix": [
@@ -126,11 +125,11 @@
       "Carl Friedrich Gauss"
     ],
     "notesParChoix": {
-      "Blaise Pascal": "Inventor of the Pascaline, the first calculating machine; died in 1662, before Leibniz's work on calculus.",
+      "Blaise Pascal": "Inventor of the Pascaline, the first calculating machine sold commercially; died in 1662, before Leibniz's work on calculus.",
       "René Descartes": "Founder of analytic geometry, the geometry of axes and coordinates; died in 1650.",
       "Carl Friedrich Gauss": "Born in 1777, fifty years after Newton's death: too late to be his rival."
     },
-    "explication": "Newton laid the foundations of differential and integral calculus as early as the 1660s but did not publish; Leibniz got there on his own around 1675 and published first, in 1684. A bitter priority dispute between England and continental Europe followed.\n\nSource: https://fr.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz",
+    "explication": "Newton laid the foundations of differential and integral calculus as early as the 1660s but did not publish; Leibniz got there on his own around 1675 and published first, in 1684. A bitter priority dispute between England and continental Europe followed.\n\nSource: https://fr.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz ; https://en.wikipedia.org/wiki/Pascal%27s_calculator",
     "astuce": "The notation we still write, dx and the integral sign, comes from Leibniz, not Newton."
   },
   {

@@ -187,9 +187,9 @@
     "notesParChoix": {
       "The red blood cell": "About 8 µm across: fifteen times narrower than the ovum, invisible without a microscope.",
       "The neuron": "Its axon can exceed a meter in length, but it is only 1 to 15 µm thick: a neuron can be very long, not very big.",
-      "The sperm cell": "The opposite: one of the smallest cells in the body, 100,000 to 1,000,000 times smaller in volume than the ovum."
+      "The sperm cell": "The opposite: one of the smallest cells in the body, more than ten thousand times smaller in volume than the ovum."
     },
-    "explication": "At 0.1 to 0.2 mm across, the ovum (biologists say “oocyte”) is just barely visible to the naked eye. Its volume is 100,000 to 1,000,000 times that of a sperm cell, one of the smallest cells in the body.\n\nSource: https://fr.wikipedia.org/wiki/Ovule",
+    "explication": "At 0.1 to 0.2 mm across, the ovum (biologists say “oocyte”) is just barely visible to the naked eye. Its volume is more than ten thousand times that of a sperm cell, one of the smallest cells in the body.\n\nSource: https://fr.wikipedia.org/wiki/Ovule ; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109892",
     "astuce": "Ovum is Latin for “egg”: a tiny egg as eggs go, but a giant as cells go."
   },
   {
@@ -815,8 +815,7 @@
   },
   {
     "id": "8730c947-2dde-45c4-9e52-9f15132d240d",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : elle repose sur le mot français « mégère », qui n'a pas d'équivalent courant en anglais (« megaera » y est rarissime) ; traduite telle quelle.",
+    "statut": "traduite",
     "enonce": "What are the names of the three Greek Erinyes (the Furies), born from the blood of the mutilated Uranus, whose task was to punish crimes, notably those against family?",
     "reponse": "Alecto, Megaera and Tisiphone",
     "choix": [
@@ -831,7 +830,7 @@
       "Stheno, Euryale and Medusa": "These are the three Gorgons."
     },
     "explication": "Born from the blood of Uranus, castrated by Cronus, Alecto, Megaera and Tisiphone relentlessly hounded criminals, especially those who killed a parent, until they drove them mad.\n\nSource: https://fr.wikipedia.org/wiki/Érinyes",
-    "astuce": "The French word “mégère” (shrew) comes from a Fury: MEGAERA, sister of Alecto and Tisiphone."
+    "astuce": "Furious names: ALECTO the unceasing, MEGAERA the grudging, TISIPHONE the avenger of murder."
   },
   {
     "id": "b226740d-ed4e-4616-a3c5-1b92e045001b",

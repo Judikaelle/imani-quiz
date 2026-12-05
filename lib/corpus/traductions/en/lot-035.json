@@ -122,8 +122,7 @@
   },
   {
     "id": "5bdc06f9-2286-45c7-9cef-f76ca4fd8ca1",
-    "statut": "a-adapter",
-    "raison": "Références françaises peu connues hors de France : une action parisienne, et des associations (Aides, Sidaction, Médecins du monde) qu'un public anglophone ne situe guère.",
+    "statut": "traduite",
     "enonce": "Which association capped the obelisk of the Place de la Concorde, in Paris, with a giant pink condom on December 1, 1993?",
     "reponse": "Act Up-Paris",
     "choix": [
@@ -218,8 +217,7 @@
   },
   {
     "id": "5de03640-e6c3-4bba-a156-6b9bcb9aa8fd",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel dans l'astuce : Bosworth n'est pas « la bataille finale » de la guerre des Deux-Roses, l'explication elle-même cite Stoke (1487), que la note de vérification dit la dernière.",
+    "statut": "traduite",
     "enonce": "Which 1485 battle decided the outcome of the Wars of the Roses and put Henry Tudor on the throne?",
     "reponse": "The Battle of Bosworth",
     "choix": [
@@ -233,8 +231,8 @@
       "The Battle of Agincourt": "A 1415 battle of the Hundred Years' War, between France and England.",
       "The Battle of Hastings": "The 1066 battle that put William the Conqueror on the English throne, much earlier."
     },
-    "explication": "On August 22, 1485, Henry Tudor defeated the army of Richard III, killed in battle at Bosworth: it was the end of the Plantagenet dynasty and the accession of the Tudors. A last Yorkist revolt would be crushed at Stoke in 1487.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_de_Bosworth",
-    "astuce": "BOSworth sounds like the final BOSS: the final battle of the Wars of the Roses."
+    "explication": "On August 22, 1485, Henry Tudor defeated the army of Richard III, killed in battle at Bosworth: it was the end of the Plantagenet dynasty and the accession of the Tudors. A last Yorkist revolt would be crushed at Stoke in 1487.\n\nSources: https://fr.wikipedia.org/wiki/Bataille_de_Bosworth ; https://en.wikipedia.org/wiki/Battle_of_Stoke_Field",
+    "astuce": "BOSworth sounds like the final BOSS: the battle that decided the Wars of the Roses."
   },
   {
     "id": "663160d9-9f62-4e85-ae7c-d51a3aadbe59",
@@ -348,8 +346,7 @@
   },
   {
     "id": "c3ff2ffd-102f-447a-a6ce-aeeca502f8f0",
-    "statut": "a-adapter",
-    "raison": "Nom français différent de l'anglais : la réponse française est « Poitiers », l'anglais dit « bataille de Tours » ; réponse et phrase de l'explication sur les deux noms adaptées, à relire.",
+    "statut": "traduite",
     "enonce": "Which battle of 732 is traditionally presented as having halted the advance of Umayyad forces into Western Europe?",
     "reponse": "The Battle of Tours",
     "choix": [
@@ -754,8 +751,7 @@
   },
   {
     "id": "88e380ad-bee6-44fb-9200-ef034218e736",
-    "statut": "a-adapter",
-    "raison": "Nom français différent de l'anglais : « guerre de Sécession » se dit American Civil War, l'énoncé français (« guerre civile ») donnait la réponse anglaise et l'astuce bâtie sur « Sécession » ne l'accroche plus ; astuce à réécrire.",
+    "statut": "traduite",
     "enonce": "Which American war (1861–1865) pitted the Northern states against the Southern states, notably over the question of slavery?",
     "reponse": "The American Civil War",
     "choix": [

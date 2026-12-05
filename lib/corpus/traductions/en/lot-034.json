@@ -20,9 +20,8 @@
   },
   {
     "id": "e5ad30b0-49a0-43ee-8945-08c7d6340d94",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : Wat Tyler, blessé par Walworth et l'écuyer, n'est pas « achevé » sur place ; porté à l'hôpital Saint-Barthélemy, il en est tiré et décapité sur l'ordre du maire.",
-    "enonce": "Which leader of the English Peasants' Revolt of 1381 was killed by the Mayor of London during a meeting with the young King Richard II at Smithfield?",
+    "statut": "traduite",
+    "enonce": "Which leader of the English Peasants' Revolt of 1381 was attacked by the Mayor of London during a meeting with the young King Richard II at Smithfield?",
     "reponse": "Wat Tyler",
     "choix": [
       "Wat Tyler",
@@ -35,13 +34,12 @@
       "Jack Cade": "Leader of a later English popular revolt, in 1450, under Henry VI.",
       "Robert Kett": "Leader of an English peasant revolt of 1549, during the reign of Edward VI."
     },
-    "explication": "In June 1381, at a meeting with Richard II at Smithfield, Wat Tyler was wounded by the Mayor of London, William Walworth, then finished off by a royal squire; his death broke the revolt's momentum.\n\nSource: https://fr.wikipedia.org/wiki/Wat_Tyler",
+    "explication": "In June 1381, at a meeting with Richard II at Smithfield, Wat Tyler was wounded by the Mayor of London, William Walworth, then by a royal squire; carried to a hospital, he was dragged out and beheaded on the mayor's orders. His death broke the revolt's momentum.\n\nSources: https://fr.wikipedia.org/wiki/Wat_Tyler ; https://en.wikipedia.org/wiki/Wat_Tyler ; https://www.londonmuseum.org.uk/collections/london-stories/how-peasants-revolt-rocked-medieval-london/",
     "astuce": "Jack Cade rose in 1450, Robert Kett in 1549; 1381 is Wat Tyler."
   },
   {
     "id": "76c7ac2f-a90a-4c26-8e81-aa6731cfde48",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : elle repose sur le proverbe français « En mai, fais ce qu'il te plaît », inconnu en anglais ; traduite avec sa glose faute de mieux.",
+    "statut": "traduite",
     "enonce": "Which French social movement, which started at the University of Nanterre, combined massive workers' strikes with student protest?",
     "reponse": "May 68",
     "choix": [
@@ -52,7 +50,7 @@
     ],
     "notesParChoix": null,
     "explication": "This movement, one of the largest general strikes in French history, profoundly transformed the country's social mores and relationships.\n\nSource: https://fr.wikipedia.org/wiki/Mai_68",
-    "astuce": "A French proverb says “In May, do as you please”: in '68, students and workers took it at its word."
+    "astuce": "From Nanterre to the Sorbonne, then nearly ten million strikers: France ground to a halt in May."
   },
   {
     "id": "391b8a10-0bf4-43ca-b3bf-6e59c3453b18",

@@ -335,8 +335,7 @@
  },
  {
   "id": "a562cf93-7a33-4b3a-97d8-438a46a41ef2",
-  "statut": "a-adapter",
-  "raison": "Fait douteux, traduit tel quel : le trajet Zurich-Milan dure environ 3 h 17 depuis l'ouverture du Ceneri (2020) ; 2 h 40 était l'objectif prévu, non le temps réel.",
+  "statut": "traduite",
   "enonce": "Opened in 2016 and 57.1 km long, what is the longest railway tunnel in the world?",
   "reponse": "The Gotthard Base Tunnel",
   "choix": [
@@ -350,7 +349,7 @@
    "The Seikan Tunnel": "A Japanese railway tunnel (~54 km), slightly shorter.",
    "The Lötschberg Tunnel": "Another Swiss Alpine tunnel, shorter than the Gotthard."
   },
-  "explication": "Bored beneath the Gotthard massif, in Switzerland, this “base tunnel” takes trains across the Alps at low altitude, which cuts the Zurich–Milan journey to 2 h 40 min; it is also the deepest tunnel in the world, under more than 2,000 m of rock.\n\nSource: https://fr.wikipedia.org/wiki/Tunnel_de_base_du_Saint-Gothard",
+  "explication": "Bored beneath the Gotthard massif, in Switzerland, this “base tunnel” takes trains across the Alps at low altitude, which, together with the Ceneri tunnel opened in 2020, cuts the Zurich–Milan journey to 3 h 17 min; it is also the deepest tunnel in the world, under more than 2,000 m of rock.\n\nSource: https://fr.wikipedia.org/wiki/Tunnel_de_base_du_Saint-Gothard ; https://www.swissinfo.ch/eng/transalpine-ceneri-tunnel-welcomes-first-passenger-service/46221520 ; https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel",
   "astuce": "57 km under the Alps: it took the record from Japan's Seikan (54) and leaves the Channel at 50."
  },
  {
@@ -570,7 +569,7 @@
    "The Sinai Desert": "An Egyptian desert peninsula between Africa and Asia.",
    "The Syrian Desert": "A vast rocky desert in the Middle East, sparsely populated."
   },
-  "explication": "Located mainly in the Indian state of Rajasthan (and called the Cholistan Desert on the Pakistani side), the Thar is crossed by the Indira Gandhi Canal: built in the 1970s and 1980s, this 650 km canal, the longest in India, has expanded the farmed areas there.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9sert_de_Thar",
+  "explication": "Located mainly in the Indian state of Rajasthan (and called the Cholistan Desert on the Pakistani side), the Thar is crossed by the Indira Gandhi Canal: begun in 1958 and completed in 2010, this 650 km canal, the longest in India, has expanded the farmed areas there.\n\nSource: https://fr.wikipedia.org/wiki/D%C3%A9sert_de_Thar ; https://en.wikipedia.org/wiki/Indira_Gandhi_Canal ; https://auburn.edu/cosam/departments/geosciences/geosciences-faculty/chaney/ibtwater/indira_gandhi.htm",
   "astuce": null
  },
  {

@@ -58,8 +58,7 @@
   },
   {
     "id": "19c059cc-63ba-4fa7-b405-d0bf523fa041",
-    "statut": "a-adapter",
-    "raison": "Explication bâtie en partie sur une étymologie française (le mot « pactole »), traduite avec sa glose ; à remplacer par un fait qui parle à un public anglophone.",
+    "statut": "traduite",
     "enonce": "Which king of Phrygia, according to myth, turned everything he touched into gold, including his own food?",
     "reponse": "Midas",
     "choix": [
@@ -68,8 +67,12 @@
       "Tantalus",
       "Sisyphus"
     ],
-    "notesParChoix": null,
-    "explication": "This gift, granted by Dionysus as a reward for a service rendered, soon proved to be a curse when Midas realized he could no longer eat or drink — he had to beg the god to take it back. To rid himself of it, he bathed in the Pactolus, which then ran with gold: the French word pactole, “windfall,” comes from this river.\n\nSource: https://fr.wikipedia.org/wiki/Midas",
+    "notesParChoix": {
+      "Priam": "The last king of Troy, father of Hector and Paris: no golden touch.",
+      "Tantalus": "Punished in the underworld with food and drink forever out of reach.",
+      "Sisyphus": "Condemned in the underworld to roll a boulder uphill forever."
+    },
+    "explication": "This gift, granted by Dionysus as a reward for a service rendered, soon proved to be a curse when Midas realized he could no longer eat or drink — he had to beg the god to take it back. To rid himself of it, he bathed in the Pactolus, whose sands turned to gold; English still calls a knack for making money “the Midas touch.”\n\nSource: https://fr.wikipedia.org/wiki/Midas ; https://en.wikipedia.org/wiki/Midas",
     "astuce": null
   },
   {
@@ -472,8 +475,7 @@
   },
   {
     "id": "71670ae2-50ee-4533-b73c-55a16b2f0fae",
-    "statut": "a-adapter",
-    "raison": "Explication faite d'expressions et d'un proverbe français (« pente savonneuse », « doigt dans l'engrenage », « Qui vole un œuf vole un bœuf »), traduits avec leur glose ; à remplacer par des équivalents anglais (thin end of the wedge, camel's nose).",
+    "statut": "traduite",
     "enonce": "Claiming that a first action will inevitably lead, through an unproven chain of events, to an extreme consequence is a fallacy called:",
     "reponse": "The slippery slope",
     "choix": [
@@ -487,7 +489,7 @@
       "The straw man": "Distorts the opposing view to refute it more easily.",
       "Post hoc ergo propter hoc": "“After this, therefore because of this”: mistakes a mere sequence in time for a cause."
     },
-    "explication": "French also calls it the “soapy slope,” the “fatal slope,” or “a finger caught in the gears,” and the proverb “Who steals an egg will steal an ox” can describe it too.\n\nSource: https://fr.wikipedia.org/wiki/Pente_savonneuse",
+    "explication": "English also calls it the thin end of the wedge, or the camel's nose in the tent: let the nose in, and the whole camel follows.\n\nSource: https://en.wikipedia.org/wiki/Slippery_slope",
     "astuce": null
   },
   {
@@ -560,8 +562,7 @@
   },
   {
     "id": "d745d06f-87e6-4c29-91a3-19496fad370d",
-    "statut": "a-adapter",
-    "raison": "Explication en partie bâtie sur le nom français du sophisme (« épouvantail »), traduite avec sa glose ; à remplacer par un fait qui parle à un public anglophone.",
+    "statut": "traduite",
     "enonce": "What is the name of the fallacy that consists of distorting or caricaturing an opponent's argument to attack it more easily, rather than answering the real argument?",
     "reponse": "The straw man",
     "choix": [
@@ -570,8 +571,12 @@
       "The false dilemma",
       "The slippery slope"
     ],
-    "notesParChoix": null,
-    "explication": "French also calls it the “scarecrow” (épouvantail). Its opposite, the “steel man” argument, instead looks for the strongest form of the opposing view before discussing it.\n\nSource: https://fr.wikipedia.org/wiki/Épouvantail_(rhétorique)",
+    "notesParChoix": {
+      "Ad hominem": "Another fallacy: it does not rest on caricaturing the opposing argument.",
+      "The false dilemma": "Another fallacy: it does not rest on caricaturing the opposing argument.",
+      "The slippery slope": "Another fallacy: it does not rest on caricaturing the opposing argument."
+    },
+    "explication": "The image is of a figure stuffed with straw, a scarecrow or effigy, far easier to knock down than a real opponent. Its opposite, the “steel man” argument, instead looks for the strongest form of the opposing view before discussing it.\n\nSource: https://en.wikipedia.org/wiki/Straw_man",
     "astuce": "A STRAW man falls at a flick: you knock down a dummy, not the opponent."
   },
   {
@@ -807,8 +812,7 @@
   },
   {
     "id": "24ba9e58-97ad-4284-9f0f-15fceb1dd6b7",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : jeu de mots français (« Fichte » et « se fiche »), traduit avec sa glose faute d'équivalent anglais.",
+    "statut": "traduite",
     "enonce": "In the Science of Knowledge (Wissenschaftslehre, 1794), which philosopher posits the “absolute I” as the first and unconditioned principle, positing itself through an act of freedom?",
     "reponse": "Johann Gottlieb Fichte",
     "choix": [
@@ -817,9 +821,13 @@
       "Georg Wilhelm Friedrich Hegel",
       "Immanuel Kant"
     ],
-    "notesParChoix": null,
+    "notesParChoix": {
+      "Friedrich Schelling": "Fichte's erstwhile disciple, who broke with him over the philosophy of nature.",
+      "Georg Wilhelm Friedrich Hegel": "Built his absolute idealism on Spirit, not on a self-positing I.",
+      "Immanuel Kant": "His critiques inspired Fichte, but the self-positing absolute I is not Kant's principle."
+    },
     "explication": "In his Wissenschaftslehre (1794), Fichte develops the idea that the absolute I posits itself through an unconditioned act of freedom, the founding principle of the first system of post-Kantian German idealism.\n\nSource: https://fr.wikipedia.org/wiki/Moi_absolu_de_Fichte",
-    "astuce": "Fichte sounds like French “se fiche” (couldn't care less): his absolute I needs no support."
+    "astuce": "Fichte's system opens on “the I posits itself”: no ground beneath it, only a free act."
   },
   {
     "id": "31e90bcf-8002-4011-b62f-816471415305",

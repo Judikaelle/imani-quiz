@@ -399,19 +399,22 @@
  },
  {
   "id": "e7c66189-f995-4b74-a542-f500de9da5ae",
-  "statut": "a-adapter",
-  "raison": "Question sur le jargon du jazz français : « anatole » est inconnu en anglais, où l'on dit turnaround ou « I–vi–ii–V » ; l'explication cite en outre les tubes yéyé, référence française.",
-  "enonce": "In the slang of French jazz musicians, what is the I–VI–II–V chord progression called?",
-  "reponse": "The anatole",
+  "statut": "traduite",
+  "enonce": "In jazz, what name is commonly given to the I–vi–ii–V chord progression that brings a tune back to its opening chord?",
+  "reponse": "A turnaround",
   "choix": [
-   "The anatole",
+   "A turnaround",
    "The blues progression",
    "The plagal cadence",
    "The deceptive cadence"
   ],
-  "notesParChoix": null,
-  "explication": "In C major, it runs C, A minor, D minor and G7; it turns up in many jazz standards, but also in the yé-yé hits of the early 1960s.\n\nSource: https://fr.wikipedia.org/wiki/Cellule-anatole",
-  "astuce": "ANATole as in ANATomy: Panassié says it meant “skeleton,” and the chords are a tune's skeleton."
+  "notesParChoix": {
+   "The blues progression": "The twelve-bar blues runs on I, IV and V over twelve bars, not this four-chord loop.",
+   "The plagal cadence": "IV to I, the “Amen” ending: two chords that close a phrase, not a loop.",
+   "The deceptive cadence": "V moves to vi instead of I: a dodged ending, not a four-chord loop."
+  },
+  "explication": "In C major, it runs C, A minor, D minor and G7, and the G7 leads back to C; it turns up in many jazz standards and early-1960s pop hits. French jazz musicians call it “l'anatole.”\n\nSource: https://en.wikipedia.org/wiki/Turnaround_(music) ; https://fr.wikipedia.org/wiki/Cellule-anatole",
+  "astuce": "The final V turns the tune around, straight back to I and the top of the form."
  },
  {
   "id": "f30a32d3-70d5-48d7-941c-5d6500668624",
@@ -767,8 +770,7 @@
  },
  {
   "id": "908a13a9-93f1-4e8e-80dc-100fce039fa7",
-  "statut": "a-adapter",
-  "raison": "Fait douteux, traduit tel quel : la note de Chuck Berry prête au Rock & Roll Hall of Fame un classement (« seul Elvis l'a devancé en influence ») que la note de vérification ne confirme pas ; le Hall of Fame dit plutôt que Berry est celui qui s'approche le plus d'avoir inventé le rock'n'roll.",
+  "statut": "traduite",
   "enonce": "Which American singer, nicknamed “The King,” revolutionized 1950s popular music?",
   "reponse": "Elvis Presley",
   "choix": [
@@ -778,11 +780,11 @@
    "Buddy Holly"
   ],
   "notesParChoix": {
-   "Chuck Berry": "Another major 1950s pioneer: for the Rock & Roll Hall of Fame, only Elvis surpassed him in influence.",
+   "Chuck Berry": "Another major 1950s pioneer, hailed by the Rock & Roll Hall of Fame as “the Father of Rock & Roll.”",
    "Little Richard": "Another flamboyant 1950s pioneer, inducted into the Rock & Roll Hall of Fame the same year as Elvis, in 1986.",
    "Buddy Holly": "Another 1950s pioneer, also inducted into the Rock & Roll Hall of Fame in 1986."
   },
-  "explication": "His onstage hip-shaking caused real controversy at the time in a still very conservative America.\n\nSource: https://fr.wikipedia.org/wiki/Elvis_Presley",
+  "explication": "His onstage hip-shaking caused real controversy at the time in a still very conservative America.\n\nSource: https://fr.wikipedia.org/wiki/Elvis_Presley ; https://www.rockhall.com/inductees/chuck-berry",
   "astuce": "ELVIS rhymes with PELVIS: his hip-shaking earned the King the nickname “Elvis the Pelvis.”"
  },
  {
@@ -874,8 +876,7 @@
  },
  {
   "id": "2297971f-a97e-41ce-a3f8-ac87ac081b08",
-  "statut": "a-adapter",
-  "raison": "Astuce à réécrire : jeu de mots français (« ramer » dans RAMEau), traduit avec sa glose faute d'équivalent anglais.",
+  "statut": "traduite",
   "enonce": "Which French Baroque composer, also a theorist of harmony with his “Treatise on Harmony” (1722), wrote the operas “Les Indes galantes” and “Hippolyte et Aricie”?",
   "reponse": "Jean-Philippe Rameau",
   "choix": [
@@ -890,6 +891,6 @@
    "Marc-Antoine Charpentier": "An earlier French composer, mainly of sacred music."
   },
   "explication": "Jean-Philippe Rameau (1683–1764), theorist of classical harmony with his 1722 Treatise, composed Hippolyte et Aricie (1733) and Les Indes galantes (1735).\n\nSource: https://fr.wikipedia.org/wiki/Jean-Philippe_Rameau",
-  "astuce": "French “ramer” means to row: all the way to Les Indes galantes, RAMEau holds the oar."
+  "astuce": "RAMEAU RAMmed home harmony's rules in his 1722 Treatise, then turned to opera at 50."
  }
 ]

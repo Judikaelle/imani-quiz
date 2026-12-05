@@ -1,8 +1,7 @@
 [
   {
     "id": "e237f2b8-49d5-485b-b630-91506c44275c",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : Pierre Richard et les comédies de Francis Veber sont peu connus hors de France.",
+    "statut": "traduite",
     "enonce": "Which French actor, known for his comic roles alongside Gérard Depardieu, played François Pignon in ComDads and The Fugitives?",
     "reponse": "Pierre Richard",
     "choix": [
@@ -11,14 +10,17 @@
       "Christian Clavier",
       "Thierry Lhermitte"
     ],
-    "notesParChoix": null,
+    "notesParChoix": {
+      "Jean Reno": "Known for Léon: The Professional and Les Visiteurs; he never played François Pignon.",
+      "Christian Clavier": "He was Asterix to Depardieu's Obelix (1999, 2002), not François Pignon in Veber's comedies.",
+      "Thierry Lhermitte": "In Veber's The Dinner Game (1998) he played Pierre Brochant, opposite Jacques Villeret's Pignon."
+    },
     "explication": "This on-screen duo with Gérard Depardieu, put together by director Francis Veber, left a lasting mark on 1980s French comedy, playing on endearing clumsiness and a comic physical contrast.\n\nSource: https://fr.wikipedia.org/wiki/Pierre_Richard",
     "astuce": "La Chèvre, ComDads, The Fugitives: three Vebers, Depardieu and the tall blond Pierre Richard."
   },
   {
     "id": "b0cc5116-6ebb-442c-93ed-4bce30841c9a",
-    "statut": "a-adapter",
-    "raison": "Fait douteux : la note sur Gregory Peck (« proposé par les producteurs, qui lui préférèrent Lancaster ») est confuse et contredit l'explication, où Lombardo propose Lancaster.",
+    "statut": "traduite",
     "enonce": "Which actor plays the Prince of Salina in the Luchino Visconti film that won the Palme d'Or at the 1963 Cannes Film Festival?",
     "reponse": "Burt Lancaster",
     "choix": [
@@ -28,11 +30,11 @@
       "Laurence Olivier"
     ],
     "notesParChoix": {
-      "Gregory Peck": "Put forward by the producers for the role of the prince, who preferred Burt Lancaster to him.",
+      "Gregory Peck": "The producers had suggested him, along with Anthony Quinn, Spencer Tracy and Burt Lancaster, before settling on the latter.",
       "Spencer Tracy": "Approached by Visconti for the role of the prince, he was not chosen.",
       "Laurence Olivier": "British actor Visconti reportedly would have preferred for the role; the producers chose Burt Lancaster."
     },
-    "explication": "Visconti reportedly would have preferred Laurence Olivier or the Soviet actor Nikolai Cherkasov, but it was the American Burt Lancaster, suggested by producer Goffredo Lombardo, who played the Prince of Salina in The Leopard, opposite Alain Delon and Claudia Cardinale.\n\nSource: https://fr.wikipedia.org/wiki/Le_Guépard_(film)",
+    "explication": "Visconti reportedly would have preferred Laurence Olivier or the Soviet actor Nikolai Cherkasov, but it was the American Burt Lancaster, suggested by producer Goffredo Lombardo, who played the Prince of Salina in The Leopard, opposite Alain Delon and Claudia Cardinale.\n\nSource: https://fr.wikipedia.org/wiki/Le_Guépard_(film) ; https://en.wikipedia.org/wiki/The_Leopard_(1963_film)",
     "astuce": "To play a prince, a dynasty's name: LANCASTER, like the royal House of Lancaster."
   },
   {
@@ -170,9 +172,8 @@
   },
   {
     "id": "a523addb-78f9-4ff5-b0e6-9beebc41a8cb",
-    "statut": "a-adapter",
-    "raison": "Question sur le doublage français : référence que seul un public français comprend.",
-    "enonce": "Which voice actor has, since the 1980s, been the regular French voice of Harrison Ford and Danny Glover?",
+    "statut": "traduite",
+    "enonce": "Which voice actor has, since the 1980s, been the regular voice of Harrison Ford and Danny Glover in French dubs?",
     "reponse": "Richard Darbois",
     "choix": [
       "Richard Darbois",
@@ -826,7 +827,7 @@
       "Port of Shadows": "Carné film from 1938, also starring Jean Gabin.",
       "The Rules of the Game": "Jean Renoir film (1939), not by Marcel Carné."
     },
-    "explication": "Children of Paradise (1945), shot in difficult conditions under the Occupation, is often called the ultimate masterpiece of French cinema; François Truffaut, long harsh toward Carné, told him in 1984 that he would give all twenty-three of his films to have made that one. The “paradise” of the title is the gallery, the cheapest seats in the theater.\n\nSource: https://fr.wikipedia.org/wiki/Les_Enfants_du_paradis",
+    "explication": "Children of Paradise (1945), shot in difficult conditions under the Occupation, is often called the ultimate masterpiece of French cinema; François Truffaut, long harsh toward Carné, told him in 1984 that he would give all his films to have made that one. The “paradise” of the title is the gallery, the cheapest seats in the theater.\n\nSource: https://fr.wikipedia.org/wiki/Les_Enfants_du_paradis ; https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Truffaut",
     "astuce": "After the hell of the Occupation, paradise: Children of Paradise came out in 1945."
   },
   {

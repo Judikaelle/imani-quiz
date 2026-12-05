@@ -242,17 +242,17 @@
     "id": "5fadb494-db35-487b-b203-5b05309d3c5c",
     "statut": "traduite",
     "enonce": "Which French Neoclassical painter, who upheld the primacy of drawing over color, painted “La Grande Odalisque”?",
-    "reponse": "Jean-Auguste-Dominique Ingres",
+    "reponse": "Ingres",
     "choix": [
-      "Jean-Auguste-Dominique Ingres",
-      "Jacques-Louis David",
-      "Eugène Delacroix",
-      "Théodore Chassériau"
+      "Ingres",
+      "David",
+      "Delacroix",
+      "Chassériau"
     ],
     "notesParChoix": {
-      "Jacques-Louis David": "Ingres's teacher, leader of Neoclassicism, painter of The Oath of the Horatii.",
-      "Eugène Delacroix": "Leader of Romanticism, Ingres's rival, a champion of color.",
-      "Théodore Chassériau": "A French painter and pupil of Ingres, blending classicism and Romanticism."
+      "David": "Ingres's teacher, leader of Neoclassicism, painter of The Oath of the Horatii.",
+      "Delacroix": "Leader of Romanticism, Ingres's rival, a champion of color.",
+      "Chassériau": "A French painter and pupil of Ingres, blending classicism and Romanticism."
     },
     "explication": "Jean-Auguste-Dominique Ingres (1780–1867), a pupil of David, painted La Grande Odalisque in 1814 (shown at the Salon of 1819); he championed the primacy of drawing, against Delacroix's Romanticism, and readily sacrificed anatomy to line: his Odalisque's back is several vertebrae too long.\n\nSource: https://fr.wikipedia.org/wiki/Jean-Auguste-Dominique_Ingres",
     "astuce": null
@@ -638,8 +638,7 @@
   },
   {
     "id": "aebd1f80-52af-4d67-8257-c27120d4b6fe",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : la note du piège « Reggae » dit que le hip-hop a hérité « du dub » la technique des breaks, alors que le break prolongé sur deux platines est l'invention de DJ Kool Herc à New York ; du sound system jamaïcain, le hip-hop tient plutôt le toasting et la culture des fêtes.",
+    "statut": "traduite",
     "enonce": "Which musical style, born in the 1970s in the Bronx, New York, combines rap, DJing, and dance (breakdancing)?",
     "reponse": "Hip-hop",
     "choix": [
@@ -651,9 +650,9 @@
     "notesParChoix": {
       "Funk": "Block-party DJs played funk and soul, isolating their “breaks”: a raw material of hip-hop, not the genre born in the Bronx.",
       "Disco": "Hip-hop was born partly against it, as a “direct response to Europeanized disco.”",
-      "Reggae": "Jamaican music: hip-hop inherited the technique of breaks from dub, popularized in New York by DJ Kool Herc."
+      "Reggae": "Jamaican music: DJ Kool Herc, born in Kingston, brought its sound systems and toasting to the Bronx, but the extended break was his own invention."
     },
-    "explication": "Born at block parties thrown by young African American and Latino DJs, hip-hop spread from the 1980s on to working-class neighborhoods around the world, to the point of becoming one of the dominant urban cultures.\n\nSource: https://fr.wikipedia.org/wiki/Hip-hop",
+    "explication": "Born at block parties thrown by young African American and Latino DJs, hip-hop spread from the 1980s on to working-class neighborhoods around the world, to the point of becoming one of the dominant urban cultures.\n\nSource: https://fr.wikipedia.org/wiki/Hip-hop ; https://en.wikipedia.org/wiki/DJ_Kool_Herc",
     "astuce": null
   },
   {

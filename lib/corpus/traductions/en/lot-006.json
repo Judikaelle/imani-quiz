@@ -640,8 +640,7 @@
   },
   {
     "id": "befba5e1-f939-4281-9698-fbd76ffd3a5e",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : dans l'astuce, les quatre petites croix du drapeau géorgien sont des croix de Bolnissi, pas des croix de saint Georges ; seule la grande l'est.",
+    "statut": "traduite",
     "enonce": "Which country's flag is this?",
     "reponse": "Georgia",
     "choix": [
@@ -652,7 +651,7 @@
     ],
     "notesParChoix": null,
     "explication": "This is the flag of Georgia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q230",
-    "astuce": "One large red cross and four small ones on white: St. George's cross, five times. Georgia."
+    "astuce": "A large St George's cross and four Bolnisi crosses, red on white: Georgia."
   },
   {
     "id": "0c68a844-74be-4940-b028-90a7fd18e101",
@@ -691,9 +690,9 @@
     "reponse": "Bosnia and Herzegovina",
     "choix": [
       "Bosnia and Herzegovina",
-      "Ireland",
-      "Slovakia",
-      "Vatican City"
+      "Solomon Islands",
+      "Nauru",
+      "Saint Vincent and the Grenadines"
     ],
     "notesParChoix": null,
     "explication": "With no agreement among Bosniak, Serb and Croat officials, this flag was imposed in 1998 by the international High Representative, Carlos Westendorp: it avoids any symbol specific to one of the three peoples. The yellow triangle evokes both the country's shape and its three constituent peoples; the blue field and white stars refer to Europe. The stars, lined up along the diagonal, are cut off at the top and bottom: they are meant to continue endlessly.\n\nSource: https://www.wikidata.org/wiki/Q225",

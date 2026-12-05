@@ -171,9 +171,8 @@
   },
   {
     "id": "be5d1218-2d2b-43f3-834b-44b8f0d2c4ec",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : sociologue et essai (non traduit) peu connus hors de France.",
-    "enonce": "Which sociologist of digital practices, author of À quoi rêvent les algorithmes (2015), analyzes information-ranking algorithms as carriers of societal choices rather than simple neutral tools?",
+    "statut": "traduite",
+    "enonce": "Which sociologist of digital practices, author of À quoi rêvent les algorithmes (“What Do Algorithms Dream Of?”, 2015), analyzes information-ranking algorithms as carriers of societal choices rather than simple neutral tools?",
     "reponse": "Dominique Cardon",
     "choix": [
       "Dominique Cardon",
@@ -392,8 +391,7 @@
   },
   {
     "id": "505d3b6e-49f7-4571-9077-2b105aee69fe",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : sociologue et ouvrage (non traduit) peu connus hors de France.",
+    "statut": "traduite",
     "enonce": "Which French sociologist, in Sociologie de l'expérience (1994), describes social experience as a combination of heterogeneous logics of action (integration, strategy, subjectivation) rather than as the product of an integrated system?",
     "reponse": "François Dubet",
     "choix": [
@@ -405,10 +403,10 @@
     "notesParChoix": {
       "Alain Touraine": "Sociologist of action and social movements, in whose wake Dubet trained: the mentor, not the author of this book.",
       "Michel Crozier": "Sociologist of organizations, author with Erhard Friedberg of Actors and Systems (1977).",
-      "Bernard Lahire": "Sociologist of the actor with plural dispositions, but in The Plural Actor, published in 1998."
+      "Bernard Lahire": "Sociologist of the actor with plural dispositions, but in L'Homme pluriel (The Plural Actor), published in 1998."
     },
     "explication": "Trained in the wake of Alain Touraine, François Dubet offers in this book, published by Seuil in 1994, a theory of social action in which experience combines heterogeneous logics (community integration, strategic calculation, the quest for authenticity), the only unifying principle being the work each person does on the self.\n\nSource: https://www.persee.fr/doc/rfsoc_0035-2969_1996_num_37_1_7102",
-    "astuce": "The Plural Actor is Lahire's, in 1998; the three logics of experience are Dubet's, in 1994."
+    "astuce": "Lahire's plural actor dates from 1998; Dubet's three logics of experience, from 1994."
   },
   {
     "id": "b29e28f6-ccfb-49da-9194-c638be23c0ee",
@@ -431,9 +429,8 @@
   },
   {
     "id": "0f045c22-991d-40bc-8938-94a18c0732c5",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : fondateur de la sociologie du travail « en France », face à des choix (Sainsaulieu…) peu connus ailleurs.",
-    "enonce": "Which French sociologist, considered the founder of the sociology of work in France, denounced in Le Travail en miettes (1956) the fragmentation of tasks by assembly-line work?",
+    "statut": "traduite",
+    "enonce": "Which French sociologist, considered the founder of the sociology of work in France, denounced in Le Travail en miettes (1956; The Anatomy of Work in English) the fragmentation of tasks by assembly-line work?",
     "reponse": "Georges Friedmann",
     "choix": [
       "Georges Friedmann",
@@ -447,8 +444,7 @@
   },
   {
     "id": "a41380b7-75cb-4262-a8f4-09ab05ce249f",
-    "statut": "a-adapter",
-    "raison": "référence surtout française : sociologue et ouvrage peu connus hors de France (enquête à Saint-Brieuc, ouvrages non traduits).",
+    "statut": "traduite",
     "enonce": "Which French sociologist, in La Disqualification sociale (1991), based on a study carried out in Saint-Brieuc, distinguishes the “fragile,” the “assisted,” and the “marginal” according to their relationship with social services?",
     "reponse": "Serge Paugam",
     "choix": [
@@ -467,9 +463,8 @@
   },
   {
     "id": "6f5fba59-80a2-4f4c-a89e-4477f2456d02",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : sociologue et ouvrage, comme les autres choix (Paugam, Dubet), peu connus hors de France.",
-    "enonce": "Which French sociologist, in Les Métamorphoses de la question sociale (1995), developed the concept of “disaffiliation” to describe the process combining a broken link to employment with weakened social ties?",
+    "statut": "traduite",
+    "enonce": "Which French sociologist, in Les Métamorphoses de la question sociale (1995; From Manual Workers to Wage Laborers in English), developed the concept of “disaffiliation” to describe the process combining a broken link to employment with weakened social ties?",
     "reponse": "Robert Castel",
     "choix": [
       "Robert Castel",
@@ -480,7 +475,7 @@
     "notesParChoix": {
       "Serge Paugam": "Sociologist of “social disqualification” (1991), a neighboring notion on poverty and broken ties, but distinct from disaffiliation.",
       "François Dubet": "Sociologist of youth marginality and of school, author of La Galère (1987).",
-      "Loïc Wacquant": "Sociologist of urban marginality and the “hyperghetto,” author of Urban Outcasts (2006 in French)."
+      "Loïc Wacquant": "Sociologist of urban marginality and the “hyperghetto,” author of Parias urbains (2006), published in English as Urban Outcasts."
     },
     "explication": "Castel crosses two axes, work and relational integration: between the zone of integration (stable job, solid social life) and that of disaffiliation (no work, isolation) lies a zone of vulnerability. He thus rejects the sharp opposition between the “excluded” and the integrated.\n\nSource: https://fr.wikipedia.org/wiki/Vuln%C3%A9rabilit%C3%A9_sociale",
     "astuce": "Paugam says disqualification, Castel disaffiliation: two words for the same downward slope."
@@ -627,8 +622,7 @@
   },
   {
     "id": "9eb1cbf5-4e93-42f6-a3b5-07fcad449b76",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : sociologue, texte et concept (« rapports sociaux de sexe ») propres à la sociologie française, comme les autres choix.",
+    "statut": "traduite",
     "enonce": "Which French sociologist, author in 1984 of a “Plaidoyer pour une sociologie des rapports sociaux,” made the “sexual division of labor” the stake of “social relations of sex”?",
     "reponse": "Danièle Kergoat",
     "choix": [
@@ -662,8 +656,7 @@
   },
   {
     "id": "2aaa8651-7b20-4f6a-8b44-f549ebb0bf69",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : sociologues et ouvrages non traduits, peu connus hors de France.",
+    "statut": "traduite",
     "enonce": "Which CNRS sociologists studied, in Les Ghettos du Gotha (2007), how the French upper bourgeoisie defends and protects its residential spaces through chosen social exclusivity?",
     "reponse": "Michel Pinçon and Monique Pinçon-Charlot",
     "choix": [

@@ -441,8 +441,7 @@
   },
   {
     "id": "b8812166-8692-4d85-b79e-099e04ab6ded",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : la date de la première cérémonie des César, présidée par Jean Gabin, est peu connue hors de France.",
+    "statut": "traduite",
     "enonce": "In what year was the very first César Awards ceremony held, presided over by Jean Gabin?",
     "reponse": "1976",
     "choix": [
@@ -843,8 +842,7 @@
   },
   {
     "id": "a94f0b8f-3188-4ddc-a608-fc96e39e1359",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : elle repose sur « Charlot », le nom français du personnage, traduite avec sa glose faute de mieux.",
+    "statut": "traduite",
     "enonce": "Which silent-film actor and director created the universally recognized character of the Tramp?",
     "reponse": "Charlie Chaplin",
     "choix": [
@@ -859,12 +857,11 @@
       "Stan Laurel": "British like Chaplin, he was Chaplin's understudy in Fred Karno's troupe before teaming up with Oliver Hardy."
     },
     "explication": "He composed the music for several of his films himself, including Modern Times.\n\nSource: https://fr.wikipedia.org/wiki/Charlie_Chaplin",
-    "astuce": "In French, the Tramp is called CHARLot, a diminutive of CHARLie: he bears Chaplin's first name."
+    "astuce": "Bowler hat, cane, baggy trousers, toothbrush mustache: the Tramp is CHARLIE Chaplin."
   },
   {
     "id": "92e43b91-2cdd-4676-a283-b2ee27155492",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : les Fantômas, Louis de Funès et les autres comédiens proposés sont peu connus hors de France.",
+    "statut": "traduite",
     "enonce": "Which French actor played Commissioner Juve in the Fantômas films of the 1960s, alongside Jean Marais?",
     "reponse": "Louis de Funès",
     "choix": [

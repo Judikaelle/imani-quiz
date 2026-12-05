@@ -1,0 +1,2069 @@
+[
+  {
+    "id": "a002f093-dc8d-45ad-93fe-72f30e44235d",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Fran%C3%A7oise_H%C3%A9ritier",
+      "https://en.wikipedia.org/wiki/Fran%C3%A7oise_H%C3%A9ritier"
+    ],
+    "resume": "Fait juste (Héritier a nommé la valence différentielle des sexes et succédé à Lévi-Strauss au Collège de France en 1982) ; une référence française n'étant pas une raison d'écarter, l'anglais passe en traduite tel quel."
+  },
+  {
+    "id": "d905fd98-a18f-49fb-8833-6901b7050bf1",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Aussi appelé hanchement ou chiasme, il apparaît dans la sculpture grecque au début du Ve siècle av. J.-C. et rend la statue plus vivante qu'une pose frontale ; la Renaissance italienne le remet à l'honneur.\n\nSource : https://fr.wikipedia.org/wiki/Contrapposto ; https://en.wikipedia.org/wiki/Contrapposto ; https://en.wikipedia.org/wiki/Kritios_Boy"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Contrapposto",
+      "https://en.wikipedia.org/wiki/Kritios_Boy"
+    ],
+    "resume": "Le contrapposto apparaît au début du Ve siècle av. J.-C. (Éphèbe de Kritios, vers 480), non à la fin du VIe : date corrigée dans l'explication FR et EN (Wikipédia FR dit encore « fin du VIe », la note de vérification aussi), anglais en traduite."
+  },
+  {
+    "id": "a2763615-5e34-4466-bfd0-25956f96e024",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "Le signalement (Ghana « premier pays indépendant ») ne concerne pas cette question, qui n'en dit rien ; rien ne change."
+  },
+  {
+    "id": "dc09625b-cdad-432c-b971-6b897dff79d9",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Abuja"
+    ],
+    "resume": "Le signalement « bâtie en 1991 » ne s'applique pas : l'explication dit déjà que la ville devient capitale le 12 décembre 1991 ; rien ne change."
+  },
+  {
+    "id": "87d2fc9e-bb38-47b6-99aa-0fd282691916",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Accra : le Ghana, l'un des premiers pays d'Afrique subsaharienne à devenir indépendant, en 1957."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ghana",
+      "https://en.wikipedia.org/wiki/Sudan"
+    ],
+    "resume": "Le Soudan est indépendant dès 1956 et son classement en Afrique subsaharienne est discuté : l'astuce dit désormais « l'un des premiers pays », vrai dans tous les cas."
+  },
+  {
+    "id": "97d9abd0-5786-426b-8143-542f609cabf4",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/-%C3%A8dre",
+      "https://en.wiktionary.org/wiki/-hedron"
+    ],
+    "resume": "Signalement écarté : ἕδρα veut dire « siège, base », et par extension « face d'un solide » (Wiktionnaire FR et EN) ; l'astuce tient, rien ne change."
+  },
+  {
+    "id": "45ec2c22-9e75-4023-9814-66acbf0562e9",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Ankara est la capitale de la Turquie (Asie).\n\nSource : https://www.wikidata.org/wiki/Q43#inverse ; https://en.wikipedia.org/wiki/Ankara",
+      "mnemonic": "Atatürk a déplacé la capitale d'Istanbul à Ankara, en Anatolie : turque, et non plus ottomane."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ankara",
+      "https://en.wikipedia.org/wiki/Anatolia"
+    ],
+    "resume": "Ankara est en Anatolie, donc en Asie : « (Europe) » devient « (Asie) » en FR et EN ; l'astuce FR, de 122 caractères, est resserrée ; anglais en traduite."
+  },
+  {
+    "id": "8f9a6836-b2f0-40af-a2f1-32b983a3f0de",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Astana est la capitale du Kazakhstan (Asie).\n\nSource : https://www.wikidata.org/wiki/Q232#inverse ; https://en.wikipedia.org/wiki/Astana",
+      "mnemonic": "Astana veut dire « capitale » en kazakh ; la ville a changé cinq fois de nom, le Kazakhstan jamais."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Astana",
+      "https://en.wikipedia.org/wiki/Kazakhstan"
+    ],
+    "resume": "Astana est en Asie centrale : « (Europe) » devient « (Asie) » en FR et EN ; l'astuce, de 118 caractères en deux phrases, est resserrée en une ; anglais en traduite."
+  },
+  {
+    "id": "6fc10772-2809-46c9-aa4f-c85cf1a04967",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Bagdad, sur le Tigre, capitale des Abbassides et « ville ronde » d'al-Mansour : l'Irak."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Round_city_of_Baghdad",
+      "https://en.wikipedia.org/wiki/Al-Mansur"
+    ],
+    "resume": "La ville ronde fut fondée en 762 par al-Mansour, non par Haroun al-Rachid : astuce corrigée en FR et EN, anglais en traduite."
+  },
+  {
+    "id": "266a14da-33ef-4fa9-bc02-de437dacddbd",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Bamako, sur le Niger : le Mali, qui doit son nom à l'empire médiéval du Mali."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mali",
+      "https://en.wikipedia.org/wiki/Mali_Empire"
+    ],
+    "resume": "Il n'y a pas d'« empire de Tombouctou » : l'astuce renvoie à l'empire du Mali, dont le pays tient son nom, en FR et EN ; anglais en traduite."
+  },
+  {
+    "id": "b17b1611-a2e2-4398-85fb-ea9198a59de5",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Bissau : la Guinée-Bissau, lusophone — à distinguer de la Guinée et de la Guinée équatoriale."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Guinea-Bissau",
+      "https://en.wikipedia.org/wiki/Bissau"
+    ],
+    "resume": "L'astuce parlait de la Norvège (échangée avec celle de la question UE/Norvège af2276f8) : elle reprend celle sur la Guinée-Bissau lusophone, en FR et EN ; anglais en traduite."
+  },
+  {
+    "id": "994ddca8-4cb9-4325-9bcf-57742d09fe13",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Bucarest : la Roumanie ; la Moldavie voisine parle aussi roumain, mais a pour capitale Chișinău."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Moldova",
+      "https://en.wikipedia.org/wiki/Romania"
+    ],
+    "resume": "La Moldavie, proposée en piège, parle aussi roumain : l'astuce ne dit plus « seul pays latin » et donne la capitale moldave, en FR et EN ; anglais en traduite."
+  },
+  {
+    "id": "20a150a4-36e1-440a-8358-99f6e049d04a",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "Le signalement (débit égal aux « six fleuves suivants ») porte sur une autre question, l'Amazone ; celle-ci n'en dit rien, rien ne change."
+  },
+  {
+    "id": "9dd0d8d3-1189-4769-9e8d-25aead0b3287",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Russie n'est pas membre de l'OCDE, contrairement à France, États-Unis, Turquie. L'organisation compte 38 États membres.\n\nSource : https://www.wikidata.org/wiki/Q159 ; https://www.oecd.org/en/about/members-partners.html",
+      "mnemonic": "L'adhésion de la Russie à l'OCDE, discutée depuis 2007, est suspendue en 2014 : pas membre."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/OECD",
+      "https://www.oecd.org/en/about/members-partners.html"
+    ],
+    "resume": "L'OCDE compte 38 membres depuis l'entrée du Costa Rica en 2021, non 36 : chiffre corrigé en FR et EN, anglais en traduite (la Roumanie, en fin d'adhésion en 2026, pourrait faire une 39e). L'astuce FR, de 112 caractères, est resserrée."
+  },
+  {
+    "id": "0dcddf55-08b1-4799-a7e5-1ade837ad45f",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Inde n'est pas membre de l'OCDE, contrairement à Japon, Italie, Allemagne. L'organisation compte 38 États membres.\n\nSource : https://www.wikidata.org/wiki/Q668 ; https://www.oecd.org/en/about/members-partners.html"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/OECD",
+      "https://www.oecd.org/en/about/members-partners.html"
+    ],
+    "resume": "L'OCDE compte 38 membres depuis l'entrée du Costa Rica en 2021, non 36 : chiffre corrigé en FR et EN, anglais en traduite (la Roumanie, en fin d'adhésion en 2026, pourrait faire une 39e)."
+  },
+  {
+    "id": "2764c7df-f1da-4a7c-baa6-68e2cea6945e",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Égypte n'est pas membre de l'OCDE, contrairement à Canada, Espagne, Royaume-Uni. L'organisation compte 38 États membres.\n\nSource : https://www.wikidata.org/wiki/Q79 ; https://www.oecd.org/en/about/members-partners.html"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/OECD",
+      "https://www.oecd.org/en/about/members-partners.html"
+    ],
+    "resume": "L'OCDE compte 38 membres depuis l'entrée du Costa Rica en 2021, non 36 : chiffre corrigé en FR et EN, anglais en traduite (la Roumanie, en fin d'adhésion en 2026, pourrait faire une 39e)."
+  },
+  {
+    "id": "14bf9d98-941b-485b-88aa-e17fe3742e81",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Ukraine n'est pas membre de l'OTAN, contrairement à Italie, Allemagne, Finlande. L'organisation compte 32 États membres.\n\nSource : https://www.wikidata.org/wiki/Q212 ; https://www.nato.int/cps/en/natohq/topics_52044.htm"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Member_states_of_NATO",
+      "https://www.nato.int/cps/en/natohq/topics_52044.htm"
+    ],
+    "resume": "L'OTAN compte 32 membres depuis l'entrée de la Suède en 2024, non 30 : chiffre corrigé en FR et EN, anglais en traduite."
+  },
+  {
+    "id": "49ab2c6e-d6ca-4c8f-b5a3-26aac4a4b2bd",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Suisse n'est pas membre de l'OTAN, contrairement à Canada, Espagne, Royaume-Uni. L'organisation compte 32 États membres.\n\nSource : https://www.wikidata.org/wiki/Q39 ; https://www.nato.int/cps/en/natohq/topics_52044.htm"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Member_states_of_NATO",
+      "https://www.nato.int/cps/en/natohq/topics_52044.htm"
+    ],
+    "resume": "L'OTAN compte 32 membres depuis l'entrée de la Suède en 2024, non 30 : chiffre corrigé en FR et EN, anglais en traduite."
+  },
+  {
+    "id": "6a828a17-8f1d-4cb1-b3d0-2c1997cea855",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Iran n'est pas membre de l'Organisation mondiale du commerce, contrairement à Angola, Haïti, Guinée. L'organisation compte 166 membres.\n\nSource : https://www.wikidata.org/wiki/Q794 ; https://www.wto.org/english/thewto_e/whatis_e/tif_e/org6_e.htm"
+    },
+    "sources": [
+      "https://www.wto.org/english/thewto_e/whatis_e/tif_e/org6_e.htm",
+      "https://en.wikipedia.org/wiki/Member_states_of_the_World_Trade_Organization"
+    ],
+    "resume": "L'OMC compte 166 membres depuis 2024 (Comores, Timor oriental), et pas tous des États : « 164 États membres » devient « 166 membres » en FR et EN, anglais en traduite."
+  },
+  {
+    "id": "af2276f8-cecb-4261-8adf-9dedaeaf2641",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Norvège n'est pas membre de l'Union européenne, contrairement à Estonie, Finlande, Pologne. L'organisation compte 27 États membres.\n\nSource : https://www.wikidata.org/wiki/Q20 ; https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
+      "mnemonic": "Deux référendums, en 1972 et 1994, ont dit non à l'UE : la Norvège n'en est pas membre."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
+      "https://en.wikipedia.org/wiki/Norway%E2%80%93European_Union_relations"
+    ],
+    "resume": "L'UE compte 27 États membres, non 26 ; l'astuce FR, qui parlait de Bissau, devient celle des référendums norvégiens de 1972 et 1994 (l'anglaise, déjà juste, reste) ; anglais en traduite."
+  },
+  {
+    "id": "99af301a-322a-4ea5-affa-e80c87c06c28",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Ukraine n'est pas membre de l'Union européenne, contrairement à Autriche, Portugal, Suède. L'organisation compte 27 États membres.\n\nSource : https://www.wikidata.org/wiki/Q212 ; https://en.wikipedia.org/wiki/Member_state_of_the_European_Union"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
+      "https://en.wikipedia.org/wiki/Ukraine%E2%80%93European_Union_relations"
+    ],
+    "resume": "L'UE compte 27 États membres depuis le Brexit, non 26 : chiffre corrigé en FR et EN, anglais en traduite."
+  },
+  {
+    "id": "1c82045a-a41a-4f76-86f7-9ad684a6fb9e",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Australie — 8 148 250 km² — devance Papouasie-Nouvelle-Guinée (462 840 km²), Nouvelle-Zélande (268 021 km²), Îles Salomon (28 400 km²).\n\nSource : https://www.wikidata.org/wiki/Q408 ; https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories"
+    },
+    "sources": [
+      "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories",
+      "https://en.wikipedia.org/wiki/Australia"
+    ],
+    "resume": "La superficie de l'Australie est de 7 688 287 km² (Geoscience Australia), non 8 148 250 : chiffre corrigé en FR et EN, anglais en traduite."
+  },
+  {
+    "id": "7958d2af-d847-4b60-a0fa-e6d0647d8bf1",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le débit de l'Amazone à son embouchure avoisine 200 000 m³/s, environ cinq fois celui du Congo, deuxième fleuve le plus puissant du monde : il dépasse le débit cumulé des six fleuves qui le suivent.\n\nSource : https://fr.wikipedia.org/wiki/Amazone_(fleuve) ; https://en.wikipedia.org/wiki/Amazon_River"
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Amazone_(fleuve)",
+      "https://en.wikipedia.org/wiki/Amazon_River",
+      "https://en.wikipedia.org/wiki/List_of_rivers_by_discharge"
+    ],
+    "resume": "Les sources varient (six fleuves pour Wikipédia FR, sept pour Wikipédia EN, neuf pour Britannica) : « équivaut aux six suivants » devient « dépasse les six suivants », vrai pour toutes, en FR et EN."
+  },
+  {
+    "id": "befba5e1-f939-4281-9698-fbd76ffd3a5e",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Une grande croix de saint Georges et quatre croix de Bolnissi, rouges sur fond blanc : Géorgie."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_G%C3%A9orgie",
+      "https://en.wikipedia.org/wiki/Flag_of_Georgia_(country)"
+    ],
+    "resume": "Les quatre petites croix du drapeau géorgien sont des croix de Bolnissi, seule la grande est de saint Georges : astuce corrigée en FR et EN, anglais en traduite."
+  },
+  {
+    "id": "0366ea27-f611-4c61-afeb-3933bf4ab7ac",
+    "verdict": "corrigee",
+    "fr": {
+      "choices": [
+        "Bosnie-Herzégovine",
+        "Îles Salomon",
+        "Nauru",
+        "Saint-Vincent-et-les-Grenadines"
+      ]
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Flag_of_the_Solomon_Islands",
+      "https://en.wikipedia.org/wiki/Flag_of_Nauru",
+      "https://en.wikipedia.org/wiki/Flag_of_Saint_Vincent_and_the_Grenadines"
+    ],
+    "resume": "La bonne réponse se reconnaissait à sa longueur : les leurres deviennent des drapeaux aussi bleu, jaune et blanc (Îles Salomon, Nauru, Saint-Vincent-et-les-Grenadines), de longueurs variées en FR et EN."
+  },
+  {
+    "id": "5662c5b4-b2ee-44d0-b9fd-b19d1a55477d",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Le grand requin blanc": "Adulte, il mesure de 3,4 à 4,9 mètres : un grand cachalot mâle est plus de trois fois plus long.",
+        "L'orque": "Plus grande espèce de dauphins, elle s'attaque parfois aux jeunes cachalots, mais ses mâles dépassent rarement 9,5 mètres.",
+        "Le calmar géant": "C'est la proie du cachalot, son principal prédateur, et non son rival : son manteau ne dépasse pas 2,25 mètres."
+      },
+      "explanation": "Plus grand des cétacés à dents, le cachalot dépasse 20 mètres et plonge jusqu'à 2 000 mètres de profondeur pour chasser le calmar géant. Il possède aussi le plus gros cerveau du règne animal, environ 8 kilos. Les baleines à fanons, comme la baleine bleue, sont plus grandes, mais filtrent du krill.\n\nSource : https://fr.wikipedia.org/wiki/Grand_cachalot ; https://en.wikipedia.org/wiki/Great_white_shark ; https://ocean.si.edu/node/108412"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Great_white_shark",
+      "https://ocean.si.edu/node/108412"
+    ],
+    "resume": "Le grand requin blanc adulte mesure 3,4 à 4 m (mâles) et 4,6 à 4,9 m (femelles), non « 4 à 6 m en moyenne » (chiffre de Wikipédia FR) : note corrigée en FR et EN."
+  },
+  {
+    "id": "8730c947-2dde-45c4-9e52-9f15132d240d",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Erinyes",
+      "https://www.theoi.com/Khthonios/Erinyes.html"
+    ],
+    "resume": "Le français est juste ; l'astuce anglaise, bâtie sur le mot français « mégère », est réécrite sur le sens grec des trois noms, et l'anglais passe en traduite."
+  },
+  {
+    "id": "5db7367c-09a9-4420-8752-3d4c295b406d",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Le globule rouge": "Environ 8 µm de diamètre : quinze fois plus étroit que l'ovule, invisible sans microscope.",
+        "Le neurone": "Son axone peut dépasser un mètre de long, mais ne mesure que 1 à 15 µm d'épaisseur : le neurone peut être très long, pas très gros.",
+        "Le spermatozoïde": "À l'opposé : l'une des plus petites cellules du corps, plus de dix mille fois moins volumineuse que l'ovule."
+      },
+      "explanation": "Avec 0,1 à 0,2 mm de diamètre, l'ovule (les biologistes disent « ovocyte ») est tout juste visible à l'œil nu. Son volume est plus de dix mille fois celui du spermatozoïde, l'une des plus petites cellules du corps.\n\nSource : https://fr.wikipedia.org/wiki/Ovule ; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109892"
+    },
+    "sources": [
+      "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109892",
+      "https://fr.wikipedia.org/wiki/Ovule",
+      "https://scitechdaily.com/scientists-solve-an-evolutionary-curiosity-why-a-human-egg-is-10-million-times-the-volume-of-a-sperm-cell/"
+    ],
+    "resume": "Le rapport de volume varie selon les sources (environ 14 000 à 270 000 en croisant un ovule de 0,1 à 0,2 mm et un spermatozoïde de 15 à 37 µm³, 10 millions selon Northwestern) : « 100 000 à 1 000 000 de fois » devient « plus de dix mille fois », vrai pour toutes, en FR et EN."
+  },
+  {
+    "id": "f930fe99-d39f-439b-9be4-7c46b703c99c",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Averti par son père Prométhée, Deucalion échappa au déluge avec son épouse Pyrrha. Chez Ovide, l'oracle de Thémis leur ordonne de jeter derrière eux « les os de leur grande mère » : les pierres de la Terre, Gaïa.\n\nSource : https://fr.wikipedia.org/wiki/Déluge_de_Deucalion ; https://www.thelatinlibrary.com/ovid/ovid.met1.shtml"
+    },
+    "sources": [
+      "https://www.thelatinlibrary.com/ovid/ovid.met1.shtml",
+      "https://www.theoi.com/Text/OvidMetamorphoses1.html",
+      "https://en.wikipedia.org/wiki/Deucalion"
+    ],
+    "resume": "Ovide écrit « magnae parentis », la grande mère (la Terre), non « grand-mère » : explication corrigée en FR et EN ; le jeu laas/laos de l'astuce anglaise est attesté (Apollodore, Pindare), anglais en traduite."
+  },
+  {
+    "id": "8218fcd3-1e09-4809-ac32-d270a52d990d",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Trent_Aegir",
+      "https://fr.wikipedia.org/wiki/%C3%86gir"
+    ],
+    "resume": "Le français est juste ; l'astuce anglaise sur le mascaret de la Trent est gardée, en disant « souvent rattaché » car l'étymologie par Ægir est discutée ; anglais en traduite."
+  },
+  {
+    "id": "a801fb67-6280-44a2-9325-f961cc092f65",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Echidna_(mythology)",
+      "https://fr.wikipedia.org/wiki/%C3%89chidna"
+    ],
+    "resume": "Le signalement (« venger les Titans ») ne vise aucun texte de la question actuelle, dont les faits (femme-serpent, compagne de Typhon, mère de Cerbère, de l'Hydre, de la Chimère, nom signifiant « vipère ») sont justes : rien ne change."
+  },
+  {
+    "id": "e7c66189-f995-4b74-a542-f500de9da5ae",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "ANATole, comme ANATomie : selon Panassié, « anatole » voulait dire squelette, ici celui du morceau."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Cellule-anatole",
+      "https://en.wikipedia.org/wiki/Turnaround_(music)"
+    ],
+    "resume": "Le fait est juste, mais l'astuce française dépassait 100 caractères : elle est raccourcie sans changer de sens ; l'anglais demande le nom anglais de la même progression I–vi–ii–V, le « turnaround », cite l'anatole dans l'explication, et gagne des notes pour les trois pièges."
+  },
+  {
+    "id": "908a13a9-93f1-4e8e-80dc-100fce039fa7",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Chuck Berry": "Autre pionnier majeur des années 1950, que le Rock & Roll Hall of Fame présente comme le « père du rock & roll ».",
+        "Little Richard": "Autre pionnier flamboyant des années 1950, intronisé au Rock & Roll Hall of Fame la même année qu'Elvis, en 1986.",
+        "Buddy Holly": "Autre pionnier des années 1950, intronisé lui aussi en 1986 au Rock & Roll Hall of Fame."
+      },
+      "explanation": "Ses déhanchements sur scène ont provoqué à l'époque une véritable controverse dans une Amérique encore très conservatrice. Source : https://fr.wikipedia.org/wiki/Elvis_Presley ; https://www.rockhall.com/inductees/chuck-berry"
+    },
+    "sources": [
+      "https://www.rockhall.com/inductees/chuck-berry",
+      "https://en.wikipedia.org/wiki/Chuck_Berry"
+    ],
+    "resume": "La note sur Chuck Berry lui prêtait un classement derrière Elvis introuvable ; le Hall of Fame l'appelle « père du rock & roll » (et dit qu'il est celui qui s'approche le plus d'avoir tout assemblé) : note corrigée en français et en anglais."
+  },
+  {
+    "id": "2297971f-a97e-41ce-a3f8-ac87ac081b08",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jean-Philippe_Rameau"
+    ],
+    "resume": "Rien de faux en français ; l'astuce anglaise, qui glosait « ramer », devient un jeu sur l'anglais « ram » et le Traité de 1722."
+  },
+  {
+    "id": "55b5a68d-12a6-44ad-b70a-b3bbfbe9bba9",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rigoletto"
+    ],
+    "resume": "Rien de faux en français ; l'astuce anglaise, qui glosait « rigoler », s'accroche désormais à l'air célèbre de l'opéra."
+  },
+  {
+    "id": "2aa293f9-e69c-499b-8e32-0be617d26c80",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon",
+      "https://en.wikipedia.org/wiki/Pablo_Picasso"
+    ],
+    "resume": "Rien de faux en français ; l'astuce anglaise, qui glosait « casse », passe aux Demoiselles d'Avignon, et les trois pièges reçoivent une note."
+  },
+  {
+    "id": "99f32c84-0726-49a1-814f-9175e3169847",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "En 1855, le jury de l'Exposition universelle refuse « Un enterrement à Ornans » : Courbet bâtit alors, avenue Montaigne, son propre « Pavillon du réalisme », où il expose quarante de ses œuvres.\n\nSource : https://fr.wikipedia.org/wiki/Gustave_Courbet ; https://fr.wikipedia.org/wiki/Un_enterrement_%C3%A0_Ornans"
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Un_enterrement_%C3%A0_Ornans",
+      "https://en.wikipedia.org/wiki/Gustave_Courbet",
+      "https://en.wikipedia.org/wiki/A_Burial_at_Ornans"
+    ],
+    "resume": "En 1855, le tableau, déjà montré au Salon de 1850-1851, est refusé à l'Exposition universelle et non par le jury du Salon : explication corrigée ; l'astuce anglaise, qui glosait « courbettes », passe au format géant de la toile."
+  },
+  {
+    "id": "016eced8-c472-4cc4-9fad-0ad6f61b767a",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Water_Lilies_(Monet_series)",
+      "https://www.britannica.com/topic/Water-Lilies"
+    ],
+    "resume": "Rien de faux en français ; l'astuce anglaise, qui glosait « mon étang », rappelle les quelque 250 Nymphéas, et les trois pièges reçoivent une note."
+  },
+  {
+    "id": "722c9e96-3b51-40c6-a974-018a4d06b9cc",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Et_in_Arcadia_ego_(Poussin)"
+    ],
+    "resume": "Rien de faux en français ; l'astuce anglaise, qui glosait « poussin », s'accroche à l'inscription du tombeau."
+  },
+  {
+    "id": "8f97dc59-e7ba-4b48-af48-4e5da970cd6d",
+    "verdict": "corrigee",
+    "fr": {
+      "choices": [
+        "Le Nouveau réalisme",
+        "Le pop art",
+        "Fluxus",
+        "Supports/Surfaces"
+      ],
+      "choiceNotes": {
+        "Le pop art": "Mouvement contemporain né aux États-Unis et au Royaume-Uni, pas fondé par Restany.",
+        "Fluxus": "Mouvement international lancé par George Maciunas dans les années 1960, sans lien avec Restany.",
+        "Supports/Surfaces": "Mouvement français plus tardif (fin des années 1960), centré sur la matérialité de la peinture."
+      },
+      "explanation": "Le terme est forgé par le critique Pierre Restany en mai 1960 ; le 27 octobre 1960, Klein, Arman, Tinguely, Spoerri, Hains, Villeglé, Dufrêne et Raysse signent avec lui la déclaration constitutive du groupe. César et Mimmo Rotella, invités, n'ont pu venir ; Niki de Saint Phalle rejoint le groupe en 1961. Source : https://fr.wikipedia.org/wiki/Nouveau_r%C3%A9alisme ; https://fr.wikipedia.org/wiki/Supports/Surfaces"
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Supports/Surfaces",
+      "https://www.universalis.fr/encyclopedie/supports-surfaces/"
+    ],
+    "resume": "Le groupe s'appelle « Supports/Surfaces » : le nom du piège et de sa note est corrigé en français ; l'anglais portait déjà le bon nom."
+  },
+  {
+    "id": "54921eb3-3e1f-4c3c-8fc7-74ab3fdd9345",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Cadence_harmonique",
+      "https://en.wikipedia.org/wiki/Cadence"
+    ],
+    "resume": "Le français suit la nomenclature française, juste ; en anglais, le piège « imparfaite » (qui y désigne la demi-cadence) cède la place à la cadence rompue, et les noms britannique et américain sont donnés ensemble."
+  },
+  {
+    "id": "40f4ca2a-7c65-4851-ae3d-565e15183295",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "L'estérification": "Elle forme un ester à partir d'un acide et d'un alcool : son inverse exact est l'hydrolyse acide de l'ester.",
+        "L'hydrogénation": "Elle fixe de l'hydrogène sur les huiles pour les rendre solides, comme pour certaines margarines : elle ne donne ni savon ni glycérine.",
+        "La polymérisation": "C'est la réaction d'assemblage de monomères en une chaîne, sans rapport avec le savon."
+      },
+      "explanation": "La saponification est la réaction entre un ester d'acide gras (corps gras) et une base forte comme la soude, produisant un savon (sel d'acide gras) et de la glycérine. Source : https://fr.wikipedia.org/wiki/Saponification ; https://en.wikipedia.org/wiki/Ester_hydrolysis"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ester_hydrolysis",
+      "https://en.wikipedia.org/wiki/Saponification"
+    ],
+    "resume": "La note disait l'estérification « réaction inverse » de la saponification ; l'inverse exact est l'hydrolyse acide, la saponification étant une hydrolyse basique : note corrigée en français et en anglais."
+  },
+  {
+    "id": "208a8a78-bfd8-4578-bf62-4c7f61c6ab52",
+    "verdict": "pour-pierre",
+    "fr": null,
+    "sources": [],
+    "resume": "Doublon : 208a8a78 et 11e755c0 posent la même question sur les isotopes ; garder l'une ou l'autre revient à Pierre, rien n'est changé (l'anglais reste tel qu'il est)."
+  },
+  {
+    "id": "11e755c0-20fa-4349-8f55-6e0ff8e76212",
+    "verdict": "pour-pierre",
+    "fr": null,
+    "sources": [],
+    "resume": "Doublon : 208a8a78 et 11e755c0 posent la même question sur les isotopes ; garder l'une ou l'autre revient à Pierre, rien n'est changé (l'anglais reste tel qu'il est)."
+  },
+  {
+    "id": "ea577370-eb01-4067-8718-274b7565341f",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gadolinium"
+    ],
+    "resume": "Le français est juste ; en anglais, le leurre « Or » devient « Gd » (gadolinium, qui commence comme Gold), et chaque piège reçoit une note qui ne trahit pas la réponse d'une autre question."
+  },
+  {
+    "id": "7c381cbe-e2a8-434e-9e82-8707ad92918c",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Au contact de l'air, des bactéries acétiques oxydent l'éthanol du vin en acide acétique, le composé qui donne au vinaigre son goût acide ; elles forment en surface un voile, la « mère de vinaigre ». Pasteur en a décrit le mécanisme et identifié en 1864 la bactérie aujourd'hui nommée Acetobacter aceti. Source : https://fr.wikipedia.org/wiki/Vinaigre ; https://lpsn.dsmz.de/species/acetobacter-aceti"
+    },
+    "sources": [
+      "https://lpsn.dsmz.de/species/acetobacter-aceti",
+      "https://en.wikipedia.org/wiki/Acetobacter_aceti"
+    ],
+    "resume": "Pasteur nommait la bactérie Mycoderma aceti ; le genre Acetobacter est de Beijerinck (1898) : l'explication dit désormais « la bactérie aujourd'hui nommée Acetobacter aceti »."
+  },
+  {
+    "id": "41326e58-e595-4bf9-b232-81c4ae055edf",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Drum_fill",
+      "https://www.drumeo.com/beat/beginner-drum-fills/",
+      "https://www.gear4music.com/blog/drum-fills/"
+    ],
+    "resume": "Le français est juste ; en anglais, le leurre « pêche », sans équivalent, devient « backbeat », et l'explication perd l'usage francophone de « break » et la glose de « to fill »."
+  },
+  {
+    "id": "96f46cb1-5716-4ce2-aba4-f19d2e59b2f4",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bauhaus",
+      "https://en.wikipedia.org/wiki/Walter_Gropius"
+    ],
+    "resume": "Le français ne date pas la fondation au jour près et reste juste ; l'explication anglaise, qui la fixait au 1er avril 1919 (jour de la nomination de Gropius, que Wikipédia anglais donne aussi pour la fondation), est remplacée par la traduction fidèle du français."
+  },
+  {
+    "id": "43ae5cfc-c23d-43fe-8786-9e9a7ca4b6e3",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dionysius_the_Areopagite",
+      "https://fr.wikipedia.org/wiki/Denys_l%27Ar%C3%A9opagite"
+    ],
+    "resume": "L'astuce française parle de Denys l'Aréopagite, le piège, qui vivait bien au Ier siècle (saint Denis de Paris est du IIIe) : elle est juste ; l'astuce anglaise, qui parlait de saint Denis, la suit désormais."
+  },
+  {
+    "id": "e5fec941-ac77-45c7-8e7e-2113b4e44f9b",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Rite_of_Spring",
+      "https://fr.wikipedia.org/wiki/Le_Sacre_du_printemps"
+    ],
+    "resume": "Rien de faux en français ; l'explication anglaise remplace le jeu « Sacre / massacre » par le vacarme qui couvrait l'orchestre, et les trois pièges reçoivent une note."
+  },
+  {
+    "id": "0802d130-aca3-4759-bfff-b7d17fe38c36",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Théodore Géricault peint en 1818-1819 le naufrage réel, en 1816, de la frégate Méduse, dont le radeau de fortune a dérivé près de deux semaines : sur quelque 150 personnes à bord, quinze seulement ont été secourues. Sur la toile, un naufragé agite sa chemise vers un navire minuscule à l'horizon. Source : https://fr.wikipedia.org/wiki/Le_Radeau_de_la_M%C3%A9duse ; https://www.louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/romanticism-topicality-sensuality"
+    },
+    "sources": [
+      "https://www.louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/romanticism-topicality-sensuality",
+      "https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa",
+      "https://fr.wikipedia.org/wiki/Le_Radeau_de_la_M%C3%A9duse",
+      "https://www.larousse.fr/encyclopedie/oeuvre/le_Radeau_de_%C2%AB_la_M%C3%A9duse_%C2%BB/181410"
+    ],
+    "resume": "Les sources se partagent entre douze jours (Larousse) et treize (Louvre, Wikipédia anglais ; « douze ou treize » pour Wikipédia français) : l'explication dit « près de deux semaines », juste dans tous les cas ; l'anglais reçoit en outre une note pour chaque piège."
+  },
+  {
+    "id": "696f8d3b-e871-412f-aaa6-c3b46d87c8ee",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Nés le même jour, le 13 juin 1935, Christo et Jeanne-Claude ont bataillé dix ans pour emballer le Pont-Neuf et vingt-quatre pour le Reichstag ; leur Arc de triomphe empaqueté n'a vu le jour qu'en 2021, après la mort de Christo. Source : https://fr.wikipedia.org/wiki/Christo_et_Jeanne-Claude ; https://en.wikipedia.org/wiki/Wrapped_Reichstag"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wrapped_Reichstag",
+      "https://www.nga.gov/artworks/101975-wrapped-reichstag-berlin-1971-1995"
+    ],
+    "resume": "Le Reichstag a demandé vingt-quatre ans de démarches (1971-1995), pas vingt-cinq : corrigé en français et en anglais."
+  },
+  {
+    "id": "aebd1f80-52af-4d67-8257-c27120d4b6fe",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Le funk": "Les DJ des block parties passaient du funk et de la soul, dont ils isolaient les « breaks » : une matière première du hip-hop, pas le genre né au Bronx.",
+        "Le disco": "Le hip-hop est né en partie contre lui, comme une « réponse directe à la disco européanisée ».",
+        "Le reggae": "Musique jamaïcaine : DJ Kool Herc, né à Kingston, en a apporté au Bronx les sound systems et le toasting, mais le break prolongé est son invention."
+      },
+      "explanation": "Né dans des block parties organisées par de jeunes DJ afro-américains et latinos, le hip-hop a gagné à partir des années 1980 les quartiers populaires du monde entier, au point de devenir l'une des cultures urbaines dominantes.\n\nSource : https://fr.wikipedia.org/wiki/Hip-hop ; https://en.wikipedia.org/wiki/DJ_Kool_Herc"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/DJ_Kool_Herc",
+      "https://time.com/6328945/hip-hop-caribbean-history/"
+    ],
+    "resume": "La note « reggae » tirait les breaks du dub ; le break prolongé est l'invention de Kool Herc, qui a apporté de Jamaïque les sound systems et le toasting : note corrigée en français et en anglais."
+  },
+  {
+    "id": "37e79af5-e5d6-4a97-8b00-f05bf10a1841",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/La_Joconde"
+    ],
+    "resume": "La source https://fr.wikipedia.org/wiki/La_Joconde est bien l'article du tableau (avec un bandeau vers les homonymes), pas une page d'homonymie : rien ne change ; la note de vérification signale aussi un doublon avec le lot 4, que Pierre peut trancher."
+  },
+  {
+    "id": "5fadb494-db35-487b-b203-5b05309d3c5c",
+    "verdict": "corrigee",
+    "fr": {
+      "choices": [
+        "Ingres",
+        "David",
+        "Delacroix",
+        "Chassériau"
+      ],
+      "answer": "Ingres",
+      "choiceNotes": {
+        "David": "Maître d'Ingres, chef de file du néoclassicisme, auteur du Serment des Horaces.",
+        "Delacroix": "Chef de file du romantisme, rival d'Ingres, défenseur de la couleur.",
+        "Chassériau": "Peintre français, élève d'Ingres, mêlant classicisme et romantisme."
+      }
+    },
+    "sources": [],
+    "resume": "La bonne réponse se reconnaissait à sa longueur (29 caractères contre 16 à 19) : les quatre peintres sont désormais donnés par leur seul nom, en français et en anglais."
+  },
+  {
+    "id": "b8e3e8e4-896e-4c2b-aac9-3b21fcaa0569",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Karl von Frisch a montré que l'orientation de l'axe de la danse frétillante indique la direction de la source de nourriture par rapport au soleil, et que la durée de la course frétillante en indique la distance ; il a partagé le prix Nobel de physiologie ou médecine 1973 avec Konrad Lorenz et Niko Tinbergen. Source : https://fr.wikipedia.org/wiki/Karl_von_Frisch ; https://en.wikipedia.org/wiki/Waggle_dance"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Waggle_dance",
+      "https://content.ces.ncsu.edu/honey-bee-dance-language"
+    ],
+    "resume": "C'est la durée de la course frétillante, pas la vitesse du frétillement, qui dit la distance : explication corrigée en français et en anglais."
+  },
+  {
+    "id": "6bcfc881-6a97-4a45-96c4-3dbb318db6b1",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "La maladie de Parkinson": "Deuxième maladie neurodégénérative la plus fréquente, marquée d'abord par des troubles moteurs : lenteur, rigidité, tremblement de repos.",
+        "La sclérose en plaques": "Maladie inflammatoire, dite auto-immune, qui attaque la myéline du cerveau et de la moelle spinale.",
+        "La maladie de Huntington": "Maladie héréditaire et rare, qui se déclare le plus souvent entre 30 et 50 ans, avec d'importants troubles moteurs."
+      },
+      "explanation": "Décrite pour la première fois en 1906 par le psychiatre allemand Aloïs Alzheimer, elle est associée à l'accumulation de plaques amyloïdes dans le cerveau.\n\nSource : https://fr.wikipedia.org/wiki/Maladie_d%27Alzheimer ; https://www.nhs.uk/conditions/huntingtons-disease/"
+    },
+    "sources": [
+      "https://www.nhs.uk/conditions/huntingtons-disease/",
+      "https://en.wikipedia.org/wiki/Huntington%27s_disease"
+    ],
+    "resume": "La maladie de Huntington se déclare le plus souvent entre 30 et 50 ans, pas « en moyenne entre 40 et 50 » : note corrigée en français et en anglais."
+  },
+  {
+    "id": "69d0b821-393a-439a-81cf-3d4787cf4c83",
+    "verdict": "corrigee",
+    "fr": {
+      "choices": [
+        "Seule la complète passe par un stade de nymphe immobile",
+        "L'incomplète est aquatique, la complète terrestre",
+        "La complète ne concerne que les insectes sans ailes",
+        "Seule l'incomplète passe par un stade de nymphe immobile"
+      ],
+      "answer": "Seule la complète passe par un stade de nymphe immobile",
+      "choiceNotes": {
+        "L'incomplète est aquatique, la complète terrestre": "Le milieu de vie n'est pas le critère de classification ; des insectes aquatiques et terrestres existent dans les deux catégories.",
+        "La complète ne concerne que les insectes sans ailes": "Beaucoup d'holométaboles ailés (papillons, coléoptères, abeilles) ont une métamorphose complète.",
+        "Seule l'incomplète passe par un stade de nymphe immobile": "C'est l'inverse : la nymphe immobile (chrysalide du papillon, pupe de la mouche) est la marque de la métamorphose complète."
+      }
+    },
+    "sources": [],
+    "resume": "Trois propositions françaises dépassaient 60 caractères : elles sont raccourcies sans changer le fond ; l'anglais, déjà court, ne change pas."
+  },
+  {
+    "id": "82af06e4-62ed-4e5e-b1cd-873d4be367b6",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Le silicium": "C'est le dernier combustible : sa fusion libère encore de l'énergie, et c'est elle qui forme le cœur de fer.",
+        "Le carbone": "Sa fusion, vers 500 à 600 millions de kelvins, libère encore de l'énergie et donne du néon, du sodium et du magnésium.",
+        "L'hélium": "Il fusionne à son tour en carbone et en oxygène : c'est la deuxième étape, loin de la fin de la chaîne."
+      },
+      "explanation": "Dans une étoile massive, l'hydrogène fusionne en hélium, l'hélium en carbone, puis viennent le néon, l'oxygène et enfin le silicium, dont la fusion forme un cœur de fer. Fusionner le fer coûterait de l'énergie : privé de combustible, le cœur s'effondre et l'étoile explose en supernova. Source : https://fr.wikipedia.org/wiki/Nucl%C3%A9osynth%C3%A8se_stellaire ; https://en.wikipedia.org/wiki/Carbon-burning_process"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Carbon-burning_process",
+      "https://arxiv.org/pdf/1709.01386"
+    ],
+    "resume": "La fusion du carbone démarre vers 0,5 à 0,6 milliard de kelvins, pas « au-delà du milliard » : note corrigée en français et en anglais."
+  },
+  {
+    "id": "ec2fd6e2-9307-4eae-8d2f-8afd938723bd",
+    "verdict": "corrigee",
+    "fr": {
+      "choices": [
+        "Le drainage des liquides et la défense immunitaire",
+        "Le transport de l'oxygène et l'élimination du CO2",
+        "La digestion des graisses et la production d'urine",
+        "La régulation de la température corporelle et la coagulation"
+      ],
+      "answer": "Le drainage des liquides et la défense immunitaire"
+    },
+    "sources": [],
+    "resume": "La bonne proposition française dépassait 60 caractères (et se reconnaissait à sa longueur) : elle est raccourcie ; l'anglais, déjà court, ne change pas."
+  },
+  {
+    "id": "7fac3cb8-3743-4796-a2f4-5ab1804f4646",
+    "verdict": "corrigee",
+    "fr": {
+      "choices": [
+        "L'induction de cellules mémoires contre l'agent pathogène",
+        "La destruction immédiate de tous les agents pathogènes",
+        "Le renforcement de la peau contre toute entrée de microbes",
+        "L'élimination de l'immunité innée au profit de l'adaptative"
+      ],
+      "answer": "L'induction de cellules mémoires contre l'agent pathogène",
+      "choiceNotes": {
+        "La destruction immédiate de tous les agents pathogènes": "Le vaccin ne traite pas une infection déjà installée ; il prépare le système immunitaire à une exposition future.",
+        "Le renforcement de la peau contre toute entrée de microbes": "La vaccination agit sur l'immunité adaptative interne, pas sur la barrière cutanée.",
+        "L'élimination de l'immunité innée au profit de l'adaptative": "Les deux systèmes continuent de coexister et de coopérer après la vaccination."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Vaccination",
+      "https://en.wikipedia.org/wiki/Vaccination"
+    ],
+    "resume": "Les quatre propositions françaises (jusqu'à 110 caractères) sont raccourcies sous 60 caractères, sens et notes inchangés ; l'anglais était déjà conforme."
+  },
+  {
+    "id": "159358d5-f2d9-4619-9b5f-567d8f2ba629",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/%C3%89tain",
+      "https://en.wikipedia.org/wiki/Tin"
+    ],
+    "resume": "Français juste ; en anglais, le leurre « Et » (tiré d'« étain ») devient Ti (titane) et l'explication ne parle plus de l'ancien français « estain »."
+  },
+  {
+    "id": "ab311d95-5e67-40dd-9a89-a64628130574",
+    "verdict": "corrigee",
+    "fr": {
+      "question": "Quelle expérience, menée par Robert Millikan à partir de 1909 et publiée en 1913, a permis de mesurer avec précision la charge électrique élémentaire de l'électron ?",
+      "explanation": "Millikan et son étudiant Harvey Fletcher pulvérisent des gouttelettes d'huile électrisées entre les deux plaques d'un condensateur : leurs charges sont toutes des multiples entiers d'une même valeur, la charge élémentaire. Ces travaux comptent, avec ceux sur l'effet photoélectrique, dans son prix Nobel de physique 1923.\n\nSource : https://fr.wikipedia.org/wiki/Expérience_de_la_goutte_d%27huile_de_Millikan ; https://www.britannica.com/science/Millikan-oil-drop-experiment"
+    },
+    "sources": [
+      "https://www.britannica.com/science/Millikan-oil-drop-experiment",
+      "https://en.wikipedia.org/wiki/Robert_Andrews_Millikan",
+      "https://en.wikipedia.org/wiki/Oil_drop_experiment"
+    ],
+    "resume": "« À partir de 1908 » devient « à partir de 1909 » : Britannica et Wikipédia (Millikan, Oil drop experiment) datent l'expérience de la goutte d'huile de 1909, avec Fletcher."
+  },
+  {
+    "id": "11af4395-9ee3-4128-bc47-0bc30029ca42",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9rique_(%C5%93uvre)",
+      "https://en.wikipedia.org/wiki/Closing_credits"
+    ],
+    "resume": "Français juste ; en anglais, le leurre « The credit » (faux ami) devient « The billing », des notes sont ajoutées pour chaque leurre et la phrase sur le faux ami est retirée."
+  },
+  {
+    "id": "b8812166-8692-4d85-b79e-099e04ab6ded",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/C%C3%A9sar_du_cin%C3%A9ma",
+      "https://en.wikipedia.org/wiki/C%C3%A9sar_Awards"
+    ],
+    "resume": "Aucun fait en cause ; une référence française n'étant pas une raison d'écarter, l'anglais passe tel quel en « traduite »."
+  },
+  {
+    "id": "a94f0b8f-3188-4ddc-a608-fc96e39e1359",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Charlot",
+      "https://en.wikipedia.org/wiki/The_Tramp"
+    ],
+    "resume": "Français juste ; l'astuce anglaise, qui reposait sur « Charlot », est réécrite sur la silhouette du vagabond."
+  },
+  {
+    "id": "92e43b91-2cdd-4676-a283-b2ee27155492",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Louis_de_Fun%C3%A8s",
+      "https://en.wikipedia.org/wiki/Fant%C3%B4mas_(1964_film)"
+    ],
+    "resume": "Aucun fait en cause ; référence française mais question juste et répondable : l'anglais passe en « traduite » sans changement."
+  },
+  {
+    "id": "e237f2b8-49d5-485b-b630-91506c44275c",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Pierre_Richard",
+      "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Pignon"
+    ],
+    "resume": "Aucun fait en cause ; l'anglais passe en « traduite », avec une note ajoutée pour chaque leurre (il n'en avait aucune)."
+  },
+  {
+    "id": "b0cc5116-6ebb-442c-93ed-4bce30841c9a",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Gregory Peck": "Les producteurs l'avaient suggéré, avec Anthony Quinn, Spencer Tracy et Burt Lancaster, avant de retenir ce dernier.",
+        "Spencer Tracy": "Approché par Visconti pour le rôle du prince, il ne fut pas retenu.",
+        "Laurence Olivier": "Acteur britannique que Visconti aurait préféré pour le rôle ; les producteurs choisirent Burt Lancaster."
+      },
+      "explanation": "Visconti aurait préféré Laurence Olivier ou le Soviétique Nikolaï Tcherkassov, mais c'est l'Américain Burt Lancaster, proposé par le producteur Goffredo Lombardo, qui incarne le prince de Salina dans « Le Guépard », face à Alain Delon et Claudia Cardinale. Source : https://fr.wikipedia.org/wiki/Le_Guépard_(film) ; https://en.wikipedia.org/wiki/The_Leopard_(1963_film)"
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Le_Gu%C3%A9pard_(film)",
+      "https://en.wikipedia.org/wiki/The_Leopard_(1963_film)"
+    ],
+    "resume": "La note de Gregory Peck est réécrite : les producteurs (dont Lombardo) avaient suggéré Peck, Quinn, Tracy et Lancaster, puis retenu Lancaster, ce qui ne contredit plus l'explication."
+  },
+  {
+    "id": "a523addb-78f9-4ff5-b0e6-9beebc41a8cb",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Richard_Darbois"
+    ],
+    "resume": "Aucun fait en cause ; question sur le doublage français, pointue mais juste et répondable : l'anglais passe en « traduite », l'énoncé précisant « in French dubs »."
+  },
+  {
+    "id": "5803e91d-76a2-400e-a277-20751c397c17",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Les Enfants du paradis (1945), tourné dans des conditions difficiles sous l'Occupation, est souvent qualifié de chef-d'œuvre absolu du cinéma français ; François Truffaut, longtemps sévère envers Carné, lui déclara en 1984 qu'il donnerait tous ses films pour avoir signé celui-là. Le « paradis » du titre, c'est le poulailler, les places les moins chères du théâtre. Source : https://fr.wikipedia.org/wiki/Les_Enfants_du_paradis ; https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Truffaut"
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Truffaut",
+      "https://fr.wikipedia.org/wiki/Les_Enfants_du_paradis",
+      "https://mubi.com/notebook/posts/notebook-primer-francois-truffaut"
+    ],
+    "resume": "« Ses vingt-trois films » devient « tous ses films » : Truffaut a réalisé vingt et un longs métrages (le chiffre de 23 vient de sa propre phrase, courts métrages compris)."
+  },
+  {
+    "id": "2e098191-1671-4905-b003-1838f2556cb3",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Jean-Pierre_Jeunet",
+      "https://en.wikipedia.org/wiki/Jean-Pierre_Jeunet"
+    ],
+    "resume": "Français juste ; l'astuce anglaise, déjà réécrite sans le jeu sur « jeunet », est gardée, et une note est ajoutée pour chaque leurre."
+  },
+  {
+    "id": "2e3de6a9-c51e-4410-a99b-9ac33bb6fc68",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Avatar:_Fire_and_Ash",
+      "https://fr.wikipedia.org/wiki/Avatar_:_De_feu_et_de_cendres"
+    ],
+    "resume": "Français juste ; l'explication anglaise donne la sortie américaine (19 décembre 2025) au lieu de la française."
+  },
+  {
+    "id": "cb698f97-dd95-4487-a5c9-14e1d6711fff",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Horizon_Deep",
+      "https://fr.wikipedia.org/wiki/Fosse_des_Tonga"
+    ],
+    "resume": "Français juste ; l'explication anglaise remplace le record de Jérémie Morizet par l'origine du nom de l'abysse Horizon (navire de Scripps, 1952), ce qui éclaire aussi l'astuce."
+  },
+  {
+    "id": "a562cf93-7a33-4b3a-97d8-438a46a41ef2",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Creusé sous le massif du Saint-Gothard, en Suisse, ce « tunnel de base » fait traverser les Alpes aux trains à basse altitude, ce qui, avec le tunnel du Ceneri ouvert en 2020, ramène le trajet Zurich-Milan à 3 h 17 ; c'est aussi le tunnel le plus profond du monde, sous plus de 2 000 m de roche. Source : https://fr.wikipedia.org/wiki/Tunnel_de_base_du_Saint-Gothard ; https://www.swissinfo.ch/eng/transalpine-ceneri-tunnel-welcomes-first-passenger-service/46221520 ; https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel"
+    },
+    "sources": [
+      "https://www.swissinfo.ch/eng/transalpine-ceneri-tunnel-welcomes-first-passenger-service/46221520",
+      "https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel"
+    ],
+    "resume": "Le trajet Zurich-Milan passe de « 2 h 40 » (l'objectif) à 3 h 17, temps réel depuis l'ouverture du Ceneri en 2020 (Swissinfo, Wikipédia)."
+  },
+  {
+    "id": "fd8861a2-e07a-4908-a430-b859ef59af8a",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Situé principalement dans l'État indien du Rajasthan (et appelé désert du Cholistan côté pakistanais), le Thar est traversé par le canal Indira Gandhi : commencé en 1958 et achevé en 2010, ce canal de 650 km, le plus long d'Inde, y a étendu les zones cultivées.\n\nSource : https://fr.wikipedia.org/wiki/D%C3%A9sert_de_Thar ; https://en.wikipedia.org/wiki/Indira_Gandhi_Canal ; https://auburn.edu/cosam/departments/geosciences/geosciences-faculty/chaney/ibtwater/indira_gandhi.htm"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Indira_Gandhi_Canal",
+      "https://auburn.edu/cosam/departments/geosciences/geosciences-faculty/chaney/ibtwater/indira_gandhi.htm"
+    ],
+    "resume": "Le canal Indira Gandhi n'a pas été « construit dans les années 1970 et 1980 » : commencé en 1958, il a été achevé en 2010."
+  },
+  {
+    "id": "c7cbc57d-2a0c-4084-b574-b54651f40384",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Abuja",
+      "https://fr.wikipedia.org/wiki/Abuja"
+    ],
+    "resume": "Question non concernée : elle ne dit pas « bâtie en 1991 » ; décision du 4 février 1976 et transfert effectif le 12 décembre 1991 confirmés, rien ne change."
+  },
+  {
+    "id": "db78d0ae-74a3-46de-8f30-beb85ba9a2fd",
+    "verdict": "corrigee",
+    "fr": {
+      "question": "Quel pays européen compte plusieurs milliers d'îles et d'îlots, et un littoral de plus de 13 000 km ?",
+      "explanation": "Seules quelque deux cents de ces îles sont habitées. Ce semis d'îles donne à la Grèce le plus long littoral du bassin méditerranéen.\n\nSource : https://en.wikipedia.org/wiki/Greece ; https://www.cia.gov/the-world-factbook/countries/greece/"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Greece",
+      "https://www.cia.gov/the-world-factbook/countries/greece/",
+      "https://mfa.gr/usa/en/about-greece/energy-and-environment/environment.html"
+    ],
+    "resume": "« Environ 15 000 km » devient « plus de 13 000 km » : les mesures vont de 13 676 km (CIA, source citée) à environ 14 000 (ministère grec) et 15 000 ; l'anglais reçoit aussi des notes pour chaque leurre."
+  },
+  {
+    "id": "57d8b377-52a9-4d20-a878-13eaf2b68e2d",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Mises bout à bout, les côtes canadiennes feraient plus de cinq fois le tour de la Terre.",
+      "explanation": "Avec plus de 200 000 km de côtes, principalement grâce aux 36 563 îles de son archipel arctique, il devance largement tous les autres pays du monde sur ce critère.\n\nSource : https://fr.wikipedia.org/wiki/G%C3%A9ographie_du_Canada ; https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-fra.htm"
+    },
+    "sources": [
+      "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-fra.htm",
+      "https://fr.wikipedia.org/wiki/G%C3%A9ographie_du_Canada"
+    ],
+    "resume": "L'astuce dit « plus de cinq fois le tour de la Terre » : 202 080 km (CIA) en font cinq, 243 042 km (Statistique Canada) six ; l'anglais le disait déjà."
+  },
+  {
+    "id": "6671b102-5179-4937-b343-0d4821c11e39",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Atatürk a déplacé la capitale d'Istanbul à Ankara, au cœur de l'Anatolie.",
+      "explanation": "Ankara, au cœur de l'Anatolie, donc en Asie, est la capitale de la Turquie.\n\nSource : https://fr.wikipedia.org/wiki/Ankara ; https://www.britannica.com/place/Ankara"
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Ankara",
+      "https://www.britannica.com/place/Ankara"
+    ],
+    "resume": "L'explication ne range plus Ankara en « (Europe) » : la ville est en Anatolie, donc en Asie ; l'astuce, de 122 caractères, est resserrée sous 100 ; l'anglais reçoit aussi des notes pour chaque leurre."
+  },
+  {
+    "id": "6dbca250-f7f4-4e23-b72c-89560a0144c4",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Federal_Chancellery_(Berlin)",
+      "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/geschichte-und-architektur-des-kanzleramts-975040"
+    ],
+    "resume": "Le signalement se trompe à moitié : la Chancellerie s'installe à Berlin à l'été 1999, provisoirement dans l'ancien Conseil d'État de la RDA ; seul son nouveau bâtiment ouvre en 2001. Rien ne change."
+  },
+  {
+    "id": "940161c9-59cb-4f29-8885-c2559128f854",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "La mer Morte": "Lac salé lui aussi, mais d'à peine plus de 600 km² aujourd'hui : des centaines de fois plus petit que la Caspienne.",
+        "Le lac Baïkal": "Le lac le plus profond du monde et la plus grande réserve d'eau douce liquide, mais d'eau douce et d'environ 31 700 km² seulement.",
+        "La mer d'Aral": "Autre lac salé baptisé « mer », qui couvrait 67 500 km² en 1960 avant de perdre près de 90 % de sa surface."
+      },
+      "explanation": "Bien que salée et souvent qualifiée de « mer », la Caspienne est entièrement entourée de terres et classée géographiquement comme un lac — sa superficie est comparable à celle de l'Allemagne.\n\nSource : https://fr.wikipedia.org/wiki/Mer_Caspienne ; https://en.wikipedia.org/wiki/Dead_Sea"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dead_Sea",
+      "https://www.staradvertiser.com/2018/12/30/travel/the-otherworldly-beauty-of-a-dying-sea/"
+    ],
+    "resume": "La note de la mer Morte passe de « 810 km² » à « à peine plus de 600 km² aujourd'hui » (605 km² en 2016 selon Wikipédia, environ 630 selon le Service géologique d'Israël en 2018)."
+  },
+  {
+    "id": "e9e995ef-6515-4d82-94f1-545e71e7ac4e",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Almaty": "Elle s'est appelée Verny, puis Alma-Ata jusqu'en 1993.",
+        "Bichkek": "Elle s'est appelée Frounzé, de 1926 à 1991.",
+        "Douchanbé": "Elle s'est appelée Stalinabad, de 1929 à 1961."
+      },
+      "explanation": "Tselinograd, « la ville des terres vierges », rappelait la grande campagne agricole lancée par Khrouchtchev dans la steppe ; Noursoultan honorait le président Nazarbaïev, qui venait de démissionner. La ville a repris son nom en 2022.\n\nSource : https://fr.wikipedia.org/wiki/Astana ; https://en.wikipedia.org/wiki/Bishkek ; https://www.britannica.com/place/Bishkek"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bishkek",
+      "https://www.britannica.com/place/Bishkek"
+    ],
+    "resume": "Bichkek s'appelle Frounzé jusqu'en 1991 (5 février 1991 selon Wikipédia anglaise, 1926-1991 selon Britannica), pas 1992 ; Wikipédia française dit encore 1992."
+  },
+  {
+    "id": "700114bb-d8fd-4fa8-9b1f-c95e0d5f91c5",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Tokyo": "Longtemps première du classement de l'ONU, l'agglomération tombe au troisième rang en 2025, avec environ 33 millions d'habitants.",
+        "Dacca": "Deuxième en 2025 selon l'ONU (36,6 millions d'habitants), elle devrait devenir la première agglomération du monde d'ici 2050.",
+        "Shanghai": "Près de 30 millions d'habitants : seulement cinquième du classement de l'ONU en 2025, derrière New Delhi."
+      },
+      "explanation": "Pour son rapport de 2025, l'ONU a adopté une méthode harmonisée entre pays pour délimiter les villes : Jakarta y devance Dacca et Tokyo, en tête des classements précédents et désormais troisième avec 33 millions d'habitants.\n\nSource : https://fr.wikipedia.org/wiki/Jakarta ; https://www.un.org/sustainabledevelopment/blog/2025/11/press-release-wup2025/"
+    },
+    "sources": [
+      "https://www.un.org/sustainabledevelopment/blog/2025/11/press-release-wup2025/",
+      "https://www.nbcnews.com/world/rcna245798",
+      "https://www.destatis.de/EN/Themes/Countries-Regions/International-Statistics/Data-Topic/Population-Labour-Social-Issues/DemographyMigration/UrbanPopulation.html"
+    ],
+    "resume": "Shanghai est cinquième (29,6 millions), derrière New Delhi (30,2), au classement ONU 2025, pas sixième."
+  },
+  {
+    "id": "12c7e012-ebec-4ef3-8dd5-9254358c206d",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Tallinn viendrait de « Taani linn », château danois bâti en 1219 : c'est la capitale de l'Estonie."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tallinn",
+      "https://fr.wikipedia.org/wiki/Tallinn"
+    ],
+    "resume": "L'astuce ne dit plus que les Danois ont fondé Tallinn : ils y ont bâti un château en 1219 sur un site déjà fortifié, d'où « Taani linn » ; l'anglais reçoit des notes pour chaque leurre."
+  },
+  {
+    "id": "9c6e8ca2-ccfa-4f02-aefc-4575de545f68",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vienna",
+      "https://www.sisimuseum-hofburg.at/geschichte"
+    ],
+    "resume": "Le signalement visait une ancienne astuce (« capitales les plus proches d'Europe ») qui n'est plus servie ; le français est juste, et l'explication anglaise, restée à « (Europe) », traduit enfin la française."
+  },
+  {
+    "id": "a9db7d2a-ca46-4737-8585-114cda1ffa2b",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/95_th%C3%A8ses",
+      "https://en.wikipedia.org/wiki/Ninety-five_Theses"
+    ],
+    "resume": "Français juste ; l'astuce anglaise remplace Marignan par le 500e anniversaire de la Réforme (2017)."
+  },
+  {
+    "id": "074c58fa-275d-4aaf-b9f9-cb55fa867536",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bataille_d'Azincourt",
+      "https://en.wikipedia.org/wiki/Battle_of_Agincourt"
+    ],
+    "resume": "Français juste ; l'astuce anglaise remplace Marignan par Waterloo, quatre siècles plus tard."
+  },
+  {
+    "id": "ce0b7c02-6b6d-485b-98c0-9b2f5c30c40b",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_m%C3%AAme_sexe_en_France",
+      "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027414540"
+    ],
+    "resume": "Aucun fait en cause ; les notes expliquent déjà le PACS et Bègles : l'anglais passe en « traduite » sans changement."
+  },
+  {
+    "id": "62d4025b-fec3-47ee-95a7-5ac4f88dde29",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Majorit%C3%A9_sexuelle_en_France",
+      "https://www.publicsenat.fr/actualites/societe/depenalisation-de-lhomosexualite-lautre-combat-de-robert-badinter"
+    ],
+    "resume": "Aucun fait en cause ; référence française, mais les notes situent chaque ministre : l'anglais passe en « traduite » sans changement."
+  },
+  {
+    "id": "2bbc9fca-d348-4aeb-a191-1f08a5017236",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Départ en 1096, Jérusalem prise en 1099 : le 6 du départ, retourné, donne le 9 de l'arrivée."
+    },
+    "sources": [],
+    "resume": "Astuce française reformulée sans tutoiement ; le fait est inchangé, l'anglais aussi."
+  },
+  {
+    "id": "e5ad30b0-49a0-43ee-8945-08c7d6340d94",
+    "verdict": "corrigee",
+    "fr": {
+      "question": "Quel meneur de la révolte des paysans anglais de 1381 a été attaqué par le maire de Londres lors d'une entrevue avec le jeune roi Richard II, à Smithfield ?",
+      "explanation": "En juin 1381, lors d'une rencontre à Smithfield avec Richard II, Wat Tyler est blessé par le maire de Londres William Walworth puis par un écuyer royal ; porté dans un hôpital, il en est tiré et décapité sur l'ordre du maire ; sa mort brise l'élan de la révolte. Source : https://fr.wikipedia.org/wiki/Wat_Tyler ; https://en.wikipedia.org/wiki/Wat_Tyler ; https://www.londonmuseum.org.uk/collections/london-stories/how-peasants-revolt-rocked-medieval-london/"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wat_Tyler",
+      "https://www.londonmuseum.org.uk/collections/london-stories/how-peasants-revolt-rocked-medieval-london/"
+    ],
+    "resume": "Tyler n'est pas « achevé par un écuyer » : blessé par Walworth puis par l'écuyer, il est tiré de l'hôpital et décapité sur l'ordre du maire ; l'énoncé dit « attaqué » au lieu de « tué » lors de l'entrevue."
+  },
+  {
+    "id": "76c7ac2f-a90a-4c26-8e81-aa6731cfde48",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Mai_68",
+      "https://en.wikipedia.org/wiki/May_68"
+    ],
+    "resume": "Rien à corriger ; l'astuce anglaise ne repose plus sur le proverbe français, et la question passe en traduite."
+  },
+  {
+    "id": "5bdc06f9-2286-45c7-9cef-f76ca4fd8ca1",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "Une référence française n'écarte pas la question : pièges et notes se comprennent en anglais, elle passe en traduite sans changement."
+  },
+  {
+    "id": "5de03640-e6c3-4bba-a156-6b9bcb9aa8fd",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "BOSworth, on dirait le BOSS de fin : la bataille qui décide de la guerre des Deux-Roses.",
+      "explanation": "Le 22 août 1485, Henri Tudor bat l'armée de Richard III, tué au combat à Bosworth : c'est la fin de la dynastie Plantagenêt et l'avènement des Tudor. Une dernière révolte yorkiste sera écrasée à Stoke en 1487. Source : https://fr.wikipedia.org/wiki/Bataille_de_Bosworth ; https://en.wikipedia.org/wiki/Battle_of_Stoke_Field"
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bataille_de_Bosworth",
+      "https://en.wikipedia.org/wiki/Battle_of_Stoke_Field"
+    ],
+    "resume": "L'astuce ne dit plus Bosworth « bataille finale » (Stoke, 1487, est la dernière) mais la bataille qui décide de la guerre, en français comme en anglais."
+  },
+  {
+    "id": "c3ff2ffd-102f-447a-a6ce-aeeca502f8f0",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bataille_de_Poitiers_(732)",
+      "https://en.wikipedia.org/wiki/Battle_of_Tours"
+    ],
+    "resume": "Relu : « Battle of Tours » est bien le nom anglais, l'explication donne l'autre nom et l'astuce tient ; la question passe en traduite."
+  },
+  {
+    "id": "88e380ad-bee6-44fb-9200-ef034218e736",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "L'énoncé anglais ne donne plus la réponse et l'astuce est déjà réécrite sur la sécession : la question passe en traduite."
+  },
+  {
+    "id": "23e14ed4-e5a3-4f6e-a372-2c2ba4bdf7ba",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "Une personnalité française n'est pas une raison d'écarter : la question passe en traduite sans changement."
+  },
+  {
+    "id": "45e2016c-a426-4ea7-833e-e07a6f5c8ba9",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Max Newman": "Max Newman, mentor d'Alan Turing à Cambridge, dirigeait à Bletchley Park une section de décryptage, sans avoir jamais été condamné.",
+        "G. H. Hardy": "G. H. Hardy, spécialiste de la théorie des nombres, mort en 1947, n'a pas œuvré à l'informatique et n'a jamais été jugé.",
+        "Tommy Flowers": "Tommy Flowers, ingénieur des Postes britanniques et non mathématicien, a construit Colossus, la machine de décryptage de Bletchley Park."
+      },
+      "explanation": "Sommé de choisir entre la prison et une castration chimique, Alan Turing subit la seconde, puis meurt en juin 1954, à 41 ans. La grâce, signée le 24 décembre 2013, a été suivie en 2017 de la « loi Alan Turing », qui a gracié à titre posthume des milliers d'hommes condamnés pour des relations homosexuelles consenties.\n\nSource : https://fr.wikipedia.org/wiki/Alan_Turing ; https://www.gov.uk/government/news/royal-pardon-for-ww2-code-breaker-dr-alan-turing ; https://en.wikipedia.org/wiki/G._H._Hardy ; https://en.wikipedia.org/wiki/Colossus_computer"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/G._H._Hardy",
+      "https://en.wikipedia.org/wiki/Colossus_computer"
+    ],
+    "resume": "Hardy meurt le 1er décembre 1947, après Colossus (1943-1944) : sa note ne le dit plus mort « avant les premiers ordinateurs », mais étranger à l'informatique."
+  },
+  {
+    "id": "b9cf17e4-88f0-441f-a2dd-850b56ca6687",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "L'astuce anglaise ne repose plus sur le « Meuporg » mais sur World of Warcraft, exemple que cite l'OQLF ; la question passe en traduite."
+  },
+  {
+    "id": "c20a76c5-bc21-4d47-a8bd-1c24923b10c0",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son auteur espérait 14 000 ajouts à la liste de souhaits de Steam : à sa sortie, Manor Lords était le jeu le plus attendu de la plateforme, avec plus de trois millions d'ajouts. Source : https://fr.wikipedia.org/wiki/Manor_Lords ; https://en.wikipedia.org/wiki/Manor_Lords ; https://www.gamedeveloper.com/business/manor-lords-tops-1-million-sales-after-garnering-3-2-million-wishlists"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Manor_Lords",
+      "https://www.gamedeveloper.com/business/manor-lords-tops-1-million-sales-after-garnering-3-2-million-wishlists"
+    ],
+    "resume": "Les « plus de trois millions » étaient des ajouts à la liste de souhaits (3,2 millions selon Hooded Horse), pas des joueurs : l'explication le dit."
+  },
+  {
+    "id": "d6584596-3545-4f72-910d-c4bff2b332d4",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Space_Invaders",
+      "https://spectrum.ieee.org/space-invaders"
+    ],
+    "resume": "L'astuce anglaise traduisait le titre ; remplacée par l'accélération des envahisseurs, due au matériel selon Nishikado."
+  },
+  {
+    "id": "13d1de8b-4bae-41e5-8cfe-5bbb6cbdf15b",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Portal_(video_game)",
+      "https://fr.wikipedia.org/wiki/Portal_(jeu_vid%C3%A9o)"
+    ],
+    "resume": "L'astuce anglaise traduisait le titre ; remplacée par le gâteau promis par GLaDOS, devenu un mème."
+  },
+  {
+    "id": "df4c84f4-9ed1-4b1d-a7f2-dc3fc597bfd1",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Austin_Wintory",
+      "https://www.gamedeveloper.com/audio/the-first-video-game-score-ever-nominated-for-a-grammy"
+    ],
+    "resume": "L'astuce anglaise traduisait le titre ; remplacée par la nomination aux Grammy de la musique d'Austin Wintory (2013)."
+  },
+  {
+    "id": "f6a811a7-a4b1-4646-b8d4-2b9728078935",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "GO, c'est « vas-y ! » en anglais : Pokémon GO est le jeu qui fait sortir marcher."
+    },
+    "sources": [
+      "https://www.gamesradar.com/why-your-local-church-and-water-towers-are-pokemon-go-gyms-and-pokestops",
+      "https://www.nintendolife.com/news/2016/08/guide_how_to_locate_any_pokestop_or_gym_in_pokemon_go"
+    ],
+    "resume": "L'astuce anglaise traduisait « GO » : remplacée par les portails d'Ingress, d'où viennent PokéStops et arènes ; l'astuce française perd son tutoiement (« te fait sortir »)."
+  },
+  {
+    "id": "f8169700-f5ee-487c-a40c-6336b6942ddd",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/RimWorld",
+      "https://rimworldwiki.com/wiki/AI_Storytellers"
+    ],
+    "resume": "L'astuce anglaise traduisait le titre ; remplacée par les noms des trois conteurs d'IA."
+  },
+  {
+    "id": "839556a8-40dc-4414-b6f3-bf2ead414179",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim",
+      "https://fr.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim"
+    ],
+    "resume": "L'énoncé anglais ne nomme plus Skyrim : il désigne la province nordique de Tamriel, patrie des Nordiques ; l'astuce passe au cri « Fus Ro Dah »."
+  },
+  {
+    "id": "98e30080-7c68-4245-bcf2-7d934a033b02",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Duke Nukem 3D": "Jeu de tir de 3D Realms sorti en 1996, un peu plus de deux ans après Doom.",
+        "Hexen": "Jeu de tir développé par Raven Software et sorti en 1995 ; id Software n'en fut que l'éditeur.",
+        "Rise of the Triad": "Jeu de tir d'Apogee sorti en 1994, d'abord pensé comme une suite de Wolfenstein 3D."
+      },
+      "explanation": "Développé par id Software, il s'inspire des « Castle Wolfenstein » de Muse Software (1981 et 1984) ; le studio enchaînera avec « Doom » en 1993.\n\nSource : https://fr.wikipedia.org/wiki/Wolfenstein_3D ; https://en.wikipedia.org/wiki/Duke_Nukem_3D ; https://en.wikipedia.org/wiki/Doom_(1993_video_game)"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duke_Nukem_3D",
+      "https://en.wikipedia.org/wiki/Doom_(1993_video_game)"
+    ],
+    "resume": "Doom sort le 10 décembre 1993, Duke Nukem 3D en janvier (partagiciel) puis avril 1996 : la note dit « un peu plus de deux ans après Doom »."
+  },
+  {
+    "id": "df70af56-2559-4e32-82ca-a2590bb3927a",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hollow_Knight"
+    ],
+    "resume": "Rien à corriger ; l'astuce anglaise s'accroche à Hallownest, le royaume du jeu, et la question passe en traduite."
+  },
+  {
+    "id": "256700b6-3576-4669-b7aa-9fa51cb179b0",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "M-TWO, on dirait « me too » : selon VGC, son remake voulait rester fidèle à l'original.",
+      "explanation": "D'après Video Games Chronicle, M-Two, studio d'Osaka dirigé par l'ancien producteur de Capcom Tatsuya Minami, ex-PDG de PlatinumGames, menait le remake depuis 2018, mais sa version trop fidèle à l'original n'a pas convaincu Capcom, qui l'a repris en interne début 2021 avec de nombreux membres de l'équipe du remake de Resident Evil 2. Source : https://fr.wikipedia.org/wiki/Resident_Evil_4_(jeu_vidéo,_2023) ; https://gematsu.com/2021/01/rumor-resident-evil-4-remake-overhauled-as-capcom-development-division-1-takes-over"
+    },
+    "sources": [
+      "https://gematsu.com/2021/01/rumor-resident-evil-4-remake-overhauled-as-capcom-development-division-1-takes-over",
+      "https://shacknews.com/article/122350/resident-evil-4-remake-developer-change-could-lead-to-major-shift-in-direction"
+    ],
+    "resume": "VGC rapporte une version voulue fidèle à l'original, pas un remake qui « ne faisait que répéter » : l'astuce française s'en tient à ce qui est rapporté."
+  },
+  {
+    "id": "7094845b-00bd-4425-ae55-e7dbe9e58b70",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Alexandrine",
+      "https://fr.wikipedia.org/wiki/Alexandrin"
+    ],
+    "resume": "« Alexandrine » désigne aussi en anglais le vers de douze syllabes, et l'énoncé parle du vers français : la question passe en traduite sans changement."
+  },
+  {
+    "id": "ddbd41b3-3799-48de-9426-f2c7b79bc104",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "2 avril 2025, le Direct ; 3 mars 2017, la Switch 1. La Switch 2, elle, sort le 5 juin 2025.",
+      "explanation": "En quatre jours, elle s'est vendue à plus de 3,5 millions d'exemplaires, un record pour une console Nintendo. Source : https://fr.wikipedia.org/wiki/Nintendo_Switch_2 ; https://en.wikipedia.org/wiki/Nintendo_Switch_2"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nintendo_Switch_2",
+      "https://www.engadget.com/gaming/nintendo/the-nintendo-switch-2-arrives-on-june-5-132838214.html"
+    ],
+    "resume": "La Switch 2 est annoncée le 16 janvier 2025 ; le 2 avril est le Nintendo Direct : l'astuce française le dit, comme l'anglaise."
+  },
+  {
+    "id": "ab852e29-105e-451f-8ff7-09789a9624ab",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "Rien à corriger ; l'astuce anglaise présente « marivaudage » comme un mot français, et la question passe en traduite."
+  },
+  {
+    "id": "e6fa09b1-a425-423e-ab42-148b396c94ec",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "Rien à corriger ; la formule proverbiale est glosée dans l'explication et l'astuce anglaise nomme le rejet : la question passe en traduite."
+  },
+  {
+    "id": "ff559735-dccc-4089-94dc-000c18afb83e",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Le_Grand_Meaulnes"
+    ],
+    "resume": "Rien à corriger ; l'explication anglaise donne les titres anglais du roman, et la question passe en traduite."
+  },
+  {
+    "id": "a79c08fc-9d93-47c6-ae26-7f18492b9e72",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "Une œuvre française n'est pas une raison d'écarter : la question passe en traduite sans changement."
+  },
+  {
+    "id": "b27a5f80-49a9-4174-ab6f-90a28399c6da",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "Un Nobel français se pose très bien en anglais : la question passe en traduite sans changement."
+  },
+  {
+    "id": "26ff5532-cf33-4e2c-8f98-3a4bb2278a03",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Arthur_Rimbaud",
+      "https://fr.wikipedia.org/wiki/Arthur_Rimbaud"
+    ],
+    "resume": "L'astuce anglaise ne joue plus sur « rimer » : elle rappelle Une saison en enfer puis le négoce à Harar."
+  },
+  {
+    "id": "7654b6b3-ba3f-4b9c-8dc7-15fb4483fe0c",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "L'astuce anglaise, déjà réécrite sur le choix du mot « Liberté », tient : la question passe en traduite."
+  },
+  {
+    "id": "0be15371-1f3d-4d56-a93c-2d2c00284e66",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [],
+    "resume": "Le jeu sur « char » (blindé) ne passe pas en anglais et rien d'autre ne s'y prête : astuce anglaise retirée, question en traduite."
+  },
+  {
+    "id": "2d03ab98-c54c-416f-ba1c-323713ef0cd0",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Prix_Femina"
+    ],
+    "resume": "Rien de faux ; une référence française se pose très bien en anglais : traduction gardée telle quelle et rendue jouable."
+  },
+  {
+    "id": "9cc3203d-7421-4ec0-bf37-0f3707e966d9",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Le_Testament_fran%C3%A7ais",
+      "https://en.wikipedia.org/wiki/Geoffrey_Strachan"
+    ],
+    "resume": "Français juste ; l'astuce anglaise ne repose plus sur le titre français mais sur le titre américain, et l'explication signale le titre britannique."
+  },
+  {
+    "id": "7004428f-1d1a-4e84-95a8-577e15c50b54",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/L'%C3%89cume_des_jours",
+      "https://en.wikipedia.org/wiki/Froth_on_the_Daydream"
+    ],
+    "resume": "Français juste ; l'explication anglaise donne les autres titres anglais (Mood Indigo, Foam of the Daze) et le film de Gondry, pour lever le flottement du titre."
+  },
+  {
+    "id": "58715b3a-c0b4-46df-8ca8-008732a9b107",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/La_Disparition_(roman)",
+      "https://en.wikipedia.org/wiki/A_Void"
+    ],
+    "resume": "Français juste ; la contrainte vaut aussi en anglais puisque la traduction de Gilbert Adair, A Void, se passe elle aussi du « e » : l'explication anglaise le dit."
+  },
+  {
+    "id": "e0b291ef-b3f9-4f7c-bf72-9b4a4cf76162",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/La_Princesse_de_Cl%C3%A8ves"
+    ],
+    "resume": "Rien de faux, et une œuvre française se pose très bien en anglais : traduction gardée telle quelle."
+  },
+  {
+    "id": "dc82888a-7331-4fc1-83d5-fc078c946f59",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Le_Ravissement_de_Lol_V._Stein"
+    ],
+    "resume": "Français juste ; « ravish » a bien en anglais le sens d'enlever, l'astuce tient, retouchée pour le dire."
+  },
+  {
+    "id": "776fa473-d7fd-4423-a330-304c682eb73b",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/La_Modification",
+      "https://en.wikipedia.org/wiki/La_Modification"
+    ],
+    "resume": "Français juste ; l'énoncé anglais teste la deuxième personne sans dépendre du « vous », l'explication donne l'autre titre anglais (Second Thoughts)."
+  },
+  {
+    "id": "352127d0-90a2-4bb6-a203-c8ff3a279b61",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Vendredi_ou_les_Limbes_du_Pacifique",
+      "https://en.wikipedia.org/wiki/Friday,_or,_The_Other_Island"
+    ],
+    "resume": "Français juste ; la traduction tient en anglais (le titre plus long ne trahit pas plus que « Vendredi » en français), rendue jouable."
+  },
+  {
+    "id": "6ec47d17-6148-4536-9a2c-88dd99ce325f",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/La_Servante_%C3%A9carlate"
+    ],
+    "resume": "Français juste ; l'astuce anglaise proposée tient, sans majuscules d'insistance."
+  },
+  {
+    "id": "b59ce16e-9ab3-4e10-89d4-b2a9d04294f7",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Louis_Aragon"
+    ],
+    "resume": "Rien de faux, et la question sur Aragon se pose très bien en anglais : traduction gardée telle quelle."
+  },
+  {
+    "id": "831ef385-7a5e-403b-aa31-46e13a46c510",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Amin_Maalouf"
+    ],
+    "resume": "Rien de faux, et le Goncourt se pose très bien en anglais : traduction gardée telle quelle."
+  },
+  {
+    "id": "d5225e1e-36e6-41f4-b7f9-d67043cc785e",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/John-Antoine_Nau"
+    ],
+    "resume": "Rien de faux ; le premier Goncourt se pose très bien en anglais, l'astuce NAU/NAUtical tient : traduction gardée."
+  },
+  {
+    "id": "bb60496a-9006-47a2-9b97-3577a1b8697b",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Julien_Gracq"
+    ],
+    "resume": "Rien de faux ; l'astuce « crack » marche en anglais : traduction gardée telle quelle."
+  },
+  {
+    "id": "1e7daa36-fde0-4316-bfcf-8cacab447b32",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Acad%C3%A9mie_Goncourt",
+      "https://fr.wikipedia.org/wiki/Acad%C3%A9mie_Mallarm%C3%A9"
+    ],
+    "resume": "Français juste ; une note anglaise est ajoutée pour chaque mauvais choix, qui n'en avaient pas."
+  },
+  {
+    "id": "096e4df3-b467-4993-97be-b1358d9bc55b",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Nathalie_Sarraute"
+    ],
+    "resume": "Rien de faux, et Sarraute se pose très bien en anglais : traduction gardée telle quelle."
+  },
+  {
+    "id": "a76d17ec-7497-4e52-b6d9-9bf390d7921e",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/J'irai_cracher_sur_vos_tombes"
+    ],
+    "resume": "Français juste ; les trois pièges sont de vrais pseudonymes, aussi plausibles en anglais qu'en français : traduction gardée."
+  },
+  {
+    "id": "f5b7b6f3-f260-427a-8023-6152a8c12072",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Graphe_d'une_fonction",
+      "https://en.wikipedia.org/wiki/Graph_of_a_function"
+    ],
+    "resume": "Français juste ; l'anglais attend « graph », pas « curve » : énoncé et pièges anglais réécrits (graphe contre domaine, image, histogramme) pour tester le même savoir."
+  },
+  {
+    "id": "c992ccfb-915d-4d84-a1f3-6b268b7e30ad",
+    "verdict": "corrigee",
+    "fr": {
+      "question": "En quelle année Joseph Liouville a-t-il démontré l'existence de nombres transcendants, en construisant explicitement les premiers exemples connus ?",
+      "explanation": "Avant Liouville, l'existence même de nombres transcendants (non solutions d'une équation polynomiale à coefficients rationnels) n'avait jamais été prouvée. Son exemple le plus célèbre, la constante de Liouville (0,110001000…), est détaillé dans un mémoire de 1851. Source : https://fr.wikipedia.org/wiki/Nombre_de_Liouville ; https://mathshistory.st-andrews.ac.uk/Biographies/Liouville/"
+    },
+    "sources": [
+      "https://mathshistory.st-andrews.ac.uk/Biographies/Liouville/",
+      "https://en.wikipedia.org/wiki/Transcendental_number",
+      "https://fr.wikipedia.org/wiki/Nombre_de_Liouville"
+    ],
+    "resume": "1844 reste juste pour la preuve d'existence (exemples par fractions continues), mais la constante de Liouville n'est détaillée qu'en 1851 (MacTutor, Wikipédia EN) : l'énoncé ne la date plus de 1844, l'explication donne 1851."
+  },
+  {
+    "id": "7b3e65ea-650a-40be-b0e1-b6318bc0cf77",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "100 portes, 98 ouvertes : on changerait sans hésiter ; à 3 portes, changer gagne aussi 2 fois sur 3."
+    },
+    "sources": [],
+    "resume": "L'astuce française tutoyait et faisait deux phrases : elle passe au « on », en une phrase, et l'anglaise suit."
+  },
+  {
+    "id": "6bc9cede-7d92-4a52-bdd5-6655a923eb51",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Des_chiffres_et_des_lettres",
+      "https://en.wikipedia.org/wiki/Countdown_(game_show)",
+      "https://fr.wikipedia.org/wiki/Questions_pour_un_champion",
+      "https://fr.wikipedia.org/wiki/Money_Drop"
+    ],
+    "resume": "Français juste ; l'anglais rattache l'émission à Countdown, sa version britannique, et les notes des pièges à leurs modèles britanniques (Going for Gold, The Million Pound Drop)."
+  },
+  {
+    "id": "dc338865-0183-4bc7-a8b6-7438816ba06f",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Helly, comme « hélas, il en faut un de plus » : en dimension n, on vérifie n+1, jamais n."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Helly%27s_theorem"
+    ],
+    "resume": "Fait juste ; l'astuce française dépassait cent caractères (104) et se raccourcit, l'anglaise ne joue plus sur « hélas » mais sur le n+1 à vérifier."
+  },
+  {
+    "id": "1d981e38-5516-43bf-b764-d0a941c584b3",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "Où qu'on VIVE dans le triangle, VIVIani garantit la même somme des distances aux côtés."
+    },
+    "sources": [],
+    "resume": "L'astuce française tutoyait encore (« Où que tu VIVES ») : elle passe au « on » ; l'astuce anglaise déjà réécrite est gardée."
+  },
+  {
+    "id": "c40bab00-778b-415e-9795-97292ccabd7f",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_central_limite",
+      "https://gtfp.cs.rhul.ac.uk/pulskamp/Laplace/approximations%20of%20formulas%201809.pdf",
+      "https://arxiv.org/pdf/2111.12267"
+    ],
+    "resume": "Le français servi ne dit déjà plus « démontré par Laplace en 1809 » (de Moivre 1733, Laplace 1810 — mémoire lu en avril 1810, volume daté de 1809) : il reste tel quel, et l'anglais, resté sur l'ancienne version, est retraduit sur lui."
+  },
+  {
+    "id": "0ffcd138-1710-4f93-9f9a-395828dac401",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Picard%E2%80%93Lindel%C3%B6f_theorem",
+      "https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cauchy-Lipschitz"
+    ],
+    "resume": "Français juste ; en anglais la réponse devient « Picard–Lindelöf », le nom usuel, Cauchy-Lipschitz passe dans l'explication, et l'astuce suit."
+  },
+  {
+    "id": "2040157d-684c-46a9-b971-740a6ab62fce",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem"
+    ],
+    "resume": "Français juste ; l'astuce anglaise ne joue plus sur « fermer » mais distingue le petit théorème du dernier, prouvé 358 ans plus tard."
+  },
+  {
+    "id": "89a497a3-ee63-4e7c-8c51-91be88d35f78",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Blaise Pascal": "Inventeur de la pascaline, première machine à calculer commercialisée ; mort en 1662, avant les travaux de Leibniz sur le calcul.",
+        "René Descartes": "À l'origine de la géométrie analytique, celle du repère et des coordonnées ; mort en 1650.",
+        "Carl Friedrich Gauss": "Né en 1777, cinquante ans après la mort de Newton : trop tard pour être son rival."
+      },
+      "explanation": "Newton pose les bases du calcul différentiel et intégral dès les années 1660 mais ne publie pas ; Leibniz y parvient de son côté vers 1675 et publie le premier, en 1684. S'ensuit une violente querelle de priorité entre l'Angleterre et le continent européen.\n\nSource : https://fr.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz ; https://en.wikipedia.org/wiki/Pascal%27s_calculator"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pascal%27s_calculator",
+      "https://fr.wikipedia.org/wiki/Wilhelm_Schickard"
+    ],
+    "resume": "La note de Pascal disait la pascaline « première machine à calculer » alors que l'horloge de Schickard (1623) la précède : elle devient « première machine à calculer commercialisée », en français et en anglais ; le doublon inverse c902090c, signalé dans la note de vérification, reste à voir par Pierre."
+  },
+  {
+    "id": "19c059cc-63ba-4fa7-b405-d0bf523fa041",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Midas",
+      "https://en.wikipedia.org/wiki/Midas"
+    ],
+    "resume": "Français juste ; l'explication anglaise remplace l'étymologie de « pactole » par « the Midas touch », et chaque piège reçoit sa note anglaise."
+  },
+  {
+    "id": "71670ae2-50ee-4533-b73c-55a16b2f0fae",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Pente_savonneuse",
+      "https://en.wikipedia.org/wiki/Slippery_slope"
+    ],
+    "resume": "Français juste ; l'explication anglaise remplace les expressions françaises par leurs équivalents anglais (thin end of the wedge, camel's nose)."
+  },
+  {
+    "id": "d745d06f-87e6-4c29-91a3-19496fad370d",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/%C3%89pouvantail_(rh%C3%A9torique)",
+      "https://en.wikipedia.org/wiki/Straw_man"
+    ],
+    "resume": "Français juste ; l'explication anglaise ne glose plus « épouvantail », et les pièges reçoivent des notes anglaises qui, comme le demande la note de vérification, ne les définissent pas."
+  },
+  {
+    "id": "24ba9e58-97ad-4284-9f0f-15fceb1dd6b7",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Moi_absolu_de_Fichte",
+      "https://plato.stanford.edu/entries/johann-fichte/"
+    ],
+    "resume": "Français juste ; l'astuce anglaise ne joue plus sur « se fiche » mais sur le « Moi se pose lui-même », acte libre sans appui, et chaque piège reçoit sa note anglaise."
+  },
+  {
+    "id": "62b1e83b-61a3-4c0d-830e-8a48b9bd6cbc",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Penth%C3%A9sil%C3%A9e",
+      "https://en.wikipedia.org/wiki/Penthesilea"
+    ],
+    "resume": "Le signalement (débit de l'Amazone) ne concerne pas cette question : Penthésilée est juste, rien ne change."
+  },
+  {
+    "id": "88d24a71-eca1-4110-b9db-f96a8342308d",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://plato.stanford.edu/entries/qualities-prim-sec/",
+      "https://fr.wikipedia.org/wiki/R%C3%A9alisme_(philosophie)"
+    ],
+    "resume": "Français juste (qualités premières et secondes) ; en anglais, le piège « primary and innate » garde sa place mais sa note ne parle plus du mot français."
+  },
+  {
+    "id": "9222911b-cc77-44a1-a6c7-ac0a1ba72052",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Le_R%C3%AAve_de_D%27Alembert",
+      "https://en.wikipedia.org/wiki/D%27Alembert%27s_Dream"
+    ],
+    "resume": "Français juste ; l'astuce anglaise ne joue plus sur le mot « bord » mais sur le médecin au chevet."
+  },
+  {
+    "id": "94977145-030f-4060-893b-74cf310f2cd5",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "William James": "Il popularise le pragmatisme à partir de 1898, en attribuant lui-même l'origine du terme à Peirce.",
+        "John Dewey": "Pragmatiste de la génération suivante, qui fut l'élève de Peirce en logique à l'université Johns Hopkins.",
+        "Josiah Royce": "Philosophe américain idéaliste, qu'on range d'ordinaire dans l'idéalisme absolu."
+      },
+      "explanation": "Peirce énonce sa maxime en 1878 dans « How to Make Our Ideas Clear » ; William James, qui popularise le pragmatisme en 1898, lui en attribue l'origine. En 1905, Peirce rebaptise sa doctrine « pragmaticisme », pour se démarquer de James et des autres pragmatistes.\n\nSource : https://fr.wikipedia.org/wiki/Charles_Sanders_Peirce ; https://plato.stanford.edu/entries/royce/"
+    },
+    "sources": [
+      "https://plato.stanford.edu/entries/royce/",
+      "https://en.wikipedia.org/wiki/Josiah_Royce"
+    ],
+    "resume": "La note sur Royce ne lui fait plus nommer sa doctrine « idéalisme objectif » : on le range dans l'idéalisme absolu (SEP, Wikipédia)."
+  },
+  {
+    "id": "736a8a15-e6f6-41c7-a7f3-16b5f10c011c",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Jacques_Derrida",
+      "https://en.wikipedia.org/wiki/Diff%C3%A9rance"
+    ],
+    "resume": "Français juste ; « différance » est le terme employé tel quel en anglais : l'explication dit le double sens de différer (to differ, to defer), et l'astuce Adjourn tient en anglais."
+  },
+  {
+    "id": "45c589c9-fad3-4075-a0d2-208fbcbfd1b9",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Aufhebung",
+      "https://en.wikipedia.org/wiki/Aufheben"
+    ],
+    "resume": "Français juste ; l'énoncé et l'explication anglais parlent de « sublation », la traduction anglaise usuelle, au lieu des mots français."
+  },
+  {
+    "id": "ba488624-ee40-48f6-a4c6-93a4d87e4495",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Edwin Hubble": "Astronome connu pour la loi de l'expansion de l'univers (1929), pas pour la masse manquante de la Chevelure de Bérénice.",
+        "Vera Rubin": "A apporté dans les années 1970 des preuves supplémentaires par les courbes de rotation des galaxies, après Zwicky.",
+        "Jan Oort": "Astronome néerlandais qui soupçonna lui aussi une masse manquante, en 1932, mais près du Soleil, pas dans un amas de galaxies."
+      },
+      "explanation": "Le Suisse constate que la masse dynamique de l'amas, déduite de la vitesse de ses galaxies, paraît 400 fois plus grande que sa masse lumineuse, et postule une matière invisible ; la communauté astronomique l'ignorera des décennies.\n\nSource : https://fr.wikipedia.org/wiki/Matière_noire ; https://en.wikipedia.org/wiki/Dark_matter"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dark_matter",
+      "https://ned.ipac.caltech.edu/level5/Sept16/Bertone/Bertone3.html"
+    ],
+    "resume": "Les notes de Hubble et d'Oort ne disent plus que Zwicky a forgé le terme (Poincaré 1906, Kapteyn 1922) : elles les écartent sur l'amas de Coma."
+  },
+  {
+    "id": "0048ae2b-1339-485f-8eca-cf805541540b",
+    "verdict": "corrigee",
+    "fr": {
+      "mnemonic": "New Horizons, « nouveaux horizons » : la dernière des neuf planètes classiques jamais vue de près.",
+      "explanation": "Après neuf ans et demi de voyage, New Horizons frôle Pluton à environ 12 500 km d'altitude, offrant les premières images rapprochées de cette planète naine. (Source : https://fr.wikipedia.org/wiki/New_Horizons ; https://en.wikipedia.org/wiki/Eris_(dwarf_planet))"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/New_Horizons",
+      "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)"
+    ],
+    "resume": "L'astuce ne fait plus de Pluton « le seul monde » jamais vu de près (Éris ne l'a jamais été) : la dernière des neuf planètes classiques."
+  },
+  {
+    "id": "7d4cf129-4946-4e69-b481-502640a6d077",
+    "verdict": "corrigee",
+    "fr": {
+      "choices": [
+        "Terre-Neuve (auj. Canada) et les Cornouailles (Angleterre)",
+        "New York (États-Unis) et Londres (Angleterre)",
+        "Paris (France) et New York (États-Unis)",
+        "Lisbonne (Portugal) et Rio de Janeiro (Brésil)"
+      ],
+      "answer": "Terre-Neuve (auj. Canada) et les Cornouailles (Angleterre)",
+      "explanation": "Marconi dit avoir capté à Signal Hill, à Saint-Jean de Terre-Neuve (aujourd'hui au Canada), la lettre S en morse émise depuis Poldhu, dans les Cornouailles. Lui et son assistant l'ont entendue dans un écouteur téléphonique, et cette réception reste débattue. Il partagera en 1909 le prix Nobel de physique avec Ferdinand Braun.\n\nSource : https://fr.wikipedia.org/wiki/Guglielmo_Marconi ; https://www.thecanadianencyclopedia.ca/en/article/newfoundland-and-labrador-and-confederation"
+    },
+    "sources": [
+      "https://www.thecanadianencyclopedia.ca/en/article/newfoundland-and-labrador-and-confederation",
+      "https://fr.wikipedia.org/wiki/Terre-Neuve-et-Labrador"
+    ],
+    "resume": "En 1901, Terre-Neuve était une colonie britannique (canadienne en 1949) : la bonne réponse dit « auj. Canada », en français comme en anglais."
+  },
+  {
+    "id": "93a0d17b-4242-4260-af90-760837a634b0",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Léon Foucault": "Il a mesuré la vitesse de la lumière avec un miroir tournant, autre méthode que la roue dentée (valeur publiée en 1862).",
+        "André-Marie Ampère": "Père de l'électrodynamique, mort en 1836, treize ans avant l'expérience de la roue dentée.",
+        "Augustin Fresnel": "Physicien de l'optique ondulatoire, mort en 1827, bien avant toute mesure terrestre de la vitesse de la lumière."
+      },
+      "explanation": "Son dispositif faisait passer un rayon lumineux entre les dents d'une roue en rotation rapide sur un trajet de plusieurs kilomètres, permettant de calculer la vitesse à partir de la vitesse de rotation nécessaire pour bloquer le retour du rayon.\n\nSource : https://fr.wikipedia.org/wiki/Hippolyte_Fizeau ; https://en.wikipedia.org/wiki/Foucault%27s_measurements_of_the_speed_of_light"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Foucault%27s_measurements_of_the_speed_of_light",
+      "https://en.wikipedia.org/wiki/L%C3%A9on_Foucault"
+    ],
+    "resume": "La note de Foucault ne dit plus qu'il a perfectionné la roue dentée : son miroir tournant (idée de Wheatstone, proposée par Arago) est une autre méthode."
+  },
+  {
+    "id": "626562be-4117-4de9-a7d3-aa43c03ed48d",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Retenu en URSS en 1934 après treize ans au laboratoire Cavendish, auprès de Rutherford, Kapitsa y découvre en 1937 qu'à très basse température l'hélium liquide s'écoule sans résistance. Le Nobel ne lui vient que quarante et un ans plus tard. Source : https://fr.wikipedia.org/wiki/Piotr_Kapitsa ; https://www.nobelprize.org/prizes/physics/1978/kapitsa/biographical/"
+    },
+    "sources": [
+      "https://www.nobelprize.org/prizes/physics/1978/kapitsa/biographical/",
+      "https://mediatheque.lindau-nobel.org/laureates/kapitsa/research-profile"
+    ],
+    "resume": "Kapitsa est arrivé au Cavendish en 1921 (Fondation Nobel, Lindau) : treize ans et non onze — la Wikipédia française, qui dit 1923, est la source de l'erreur."
+  },
+  {
+    "id": "0baa2062-f00f-4b56-a659-c575d71e6cb6",
+    "verdict": "corrigee",
+    "fr": {
+      "choices": [
+        "La masse est la même partout ; le poids, une force, varie",
+        "Ce sont deux termes strictement synonymes en physique",
+        "La masse varie selon le lieu, le poids reste constant",
+        "Le poids se mesure en kilogrammes, la masse en newtons"
+      ],
+      "answer": "La masse est la même partout ; le poids, une force, varie",
+      "choiceNotes": {
+        "Ce sont deux termes strictement synonymes en physique": "En physique, ce sont deux grandeurs distinctes : l'une est une masse invariante, l'autre une force dépendant du lieu.",
+        "La masse varie selon le lieu, le poids reste constant": "C'est l'inverse : la masse reste identique partout, tandis que le poids varie avec l'intensité de la pesanteur locale.",
+        "Le poids se mesure en kilogrammes, la masse en newtons": "C'est l'inverse : la masse se mesure en kilogrammes, le poids, une force, se mesure en newtons."
+      },
+      "mnemonic": "Sur la Lune, la masse ne change pas, mais on y pèse environ six fois moins."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Poids",
+      "https://en.wikipedia.org/wiki/Mass_versus_weight"
+    ],
+    "resume": "Trois propositions françaises dépassaient 60 caractères (raccourcies sur le modèle de l'anglais), et l'astuce tutoyait ; le fond ne change pas."
+  },
+  {
+    "id": "a4bf0be3-c95a-4046-8d8e-a0747def2ee2",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Karl Lashley": "Psychologue américain, directeur de thèse de Hebb à Harvard, connu pour ses travaux sur l'engramme.",
+        "Roger Sperry": "Neuropsychologue américain, prix Nobel 1981 pour ses travaux sur les deux hémisphères cérébraux.",
+        "Wilder Penfield": "Neurochirurgien canadien né aux États-Unis, avec qui Hebb a travaillé en 1937 à l'Institut neurologique de Montréal."
+      },
+      "explanation": "Donald Hebb y décrit la « synapse de Hebb », résumée plus tard par la formule « cells that fire together, wire together ». Plus de vingt ans après, la découverte de la potentialisation à long terme en a fourni un équivalent biologique, au cœur des théories de la mémoire. Source : https://fr.wikipedia.org/wiki/Donald_Hebb ; https://www.mcgill.ca/neuro/about/donald-hebb-phd"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Donald_O._Hebb",
+      "https://www.mcgill.ca/neuro/about/donald-hebb-phd"
+    ],
+    "resume": "Hebb a rejoint Penfield à Montréal en 1937, après sa thèse de 1936 (Wikipédia, McGill) : la note le dit."
+  },
+  {
+    "id": "d6fc8ef9-89bd-4841-b616-dc88e8fcbada",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Milgram_experiment",
+      "https://www.simplypsychology.org/milgram.html"
+    ],
+    "resume": "Le français dit déjà 65 % (26 sur 40) ; seule l'anglaise disait 62,5 %, elle suit désormais le français."
+  },
+  {
+    "id": "f23bf156-b9e0-4f85-a7dd-dac99a129a5e",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Jerome_Bruner",
+      "https://en.wikipedia.org/wiki/Instructional_scaffolding"
+    ],
+    "resume": "L'énoncé dit que Bruner fut une figure de la révolution cognitive et qu'il a théorisé l'étayage, sans dater celui-ci des années 1950 : rien ne change."
+  },
+  {
+    "id": "7cfeab1c-a6ee-4c90-ac77-980c239a8a7b",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/L%27Homme_pluriel",
+      "https://librarysearch.aut.ac.nz/vufind/Record/1226668"
+    ],
+    "resume": "Une référence française n'écarte pas : la question passe en anglais, avec le titre original daté de 1998 et sa traduction anglaise nommée."
+  },
+  {
+    "id": "06915977-8fca-417d-a4f5-9afe60bc584c",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Dix-huit_Le%C3%A7ons_sur_la_soci%C3%A9t%C3%A9_industrielle",
+      "https://en.wikipedia.org/wiki/Raymond_Aron"
+    ],
+    "resume": "Les titres anglais existent tous (Eighteen Lectures, 1967) : la question passe en anglais telle qu'elle était traduite."
+  },
+  {
+    "id": "be5d1218-2d2b-43f3-834b-44b8f0d2c4ec",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Dominique_Cardon_(sociologue)"
+    ],
+    "resume": "Une référence française n'écarte pas : la question passe en anglais, le titre de l'essai glosé."
+  },
+  {
+    "id": "505d3b6e-49f7-4571-9077-2b105aee69fe",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://www.persee.fr/doc/rfsoc_0035-2969_1996_num_37_1_7102"
+    ],
+    "resume": "Une référence française n'écarte pas : la question passe en anglais ; l'ouvrage de Lahire est daté de son édition française (1998)."
+  },
+  {
+    "id": "0f045c22-991d-40bc-8938-94a18c0732c5",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://www.persee.fr/doc/reco_0035-2764_1965_num_16_5_407682_t1_0822_0000_001",
+      "https://catalog.lib.msu.edu/Record/folio.in00001556432/Description"
+    ],
+    "resume": "Une référence française n'écarte pas : la question passe en anglais, avec le titre de la traduction anglaise (The Anatomy of Work, 1961)."
+  },
+  {
+    "id": "a41380b7-75cb-4262-a8f4-09ab05ce249f",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://www.persee.fr/doc/rfsoc_0035-2969_1992_num_33_1_4131"
+    ],
+    "resume": "Une référence française n'écarte pas : la question passe en anglais telle qu'elle était traduite."
+  },
+  {
+    "id": "6f5fba59-80a2-4f4c-a89e-4477f2456d02",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Robert_Castel",
+      "https://theses.univ-nantes.fr/vufind/Record/PPN136229972/Description"
+    ],
+    "resume": "Une référence française n'écarte pas : la question passe en anglais, avec le titre de la traduction anglaise du livre de Castel."
+  },
+  {
+    "id": "9eb1cbf5-4e93-42f6-a3b5-07fcad449b76",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Dani%C3%A8le_Kergoat"
+    ],
+    "resume": "Une référence française n'écarte pas : la question passe en anglais telle qu'elle était traduite."
+  },
+  {
+    "id": "2aaa8651-7b20-4f6a-8b44-f549ebb0bf69",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Monique_Pin%C3%A7on-Charlot"
+    ],
+    "resume": "Une référence française n'écarte pas : la question passe en anglais telle qu'elle était traduite."
+  },
+  {
+    "id": "547679d4-a1e6-47a1-b221-bb7cf0877b40",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le Sri-Lankais Muttiah Muralitharan a achevé sa carrière en Test cricket avec 800 wickets, devenant le premier joueur de l'histoire à atteindre ce total : le 800e est tombé sur la dernière balle qu'il a lancée en Test, en 2010. Source : https://fr.wikipedia.org/wiki/Muttiah_Muralitharan ; https://www.espncricinfo.com/page2/content/story/468403.html"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Muttiah_Muralitharan",
+      "https://www.espncricinfo.com/page2/content/story/468403.html"
+    ],
+    "resume": "Le 800e guichet est tombé sur la dernière balle lancée par Muralitharan, pas la dernière du match (le Sri Lanka a encore battu ensuite) ; l'anglais le disait déjà."
+  },
+  {
+    "id": "31287254-6553-443e-945d-78ad4baf03d3",
+    "verdict": "juste",
+    "fr": null,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Simon_Billy",
+      "https://en.wikipedia.org/wiki/Speed_skiing_world_records"
+    ],
+    "resume": "Une référence française n'écarte pas : la question passe en anglais telle qu'elle était traduite (record et progression vérifiés)."
+  },
+  {
+    "id": "3b601c0f-e939-4c26-b6a6-b06b0c1d8326",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Lindsey Vonn": "Américaine : 82 victoires, record féminin jusqu'à ce que Shiffrin la dépasse en 2023 ; 84 depuis son retour, derrière Stenmark (86).",
+        "Ingemar Stenmark": "Le Suédois détenait le record absolu depuis 1989 (86 victoires), jusqu'à ce que Shiffrin le dépasse en mars 2023.",
+        "Annemarie Moser-Pröll": "Autrichienne, dominatrice des années 1970 : 62 victoires, très loin du total de Shiffrin."
+      },
+      "explanation": "Shiffrin a battu le record d'Ingemar Stenmark (86 victoires, la dernière en 1989) le 11 mars 2023, en remportant le slalom d'Åre, en Suède : sa 87e victoire. Elle a fêté la 100e en février 2025 à Sestrières et en compte 110 au terme de la saison 2025-2026.\n\nSource : https://fr.wikipedia.org/wiki/Mikaela_Shiffrin ; https://www.npr.org/2023/01/24/1148181527/mikaela-shiffrin-world-cup-record-lindsey-vonn ; https://www.thestar.com.my/sport/others/2026/01/10/alpine-skiing-vonn-takes-zauchensee-downhill-for-84th-world-cup-win"
+    },
+    "sources": [
+      "https://www.npr.org/2023/01/24/1148181527/mikaela-shiffrin-world-cup-record-lindsey-vonn",
+      "https://www.thestar.com.my/sport/others/2026/01/10/alpine-skiing-vonn-takes-zauchensee-downhill-for-84th-world-cup-win"
+    ],
+    "resume": "Vonn avait 82 victoires quand Shiffrin l'a dépassée en janvier 2023 ; ses 83e et 84e datent de son retour (décembre 2025, janvier 2026) : la note le distingue."
+  },
+  {
+    "id": "771562ec-581d-4568-a25b-9a02e063e5b6",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Le prix Nobel d'économie": "Prix de la Banque de Suède, que Yunus n'a pas reçu : son Nobel, partagé avec la Grameen Bank, est celui de la paix.",
+        "La médaille John Bates Clark": "Décernée par l'American Economic Association à un économiste de moins de quarante ans ; Yunus en avait 66.",
+        "Le prix Pulitzer": "Prix américain de journalisme, aussi de littérature et de musique, remis par l'université Columbia."
+      },
+      "explanation": "Yunus et la Grameen Bank ont reçu le prix Nobel de la paix 2006 « pour leurs efforts en vue de créer un développement économique et social par le bas », et non le prix de la Banque de Suède en sciences économiques. Source : https://www.nobelprize.org/prizes/peace/2006/yunus/facts/ ; https://www.nobelprize.org/nomination/archive/"
+    },
+    "sources": [
+      "https://www.nationalgeographic.com/science/article/nobel-prize-facts-secrets-history-science",
+      "https://www.nobelprize.org/nomination/archive/"
+    ],
+    "resume": "La note ne dit plus Yunus « proposé au prix d'économie en 2005 », invérifiable : les propositions au Nobel restent secrètes cinquante ans."
+  },
+  {
+    "id": "76d0417f-1152-4531-bb1d-9a22bda5f834",
+    "verdict": "corrigee",
+    "fr": {
+      "choiceNotes": {
+        "Wesley Clair Mitchell": "Économiste américain des cycles, qui dirigea les recherches du NBER pendant ses vingt-cinq premières années.",
+        "Frank Knight": "Fondateur de la première école de Chicago, connu pour sa distinction entre risque et incertitude (1921).",
+        "John Bates Clark": "Pionnier américain du marginalisme, théoricien de la répartition selon la productivité des facteurs."
+      },
+      "explanation": "Dans « The Debt-Deflation Theory of Great Depressions », paru en 1933 dans la revue Econometrica, Fisher décrit un cercle vicieux : pour rembourser, les agents surendettés vendent leurs actifs, les prix chutent, la valeur réelle des dettes s'alourdit, et faillites et contraction de la monnaie aggravent la dépression. Source : https://fr.wikipedia.org/wiki/Irving_Fisher ; https://www.nber.org/about-nber/history"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wesley_Clair_Mitchell",
+      "https://www.nber.org/about-nber/history"
+    ],
+    "resume": "Mitchell a dirigé les recherches du NBER de 1920 à 1945 : vingt-cinq ans, pas vingt."
+  }
+]
