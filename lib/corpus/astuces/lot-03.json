@@ -326,22 +326,6 @@
   "dessin": "possible"
  },
  {
-  "id": "7880c1ec-1d8b-4464-b291-51b052d49442",
-  "astuce": "",
-  "sansAstuce": "Jérusalem et Israël sont deux noms propres qu'on sait ensemble ou pas du tout : ni étymologie, ni mot dans le mot, ni paire qu'on confond. Le seul crochet est politique, et sa place est dans l'information, pas dans une phrase de 6,4 s.",
-  "information": "Israël y a installé son parlement, sa présidence et sa Cour suprême, et proclame la ville capitale depuis 1950. La plupart des États gardent cependant leur ambassade à Tel-Aviv : le statut de la ville reste contesté, et sa partie orientale est occupée depuis 1967.",
-  "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Jérusalem est la capitale d'Israël (Asie). »), là où c'est justement la question qui demande une nuance.",
-  "pourPierre": "Sujet sensible : j'ai écrit l'information au plus factuel et sans trancher, mais c'est à relire mot à mot. Et j'ai préféré laisser l'astuce vide plutôt que de faire tenir ce statut en cent caractères.",
-  "dessin": "non",
-  "avis": {
-   "decision": "ecartee",
-   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
-   "sources": [],
-   "par": "Claude",
-   "le": "2026-12-05"
-  }
- },
- {
   "id": "7ecd6713-4e67-41ac-9c89-b5d79bb91b80",
   "astuce": "Washington, du nom de George, premier président des ÉTATS-UNIS.",
   "information": "Le district a été taillé en 1790 dans des terres cédées par le Maryland et la Virginie, qui a récupéré la sienne au milieu du XIXe siècle. Sa population n'a pu voter à la présidentielle qu'après 1961 et n'a toujours aucun siège votant au Congrès, d'où la devise imprimée sur ses plaques d'immatriculation : « imposition sans représentation ».",
@@ -478,21 +462,6 @@
     "https://en.wikipedia.org/wiki/Curling",
     "https://fr.wikipedia.org/wiki/Curling"
    ],
-   "par": "Claude",
-   "le": "2026-12-05"
-  }
- },
- {
-  "id": "9a22d4f7-1a48-426c-b388-0d3f3ca873dd",
-  "astuce": "Les deux bandes bleues du châle de prière, l'étoile de David au centre : Israël.",
-  "information": "Ce drapeau était celui du mouvement sioniste bien avant l'État : on le hisse dès le premier congrès de Bâle, en 1897, et il n'est adopté officiellement qu'en 1948, quelques mois après l'indépendance. Le bleu et le blanc viennent d'un poème de Ludwig August Frankl, « Les couleurs de Juda », publié en 1864 ; l'étoile à six branches est le Magen David, le « bouclier de David ».",
-  "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent — « C'est le drapeau Israël (Asie). » — et n'apprenait donc rien.",
-  "dessin": "possible",
-  "aVerifier": "Drapeau bleu et blanc à l'étoile hissé au congrès de Bâle en 1897, poème de Frankl de 1864 comme source des couleurs, adoption le 28 octobre 1948 : trois faits très repris, à confirmer.",
-  "avis": {
-   "decision": "ecartee",
-   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
-   "sources": [],
    "par": "Claude",
    "le": "2026-12-05"
   }

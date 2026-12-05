@@ -125,25 +125,6 @@
     "astuce": "Jakarta, on Java: Indonesia, the world's largest archipelago and most populous Muslim country."
   },
   {
-    "id": "7880c1ec-1d8b-4464-b291-51b052d49442",
-    "statut": "traduite",
-    "enonce": "Jerusalem is the capital of which country?",
-    "reponse": "Israel",
-    "choix": [
-      "Israel",
-      "Cyprus",
-      "Jordan",
-      "Lebanon"
-    ],
-    "notesParChoix": {
-      "Cyprus": "Cyprus's capital is Nicosia.",
-      "Jordan": "Jordan's capital is Amman.",
-      "Lebanon": "Lebanon's capital is Beirut."
-    },
-    "explication": "Israel proclaimed it its capital, but most countries do not recognise its sovereignty over the city, and Palestinians claim East Jerusalem as their capital. It is holy to Judaism, Christianity and Islam.\n\nSource: https://fr.wikipedia.org/wiki/J%C3%A9rusalem ; https://en.wikipedia.org/wiki/Jerusalem",
-    "astuce": "Israel proclaims Jerusalem its capital; most embassies stay in Tel Aviv, for lack of recognition."
-  },
-  {
     "id": "be325314-b5d8-4abe-8045-761b46085c6a",
     "statut": "traduite",
     "enonce": "Kabul is the capital of which country?",
