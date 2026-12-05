@@ -35,8 +35,7 @@
   },
   {
     "id": "e9e995ef-6515-4d82-94f1-545e71e7ac4e",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : dans la note de Bichkek, la ville s'est appelée Frounzé de 1926 à 1991 (elle a repris le nom de Bichkek en février 1991), non jusqu'en 1992.",
+    "statut": "traduite",
     "enonce": "Which city, formerly Akmolinsk, Tselinograd and then Akmola, was called Nur-Sultan from 2019 to 2022?",
     "reponse": "Astana",
     "choix": [
@@ -47,10 +46,10 @@
     ],
     "notesParChoix": {
       "Almaty": "It was called Verny, then Alma-Ata until 1993.",
-      "Bishkek": "It was called Frunze, from 1926 to 1992.",
+      "Bishkek": "It was called Frunze, from 1926 to 1991.",
       "Dushanbe": "It was called Stalinabad, from 1929 to 1961."
     },
-    "explication": "Tselinograd, “the city of the virgin lands,” recalled the great farming campaign Khrushchev launched in the steppe; Nur-Sultan honored President Nazarbayev, who had just resigned. The city took back its name in 2022.\n\nSource: https://fr.wikipedia.org/wiki/Astana",
+    "explication": "Tselinograd, “the city of the virgin lands,” recalled the great farming campaign Khrushchev launched in the steppe; Nur-Sultan honored President Nazarbayev, who had just resigned. The city took back its name in 2022.\n\nSource: https://fr.wikipedia.org/wiki/Astana ; https://en.wikipedia.org/wiki/Bishkek ; https://www.britannica.com/place/Bishkek",
     "astuce": "ASTANA means “the capital”: its name says what it became in 1998."
   },
   {
@@ -398,8 +397,7 @@
   },
   {
     "id": "700114bb-d8fd-4fa8-9b1f-c95e0d5f91c5",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : dans la note de Shanghai, le classement de l'ONU de 2025 la place cinquième (29,6 millions), derrière New Delhi, et non sixième.",
+    "statut": "traduite",
     "enonce": "According to the UN report published in November 2025, which urban area is the most populous in the world, with nearly 42 million inhabitants?",
     "reponse": "Jakarta",
     "choix": [
@@ -411,9 +409,9 @@
     "notesParChoix": {
       "Tokyo": "Long the top of the UN ranking, the urban area fell to third place in 2025, with about 33 million inhabitants.",
       "Dhaka": "Second in 2025 according to the UN (36.6 million inhabitants), it is expected to become the world's largest urban area by 2050.",
-      "Shanghai": "Nearly 30 million inhabitants: only sixth in the UN ranking in 2025."
+      "Shanghai": "Nearly 30 million inhabitants: only fifth in the UN ranking in 2025, behind New Delhi."
     },
-    "explication": "For its 2025 report, the UN adopted a method harmonized across countries for delimiting cities: Jakarta comes out ahead of Dhaka and Tokyo, which topped the previous rankings and is now third with 33 million inhabitants.\n\nSource: https://fr.wikipedia.org/wiki/Jakarta",
+    "explication": "For its 2025 report, the UN adopted a method harmonized across countries for delimiting cities: Jakarta comes out ahead of Dhaka and Tokyo, which topped the previous rankings and is now third with 33 million inhabitants.\n\nSource: https://fr.wikipedia.org/wiki/Jakarta ; https://www.un.org/sustainabledevelopment/blog/2025/11/press-release-wup2025/",
     "astuce": null
   },
   {
@@ -656,8 +654,7 @@
   },
   {
     "id": "12c7e012-ebec-4ef3-8dd5-9254358c206d",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel dans l'astuce : les Danois n'ont pas fondé Tallinn, ils ont pris en 1219 une place déjà habitée et y ont bâti leur château — d'où « Taani linn » ; l'astuce, trop longue en français, a été resserrée.",
+    "statut": "traduite",
     "enonce": "Tallinn is the capital of which country?",
     "reponse": "Estonia",
     "choix": [
@@ -666,9 +663,13 @@
       "Latvia",
       "Lithuania"
     ],
-    "notesParChoix": null,
+    "notesParChoix": {
+      "Finland": "Its capital is Helsinki, across the Gulf of Finland from Tallinn.",
+      "Latvia": "Its capital is Riga.",
+      "Lithuania": "Its capital is Vilnius."
+    },
     "explication": "Tallinn is the capital of Estonia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q191#inverse",
-    "astuce": "Tallinn, “Danish town”: Danes founded it. Northernmost Baltic capital, facing Helsinki. Estonia."
+    "astuce": "Tallinn likely means “Danish castle,” built there in 1219: Estonia's capital, facing Helsinki."
   },
   {
     "id": "67fefc4e-ece8-4053-9033-3e8985a5abf7",

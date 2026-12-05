@@ -88,8 +88,7 @@
   },
   {
     "id": "ab852e29-105e-451f-8ff7-09789a9624ab",
-    "statut": "a-adapter",
-    "raison": "Œuvres, auteur et pièges (Crébillon fils, Destouches) peu connus hors de France ; l'astuce repose sur « marivaudage », mot rare en anglais.",
+    "statut": "traduite",
     "enonce": "Which 18th-century French playwright wrote The Game of Love and Chance (1730) and False Confidences (1737)?",
     "reponse": "Marivaux",
     "choix": [
@@ -104,7 +103,7 @@
       "Destouches": "An actor and playwright contemporary with Marivaux, author of Le Glorieux, not of these two plays."
     },
     "explication": "Born Pierre Carlet in 1688, Marivaux became the regular playwright of the Comédie-Italienne in Paris; he also wrote novels, including The Life of Marianne.\n\nSource: https://fr.wikipedia.org/wiki/Marivaux",
-    "astuce": "Playful, flirtatious banter is called MARIVAUDAGE: the word comes straight from MARIVAUX's name."
+    "astuce": "The French word MARIVAUDAGE, for witty lovers' banter, comes straight from MARIVAUX's name."
   },
   {
     "id": "82f6d045-68e9-45bd-bef6-149a1c217350",
@@ -218,8 +217,7 @@
   },
   {
     "id": "e6fa09b1-a425-423e-ab42-148b396c94ec",
-    "statut": "a-adapter",
-    "raison": "Pièce et « bataille d'Hernani » surtout connues en France ; l'explication repose sur une formule proverbiale française.",
+    "statut": "traduite",
     "enonce": "Which Victor Hugo drama, premiered at the Comédie-Française on February 25, 1830, sparked a “battle” between classicists and Romantics?",
     "reponse": "Hernani",
     "choix": [
@@ -234,12 +232,11 @@
       "Cromwell": "Written in 1827 and deemed unstageable, it was not performed until 1956."
     },
     "explication": "For the premiere, Hugo had replaced the theater's usual claque with his own: young artists armed with red tickets marked “Hierro” (“iron”). The phrase “j'en passe et des meilleurs” (“I'm skipping some, and better ones”), taken from the play, has become proverbial in French.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_d%27Hernani",
-    "astuce": "Line 2 already breaks across, 'l'escalier / Dérobé': enough to make classicists howl at Hernani."
+    "astuce": "Its first lines split “l'escalier / Dérobé” across a line break: classicists howled at Hernani."
   },
   {
     "id": "ff559735-dccc-4089-94dc-000c18afb83e",
-    "statut": "a-adapter",
-    "raison": "Œuvre et auteur surtout connus en France (le roman paraît en anglais sous plusieurs titres, The Wanderer ou The Lost Estate), comme les pièges René et Adolphe.",
+    "statut": "traduite",
     "enonce": "What is Alain-Fournier's only novel, published in 1913, a year before its author was killed in action at the very start of World War I?",
     "reponse": "Le Grand Meaulnes",
     "choix": [
@@ -253,7 +250,7 @@
       "René": "Published in 1802, more than a century too early.",
       "Adolphe": "Published in 1816, nearly a century too early."
     },
-    "explication": "Alain-Fournier died on September 22, 1914, near Saint-Remy-la-Calonne; his body, buried in a mass grave, was not found until 1991.\n\nSource: https://fr.wikipedia.org/wiki/Alain-Fournier",
+    "explication": "Alain-Fournier died on September 22, 1914, near Saint-Remy-la-Calonne; his body, buried in a mass grave, was not found until 1991. In English, the novel has appeared as The Wanderer, The Lost Domain and The Lost Estate.\n\nSources: https://fr.wikipedia.org/wiki/Alain-Fournier ; https://en.wikipedia.org/wiki/Le_Grand_Meaulnes",
     "astuce": "Alain-Fournier finished only one novel, but a GRAND one: Le Grand Meaulnes."
   },
   {
@@ -353,8 +350,7 @@
   },
   {
     "id": "a79c08fc-9d93-47c6-ae26-7f18492b9e72",
-    "statut": "a-adapter",
-    "raison": "Œuvre et auteur surtout connus en France, comme le piège Saint-Évremond.",
+    "statut": "traduite",
     "enonce": "Which 17th-century French moralist wrote The Characters, a collection of satirical portraits of the society of his time?",
     "reponse": "Jean de La Bruyère",
     "choix": [
@@ -475,8 +471,7 @@
   },
   {
     "id": "b27a5f80-49a9-4174-ab6f-90a28399c6da",
-    "statut": "a-adapter",
-    "raison": "Poète et pseudonyme peu connus hors de France, malgré le Nobel.",
+    "statut": "traduite",
     "enonce": "Which French poet and diplomat, winner of the 1960 Nobel Prize in Literature, wrote under the pen name Saint-John Perse?",
     "reponse": "Alexis Leger",
     "choix": [
@@ -623,8 +618,7 @@
   },
   {
     "id": "26ff5532-cf33-4e2c-8f98-3a4bb2278a03",
-    "statut": "a-adapter",
-    "raison": "astuce à réécrire : elle joue sur « RIMbaud » / « rimer », qui ne s'entend plus en anglais (rhyme).",
+    "statut": "traduite",
     "enonce": "Which 19th-century French poet stopped writing poetry around the age of 20, before becoming an explorer and arms dealer in Africa?",
     "reponse": "Arthur Rimbaud",
     "choix": [
@@ -635,7 +629,7 @@
     ],
     "notesParChoix": null,
     "explication": "After a dazzling literary youth marked by a stormy relationship with Verlaine, Rimbaud abruptly gave up writing to lead a life of adventurer and trader, never to return to it.\n\nSource: https://fr.wikipedia.org/wiki/Arthur_Rimbaud",
-    "astuce": "RIMbaud stopped making RhYMes around 20, and for good."
+    "astuce": "After A Season in Hell (1873), Rimbaud fell silent and traded coffee and guns in Harar."
   },
   {
     "id": "e676cda2-5b09-4945-b3e1-3e07bd8fc352",
@@ -673,8 +667,7 @@
   },
   {
     "id": "7654b6b3-ba3f-4b9c-8dc7-15fb4483fe0c",
-    "statut": "a-adapter",
-    "raison": "Poème et pièges (Aragon, Char, Desnos) surtout connus en France ; l'astuce française jouait sur « ÉLUard a ÉLU », perdu en anglais.",
+    "statut": "traduite",
     "enonce": "Which French poet, active in the Resistance, wrote the famous poem “Liberty,” circulated secretly and then dropped by parachute over occupied France?",
     "reponse": "Paul Éluard",
     "choix": [
@@ -693,8 +686,7 @@
   },
   {
     "id": "0be15371-1f3d-4d56-a93c-2d2c00284e66",
-    "statut": "a-adapter",
-    "raison": "Œuvre et auteur surtout connus en France ; astuce à réécrire : elle repose sur « char » (blindé), qui ne dit rien en anglais.",
+    "statut": "traduite",
     "enonce": "Which French poet, a Resistance fighter under the name “Captain Alexandre,” wrote the collection Leaves of Hypnos, published in 1946?",
     "reponse": "René Char",
     "choix": [
@@ -709,7 +701,7 @@
       "Robert Desnos": "A Surrealist Resistance poet, who died in deportation in 1945, not the author of this collection."
     },
     "explication": "Char recorded in it fragments written while commanding a maquis in the Céreste area. Published in 1946, they were included in 1948 in the collection Fureur et mystère.\n\nSource: https://fr.wikipedia.org/wiki/Feuillets_d'Hypnos",
-    "astuce": "René CHAR, a tank's name for a maquis captain: Captain Alexandre is him."
+    "astuce": null
   },
   {
     "id": "8737c4f8-01a3-4a57-a52a-f5e8692ed5f4",
@@ -808,8 +800,7 @@
   },
   {
     "id": "2d03ab98-c54c-416f-ba1c-323713ef0cd0",
-    "statut": "a-adapter",
-    "raison": "Institution française (prix littéraires) peu connue hors de France.",
+    "statut": "traduite",
     "enonce": "Which French literary prize, created in 1904 by contributors to the magazine La Vie heureuse, is awarded every year by an all-female jury?",
     "reponse": "The Prix Femina",
     "choix": [
@@ -866,8 +857,7 @@
   },
   {
     "id": "9cc3203d-7421-4ec0-bf37-0f3707e966d9",
-    "statut": "a-adapter",
-    "raison": "Œuvre et prix surtout connus en France ; l'astuce repose sur le titre français (Le Testament français), publié aux États-Unis sous le titre Dreams of My Russian Summers.",
+    "statut": "traduite",
     "enonce": "Which novel by Andreï Makine, a Russian-born writer naturalized French, won both the Prix Goncourt and the Prix Médicis in 1995?",
     "reponse": "Dreams of My Russian Summers",
     "choix": [
@@ -881,8 +871,8 @@
       "The Kindly Ones": "A novel by Jonathan Littell, winner of the Prix Goncourt and the Académie française's Grand Prix du roman in 2006.",
       "The Crime of Olga Arbyelina": "A novel by Andreï Makine, but published in 1998, three years after Dreams of My Russian Summers."
     },
-    "explication": "The novel also won the Goncourt des lycéens, and this success earned Makine French citizenship the following year, after several refusals since 1991.\n\nSource: https://fr.wikipedia.org/wiki/Andreï_Makine",
-    "astuce": "The Russian who became FRENCH signed Le Testament FRANÇAIS, its original title."
+    "explication": "The novel also won the Goncourt des lycéens, and this success earned Makine French citizenship the following year, after several refusals since 1991. In Britain, the translation kept the French title, Le Testament Français.\n\nSource: https://fr.wikipedia.org/wiki/Andreï_Makine",
+    "astuce": "The narrator spends Russian summers with his French grandmother: hence the US title."
   },
   {
     "id": "42413f50-3df1-4542-bf8a-24d1a6754294",

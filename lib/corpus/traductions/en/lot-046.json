@@ -126,9 +126,8 @@
   },
   {
     "id": "6bc9cede-7d92-4a52-bdd5-6655a923eb51",
-    "statut": "a-adapter",
-    "raison": "Émission de télévision française, inconnue hors de France, comme les trois leurres ; son pendant britannique, Countdown, pourrait servir de base à une autre question.",
-    "enonce": "Which French TV game show featured a mental arithmetic round, “Le compte est bon,” in which contestants had to reach a target number using six randomly drawn numbers?",
+    "statut": "traduite",
+    "enonce": "Which French TV game show, the model for Britain's Countdown, had a mental arithmetic round, “Le compte est bon,” where contestants reached a target from six random numbers?",
     "reponse": "Des chiffres et des lettres",
     "choix": [
       "Des chiffres et des lettres",
@@ -137,11 +136,11 @@
       "Money Drop"
     ],
     "notesParChoix": {
-      "Questions pour un champion": "A general-knowledge quiz show on France 3, launched in 1988: questions, no arithmetic.",
+      "Questions pour un champion": "France 3's general-knowledge quiz since 1988, adapted from Britain's Going for Gold: no arithmetic.",
       "Slam": "A France 3 game show in which contestants fill in an arrow-word grid.",
-      "Money Drop": "A TF1 quiz show (2011-2017), hosted by Laurence Boccolini."
+      "Money Drop": "TF1's version (2011-2017) of Britain's The Million Pound Drop: questions, no arithmetic."
     },
-    "explication": "The show began on September 19, 1965, under the title “Le Mot le plus long,” limited to letters; it was on January 4, 1972, when it became “Des chiffres et des lettres,” that it added the arithmetic round. France Télévisions canceled it in 2024, after more than half a century on the air.\n\nSource: https://fr.wikipedia.org/wiki/Des_chiffres_et_des_lettres",
+    "explication": "The show began on September 19, 1965, as “Le Mot le plus long,” letters only; it added the numbers round on January 4, 1972, as “Des chiffres et des lettres.” Channel 4 opened on November 2, 1982, with its British version, Countdown. France Télévisions canceled the original in 2024.\n\nSource: https://fr.wikipedia.org/wiki/Des_chiffres_et_des_lettres ; https://en.wikipedia.org/wiki/Countdown_(game_show)",
     "astuce": null
   },
   {

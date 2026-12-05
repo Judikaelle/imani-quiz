@@ -410,22 +410,21 @@
   },
   {
     "id": "54921eb3-3e1f-4c3c-8fc7-74ab3fdd9345",
-    "statut": "a-adapter",
-    "raison": "Nomenclature des cadences différente en anglais : « imperfect cadence » désigne en Grande-Bretagne la demi-cadence ; traduit en termes américains (perfect/imperfect authentic cadence), dont la définition exige en plus la tonique au soprano, ce que la question et ses notes ne disent pas. À relire par quelqu'un qui connaît la théorie anglophone.",
+    "statut": "traduite",
     "enonce": "Which cadence, moving from the chord on degree V to the chord on degree I, both in root position, marks the strongest conclusion of a musical phrase?",
-    "reponse": "Perfect authentic cadence",
+    "reponse": "Perfect (authentic) cadence",
     "choix": [
-      "Perfect authentic cadence",
-      "Imperfect authentic cadence",
+      "Perfect (authentic) cadence",
       "Plagal cadence",
-      "Half cadence"
+      "Half (imperfect) cadence",
+      "Deceptive (interrupted) cadence"
     ],
     "notesParChoix": {
-      "Imperfect authentic cadence": "The same V–I progression, but with at least one chord inverted: a more passing rest, likened to a semicolon.",
       "Plagal cadence": "The IV–I progression, from subdominant to tonic: the solemn “Amen” ending, often after the last perfect cadence.",
-      "Half cadence": "A phrase left hanging on the dominant chord (V): a mere breath, likened to a comma."
+      "Half (imperfect) cadence": "A phrase left hanging on the dominant chord (V): a mere breath, likened to a comma.",
+      "Deceptive (interrupted) cadence": "V moves to vi instead of I: the expected ending is dodged, and the phrase goes on."
     },
-    "explication": "Likened to the period at the end of a sentence, the perfect cadence requires both chords to be in root position (not inverted); otherwise it is called an imperfect cadence.\n\nSource: https://fr.wikipedia.org/wiki/Cadence_harmonique",
+    "explication": "Likened to the period at the end of a sentence, the V–I cadence is at its strongest with both chords in root position. British usage calls it a perfect cadence; American theory says authentic cadence, and “perfect authentic” when the tonic is also in the melody.\n\nSource: https://fr.wikipedia.org/wiki/Cadence_harmonique ; https://en.wikipedia.org/wiki/Cadence",
     "astuce": "PERFECT, from Latin perfectus, “completed”: V then I, nothing inverted, the phrase is done."
   },
   {
@@ -777,11 +776,11 @@
       "Polymerization"
     ],
     "notesParChoix": {
-      "Esterification": "It is the reverse reaction, forming an ester from an acid and an alcohol.",
+      "Esterification": "It forms an ester from an acid and an alcohol: its exact reverse is the acid-catalyzed hydrolysis of the ester.",
       "Hydrogenation": "It adds hydrogen to oils to make them solid, as for some margarines: it yields neither soap nor glycerin.",
       "Polymerization": "It is the reaction that links monomers into a chain, unrelated to soap."
     },
-    "explication": "Saponification is the reaction between a fatty acid ester (a fat) and a strong base such as lye (sodium hydroxide), producing a soap (a fatty acid salt) and glycerin.\n\nSource: https://fr.wikipedia.org/wiki/Saponification",
+    "explication": "Saponification is the reaction between a fatty acid ester (a fat) and a strong base such as lye (sodium hydroxide), producing a soap (a fatty acid salt) and glycerin.\n\nSource: https://fr.wikipedia.org/wiki/Saponification ; https://en.wikipedia.org/wiki/Ester_hydrolysis",
     "astuce": "SAPOnification, from the Latin sapo, “soap”: the reaction that makes soap."
   },
   {

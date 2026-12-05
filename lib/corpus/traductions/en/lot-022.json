@@ -111,8 +111,7 @@
   },
   {
     "id": "82af06e4-62ed-4e5e-b1cd-873d4be367b6",
-    "statut": "a-adapter",
-    "raison": "Fait douteux : la note sur le carbone place sa fusion « au-delà du milliard de kelvins », alors qu'elle démarre vers 0,5 à 0,6 milliard de kelvins.",
+    "statut": "traduite",
     "enonce": "In the core of massive stars, the chain of fusion reactions stops at which element, whose fusion would absorb energy instead of releasing it?",
     "reponse": "Iron",
     "choix": [
@@ -123,10 +122,10 @@
     ],
     "notesParChoix": {
       "Silicon": "It's the last fuel: its fusion still releases energy, and it's what forms the iron core.",
-      "Carbon": "Its fusion, beyond a billion kelvins, still releases energy and yields neon, sodium and magnesium.",
+      "Carbon": "Its fusion, at around 500 to 600 million kelvins, still releases energy and yields neon, sodium and magnesium.",
       "Helium": "It in turn fuses into carbon and oxygen: that's the second stage, far from the end of the chain."
     },
-    "explication": "In a massive star, hydrogen fuses into helium, helium into carbon, then come neon, oxygen and finally silicon, whose fusion forms an iron core. Fusing iron would cost energy: deprived of fuel, the core collapses and the star explodes as a supernova.\n\nSource: https://fr.wikipedia.org/wiki/Nucl%C3%A9osynth%C3%A8se_stellaire",
+    "explication": "In a massive star, hydrogen fuses into helium, helium into carbon, then come neon, oxygen and finally silicon, whose fusion forms an iron core. Fusing iron would cost energy: deprived of fuel, the core collapses and the star explodes as a supernova.\n\nSource: https://fr.wikipedia.org/wiki/Nucl%C3%A9osynth%C3%A8se_stellaire ; https://en.wikipedia.org/wiki/Carbon-burning_process",
     "astuce": "Iron is the end of the line: one of the most stable nuclei, it has no energy left to give."
   },
   {

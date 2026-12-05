@@ -16,9 +16,8 @@
   },
   {
     "id": "7cfeab1c-a6ee-4c90-ac77-980c239a8a7b",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : Lahire, Dubet et Martuccelli sont peu lus hors de France (L'Homme pluriel rendu par son titre anglais, The Plural Actor, paru en anglais en 2011).",
-    "enonce": "In The Plural Actor (1998), which French sociologist shows that, in our differentiated societies, the individual is the product of multiple, sometimes contradictory socializations?",
+    "statut": "traduite",
+    "enonce": "In L'Homme pluriel (1998), published in English as The Plural Actor, which French sociologist shows that, in our differentiated societies, the individual is the product of multiple, sometimes contradictory socializations?",
     "reponse": "Bernard Lahire",
     "choix": [
       "Bernard Lahire",
@@ -31,7 +30,7 @@
       "François Dubet": "A French sociologist of schooling and youth marginality; he did not write The Plural Actor.",
       "Danilo Martuccelli": "A sociologist of the individual (Grammaires de l'individu, 2002), professor at Paris-Descartes, but The Plural Actor is not his."
     },
-    "explication": "In The Plural Actor (1998), Bernard Lahire proposes no longer seeing the individual as the mere representative of a group but as the complex, singular product of multiple socializing experiences, thereby challenging Bourdieu's notion of habitus as a unified system of dispositions.\n\nSource: https://fr.wikipedia.org/wiki/L'Homme_pluriel",
+    "explication": "In L'Homme pluriel (1998; The Plural Actor in English), Bernard Lahire proposes no longer seeing the individual as the mere representative of a group but as the complex, singular product of multiple socializing experiences, thereby challenging Bourdieu's notion of habitus as a unified system of dispositions.\n\nSource: https://fr.wikipedia.org/wiki/L'Homme_pluriel",
     "astuce": "Lahire also studies our \"dissonant\" tastes, mixing highbrow and popular culture."
   },
   {
@@ -115,8 +114,7 @@
   },
   {
     "id": "06915977-8fca-417d-a4f5-9afe60bc584c",
-    "statut": "a-adapter",
-    "raison": "Œuvre peu connue hors de France (cours de Sorbonne d'Aron) ; titres rendus par ceux des traductions anglaises (Les Étapes de la pensée sociologique = Main Currents in Sociological Thought, Paix et guerre = Peace and War).",
+    "statut": "traduite",
     "enonce": "In which book, drawn from lectures given at the Sorbonne in 1955–1956, does Raymond Aron compare the dynamics of the capitalist and Soviet models?",
     "reponse": "Eighteen Lectures on Industrial Society",
     "choix": [

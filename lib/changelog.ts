@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.93.1",
+    date: "2026-12-05",
+    heure: "07:46",
+    pousseur: "Pierre",
+    title: "Toutes les questions en anglais",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**77 questions corrigées en français**, relevées en traduisant le corpus et vérifiées contre deux sources&nbsp;: les membres de l’OCDE, de l’OTAN et de l’UE à jour, Ankara et Astana rangées en Asie, la ville ronde de Bagdad rendue à al-Mansour, Terre-Neuve qui n’était pas canadienne en 1901, les astuces de Bissau et de la Norvège remises à leur place, des propositions trop longues raccourcies et des bonnes réponses qui ne se reconnaissent plus à leur longueur.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus aucune question n’est écartée des parties en anglais**&nbsp;: les 134 qu’on mettait de côté — jeux de mots, leurres qui ne piégeaient qu’en français, références surtout françaises — sont adaptées, et toute la matière se joue désormais dans les deux langues.",
+      },
+      {
+        kind: "ajout",
+        text: "**Outillage — une question naît avec sa traduction anglaise**&nbsp;: un lot de nouvelles questions qui n’en porte pas, ou dont la traduction reste « à adapter », n’écrit rien, et `questions:ajouter` écrit les deux ensemble. Et `questions:corriger` verse un fichier de corrections vérifiées comme autant de retouches de Debug › Corpus, consignées au journal.",
+      },
+    ],
+  },
+  {
     version: "0.93.0",
     date: "2026-12-04",
     heure: "21:46",

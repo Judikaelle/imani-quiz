@@ -152,8 +152,7 @@
   },
   {
     "id": "23e14ed4-e5a3-4f6e-a372-2c2ba4bdf7ba",
-    "statut": "a-adapter",
-    "raison": "Personnalité peu connue hors de France (comme Jules Ferry et Léon Gambetta, proposés en pièges), sur l'histoire coloniale française.",
+    "statut": "traduite",
     "enonce": "At the urging of which politician was the decree abolishing slavery in the French colonies signed on April 27, 1848?",
     "reponse": "Victor Schœlcher",
     "choix": [
@@ -350,8 +349,7 @@
   },
   {
     "id": "45e2016c-a426-4ea7-833e-e07a6f5c8ba9",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : la note de G. H. Hardy le dit mort « avant les premiers ordinateurs », alors que Colossus (1944) et l'ENIAC (1945) existaient avant sa mort, en décembre 1947.",
+    "statut": "traduite",
     "enonce": "Which British mathematician, a computing pioneer convicted of homosexuality in 1952, received a posthumous royal pardon in 2013?",
     "reponse": "Alan Turing",
     "choix": [
@@ -362,10 +360,10 @@
     ],
     "notesParChoix": {
       "Max Newman": "Max Newman, Alan Turing's mentor at Cambridge, headed a codebreaking section at Bletchley Park, and was never convicted.",
-      "G. H. Hardy": "G. H. Hardy, a number theorist, died in 1947, before the first computers and without any trial.",
+      "G. H. Hardy": "G. H. Hardy, a number theorist who died in 1947, did no work on computing and never stood trial.",
       "Tommy Flowers": "Tommy Flowers, a British Post Office engineer and not a mathematician, built Colossus, the Bletchley Park codebreaking machine."
     },
-    "explication": "Given the choice between prison and chemical castration, Alan Turing underwent the latter, then died in June 1954, aged 41. The pardon, signed on December 24, 2013, was followed in 2017 by the “Alan Turing law,” which posthumously pardoned thousands of men convicted for consensual homosexual relations.\n\nSources: https://fr.wikipedia.org/wiki/Alan_Turing ; https://www.gov.uk/government/news/royal-pardon-for-ww2-code-breaker-dr-alan-turing",
+    "explication": "Given the choice between prison and chemical castration, Alan Turing underwent the latter, then died in June 1954, aged 41. The pardon, signed on December 24, 2013, was followed in 2017 by the “Alan Turing law,” which posthumously pardoned thousands of men convicted for consensual homosexual relations.\n\nSources: https://fr.wikipedia.org/wiki/Alan_Turing ; https://www.gov.uk/government/news/royal-pardon-for-ww2-code-breaker-dr-alan-turing ; https://en.wikipedia.org/wiki/G._H._Hardy ; https://en.wikipedia.org/wiki/Colossus_computer",
     "astuce": "The £50 note bearing TURING's portrait came out on June 23, 2021, his birthday."
   },
   {
@@ -594,8 +592,7 @@
   },
   {
     "id": "b9cf17e4-88f0-441f-a2dd-850b56ca6687",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : elle repose sur le « Meuporg », une bourde du journal télévisé français inconnue du public anglophone.",
+    "statut": "traduite",
     "enonce": "What is the online video game genre called in which thousands of players play simultaneously in the same persistent world?",
     "reponse": "MMORPG",
     "choix": [
@@ -606,7 +603,7 @@
     ],
     "notesParChoix": null,
     "explication": "The acronym stands for “Massively Multiplayer Online Role-Playing Game.”\n\nSource: https://fr.wikipedia.org/wiki/Massively_multiplayer_online_role-playing_game",
-    "astuce": "A French TV news anchor once read it as “MEUPORG”: it's been the MMORPG's mocking nickname since."
+    "astuce": "Think World of Warcraft: one role-playing world shared online by a massive crowd of players."
   },
   {
     "id": "406d73e9-35f9-4d0e-b48b-08b777fd1b8a",
@@ -830,8 +827,7 @@
   },
   {
     "id": "c20a76c5-bc21-4d47-a8bd-1c24923b10c0",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : les « plus de trois millions » sont vraisemblablement des ajouts à la liste de souhaits de Steam (le jeu le plus attendu), non des joueurs.",
+    "statut": "traduite",
     "enonce": "Developed solo by Pole Greg Styczeń under the name Slavic Magic, which medieval management game entered early access on April 26, 2024?",
     "reponse": "Manor Lords",
     "choix": [
@@ -845,7 +841,7 @@
       "Going Medieval": "A medieval colony management game developed by the Serbian studio Foxy Voxel.",
       "Foundation": "A medieval city-building game developed by the Quebec studio Polymorph Games."
     },
-    "explication": "Its creator hoped for 14,000 additions to Steam wishlists: at its release, Manor Lords was the most anticipated game on the platform, with more than three million players.\n\nSource: https://fr.wikipedia.org/wiki/Manor_Lords",
+    "explication": "Its creator hoped for 14,000 additions to Steam wishlists: at its release, Manor Lords was the most anticipated game on the platform, with more than three million wishlists.\n\nSources: https://fr.wikipedia.org/wiki/Manor_Lords ; https://en.wikipedia.org/wiki/Manor_Lords ; https://www.gamedeveloper.com/business/manor-lords-tops-1-million-sales-after-garnering-3-2-million-wishlists",
     "astuce": null
   },
   {

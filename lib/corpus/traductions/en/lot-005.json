@@ -520,8 +520,7 @@
  },
  {
   "id": "1c82045a-a41a-4f76-86f7-9ad684a6fb9e",
-  "statut": "a-adapter",
-  "raison": "fait douteux : la superficie de l'Australie (8 148 250 km², lue dans Wikidata) ne correspond pas au chiffre courant, environ 7 690 000 km² (7 688 287 km² pour Geoscience Australia) ; à vérifier avant publication, la réponse reste juste.",
+  "statut": "traduite",
   "enonce": "What is the largest country in Oceania?",
   "reponse": "Australia",
   "choix": [
@@ -531,7 +530,7 @@
    "Solomon Islands"
   ],
   "notesParChoix": null,
-  "explication": "Australia — 8,148,250 km² — is ahead of Papua New Guinea (462,840 km²), New Zealand (268,021 km²) and the Solomon Islands (28,400 km²).\n\nSource: https://www.wikidata.org/wiki/Q408",
+  "explication": "Australia — 7,688,287 km² — is ahead of Papua New Guinea (462,840 km²), New Zealand (268,021 km²) and the Solomon Islands (28,400 km²).\n\nSource: https://www.wikidata.org/wiki/Q408 ; https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories",
   "astuce": "Oceania fits almost entirely in a single country: the continent is Australia."
  },
  {
@@ -739,7 +738,7 @@
    "The Yangtze": "Asia's longest river, but its discharge is far lower than the Amazon's.",
    "The Orinoco": "A great river of Venezuela, but nowhere near the Amazon's scale."
   },
-  "explication": "The Amazon's discharge at its mouth is close to 200,000 m³/s, about five times that of the Congo, the world's second most powerful river: it equals the combined discharge of the next six rivers.\n\nSource: https://fr.wikipedia.org/wiki/Amazone_(fleuve)",
+  "explication": "The Amazon's discharge at its mouth is close to 200,000 m³/s, about five times that of the Congo, the world's second most powerful river: it exceeds the combined discharge of the next six rivers.\n\nSource: https://fr.wikipedia.org/wiki/Amazone_(fleuve) ; https://en.wikipedia.org/wiki/Amazon_River",
   "astuce": "Powerful as the AMAZONS, the warrior women of legend: the river with the mightiest flow on Earth."
  },
  {

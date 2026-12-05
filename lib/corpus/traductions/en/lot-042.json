@@ -20,8 +20,7 @@
   },
   {
     "id": "7004428f-1d1a-4e84-95a8-577e15c50b54",
-    "statut": "a-adapter",
-    "raison": "Œuvre française peu connue hors de France, sous un titre anglais flottant (Froth on the Daydream, Mood Indigo, Foam of the Daze).",
+    "statut": "traduite",
     "enonce": "Which novel by Boris Vian, published in 1947, tells the love story of Colin and Chloé, eaten away by a flower growing in the young woman's lung?",
     "reponse": "Froth on the Daydream",
     "choix": [
@@ -35,7 +34,7 @@
       "Red Grass": "A Boris Vian novel published in 1950, centered on a machine for exploring the past.",
       "Autumn in Peking": "A Boris Vian novel published in 1947, unrelated to Colin and Chloé."
     },
-    "explication": "Raymond Queneau called it “the most poignant of contemporary love novels.”\n\nSource: https://fr.wikipedia.org/wiki/L'Écume_des_jours",
+    "explication": "Raymond Queneau called it “the most poignant of contemporary love novels.” It has also appeared in English as Mood Indigo and Foam of the Daze, and Michel Gondry filmed it in 2013 as Mood Indigo.\n\nSource: https://fr.wikipedia.org/wiki/L'Écume_des_jours",
     "astuce": "Froth on the Daydream: what grows in Chloé's lung is a water lily."
   },
   {
@@ -59,8 +58,7 @@
   },
   {
     "id": "58715b3a-c0b4-46df-8ca8-008732a9b107",
-    "statut": "a-adapter",
-    "raison": "Question qui repose sur la langue (lipogramme en « e », lettre la plus fréquente du français), et astuce bâtie sur le titre français « La Disparition », adaptée au titre anglais A Void.",
+    "statut": "traduite",
     "enonce": "Which novel by Georges Perec, published in 1969, is a lipogram written without ever using the letter “e”?",
     "reponse": "A Void",
     "choix": [
@@ -74,7 +72,7 @@
       "Life: A User's Manual": "Perec's most famous novel (1978), structured differently.",
       "W, or the Memory of Childhood": "An autobiographical narrative by Perec (1975), not a lipogram."
     },
-    "explication": "An Oulipian feat, La Disparition contains not a single occurrence of the letter “e,” the most frequent in French.\n\nSource: https://fr.wikipedia.org/wiki/La_Disparition_(roman)",
+    "explication": "An Oulipian feat, La Disparition contains not a single “e,” the most frequent letter in French; Gilbert Adair's English translation, A Void (1995), keeps the same constraint.\n\nSource: https://fr.wikipedia.org/wiki/La_Disparition_(roman) ; https://en.wikipedia.org/wiki/A_Void",
     "astuce": "In A Void, the “e” is what has gone missing: not a single one, not even in the title."
   },
   {
@@ -117,8 +115,7 @@
   },
   {
     "id": "e0b291ef-b3f9-4f7c-bf72-9b4a4cf76162",
-    "statut": "a-adapter",
-    "raison": "Œuvre française peu connue hors de France : la question, facile en français, devient obscure pour un public anglophone.",
+    "statut": "traduite",
     "enonce": "Which novel by Madame de La Fayette, published anonymously in 1678, is often considered the first French psychological novel?",
     "reponse": "The Princess of Cleves",
     "choix": [
@@ -137,8 +134,7 @@
   },
   {
     "id": "dc82888a-7331-4fc1-83d5-fc078c946f59",
-    "statut": "a-adapter",
-    "raison": "Œuvre française peu connue hors de France (titre anglais sans le « V. »), et astuce sur le double sens de « ravissement », approchée par l'anglais « ravishing » ; à relire.",
+    "statut": "traduite",
     "enonce": "Which novel by Marguerite Duras, published in 1964, follows a young woman whose fiancé is taken from her by another woman at a ball?",
     "reponse": "The Ravishing of Lol Stein",
     "choix": [
@@ -153,7 +149,7 @@
       "The Sea Wall": "A Duras novel published much earlier, without Lol V. Stein."
     },
     "explication": "The heroine is named Lola Valérie Stein, known as Lol V. Stein; her story is told by Jacques Hold, a man in love with her who reconstructs it and partly invents it.\n\nSource: https://fr.wikipedia.org/wiki/Le_Ravissement_de_Lol_V._Stein",
-    "astuce": "The RAVISHING of Lol Stein, as in carrying off: at the ball, another woman steals her fiancé."
+    "astuce": "The RAVISHING of Lol Stein, as in carrying off: at the ball, another woman carries off her fiancé."
   },
   {
     "id": "1fc5f15d-9f54-4af6-b497-135fe3c39557",
@@ -176,9 +172,8 @@
   },
   {
     "id": "776fa473-d7fd-4423-a330-304c682eb73b",
-    "statut": "a-adapter",
-    "raison": "Œuvre française peu connue hors de France, sous deux titres anglais (A Change of Heart, Second Thoughts), et question qui repose sur le « vous » français, que l'anglais « you » ne distingue pas.",
-    "enonce": "Which novel by Michel Butor, published in 1957 and awarded the Prix Renaudot, is written almost entirely in the second person plural (“vous”)?",
+    "statut": "traduite",
+    "enonce": "Which novel by Michel Butor, published in 1957 and awarded the Prix Renaudot, addresses its hero almost throughout in the second person, as the formal “vous”?",
     "reponse": "A Change of Heart",
     "choix": [
       "A Change of Heart",
@@ -191,13 +186,12 @@
       "Tropisms": "A collection by Nathalie Sarraute (1939), not written in the second person plural.",
       "The Opposing Shore": "A Julien Gracq novel (1951), a classic first-person narrative."
     },
-    "explication": "This unusual narrative choice places the reader inside the mind of the main character, a traveler on a train to Rome.\n\nSource: https://fr.wikipedia.org/wiki/La_Modification",
-    "astuce": "Addressed as “vous,” a traveler changes heart between Paris and Rome: that is the whole Change."
+    "explication": "This unusual narrative choice places the reader inside the mind of the main character, a traveler on a train to Rome. In Britain it was first translated as Second Thoughts (1958).\n\nSource: https://fr.wikipedia.org/wiki/La_Modification ; https://en.wikipedia.org/wiki/La_Modification",
+    "astuce": "Addressed as “you,” a traveler has a change of heart between Paris and Rome: that is the whole book."
   },
   {
     "id": "352127d0-90a2-4bb6-a203-c8ff3a279b61",
-    "statut": "a-adapter",
-    "raison": "Œuvre française peu connue hors de France : la question, facile en français, devient obscure pour un public anglophone ; et le titre anglais, plus long, distingue la bonne réponse.",
+    "statut": "traduite",
     "enonce": "Which novel by Michel Tournier, published in 1967, rewrites the Robinson Crusoe myth by reversing the relationship between the castaway and the Indigenous man he saved?",
     "reponse": "Friday, or The Other Island",
     "choix": [
@@ -349,8 +343,7 @@
   },
   {
     "id": "6ec47d17-6148-4536-9a2c-88dd99ce325f",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : la française repose sur « écarlate », absent du titre anglais ; proposition de remplacement à relire.",
+    "statut": "traduite",
     "enonce": "Which dystopian novel by the Canadian writer Margaret Atwood, published in 1985, depicts a theocracy in which fertile women are reduced to forced reproduction?",
     "reponse": "The Handmaid's Tale",
     "choix": [
@@ -365,7 +358,7 @@
       "The Blind Assassin": "The Atwood novel that won the Booker Prize in 2000."
     },
     "explication": "First published in Canada in the fall of 1985, the novel has become a landmark of feminist dystopia.\n\nSource: https://fr.wikipedia.org/wiki/La_Servante_écarlate",
-    "astuce": "Gilead's HANDMAIDS wear long red dresses: the Tale is told by one of these women in red."
+    "astuce": "Gilead's Handmaids wear long red dresses: the Tale is told by one of these women in red."
   },
   {
     "id": "e4718164-0381-40a6-8f5b-cbf25684961e",
@@ -763,8 +756,7 @@
   },
   {
     "id": "b59ce16e-9ab3-4e10-89d4-b2a9d04294f7",
-    "statut": "a-adapter",
-    "raison": "Œuvre française peu connue hors de France : la question, facile en français, devient obscure pour un public anglophone.",
+    "statut": "traduite",
     "enonce": "Which French novelist and poet, a founding member of Surrealism before breaking with the movement, wrote the novel Aurélien (1944)?",
     "reponse": "Louis Aragon",
     "choix": [

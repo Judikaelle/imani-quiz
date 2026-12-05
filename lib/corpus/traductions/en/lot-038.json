@@ -16,9 +16,8 @@
   },
   {
     "id": "839556a8-40dc-4414-b6f3-bf2ead414179",
-    "statut": "a-adapter",
-    "raison": "La question repose sur le nom français Bordeciel : en anglais la province s'appelle Skyrim, et l'énoncé donne la réponse ; l'astuce, bâtie sur ce nom, est à réécrire aussi.",
-    "enonce": "Which open-world action role-playing video game, released in 2011, is set in the fictional province of Skyrim?",
+    "statut": "traduite",
+    "enonce": "Which open-world action role-playing game, released in 2011, is set in Tamriel's northern province, homeland of the Nords?",
     "reponse": "The Elder Scrolls V: Skyrim",
     "choix": [
       "The Elder Scrolls V: Skyrim",
@@ -32,7 +31,7 @@
       "Dragon Age: Inquisition": "A BioWare game, released in 2014, set in the world of Thedas."
     },
     "explication": "Developed by Bethesda Game Studios, the game was re-released on so many platforms over more than a decade — up to the Nintendo Switch 2 in 2025 — that its re-releases became a running joke among players.\n\nSource: https://fr.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim",
-    "astuce": "SKY and RIM: SKYRIM, the rim of the sky — word for word the French name, Bordeciel."
+    "astuce": "“Fus Ro Dah!”: the Dragonborn's shout turned the fifth Elder Scrolls game into a meme."
   },
   {
     "id": "5c5809b8-f9c4-4876-bd81-3342aa5e945a",
@@ -244,8 +243,7 @@
   },
   {
     "id": "98e30080-7c68-4245-bcf2-7d934a033b02",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : la note de Duke Nukem 3D le dit sorti « trois ans après Doom », alors qu'il sort en janvier 1996, un peu plus de deux ans après Doom (décembre 1993).",
+    "statut": "traduite",
     "enonce": "Which 1992 first-person shooter, in which the player escapes from a Nazi fortress, is considered one of the genre's major forerunners?",
     "reponse": "Wolfenstein 3D",
     "choix": [
@@ -255,11 +253,11 @@
       "Rise of the Triad"
     ],
     "notesParChoix": {
-      "Duke Nukem 3D": "Shooter by 3D Realms released in 1996, three years after Doom.",
+      "Duke Nukem 3D": "Shooter by 3D Realms released in 1996, just over two years after Doom.",
       "Hexen": "Shooter developed by Raven Software and released in 1995; id Software was only its publisher.",
       "Rise of the Triad": "Apogee shooter released in 1994, first conceived as a sequel to Wolfenstein 3D."
     },
-    "explication": "Developed by id Software, it draws on Muse Software's “Castle Wolfenstein” games (1981 and 1984); the studio followed up with “Doom” in 1993.\n\nSource: https://fr.wikipedia.org/wiki/Wolfenstein_3D",
+    "explication": "Developed by id Software, it draws on Muse Software's “Castle Wolfenstein” games (1981 and 1984); the studio followed up with “Doom” in 1993.\n\nSources: https://fr.wikipedia.org/wiki/Wolfenstein_3D ; https://en.wikipedia.org/wiki/Duke_Nukem_3D ; https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
     "astuce": "WOLF + STEIN, 'wolf stone': a Nazi castle. Hexen, by contrast, means 'witches'."
   },
   {
@@ -317,8 +315,7 @@
   },
   {
     "id": "df70af56-2559-4e32-82ca-a2590bb3927a",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : la française traduit le titre anglais (« le chevalier creux »), ce qui n'apprend rien à un public anglophone ; proposée à la place une glose sur le titre, à relire.",
+    "statut": "traduite",
     "enonce": "Which indie metroidvania platformer, developed by Team Cherry in Australia and released in 2017, features a small insect knight exploring a ruined underground kingdom?",
     "reponse": "Hollow Knight",
     "choix": [
@@ -329,7 +326,7 @@
     ],
     "notesParChoix": null,
     "explication": "Developed by just three people, plus a composer, after a modest crowdfunding campaign, the game became a major benchmark of the indie metroidvania genre, praised for the unexpected scale of its world and its hand-drawn art direction.\n\nSource: https://fr.wikipedia.org/wiki/Hollow_Knight",
-    "astuce": "Hollow Knight: KNIGHT for the little armored bug, HOLLOW for what it is inside."
+    "astuce": "The little bug knight roams HALLOWNEST, a fallen kingdom whose name echoes HOLLOW."
   },
   {
     "id": "fa448542-52fa-41b7-abaf-4299167b853b",
@@ -699,7 +696,7 @@
       "Tango Gameworks": "Studio founded by Shinji Mikami, creator of The Evil Within.",
       "Ninja Theory": "British studio known for Hellblade, unrelated to Resident Evil."
     },
-    "explication": "According to Video Games Chronicle, M-Two, an Osaka studio headed by former Capcom producer Tatsuya Minami, ex-CEO of PlatinumGames, had been leading the remake since 2018, but its version, too faithful to the original, failed to win Capcom over, and Capcom took it in-house in early 2021 with many members of the Resident Evil 2 remake team.\n\nSource: https://fr.wikipedia.org/wiki/Resident_Evil_4_(jeu_vidéo,_2023)",
+    "explication": "According to Video Games Chronicle, M-Two, an Osaka studio headed by former Capcom producer Tatsuya Minami, ex-CEO of PlatinumGames, had been leading the remake since 2018, but its version, too faithful to the original, failed to win Capcom over, and Capcom took it in-house in early 2021 with many members of the Resident Evil 2 remake team.\n\nSources: https://fr.wikipedia.org/wiki/Resident_Evil_4_(jeu_vidéo,_2023) ; https://gematsu.com/2021/01/rumor-resident-evil-4-remake-overhauled-as-capcom-development-division-1-takes-over",
     "astuce": "M-TWO sounds like 'me too': a studio that led the remake until Capcom took it back in-house."
   },
   {

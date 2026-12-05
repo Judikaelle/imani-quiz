@@ -77,8 +77,7 @@
   },
   {
     "id": "dc338865-0183-4bc7-a8b6-7438816ba06f",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : jeu sur le français « hélas », traduit avec sa glose faute d'équivalent anglais.",
+    "statut": "traduite",
     "enonce": "Which theorem of convex geometry, proved in 1913 by an Austrian mathematician, states that in n-dimensional space, if every intersection of n+1 convex sets from a finite family is nonempty, then the intersection of the whole family is nonempty?",
     "reponse": "Helly's theorem",
     "choix": [
@@ -93,7 +92,7 @@
       "The Sylvester–Gallai theorem": "Concerns the alignment of points, not convex sets."
     },
     "explication": "Eduard Helly didn't publish his own proof until 1923: in the meantime, Johann Radon had published another in 1921, based on the lemma that bears his name. The result is a pillar of combinatorial convex geometry.\n\nSource: https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Helly",
-    "astuce": "Helly sounds like hélas, French for “alas”: alas, one more — in dimension n, check n+1, never n."
+    "astuce": "In the plane, check the sets three at a time: in dimension n, Helly always asks for n+1."
   },
   {
     "id": "bdf1e8e0-1774-47ff-b216-84f25f68ea5b",
@@ -211,8 +210,7 @@
   },
   {
     "id": "1d981e38-5516-43bf-b764-d0a941c584b3",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : jeu sur le français « vivre » (VIVIani), traduit avec sa glose faute d'équivalent anglais ; la française tutoyait en outre le joueur.",
+    "statut": "traduite",
     "enonce": "Which theorem of geometry, due to a disciple of Galileo, states that for any point inside an equilateral triangle, the sum of the distances from that point to the three sides is constant?",
     "reponse": "Viviani's theorem",
     "choix": [
@@ -288,8 +286,7 @@
   },
   {
     "id": "c40bab00-778b-415e-9795-97292ccabd7f",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : de Moivre avait démontré dès 1733 le cas binomial (théorème de de Moivre-Laplace), et la première preuve rigoureuse du cas général est de Lyapunov (1901) ; « démontré pour la première fois par Laplace en 1809 » se discute.",
+    "statut": "traduite",
     "enonce": "Which theorem of probability states that the sum of a large number of independent, identically distributed random variables with finite variance tends to follow a normal distribution, whatever that distribution is?",
     "reponse": "The central limit theorem",
     "choix": [
@@ -303,7 +300,7 @@
       "Bayes' theorem": "Concerns conditional probabilities — a different subject.",
       "Markov's inequality": "Bounds the probability that a nonnegative variable exceeds a given value."
     },
-    "explication": "First proved by Laplace in 1809, it explains why the normal distribution (the bell curve) is everywhere in statistics: all it takes is for the summed variables to have finite variance.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_central_limite",
+    "explication": "Abraham de Moivre glimpsed a first case as early as 1733, for coin tossing; in 1810 Laplace extended it to sums of arbitrary variables, and the name “central limit theorem” only came in 1920, from George Pólya. It explains why the normal distribution, the bell curve, is everywhere: a height, a measurement error, an exam score add up a host of small independent effects, and their sum takes the shape of a bell, whatever the distribution of each. The only condition, or nearly: each variable must have finite variance.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_central_limite",
     "astuce": "Large numbers: the mean settles down; central limit: its deviations draw a bell."
   },
   {
@@ -346,23 +343,22 @@
   },
   {
     "id": "0ffcd138-1710-4f93-9f9a-395828dac401",
-    "statut": "a-adapter",
-    "raison": "Nom français différent de l'anglais : le théorème s'y appelle d'abord Picard-Lindelöf, Cauchy-Lipschitz n'étant qu'un second nom ; envisager « The Picard–Lindelöf theorem » en réponse, l'astuce à reprendre en conséquence.",
+    "statut": "traduite",
     "enonce": "Which theorem guarantees that a differential equation y' = f(t, y), with f continuous and locally satisfying |f(t, a) − f(t, b)| ≤ k|a − b|, has a unique maximal solution satisfying a given initial condition?",
-    "reponse": "The Cauchy–Lipschitz theorem",
+    "reponse": "The Picard–Lindelöf theorem",
     "choix": [
-      "The Cauchy–Lipschitz theorem",
+      "The Picard–Lindelöf theorem",
       "The Banach fixed-point theorem",
       "Rolle's theorem",
       "The intermediate value theorem"
     ],
     "notesParChoix": {
-      "The Banach fixed-point theorem": "This theorem guarantees a unique fixed point for a contraction mapping — a tool used to prove Cauchy–Lipschitz.",
+      "The Banach fixed-point theorem": "This theorem guarantees a unique fixed point for a contraction mapping — a tool used to prove Picard–Lindelöf.",
       "Rolle's theorem": "This theorem states that the derivative of a function vanishes between two points where it takes the same value.",
       "The intermediate value theorem": "This theorem guarantees that a continuous function on an interval takes every value between f(a) and f(b)."
     },
-    "explication": "Its strengthened version also shows that the solution depends continuously on the initial condition; it is sometimes called the Picard–Lindelöf theorem.\n\nSource: https://fr.wikipedia.org/wiki/Théorème_de_Cauchy-Lipschitz",
-    "astuce": "Initial value: CAUCHY problem; the k inequality: LIPSCHITZ condition. Hence both names."
+    "explication": "Its strengthened version also shows that the solution depends continuously on the initial condition; it is also called the Cauchy–Lipschitz theorem, the usual name in France.\n\nSource: https://en.wikipedia.org/wiki/Picard–Lindelöf_theorem ; https://fr.wikipedia.org/wiki/Théorème_de_Cauchy-Lipschitz",
+    "astuce": "The k inequality is a Lipschitz condition, and Picard's iterations converge to the unique solution."
   },
   {
     "id": "66f48dd5-79cc-4598-ac77-46579d13802d",
@@ -404,8 +400,7 @@
   },
   {
     "id": "2040157d-684c-46a9-b971-740a6ab62fce",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : jeu sur le français « fermer » (FERMAT), traduit avec sa glose faute d'équivalent anglais.",
+    "statut": "traduite",
     "enonce": "Which theorem states that for every prime p and every integer a, the number a^p − a is always divisible by p?",
     "reponse": "Fermat's little theorem",
     "choix": [
@@ -420,7 +415,7 @@
       "Euler's theorem": "Generalizes Fermat's little theorem to any modulus via Euler's totient function."
     },
     "explication": "Not to be confused with Fermat's Last Theorem (on x^n+y^n=z^n): Fermat's little theorem is a result of modular arithmetic, underlying primality tests and RSA encryption.\n\nSource: https://fr.wikipedia.org/wiki/Petit_théorème_de_Fermat",
-    "astuce": "Modulo p, a^p comes back to a: the loop closes (se FERME, in French) — FERMAT's little theorem."
+    "astuce": "The LITTLE one is a^p ≡ a (mod p); the LAST, on x^n + y^n = z^n, waited 358 years for a proof."
   },
   {
     "id": "b3e5e9dc-26bf-43fc-8342-6dc78fb4c6f7",

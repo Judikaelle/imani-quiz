@@ -1,8 +1,7 @@
 [
   {
     "id": "9c6e8ca2-ccfa-4f02-aefc-4575de545f68",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel dans l'astuce : Rome et le Vatican sont deux capitales européennes plus proches l'une de l'autre que Vienne et Bratislava.",
+    "statut": "traduite",
     "enonce": "Vienna is the capital of which country?",
     "reponse": "Austria",
     "choix": [
@@ -11,8 +10,12 @@
       "Slovakia",
       "Switzerland"
     ],
-    "notesParChoix": null,
-    "explication": "Vienna is the capital of Austria (Europe).\n\nSource: https://www.wikidata.org/wiki/Q40#inverse",
+    "notesParChoix": {
+      "Hungary": "Its capital is Budapest.",
+      "Slovakia": "Its capital is Bratislava, only about 55 km from Vienna.",
+      "Switzerland": "Its federal city is Bern."
+    },
+    "explication": "Vienna has about two million inhabitants, nearly a quarter of Austria's population. Home of the Habsburgs for six centuries, the city is now one of the four main seats of the United Nations, and also hosts the International Atomic Energy Agency and OPEC.\n\nSource: https://en.wikipedia.org/wiki/Vienna ; https://en.wikipedia.org/wiki/Hofburg",
     "astuce": "Sisi, empress of AUSTRIA, had private apartments in Vienna's Hofburg."
   },
   {
@@ -384,8 +387,7 @@
   },
   {
     "id": "a9db7d2a-ca46-4737-8585-114cda1ffa2b",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : Marignan (1515) est la date-repère des écoliers français, inconnue d'un public anglophone.",
+    "statut": "traduite",
     "enonce": "In what year did Martin Luther make public his 95 Theses against the sale of indulgences, the founding event of the Protestant Reformation?",
     "reponse": "1517",
     "choix": [
@@ -400,7 +402,7 @@
       "1555": "The year of the Peace of Augsburg, which organized coexistence between Catholics and Lutherans in the Empire."
     },
     "explication": "On October 31, 1517, Martin Luther made public his 95 Theses criticizing the practice of indulgences, a text that set off the Protestant Reformation.\n\nSource: https://fr.wikipedia.org/wiki/Martin_Luther",
-    "astuce": "Two years after Marignano (1515), Luther launches the Reformation: 1517."
+    "astuce": "The Reformation turned 500 in 2017, so Luther's 95 Theses date from 1517."
   },
   {
     "id": "9e667e33-3135-4d24-a667-e6dfda44e3fd",
@@ -609,8 +611,7 @@
   },
   {
     "id": "074c58fa-275d-4aaf-b9f9-cb55fa867536",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : Marignan (1515) est la date-repère des écoliers français, inconnue d'un public anglophone.",
+    "statut": "traduite",
     "enonce": "In what year did Henry V's English army crush a French army that outnumbered it, at the Battle of Agincourt?",
     "reponse": "1415",
     "choix": [
@@ -625,7 +626,7 @@
       "1429": "The year Joan of Arc lifted the siege of Orléans, turning the tide of the war."
     },
     "explication": "On October 25, 1415, despite being clearly outnumbered, the army of Henry V of England inflicted a disastrous defeat on the French knights at Agincourt.\n\nSource: https://fr.wikipedia.org/wiki/Bataille_d'Azincourt",
-    "astuce": "Agincourt is Marignano (1515) minus a century: 1415."
+    "astuce": "Agincourt came exactly 400 years before Waterloo (1815): 1415."
   },
   {
     "id": "9c3a7b28-9d48-444e-bac4-9efeac94bea7",
@@ -743,8 +744,7 @@
   },
   {
     "id": "ce0b7c02-6b6d-485b-98c0-9b2f5c30c40b",
-    "statut": "a-adapter",
-    "raison": "Référence surtout française : question « facile » en France, pointue ailleurs, et les notes citent le PACS et Noël Mamère, peu connus hors de France.",
+    "statut": "traduite",
     "enonce": "In what year was the law opening marriage to same-sex couples promulgated in France?",
     "reponse": "2013",
     "choix": [

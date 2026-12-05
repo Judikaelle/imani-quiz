@@ -31,8 +31,7 @@
   },
   {
     "id": "45ec2c22-9e75-4023-9814-66acbf0562e9",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'explication range le pays en « (Europe) », alors qu'Ankara est en Anatolie, donc en Asie, comme 97 % de la Turquie.",
+    "statut": "traduite",
     "enonce": "Ankara is the capital of which country?",
     "reponse": "Turkey",
     "choix": [
@@ -42,7 +41,7 @@
       "Iran"
     ],
     "notesParChoix": null,
-    "explication": "Ankara is the capital of Turkey (Europe).\n\nSource: https://www.wikidata.org/wiki/Q43#inverse",
+    "explication": "Ankara is the capital of Turkey (Asia).\n\nSource: https://www.wikidata.org/wiki/Q43#inverse ; https://en.wikipedia.org/wiki/Ankara",
     "astuce": "Atatürk moved the capital from Istanbul to Ankara, in Anatolia: Turkish, no longer Ottoman."
   },
   {
@@ -96,8 +95,7 @@
   },
   {
     "id": "8f9a6836-b2f0-40af-a2f1-32b983a3f0de",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'explication range le pays en « (Europe) », alors qu'Astana et l'essentiel du Kazakhstan sont en Asie centrale.",
+    "statut": "traduite",
     "enonce": "Astana is the capital of which country?",
     "reponse": "Kazakhstan",
     "choix": [
@@ -107,8 +105,8 @@
       "Uzbekistan"
     ],
     "notesParChoix": null,
-    "explication": "Astana is the capital of Kazakhstan (Europe).\n\nSource: https://www.wikidata.org/wiki/Q232#inverse",
-    "astuce": "Astana just means “capital” in Kazakh. The city was renamed five times; Kazakhstan, never."
+    "explication": "Astana is the capital of Kazakhstan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q232#inverse ; https://en.wikipedia.org/wiki/Astana",
+    "astuce": "Astana just means “capital” in Kazakh; the city was renamed five times, Kazakhstan never."
   },
   {
     "id": "9d173a4d-6e42-401d-b698-d09a5d2deb80",
@@ -256,8 +254,7 @@
   },
   {
     "id": "6fc10772-2809-46c9-aa4f-c85cf1a04967",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel dans l'astuce : la « ville ronde » a été fondée en 762 par al-Mansur, grand-père de Haroun al-Rachid, qui n'y a que régné.",
+    "statut": "traduite",
     "enonce": "Baghdad is the capital of which country?",
     "reponse": "Iraq",
     "choix": [
@@ -268,7 +265,7 @@
     ],
     "notesParChoix": null,
     "explication": "Baghdad is the capital of Iraq (Asia).\n\nSource: https://www.wikidata.org/wiki/Q796#inverse",
-    "astuce": "Baghdad, on the Tigris: the Abbasid capital, the “Round City” of Harun al-Rashid. Iraq."
+    "astuce": "Baghdad, on the Tigris, Abbasid capital and al-Mansur's “Round City”: Iraq."
   },
   {
     "id": "42442458-6f01-4631-84d2-7550b8afe877",
@@ -287,8 +284,7 @@
   },
   {
     "id": "266a14da-33ef-4fa9-bc02-de437dacddbd",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel dans l'astuce : il n'y a pas d'« empire de Tombouctou » ; c'est l'empire du Mali (puis l'empire songhaï) qui tenait Tombouctou — « heir to the Mali Empire » serait juste.",
+    "statut": "traduite",
     "enonce": "Bamako is the capital of which country?",
     "reponse": "Mali",
     "choix": [
@@ -299,7 +295,7 @@
     ],
     "notesParChoix": null,
     "explication": "Bamako is the capital of Mali (Africa).\n\nSource: https://www.wikidata.org/wiki/Q912#inverse",
-    "astuce": "Bamako, on the Niger: Mali, heir to the empire of Timbuktu."
+    "astuce": "Bamako, on the Niger: Mali, named after the medieval Mali Empire."
   },
   {
     "id": "71909341-c00f-4bc3-bac8-13a1b0080b21",
@@ -423,8 +419,7 @@
   },
   {
     "id": "b17b1611-a2e2-4398-85fb-ea9198a59de5",
-    "statut": "a-adapter",
-    "raison": "Astuce hors sujet (elle parle de la Norvège et de l'Union européenne), traduite telle quelle : à réécrire pour Bissau.",
+    "statut": "traduite",
     "enonce": "Bissau is the capital of which country?",
     "reponse": "Guinea-Bissau",
     "choix": [
@@ -435,7 +430,7 @@
     ],
     "notesParChoix": null,
     "explication": "Bissau is the capital of Guinea-Bissau (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1007#inverse",
-    "astuce": "Norway voted no in two referendums, 1972 and 1994: it's in the European Economic Area, not the EU."
+    "astuce": "Bissau: Guinea-Bissau, Portuguese-speaking — not to be confused with Guinea or Equatorial Guinea."
   },
   {
     "id": "86e96cd0-67d1-4d4a-86cc-6de9d60509e4",
@@ -514,8 +509,7 @@
   },
   {
     "id": "994ddca8-4cb9-4325-9bcf-57742d09fe13",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel dans l'astuce : la Moldavie, voisine et proposée en piège, est elle aussi de langue latine (roumanophone) ; « seul pays latin de la région » est faux.",
+    "statut": "traduite",
     "enonce": "Bucharest is the capital of which country?",
     "reponse": "Romania",
     "choix": [
@@ -526,7 +520,7 @@
     ],
     "notesParChoix": null,
     "explication": "Bucharest is the capital of Romania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q218#inverse",
-    "astuce": "Bucharest: Romania, the region's only Latin country, surrounded by Slavic languages and Hungarian."
+    "astuce": "Bucharest: Romania; neighboring Moldova also speaks Romanian, but its capital is Chișinău."
   },
   {
     "id": "2c9d517a-ad60-40f0-bb77-3af0555868a9",

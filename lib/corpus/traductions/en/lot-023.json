@@ -1,22 +1,21 @@
 [
   {
     "id": "159358d5-f2d9-4619-9b5f-567d8f2ba629",
-    "statut": "a-adapter",
-    "raison": "Le leurre « Et » vient du français « étain » et l'explication repose sur l'ancien français « estain » : sans effet pour un public anglais (remplacer Et par Ti, par exemple, et réécrire la fin de l'explication).",
+    "statut": "traduite",
     "enonce": "What is the chemical symbol for tin, inherited from the Latin “stannum”?",
     "reponse": "Sn",
     "choix": [
       "Sn",
-      "Et",
+      "Ti",
       "St",
       "Es"
     ],
     "notesParChoix": {
-      "Et": "It isn't the symbol of any recognized chemical element.",
+      "Ti": "That's the symbol for titanium, not tin.",
       "St": "It isn't the symbol of any recognized chemical element.",
       "Es": "That's the symbol for einsteinium, not tin."
     },
-    "explication": "Tin, the element with atomic number 50, has the symbol Sn, from the Latin stannum. In Old French it was spelled “estain”: the S left the word, not the symbol.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89tain",
+    "explication": "Tin, the element with atomic number 50, has the symbol Sn, from its Latin name stannum, like iron (Fe, ferrum) and lead (Pb, plumbum), whose symbols also keep their Latin names.\n\nSource: https://fr.wikipedia.org/wiki/%C3%89tain",
     "astuce": "Sn for stannum: bend a tin bar and it crackles, the famous \"tin cry.\""
   },
   {
@@ -637,9 +636,8 @@
   },
   {
     "id": "ab311d95-5e67-40dd-9a89-a64628130574",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'expérience de la goutte d'huile est d'ordinaire datée de 1909 (avec Fletcher) ; « à partir de 1908 » renverrait aux essais antérieurs sur gouttes d'eau, à vérifier.",
-    "enonce": "Which experiment, conducted by Robert Millikan from 1908 and published in 1913, made it possible to measure precisely the elementary electric charge of the electron?",
+    "statut": "traduite",
+    "enonce": "Which experiment, conducted by Robert Millikan from 1909 and published in 1913, made it possible to measure precisely the elementary electric charge of the electron?",
     "reponse": "The oil drop experiment",
     "choix": [
       "The oil drop experiment",
@@ -652,7 +650,7 @@
       "The Crookes tube experiment": "These cathode ray tubes enabled J.J. Thomson to discover the electron in 1897, before Millikan precisely measured its charge.",
       "The mass spectrometer": "This instrument is used to measure the mass-to-charge ratio of ions, a technique distinct from Millikan's experiment."
     },
-    "explication": "Millikan and his student Harvey Fletcher sprayed electrically charged oil droplets between the two plates of a capacitor: their charges were all whole-number multiples of the same value, the elementary charge. This work, along with his work on the photoelectric effect, counted toward his 1923 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Expérience_de_la_goutte_d%27huile_de_Millikan",
+    "explication": "Millikan and his student Harvey Fletcher sprayed electrically charged oil droplets between the two plates of a capacitor: their charges were all whole-number multiples of the same value, the elementary charge. This work, along with his work on the photoelectric effect, counted toward his 1923 Nobel Prize in Physics.\n\nSource: https://fr.wikipedia.org/wiki/Expérience_de_la_goutte_d%27huile_de_Millikan ; https://www.britannica.com/science/Millikan-oil-drop-experiment",
     "astuce": "Water drops evaporated too fast, so Millikan switched to oil, the kind used in clocks."
   },
   {
@@ -885,18 +883,21 @@
   },
   {
     "id": "11af4395-9ee3-4128-bc47-0bc30029ca42",
-    "statut": "a-adapter",
-    "raison": "Question sur le vocabulaire français : le leurre « le crédit » est le mot anglais lui-même (« The credit » contre « The credits »), et la fin de l'explication parle du faux ami ; remplacer le leurre et retirer la dernière phrase.",
+    "statut": "traduite",
     "enonce": "What is the name of the sequence, at the beginning or end of a film, presenting the names of the cast and the crew who took part in making it?",
     "reponse": "The credits",
     "choix": [
       "The credits",
-      "The credit",
+      "The billing",
       "The title card",
       "The epilogue"
     ],
-    "notesParChoix": null,
-    "explication": "Since the rise of superhero movies, staying until the very end of the credits is sometimes rewarded with a bonus scene. In English, they're called “credits”: “le crédit” is only a false friend.\n\nSource: https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9rique_(%C5%93uvre)",
+    "notesParChoix": {
+      "The billing": "Billing is the order and prominence of names in a film's publicity, such as posters, not the on-screen sequence.",
+      "The title card": "A title card is a single shot of text, which can be one part of the credits but not the whole sequence.",
+      "The epilogue": "An epilogue is a closing part of the story itself, not the list of who made the film."
+    },
+    "explication": "Since the rise of superhero movies, staying until the very end of the credits is sometimes rewarded with a bonus scene.\n\nSource: https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9rique_(%C5%93uvre)",
     "astuce": null
   },
   {

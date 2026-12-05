@@ -440,8 +440,7 @@
  },
  {
   "id": "55b5a68d-12a6-44ad-b70a-b3bbfbe9bba9",
-  "statut": "a-adapter",
-  "raison": "astuce à réécrire : jeu sur le français « rigoler », traduit avec sa glose faute de mieux.",
+  "statut": "traduite",
   "enonce": "Which Italian opera features a court jester whose daughter, Gilda, is seduced by the Duke of Mantua disguised as a poor student?",
   "reponse": "Rigoletto",
   "choix": [
@@ -456,7 +455,7 @@
    "Nabucco": "Verdi opera premiered at La Scala in 1842, about the Babylonian king Nebuchadnezzar, famous for the chorus “Va, pensiero.”"
   },
   "explication": "Premiered in 1851 at La Fenice in Venice, based on Victor Hugo's “Le roi s'amuse,” this Verdi opera contains the aria “La donna è mobile,” one of the most famous in the repertoire. Fearing copies, Verdi handed the score to the tenor only a few days before the premiere, making him swear not to sing or whistle it in public.\n\nSource: https://fr.wikipedia.org/wiki/Rigoletto",
-  "astuce": "RIGOletto echoes the French rigoler, “to laugh”: he's the jester who makes the court laugh."
+  "astuce": "In Rigoletto, the Duke sings “La donna è mobile” while the jester plots his murder."
  },
  {
   "id": "9c53185d-62c9-4281-aac3-fbdfd1d78a42",
@@ -623,8 +622,7 @@
  },
  {
   "id": "2aa293f9-e69c-499b-8e32-0be617d26c80",
-  "statut": "a-adapter",
-  "raison": "astuce à réécrire : jeu sur le français « casse », traduit avec sa glose faute de mieux.",
+  "statut": "traduite",
   "enonce": "Which Spanish painter founded Cubism together with Georges Braque?",
   "reponse": "Pablo Picasso",
   "choix": [
@@ -633,9 +631,13 @@
    "Joan Miró",
    "Francisco de Goya"
   ],
-  "notesParChoix": null,
+  "notesParChoix": {
+   "Salvador Dalí": "Spanish Surrealist, famous for the melting clocks of The Persistence of Memory (1931).",
+   "Joan Miró": "Catalan painter close to Surrealism, known for colorful, dreamlike signs and shapes.",
+   "Francisco de Goya": "Spanish master who died in 1828, nearly eighty years before Cubism."
+  },
   "explication": "Cubism breaks objects down into geometric forms seen from several angles at once — a radical break with the classical perspective inherited from the Renaissance.\n\nSource: https://fr.wikipedia.org/wiki/Pablo_Picasso",
-  "astuce": "PiCASSO CASSE (“breaks,” in French) objects into geometric facets: that's Cubism."
+  "astuce": "Picasso's Les Demoiselles d'Avignon (1907) is seen as the first step toward Cubism."
  },
  {
   "id": "2f1c79ae-8061-4a46-b8d5-8419c3391342",
@@ -707,8 +709,7 @@
  },
  {
   "id": "99f32c84-0726-49a1-814f-9175e3169847",
-  "statut": "a-adapter",
-  "raison": "Fait douteux, traduit tel quel : en 1855, c'est le jury de l'Exposition universelle (pas du Salon) qui écarte « Un enterrement à Ornans », déjà exposé au Salon de 1850-1851. Et astuce à réécrire : jeu sur « courbettes ».",
+  "statut": "traduite",
   "enonce": "Which 19th-century French painter, leader of the Realist movement, painted “A Burial at Ornans”?",
   "reponse": "Gustave Courbet",
   "choix": [
@@ -722,8 +723,8 @@
    "Honoré Daumier": "Lithographer and caricaturist, known for his political satires.",
    "Édouard Manet": "A forerunner of modern painting, often wrongly taken for a father of Impressionism."
   },
-  "explication": "In 1855, the Salon jury rejected “A Burial at Ornans”: Courbet then built his own “Pavilion of Realism” on Avenue Montaigne, where he showed forty of his works.\n\nSource: https://fr.wikipedia.org/wiki/Gustave_Courbet",
-  "astuce": "COURBET makes no courbettes (French for “bowing and scraping”): he paints reality, unflattered."
+  "explication": "In 1855, the jury of the Exposition Universelle rejected “A Burial at Ornans”: Courbet then built his own “Pavilion of Realism” on Avenue Montaigne, where he showed forty of his works.\n\nSource: https://fr.wikipedia.org/wiki/Gustave_Courbet ; https://fr.wikipedia.org/wiki/Un_enterrement_%C3%A0_Ornans",
+  "astuce": "Courbet painted a village funeral nearly 7 m wide, a scale once kept for history painting."
  },
  {
   "id": "770bcc05-7ad0-48f6-a342-89e7895723ad",
@@ -765,8 +766,7 @@
  },
  {
   "id": "016eced8-c472-4cc4-9fad-0ad6f61b767a",
-  "statut": "a-adapter",
-  "raison": "astuce à réécrire : jeu sur « mon étang », traduit avec sa glose faute de mieux.",
+  "statut": "traduite",
   "enonce": "Which French painter, leader of the Impressionist movement, painted the “Water Lilies” series in his garden at Giverny?",
   "reponse": "Claude Monet",
   "choix": [
@@ -775,9 +775,13 @@
    "Edgar Degas",
    "Camille Pissarro"
   ],
-  "notesParChoix": null,
+  "notesParChoix": {
+   "Pierre-Auguste Renoir": "Impressionist painter of figures and Parisian leisure, as in Bal du moulin de la Galette.",
+   "Edgar Degas": "Painter of ballet dancers, who preferred to be called a Realist rather than an Impressionist.",
+   "Camille Pissarro": "The eldest of the Impressionists, who settled at Éragny, not Giverny."
+  },
   "explication": "The term “Impressionism” actually comes from a mocking critic commenting on his painting “Impression, Sunrise” (1872).\n\nSource: https://fr.wikipedia.org/wiki/Claude_Monet",
-  "astuce": "MONET sounds like mon étang, French for “my pond”: the one at Giverny, covered in water lilies."
+  "astuce": "Monet had a pond made at Giverny and painted its water lilies some 250 times."
  },
  {
   "id": "6a65301e-2d84-406e-88eb-b6887e92e803",
@@ -800,8 +804,7 @@
  },
  {
   "id": "722c9e96-3b51-40c6-a974-018a4d06b9cc",
-  "statut": "a-adapter",
-  "raison": "astuce à réécrire : jeu sur « poussin », traduit avec sa glose faute de mieux.",
+  "statut": "traduite",
   "enonce": "Which French painter, who spent most of his career in Rome, painted “The Arcadian Shepherds”?",
   "reponse": "Nicolas Poussin",
   "choix": [
@@ -816,7 +819,7 @@
    "Charles Le Brun": "Louis XIV's official painter, decorator of the Palace of Versailles."
   },
   "explication": "Nicolas Poussin (1594-1665), a major figure of French Classicism, lived mainly in Rome. The Arcadian Shepherds (c. 1638) is held at the Louvre.\n\nSource: https://fr.wikipedia.org/wiki/Nicolas_Poussin",
-  "astuce": "Shepherds painted by a POUSSIN (French for “chick”): you'd think you were on a farm."
+  "astuce": "Poussin's shepherds gather at a tomb inscribed “Et in Arcadia ego”: death, even in Arcadia."
  },
  {
   "id": "8d013d97-e3a4-4026-bcc7-fccfd7b9ed5f",

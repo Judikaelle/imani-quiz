@@ -133,8 +133,7 @@
   },
   {
     "id": "2e3de6a9-c51e-4410-a99b-9ac33bb6fc68",
-    "statut": "a-adapter",
-    "raison": "Date de sortie française (17 décembre 2025) traduite telle quelle : pour un public anglophone, la sortie américaine (19 décembre 2025) serait plus parlante.",
+    "statut": "traduite",
     "enonce": "Which third installment of James Cameron's “Avatar” saga hit theaters in December 2025, introducing a new, warlike Na'vi tribe?",
     "reponse": "Avatar: Fire and Ash",
     "choix": [
@@ -148,7 +147,7 @@
       "Avatar: Frontiers of Pandora": "A Ubisoft video game released in 2023, set between the first two films: not a film in the saga.",
       "Avatar: The Last Airbender": "A Nickelodeon animated series (2005–2008), adapted by Netflix in 2024: a different “Avatar,” unconnected with James Cameron."
     },
-    "explication": "“Avatar: Fire and Ash,” the third film in James Cameron's saga, was released in France on December 17, 2025; it centers on the arrival of an aggressive Na'vi tribe, the Ash People.\n\nSource: https://fr.wikipedia.org/wiki/Avatar_:_De_feu_et_de_cendres",
+    "explication": "Avatar: Fire and Ash, the third film in James Cameron's saga, was released in the United States on December 19, 2025; it centers on the arrival of an aggressive Na'vi clan, the Mangkwan, or Ash People.\n\nSource: https://en.wikipedia.org/wiki/Avatar:_Fire_and_Ash",
     "astuce": "After water, fire: the third Avatar is “Fire and Ash.”"
   },
   {
@@ -779,8 +778,7 @@
   },
   {
     "id": "cb698f97-dd95-4487-a5c9-14e1d6711fff",
-    "statut": "a-adapter",
-    "raison": "Explication centrée sur un record de plongée français (Jérémie Morizet), peu parlant hors de France : à remplacer par un fait sur la fosse elle-même.",
+    "statut": "traduite",
     "enonce": "Reaching nearly 10,800 meters at the Horizon Deep, which Pacific ocean trench is the second deepest in the world?",
     "reponse": "Tonga Trench",
     "choix": [
@@ -794,7 +792,7 @@
       "Philippine Trench": "About 10,540 m deep, behind the Tonga Trench.",
       "Peru–Chile Trench": "The deepest trench off South America, but only about 8,065 m."
     },
-    "explication": "In October 2024, French oceanaut Jérémie Morizet set the French record for the deepest dive there, descending to 10,806 meters.\n\nSource: https://actu.fr/societe/le-cotentinois-jeremie-morizet-entre-dans-lhistoire-de-la-plongee-sous-marine-avec-un-nouveau-record_61728952.html",
+    "explication": "The Horizon Deep, the deepest point in the Southern Hemisphere, is named after the Scripps Institution of Oceanography's research vessel Horizon, whose crew found it in December 1952.\n\nSource: https://en.wikipedia.org/wiki/Horizon_Deep",
     "astuce": "Challenger in the Marianas, Horizon in the Tongas: two abysses named after a ship."
   },
   {

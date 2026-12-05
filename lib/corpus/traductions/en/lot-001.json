@@ -644,8 +644,7 @@
   },
   {
     "id": "a002f093-dc8d-45ad-93fe-72f30e44235d",
-    "statut": "a-adapter",
-    "raison": "Personnalité et concept surtout connus du public francophone (aucune traduction anglaise établie de « valence différentielle des sexes »), et les trois autres propositions sont des chercheuses françaises peu connues ailleurs.",
+    "statut": "traduite",
     "enonce": "Which French anthropologist coined the concept of the “differential valence of the sexes” to describe the hierarchy between masculine and feminine found in every society?",
     "reponse": "Françoise Héritier",
     "choix": [
@@ -702,8 +701,7 @@
   },
   {
     "id": "d905fd98-a18f-49fb-8833-6901b7050bf1",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : le contrapposto est d'ordinaire daté du début du Ve siècle av. J.-C. (l'Éphèbe de Kritios, vers 480), non de la fin du VIe.",
+    "statut": "traduite",
     "enonce": "What do you call the body posture inherited from ancient sculpture, in which the weight rests on one leg?",
     "reponse": "Contrapposto",
     "choix": [
@@ -717,7 +715,7 @@
       "Non finito": "The unfinished state of a sculpture, intended or not, not a posture.",
       "Sprezzatura": "A nonchalance that conceals art, the courtier's virtue, not a statue's pose."
     },
-    "explication": "Also known as chiasmus (hanchement in French), it appears in Greek sculpture at the end of the 6th century BC and makes a statue look more alive than a frontal pose; the Italian Renaissance brought it back into favor.\n\nSource: https://fr.wikipedia.org/wiki/Contrapposto",
+    "explication": "Also known as chiasmus (hanchement in French), it appears in Greek sculpture in the early 5th century BC and makes a statue look more alive than a frontal pose; the Italian Renaissance brought it back into favor.\n\nSource: https://fr.wikipedia.org/wiki/Contrapposto ; https://en.wikipedia.org/wiki/Contrapposto ; https://en.wikipedia.org/wiki/Kritios_Boy",
     "astuce": "CONTRApposto, “opposite” in Italian: the hip rises on one side, the shoulder on the other."
   }
 ]

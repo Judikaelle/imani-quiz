@@ -300,8 +300,7 @@
   },
   {
     "id": "88d24a71-eca1-4110-b9db-f96a8342308d",
-    "statut": "a-adapter",
-    "raison": "Le piège « qualités primaires et innées » joue sur la variante française premières/primaires, qui n'existe pas en anglais (où « primary » est le terme de Locke) : proposition et note à réécrire.",
+    "statut": "traduite",
     "enonce": "John Locke distinguishes, in objects, qualities inseparable from their matter (shape, extension, motion) from qualities that are merely powers to produce sensations in us (color, taste, smell). What does he call these two categories, respectively?",
     "reponse": "Primary and secondary qualities",
     "choix": [
@@ -313,7 +312,7 @@
     "notesParChoix": {
       "Substantial and accidental qualities": "The vocabulary of the scholastic tradition, inherited from Aristotle, which Locke's distinction is precisely set against.",
       "Simple and complex ideas": "Another of Locke's distinctions, but it classifies ideas in the mind, not the qualities of objects.",
-      "Primary and innate qualities": "In French, “primaires” is sometimes said for “premières” (primary), but nothing is innate in Locke: Book I of the Essay attacks innate ideas."
+      "Primary and innate qualities": "“Primary” is right, but not “innate”: nothing is innate for Locke, whose Book I of the Essay attacks innate ideas."
     },
     "explication": "Locke sets out this distinction in Book II of An Essay Concerning Human Understanding (1690): our ideas of primary qualities resemble what is in the object, whereas secondary qualities have no counterpart in nature.\n\nSource: https://fr.wikipedia.org/wiki/Réalisme_(philosophie)",
     "astuce": "Locke, the enemy of innate ideas, ranks qualities in order: primary, then secondary."
@@ -392,8 +391,7 @@
   },
   {
     "id": "9222911b-cc77-44a1-a6c7-ac0a1ba72052",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : jeu sur le français « bord » (du lit), traduit avec sa glose faute de mieux.",
+    "statut": "traduite",
     "enonce": "Diderot's D'Alembert's Dream stages the nighttime delirium of the mathematician d'Alembert, observed and discussed by two other characters who debate materialism at his bedside. Who are they?",
     "reponse": "Julie de Lespinasse and Doctor Bordeu",
     "choix": [
@@ -404,7 +402,7 @@
     ],
     "notesParChoix": null,
     "explication": "In this philosophical dialogue published posthumously, Diderot portrays Julie de Lespinasse, who watches over the ailing d'Alembert and reports his delirious words to Doctor Théophile de Bordeu, a vitalist physician and friend of the author, in order to set out a monist conception of sentient matter.\n\nSource: https://fr.wikipedia.org/wiki/Le_Rêve_de_D'Alembert",
-    "astuce": "BORD is French for “edge”: at the edge of d'Alembert's bed sit BORDeu and Julie de Lespinasse."
+    "astuce": "A dreaming patient needs a doctor: Bordeu, with Julie de Lespinasse watching at the bedside."
   },
   {
     "id": "e47192f6-f3d0-4af8-a2ef-94edc332e19a",
@@ -638,8 +636,7 @@
   },
   {
     "id": "94977145-030f-4060-893b-74cf310f2cd5",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : la note sur Josiah Royce lui fait nommer sa doctrine « idéalisme objectif », alors qu'on le range d'ordinaire dans l'« idéalisme absolu » ; « idéalisme objectif » est plutôt le mot de Peirce lui-même.",
+    "statut": "traduite",
     "enonce": "Which American logician and scientist, considered the founder of pragmatism, set out in articles of 1878–1879 the “pragmatic maxim,” whereby clarifying a concept amounts to listing its conceivable practical effects?",
     "reponse": "Charles Sanders Peirce",
     "choix": [
@@ -651,15 +648,14 @@
     "notesParChoix": {
       "William James": "He popularized pragmatism from 1898 on, himself crediting Peirce with the origin of the term.",
       "John Dewey": "A pragmatist of the next generation, who studied logic under Peirce at Johns Hopkins University.",
-      "Josiah Royce": "An American idealist philosopher, who called his own doctrine “objective idealism.”"
+      "Josiah Royce": "An American idealist philosopher, usually classed as an absolute idealist."
     },
-    "explication": "Peirce stated his maxim in 1878 in “How to Make Our Ideas Clear”; William James, who popularized pragmatism in 1898, credited him with its origin. In 1905, Peirce renamed his doctrine “pragmaticism,” to set himself apart from James and the other pragmatists.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Sanders_Peirce",
+    "explication": "Peirce stated his maxim in 1878 in “How to Make Our Ideas Clear”; William James, who popularized pragmatism in 1898, credited him with its origin. In 1905, Peirce renamed his doctrine “pragmaticism,” to set himself apart from James and the other pragmatists.\n\nSource: https://fr.wikipedia.org/wiki/Charles_Sanders_Peirce ; https://plato.stanford.edu/entries/royce/",
     "astuce": "Peirce renamed it 'pragmaticism', a word 'ugly enough to be safe from kidnappers'."
   },
   {
     "id": "736a8a15-e6f6-41c7-a7f3-16b5f10c011c",
-    "statut": "a-adapter",
-    "raison": "Le concept repose sur un jeu d'écriture français (différence/différer, la différence ne s'entendant pas), et l'astuce sur le verbe « ajourner » : à reprendre pour un public anglophone.",
+    "statut": "traduite",
     "enonce": "What neologism of Jacques Derrida, the title of a lecture he gave in 1968 before the Société française de philosophie, refers to the process by which meaning is never fully present but always deferred, produced by a play of differences?",
     "reponse": "Différance",
     "choix": [
@@ -673,8 +669,8 @@
       "General writing": "Derrida speaks rather of arche-writing: writing in the broad sense, which encompasses speech itself.",
       "The supplement of origin": "Title of the last chapter of Speech and Phenomena (1967): an expression, not a neologism."
     },
-    "explication": "Derrida spells “différence” with an a to add the sense of différer, to defer, put off until later; the difference can't be heard, it only shows in writing. The word appears in his work before 1968; the lecture, given on January 27, was reprinted in 1972 in Margins of Philosophy.\n\nSource: https://fr.wikipedia.org/wiki/Jacques_Derrida",
-    "astuce": "DifférAnce, with an A as in “Adjourn”: meaning is always put off until later."
+    "explication": "Derrida spells “différence” with an a to bring in both senses of the French verb différer, to differ and to defer; in French the change can't be heard, it only shows in writing. The word appears in his work before 1968; the lecture, given on January 27, was reprinted in 1972 in Margins of Philosophy.\n\nSource: https://fr.wikipedia.org/wiki/Jacques_Derrida ; https://en.wikipedia.org/wiki/Diff%C3%A9rance",
+    "astuce": "DifférAnce, with an A as in Adjourn: meaning is always put off until later."
   },
   {
     "id": "43d8512b-bcb0-4430-a7db-59822f69df0d",

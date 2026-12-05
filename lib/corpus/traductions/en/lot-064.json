@@ -293,8 +293,7 @@
   },
   {
     "id": "771562ec-581d-4568-a25b-9a02e063e5b6",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel dans une note : les propositions au Nobel restent secrètes cinquante ans, donc « proposé au prix d'économie en 2005 » est invérifiable.",
+    "statut": "traduite",
     "enonce": "In 2006, Muhammad Yunus and the Grameen Bank, pioneers of microcredit in Bangladesh, received which award?",
     "reponse": "The Nobel Peace Prize",
     "choix": [
@@ -304,11 +303,11 @@
       "The Pulitzer Prize"
     ],
     "notesParChoix": {
-      "The Nobel Prize in Economics": "Yunus had been put forward for it in 2005, but it was the Peace Prize he received, together with the Grameen Bank.",
+      "The Nobel Prize in Economics": "The Sveriges Riksbank Prize, which Yunus did not receive: his Nobel, shared with the Grameen Bank, was the Peace Prize.",
       "The John Bates Clark Medal": "Awarded by the American Economic Association to an economist under forty; Yunus was 66.",
       "The Pulitzer Prize": "An American prize for journalism, also for literature and music, awarded by Columbia University."
     },
-    "explication": "Yunus and the Grameen Bank received the 2006 Nobel Peace Prize “for their efforts to create economic and social development from below,” not the Sveriges Riksbank Prize in Economic Sciences.\n\nSource: https://www.nobelprize.org/prizes/peace/2006/yunus/facts/",
+    "explication": "Yunus and the Grameen Bank received the 2006 Nobel Peace Prize “for their efforts to create economic and social development from below,” not the Sveriges Riksbank Prize in Economic Sciences.\n\nSource: https://www.nobelprize.org/prizes/peace/2006/yunus/facts/ ; https://www.nobelprize.org/nomination/archive/",
     "astuce": null
   },
   {
@@ -714,8 +713,7 @@
   },
   {
     "id": "76d0417f-1152-4531-bb1d-9a22bda5f834",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel dans une note : Mitchell a dirigé les recherches du NBER de 1920 à 1945, soit ses vingt-cinq premières années, pas vingt.",
+    "statut": "traduite",
     "enonce": "Which American economist, known for the quantity equation of money, put forward in 1933 the theory of “debt deflation” to explain the Great Depression?",
     "reponse": "Irving Fisher",
     "choix": [
@@ -725,11 +723,11 @@
       "John Bates Clark"
     ],
     "notesParChoix": {
-      "Wesley Clair Mitchell": "American business-cycle economist, who led the NBER for its first twenty years.",
+      "Wesley Clair Mitchell": "American business-cycle economist, who led the NBER's research for its first twenty-five years.",
       "Frank Knight": "Founder of the first Chicago school, known for his distinction between risk and uncertainty (1921).",
       "John Bates Clark": "American pioneer of marginalism, theorist of distribution according to the productivity of factors."
     },
-    "explication": "In “The Debt-Deflation Theory of Great Depressions,” published in 1933 in the journal Econometrica, Fisher describes a vicious circle: to repay, overindebted agents sell their assets, prices fall, the real value of debts grows heavier, and bankruptcies and monetary contraction deepen the depression.\n\nSource: https://fr.wikipedia.org/wiki/Irving_Fisher",
+    "explication": "In “The Debt-Deflation Theory of Great Depressions,” published in 1933 in the journal Econometrica, Fisher describes a vicious circle: to repay, overindebted agents sell their assets, prices fall, the real value of debts grows heavier, and bankruptcies and monetary contraction deepen the depression.\n\nSource: https://fr.wikipedia.org/wiki/Irving_Fisher ; https://www.nber.org/about-nber/history",
     "astuce": "In October 1929, Fisher saw stocks on a \"permanently high plateau\"; Fisher was ruined."
   },
   {

@@ -250,9 +250,9 @@
     "id": "7d4cf129-4946-4e69-b481-502640a6d077",
     "statut": "traduite",
     "enonce": "On December 12, 1901, between which two points did Guglielmo Marconi make the first transatlantic radio transmission?",
-    "reponse": "Newfoundland (Canada) and Cornwall (England)",
+    "reponse": "Newfoundland (now Canada) and Cornwall (England)",
     "choix": [
-      "Newfoundland (Canada) and Cornwall (England)",
+      "Newfoundland (now Canada) and Cornwall (England)",
       "New York (United States) and London (England)",
       "Paris (France) and New York (United States)",
       "Lisbon (Portugal) and Rio de Janeiro (Brazil)"
@@ -262,7 +262,7 @@
       "Paris (France) and New York (United States)": "A made-up route, unrelated to this historic transmission.",
       "Lisbon (Portugal) and Rio de Janeiro (Brazil)": "A made-up route across the South Atlantic, not Marconi's."
     },
-    "explication": "Marconi said he picked up, at Signal Hill in St. John's, Newfoundland (now part of Canada), the letter S in Morse code sent from Poldhu, in Cornwall. He and his assistant heard it through a telephone earpiece, and this reception is still debated. He would share the 1909 Nobel Prize in Physics with Ferdinand Braun.\n\nSource: https://fr.wikipedia.org/wiki/Guglielmo_Marconi",
+    "explication": "Marconi said he picked up, at Signal Hill in St. John's, Newfoundland (now part of Canada), the letter S in Morse code sent from Poldhu, in Cornwall. He and his assistant heard it through a telephone earpiece, and this reception is still debated. He would share the 1909 Nobel Prize in Physics with Ferdinand Braun.\n\nSource: https://fr.wikipedia.org/wiki/Guglielmo_Marconi ; https://www.thecanadianencyclopedia.ca/en/article/newfoundland-and-labrador-and-confederation",
     "astuce": "No big cities: two headlands facing each other, England's far west and Canada's far east."
   },
   {
@@ -286,8 +286,7 @@
   },
   {
     "id": "0048ae2b-1339-485f-8eca-cf805541540b",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel dans l'astuce : Pluton n'était pas « le seul monde » jamais vu de près (Éris, Makémaké et d'autres ne l'ont jamais été) — seulement la seule des neuf planètes classiques.",
+    "statut": "traduite",
     "enonce": "On July 14, 2015, the New Horizons probe made its closest flyby of which (former) planet of the Solar System?",
     "reponse": "Pluto",
     "choix": [
@@ -301,8 +300,8 @@
       "Eris": "A dwarf planet farther away and more massive than Pluto, never visited by a probe.",
       "Ceres": "A dwarf planet in the asteroid belt, visited by the Dawn probe, not New Horizons."
     },
-    "explication": "After nine and a half years of travel, New Horizons skimmed past Pluto at an altitude of about 12,500 km, delivering the first close-up images of this dwarf planet.\n\nSource: https://fr.wikipedia.org/wiki/New_Horizons",
-    "astuce": "New Horizons, bound for the Solar System's last frontier: the one world never seen up close."
+    "explication": "After nine and a half years of travel, New Horizons skimmed past Pluto at an altitude of about 12,500 km, delivering the first close-up images of this dwarf planet.\n\nSource: https://fr.wikipedia.org/wiki/New_Horizons ; https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+    "astuce": "New Horizons, bound for the last of the nine classical planets never yet seen up close."
   },
   {
     "id": "1365bee9-a9ee-4d58-a0c9-ae68246010d2",

@@ -767,8 +767,7 @@
   },
   {
     "id": "b8e3e8e4-896e-4c2b-aac9-3b21fcaa0569",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : la distance se lit dans la durée de la course frétillante (et, chez von Frisch, dans le tempo de la danse, qui ralentit avec l'éloignement), non dans « la vitesse du frétillement ».",
+    "statut": "traduite",
     "enonce": "Which Austrian scientist decoded the honeybee “waggle dance,” showing that it communicates the direction and distance of a food source, earning him the Nobel Prize in 1973?",
     "reponse": "Karl von Frisch",
     "choix": [
@@ -782,7 +781,7 @@
       "Niko Tinbergen": "Cofounder of modern ethology and co-laureate of the same Nobel, but not the one who decoded the dance.",
       "Ivan Pavlov": "Known for classical conditioning in dogs, unrelated to communication in bees."
     },
-    "explication": "Karl von Frisch showed that the orientation of the waggle dance's axis indicates the direction of the food source relative to the sun, and that the speed of the waggling indicates its distance; he shared the 1973 Nobel Prize in Physiology or Medicine with Konrad Lorenz and Niko Tinbergen.\n\nSource: https://fr.wikipedia.org/wiki/Karl_von_Frisch",
+    "explication": "Karl von Frisch showed that the orientation of the waggle dance's axis indicates the direction of the food source relative to the sun, and that the duration of the waggle run indicates its distance; he shared the 1973 Nobel Prize in Physiology or Medicine with Konrad Lorenz and Niko Tinbergen.\n\nSource: https://fr.wikipedia.org/wiki/Karl_von_Frisch ; https://en.wikipedia.org/wiki/Waggle_dance",
     "astuce": "Lorenz had geese, Tinbergen sticklebacks; the dancing bees belonged to von Frisch."
   },
   {
@@ -890,9 +889,9 @@
     "notesParChoix": {
       "Parkinson's disease": "The second most common neurodegenerative disease, marked first by motor symptoms: slowness, rigidity, resting tremor.",
       "Multiple sclerosis": "An inflammatory disease, considered autoimmune, that attacks the myelin of the brain and spinal cord.",
-      "Huntington's disease": "A rare hereditary disease that appears on average between ages 40 and 50, with major motor symptoms."
+      "Huntington's disease": "A rare hereditary disease that usually appears between ages 30 and 50, with major motor symptoms."
     },
-    "explication": "First described in 1906 by the German psychiatrist Alois Alzheimer, it is associated with the buildup of amyloid plaques in the brain.\n\nSource: https://fr.wikipedia.org/wiki/Maladie_d%27Alzheimer",
+    "explication": "First described in 1906 by the German psychiatrist Alois Alzheimer, it is associated with the buildup of amyloid plaques in the brain.\n\nSource: https://fr.wikipedia.org/wiki/Maladie_d%27Alzheimer ; https://www.nhs.uk/conditions/huntingtons-disease/",
     "astuce": null
   },
   {

@@ -35,8 +35,7 @@
   },
   {
     "id": "831ef385-7a5e-403b-aa31-46e13a46c510",
-    "statut": "a-adapter",
-    "raison": "Prix Goncourt et roman peu connus du public anglophone : question à adapter ou à écarter de la version anglaise.",
+    "statut": "traduite",
     "enonce": "Which novelist won the 1993 Prix Goncourt for The Rock of Tanios, set in the mountains of his childhood?",
     "reponse": "Amin Maalouf",
     "choix": [
@@ -93,8 +92,7 @@
   },
   {
     "id": "d5225e1e-36e6-41f4-b7f9-d67043cc785e",
-    "statut": "a-adapter",
-    "raison": "Prix Goncourt, auteur et roman (Force ennemie, sans titre anglais) peu connus hors de France.",
+    "statut": "traduite",
     "enonce": "Which writer received the very first Prix Goncourt, awarded in 1903, for his novel Force ennemie?",
     "reponse": "John-Antoine Nau",
     "choix": [
@@ -435,8 +433,7 @@
   },
   {
     "id": "bb60496a-9006-47a2-9b97-3577a1b8697b",
-    "statut": "a-adapter",
-    "raison": "Prix Goncourt et roman (Le Rivage des Syrtes) peu connus du public anglophone ; l'astuce sur « crac » passe telle quelle en anglais avec « crack ».",
+    "statut": "traduite",
     "enonce": "Which French writer publicly refused the 1951 Prix Goncourt awarded to him for his novel The Opposing Shore?",
     "reponse": "Julien Gracq",
     "choix": [
@@ -766,8 +763,7 @@
   },
   {
     "id": "1e7daa36-fde0-4316-bfcf-8cacab447b32",
-    "statut": "a-adapter",
-    "raison": "Question sur une institution française (l'Académie Goncourt, le restaurant Drouant) peu connue hors de France.",
+    "statut": "traduite",
     "enonce": "Which literary academy, born of the will of a 19th-century writer, gathers its ten members at the Drouant restaurant and awards each year one of the most prestigious prizes in French-language literature?",
     "reponse": "The Académie Goncourt",
     "choix": [
@@ -776,7 +772,11 @@
       "The Académie des Inscriptions et Belles-Lettres",
       "The Académie Mallarmé"
     ],
-    "notesParChoix": null,
+    "notesParChoix": {
+      "The Académie française": "Founded in 1635, it has forty members, not ten, and is not born of a will.",
+      "The Académie des Inscriptions et Belles-Lettres": "An academy of the Institut de France devoted to history and the humanities.",
+      "The Académie Mallarmé": "Founded in 1937 to honor the poet; its Prix Mallarmé rewards poetry."
+    },
     "explication": "Founded on the will of Edmond de Goncourt, it has awarded the Prix Goncourt since 1903; its ten members meet at the Drouant restaurant, in Paris. The Académie française, for its part, has forty seats.\n\nSource: https://fr.wikipedia.org/wiki/Acad%C3%A9mie_Goncourt",
     "astuce": "There were two brothers: Edmond founded the academy in memory of Jules, who died first."
   },

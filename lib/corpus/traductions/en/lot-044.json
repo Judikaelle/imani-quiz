@@ -301,8 +301,7 @@
   },
   {
     "id": "096e4df3-b467-4993-97be-b1358d9bc55b",
-    "statut": "a-adapter",
-    "raison": "Œuvre française peu connue hors de France (« Tropismes », Nouveau Roman) : question difficile à jouer pour un public anglophone.",
+    "statut": "traduite",
     "enonce": "Which French writer, with the collection “Tropisms” published in 1939, is considered a pioneer of the Nouveau Roman?",
     "reponse": "Nathalie Sarraute",
     "choix": [
@@ -423,8 +422,7 @@
   },
   {
     "id": "a76d17ec-7497-4e52-b6d9-9bf390d7921e",
-    "statut": "a-adapter",
-    "raison": "Auteur et œuvre peu connus hors de France, et les trois pièges (Bison Ravi, Hugo Hachebuisson, Sally Mara) ne parlent qu'à un public francophone.",
+    "statut": "traduite",
     "enonce": "Under what pseudonym did Boris Vian publish the novel “I Spit on Your Graves” in 1946?",
     "reponse": "Vernon Sullivan",
     "choix": [
@@ -598,18 +596,21 @@
   },
   {
     "id": "f5b7b6f3-f260-427a-8023-6152a8c12072",
-    "statut": "a-adapter",
-    "raison": "Question sur un terme scolaire français (« courbe représentative ») : en anglais, la réponse attendue serait « graph », que l'explication donne comme second nom.",
-    "enonce": "What is the graphical representation of a mathematical function on a coordinate system called?",
-    "reponse": "A curve",
+    "statut": "traduite",
+    "enonce": "In mathematics, what is the set of all points (x, f(x)) of a function, drawn on a coordinate plane, called?",
+    "reponse": "Its graph",
     "choix": [
-      "A curve",
-      "A histogram",
-      "A diagram",
-      "A vector"
+      "Its graph",
+      "Its domain",
+      "Its range",
+      "Its histogram"
     ],
-    "notesParChoix": null,
-    "explication": "In French, one speaks of the function's “representative curve”: the set of points with coordinates (x, f(x)), which mathematicians also call its graph.\n\nSource: https://fr.wikipedia.org/wiki/Graphe_d'une_fonction",
+    "notesParChoix": {
+      "Its domain": "The set of inputs x alone, not the points (x, f(x)).",
+      "Its range": "The set of output values f(x) alone, not the points (x, f(x)).",
+      "Its histogram": "A bar chart of frequencies in statistics, not the plot of a function."
+    },
+    "explication": "The graph of a function f is the set of ordered pairs (x, f(x)); for a real function, these points usually form a curve in the plane.\n\nSource: https://en.wikipedia.org/wiki/Graph_of_a_function",
     "astuce": null
   },
   {

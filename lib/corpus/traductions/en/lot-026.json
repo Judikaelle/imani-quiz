@@ -443,12 +443,20 @@
   },
   {
     "id": "2e098191-1671-4905-b003-1838f2556cb3",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : jeu sur le français « jeunet », traduit avec sa glose faute d'équivalent anglais.",
+    "statut": "traduite",
     "enonce": "Which French director made “Amélie” (2001) and co-directed “The City of Lost Children”?",
     "reponse": "Jean-Pierre Jeunet",
-    "choix": ["Jean-Pierre Jeunet", "Luc Besson", "Jacques Audiard", "Cédric Klapisch"],
-    "notesParChoix": null,
+    "choix": [
+      "Jean-Pierre Jeunet",
+      "Luc Besson",
+      "Jacques Audiard",
+      "Cédric Klapisch"
+    ],
+    "notesParChoix": {
+      "Luc Besson": "Director of Léon: The Professional and The Fifth Element, not Amélie.",
+      "Jacques Audiard": "Director of A Prophet (2009) and Dheepan (Palme d'Or 2015), not Amélie.",
+      "Cédric Klapisch": "Director of L'Auberge espagnole (2002), not Amélie."
+    },
     "explication": "Amélie enjoyed international success rare for a French film, helping to lastingly popularize the tourist image of the Montmartre neighborhood in Paris. The City of Lost Children (1995), for its part, was co-signed with Marc Caro.\n\nSource: https://fr.wikipedia.org/wiki/Jean-Pierre_Jeunet",
     "astuce": "Before Amélie, Jeunet co-directed Delicatessen and The City of Lost Children with Marc Caro."
   },

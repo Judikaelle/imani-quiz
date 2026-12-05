@@ -342,9 +342,8 @@
   },
   {
     "id": "db78d0ae-74a3-46de-8f30-beb85ba9a2fd",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : la source citée (Wikipedia anglais, Greece) donne 13 676 km de littoral, non « environ 15 000 km » — et 227 îles habitées.",
-    "enonce": "Which European country has several thousand islands and islets, and a coastline of about 15,000 km?",
+    "statut": "traduite",
+    "enonce": "Which European country has several thousand islands and islets, and a coastline of more than 13,000 km?",
     "reponse": "Greece",
     "choix": [
       "Greece",
@@ -352,8 +351,12 @@
       "Croatia",
       "Malta"
     ],
-    "notesParChoix": null,
-    "explication": "Only about two hundred of these islands are inhabited. This scattering of islands gives Greece the longest coastline in the Mediterranean Basin.\n\nSource: https://en.wikipedia.org/wiki/Greece",
+    "notesParChoix": {
+      "Italy": "A long coastline (about 7,600 km), but far fewer islands than Greece.",
+      "Croatia": "Over a thousand islands and islets, but only about 5,800 km of coastline.",
+      "Malta": "A small archipelago of a few islands, with under 200 km of coastline."
+    },
+    "explication": "Only about two hundred of these islands are inhabited. This scattering of islands gives Greece the longest coastline in the Mediterranean Basin.\n\nSource: https://en.wikipedia.org/wiki/Greece ; https://www.cia.gov/the-world-factbook/countries/greece/",
     "astuce": "The word ARCHIPELAGO first meant the Aegean Sea, dotted with the islands of Greece."
   },
   {
@@ -477,7 +480,7 @@
       "Indonesia": "An archipelago of thousands of islands, with about 54,700 km of coastline: far behind Canada.",
       "Australia": "An island continent with about 25,760 km of coastline, excluding external territories."
     },
-    "explication": "With more than 200,000 km of coastline, mainly thanks to the 36,563 islands of its Arctic Archipelago, it is far ahead of every other country in the world on this measure.\n\nSource: https://fr.wikipedia.org/wiki/G%C3%A9ographie_du_Canada",
+    "explication": "With more than 200,000 km of coastline, mainly thanks to the 36,563 islands of its Arctic Archipelago, it is far ahead of every other country in the world on this measure.\n\nSource: https://fr.wikipedia.org/wiki/G%C3%A9ographie_du_Canada ; https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-eng.htm",
     "astuce": "Laid end to end, Canada's coastlines would circle the Earth more than five times."
   },
   {

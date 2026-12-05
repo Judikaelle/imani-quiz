@@ -228,8 +228,7 @@
   },
   {
     "id": "a4bf0be3-c95a-4046-8d8e-a0747def2ee2",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : la note de Wilder Penfield dit que Hebb l'a rejoint à l'Institut neurologique de Montréal en 1936 ; c'est d'ordinaire 1937 (thèse à Harvard en 1936, puis une année auprès de Lashley) — à vérifier.",
+    "statut": "traduite",
     "enonce": "Which researcher set out in 1949, in The Organization of Behavior, the principle of synaptic plasticity whereby neurons activated simultaneously and repeatedly see their connection strengthen?",
     "reponse": "Donald Hebb",
     "choix": [
@@ -241,9 +240,9 @@
     "notesParChoix": {
       "Karl Lashley": "American psychologist, Hebb's doctoral advisor at Harvard, known for his work on the engram.",
       "Roger Sperry": "American neuropsychologist, 1981 Nobel Prize for his work on the two cerebral hemispheres.",
-      "Wilder Penfield": "US-born Canadian neurosurgeon, with whom Hebb worked in 1936 at the Montreal Neurological Institute."
+      "Wilder Penfield": "US-born Canadian neurosurgeon, with whom Hebb worked from 1937 at the Montreal Neurological Institute."
     },
-    "explication": "In it, Donald Hebb describes the “Hebbian synapse,” later summed up by the phrase “cells that fire together, wire together.” More than twenty years later, the discovery of long-term potentiation provided a biological counterpart, central to theories of memory.\n\nSource: https://fr.wikipedia.org/wiki/Donald_Hebb",
+    "explication": "In it, Donald Hebb describes the “Hebbian synapse,” later summed up by the phrase “cells that fire together, wire together.” More than twenty years later, the discovery of long-term potentiation provided a biological counterpart, central to theories of memory.\n\nSource: https://fr.wikipedia.org/wiki/Donald_Hebb ; https://www.mcgill.ca/neuro/about/donald-hebb-phd",
     "astuce": "In HeBB, the two Bs stick together like two neurons that fire together and wire together."
   },
   {
@@ -807,8 +806,7 @@
   },
   {
     "id": "d6fc8ef9-89bd-4841-b616-dc88e8fcbada",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : la première expérience publiée (1963), la plus connue, donne 65 % (26 sur 40) ; 62,5 % est le taux d'une variante (avec retour vocal) — à vérifier.",
+    "statut": "traduite",
     "enonce": "Which American psychologist designed, in the 1960s, a famous experiment in which volunteers believed they were giving increasingly strong electric shocks to a stranger on command?",
     "reponse": "Stanley Milgram",
     "choix": [
@@ -818,7 +816,7 @@
       "Leon Festinger"
     ],
     "notesParChoix": null,
-    "explication": "In his first experiments, the best known, 62.5% of participants went all the way to the maximum 450-volt shock despite the victim's simulated complaints; other variants yielded much lower rates.\n\nSource: https://fr.wikipedia.org/wiki/Stanley_Milgram",
+    "explication": "In the experiment published in 1963, the best known, 26 of 40 participants, or 65%, went all the way to the maximum 450-volt shock despite the victim's simulated protests; other variants yielded much lower rates.\n\nSource: https://fr.wikipedia.org/wiki/Stanley_Milgram",
     "astuce": "Asch had the lines, Zimbardo the prison: the electric shocks are Milgram's."
   },
   {

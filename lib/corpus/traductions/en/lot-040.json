@@ -334,7 +334,7 @@
       "November 12, 2020": "Too early: the Switch 2 wasn't unveiled until January 2025.",
       "April 2, 2025": "Day of the Nintendo Direct that announced the console's date and price, two months before release."
     },
-    "explication": "In four days, it sold more than 3.5 million units, a record for a Nintendo console.\n\nSource: https://fr.wikipedia.org/wiki/Nintendo_Switch_2",
+    "explication": "In four days, it sold more than 3.5 million units, a record for a Nintendo console.\n\nSources: https://fr.wikipedia.org/wiki/Nintendo_Switch_2 ; https://en.wikipedia.org/wiki/Nintendo_Switch_2",
     "astuce": "April 2, 2025, the Switch 2 Direct; March 3, 2017, the first Switch; the Switch 2, June 5, 2025."
   },
   {
@@ -566,8 +566,7 @@
   },
   {
     "id": "7094845b-00bd-4425-ae55-e7dbe9e58b70",
-    "statut": "a-adapter",
-    "raison": "Question sur la versification française (le compte des syllabes y repose sur la langue) ; l'alexandrin anglais, lui, se décrit en iambes.",
+    "statut": "traduite",
     "enonce": "What is a twelve-syllable line of verse, especially used in French classical poetry and drama?",
     "reponse": "The alexandrine",
     "choix": [

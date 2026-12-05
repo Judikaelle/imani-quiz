@@ -191,8 +191,7 @@
   },
   {
     "id": "f930fe99-d39f-439b-9be4-7c46b703c99c",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : Ovide écrit « magnae parentis », « la grande mère » (la Terre), et non « leur grand-mère » ; en anglais, on lit « the bones of your great mother ». Astuce réécrite sur le jeu grec laas / laos.",
+    "statut": "traduite",
     "enonce": "Which couple, survivors of the flood sent by Zeus, repopulated the earth by throwing stones behind them, which turned into men and women?",
     "reponse": "Deucalion and Pyrrha",
     "choix": [
@@ -206,7 +205,7 @@
       "Cadmus and Harmonia": "A mythical couple, but unconnected with the flood.",
       "Perseus and Andromeda": "A heroic couple, but unconnected with the flood."
     },
-    "explication": "Warned by his father Prometheus, Deucalion escaped the flood with his wife Pyrrha. In Ovid, the oracle of Themis orders them to throw behind them “the bones of their grandmother”: the stones of the Earth, Gaia.\n\nSource: https://fr.wikipedia.org/wiki/Déluge_de_Deucalion",
+    "explication": "Warned by his father Prometheus, Deucalion escaped the flood with his wife Pyrrha. In Ovid, the oracle of Themis orders them to throw behind them “the bones of their great mother”: the stones of the Earth, Gaia.\n\nSource: https://fr.wikipedia.org/wiki/Déluge_de_Deucalion ; https://www.thelatinlibrary.com/ovid/ovid.met1.shtml",
     "astuce": "In Greek, stone is LAAS and people LAOS: Deucalion and Pyrrha turn the one into the other."
   },
   {
@@ -708,8 +707,7 @@
   },
   {
     "id": "8218fcd3-1e09-4809-ac32-d270a52d990d",
-    "statut": "a-adapter",
-    "raison": "Astuce à réécrire : la française s'appuie sur Thorgal Ægirsson, héros de bande dessinée surtout connu du public francophone ; proposée à la place, le mascaret de la Trent appelé « Aegir », fait à vérifier.",
+    "statut": "traduite",
     "enonce": "Which sea giant of Norse mythology, husband of the goddess Rán, hosts the gods at great feasts and owns a giant cauldron for brewing ale?",
     "reponse": "Ægir",
     "choix": [
@@ -724,7 +722,7 @@
       "Thrym": "King of the frost giants who steals Thor's hammer, a separate myth."
     },
     "explication": "The personification of the sea, Ægir holds great feasts where he receives the gods and brews ale in an immense cauldron that Thor and Tyr went to fetch from the giant Hymir. He is Rán's husband and the father of nine daughters who personify the waves.\n\nSource: https://fr.wikipedia.org/wiki/Ægir",
-    "astuce": "The tidal bore on England's River Trent is called the AEGIR, after the Norse sea giant."
+    "astuce": "England's River Trent has a tidal bore called the AEGIR, a name often tied to the Norse sea giant."
   },
   {
     "id": "991202ab-d2da-4c1d-859e-08b8705374af",

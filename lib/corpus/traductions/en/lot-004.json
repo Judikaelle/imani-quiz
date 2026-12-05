@@ -301,8 +301,7 @@
   },
   {
     "id": "9dd0d8d3-1189-4769-9e8d-25aead0b3287",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'OCDE compte 38 membres depuis l'entrée du Costa Rica en 2021, non 36.",
+    "statut": "traduite",
     "enonce": "Which of these countries is not a member of the OECD?",
     "reponse": "Russia",
     "choix": [
@@ -312,13 +311,12 @@
       "United States"
     ],
     "notesParChoix": null,
-    "explication": "Russia is not a member of the OECD, unlike France, the United States and Turkey. The organization has 36 member states.\n\nSource: https://www.wikidata.org/wiki/Q159",
+    "explication": "Russia is not a member of the OECD, unlike France, the United States and Turkey. The organization has 38 member states.\n\nSource: https://www.wikidata.org/wiki/Q159 ; https://www.oecd.org/en/about/members-partners.html",
     "astuce": "Russia's OECD accession, under discussion since 2007, was suspended in 2014: it isn't a member."
   },
   {
     "id": "0dcddf55-08b1-4799-a7e5-1ade837ad45f",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'OCDE compte 38 membres depuis l'entrée du Costa Rica en 2021, non 36.",
+    "statut": "traduite",
     "enonce": "Which of these countries is not a member of the OECD?",
     "reponse": "India",
     "choix": [
@@ -328,7 +326,7 @@
       "Japan"
     ],
     "notesParChoix": null,
-    "explication": "India is not a member of the OECD, unlike Japan, Italy and Germany. The organization has 36 member states.\n\nSource: https://www.wikidata.org/wiki/Q668",
+    "explication": "India is not a member of the OECD, unlike Japan, Italy and Germany. The organization has 38 member states.\n\nSource: https://www.wikidata.org/wiki/Q668 ; https://www.oecd.org/en/about/members-partners.html",
     "astuce": "The OECD brings together high-income economies: for all its weight, India is not a member."
   },
   {
@@ -348,8 +346,7 @@
   },
   {
     "id": "2764c7df-f1da-4a7c-baa6-68e2cea6945e",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'OCDE compte 38 membres depuis l'entrée du Costa Rica en 2021, non 36.",
+    "statut": "traduite",
     "enonce": "Which of these countries is not a member of the OECD?",
     "reponse": "Egypt",
     "choix": [
@@ -359,7 +356,7 @@
       "United Kingdom"
     ],
     "notesParChoix": null,
-    "explication": "Egypt is not a member of the OECD, unlike Canada, Spain and the United Kingdom. The organization has 36 member states.\n\nSource: https://www.wikidata.org/wiki/Q79",
+    "explication": "Egypt is not a member of the OECD, unlike Canada, Spain and the United Kingdom. The organization has 38 member states.\n\nSource: https://www.wikidata.org/wiki/Q79 ; https://www.oecd.org/en/about/members-partners.html",
     "astuce": "The OECD brings together high-income economies: Egypt, despite its size, is not a member."
   },
   {
@@ -379,8 +376,7 @@
   },
   {
     "id": "14bf9d98-941b-485b-88aa-e17fe3742e81",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'OTAN compte 32 membres depuis 2024 (Finlande en 2023, Suède en 2024), non 30 — la Finlande, proposée comme membre, n'était même pas dans les 30.",
+    "statut": "traduite",
     "enonce": "Which of these countries is not a member of NATO?",
     "reponse": "Ukraine",
     "choix": [
@@ -390,13 +386,12 @@
       "Italy"
     ],
     "notesParChoix": null,
-    "explication": "Ukraine is not a member of NATO, unlike Italy, Germany and Finland. The organization has 30 member states.\n\nSource: https://www.wikidata.org/wiki/Q212",
+    "explication": "Ukraine is not a member of NATO, unlike Italy, Germany and Finland. The organization has 32 member states.\n\nSource: https://www.wikidata.org/wiki/Q212 ; https://www.nato.int/cps/en/natohq/topics_52044.htm",
     "astuce": "Ukraine is applying to join NATO — which presupposes, precisely, that it isn't a member."
   },
   {
     "id": "49ab2c6e-d6ca-4c8f-b5a3-26aac4a4b2bd",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'OTAN compte 32 membres depuis 2024 (Finlande en 2023, Suède en 2024), non 30.",
+    "statut": "traduite",
     "enonce": "Which of these countries is not a member of NATO?",
     "reponse": "Switzerland",
     "choix": [
@@ -406,13 +401,12 @@
       "United Kingdom"
     ],
     "notesParChoix": null,
-    "explication": "Switzerland is not a member of NATO, unlike Canada, Spain and the United Kingdom. The organization has 30 member states.\n\nSource: https://www.wikidata.org/wiki/Q39",
+    "explication": "Switzerland is not a member of NATO, unlike Canada, Spain and the United Kingdom. The organization has 32 member states.\n\nSource: https://www.wikidata.org/wiki/Q39 ; https://www.nato.int/cps/en/natohq/topics_52044.htm",
     "astuce": "Switzerland has been neutral since 1815: not in NATO, and until 2002 not even in the UN."
   },
   {
     "id": "6a828a17-8f1d-4cb1-b3d0-2c1997cea855",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'OMC compte 166 membres depuis 2024 (Comores et Timor oriental), non 164 ; et ses membres ne sont pas tous des États (l'UE, Hong Kong, Taïwan…).",
+    "statut": "traduite",
     "enonce": "Which of these countries is not a member of the World Trade Organization?",
     "reponse": "Iran",
     "choix": [
@@ -422,7 +416,7 @@
       "Haiti"
     ],
     "notesParChoix": null,
-    "explication": "Iran is not a member of the World Trade Organization, unlike Angola, Haiti and Guinea. The organization has 164 member states.\n\nSource: https://www.wikidata.org/wiki/Q794",
+    "explication": "Iran is not a member of the World Trade Organization, unlike Angola, Haiti and Guinea. The organization has 166 members.\n\nSource: https://www.wikidata.org/wiki/Q794 ; https://www.wto.org/english/thewto_e/whatis_e/tif_e/org6_e.htm",
     "astuce": "Iran has sought WTO membership since 1996 without success: an observer, not a member."
   },
   {
@@ -442,8 +436,7 @@
   },
   {
     "id": "af2276f8-cecb-4261-8adf-9dedaeaf2641",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'UE compte 27 États membres, non 26. Et l'astuce française est hors sujet (elle parle de Bissau et de la Guinée-Bissau) : remplacée par une astuce sur les référendums norvégiens de 1972 et 1994, à relire.",
+    "statut": "traduite",
     "enonce": "Which of these countries is not a member of the European Union?",
     "reponse": "Norway",
     "choix": [
@@ -453,13 +446,12 @@
       "Poland"
     ],
     "notesParChoix": null,
-    "explication": "Norway is not a member of the European Union, unlike Estonia, Finland and Poland. The organization has 26 member states.\n\nSource: https://www.wikidata.org/wiki/Q20",
+    "explication": "Norway is not a member of the European Union, unlike Estonia, Finland and Poland. The organization has 27 member states.\n\nSource: https://www.wikidata.org/wiki/Q20 ; https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
     "astuce": "Norwegians voted against joining twice, in 1972 and 1994: Norway stays outside the EU."
   },
   {
     "id": "99af301a-322a-4ea5-affa-e80c87c06c28",
-    "statut": "a-adapter",
-    "raison": "Fait douteux, traduit tel quel : l'Union européenne compte 27 États membres depuis le Brexit (2020), non 26.",
+    "statut": "traduite",
     "enonce": "Which of these countries is not a member of the European Union?",
     "reponse": "Ukraine",
     "choix": [
@@ -469,7 +461,7 @@
       "Sweden"
     ],
     "notesParChoix": null,
-    "explication": "Ukraine is not a member of the European Union, unlike Austria, Portugal and Sweden. The organization has 26 member states.\n\nSource: https://www.wikidata.org/wiki/Q212",
+    "explication": "Ukraine is not a member of the European Union, unlike Austria, Portugal and Sweden. The organization has 27 member states.\n\nSource: https://www.wikidata.org/wiki/Q212 ; https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
     "astuce": "Ukraine has been a candidate since 2022: a candidate, so not yet a member."
   },
   {
