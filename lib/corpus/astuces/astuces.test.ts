@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { type AvisVerifie, defautsDeLAvis } from "../lots";
 import { LOTS_D_ASTUCES } from "./index";
 
 /**
@@ -29,5 +30,37 @@ describe("les lots d'astuces rendus", () => {
         vues.set(e.id, l.numero);
       }
     }
+  });
+
+  it("ne portent que des avis bien formés", () => {
+    const defauts = LOTS_D_ASTUCES.flatMap((l) => l.entrees.flatMap((e) => (e.avis ? defautsDeLAvis(e.avis).map((d) => `lot ${l.numero}, ${e.id.slice(0, 8)} : ${d}`) : [])));
+    assert.deepEqual(defauts, []);
+  });
+});
+
+describe("l'avis d'une vérification", () => {
+  const bon: AvisVerifie = { decision: "corrigee", astuce: "Une astuce juste.", pourquoi: "Le fait était faux.", sources: ["https://a.org/x", "https://b.org/y"], par: "Claude", le: "2026-12-05" };
+
+  it("passe quand il est complet", () => {
+    assert.deepEqual(defautsDeLAvis(bon), []);
+  });
+
+  it("porte toujours une liste de sources, même vide pour une écartée", () => {
+    const sansSources = { ...bon, decision: "ecartee", sources: undefined } as unknown as AvisVerifie;
+    assert.equal(defautsDeLAvis(sansSources).length, 1);
+    assert.deepEqual(defautsDeLAvis({ ...bon, decision: "ecartee", sources: [] }), []);
+  });
+
+  it("dit pourquoi, et contre deux sources différentes quand il garde ou corrige", () => {
+    assert.ok(defautsDeLAvis({ ...bon, pourquoi: " " }).some((d) => d.includes("pourquoi")));
+    assert.ok(defautsDeLAvis({ ...bon, sources: ["https://a.org/x"] }).some((d) => d.includes("deux sources")));
+    assert.ok(defautsDeLAvis({ ...bon, sources: ["https://a.org/x", "https://a.org/x"] }).some((d) => d.includes("deux sources")));
+    assert.deepEqual(defautsDeLAvis({ ...bon, decision: "ecartee", astuce: undefined, sources: [] }), []);
+  });
+
+  it("garde une astuce conseillée sous cent caractères, et une décision connue", () => {
+    assert.ok(defautsDeLAvis({ ...bon, astuce: "x".repeat(101) }).some((d) => d.includes("101")));
+    assert.ok(defautsDeLAvis({ ...bon, decision: "peut-etre" as never }).some((d) => d.includes("décision")));
+    assert.ok(defautsDeLAvis({ ...bon, astuce: undefined }).some((d) => d.includes("corrigée sans astuce")));
   });
 });

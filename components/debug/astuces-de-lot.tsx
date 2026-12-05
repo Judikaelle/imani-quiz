@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { trancherAstuceAction } from "@/app/debug/actions";
 import { DateLocale } from "@/components/ui/date-locale";
 import { corpsDe, type Decision, DECISION_LABELS, propositionDe, type Vue } from "@/lib/corpus/application";
-import { type AstuceRendue, LONGUEUR_MAX_ASTUCE, LONGUEUR_MAX_INFORMATION } from "@/lib/corpus/lots";
+import { type AstuceRendue, type AvisVerifie, LONGUEUR_MAX_ASTUCE, LONGUEUR_MAX_INFORMATION } from "@/lib/corpus/lots";
 import { playerName } from "@/lib/duel/display";
 
 /**
@@ -165,6 +165,41 @@ function Etiquette({ children, ton }: { children: React.ReactNode; ton: string }
   );
 }
 
+const CONSEIL: Record<Decision, string> = { gardee: "garder l'astuce du lot", corrigee: "la corriger", ecartee: "l'écarter" };
+
+/** Ce qu'une vérification après coup conseille : de quoi trancher sans refaire la recherche. */
+function AvisAffiche({ avis }: { avis: AvisVerifie }) {
+  return (
+    <div className="flex flex-col gap-1 rounded-lg border-2 p-3 text-sm" style={{ borderColor: "var(--candy-magic)" }} data-avis>
+      <p>
+        <span className="font-black">
+          Avis vérifié ({avis.par}, {avis.le})&nbsp;:
+        </span>{" "}
+        {CONSEIL[avis.decision]} — {avis.pourquoi}
+      </p>
+      {avis.decision === "corrigee" && (
+        <p>
+          Astuce conseillée&nbsp;: {avis.astuce?.trim() ? <span className="font-bold">« {avis.astuce} »</span> : <span className="italic">pas d&apos;astuce</span>}
+        </p>
+      )}
+      {avis.decision === "corrigee" && avis.information?.trim() && <p className="whitespace-pre-line text-muted-foreground">{avis.information}</p>}
+      {avis.sources.length > 0 && (
+        <p className="text-xs text-muted-foreground">
+          Sources&nbsp;:{" "}
+          {avis.sources.map((s, i) => (
+            <span key={s}>
+              {i > 0 && " ; "}
+              <a href={s} target="_blank" rel="noreferrer" className="underline">
+                {new URL(s).hostname}
+              </a>
+            </span>
+          ))}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function CarteDAstuce({ lot, e }: { lot: number; e: EntreeAffichee }) {
   const { rendue: r, question: q, sort } = e;
   const [enCours, demarrer] = useTransition();
@@ -239,6 +274,8 @@ function CarteDAstuce({ lot, e }: { lot: number; e: EntreeAffichee }) {
           )}
         </div>
       )}
+
+      {r.avis && !sort?.decision && <AvisAffiche avis={r.avis} />}
 
       {sort?.decision === "corrigee" && !corrige && (
         <div className="text-sm">
@@ -317,6 +354,17 @@ function CarteDAstuce({ lot, e }: { lot: number; e: EntreeAffichee }) {
               <Bouton enCours={enCours} ton="var(--candy-lose)" onClick={() => envoyer("ecartee")} actif={sort?.decision === "ecartee"}>
                 Écarter
               </Bouton>
+              {r.avis && !sort?.decision && (
+                <Bouton
+                  enCours={enCours}
+                  ton="var(--candy-magic)"
+                  onClick={() =>
+                    envoyer(r.avis!.decision, r.avis!.decision === "corrigee" ? { astuce: r.avis!.astuce ?? "", information: r.avis!.information ?? "" } : null)
+                  }
+                >
+                  Suivre l&apos;avis
+                </Bouton>
+              )}
               {/* La proposition de la relecture, d'un geste : recopiée dans
                   « Corriger », à garder d'un clic ou à retoucher avant. */}
               {proposition && "astuce" in proposition && (

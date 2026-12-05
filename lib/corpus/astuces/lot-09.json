@@ -63,7 +63,17 @@
   "id": "dc338865-0183-4bc7-a8b6-7438816ba06f",
   "astuce": "Radon partage les points, Carathéodory les enveloppe ; les convexes qui se croisent, c'est Helly.",
   "dessin": "possible",
-  "pourPierre": "Accroche « hélas, il en faut un de plus » écartée : Carathéodory, autre proposition, compte aussi n+1 points, donc elle ne départageait pas."
+  "pourPierre": "Accroche « hélas, il en faut un de plus » écartée : Carathéodory, autre proposition, compte aussi n+1 points, donc elle ne départageait pas.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Radon partage d+2 points en deux paquets dont les enveloppes se coupent, Carathéodory parle d'enveloppe convexe, Helly d'intersections : la répartition est juste et départage les trois.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Helly's_theorem",
+    "https://en.wikipedia.org/wiki/Radon's_theorem"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "e22658de-6d21-4e42-8330-ab03d110cf6f",
@@ -74,7 +84,17 @@
   "id": "e7c66189-f995-4b74-a542-f500de9da5ae",
   "astuce": "Un nom qu'on n'emploie qu'en France : Anatole, comme l'écrivain Anatole France.",
   "dessin": "possible",
-  "pourPierre": "Ancienne accroche (Panassié, « anatole » = squelette) écartée : l'origine du mot est dite controversée (OQLF), rien ne confirme cette version."
+  "pourPierre": "Ancienne accroche (Panassié, « anatole » = squelette) écartée : l'origine du mot est dite controversée (OQLF), rien ne confirme cette version.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La raison de l'écarter ne tient pas : l'OQLF rapporte bien la version de Panassié (le squelette, « anatole » en anatomie) comme l'une des deux origines, et l'astuce en place l'attribue à Panassié. Elle tient en 99 caractères, et explique le mot.",
+   "sources": [
+    "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/17560267/anatole",
+    "https://fr.wikipedia.org/wiki/Terminologie_du_jazz"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ecf87aeb-a396-4293-91f3-07646b8cb6ea",

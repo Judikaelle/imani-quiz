@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.94.0",
+    date: "2026-12-05",
+    heure: "13:06",
+    pousseur: "Pierre",
+    title: "Des capitales qui apprennent quelque chose",
+    entries: [
+      {
+        kind: "changement",
+        text: "**143 capitales, drapeaux et monnaies ont une vraie explication**&nbsp;: au lieu de redire la réponse, chacune apporte un ou deux faits qu’on ne devine pas — Ankara qui s’appelait Angora, Oslo qui fut Christiania, les neuf bandes du drapeau grec —, vérifiés contre deux sources citées. Chaque mauvaise proposition a sa note, en français comme en anglais, et les astuces fausses ou trop longues (Bakou, Berne, Bratislava, Astana) sont reprises.",
+      },
+      {
+        kind: "correctif",
+        text: "**Deux doublons réécrits**&nbsp;: les isotopes et l’azote deviennent deux questions neuves, le deutérium et Daniel Rutherford qui isole l’azote en 1772. Le nombre de membres de l’OCDE est daté de 2025.",
+      },
+      {
+        kind: "ajout",
+        text: "**Debug › Astuces — un avis vérifié sur chaque astuce à trancher**&nbsp;: les 466 entrées signalées portent un avis — la garder, la corriger ou l’écarter —, avec ce qui a été vérifié et contre quelles sources. Un bouton « Suivre l’avis » le reprend d’un clic&nbsp;; la décision reste à qui tranche, et rien ne s’applique sans le script d’application.",
+      },
+    ],
+  },
+  {
     version: "0.93.1",
     date: "2026-12-05",
     heure: "07:46",

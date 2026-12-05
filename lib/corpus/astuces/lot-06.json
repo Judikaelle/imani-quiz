@@ -13,7 +13,17 @@
   "id": "fd8861a2-e07a-4908-a430-b859ef59af8a",
   "astuce": "Les essais nucléaires indiens de 1974 et 1998, à Pokhran, ont eu lieu dans le désert du Thar.",
   "dessin": "non",
-  "pourPierre": "Accroche à côté du record de densité : elle donne un repère au nom du Thar, rien de mieux trouvé. À garder ou vider."
+  "pourPierre": "Accroche à côté du record de densité : elle donne un repère au nom du Thar, rien de mieux trouvé. À garder ou vider.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Pokhran, site des essais de 1974 et 1998, est bien dans le désert du Thar. Accroche à côté de la densité, mais juste et frappante.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pokhran",
+    "https://en.wikipedia.org/wiki/Pokhran-II"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "fdadf248-25cb-4cbe-93d6-2ffc05ed2167",
@@ -42,7 +52,17 @@
   "id": "ff090afa-55ce-439c-b870-7277c1ee038f",
   "astuce": "Comme Fortnite ou Apex : la suite se joue sans payer, la boutique et le passe font la recette.",
   "dessin": "non",
-  "pourPierre": "Accroche modeste : elle rattache le modèle à des jeux connus plutôt qu'à un fait propre à Overwatch."
+  "pourPierre": "Accroche modeste : elle rattache le modèle à des jeux connus plutôt qu'à un fait propre à Overwatch.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Overwatch 2 est sorti gratuit, passe de combat et boutique remplaçant les coffres, comme Apex Legends. Accroche modeste mais juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Overwatch_2",
+    "https://en.wikipedia.org/wiki/Apex_Legends"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ffad7b9e-3fc7-4b25-bb42-e96520c4541b",
@@ -102,7 +122,16 @@
   "id": "05770092-4e40-49af-8d95-a4372571be9d",
   "astuce": "Sa femme Clara, chimiste, se donna la mort en 1915, dix jours après l'attaque au chlore d'Ypres.",
   "dessin": "non",
-  "pourPierre": "Accroche frappante sur un suicide : sujet sensible, à juger. Le lien de cause entre l'attaque et sa mort n'est pas affirmé, seulement la date."
+  "pourPierre": "Accroche frappante sur un suicide : sujet sensible, à juger. Le lien de cause entre l'attaque et sa mort n'est pas affirmé, seulement la date.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "Les dates sont justes (attaque d'Ypres le 22 avril 1915, mort de Clara Immerwahr le 2 mai), mais l'astuce en place, CHIMIE et arme CHIMIQUE, s'accroche à la réponse ; celle du lot s'accroche à un suicide. On garde l'actuelle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Clara_Immerwahr"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "05c2ea15-aec3-4f4c-80ff-f5c1224762e1",
@@ -587,7 +616,14 @@
   "dessin": "non",
   "information": "Tripoli est l'ancienne Oea, fondée par les Phéniciens. Avec Sabratha et Leptis Magna, elle formait les « trois villes » — Tripolis, en grec — qui ont donné son nom à la Tripolitaine, l'ouest de la Libye. Une autre Tripoli existe au nord du Liban : on distinguait autrefois Tripoli de Barbarie, en Afrique, et Tripoli de Syrie. Celle de Libye, posée sur la Méditerranée, est de loin la plus grande ville du pays.",
   "pourquoiInformation": "L'ancienne répétait la réponse (« Tripoli est la capitale de la Libye ») sans rien apprendre.",
-  "pourPierre": "L'astuce date la guerre de « vers 1805 » (première guerre barbaresque, 1801-1805, bataille de Derna) et dit « Libye » pour ce qui était alors la régence de Tripoli : raccourci à accepter ou non."
+  "pourPierre": "L'astuce date la guerre de « vers 1805 » (première guerre barbaresque, 1801-1805, bataille de Derna) et dit « Libye » pour ce qui était alors la régence de Tripoli : raccourci à accepter ou non.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "73aec06a-d162-416e-a572-50d865153f61",
@@ -810,7 +846,19 @@
   "dessin": "non",
   "information": "Membre de l'Espace économique européen et de l'espace Schengen, la Norvège applique l'essentiel des règles du marché unique sans siéger dans les institutions de l'Union ; la pêche et l'agriculture ont pesé lourd dans son refus d'adhérer. L'Estonie, la Finlande et la Pologne, elles, sont membres : la Finlande depuis 1995, l'Estonie et la Pologne depuis 2004. L'Union compte 27 États membres depuis le départ du Royaume-Uni, en 2020.",
   "pourquoiInformation": "L'ancienne était un gabarit (« Norvège n'est pas membre… ») et donnait 26 États membres au lieu de 27.",
-  "pourPierre": "Dans la base, les astuces de cette question et de « Bissau est la capitale de quel pays ? » sont interverties : celle-ci parlait de la Guinée-Bissau, l'autre de la Norvège. Les deux sont réécrites ici, chacune à sa place."
+  "pourPierre": "Dans la base, les astuces de cette question et de « Bissau est la capitale de quel pays ? » sont interverties : celle-ci parlait de la Guinée-Bissau, l'autre de la Norvège. Les deux sont réécrites ici, chacune à sa place.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "La Norvège a dit non deux fois par référendum : à la CEE en 1972, puis à l'Union en 1994.",
+   "information": "Membre de l'Espace économique européen et de l'espace Schengen, la Norvège applique l'essentiel des règles du marché unique sans siéger dans les institutions de l'Union ; la pêche et l'agriculture ont pesé lourd dans son refus d'adhérer. L'Estonie, la Finlande et la Pologne, elles, sont membres : la Finlande depuis 1995, l'Estonie et la Pologne depuis 2004. L'Union compte 27 États membres depuis le départ du Royaume-Uni, en 2020.\n\nSource : https://www.wikidata.org/wiki/Q20 ; https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
+   "pourquoi": "Référendums, EEE, Schengen, pêche, dates d'adhésion et 27 membres sont justes. Mais en 1972 on votait sur la CEE, pas l'Union : l'astuce le dit. Les astuces en base ne sont plus interverties, celle de la Norvège est déjà à sa place.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Norway–European_Union_relations",
+    "https://fr.wikipedia.org/wiki/Relations_entre_la_Norvège_et_l'Union_européenne"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "b11cb451-fae7-4dda-9331-180323a6a4c1",
@@ -823,7 +871,14 @@
   "dessin": "non",
   "information": "Ancienne Guinée portugaise, le pays a arraché son indépendance au terme d'une longue guerre menée par le parti d'Amílcar Cabral : proclamée en 1973, elle est reconnue par le Portugal en 1974, après la révolution des Œillets. Bissau, port sur l'estuaire du Geba, en est la capitale et la plus grande ville. Le portugais y reste la langue officielle, à côté du créole, la langue commune du pays.",
   "pourquoiInformation": "L'ancienne répétait la réponse (« Bissau est la capitale de la Guinée-Bissau ») sans rien apprendre.",
-  "pourPierre": "L'astuce actuelle de cette question parlait de la Norvège et de l'Union européenne : elle était intervertie avec celle de la question sur la Norvège. Remplacée ici."
+  "pourPierre": "L'astuce actuelle de cette question parlait de la Norvège et de l'Union européenne : elle était intervertie avec celle de la question sur la Norvège. Remplacée ici.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "b2a0d37d-cc79-4697-83d3-fc315d5c6203",
@@ -903,7 +958,17 @@
   "id": "c5da9235-225c-4c84-87c4-7c70bd10de67",
   "astuce": "SERKIS sonne comme « cirque » : gorille, chimpanzé et Gollum, toute une ménagerie pour un acteur.",
   "dessin": "non",
-  "pourPierre": "Accroche gardée de l'ancienne astuce, mais le rapprochement Serkis/cirque est faible : à garder seulement si le ton plaît."
+  "pourPierre": "Accroche gardée de l'ancienne astuce, mais le rapprochement Serkis/cirque est faible : à garder seulement si le ton plaît.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les rôles sont confirmés. Le calembour est faible, mais l'astuce en place fait 107 caractères et celle-ci 97 : elle a le mérite de tenir dans la règle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Andy_Serkis",
+    "https://fr.wikipedia.org/wiki/Andy_Serkis"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c7627e04-9a5b-4b70-87d2-9a84f248ba8d",
@@ -986,7 +1051,18 @@
   "id": "e100db33-cc49-4536-8aba-40ed3a7f211b",
   "astuce": "Le crâne déformé, une signature ? HOLBEIN évoque l'allemand hohl Bein, « os creux ».",
   "dessin": "non",
-  "aVerifier": "Le jeu de mots Holbein / hohl Bein (« os creux ») est une hypothèse souvent citée, mais aucune source savante retrouvée : la formule « une signature ? » le laisse ouvert."
+  "aVerifier": "Le jeu de mots Holbein / hohl Bein (« os creux ») est une hypothèse souvent citée, mais aucune source savante retrouvée : la formule « une signature ? » le laisse ouvert.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Henri VIII épousa Anne de Clèves sur la foi d'un portrait de Holbein, et fut déçu.",
+   "pourquoi": "Aucune source sûre pour le jeu de mots hohl Bein : Wikipédia ne le cite pas, et seuls un guide de voyage et un commentaire anonyme le rapportent. L'anecdote d'Anne de Clèves est sûre, et relie Holbein à Henri VIII.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Anne_of_Cleves",
+    "https://fr.wikipedia.org/wiki/Anne_de_Clèves"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "e1391136-8c26-41e7-8a2c-2f8dec63b9f1",
@@ -1038,7 +1114,17 @@
   "id": "e85cb941-5189-4ac9-aff4-748932f22a46",
   "astuce": "PEANO sonne comme PIANO : les entiers s'égrènent touche après touche, chacun suivant le précédent.",
   "dessin": "non",
-  "pourPierre": "Accroche gardée de l'ancienne astuce (Peano/piano), simple calembour : à juger utile ou non."
+  "pourPierre": "Accroche gardée de l'ancienne astuce (Peano/piano), simple calembour : à juger utile ou non.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les axiomes de 1889 et la fonction successeur sont confirmés. Calembour simple, mais l'astuce en place fait 101 caractères : celle-ci tient dans la règle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Peano_axioms",
+    "https://fr.wikipedia.org/wiki/Axiomes_de_Peano"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "e8d4d927-7484-4486-8201-9dfb964e395f",
@@ -1187,7 +1273,17 @@
   "astuce": "",
   "sansAstuce": "Record tout récent d'un athlète encore peu connu : aucun crochet sûr au nom.",
   "dessin": "non",
-  "pourPierre": "Le 12 s 75 de Tharp (10 juin 2026) attendait encore sa ratification par World Athletics à l'été 2026 : « détient le record » est peut-être prématuré."
+  "pourPierre": "Le 12 s 75 de Tharp (10 juin 2026) attendait encore sa ratification par World Athletics à l'été 2026 : « détient le record » est peut-être prématuré.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "World Athletics a homologué le 12 s 75 de Tharp le 3 septembre 2026 : « détient le record » est juste. Pas d'astuce, faute de crochet au nom.",
+   "sources": [
+    "https://worldathletics.org/news/press-releases/ratified-world-records-kiplimo-tharp-wanyonyi",
+    "https://marathonhandbook.com/kiplimo-half-marathon-world-record-ratified/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "06dcb256-c816-49b6-b2d6-5cf3ebe7c594",
@@ -1257,7 +1353,17 @@
   "astuce": "Reiji Okazaki, irradié à Hiroshima, mourut en 1975 ; Tsuneko poursuivit seule leurs fragments.",
   "dessin": "utile",
   "idee": "La fourche de réplication : un brin se copie d'un trait, l'autre par petits morceaux qui se recousent à la suite.",
-  "pourPierre": "Anecdote vraie mais grave (la bombe, la leucémie) : à garder seulement si le ton convient."
+  "pourPierre": "Anecdote vraie mais grave (la bombe, la leucémie) : à garder seulement si le ton convient.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Reiji Okazaki, fortement irradié à Hiroshima, est mort de leucémie en 1975 ; Tsuneko a poursuivi seule. L'anecdote est grave mais dite sobrement, et elle accroche le nom.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Reiji_Okazaki",
+    "https://en.wikipedia.org/wiki/Tsuneko_Okazaki"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0ed57359-e114-49c3-b4e9-a1c7be337b36",
@@ -1314,7 +1420,18 @@
   "id": "14322db0-9fed-463b-be5a-6dd9a8ac40ff",
   "astuce": "Après un jeu salué partout, l'équipe de Celeste se dit, en toute modestie, « extrêmement OK ».",
   "dessin": "non",
-  "pourPierre": "L'astuce ne fait guère que commenter le nom : à vider si elle paraît creuse."
+  "pourPierre": "L'astuce ne fait guère que commenter le nom : à vider si elle paraît creuse.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Le studio doit son nom à un tweet qui souhaitait un après-midi « extrêmement OK ».",
+   "pourquoi": "Les deux Wikipédia rapportent que le nom vient d'un tweet souhaitant un « extremely OK afternoon ». Une vraie anecdote, plutôt qu'un commentaire du nom.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Extremely_OK_Games",
+    "https://en.wikipedia.org/wiki/Maddy_Thorson"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "14649f3c-894c-48e0-85ca-4cc0b8dc4366",

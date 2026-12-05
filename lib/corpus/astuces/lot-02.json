@@ -39,7 +39,19 @@
   "id": "88e82eaa-7ab4-49dd-90cf-5c532b5260e6",
   "astuce": "Tolstoï, les grandes fresques (Guerre et Paix) ; Dostoïevski, les consciences qui se déchirent.",
   "dessin": "non",
-  "pourPierre": "Ce contraste ne parle qu'à qui connaît déjà Tolstoï, et le reste du personnage — simulacre d'exécution, bagne — est déjà dans l'information : je la garde faute de mieux, tranche si elle te paraît creuse."
+  "pourPierre": "Ce contraste ne parle qu'à qui connaît déjà Tolstoï, et le reste du personnage — simulacre d'exécution, bagne — est déjà dans l'information : je la garde faute de mieux, tranche si elle te paraît creuse.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Tolstoï, Guerre et Paix ; Gogol, Les Âmes mortes ; Pouchkine, Onéguine : reste Dostoïevski.",
+   "pourquoi": "Le contraste du lot (« les consciences qui se déchirent ») ne parle qu'à qui connaît déjà les deux. Ranger les trois distracteurs par leur œuvre phare, vérifiée sur Wikipédia, laisse Dostoïevski seul.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/L%C3%A9on_Tolsto%C3%AF",
+    "https://fr.wikipedia.org/wiki/Nicolas_Gogol",
+    "https://fr.wikipedia.org/wiki/Alexandre_Pouchkine"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "895ac02e-082e-468f-8684-e01c803d1655",
@@ -61,14 +73,35 @@
   "id": "8db71e70-8e10-4f10-bc77-82b475a6d7d9",
   "astuce": "À la création de la Neuvième, on dut le retourner vers la salle : il n'entendait pas l'ovation.",
   "dessin": "possible",
-  "aVerifier": "Le geste de le retourner vers la salle, à la création de la Neuvième en 1824, est rapporté par des témoins mais tient de l'anecdote."
+  "aVerifier": "Le geste de le retourner vers la salle, à la création de la Neuvième en 1824, est rapporté par des témoins mais tient de l'anecdote.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "À la création de sa Neuvième, on dut tourner Beethoven vers la salle : il n'entendait pas l'ovation.",
+   "pourquoi": "Wikipédia (deux langues) rapporte que la contralto Caroline Unger le tourna vers le public en 1824, avec une variante sur le moment (fin du scherzo ou de la symphonie) qui ne touche pas l'astuce. Le nom de Beethoven est ajouté pour qu'elle mène à la réponse.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)",
+    "https://fr.wikipedia.org/wiki/Symphonie_no_9_de_Beethoven"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8de4fa44-4ca3-4325-b916-e3d15a6f75b2",
   "astuce": "",
   "sansAstuce": "L'information dit déjà que le mot est la valise des deux titres : une astuce ne ferait que la répéter.",
   "dessin": "possible",
-  "pourPierre": "On pourrait montrer la couture en capitales (BARBie + oppenHEIMER), mais c'est à la limite de la redite : à toi de juger si ça vaut les 6,4 s."
+  "pourPierre": "On pourrait montrer la couture en capitales (BARBie + oppenHEIMER), mais c'est à la limite de la redite : à toi de juger si ça vaut les 6,4 s.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (deux langues) confirme le mot-valise et les dates de sortie (21 juillet aux États-Unis, 19 en France) : l'information dit tout, et la couture en capitales ne serait qu'une redite. Pas d'astuce.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Barbenheimer",
+    "https://fr.wikipedia.org/wiki/Barbenheimer"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8eb57323-49ba-4419-89b2-2cb985739301",
@@ -88,7 +121,20 @@
   "pourquoiInformation": "Elle ne faisait que redire la position déjà décrite dans la question, par contraste avec le skeleton : rien de plus que la réponse.",
   "dessin": "utile",
   "idee": "Deux silhouettes lancées tour à tour sur la même piste : l'une sur le dos, pieds devant ; l'autre sur le ventre, tête devant.",
-  "aVerifier": "Davos 1883 comme première course internationale, les 140 km/h et le chronométrage au millième de seconde."
+  "aVerifier": "Davos 1883 comme première course internationale, les 140 km/h et le chronométrage au millième de seconde.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Luge : sur le dos, pieds devant ; skeleton : sur le ventre, tête la première.",
+   "information": "La première course internationale de luge s'est disputée le 12 février 1883, sur les 4 km de route qui relient Davos à Klosters, en Suisse. Sans volant, l'engin se dirige aux mollets, en appuyant sur les patins, et aux épaules, à plus de 140 km/h. Sur piste artificielle, les temps se prennent au millième de seconde, tant les écarts d'arrivée sont minces.\n\nSource : https://fr.wikipedia.org/wiki/Luge_de_course",
+   "pourquoi": "La FIL date la première course internationale du 12 février 1883, entre Davos et Klosters, et Wikipédia confirme plus de 140 km/h, le pilotage aux mollets et aux épaules et le chronométrage au millième. Mais « ni frein » (les pistes naturelles freinent aux crampons), « seule discipline » au millième et « plus ancien » ne se confirment pas : retirés. L'astuce du skeleton (« fait penser au crâne ») est remplacée par la paire, que l'information réécrite ne porte plus, et la ligne de source est remise.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Luge",
+    "https://www.fil-luge.org/en/about-fil/history",
+    "https://en.wikipedia.org/wiki/Skeleton_(sport)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9245e06e-4801-44c7-9ff4-5c573da32a7f",
@@ -152,19 +198,52 @@
   "id": "9908a870-e25b-4197-92a1-261df1f669ad",
   "astuce": "« Cent clochers » n'est pas une image : on a compté 103 tours à Prague vers 1800.",
   "dessin": "possible",
-  "aVerifier": "Le compte de 103 tours vers 1800, souvent attribué au mathématicien Bernard Bolzano."
+  "aVerifier": "Le compte de 103 tours vers 1800, souvent attribué au mathématicien Bernard Bolzano.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "« Cent clochers » n'est pas qu'une image : au XIXe siècle, Bolzano en compta 103 à Prague.",
+   "pourquoi": "Prague.eu et Wikipédia attribuent le compte au mathématicien Bernard Bolzano, au XIXe siècle ; le chiffre de 103 vient de Prague.eu. « Vers 1800 » n'est confirmé nulle part : remplacé par « au XIXe siècle ».",
+   "sources": [
+    "https://prague.eu/en/facts-figures",
+    "https://en.wikipedia.org/wiki/Prague"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9a7117b0-54cb-48cd-957f-b14380ebd114",
   "astuce": "On y essaie les robots martiens : l'Atacama est le sol le plus proche de Mars sur Terre.",
   "dessin": "possible",
-  "aVerifier": "Les essais de robots martiens (NASA, ESA) dans l'Atacama : à confirmer, et dire lesquels."
+  "aVerifier": "Les essais de robots martiens (NASA, ESA) dans l'Atacama : à confirmer, et dire lesquels.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "La NASA et l'ESA y testent leurs robots martiens : l'Atacama imite le sol de Mars.",
+   "pourquoi": "La NASA y a testé le rover K-REX2 (ARADS, 2016-2019) et l'ESA le rover SAFER en 2013 : les essais sont confirmés. Mais l'Atacama est « l'un des » lieux les plus martiens, pas « le plus proche » : le superlatif est retiré.",
+   "sources": [
+    "https://www.nasa.gov/ames/arads",
+    "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/ESA_rover_completes_exploring_Mars-like_desert"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9b021aeb-51ec-448f-9cc4-d8fd3f040a49",
   "astuce": "Même racine grecque que théâtre, « voir » : un théorème, ça se montre — preuve à l'appui.",
   "dessin": "possible",
-  "aVerifier": "La racine commune à théorème et théâtre (le grec thea-, voir) : juste dans l'esprit, à confirmer sur le détail."
+  "aVerifier": "La racine commune à théorème et théâtre (le grec thea-, voir) : juste dans l'esprit, à confirmer sur le détail.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le CNRTL tire théorème de theôrein, « observer, contempler », et théâtre de theaomai, « regarder » ; le Wiktionnaire rattache les deux à thea, « la vue ». La racine commune est juste.",
+   "sources": [
+    "https://www.cnrtl.fr/etymologie/th%C3%A9or%C3%A8me",
+    "https://www.cnrtl.fr/etymologie/th%C3%A9%C3%A2tre",
+    "https://en.wiktionary.org/wiki/%CE%B8%CE%B5%CF%89%CF%81%CF%8C%CF%82"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9b6ae2c1-5a9b-43ce-8876-a62ffa450438",
@@ -182,7 +261,17 @@
   "astuce": "L'étude est née d'un braqueur persuadé que du jus de citron le rendait invisible aux caméras.",
   "dessin": "utile",
   "idee": "Deux colonnes de points côte à côte : la compétence réelle, courte, et l'estime de soi, bien plus haute, qui se dresse en dernier.",
-  "aVerifier": "L'anecdote du braqueur au jus de citron (McArthur Wheeler, 1995) comme point de départ de l'étude de Dunning."
+  "aVerifier": "L'anecdote du braqueur au jus de citron (McArthur Wheeler, 1995) comme point de départ de l'étude de Dunning.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia confirme : McArthur Wheeler braque deux banques de Pittsburgh en 1995, le visage enduit de jus de citron, et c'est en lisant l'affaire que Dunning lance l'étude publiée en 1999. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/1995_Greater_Pittsburgh_bank_robberies",
+    "https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9ee084f7-8049-4142-be0c-87bcae87a3a4",
@@ -194,13 +283,33 @@
   "id": "9fa42288-a642-4f9c-8c9f-e802abc5e299",
   "astuce": "Le « Techni » de Technicolor salue le MIT, où ses inventeurs avaient étudié.",
   "dessin": "possible",
-  "aVerifier": "Le nom formé en hommage au MIT, école de Herbert Kalmus et Daniel Comstock."
+  "aVerifier": "Le nom formé en hommage au MIT, école de Herbert Kalmus et Daniel Comstock.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia et le MIT confirment que le « Tech » de Technicolor salue le MIT, où Kalmus et Comstock avaient étudié. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Technicolor",
+    "https://news.mit.edu/2010/special-effects"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9fbb9ea3-6ef0-4ec9-8fdd-68ee10b57868",
   "astuce": "Hanks a joué Gump sans cachet, contre un pourcentage des recettes : des dizaines de millions.",
   "dessin": "non",
-  "aVerifier": "Le cachet échangé contre un pourcentage des recettes, et l'ordre de grandeur de ce qu'il a touché."
+  "aVerifier": "Le cachet échangé contre un pourcentage des recettes, et l'ordre de grandeur de ce qu'il a touché.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia écrit que Hanks a pris un pourcentage des recettes au lieu d'un cachet et en a tiré 40 millions de dollars ; Looper parle d'un cachet de 7 millions différé et de 70 millions. « Des dizaines de millions » couvre l'écart : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Forrest_Gump",
+    "https://www.looper.com/163727/playing-forrest-gump-made-tom-hanks-a-very-rich-man/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9fef8af2-e03e-4439-b895-1b6c21ef7c98",
@@ -209,7 +318,18 @@
   "pourquoiInformation": "Elle ne donnait qu'un des deux records que la question annonce, en une phrase, et rien sur l'épreuve elle-même.",
   "dessin": "possible",
   "aVerifier": "La mesure de vent contestée du 10 s 49 de Florence Griffith-Joyner en 1988.",
-  "pourPierre": "L'ancienne information n'était ni vide ni fausse, seulement courte : si tu préfères la version d'une ligne avec sa source, cette réécriture n'est pas indispensable."
+  "pourPierre": "L'ancienne information n'était ni vide ni fausse, seulement courte : si tu préfères la version d'une ligne avec sa source, cette réécriture n'est pas indispensable.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Le 60 m se court surtout en salle : en plein air, le sprint le plus court, c'est le 100 m.",
+   "pourquoi": "Wikipédia appelle le 100 m la plus courte distance courante en plein air, et le 60 m s'y court « généralement en salle » : « ne se court qu'en salle » était trop fort, et « d'où le titre » ne se démontre pas. L'information réécrite n'est pas retenue : « depuis des décennies » est faux pour le record de Bolt (2009), et l'ancienne suffisait.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/100_metres",
+    "https://fr.wikipedia.org/wiki/60_m%C3%A8tres"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "a12f5391-2a8d-474b-9752-74ecd47211d5",
@@ -256,13 +376,36 @@
   "id": "a5c6844d-55e7-40d0-ab21-6418dd1c3b3b",
   "astuce": "Tetris était dans la boîte : c'est lui qui l'a mise dans les mains des adultes.",
   "dessin": "possible",
-  "aVerifier": "Tetris fourni avec la console en Occident (et non au Japon, où c'était Super Mario Land)."
+  "aVerifier": "Tetris fourni avec la console en Occident (et non au Japon, où c'était Super Mario Land).",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Hors du Japon, Tetris était livré avec la Game Boy, pour plaire à tout le monde.",
+   "pourquoi": "Wikipédia confirme le Tetris fourni partout sauf au Japon (et en France, dès 1990). « Dans les mains des adultes » n'est pas sourcé : Henk Rogers voulait que Tetris plaise « à tout le monde ». Le nom de la console est ajouté.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Game_Boy",
+    "https://fr.wikipedia.org/wiki/Game_Boy",
+    "https://en.wikipedia.org/wiki/Tetris_(Game_Boy_video_game)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "a6859de9-bc2f-4ff9-aae9-122af82bba1a",
   "astuce": "En 1954, il survit à deux crashs d'avion, lit ses propres nécrologies, puis reçoit le Nobel.",
   "dessin": "non",
-  "aVerifier": "Les deux accidents d'avion de janvier 1954 à deux jours d'intervalle, et les nécrologies parues."
+  "aVerifier": "Les deux accidents d'avion de janvier 1954 à deux jours d'intervalle, et les nécrologies parues.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "En 1954, Hemingway survit à deux crashs d'avion, lit sa propre nécrologie, puis reçoit le Nobel.",
+   "pourquoi": "Wikipédia confirme les deux accidents de janvier 1954 et le Nobel d'octobre ; Mental Floss rapporte qu'il put lire sa propre nécrologie. L'astuce ne nommait pas Hemingway : sans la question, on ne retrouvait pas la réponse.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ernest_Hemingway",
+    "https://www.mentalfloss.com/literature/authors/ernest-hemingway-two-plane-crashes-hours-apart"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "a88a71fd-7fbe-4b95-aebf-84e4df9af98e",
@@ -275,7 +418,17 @@
   "astuce": "",
   "sansAstuce": "Un nom propre sans crochet : rien dans « Wonder Woman » ni dans « Fast & Furious » ne mène au nom, et le service militaire est déjà dans l'information.",
   "dessin": "non",
-  "pourPierre": "Si tu en veux une quand même : « Gal » veut dire « vague » en hébreu et « Gadot » « les berges ». C'est joli et ça aide à retenir le nom, mais ça ne permet pas de le retrouver depuis la question — à toi de juger."
+  "pourPierre": "Si tu en veux une quand même : « Gal » veut dire « vague » en hébreu et « Gadot » « les berges ». C'est joli et ça aide à retenir le nom, mais ça ne permet pas de le retrouver depuis la question — à toi de juger.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (deux langues) confirme les rôles et le service militaire, et donne bien Gal pour « vague » et Gadot pour « berges » ; mais ce sens n'aide pas à retrouver le nom depuis la question. Pas d'astuce, comme le lot le propose.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gal_Gadot",
+    "https://fr.wikipedia.org/wiki/Gal_Gadot"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ab080bd4-cf9e-4663-90de-c82521100e13",
@@ -291,7 +444,19 @@
   "id": "ac8f1383-fff2-417a-8059-08f42d8c68c7",
   "astuce": "Klimt et Schiele peignent Vienne ; Munch, le ciel rouge d'un fjord d'Oslo.",
   "dessin": "non",
-  "aVerifier": "Le lieu du tableau : une route au-dessus du fjord d'Oslo, côté colline d'Ekeberg."
+  "aVerifier": "Le lieu du tableau : une route au-dessus du fjord d'Oslo, côté colline d'Ekeberg.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Klimt et Schiele peignent Vienne ; Munch, le ciel rouge sur le fjord d'Oslo.",
+   "pourquoi": "Le Cri montre le fjord d'Oslo vu de la colline d'Ekeberg, sous un ciel « rouge sang » (Wikipédia, deux langues) ; Klimt préside la Sécession viennoise. Seul « d'un fjord d'Oslo » devient « sur le fjord d'Oslo » : il n'y en a qu'un.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Le_Cri",
+    "https://en.wikipedia.org/wiki/The_Scream",
+    "https://en.wikipedia.org/wiki/Vienna_Secession"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "acc2676e-6375-4754-be91-a4d0f2e4a3dd",
@@ -342,20 +507,51 @@
   "astuce": "Le détroit de Béring tient les îles Diomède : 4 km entre elles, presque un jour de décalage.",
   "dessin": "utile",
   "idee": "Les deux continents qui se touchent presque, le trait de 80 km entre eux, les deux îles Diomède au milieu.",
-  "aVerifier": "Grande et Petite Diomède : environ 4 km d'écart, de part et d'autre de la ligne de changement de date — 21 h de décalage en hiver, 20 h quand l'Alaska passe à l'heure d'été."
+  "aVerifier": "Grande et Petite Diomède : environ 4 km d'écart, de part et d'autre de la ligne de changement de date — 21 h de décalage en hiver, 20 h quand l'Alaska passe à l'heure d'été.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Au milieu du détroit de Béring, les îles Diomède : 4 km d'écart, presque un jour de décalage.",
+   "pourquoi": "Wikipédia : 3,8 km entre les deux îles, la ligne de changement de date entre elles, 21 h de décalage en hiver et 20 h en été. Les faits sont justes ; « le détroit tient les îles » est reformulé.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Diomede_Islands",
+    "https://en.wikipedia.org/wiki/Bering_Strait"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "b25b3a5e-a551-4af7-b1cb-0600c1644327",
   "astuce": "On appelait leur couple l'éléphant et la colombe : Diego Rivera et Frida Kahlo.",
   "dessin": "possible",
-  "aVerifier": "Le surnom « l'éléphant et la colombe » donné à leur mariage (attribué aux parents de Frida Kahlo) : très répandu, origine à confirmer."
+  "aVerifier": "Le surnom « l'éléphant et la colombe » donné à leur mariage (attribué aux parents de Frida Kahlo) : très répandu, origine à confirmer.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia rapporte que les parents de Frida Kahlo parlaient d'un mariage entre un éléphant et une colombe, et Google Arts & Culture reprend le surnom ; l'astuce dit « on », sans l'attribuer. Elle est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Frida_Kahlo",
+    "https://artsandculture.google.com/story/2AWhXi4jN0TeJw"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "b2dfa547-81d8-4672-8a56-3c0d5b96a426",
   "astuce": "Sourcils rasés et front dégagé, des heures de maquillage : Cotillard devient Piaf.",
   "dessin": "non",
   "aVerifier": "Sourcils rasés et implantation des cheveux reculée pour le rôle ; la durée du maquillage, souvent citée à cinq heures, reste à confirmer.",
-  "pourPierre": "Astuce gardée, mais je la trouve sur la ligne : « Cotillard devient Piaf » redit l'énoncé, et tout le poids tient au détail du maquillage. Si tu la juges creuse, elle se vide sans perte."
+  "pourPierre": "Astuce gardée, mais je la trouve sur la ligne : « Cotillard devient Piaf » redit l'énoncé, et tout le poids tient au détail du maquillage. Si tu la juges creuse, elle se vide sans perte.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (sourcils rasés, front dégagé, jusqu'à cinq heures de maquillage) et La Libre (entretien de 2007) confirment. L'astuce nomme Cotillard et donne un détail qu'on retient : elle peut partir.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/La_Vie_en_Rose_(film)",
+    "https://www.lalibre.be/culture/cinema/2007/02/14/la-vie-en-rose-de-marion-cotillard-J432NPCQE5ARNGDH26FECG6YBI/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "b34a07bc-72c5-40f8-9f00-21212276998f",
@@ -389,7 +585,17 @@
   "id": "ba2cbbef-d896-4b35-bd68-8ca9932f711e",
   "astuce": "Le rôle devait d'abord être proposé à Sinatra, septuagénaire : il a refusé, Willis a dit oui.",
   "dessin": "non",
-  "aVerifier": "Die Hard adapte un roman suite de « Le Détective » (1968), avec Frank Sinatra : le studio était tenu de lui proposer le rôle en premier, et il a décliné."
+  "aVerifier": "Die Hard adapte un roman suite de « Le Détective » (1968), avec Frank Sinatra : le studio était tenu de lui proposer le rôle en premier, et il a décliné.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia et Den of Geek confirment : par contrat, le rôle devait d'abord être proposé à Sinatra, qui avait joué Le Détective, et qui refusa à 70 ans. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Die_Hard",
+    "https://www.denofgeek.com/movies/frank-sinatra-starred-in-the-die-hard-prequel-you-probably-never-saw"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "bb9cfb75-78ce-4f68-b8eb-2ab267c7b87e",
@@ -401,19 +607,49 @@
   "astuce": "",
   "sansAstuce": "Le nom du prix porte déjà celui de l'événement, et la bonne proposition est la seule à contenir « Game Developers » : l'astuce ne pouvait que dire de regarder les mots, pour 6,4 s.",
   "dessin": "non",
-  "pourPierre": "Si tu veux malgré tout une astuce ici, la seule matière est la différence entre une conférence de métier et les salons grand public (Gamescom, PAX) — de la culture, pas un moyen de retrouver la réponse."
+  "pourPierre": "Si tu veux malgré tout une astuce ici, la seule matière est la différence entre une conférence de métier et les salons grand public (Gamescom, PAX) — de la culture, pas un moyen de retrouver la réponse.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le site des prix et Wikipédia confirment la remise des prix à la GDC, devenue « GDC Festival of Gaming » : la réponse se lit dans le nom du prix. Pas d'astuce.",
+   "sources": [
+    "https://gamechoiceawards.com/",
+    "https://en.wikipedia.org/wiki/Game_Developers_Choice_Awards"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "bc820337-ca4e-45d5-8b5e-b5c34b491d29",
   "astuce": "Van Doesburg ose la diagonale à 45° ; Mondrian claque la porte de De Stijl.",
   "dessin": "possible",
-  "aVerifier": "Rupture entre Mondrian et van Doesburg vers 1924-1925, sur l'introduction de la diagonale (élémentarisme), et départ de Mondrian du groupe."
+  "aVerifier": "Rupture entre Mondrian et van Doesburg vers 1924-1925, sur l'introduction de la diagonale (élémentarisme), et départ de Mondrian du groupe.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (De Stijl, Theo van Doesburg) confirme la rupture de 1924 sur la diagonale de l'élémentarisme de van Doesburg, que Mondrian refusait. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/De_Stijl",
+    "https://en.wikipedia.org/wiki/Theo_van_Doesburg"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "bcca7d64-e400-486f-8711-babaf2e1f43d",
   "astuce": "Pour Interstellar, Nolan a fait pousser un champ de maïs entier, puis vendu la récolte.",
   "dessin": "non",
-  "aVerifier": "Champ de maïs planté pour Interstellar (environ 500 acres) et récolte revendue ensuite : chiffre et revente à confirmer."
+  "aVerifier": "Champ de maïs planté pour Interstellar (environ 500 acres) et récolte revendue ensuite : chiffre et revente à confirmer.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia donne 500 acres de maïs plantés pour le film, et Far Out cite Nolan : « we actually made money on this ». L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Interstellar_(film)",
+    "https://faroutmagazine.co.uk/christopher-nolan-corn-field-interstellar/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "bde71a43-bc03-42b8-bf65-a247b1cd6a1b",
@@ -424,7 +660,18 @@
   "id": "bea5bbed-7296-4d6c-96dc-9665c1d6e6b0",
   "astuce": "Sept couleurs parce que sept notes : Newton a ajouté l'indigo pour faire le compte.",
   "dessin": "possible",
-  "aVerifier": "Newton ajoute l'orangé et l'indigo pour obtenir sept couleurs, par analogie avec les sept notes de la gamme : récit standard, à confirmer."
+  "aVerifier": "Newton ajoute l'orangé et l'indigo pour obtenir sept couleurs, par analogie avec les sept notes de la gamme : récit standard, à confirmer.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Sept couleurs comme sept notes : Newton ajoute l'orangé et l'indigo pour faire le compte.",
+   "pourquoi": "Wikipédia (ROYGBIV, Spectral color) : Newton partait de cinq couleurs et a ajouté l'orangé et l'indigo, par analogie avec la gamme. L'astuce ne nommait que l'indigo.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/ROYGBIV",
+    "https://en.wikipedia.org/wiki/Spectral_color"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "bf12b809-8263-43e6-961e-f7948024f8fe",
@@ -467,7 +714,17 @@
   "astuce": "206 : plus de la moitié sont dans tes mains et tes pieds (106 à eux seuls).",
   "dessin": "utile",
   "idee": "Une silhouette de squelette en points pâles, puis les os des deux mains et des deux pieds qui s'allument en rose, 106 contre 100 pour tout le reste.",
-  "aVerifier": "54 os pour les deux mains (27 chacune) et 52 pour les deux pieds (26 chacun), soit 106 sur 206 : compte anatomique standard, à confirmer."
+  "aVerifier": "54 os pour les deux mains (27 chacune) et 52 pour les deux pieds (26 chacun), soit 106 sur 206 : compte anatomique standard, à confirmer.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (anglais et français) : 27 os par main et 26 par pied, soit 106 sur 206. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton",
+    "https://fr.wikipedia.org/wiki/Squelette_humain"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c4c3f761-ca45-40b8-bd9b-2fc6693e3aa9",
@@ -485,7 +742,18 @@
   "id": "c536d3d3-bc7e-4288-9ed7-7b33b06fa682",
   "astuce": "Rousseau, 1762 : son livre s'intitule Du contrat social, et le concept a gardé le titre.",
   "dessin": "possible",
-  "pourPierre": "Information laissée en place (elle ajoute Hobbes, Locke et Rousseau), mais elle finit par une URL Wikipédia brute, affichée telle quelle aux joueuses et joueurs. Quatre questions de cette tranche ont ce défaut : c08cfcce, c536d3d3, c69c3b9e, cba635ac. Un nettoyage global des « Source : https://… » vaudrait mieux qu'une réécriture question par question."
+  "pourPierre": "Information laissée en place (elle ajoute Hobbes, Locke et Rousseau), mais elle finit par une URL Wikipédia brute, affichée telle quelle aux joueuses et joueurs. Quatre questions de cette tranche ont ce défaut : c08cfcce, c536d3d3, c69c3b9e, cba635ac. Un nettoyage global des « Source : https://… » vaudrait mieux qu'une réécriture question par question.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Rousseau l'a mis en titre en 1762 : Du contrat social.",
+   "pourquoi": "Du contrat social est bien de Rousseau, 1762 (Wikipédia, deux langues). Mais « le concept a gardé le titre » laisse croire que l'idée vient du livre, alors que Hobbes et Locke l'ont précédé : la fin est retirée. La réserve sur l'URL brute de l'information est hors du champ de cet avis.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Du_contrat_social",
+    "https://en.wikipedia.org/wiki/The_Social_Contract"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c5919ee7-1272-43ee-aa31-c63bbdbddb77",
@@ -497,7 +765,18 @@
   "id": "c5eee909-c408-4c17-94ad-10edf9b98547",
   "astuce": "UBIsoft : UBIquité + software, l'idée d'un logiciel partout.",
   "dessin": "non",
-  "aVerifier": "L'origine du nom (« ubiquité » + software) est celle que donne l'entreprise : à confirmer avant de la servir comme un fait."
+  "aVerifier": "L'origine du nom (« ubiquité » + software) est celle que donne l'entreprise : à confirmer avant de la servir comme un fait.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Selon Yves Guillemot, UBIsoft vient d'UBIquité : un logiciel présent partout.",
+   "pourquoi": "Wikipédia anglais donne « ubiquitous software », mais l'article français rapporte que Christian Guillemot dit le nom choisi parce qu'il « sonnait bien », Yves évoquant l'ubiquité en 2012. L'astuce attribue donc l'étymologie au lieu de l'affirmer.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Ubisoft",
+    "https://en.wikipedia.org/wiki/Ubisoft"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c645dcfc-39c2-4691-a8cc-d1890fda4710",
@@ -510,7 +789,17 @@
   "astuce": "",
   "sansAstuce": "La question décrit déjà entièrement la réponse (27 ans de prison, premier président noir en 1994) : toute astuce reviendrait à réécrire « Mandela, c'est le prisonnier ».",
   "dessin": "non",
-  "pourPierre": "Le seul angle qui apprendrait quelque chose est son matricule 46664 — 466e détenu arrivé à Robben Island en 1964 — mais il n'aide pas à retrouver le nom. À toi de dire si tu le veux quand même."
+  "pourPierre": "Le seul angle qui apprendrait quelque chose est son matricule 46664 — 466e détenu arrivé à Robben Island en 1964 — mais il n'aide pas à retrouver le nom. À toi de dire si tu le veux quand même.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (deux langues) confirme les 27 ans de prison, la présidence de 1994 et le Nobel 1993 partagé avec de Klerk : la question décrit déjà la réponse. Pas d'astuce.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nelson_Mandela",
+    "https://fr.wikipedia.org/wiki/Nelson_Mandela"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c69c3b9e-4386-4360-a6c5-370eae2c6a10",
@@ -533,7 +822,17 @@
   "astuce": "",
   "sansAstuce": "Nom propre que la question donne déjà en entier (France libre, Londres, Seconde Guerre mondiale) ; aucun procédé mnémotechnique n'a de prise, et l'appel du 18 juin est déjà dans l'information.",
   "dessin": "non",
-  "pourPierre": "Un angle existe si tu le veux : la croix de Lorraine à deux barres, emblème de la France libre dressé face à la croix gammée. Je m'abstiens parce qu'elle fait retrouver la France libre, pas le nom de de Gaulle."
+  "pourPierre": "Un angle existe si tu le veux : la croix de Lorraine à deux barres, emblème de la France libre dressé face à la croix gammée. Je m'abstiens parce qu'elle fait retrouver la France libre, pas le nom de de Gaulle.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia confirme l'appel du 18 juin, peu entendu sur le moment, et la direction de la France libre : la question nomme tout. Pas d'astuce.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Appel_du_18_Juin",
+    "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c902f34d-cecd-4f49-9996-a9674a45ea47",
@@ -552,7 +851,17 @@
   "astuce": "Œdipe : la prophétie se réalise par ce que son père fait pour l'éviter.",
   "dessin": "utile",
   "idee": "Une banque en points, la file de clientes et clients qui s'allonge à chaque étape, et le coffre qui se vide jusqu'à la faillite : la rumeur se vérifie.",
-  "pourPierre": "J'ai remplacé une astuce qui ne faisait que découper le mot de la réponse. Œdipe est frappant, mais sa prophétie est vraie dès le départ, là où le concept vise une prédiction fausse à l'origine : dis-moi si l'exemple te va, sinon l'astuce se vide."
+  "pourPierre": "J'ai remplacé une astuce qui ne faisait que découper le mot de la réponse. Œdipe est frappant, mais sa prophétie est vraie dès le départ, là où le concept vise une prédiction fausse à l'origine : dis-moi si l'exemple te va, sinon l'astuce se vide.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (deux langues) cite Œdipe comme l'exemple classique de prophétie autoréalisatrice, et Popper l'appelle « effet Œdipe ». Merton vise une définition d'abord fausse, mais l'astuce ne dit que le ressort, qui est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Self-fulfilling_prophecy",
+    "https://fr.wikipedia.org/wiki/Proph%C3%A9tie_autor%C3%A9alisatrice"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "cb1a64c5-9fb8-4db4-864f-2a2dddc44a2b",
@@ -569,7 +878,17 @@
   "id": "cc15892d-3166-4916-9d8c-5a4e182774fe",
   "astuce": "Webb dirigeait la NASA pendant Apollo ; Hubble, Kepler, Spitzer et Chandra sont des scientifiques.",
   "dessin": "possible",
-  "aVerifier": "James Webb a dirigé la NASA de 1961 à 1968 : « pendant Apollo » vaut pour le programme, pas pour l'alunissage, qu'il a quitté avant."
+  "aVerifier": "James Webb a dirigé la NASA de 1961 à 1968 : « pendant Apollo » vaut pour le programme, pas pour l'alunissage, qu'il a quitté avant.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia et la fiche de la NASA confirment : Webb dirige la NASA de février 1961 à octobre 1968, juriste et administrateur, pas scientifique, et c'est lui qui porte Apollo. « Pendant Apollo » vaut pour le programme : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/James_E._Webb",
+    "https://www.nasa.gov/people/james-e-webb/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ccaa5dbb-9c09-44e8-9832-11212d3f601e",
@@ -580,7 +899,17 @@
   "id": "cd52ab68-bf89-45fe-a8db-deaa76fea7c6",
   "astuce": "Privé de Saint-Domingue, Napoléon vend la Louisiane en 1803 : Haïti a changé la carte du monde.",
   "dessin": "possible",
-  "aVerifier": "Le lien entre l'échec français à Saint-Domingue et la vente de la Louisiane en 1803 est classique, mais les historiens le nuancent (guerre avec le Royaume-Uni)."
+  "aVerifier": "Le lien entre l'échec français à Saint-Domingue et la vente de la Louisiane en 1803 est classique, mais les historiens le nuancent (guerre avec le Royaume-Uni).",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia et l'Office of the Historian du département d'État font de l'échec à Saint-Domingue le facteur clé de la vente, à côté de la guerre qui reprend avec l'Angleterre. « Privé de Saint-Domingue » reste exact : l'astuce tient.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Louisiana_Purchase",
+    "https://history.state.gov/milestones/1801-1829/louisiana-purchase"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "cecbbacb-f7b7-4bd4-b493-b0d2651e8c32",
@@ -599,7 +928,17 @@
   "astuce": "Pyramides à degrés dans la jungle : les Mayas. Lisses, dans le désert : l'Égypte.",
   "dessin": "utile",
   "idee": "Deux silhouettes côte à côte : à gauche un temple maya à degrés dans la jungle, à droite la pyramide lisse de Khéops sur le sable ; celle de Gizeh s'allume au carillon.",
-  "pourPierre": "Six informations de cette tranche se terminent par « Source : https://fr.wikipedia.org/… » (cf1af805, cf88cd3a, d35d90bf, d48ed91d, d697faab, d7cf24e8). C'est affiché aux joueurs : à retirer partout d'un coup plutôt qu'au cas par cas, donc je n'y ai pas touché."
+  "pourPierre": "Six informations de cette tranche se terminent par « Source : https://fr.wikipedia.org/… » (cf1af805, cf88cd3a, d35d90bf, d48ed91d, d697faab, d7cf24e8). C'est affiché aux joueurs : à retirer partout d'un coup plutôt qu'au cas par cas, donc je n'y ai pas touché.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les pyramides mayas sont à degrés, et celle de Khéops était entièrement revêtue d'un parement lisse : l'astuce est juste. La réserve porte sur la ligne « Source : » affichée, pas sur l'astuce : l'application garde cette ligne, c'est un chantier de tout le corpus.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mesoamerican_pyramids",
+    "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "cf88cd3a-4a9f-4d22-a6fe-b66e169a1a05",
@@ -622,7 +961,17 @@
   "astuce": "",
   "sansAstuce": "Un record chiffré accroché à un nom propre : aucun procédé mnémotechnique ne s'y prête, toute phrase redirait la réponse.",
   "dessin": "possible",
-  "pourPierre": "Le chiffre de la question me laisse un doute : l'UEFA crédite Cristiano Ronaldo de 140 buts en Ligue des champions, et 141 se lit souvent en comptant un but de tour préliminaire. Un dessin qui compterait les buts attendrait donc ce tri, et le record peut encore bouger."
+  "pourPierre": "Le chiffre de la question me laisse un doute : l'UEFA crédite Cristiano Ronaldo de 140 buts en Ligue des champions, et 141 se lit souvent en comptant un but de tour préliminaire. Un dessin qui compterait les buts attendrait donc ce tri, et le record peut encore bouger.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Pas d'astuce, et c'est le bon choix. La réserve est fondée : Guinness et la liste Wikipédia des buteurs (qui exclut les tours préliminaires) donnent 140 buts, pas 141. L'énoncé est à corriger à part, dans Debug › Corpus.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_UEFA_Champions_League_top_scorers",
+    "https://www.guinnessworldrecords.com/world-records/most-champions-league-goals"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "d35d90bf-0cb8-4f9c-a666-d2f70bfe63c1",
@@ -633,7 +982,18 @@
   "id": "d3cbabe1-d007-43df-adaa-2f178e16dd39",
   "astuce": "Monte-Cristo est une île de Toscane : Dantès prend le nom de l'îlot où dort son trésor.",
   "dessin": "possible",
-  "pourPierre": "Le signalement « adapté de Dumas avec Pierre Niney » ne départage pas bien : Niney jouait aussi Aramis dans « Les Trois Mousquetaires : D'Artagnan », qui est une proposition. Seuls 2024 et les neuf millions d'entrées tranchent. À vérifier et peut-être à reformuler."
+  "pourPierre": "Le signalement « adapté de Dumas avec Pierre Niney » ne départage pas bien : Niney jouait aussi Aramis dans « Les Trois Mousquetaires : D'Artagnan », qui est une proposition. Seuls 2024 et les neuf millions d'entrées tranchent. À vérifier et peut-être à reformuler.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Montecristo est bien une île de l'archipel toscan, celle du trésor dans le film. La réserve tombe : Pierre Niney ne joue pas dans « Les Trois Mousquetaires : D'Artagnan » (2023, Aramis y est Romain Duris), et le film de 2024 a fait 9,4 millions d'entrées.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Les_Trois_Mousquetaires_:_D%27Artagnan",
+    "https://fr.wikipedia.org/wiki/Le_Comte_de_Monte-Cristo_(film,_2024)",
+    "https://en.wikipedia.org/wiki/Montecristo"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "d3cf458d-a434-40bc-ac07-c7a2f16d3a89",
@@ -675,7 +1035,18 @@
   "astuce": "La faille de San Andreas n'est qu'un maillon : la ceinture fait tout le tour du Pacifique.",
   "dessin": "utile",
   "idee": "Le Pacifique en bleu pâle ; ses côtes se dessinent en fer à cheval, puis les volcans s'allument un à un en rouge tout le long du bord, et la boucle se ferme au carillon.",
-  "aVerifier": "La faille de San Andreas borde bien le Pacifique, mais c'est un décrochement sans volcans : les définitions de la ceinture qui s'en tiennent aux zones de subduction ne la comptent pas dedans."
+  "aVerifier": "La faille de San Andreas borde bien le Pacifique, mais c'est un décrochement sans volcans : les définitions de la ceinture qui s'en tiennent aux zones de subduction ne la comptent pas dedans.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Volcans sur les BORDS du Pacifique : la ceinture de feu ; au MILIEU de l'Atlantique : la dorsale.",
+   "pourquoi": "Wikipédia classe la faille de San Andreas comme une limite transformante sans volcans, qui interrompt la ceinture : le « maillon » est douteux, et « tout le tour » contredit le fer à cheval. La dorsale, autre proposition, donne une paire juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ring_of_Fire",
+    "https://en.wikipedia.org/wiki/Mid-Atlantic_Ridge"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "d7cf24e8-f1a8-4252-8e78-d12493795f20",
@@ -711,7 +1082,18 @@
   "astuce": "ENCHAÎNÉ : deux plans tenus par une chaîne, le second apparaît quand le premier s'efface.",
   "dessin": "utile",
   "idee": "Deux images sur la même toile : les points de la première s'éclaircissent pendant que ceux de la seconde se densifient, et le moment où les deux se lisent ensemble sonne le carillon.",
-  "pourPierre": "Mon doute : l'astuce n'a pour accroche que le mot « enchaîné » de la réponse elle-même, et sa seconde moitié redit la définition que la question donne déjà — à garder ou à vider, c'est ton jugement."
+  "pourPierre": "Mon doute : l'astuce n'a pour accroche que le mot « enchaîné » de la réponse elle-même, et sa seconde moitié redit la définition que la question donne déjà — à garder ou à vider, c'est ton jugement.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "FONDU enchaîné, dissolve en anglais : le premier plan FOND dans le second.",
+   "pourquoi": "La réserve est juste : « enchaîné » redit la définition. Wikipédia confirme que l'anglais dit dissolve, un plan qui fond dans l'autre : l'accroche porte alors sur FONDU, le mot qui départage des autres propositions.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Fondu",
+    "https://en.wikipedia.org/wiki/Dissolve_(filmmaking)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "daa88793-47e5-4d60-a3b3-487f7adaeeac",
@@ -730,13 +1112,33 @@
   "information": "Prévenu par l'oracle de Delphes, le roi Laïos fait exposer son nouveau-né loin de Thèbes ; un berger le sauve, et le roi de Corinthe l'élève comme son fils. Devenu adulte, Œdipe tue sur la route un vieillard qui lui refuse le passage, puis délivre Thèbes de la Sphinge en résolvant son énigme : la reine Jocaste lui est donnée en récompense. Sophocle en tire « Œdipe roi », une enquête policière avant l'heure, où le roi traque un meurtrier qui se trouve être lui-même.",
   "pourquoiInformation": "L'ancienne reprenait la question presque mot pour mot — le père tué, la mère épousée sans le savoir, la psychanalyse — et n'ajoutait que la prophétie. Rien du mythe lui-même : Delphes, la Sphinge, Jocaste, Sophocle.",
   "dessin": "possible",
-  "aVerifier": "« Pieds enflés » est la lecture courante d'Oidípous ; une variante le lit « qui sait le pied », de oida."
+  "aVerifier": "« Pieds enflés » est la lecture courante d'Oidípous ; une variante le lit « qui sait le pied », de oida.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia en français et en anglais donnent « pieds enflés », chevilles percées à l'exposition, et chaque point de l'information (Delphes, berger, Polybe de Corinthe, le carrefour, la Sphinge, Jocaste, Sophocle). La variante par oida n'y figure pas : astuce et information tiennent.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/%C5%92dipe",
+    "https://en.wikipedia.org/wiki/Oedipus"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "dcaeeb7c-fc61-41f1-b83b-6bfeaed3b06d",
   "astuce": "Sony signait la puce son de la Super Nintendo : l'ennemi était dans la maison.",
   "dessin": "non",
-  "aVerifier": "Que la puce audio de la Super Nintendo (SPC700) ait bien été fournie par Sony, de la main de Ken Kutaragi."
+  "aVerifier": "Que la puce audio de la Super Nintendo (SPC700) ait bien été fournie par Sony, de la main de Ken Kutaragi.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Ken Kutaragi, ingénieur de Sony, a conçu la puce son SPC700 de la Super Nintendo, produite par Sony : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ken_Kutaragi",
+    "https://en.wikipedia.org/wiki/Nintendo_S-SMP"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "dcbbe0a8-15cf-40f3-8577-49b208c66dbf",
@@ -750,7 +1152,20 @@
   "information": "Le jeudi 24 octobre, près de treize millions de titres changent de mains à la Bourse de New York ; le mardi suivant, le 29, en voit seize millions et achève l'effondrement. L'indice Dow Jones perdra près de neuf dixièmes de sa valeur jusqu'à l'été 1932, et ne retrouvera son niveau de 1929 qu'en 1954. Entre-temps, des milliers de banques américaines ont fermé en emportant les dépôts de leur clientèle.",
   "pourquoiInformation": "Elle ne disait que ce que la question dit déjà — un effondrement des cours à New York qui ouvre la crise des années 1930 — sans un chiffre ni une suite.",
   "dessin": "possible",
-  "aVerifier": "Les deux volumes d'échanges (treize puis seize millions de titres) et la date de retour au niveau de 1929 (novembre 1954)."
+  "aVerifier": "Les deux volumes d'échanges (treize puis seize millions de titres) et la date de retour au niveau de 1929 (novembre 1954).",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Jeudi noir pour 1929, lundi noir surtout pour 1987 : deux krachs d'octobre à Wall Street.",
+   "information": "Le jeudi 24 octobre, près de treize millions de titres changent de mains à la Bourse de New York ; le mardi suivant, le 29, en voit seize millions et achève l'effondrement. L'indice Dow Jones perdra près de neuf dixièmes de sa valeur jusqu'à l'été 1932, et ne retrouvera son niveau de 1929 qu'en 1954. Entre-temps, des milliers de banques américaines ont fermé en emportant les dépôts de leur clientèle.",
+   "pourquoi": "Les chiffres de l'information sont justes (12,9 puis 16,4 millions de titres, −89 % en 1932, retour au sommet en novembre 1954). Mais les deux Wikipédia appellent aussi « lundi noir » le 28 octobre 1929 : l'astuce doit le nuancer. Information du lot reprise telle quelle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929",
+    "https://fr.wikipedia.org/wiki/Krach_de_1929",
+    "https://en.wikipedia.org/wiki/Black_Monday_(1987)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "df6f26e8-e25a-442e-b58f-db111093f3e5",
@@ -758,7 +1173,19 @@
   "information": "Sa carrière, de 1965 à 1978, aligne cinq Tours de France, cinq Tours d'Italie, une Vuelta, trois titres de champion du monde sur route et le record de l'heure, battu à Mexico en 1972. Son dernier Tour gagné est celui de 1974 : en 1975, un spectateur lui décoche un coup de poing dans le foie pendant l'ascension du Puy de Dôme, et Bernard Thévenet l'emporte. On lui compte plus de cinq cents victoires, tous terrains confondus.",
   "pourquoiInformation": "Elle ne contenait qu'un jugement de valeur et un lien : « considéré comme le plus grand cycliste de tous les temps » n'apprend rien et ne se vérifie pas.",
   "dessin": "non",
-  "aVerifier": "Le total de plus de cinq cents victoires, dont le décompte varie selon les sources."
+  "aVerifier": "Le total de plus de cinq cents victoires, dont le décompte varie selon les sources.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia : 1969 est le seul Tour où un même coureur gagne général, points et montagne ; 525 victoires sur route (625 toutes disciplines) ; coup de poing au Puy de Dôme en 1975, Tour gagné par Thévenet. Astuce et information sont justes.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/1969_Tour_de_France",
+    "https://en.wikipedia.org/wiki/1975_Tour_de_France",
+    "https://en.wikipedia.org/wiki/Eddy_Merckx",
+    "https://fr.wikipedia.org/wiki/Eddy_Merckx"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "df7da6d6-8df9-4c18-892c-c139a56f962c",
@@ -797,14 +1224,34 @@
   "id": "e25a7f07-8a17-478b-85be-fdd185bf1585",
   "astuce": "Trois Portugais ont eu le Ballon d'or : Eusébio une fois, Figo une fois, Ronaldo cinq.",
   "dessin": "possible",
-  "aVerifier": "Qu'aucun autre Portugais que ces trois-là n'ait reçu le Ballon d'or."
+  "aVerifier": "Qu'aucun autre Portugais que ces trois-là n'ait reçu le Ballon d'or.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia compte sept Ballons d'or portugais : Eusébio (1965), Figo (2000) et Ronaldo (cinq) ; la version française liste Figo et les cinq de Ronaldo. Aucun autre Portugais : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ballon_d%27Or",
+    "https://fr.wikipedia.org/wiki/Ballon_d%27or"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "e369e23f-1352-4a7e-a8d4-1416d943b42f",
   "astuce": "Mékong vient de Mae Nam Khong, la « mère des eaux » : six pays boivent au même fleuve.",
   "dessin": "utile",
   "idee": "Le fleuve qui descend du Tibet à la mer, et les six pays qu'il traverse ou longe qui s'allument l'un après l'autre.",
-  "aVerifier": "L'étymologie thaïe-laotienne « Mae Nam Khong », la rivière mère Khong."
+  "aVerifier": "L'étymologie thaïe-laotienne « Mae Nam Khong », la rivière mère Khong.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia donne Mae Nam Khong, « Mae Nam » voulant dire « mère des eaux », terme des grands fleuves ; la version française rapproche aussi le nom khmer « mère des eaux ». L'astuce simplifie sans fausser.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mekong",
+    "https://fr.wikipedia.org/wiki/M%C3%A9kong"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "e429b366-6321-4c54-b686-ab8a529e8b82",
@@ -815,7 +1262,17 @@
   "id": "e46ede09-3c25-415e-93a4-d6bb5b241332",
   "astuce": "Yggdrasil, le « cheval d'Ygg » : Ygg est Odin, pendu neuf nuits à cet arbre pour les runes.",
   "dessin": "possible",
-  "aVerifier": "L'étymologie : Yggdrasill lu comme « le cheval d'Ygg », Ygg étant un nom d'Odin, et la potence appelée cheval du pendu."
+  "aVerifier": "L'étymologie : Yggdrasill lu comme « le cheval d'Ygg », Ygg étant un nom d'Odin, et la potence appelée cheval du pendu.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia donnent « cheval d'Ygg », Ygg étant Odin, et la potence dite cheval du pendu ; Odin pendu neuf nuits pour les runes vient du Hávamál. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Yggdrasil",
+    "https://fr.wikipedia.org/wiki/Yggdrasil"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "e5e22324-6420-479b-8b84-a9e99a86eea7",
@@ -850,7 +1307,17 @@
   "id": "ea5cc0e3-8b77-4b5c-abb8-73d776afa958",
   "astuce": "À Weimar, deux statues côte à côte : Schiller a donné Guillaume Tell, Goethe a donné Faust.",
   "dessin": "non",
-  "pourPierre": "J'ai remplacé une astuce bâtie sur le suicide de Werther et ses imitations : les historiens tiennent cette vague pour très exagérée. Dis-moi si tu la préférais."
+  "pourPierre": "J'ai remplacé une astuce bâtie sur le suicide de Werther et ses imitations : les historiens tiennent cette vague pour très exagérée. Dis-moi si tu la préférais.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le monument de Weimar (1857) montre Goethe et Schiller côte à côte, et Guillaume Tell est de Schiller (1804, créé à Weimar sous la direction de Goethe). L'astuce remplacée sur Werther n'est pas à regretter.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Goethe%E2%80%93Schiller_Monument",
+    "https://en.wikipedia.org/wiki/William_Tell_(play)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "eb74086f-1276-4056-9486-118d8068a70a",
@@ -863,7 +1330,17 @@
   "astuce": "Tout le vivant descend de LUCA, l'ancêtre COMMUN universel : d'où l'ascendance commune.",
   "dessin": "utile",
   "idee": "Un tronc unique d'où partent les branches du vivant, face à des arbres séparés qui ne se touchent jamais.",
-  "pourPierre": "L'astuce frôle la tautologie : « l'ancêtre COMMUN » redit « ascendance commune », et tout ce qu'elle ajoute est le nom LUCA. Je la garde pour ce nom seul, à toi de juger."
+  "pourPierre": "L'astuce frôle la tautologie : « l'ancêtre COMMUN » redit « ascendance commune », et tout ce qu'elle ajoute est le nom LUCA. Je la garde pour ce nom seul, à toi de juger.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "LUCA est bien le « last universal common ancestor », dernier ancêtre commun universel. La redite de « commun » est assumée : le nom LUCA ramène la réponse sans la question, et c'est ce que l'astuce doit faire.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Last_universal_common_ancestor",
+    "https://fr.wikipedia.org/wiki/Dernier_anc%C3%AAtre_commun_universel"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ec25dbd7-2315-47eb-bcb5-c1a80d2f72d6",
@@ -872,7 +1349,19 @@
   "pourquoiInformation": "Elle expliquait le mot par ce que la question dit déjà (des films italiens), sans un titre, un nom ni une date.",
   "dessin": "possible",
   "aVerifier": "L'issue du procès de la Toho contre Pour une poignée de dollars, et le pseudonyme « Bob Robertson » au générique.",
-  "pourPierre": "Astuce la plus faible du lot : « italien, donc spaghetti » est presque dans la question, et il ne lui reste que le tournage espagnol — que j'ai sorti de l'information pour lui laisser la surprise. À vider si tu la trouves creuse."
+  "pourPierre": "Astuce la plus faible du lot : « italien, donc spaghetti » est presque dans la question, et il ne lui reste que le tournage espagnol — que j'ai sorti de l'information pour lui laisser la surprise. À vider si tu la trouves creuse.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Souvent tourné en Espagne, mais par des équipes italiennes : d'où les spaghettis, pas la paella.",
+   "information": "Sergio Leone lance la vague en 1964 avec Pour une poignée de dollars, décalque si fidèle du Yojimbo de Kurosawa que la Toho lui intente un procès : l'affaire se règle à l'amiable, contre 15 % des recettes mondiales. Les équipes signaient alors sous des pseudonymes anglais — Leone en « Bob Robertson » — pour que le film ait l'air américain. Les partitions d'Ennio Morricone ont fait pour le genre autant que les gros plans sur les regards.",
+   "pourquoi": "Astuce juste : tournages en Espagne (Almería, près de Madrid), équipes italo-espagnoles. Mais Wikipédia dit que le procès de la Toho s'est réglé à l'amiable (15 % des recettes), pas « gagné » : l'information est corrigée sur ce point. « Bob Robertson » est confirmé.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/A_Fistful_of_Dollars",
+    "https://en.wikipedia.org/wiki/Spaghetti_Western"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ec2fd6e2-9307-4eae-8d2f-8afd938723bd",
@@ -881,7 +1370,18 @@
   "pourquoiInformation": "Elle reprenait mot pour mot les deux fonctions de la réponse — drainage du liquide interstitiel, défense immunitaire — sans rien ajouter.",
   "dessin": "utile",
   "idee": "Un capillaire qui laisse filer du liquide entre les cellules, un vaisseau lymphatique qui le reprend, et un ganglion où il passe.",
-  "aVerifier": "Le débit de deux à trois litres de lymphe par jour, et l'ordre de grandeur de quelques centaines de ganglions."
+  "aVerifier": "Le débit de deux à trois litres de lymphe par jour, et l'ordre de grandeur de quelques centaines de ganglions.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia et la Cleveland Clinic donnent environ 3 litres rendus au sang par jour et 600 à 800 ganglions ; pas de pompe, muscles et valves ; le canal thoracique se jette à la base du cou ; lympha veut dire « eau ». Tout est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lymphatic_system",
+    "https://my.clevelandclinic.org/health/articles/21199-lymphatic-system",
+    "https://fr.wikipedia.org/wiki/Conduit_thoracique"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ec825bd6-a294-456d-9587-79734de4a6f0",
@@ -1007,7 +1507,18 @@
   "astuce": "Au bout de la Terre de Feu, face au canal de Beagle : USHUAIA, « la ville du bout du monde ».",
   "dessin": "utile",
   "idee": "La pointe de l'Amérique du Sud s'effile, la Terre de Feu se détache du continent, et un point rose s'allume tout en bas.",
-  "pourPierre": "Puerto Williams est proposée comme distracteur alors que l'information admet qu'elle est plus australe et classée « ville » par le Chili depuis 2019. L'énoncé tient par « généralement considérée », mais c'est le piège le plus contestable de la tranche : à toi de dire si on le garde."
+  "pourPierre": "Puerto Williams est proposée comme distracteur alors que l'information admet qu'elle est plus australe et classée « ville » par le Chili depuis 2019. L'énoncé tient par « généralement considérée », mais c'est le piège le plus contestable de la tranche : à toi de dire si on le garde.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Ushuaia borde le canal Beagle et sa devise dit « fin del mundo » : l'astuce est juste. Le distracteur Puerto Williams (2 000 à 3 000 habitants) est un choix d'énoncé, hors de l'astuce : à trancher à part.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ushuaia",
+    "https://en.wikipedia.org/wiki/Puerto_Williams",
+    "https://fr.wikipedia.org/wiki/Ushuaia"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "f9eaad65-efb3-40de-9d62-fb77bdde41b0",
@@ -1033,7 +1544,17 @@
   "id": "fcd43367-a3f7-4103-952c-7e3ddc466bde",
   "astuce": "L'équipe de Medal of Honor est partie fonder Infinity Ward : de là est né Call of Duty.",
   "dessin": "non",
-  "aVerifier": "Infinity Ward a bien été fondé en 2002 par une partie de l'équipe de « Medal of Honor : Allied Assault »."
+  "aVerifier": "Infinity Ward a bien été fondé en 2002 par une partie de l'équipe de « Medal of Honor : Allied Assault ».",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia : Infinity Ward est fondé en 2002 par 22 membres de 2015, Inc., l'équipe de Medal of Honor: Allied Assault, et développe le premier Call of Duty. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Infinity_Ward",
+    "https://en.wikipedia.org/wiki/Call_of_Duty_(video_game)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "fcdaecf9-3888-4f2f-86f5-7924f97f1579",
@@ -1060,7 +1581,18 @@
   "id": "ffd92f30-c944-4d3c-be01-30ee4915ee32",
   "astuce": "Les quatre titres sont de Tolstoï ; un seul porte le nom d'une femme : Anna Karénine.",
   "dessin": "non",
-  "pourPierre": "Astuce qui s'appuie sur les propositions affichées : elle tombe si l'on change un distracteur pour un titre qui n'est pas de Tolstoï, ou qui porte un prénom féminin."
+  "pourPierre": "Astuce qui s'appuie sur les propositions affichées : elle tombe si l'on change un distracteur pour un titre qui n'est pas de Tolstoï, ou qui porte un prénom féminin.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Anna rencontre Vronski à la gare et finit sous un train : le rail ouvre et ferme son drame.",
+   "pourquoi": "La réserve est fondée : l'astuce dépend des distracteurs. Les deux Wikipédia confirment qu'Anna rencontre Vronski à la gare de Moscou, le jour où un homme meurt sous un train, et se jette sous un train à la fin : une accroche qui tient seule.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Anna_Karenina",
+    "https://fr.wikipedia.org/wiki/Anna_Kar%C3%A9nine"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0042042a-804e-42a1-92fd-84726591d4ab",
@@ -1068,7 +1600,14 @@
   "information": "Le drapeau est né d'un concours lancé en 1901, l'année de la fédération : plus de trente mille propositions, et cinq dessins presque identiques primés ensemble. L'Union Jack du coin rappelle le lien britannique ; la grande étoile placée sous lui, dite étoile du Commonwealth, a d'abord porté six branches, une par État, puis une septième en 1908 pour les territoires. À droite brille la Croix du Sud, la constellation qui sert de repère dans tout l'hémisphère sud.",
   "pourquoiInformation": "« C'est le drapeau Australie (Océanie). » ne disait que la réponse, et ne donnait rien à regarder sur un drapeau justement montré à l'écran.",
   "dessin": "non",
-  "aVerifier": "le nombre de propositions au concours de 1901, et la septième branche ajoutée à l'étoile du Commonwealth en 1908."
+  "aVerifier": "le nombre de propositions au concours de 1901, et la septième branche ajoutée à l'étoile du Commonwealth en 1908.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "01352413-c38c-4c43-a062-11fa782d0add",
@@ -1077,7 +1616,19 @@
   "pourquoiInformation": "L'information reprenait mot pour mot la question et la réponse (l'Oscar 2024, Oppenheimer, Nolan) : rien à apprendre après avoir répondu.",
   "dessin": "non",
   "aVerifier": "les cinq films avec Nolan avant « Oppenheimer » (Batman Begins, The Dark Knight, Inception, The Dark Knight Rises, Dunkerque).",
-  "pourPierre": "Le crochet MURPHY → Irlande ne marche qu'avec la question sous les yeux : seul, il ne ramène pas Oppenheimer. Il reste vrai et utile pour écarter Cooper, Giamatti et Domingo, mais c'est une astuce de tri, pas de mémoire."
+  "pourPierre": "Le crochet MURPHY → Irlande ne marche qu'avec la question sous les yeux : seul, il ne ramène pas Oppenheimer. Il reste vrai et utile pour écarter Cooper, Giamatti et Domingo, mais c'est une astuce de tri, pas de mémoire.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les cinq films avec Nolan sont confirmés, Oppenheimer est sa seule nomination, et Murphy est le nom le plus répandu d'Irlande. Astuce de tri plutôt que de mémoire, mais juste, et plus courte que l'actuelle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cillian_Murphy",
+    "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Cillian_Murphy",
+    "https://en.wikipedia.org/wiki/Murphy_(surname)",
+    "https://www.irishcentral.com/roots/the-latest-official-top-20-irish-surnames"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "01b46c01-3b79-4934-824c-0fe5b7026355",
@@ -1101,7 +1652,18 @@
   "information": "La cellulose est une longue chaîne de glucose, mais nos enzymes ne savent pas la couper : elle traverse l'intestin sans être digérée, c'est ce qu'on appelle les fibres. Les ruminants, eux, la font digérer par les microbes de leur panse. Le coton en est presque pur, le bois en contient près de la moitié, et une feuille de papier n'est guère autre chose.",
   "pourquoiInformation": "L'information redisait l'énoncé — « la matière organique la plus abondante sur Terre » — sans dire ce qu'est la cellulose ni où on la rencontre.",
   "dessin": "possible",
-  "aVerifier": "les proportions : coton presque pur en cellulose, bois autour de la moitié."
+  "aVerifier": "les proportions : coton presque pur en cellulose, bois autour de la moitié.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le TLF dérive cellulose de cellule + -ose ; Wikipédia donne le coton à 90-95 % de cellulose, le bois à 40-50 %, et la digestion des ruminants par les microbes de la panse. Astuce et information sont justes.",
+   "sources": [
+    "https://www.cnrtl.fr/etymologie/cellulose",
+    "https://en.wikipedia.org/wiki/Cellulose",
+    "https://fr.wikipedia.org/wiki/Cellulose"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "03f280aa-3d3a-40e6-917a-978a590415f9",
@@ -1174,7 +1736,19 @@
   "pourquoiInformation": "L'information ne faisait que redire l'énoncé — l'ombre du serpent aux équinoxes — sans rien ajouter sur le site lui-même.",
   "dessin": "utile",
   "idee": "La pyramide de face, l'escalier en arête ; le soleil bascule et l'ombre dessine un serpent qui descend les marches jusqu'à la tête de pierre, au pied.",
-  "aVerifier": "l'étymologie maya de Chichén Itzá, « à la bouche du puits des Itzá », et les 91 marches par escalier d'El Castillo (365 avec la plate-forme)."
+  "aVerifier": "l'étymologie maya de Chichén Itzá, « à la bouche du puits des Itzá », et les 91 marches par escalier d'El Castillo (365 avec la plate-forme).",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Chichén Itzá, « la bouche du puits des Itzá » : les cénotes, puits sacrés du Yucatán.",
+   "information": "La pyramide s'appelle El Castillo. Chacun de ses quatre escaliers compte 91 marches : avec la plate-forme du sommet, cela fait 365, le compte des jours de l'année. La cité fut l'une des plus puissantes du Yucatán avant de perdre son pouvoir vers 1250, bien avant l'arrivée des Espagnols, et figure depuis 2007 parmi les « nouvelles sept merveilles du monde ».",
+   "pourquoi": "L'étymologie (chi, bouche ; chen, puits) et les 91 marches par escalier sont confirmées. Mais la cité n'a pas été « désertée » : elle perd son pouvoir vers 1250, et les Espagnols y trouvent encore une population. L'information est corrigée sur ce point.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chichen_Itza",
+    "https://fr.wikipedia.org/wiki/Chich%C3%A9n_Itz%C3%A1"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0f40a3ec-bdd4-43e9-9d51-1762e806bce9",
@@ -1197,7 +1771,14 @@
   "pourquoiInformation": "« Tallinn est la capitale de l'Estonie (Europe). » répète la réponse mot pour mot et n'apprend rien.",
   "dessin": "utile",
   "idee": "La Baltique en points : Helsinki en haut, puis Tallinn, Riga et Vilnius qui s'allument du nord au sud le long de la côte, Tallinn juste en face d'Helsinki.",
-  "aVerifier": "L'étymologie Taani-linn, « la ville danoise », est l'hypothèse la plus répandue mais reste discutée ; la vente du nord de l'Estonie à l'ordre Teutonique est de 1346."
+  "aVerifier": "L'étymologie Taani-linn, « la ville danoise », est l'hypothèse la plus répandue mais reste discutée ; la vente du nord de l'Estonie à l'ordre Teutonique est de 1346.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "14672da9-de4c-4bdb-883f-5440eec2e101",
@@ -1213,7 +1794,17 @@
   "id": "15dc02bd-efdc-4192-b840-7c6bc164acbd",
   "astuce": "PARA se lit aujourd'hui « à côté » : des Jeux qui se tiennent à côté des Olympiques.",
   "dessin": "possible",
-  "pourPierre": "L'astuce ne s'appuie que sur les mots de la question ; son seul apport est que « para » se lit aujourd'hui « à côté ». Si tu trouves que ça ne vaut pas 6,4 s, vide-la."
+  "pourPierre": "L'astuce ne s'appuie que sur les mots de la question ; son seul apport est que « para » se lit aujourd'hui « à côté ». Si tu trouves que ça ne vaut pas 6,4 s, vide-la.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "L'IPC et Wikipédia lisent aujourd'hui « para » comme le grec « à côté », des Jeux parallèles aux olympiques. L'apport est mince, mais juste, et l'astuce est plus courte que l'actuelle.",
+   "sources": [
+    "https://www.paralympic.org/ipc/history",
+    "https://en.wikipedia.org/wiki/Paralympic_Games"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "18647821-0f0a-40fe-bcef-082c1ab5300a",
@@ -1233,7 +1824,18 @@
   "astuce": "On fête π le 14 mars, 3/14 à l'américaine. Le piège 3,41 tomberait un 41 mars, qui n'existe pas.",
   "dessin": "utile",
   "idee": "Le diamètre d'un cercle se couche trois fois sur sa circonférence, et il reste un petit bout : 0,14.",
-  "aVerifier": "L'information annonce 314 000 milliards de décimales calculées en 2025 sur un seul serveur : les records que je connais sont plus bas, à revérifier avant de garder le chiffre."
+  "aVerifier": "L'information annonce 314 000 milliards de décimales calculées en 2025 sur un seul serveur : les records que je connais sont plus bas, à revérifier avant de garder le chiffre.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le chiffre de l'information est juste : 314 000 milliards de décimales, calculées par StorageReview en novembre 2025 sur un seul serveur. Le 14 mars s'écrit bien 3/14 à l'américaine.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chronology_of_computation_of_%CF%80",
+    "https://www.tomshardware.com/pc-components/storage/pi-calculating-record-shattered-at-314-trillion-digits-with-a-four-month-run-on-a-single-server-storagereview-retakes-the-crown-thanks-to-storage-bandwidth",
+    "https://en.wikipedia.org/wiki/Pi_Day"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "1cb6b01c-dfef-4181-b56d-c8d9bb77f41e",
@@ -1263,7 +1865,17 @@
   "id": "1fa7d068-6d36-47e3-8de1-30e93b7b2c5a",
   "astuce": "PROkofiev, le PROF de l'orchestre.",
   "dessin": "possible",
-  "pourPierre": "Le lien PROkofiev / PROF ne tient que sur trois lettres, et rien de plus solide ne le distingue ici de Chostakovitch ou Stravinski. Je la garde faute de mieux ; si elle te paraît creuse, rien vaut mieux."
+  "pourPierre": "Le lien PROkofiev / PROF ne tient que sur trois lettres, et rien de plus solide ne le distingue ici de Chostakovitch ou Stravinski. Je la garde faute de mieux ; si elle te paraît creuse, rien vaut mieux.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Pierre et le Loup (1936) est bien de Prokofiev, commande pédagogique pour faire connaître l'orchestre aux enfants. Le jeu PRO/PROF est mince, mais sans faux fait, et l'astuce actuelle dit « il », que le jeu s'interdit.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Pierre_et_le_Loup",
+    "https://en.wikipedia.org/wiki/Peter_and_the_Wolf"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "21991dfa-f008-4d5f-8544-4a666798c5cf",
@@ -1326,7 +1938,14 @@
   "information": "Alger la Blanche doit son surnom à ses maisons chaulées, étagées en amphithéâtre au-dessus de la baie. Sa Casbah ottomane, dédale de ruelles en escalier qui descend de la citadelle vers le port, est inscrite au patrimoine mondial depuis 1992. L'agglomération approche aujourd'hui les trois millions d'habitants.",
   "pourquoiInformation": "« Alger est la capitale de l'Algérie (Afrique). » ne fait que répéter la réponse.",
   "dessin": "possible",
-  "pourPierre": "Alger donne Algérie sans effort pour qui parle français : l'astuce n'ajoute qu'une étymologie, elle ne fait pas retrouver la réponse. À supprimer si tu préfères rien à un ornement."
+  "pourPierre": "Alger donne Algérie sans effort pour qui parle français : l'astuce n'ajoute qu'une étymologie, elle ne fait pas retrouver la réponse. À supprimer si tu préfères rien à un ornement.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "2bb97f68-bde7-4531-b453-2e460445edf3",
@@ -1346,7 +1965,14 @@
   "information": "Les trois couleurs de l'Iran sont bordées d'une frise de calligraphie : « Allah akbar » y est répété vingt-deux fois, onze le long du vert et onze le long du rouge. Ce compte renvoie au 22 bahman, le 11 février 1979, jour de la révolution islamique. L'emblème rouge du centre est une composition du mot « Allah » que l'on lit aussi comme une tulipe, fleur des martyrs.",
   "pourquoiInformation": "« C'est le drapeau Iran (Asie). » : la réponse recopiée, et une phrase qui ne tient pas debout.",
   "dessin": "non",
-  "aVerifier": "Les vingt-deux répétitions d'« Allah akbar » renvoyant au 22 bahman (11 février 1979)."
+  "aVerifier": "Les vingt-deux répétitions d'« Allah akbar » renvoyant au 22 bahman (11 février 1979).",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "2db2080d-d6f4-4ced-92b7-702ff43e59b7",
@@ -1361,7 +1987,14 @@
   "information": "Jakarta s'étend sur la côte nord de Java, l'île la plus peuplée du monde. Bâtie sur un delta marécageux et vidée de ses nappes d'eau, elle s'enfonce de plusieurs centimètres par an, et le nord de la ville est déjà sous le niveau de la mer. C'est l'une des raisons pour lesquelles l'Indonésie fait construire une nouvelle capitale, Nusantara, sur l'île de Bornéo.",
   "pourquoiInformation": "Elle ne faisait que redire la réponse et son continent.",
   "dessin": "possible",
-  "aVerifier": "Où en est le transfert vers Nusantara : la loi date de 2022, l'installation est progressive."
+  "aVerifier": "Où en est le transfert vers Nusantara : la loi date de 2022, l'installation est progressive.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "2e098191-1671-4905-b003-1838f2556cb3",
@@ -1375,7 +2008,14 @@
   "pourquoiInformation": "Elle ne faisait que redire la réponse et son continent.",
   "dessin": "utile",
   "idee": "La Slovaquie d'un coup d'œil, Bratislava tout à l'ouest sur le Danube : les frontières autrichienne et hongroise à ses portes, et Vienne à soixante kilomètres.",
-  "aVerifier": "« Aucune autre capitale » ne touche deux pays : c'est la formule reçue, à confirmer. Et les trois siècles de couronnements, de 1563 à 1830."
+  "aVerifier": "« Aucune autre capitale » ne touche deux pays : c'est la formule reçue, à confirmer. Et les trois siècles de couronnements, de 1563 à 1830.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "2ee59349-3fcd-4712-bf66-f72931909636",
@@ -1403,7 +2043,14 @@
   "information": "Le drapeau rouge à l'étoile d'or apparaît en 1940, dans un soulèvement du sud du pays contre la puissance coloniale ; il devient celui de la République démocratique du Vietnam en 1945, puis du pays réunifié en 1976. Les cinq branches de l'étoile sont lues comme les cinq forces du peuple : ouvrière, paysanne, militaire, intellectuelle et marchande.",
   "pourquoiInformation": "« C'est le drapeau Vietnam (Asie). » : la réponse recopiée, et une phrase qui ne tient pas debout.",
   "dessin": "non",
-  "aVerifier": "La lecture des cinq branches comme les cinq classes du peuple : interprétation courante, pas officielle."
+  "aVerifier": "La lecture des cinq branches comme les cinq classes du peuple : interprétation courante, pas officielle.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "34d0132f-dbe1-4c08-bd1f-635f35a41ae5",
@@ -1461,7 +2108,17 @@
   "id": "3ff11dd4-fe4d-4870-b9b5-ac74a874ed80",
   "astuce": "Jane AUSTEN n'a rien d'AUSTÈRE : son ironie croque la course au mariage.",
   "dessin": "non",
-  "pourPierre": "L'accroche AUSTEN/AUSTÈRE passe par une négation : on retient « austère », puis il faut se rappeler que c'est l'inverse. Je la garde, mais le procédé est le plus faible de la tranche."
+  "pourPierre": "L'accroche AUSTEN/AUSTÈRE passe par une négation : on retient « austère », puis il faut se rappeler que c'est l'inverse. Je la garde, mais le procédé est le plus faible de la tranche.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia soulignent l'ironie d'Austen et la place du mariage dans ses romans : rien de faux. Le détour par la négation est faible, mais l'astuce est plus courte que l'actuelle, et rien de plus fort n'accroche le nom.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jane_Austen",
+    "https://fr.wikipedia.org/wiki/Jane_Austen"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "40d109a7-9c02-4852-80b2-4cb98a014819",
@@ -1475,7 +2132,18 @@
   "id": "41ca7036-73cd-49bb-915a-c18d42406963",
   "astuce": "Dans DéMÉTER, il y a le grec mêtêr, « mère » : la déesse-mère des moissons.",
   "dessin": "possible",
-  "aVerifier": "Le second élément de Déméter est bien mêtêr, « mère » ; c'est le premier, Dê-, qui reste discuté."
+  "aVerifier": "Le second élément de Déméter est bien mêtêr, « mère » ; c'est le premier, Dê-, qui reste discuté.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Dans DéMÉTER, il y a le grec mêtêr, « mère » : la mère dont le deuil fait l'hiver.",
+   "pourquoi": "Les deux Wikipédia lisent mêtêr, « mère », dans le second élément, le premier restant discuté : le fait tient. On rend à l'astuce le deuil qui fait l'hiver, le crochet de la question, sans dépasser cent caractères.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Demeter",
+    "https://fr.wikipedia.org/wiki/D%C3%A9m%C3%A9ter"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "42442458-6f01-4631-84d2-7550b8afe877",
@@ -1483,13 +2151,30 @@
   "information": "Bakou est posée sur une presqu'île de la Caspienne, au-dessus de l'un des plus anciens gisements de pétrole exploités au monde : vers 1900, la région fournissait près de la moitié du pétrole de la planète. Les frères d'Alfred Nobel y avaient bâti une compagnie pétrolière, et une part de la fortune qui finance les prix Nobel en vient. La ville est par ailleurs la capitale la plus basse du monde, à vingt-huit mètres sous le niveau de la mer.",
   "pourquoiInformation": "Elle ne faisait que redire la réponse et son continent.",
   "dessin": "possible",
-  "aVerifier": "La part de Bakou dans le pétrole mondial vers 1900, et le lien entre la compagnie des frères Nobel et la fortune des prix."
+  "aVerifier": "La part de Bakou dans le pétrole mondial vers 1900, et le lien entre la compagnie des frères Nobel et la fortune des prix.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "424730e1-cb69-4f68-8d13-243794c3a2f0",
   "astuce": "1789 + 100 = 1889 : retiens la Révolution, ajoute un siècle, tu as la tour.",
   "dessin": "non",
-  "pourPierre": "L'astuce refait en calcul ce que l'information vient de dire, le centenaire de 1789 : renfort utile ou redite de 6,4 s, c'est un choix de ton."
+  "pourPierre": "L'astuce refait en calcul ce que l'information vient de dire, le centenaire de 1789 : renfort utile ou redite de 6,4 s, c'est un choix de ton.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Tour inaugurée le 31 mars 1889, pour l'Exposition du centenaire de 1789. L'astuce redit un peu l'information, mais pour une date, ce calcul est la meilleure prise.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Tour_Eiffel",
+    "https://en.wikipedia.org/wiki/Exposition_Universelle_(1889)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "42f953dc-4621-44e6-9ed6-508a7cac6fad",
@@ -1497,6 +2182,13 @@
   "information": "Oslo a porté le nom de Christiania de 1624 à 1925, en l'honneur de Christian IV, roi de Danemark-Norvège, qui fit rebâtir la ville après un incendie. Forêts, lacs et collines occupent les deux tiers de la commune, et le métro mène directement aux pistes de ski. La ville occupe le fond de l'Oslofjord, cent kilomètres d'eau qui la relient au Skagerrak, et de là à la mer du Nord.",
   "pourquoiInformation": "Elle ne faisait que redire la réponse et son continent.",
   "dessin": "possible",
-  "pourPierre": "Même accroche Nobel que l'astuce de Stockholm (2db2080d) dans la même tranche : qui joue les deux lit deux fois le même fait."
+  "pourPierre": "Même accroche Nobel que l'astuce de Stockholm (2db2080d) dans la même tranche : qui joue les deux lit deux fois le même fait.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  }
 ]
