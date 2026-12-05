@@ -165,6 +165,29 @@ export interface Saisie {
 const texte = (valeur: FormDataEntryValue | null) => String(valeur ?? "").replace(/\r\n?/g, "\n");
 const lignes = (valeur: FormDataEntryValue | null) => texte(valeur).split("\n");
 
+/**
+ * La saisie qui reproduit exactement un état — ce qu'enverrait le formulaire
+ * ouvert sur la question, sans rien y toucher, `retouche` en plus. Les
+ * corrections par lot (scripts/corriger-questions.ts) passent par elle pour
+ * être jugées comme une retouche de Debug › Corpus.
+ */
+export function saisieDe(etat: EtatQuestion, retouche: Partial<Saisie> = {}): Saisie {
+  const choix = etat.choices ?? [];
+  return {
+    question: etat.question,
+    propositions: [...choix],
+    bonne: choix.indexOf(etat.answer),
+    notes: choix.map((c) => etat.choiceNotes?.[c] ?? ""),
+    reponse: etat.mode === "libre" ? etat.answer : "",
+    acceptees: etat.acceptedAnswers ?? [],
+    explication: etat.explanation ?? "",
+    astuce: etat.mnemonic ?? "",
+    niveau: etat.difficulty ?? "",
+    variantes: etat.variantes ?? [],
+    ...retouche,
+  };
+}
+
 /** Relit le formulaire. Rien n'y est encore jugé : c'est le travail de `valider`. */
 export function lireSaisie(formulaire: FormData): Saisie {
   const indices = Array.from({ length: PROPOSITIONS_PAR_QCM }, (_, i) => i);
