@@ -11,18 +11,23 @@
  * entre « vérifiée » avec sa note, et n'écrase jamais rien : une question
  * dont l'identifiant ou l'énoncé est déjà dans la base est laissée, et dite.
  *
+ * Chaque question porte sa traduction dans les autres langues du jeu, et
+ * l'écrit dans `question_traduction` avec elle : sans traduction, une
+ * question ne sortirait jamais dans une partie en anglais.
+ *
  * Sur une base distante, `--ecrire` exige une sauvegarde de la base de
  * questions de moins de deux heures (data/sauvegardes), comme les astuces.
  *
  * Pas de top-level await : tsx transpile en CJS.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { sql } from "drizzle-orm";
-import { defautsDuLot, type NouvelleQuestion } from "@/lib/corpus/nouvelles";
+import { defautsDuLot, LANGUES_DE_TRADUCTION, type NouvelleQuestion } from "@/lib/corpus/nouvelles";
+import { ecrireLesTraductions, lignesDuLot } from "@/lib/corpus/traductions";
 import { estLocale, exigerUneBaseDeQuestionsDeTricky } from "@/lib/db/cible";
 import { getDb } from "@/lib/db/client";
-import { quizQuestion } from "@/lib/db/schema";
+import { questionTraduction, quizQuestion } from "@/lib/db/schema";
 
 const args = process.argv.slice(2);
 const fichier = args.find((a) => a.endsWith(".json"));
@@ -108,11 +113,20 @@ async function main() {
       })
       .run();
   }
+  const nomDuLot = basename(fichier, ".json");
+  for (const langue of LANGUES_DE_TRADUCTION) {
+    const traduites = aEcrire.map((q) => ({ ...q.traductions[langue], id: q.id }));
+    await ecrireLesTraductions(getDb(), lignesDuLot(traduites, langue, nomDuLot));
+  }
   const relues = await getDb().select({ id: quizQuestion.id }).from(quizQuestion).all();
   const presentes = new Set(relues.map((r) => r.id));
   const manquantes = aEcrire.filter((q) => !presentes.has(q.id));
   if (manquantes.length) sortir(`${manquantes.length} question(s) ne se relisent pas : ${manquantes.map((q) => q.id).join(", ")}`);
-  console.log(`\n${aEcrire.length} question(s) écrite(s) et relue(s).`);
+  const traductions = await getDb().select({ id: questionTraduction.questionId, langue: questionTraduction.langue }).from(questionTraduction).all();
+  const traduites = new Set(traductions.map((r) => `${r.langue}:${r.id}`));
+  const sansTraduction = aEcrire.flatMap((q) => LANGUES_DE_TRADUCTION.filter((l) => !traduites.has(`${l}:${q.id}`)).map((l) => `${q.id} (${l})`));
+  if (sansTraduction.length) sortir(`${sansTraduction.length} traduction(s) ne se relisent pas : ${sansTraduction.join(", ")}`);
+  console.log(`\n${aEcrire.length} question(s) écrite(s) et relue(s), traduction(s) comprise(s) : ${LANGUES_DE_TRADUCTION.join(", ")}.`);
 }
 
 main().catch((e) => sortir(e instanceof Error ? e.message : String(e)));

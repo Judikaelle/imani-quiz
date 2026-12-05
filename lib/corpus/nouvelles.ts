@@ -12,7 +12,9 @@
  * DEUX sources, une astuce, un niveau — et le dessin quand il aide, qui se
  * relie ensuite par l'identifiant (lib/dessins/corpus.ts).
  */
+import { LANGUES, type Langue } from "@/lib/i18n/langues";
 import { LONGUEUR_MAX_ASTUCE, LONGUEUR_MAX_INFORMATION } from "./lots";
+import { defautsDuLotTraduit, type QuestionTraduite } from "./traductions";
 
 export const NIVEAUX_DE_NOUVELLE = ["facile", "moyen", "expert"] as const;
 
@@ -31,6 +33,12 @@ export const LONGUEUR_MAX_PROPOSITION = 60;
  */
 export const ECART_MIN_TRAHISSANT = 8;
 
+/** Une question naît dans toutes les langues du jeu (décidé le 5 décembre 2026). */
+export const LANGUES_DE_TRADUCTION = LANGUES.filter((l): l is Exclude<Langue, "fr"> => l !== "fr");
+
+/** Le format des lots de lib/corpus/traductions/, sans l'identifiant : c'est celui de la question. */
+export type TraductionDeNouvelle = Omit<QuestionTraduite, "id">;
+
 export interface NouvelleQuestion {
   /** Fixé une fois pour toutes dans le lot : c'est lui qui relie le dessin. */
   id: string;
@@ -48,6 +56,11 @@ export interface NouvelleQuestion {
   difficulty: (typeof NIVEAUX_DE_NOUVELLE)[number];
   /** Ce qui a été vérifié, contre quoi : la question entre « vérifiée ». */
   factCheckNote: string;
+  /**
+   * Sa traduction dans chaque autre langue du jeu, prête : sans elle, la
+   * question ne sort jamais dans une partie en anglais, et rien ne le dit.
+   */
+  traductions: Record<(typeof LANGUES_DE_TRADUCTION)[number], TraductionDeNouvelle>;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -99,7 +112,20 @@ export function defautsDe(q: NouvelleQuestion): string[] {
   else if (q.mnemonic.length > LONGUEUR_MAX_ASTUCE) d.push(`astuce de ${q.mnemonic.length} caractères, ${LONGUEUR_MAX_ASTUCE} au plus`);
   if (!NIVEAUX_DE_NOUVELLE.includes(q.difficulty)) d.push(`niveau « ${q.difficulty} » : facile, moyen ou expert`);
   if (!q.factCheckNote?.trim()) d.push("pas de note de vérification");
+  for (const langue of LANGUES_DE_TRADUCTION) d.push(...defautsDeLaTraduction(q.traductions?.[langue], langue, q.id));
   return d;
+}
+
+/** Ce qui manque à une traduction pour entrer avec sa question — préfixé de la langue. */
+function defautsDeLaTraduction(t: TraductionDeNouvelle | undefined, langue: string, id: string): string[] {
+  if (!t) return [`pas de traduction en ${langue}`];
+  const d = defautsDuLotTraduit([{ ...t, id }]).map((x) => x.replace(/^#0 \S+ : /, ""));
+  if (t.statut !== "traduite") d.push(`la traduction n'est pas prête : ${t.raison ?? t.statut}`);
+  if (t.choix?.length !== 4) d.push(`${t.choix?.length ?? 0} propositions, il en faut 4`);
+  for (const m of (t.choix ?? []).slice(1)) if (!t.notesParChoix?.[m]?.trim()) d.push(`pas de note pour « ${m} »`);
+  if (!t.explication?.trim()) d.push("pas d'explication");
+  if (!t.astuce?.trim()) d.push("pas d'astuce");
+  return d.map((x) => `${langue} : ${x}`);
 }
 
 /** Les défauts d'un lot entier, préfixés de la question qui les porte ; les doublons compris. */

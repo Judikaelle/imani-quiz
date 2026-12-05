@@ -128,6 +128,10 @@ couperait ces écritures, sans un mot.
   note de vérification qui dit ce qui a été contrôlé ;
 - **un dessin quand il aide** : un lot de `lib/dessins/lots/`, relié par
   l'identifiant de la question.
+- **sa traduction anglaise, prête** (`traductions.en`, au format des lots de
+  `lib/corpus/traductions/en/`) : sans elle, la question ne sortirait jamais
+  dans une partie en anglais, et rien ne le dirait. Elle s'écrit avec la
+  question.
 
 [`lib/corpus/nouvelles.ts`](lib/corpus/nouvelles.ts) le vérifie, et un lot
 qui y manque n'écrit rien. Les lots sont dans `lib/corpus/nouvelles/`, avec

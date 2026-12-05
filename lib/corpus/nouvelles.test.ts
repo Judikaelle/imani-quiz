@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defautsDe, defautsDuLot, type NouvelleQuestion, sourcesDe } from "./nouvelles";
+import { defautsDe, defautsDuLot, type NouvelleQuestion, sourcesDe, type TraductionDeNouvelle } from "./nouvelles";
+
+const anglaise = (extra: Partial<TraductionDeNouvelle> = {}): TraductionDeNouvelle => ({
+  statut: "traduite",
+  enonce: "In which city did the Stonewall riots break out?",
+  reponse: "New York",
+  choix: ["New York", "San Francisco", "Los Angeles", "Chicago"],
+  notesParChoix: { "San Francisco": "Note.", "Los Angeles": "Note.", Chicago: "Note." },
+  explication: "At the Stonewall Inn, in June 1969.",
+  astuce: "A short hook.",
+  ...extra,
+});
 
 const bonne = (extra: Partial<NouvelleQuestion> = {}): NouvelleQuestion => ({
   id: "0f1e2d3c-4b5a-4968-8776-655443322110",
@@ -13,6 +24,7 @@ const bonne = (extra: Partial<NouvelleQuestion> = {}): NouvelleQuestion => ({
   mnemonic: "Une astuce courte.",
   difficulty: "facile",
   factCheckNote: "Vérifiée contre deux sources.",
+  traductions: { en: anglaise() },
   ...extra,
 });
 
@@ -60,6 +72,29 @@ describe("defautsDe", () => {
     contient(defautsDe(bonne({ theme: "histoire" })), "cg-*");
     contient(defautsDe(bonne({ factCheckNote: " " })), "note de vérification");
     contient(defautsDe(bonne({ id: "fiertes-01" })), "UUID");
+  });
+});
+
+describe("la traduction anglaise", () => {
+  // Sans elle, la question ne sort jamais dans une partie en anglais — et
+  // rien ne le dit : le corpus anglais rétrécirait à chaque lot.
+  it("est exigée", () => {
+    contient(defautsDe(bonne({ traductions: {} as never })), "pas de traduction en en");
+  });
+
+  it("doit être prête, pas « à adapter »", () => {
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ statut: "a-adapter", raison: "jeu de mots" }) } })), "jeu de mots");
+  });
+
+  it("garde quatre propositions, la bonne d'abord, une note par mauvaise", () => {
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ reponse: "Chicago" }) } })), "en tête");
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ choix: ["New York", "Boston", "Chicago"] }) } })), "3 propositions");
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ notesParChoix: { "San Francisco": "N.", "Los Angeles": "N." } }) } })), "en : pas de note pour « Chicago »");
+  });
+
+  it("a son explication et son astuce", () => {
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ explication: "" }) } })), "en : pas d'explication");
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ astuce: null }) } })), "en : pas d'astuce");
   });
 });
 
