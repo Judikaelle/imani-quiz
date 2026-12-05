@@ -53,7 +53,17 @@
   "id": "26caa7ed-c68c-4533-af4d-c5f2b7eec0e0",
   "astuce": "Chez Strathern, la personne mélanésienne n'est pas individuelle mais « dividuelle » : divisible.",
   "dessin": "non",
-  "pourPierre": "L'astuce accroche l'idée (la personne « dividuelle », mot repris à McKim Marriott) plus que le nom : à vider si elle paraît trop savante."
+  "pourPierre": "L'astuce accroche l'idée (la personne « dividuelle », mot repris à McKim Marriott) plus que le nom : à vider si elle paraît trop savante.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La personne « dividuelle », reprise par Strathern pour la Mélanésie, est confirmée par deux lectures de son œuvre. Savante mais juste.",
+   "sources": [
+    "https://enfolding.org/kula-bodies-iii/",
+    "https://www.jstage.jst.go.jp/article/jjcanth/81/1/81_080/_article/-char/en"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "2712f804-983b-4a37-a094-8b2d784c4b70",
@@ -239,7 +249,17 @@
   "id": "3c395a3d-0f1d-42ac-a176-740e388546a8",
   "astuce": "Ne confonds pas les deux Kip : Kiptum, Kényan, au marathon ; Kiplimo, Ougandais, au semi.",
   "dessin": "non",
-  "pourPierre": "Le 57 min 20 s de Kiplimo (8 mars 2026) et le 56 min 51 s de Kejelcha (23 août 2026) attendaient encore leur homologation par World Athletics à leur annonce ; la question porte sur un record déjà repris."
+  "pourPierre": "Le 57 min 20 s de Kiplimo (8 mars 2026) et le 56 min 51 s de Kejelcha (23 août 2026) attendaient encore leur homologation par World Athletics à leur annonce ; la question porte sur un record déjà repris.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Kiplimo est ougandais, et son 57 min 20 s a été homologué le 3 septembre 2026 ; Kiptum, kényan, est l'homme du marathon. L'astuce est juste.",
+   "sources": [
+    "https://worldathletics.org/news/press-releases/ratified-world-records-kiplimo-tharp-wanyonyi",
+    "https://en.wikipedia.org/wiki/Kelvin_Kiptum"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "3c9b8dfb-832d-4138-9b9e-043693bfb829",
@@ -1208,7 +1228,17 @@
   "id": "9b36d1cd-2809-467d-be67-cf2ca1c7d823",
   "astuce": "À Francfort, Norbert Elias fut l'assistant de Mannheim : le maître des générations, c'est lui.",
   "dessin": "non",
-  "pourPierre": "L'accroche sert surtout à écarter Elias, l'un des leurres ; à vider si elle paraît faible."
+  "pourPierre": "L'accroche sert surtout à écarter Elias, l'un des leurres ; à vider si elle paraît faible.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia confirment qu'Elias devint en 1930 l'assistant de Mannheim à Francfort. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Norbert_Elias",
+    "https://fr.wikipedia.org/wiki/Norbert_Elias"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9c139dd6-87f9-427a-b404-b4a0b96b361b",

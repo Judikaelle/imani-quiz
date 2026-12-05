@@ -10,7 +10,18 @@
   "id": "3fde55f5-d01f-4648-b86c-34a147f5050b",
   "astuce": "Comala est à Rulfo, Santa María à Onetti : à García Márquez, MACONDO.",
   "dessin": "non",
-  "pourPierre": "Cette accroche ne joue que pour qui a déjà croisé Rulfo et Onetti. Les deux autres pistes étaient prises : la bananeraie vue du train et Aracataca, ville natale, sont déjà dans l'information. Tranche si tu la trouves trop savante — sinon on vide."
+  "pourPierre": "Cette accroche ne joue que pour qui a déjà croisé Rulfo et Onetti. Les deux autres pistes étaient prises : la bananeraie vue du train et Aracataca, ville natale, sont déjà dans l'information. Tranche si tu la trouves trop savante — sinon on vide.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "La marée noire de 2010 jaillit du puits Macondo, baptisé d'après le village du roman.",
+   "pourquoi": "Wikipédia confirme que le gisement Macondo, où la marée noire de Deepwater Horizon a commencé en 2010, tient son nom du village de García Márquez. Cette accroche est plus parlante que Rulfo et Onetti. L'astuce du lot reste juste, et elle a le mérite d'écarter Comala et Santa María, qui sont parmi les propositions : à toi de choisir.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Macondo_Prospect",
+    "https://en.wikipedia.org/wiki/Macondo"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "40478b93-fd77-4fe1-b832-d6d847d51cc1",
@@ -32,7 +43,17 @@
   "id": "40a1b6dc-d0f0-4f8c-8b36-e6f91ac0dffc",
   "astuce": "Les trois femmes primées, dans l'ordre : Bigelow, Zhao, Campion. Gerwig, nommée, attend encore.",
   "dessin": "non",
-  "aVerifier": "Greta Gerwig a été nommée pour « Lady Bird » et n'a jamais obtenu l'Oscar de la réalisation ; à revérifier après la cérémonie 2026."
+  "aVerifier": "Greta Gerwig a été nommée pour « Lady Bird » et n'a jamais obtenu l'Oscar de la réalisation ; à revérifier après la cérémonie 2026.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le site des Oscars confirme qu'en 2026 Paul Thomas Anderson l'a emporté devant Chloé Zhao (« Hamnet ») : seules Bigelow, Zhao et Campion ont gagné. Gerwig n'a été nommée que pour « Lady Bird ». L'astuce est juste.",
+   "sources": [
+    "https://www.oscars.org/oscars/ceremonies/2026",
+    "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "41326e58-e595-4bf9-b232-81c4ae055edf",
@@ -117,14 +138,37 @@
   "astuce": "Souffle entre deux feuilles de papier : elles se collent — l'air rapide pousse moins.",
   "dessin": "utile",
   "idee": "Deux feuilles pendues côte à côte ; un souffle de points file entre elles, et les deux feuilles se rapprochent au lieu de s'écarter.",
-  "pourPierre": "La démonstration des deux feuilles est classique en classe, mais certains physiciens contestent qu'elle relève de Bernoulli (un jet libre est à la pression ambiante) : garder si l'image prime."
+  "pourPierre": "La démonstration des deux feuilles est classique en classe, mais certains physiciens contestent qu'elle relève de Bernoulli (un jet libre est à la pression ambiante) : garder si l'image prime.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Effet Venturi : là où le tuyau se rétrécit, l'eau file plus vite et sa pression chute.",
+   "pourquoi": "Wikipédia (en anglais) range la feuille sur laquelle on souffle parmi les expériences qui ne démontrent pas Bernoulli : l'air soufflé est à la pression ambiante. L'effet Venturi, lui, applique directement le théorème au cas de la question.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bernoulli%27s_principle",
+    "https://fr.wikipedia.org/wiki/Effet_Venturi"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "493730e5-78d5-4988-a1ad-5e68768fc5ae",
   "astuce": "",
   "sansAstuce": "Nom propre sans crochet : l'Égypte et la Trilogie du Caire sont dans l'information, et l'élimination ne tenait pas — Tayeb Salih est aussi romancier de langue arabe.",
   "dessin": "non",
-  "pourPierre": "L'information dit « aucun autre auteur de langue arabe n'avait reçu le prix jusqu'en 2025 » : on peut lire que l'un l'a eu en 2025 (c'était Krasznahorkai) — à reformuler."
+  "pourPierre": "L'information dit « aucun autre auteur de langue arabe n'avait reçu le prix jusqu'en 2025 » : on peut lire que l'un l'a eu en 2025 (c'était Krasznahorkai) — à reformuler.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "",
+   "pourquoi": "Le Nobel 2025 est allé à Krasznahorkai et celui de 2026 à Anne Carson. Aucun auteur de langue arabe ne l'a donc reçu depuis 1988 : la phrase « jusqu'en 2025 » laisse croire le contraire, et l'information est réécrite. Pas d'astuce, comme le lot le propose.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Naguib_Mahfouz",
+    "https://fr.euronews.com/2026/10/08/la-poetesse-canadienne-anne-carson-remporte-le-prix-nobel-de-litterature-2026"
+   ],
+   "information": "Romancier égyptien, Naguib Mahfouz est notamment connu pour sa « Trilogie du Caire », vaste fresque de la société égyptienne du XXe siècle. Mahfouz reste, en 2026, le seul auteur de langue arabe lauréat du prix. Source : https://fr.wikipedia.org/wiki/Naguib_Mahfouz",
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "4974b820-ac40-4db8-89dd-e1c5ad133816",
@@ -156,7 +200,17 @@
   "id": "4b8f44fe-885e-432e-a0e1-8f8b9f28fd3c",
   "astuce": "Deux milliards presque tous gagnés dans un seul pays : la Chine, et son dieu enfant Ne Zha.",
   "dessin": "possible",
-  "aVerifier": "La part chinoise des recettes : environ 2,1 des 2,2 milliards se sont faits en Chine. Vérifier avant de garder « presque tous »."
+  "aVerifier": "La part chinoise des recettes : environ 2,1 des 2,2 milliards se sont faits en Chine. Vérifier avant de garder « presque tous ».",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Box Office Mojo compte 2,21 des 2,27 milliards de dollars en Chine, et Wikipédia 325 des 327,5 millions d'entrées : « presque tous » est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ne_Zha_2",
+    "https://www.boxofficemojo.com/title/tt34956443/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "4bb0a6e0-53e6-4260-b229-2f49fdab271b",
@@ -164,7 +218,19 @@
   "information": "Au Fayoum, les pèlerins nourrissaient un crocodile sacré que les Grecs appelaient Pétésouchos : Strabon raconte qu'on lui apportait gâteaux, viande et vin miellé. Des milliers de crocodiles momifiés ont été retrouvés dans la région, et le temple de Kôm Ombo, plus au sud, lui reste dédié avec Haroëris. Sobek fut aussi fondu avec le soleil sous le nom de Sobek-Rê, le crocodile devenant une forme de Rê.",
   "pourquoiInformation": "L'ancienne redisait l'énoncé mot pour mot — tête de crocodile, force militaire, fertilité du Nil, Crocodilopolis dans le Fayoum — et n'ajoutait que « des crocodiles sacrés ».",
   "dessin": "possible",
-  "aVerifier": "Le nom du crocodile sacré du Fayoum (Pétésouchos / Souchos) et le détail de l'offrande chez Strabon (Géographie, XVII). Et que le suffixe -suchus des crocodiles fossiles vient bien de Souchos, nom grec de Sobek."
+  "aVerifier": "Le nom du crocodile sacré du Fayoum (Pétésouchos / Souchos) et le détail de l'offrande chez Strabon (Géographie, XVII). Et que le suffixe -suchus des crocodiles fossiles vient bien de Souchos, nom grec de Sobek.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Sarcosuchus, le « crocodile de chair » : -suchus vient de Souchos, nom grec de Sobek.",
+   "pourquoi": "L'étymologie de l'astuce est confirmée (sarx et Soûkhos). Mais chez Strabon (XVII, 1, 38), le crocodile sacré s'appelle Souchos : Pétésouchos est le nom des papyrus de Karanis. L'information est corrigée sur ce point. Le temple de Kôm Ombo est bien partagé avec Haroëris.",
+   "sources": [
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A3*.html",
+    "https://en.wikipedia.org/wiki/Sarcosuchus"
+   ],
+   "information": "Au Fayoum, les pèlerins nourrissaient un crocodile sacré que Strabon appelle Souchos : on lui apportait galettes, viande et vin miellé. Des milliers de crocodiles momifiés ont été retrouvés dans la région, et le temple de Kôm Ombo, plus au sud, lui reste dédié avec Haroëris. Sobek fut aussi fondu avec le soleil sous le nom de Sobek-Rê, le crocodile devenant une forme de Rê. Source : https://fr.wikipedia.org/wiki/Sobek",
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "4c1a586d-9470-4da0-ad3f-cdf47fdb97b5",
@@ -176,13 +242,33 @@
   "astuce": "Une demi-vie de carbone 14, 5 730 ans, et tu touches l'invention de l'écriture.",
   "dessin": "utile",
   "idee": "Cent points d'atomes en haut, qui perdent la moitié de leur nombre à chaque bond de 5 730 ans le long d'une frise : 100, 50, 25, 12. Sous le premier bond, un repère pâle « premières écritures ».",
-  "aVerifier": "L'écriture apparaît vers 3300 av. J.-C. à Sumer, soit environ 5 300 ans : l'astuce arrondit à une demi-vie près."
+  "aVerifier": "L'écriture apparaît vers 3300 av. J.-C. à Sumer, soit environ 5 300 ans : l'astuce arrondit à une demi-vie près.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La demi-vie est de 5 730 ± 40 ans, et l'écriture apparaît à Uruk vers 3400-3200 av. J.-C., il y a 5 200 à 5 400 ans. « Tu touches » arrondit de quelques siècles, ce qui reste acceptable.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Carbone_14",
+    "https://fr.wikipedia.org/wiki/%C3%89criture_cun%C3%A9iforme"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "4c6ea55f-7f08-4b4a-8b12-ccec4d13da09",
   "astuce": "Résistant en France, décoré de la Croix de guerre : Beckett a écrit Godot en français.",
   "dessin": "non",
-  "aVerifier": "Beckett a appartenu au réseau Gloria SMH et reçu la Croix de guerre ainsi que la médaille de la Résistance : vérifier la décoration citée."
+  "aVerifier": "Beckett a appartenu au réseau Gloria SMH et reçu la Croix de guerre ainsi que la médaille de la Résistance : vérifier la décoration citée.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia confirment la Croix de guerre de 1945. La seconde médaille diffère selon la source (Résistance ou Reconnaissance française), mais l'astuce ne cite que la Croix de guerre : elle est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Samuel_Beckett",
+    "https://en.wikipedia.org/wiki/Samuel_Beckett"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "4c745c3b-9421-45df-8083-4ac8ca9f6bb7",
@@ -198,7 +284,18 @@
   "id": "4d41b293-dacc-4e83-9021-574dbf9745a9",
   "astuce": "Chez Aristophane, les Athéniennes complotent contre Euripide, qui les peint en Médée.",
   "dessin": "non",
-  "aVerifier": "Les Thesmophories d'Aristophane (411 av. J.-C.) : les femmes réunies pour la fête veulent punir Euripide de les avoir calomniées dans ses tragédies."
+  "aVerifier": "Les Thesmophories d'Aristophane (411 av. J.-C.) : les femmes réunies pour la fête veulent punir Euripide de les avoir calomniées dans ses tragédies.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Chez Aristophane, les Athéniennes complotent contre Euripide, qui les peint en meurtrières.",
+   "pourquoi": "Les Thesmophories (411 av. J.-C.) confirment le complot : les femmes reprochent à Euripide de les montrer folles, meurtrières et dépravées. Mais aucune des deux sources ne cite Médée, d'où « meurtrières ».",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Thesmophoriazusae",
+    "https://fr.wikipedia.org/wiki/Les_Thesmophories"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "4d60cd7e-a85b-4545-bcf4-b24468f458e9",
@@ -226,13 +323,32 @@
   "id": "5019459c-e637-4921-bcf7-6fe139e37fbb",
   "astuce": "Le père du Trône de fer a prêté sa plume à un anneau : Elden Ring.",
   "dessin": "non",
-  "pourPierre": "Le crochet est un rapprochement de titres — un trône de fer, un anneau — plus qu'un fait mémorable. Il distingue bien Elden Ring des trois autres FromSoftware, mais juge s'il t'apprend quelque chose."
+  "pourPierre": "Le crochet est un rapprochement de titres — un trône de fer, un anneau — plus qu'un fait mémorable. Il distingue bien Elden Ring des trois autres FromSoftware, mais juge s'il t'apprend quelque chose.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "Le rapprochement entre le trône et l'anneau redit l'énoncé (George R. R. Martin) sans rien apprendre. Rien d'autre ne distingue Elden Ring sans recopier l'information : mieux vaut rester sans astuce.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Elden_Ring"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5030e0ee-83d3-4e70-aa54-52d74e255141",
   "astuce": "Trois générations d'Alexander Calder sculpteurs : le troisième a décroché la sculpture du sol.",
   "dessin": "possible",
-  "aVerifier": "Le grand-père Alexander Milne Calder et le père Alexander Stirling Calder étaient sculpteurs tous les deux, d'où les trois générations du même prénom : vérifier la filiation."
+  "aVerifier": "Le grand-père Alexander Milne Calder et le père Alexander Stirling Calder étaient sculpteurs tous les deux, d'où les trois générations du même prénom : vérifier la filiation.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia confirment : grand-père Alexander Milne Calder et père Alexander Stirling Calder étaient sculpteurs. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Alexander_Calder",
+    "https://fr.wikipedia.org/wiki/Alexander_Calder"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "509facf0-c19a-4caf-aeb9-44ccef002997",
@@ -254,7 +370,17 @@
   "id": "510e9ce0-e2ce-4ad3-a67e-bf5205cfc9c9",
   "astuce": "Avant trois couleurs, dix films pour dix commandements : Le Décalogue, de Kieślowski.",
   "dessin": "non",
-  "pourPierre": "Le Décalogue ne mène au nom que si on le connaît déjà ; il reste le même procédé — un cycle de films sur un code moral — et c'est ce qui me le fait garder."
+  "pourPierre": "Le Décalogue ne mène au nom que si on le connaît déjà ; il reste le même procédé — un cycle de films sur un code moral — et c'est ce qui me le fait garder.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le Décalogue (1988-1989) est bien une série de dix films de Kieślowski, inspirés chacun d'un commandement, mais assez librement. L'astuce est juste, et elle relie la morale des deux cycles.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dekalog",
+    "https://fr.wikipedia.org/wiki/Krzysztof_Kie%C5%9Blowski"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5217e751-e816-406b-b474-ade8bfadb580",
@@ -266,13 +392,34 @@
   "astuce": "Iguaçu est plus large, mais en 275 cascades ; Victoria tombe d'un seul rideau.",
   "dessin": "utile",
   "idee": "Deux chutes côte à côte, en points bleus : Iguaçu, plus large, émiettée en dizaines de filets séparés ; Victoria, d'un seul rideau continu qui s'allume en rose.",
-  "aVerifier": "Iguaçu : environ 2,7 km de front pour quelque 275 cascades séparées. Vérifier les deux chiffres."
+  "aVerifier": "Iguaçu : environ 2,7 km de front pour quelque 275 cascades séparées. Vérifier les deux chiffres.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia donnent environ 2,7 km de front et quelque 275 sauts pour Iguazú, contre 1 708 m d'un seul rideau pour Victoria : l'astuce est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Chutes_d%27Iguaz%C3%BA",
+    "https://en.wikipedia.org/wiki/Iguazu_Falls"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "529b7842-6416-4198-b23d-fd7c0225add8",
   "astuce": "Figures allongées comme les icônes byzantines qu'il peignait en Crète : le Greco.",
   "dessin": "possible",
-  "aVerifier": "Sa formation de peintre d'icônes en Crète (Candie) avant Venise est établie ; l'influence byzantine sur l'allongement des figures est une lecture courante, à côté du maniérisme italien."
+  "aVerifier": "Sa formation de peintre d'icônes en Crète (Candie) avant Venise est établie ; l'influence byzantine sur l'allongement des figures est une lecture courante, à côté du maniérisme italien.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Né en Crète et peintre d'icônes, Theotokópoulos restera pour Tolède « le Grec » : le Greco.",
+   "pourquoi": "La formation de peintre d'icônes en Crète est établie. En revanche, l'origine byzantine de l'allongement des figures est discutée : les deux Wikipédia parlent aussi du maniérisme, et Mango juge son art peu byzantin. L'astuce corrigée s'accroche plutôt au surnom.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Le_Greco",
+    "https://en.wikipedia.org/wiki/El_Greco"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "52c69b0a-2ff1-409a-91af-011597b1ea2d",
@@ -295,13 +442,34 @@
   "id": "5462fb1f-932a-4582-842b-7994827b3540",
   "astuce": "Tour par tour, c'est Civilization ; en temps réel, c'est Age of Empires.",
   "dessin": "non",
-  "pourPierre": "Je la garde faute de mieux : le contraste tour par tour/temps réel écarte Age of Empires mais pas Total War, dont la campagne se joue aussi au tour par tour."
+  "pourPierre": "Je la garde faute de mieux : le contraste tour par tour/temps réel écarte Age of Empires mais pas Total War, dont la campagne se joue aussi au tour par tour.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Dans le premier Civilization, on gagnait en atteignant Alpha du Centaure.",
+   "pourquoi": "Total War, parmi les propositions, se joue aussi au tour par tour en campagne : l'astuce du lot ne l'écarte pas. La victoire par la course à Alpha du Centaure est confirmée par les deux Wikipédia, et aucune autre proposition ne va dans l'espace.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Civilization_(video_game)",
+    "https://fr.wikipedia.org/wiki/Civilization_(jeu_vid%C3%A9o)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5497e73f-6b8e-447c-b470-131ed311e058",
   "astuce": "C'est le rôle qui révèle Audrey Hepburn : Colette la veut pour Gigi à Broadway en 1951.",
   "dessin": "non",
-  "aVerifier": "Colette désignant Audrey Hepburn pour le rôle à Broadway en 1951 : anecdote célèbre, à confirmer."
+  "aVerifier": "Colette désignant Audrey Hepburn pour le rôle à Broadway en 1951 : anecdote célèbre, à confirmer.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Time raconte que Colette a désigné Audrey Hepburn à Monaco, pendant le tournage de « Monte Carlo Baby », et TCM la dit choisie par Colette. La pièce a ouvert à Broadway en novembre 1951 : l'astuce est juste.",
+   "sources": [
+    "https://content.time.com/time/subscriber/article/0,33009,818831-3,00.html",
+    "https://www.tcm.com/articles/286320/the-big-idea-gigi"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "54a286b3-6aae-4f00-b87d-e69ec374c815",
@@ -324,13 +492,34 @@
   "id": "5582ece9-2aa6-4e24-a6b8-4fa675c7c47c",
   "astuce": "« Extase », comme L'Extase matérielle, son essai de 1967 : c'est Le Clézio.",
   "dessin": "non",
-  "aVerifier": "Le rapprochement est mien : « L'Extase matérielle » (Gallimard, 1967) est bien de Le Clézio, mais rien ne dit que l'Académie suédoise y faisait allusion — l'astuce ne le prétend pas."
+  "aVerifier": "Le rapprochement est mien : « L'Extase matérielle » (Gallimard, 1967) est bien de Le Clézio, mais rien ne dit que l'Académie suédoise y faisait allusion — l'astuce ne le prétend pas.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "L'Extase matérielle (Gallimard, 1967) est bien de Le Clézio, et le Nobel a salué « l'extase sensuelle ». L'astuce n'affirme aucun lien voulu entre les deux : elle est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/L%27Extase_mat%C3%A9rielle",
+    "https://en.wikipedia.org/wiki/J._M._G._Le_Cl%C3%A9zio"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "55cf61e6-4c3e-4050-8546-fdbb6dfa2c00",
   "astuce": "Braque résumait son duo avec Picasso : « deux alpinistes encordés ».",
   "dessin": "possible",
-  "aVerifier": "La formule « deux alpinistes encordés » est attribuée à Braque parlant des années cubistes ; vérifier le libellé exact."
+  "aVerifier": "La formule « deux alpinistes encordés » est attribuée à Braque parlant des années cubistes ; vérifier le libellé exact.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Braque comparait son duo avec Picasso à deux alpinistes encordés.",
+   "pourquoi": "L'image est bien de Braque (Wikipédia et les recueils de citations, d'après Berger : « like two mountaineers roped together »). En revanche, aucune source française ne donne le libellé exact de la phrase : on enlève donc les guillemets.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Georges_Braque",
+    "https://quotewise.io/q/me2ete/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "56398514-653d-4ab9-94ed-bd149b9c78ac",
@@ -375,7 +564,17 @@
   "id": "57dd5252-6068-461d-825d-25783b1d66c2",
   "astuce": "Johannesburg, la plus grande ville, n'est pas capitale du pays : il en a déjà trois.",
   "dessin": "possible",
-  "pourPierre": "Corrigé : l'ancienne disait Johannesburg « capitale de rien », or elle est capitale du Gauteng et siège de la Cour constitutionnelle — ce qui nuance aussi « capitale judiciaire » pour Bloemfontein, dans l'information. Le détour par une ville qui n'est pas la réponse reste à ton jugement."
+  "pourPierre": "Corrigé : l'ancienne disait Johannesburg « capitale de rien », or elle est capitale du Gauteng et siège de la Cour constitutionnelle — ce qui nuance aussi « capitale judiciaire » pour Bloemfontein, dans l'information. Le détour par une ville qui n'est pas la réponse reste à ton jugement.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia confirme que Johannesburg est la plus grande ville, la capitale du Gauteng et le siège de la Cour constitutionnelle, sans être capitale du pays. L'information parle déjà de la Cour suprême d'appel à Bloemfontein, ce qui est exact. Le détour vise le piège courant, Johannesburg prise pour la capitale : l'astuce est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Johannesburg",
+    "https://en.wikipedia.org/wiki/Constitutional_Court_of_South_Africa"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "57dea366-dc40-4905-ad33-e8f0628759fc",
@@ -420,7 +619,19 @@
   "information": "Créée au Carnegie Hall de New York le 16 décembre 1893, la symphonie naît du séjour américain de Dvořák, qui pressait ses élèves d'aller chercher une musique nationale du côté des mélodies afro-américaines et amérindiennes. Son Largo, confié au cor anglais, a connu une seconde vie comme chanson sous le titre « Going Home ». C'est de loin la plus jouée de ses neuf symphonies.",
   "pourquoiInformation": "L'ancienne redisait la question presque mot pour mot — conservatoire de New York, 1893, Symphonie n° 9 « Du Nouveau Monde » — et n'ajoutait que les dates de naissance et de mort.",
   "dessin": "non",
-  "aVerifier": "Armstrong et un enregistrement du « Nouveau Monde » à bord d'Apollo 11 (souvent cité, rarement sourcé), et le « Going Home » tiré du Largo par William Arms Fisher en 1922."
+  "aVerifier": "Armstrong et un enregistrement du « Nouveau Monde » à bord d'Apollo 11 (souvent cité, rarement sourcé), et le « Going Home » tiré du Largo par William Arms Fisher en 1922.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Armstrong emporta le « Nouveau Monde » de Dvořák sur bande, en route vers la Lune.",
+   "pourquoi": "Wikipédia et la télévision tchèque disent qu'Armstrong avait la symphonie enregistrée sur une bande à bord d'Apollo 11. Le Smithsonian ne cite que « Music Out of the Moon », et rien ne confirme une cassette : on dit « sur bande ». L'information du lot est juste (Carnegie Hall, 16 décembre 1893 ; « Goin' Home » de Fisher, 1922).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Symphony_No._9_(Dvo%C5%99%C3%A1k)",
+    "https://ct24.ceskatelevize.cz/veda/2866496-prvni-lidske-kroky-na-mesici-provazela-dvorakova-novosvetska"
+   ],
+   "information": "Créée au Carnegie Hall de New York le 16 décembre 1893, la symphonie naît du séjour américain de Dvořák, qui pressait ses élèves d'aller chercher une musique nationale du côté des mélodies afro-américaines et amérindiennes. Son Largo, confié au cor anglais, a connu une seconde vie comme chanson sous le titre « Going Home ». C'est de loin la plus jouée de ses neuf symphonies. Source : https://fr.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k",
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5aa7d952-7ac2-47ae-886f-15d21a41a08c",
@@ -433,7 +644,19 @@
   "information": "Le gros globe de cristal récompense le meilleur total de points d'une saison entière, toutes épreuves confondues ; les petits globes, chaque discipline. Martin Fourcade y ajoute cinq titres olympiques et treize titres mondiaux. Il a rangé ses skis en mars 2020, à 32 ans, après deux hivers laissés à Johannes Thingnes Bø.",
   "pourquoiInformation": "L'ancienne redisait l'énoncé — sept globes, 2012-2018 — en y ajoutant seulement « record absolu » : elle n'apprenait ni ce qu'est un gros globe ni ce que Fourcade a gagné d'autre.",
   "dessin": "non",
-  "aVerifier": "Les comptes de cinq titres olympiques et treize titres mondiaux sont donnés de mémoire."
+  "aVerifier": "Les comptes de cinq titres olympiques et treize titres mondiaux sont donnés de mémoire.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Bjørndalen règne sur les Jeux ; Fourcade, lui, sur les gros globes de la Coupe du monde.",
+   "pourquoi": "Les deux Wikipédia comptent désormais six titres olympiques : la mass-start de Vancouver 2010 lui a été réattribuée en 2025 après la disqualification d'Ustyugov. Né le 14 septembre 1988, Fourcade avait 31 ans en mars 2020, pas 32. Treize titres mondiaux, c'est juste. L'astuce reste juste : Bjørndalen a huit titres olympiques.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Martin_Fourcade",
+    "https://en.wikipedia.org/wiki/Martin_Fourcade"
+   ],
+   "information": "Le gros globe de cristal récompense le meilleur total de points d'une saison entière, toutes épreuves confondues ; les petits globes, chaque discipline. Martin Fourcade y ajoute six titres olympiques, dont la mass-start de Vancouver 2010, réattribuée en 2025 après un cas de dopage, et treize titres mondiaux. Fourcade a rangé ses skis en mars 2020, à 31 ans, après deux hivers laissés à Johannes Thingnes Bø. Source : https://fr.wikipedia.org/wiki/Martin_Fourcade",
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5bbbdf09-f28d-46d9-9e33-1b0eb3fe59da",
@@ -460,14 +683,35 @@
   "id": "5d127578-b7ef-4eb8-93f0-d221db12fe33",
   "astuce": "Un rêve de cirque, un défilé bariolé : en français, ça se dit « fellinien ».",
   "dessin": "non",
-  "pourPierre": "« Fellinien » rattache le nom au style plus qu'à La Dolce Vita ; sans lui, rien ne s'y prête et la question se viderait."
+  "pourPierre": "« Fellinien » rattache le nom au style plus qu'à La Dolce Vita ; sans lui, rien ne s'y prête et la question se viderait.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le Larousse et le Wiktionnaire donnent bien « fellinien », relatif à Fellini et à son œuvre. L'astuce est juste, et sans elle il n'y aurait rien.",
+   "sources": [
+    "https://www.larousse.fr/dictionnaires/francais/fellinien/33255",
+    "https://fr.wiktionary.org/wiki/fellinien"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5d28cb17-36db-4734-95f2-b7f94d6fe662",
   "astuce": "En Corée, entrer dans l'équipe d'arc est plus dur que gagner l'or olympique.",
   "dessin": "possible",
   "idee": "Dix cibles alignées, une par Jeux de 1988 à 2024 ; chacune reçoit sa flèche en plein centre, la dernière au carillon.",
-  "aVerifier": "« Plus dur d'entrer dans l'équipe coréenne que de gagner l'or » est un dicton de presse, pas un fait mesuré : à confirmer qu'il circule bien ainsi."
+  "aVerifier": "« Plus dur d'entrer dans l'équipe coréenne que de gagner l'or » est un dicton de presse, pas un fait mesuré : à confirmer qu'il circule bien ainsi.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "On dit qu'en Corée, entrer dans l'équipe d'arc est plus dur que gagner l'or olympique.",
+   "pourquoi": "Reuters et le JoongAng Daily rapportent la formule comme un dicton (« many people say »), pas comme un fait mesuré : on la présente donc comme un dicton.",
+   "sources": [
+    "https://sports.yahoo.com/olympics-archery-bow-koreans-set-deliver-more-gold-010002131--spt.html",
+    "https://www.koreajoongangdaily.com/sports/nations-archery-queen-right-on-target-in-competition-and-life/11760244"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5d6e2dfa-f047-436d-8066-c629f75ae4d7",
@@ -480,7 +724,17 @@
   "astuce": "Le mont Blanc se noierait dans la Méditerranée ; la mer Noire n'en couvrirait que la moitié.",
   "dessin": "utile",
   "idee": "Quatre mers en coupe côte à côte, de la Baltique à la Méditerranée ; le mont Blanc, retourné, descend dans la fosse Calypso sans toucher le fond, carillon.",
-  "aVerifier": "Mer Noire : environ 2 200 m au plus profond, soit à peu près la moitié du mont Blanc."
+  "aVerifier": "Mer Noire : environ 2 200 m au plus profond, soit à peu près la moitié du mont Blanc.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La Méditerranée descend à 5 267 m et la mer Noire à 2 206-2 252 m, pour un mont Blanc de 4 807 m : l'astuce est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Mer_M%C3%A9diterran%C3%A9e",
+    "https://fr.wikipedia.org/wiki/Mer_Noire"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5e1f7a04-0504-45e4-bd1f-e28b029b20d9",
@@ -494,7 +748,19 @@
   "information": "La déesse est Artémis, surprise au bain dans la vallée de Gargaphie, près du mont Cithéron ; Ovide y nomme la meute chien par chien, une trentaine de noms, avant qu'elle ne se jette sur son maître. Petit-fils de Cadmos, le fondateur de Thèbes, Actéon avait appris la chasse auprès du centaure Chiron. D'autres versions le punissent moins d'avoir vu la déesse que de s'être vanté de mieux chasser qu'elle.",
   "pourquoiInformation": "L'ancienne reprenait l'énoncé presque mot pour mot — déesse surprise au bain, cerf, propre meute — et n'ajoutait que le nom d'Artémis.",
   "dessin": "possible",
-  "aVerifier": "Le nombre de chiens nommés par Ovide (une trentaine), la vallée de Gargaphie au mont Cithéron et l'éducation auprès de Chiron."
+  "aVerifier": "Le nombre de chiens nommés par Ovide (une trentaine), la vallée de Gargaphie au mont Cithéron et l'éducation auprès de Chiron.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Hippolyte meurt sous ses chevaux ; Actéon, lui, sous ses chiens.",
+   "pourquoi": "Ovide nomme trente-six chiens, et non « une trentaine ». La vallée de Gargaphie près du Cithéron, Chiron et la vantardise (Euripide, Diodore) sont confirmés, comme Hippolyte traîné par ses chevaux. L'information est corrigée sur ce nombre.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Act%C3%A9on",
+    "https://americanliterature.com/author/ovid/book/the-metamorphoses-of-ovid/footnotes-book-the-third"
+   ],
+   "information": "La déesse est Artémis, surprise au bain dans la vallée de Gargaphie, près du mont Cithéron ; Ovide y nomme la meute chien par chien, trente-six noms, avant qu'elle ne se jette sur son maître. Petit-fils de Cadmos, le fondateur de Thèbes, Actéon avait appris la chasse auprès du centaure Chiron. D'autres versions le punissent moins d'avoir vu la déesse que de s'être vanté de mieux chasser qu'elle. Source : https://fr.wikipedia.org/wiki/Actéon",
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5ee8d5d6-ee1c-4fad-bae4-197082c43081",
@@ -525,7 +791,17 @@
   "id": "5fadb494-db35-487b-b203-5b05309d3c5c",
   "astuce": "Man Ray a dessiné des ouïes de violon sur un dos nu à la Ingres : « Le Violon d'Ingres ».",
   "dessin": "possible",
-  "aVerifier": "La photographie de Man Ray (1924, Kiki de Montparnasse) reprend le dos de La Baigneuse Valpinçon, pas celui de la Grande Odalisque."
+  "aVerifier": "La photographie de Man Ray (1924, Kiki de Montparnasse) reprend le dos de La Baigneuse Valpinçon, pas celui de la Grande Odalisque.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La photo de 1924, avec Kiki et des ouïes peintes sur le tirage, reprend la Baigneuse Valpinçon. L'astuce dit « un dos nu à la Ingres » sans nommer la Grande Odalisque : elle est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Le_Violon_d%27Ingres",
+    "https://www.meer.com/en/114820-the-photography-collection-man-ray-kiki"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5fc86b77-beb2-418b-aea5-226a2aa49934",
@@ -576,7 +852,17 @@
   "id": "627eb4c9-18ab-4729-8743-5addd54b4de1",
   "astuce": "En norrois, jörmun dit l'immense et gandr le monstre : le monstre qui ceint le monde.",
   "dessin": "possible",
-  "aVerifier": "L'étymologie donnée couramment pour Jörmungandr : jörmun- « immense, énorme » et gandr « monstre, bâton magique »."
+  "aVerifier": "L'étymologie donnée couramment pour Jörmungandr : jörmun- « immense, énorme » et gandr « monstre, bâton magique ».",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Jörmun- veut dire « immense » (Wikipédia en anglais) ou « monde » (en français), et gandr « monstre, serpent » : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/J%C3%B6rmungandr",
+    "https://fr.wikipedia.org/wiki/J%C3%B6rmungand"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "62a41f58-65e9-49b7-ba36-4b54a71efc1a",
@@ -593,7 +879,17 @@
   "id": "62dd580b-7c28-49d3-add9-ebd3e72f5186",
   "astuce": "Deux Buñuel-Dalí : le CHIEN en 1929, muet et l'œil tranché ; L'Âge d'or en 1930, parlant.",
   "dessin": "non",
-  "aVerifier": "L'Âge d'or (1930) est bien le premier film parlant de Buñuel et reste crédité à Dalí, mais la part réelle de Dalí au scénario est contestée."
+  "aVerifier": "L'Âge d'or (1930) est bien le premier film parlant de Buñuel et reste crédité à Dalí, mais la part réelle de Dalí au scénario est contestée.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Un chien andalou (1929) est muet, avec l'œil tranché. L'Âge d'or (1930) est l'un des premiers films parlants français, avec Dalí crédité au scénario : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Un_Chien_Andalou",
+    "https://en.wikipedia.org/wiki/L%27%C3%82ge_d%27Or"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "632558ac-7f57-48bd-b76d-7e126a4d1afa",
@@ -621,13 +917,33 @@
   "id": "64a3e125-207e-417a-a656-24bd0bb9604d",
   "astuce": "Atalante vient d'atalantos, « d'égal poids » : l'égale des hommes à la course.",
   "dessin": "possible",
-  "aVerifier": "Le rattachement d'Ἀταλάντη au grec ἀτάλαντος « d'un poids égal, qui fait le poids » est l'étymologie habituellement donnée ; la confirmer."
+  "aVerifier": "Le rattachement d'Ἀταλάντη au grec ἀτάλαντος « d'un poids égal, qui fait le poids » est l'étymologie habituellement donnée ; la confirmer.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le Wiktionnaire et Wikipédia donnent ἀτάλαντος, « de poids égal », pour le nom d'Atalante : l'astuce est juste.",
+   "sources": [
+    "https://en.wiktionary.org/wiki/%E1%BC%80%CF%84%CE%AC%CE%BB%CE%B1%CE%BD%CF%84%CE%BF%CF%82",
+    "https://en.wikipedia.org/wiki/Atalanta"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "650f6129-ab44-4b2c-85ad-be42b8f3cc1a",
   "astuce": "1896, plaques photo voilées par de l'uranium dans un tiroir : à Becquerel la découverte et l'unité.",
   "dessin": "non",
-  "aVerifier": "Février-mars 1896 : faute de soleil, Becquerel range sels d'uranium et plaques photographiques emballées dans un tiroir ; développées, elles sont voilées quand même."
+  "aVerifier": "Février-mars 1896 : faute de soleil, Becquerel range sels d'uranium et plaques photographiques emballées dans un tiroir ; développées, elles sont voilées quand même.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "L'APS raconte les plaques et l'uranium rangés dans un tiroir faute de soleil, puis développés le 1er mars 1896, et Wikipédia confirme l'unité : l'astuce est juste.",
+   "sources": [
+    "https://www.aps.org/publications/apsnews/200803/physicshistory.cfm",
+    "https://fr.wikipedia.org/wiki/Henri_Becquerel"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "65a65758-2e7e-451c-91df-2fbf73f937b2",
@@ -636,7 +952,17 @@
   "pourquoiInformation": "L'ancienne redisait l'énoncé — la Fox, « La Tunique », 1953 — et n'ajoutait que « une image bien plus large » : elle ne disait ni en quoi consiste le procédé, ni d'où il vient.",
   "dessin": "utile",
   "idee": "Un visage comprimé en hauteur sur un photogramme à peine plus large que haut, puis le même visage réétiré sur un écran deux fois et demie plus large : il redevient juste au carillon.",
-  "aVerifier": "L'Hypergonar de Henri Chrétien est daté de 1926 et la Fox en acquiert les droits en 1952-1953 ; le rapport d'origine du Cinémascope est 2,55:1, ramené plus tard à 2,35:1."
+  "aVerifier": "L'Hypergonar de Henri Chrétien est daté de 1926 et la Fox en acquiert les droits en 1952-1953 ; le rapport d'origine du Cinémascope est 2,55:1, ramené plus tard à 2,35:1.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le Cinérama demandait trois projecteurs, et le CinemaScope tenait sur du 35 mm, installable à peu de frais dans les salles. L'Hypergonar date de 1926, et le format faisait 2,55:1 avec le son magnétique : l'astuce et l'information sont justes.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cinerama",
+    "https://en.wikipedia.org/wiki/CinemaScope"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "66b2d76e-afa0-423a-bdb7-f6de53fb6cb2",
@@ -645,7 +971,17 @@
   "information": "Une dizaine de cinéastes seulement ont deux Palmes d'or, et les trois autres noms proposés en font partie : Ken Loach, Emir Kusturica et Ruben Östlund. L'Autrichien Michael Haneke a gagné les siennes à trois ans d'écart, avec « Le Ruban blanc », tourné en noir et blanc dans un village allemand d'avant 1914, puis « Amour », huis clos parisien sur la fin de vie, qui lui vaut aussi l'Oscar du meilleur film en langue étrangère.",
   "pourquoiInformation": "L'ancienne ne faisait que redire l'énoncé, titres et dates compris, et parlait d'un « cercle restreint » sans dire lequel.",
   "dessin": "non",
-  "pourPierre": "Les trois mauvaises réponses ont aussi deux Palmes d'or : la question ne se joue que sur les titres, et quelqu'un qui connaît bien le palmarès peut la trouver mal posée. À toi de voir si on la garde telle quelle, ou si l'énoncé doit s'appuyer sur autre chose que le compte de Palmes."
+  "pourPierre": "Les trois mauvaises réponses ont aussi deux Palmes d'or : la question ne se joue que sur les titres, et quelqu'un qui connaît bien le palmarès peut la trouver mal posée. À toi de voir si on la garde telle quelle, ou si l'énoncé doit s'appuyer sur autre chose que le compte de Palmes.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La Palme d'or compte dix cinéastes doublement palmés (Mungiu s'y est ajouté en 2026), dont Loach, Kusturica et Östlund, et « Amour » a eu l'Oscar du film étranger : l'information est juste. La remarque sur l'énoncé est hors de mon champ ; les titres suffisent à répondre.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Palme_d%27or",
+    "https://en.wikipedia.org/wiki/Michael_Haneke"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "66e57de8-89a2-4968-a04d-f1c9cecb8197",
@@ -654,7 +990,19 @@
   "information": "Avant « Anora », deux films seulement avaient obtenu la Palme d'or puis l'Oscar du meilleur film : « Marty » en 1955 et « Parasite » en 2019. Sean Baker, déjà auteur de « The Florida Project » (2017), l'a écrit, réalisé, monté et produit, et a reçu quatre Oscars le même soir. Le film a été tourné en 35 mm avec un budget d'environ 6 millions de dollars, loin des usages d'Hollywood.",
   "pourquoiInformation": "L'ancienne redisait l'énoncé — Palme 2024, Oscars 2025 — et laissait « l'un des rares films » sans dire lesquels, alors que la liste entière tient en deux titres.",
   "dessin": "non",
-  "aVerifier": "Le budget d'environ 6 millions de dollars et les quatre Oscars reçus par Sean Baker en une soirée (record égalé avec Walt Disney) viennent de la presse : à confirmer."
+  "aVerifier": "Le budget d'environ 6 millions de dollars et les quatre Oscars reçus par Sean Baker en une soirée (record égalé avec Walt Disney) viennent de la presse : à confirmer.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "",
+   "pourquoi": "Les deux Wikipédia comptent « Anora » comme le quatrième film doublement primé : « Le Poison » de Wilder a eu le Grand Prix de Cannes 1946, avant la Palme. Le budget de 6 millions, les quatre Oscars de Baker en une soirée et le 35 mm sont confirmés. L'information est nuancée ; pas d'astuce, comme le lot le propose.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Anora",
+    "https://fr.wikipedia.org/wiki/Anora_(film)"
+   ],
+   "information": "Avant « Anora », trois films seulement avaient obtenu la plus haute récompense de Cannes puis l'Oscar du meilleur film : « Le Poison » (Grand Prix 1946, avant la Palme), « Marty » en 1955 et « Parasite » en 2019. Sean Baker, déjà auteur de « The Florida Project » (2017), l'a écrit, réalisé, monté et produit, et a reçu quatre Oscars le même soir. Le film a été tourné en 35 mm avec un budget d'environ 6 millions de dollars, loin des usages d'Hollywood. Source : https://fr.wikipedia.org/wiki/Anora_(film)",
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "67415c07-9dc7-4564-9532-c721846cc484",
@@ -667,7 +1015,17 @@
   "astuce": "Quito, à 25 km de l'équateur : une capitale perchée presque sur la latitude zéro.",
   "dessin": "utile",
   "idee": "Quatre barres d'altitude côte à côte — Bogotá 2 640 m, Sucre 2 810 m, Quito 2 850 m, La Paz 3 640 m, cette dernière étiquetée « siège du gouvernement » — et celle de Quito s'allume au carillon.",
-  "aVerifier": "Quito est à 0°13' S, soit environ 25 km au sud de l'équateur."
+  "aVerifier": "Quito est à 0°13' S, soit environ 25 km au sud de l'équateur.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Quito est par 0°13′ S, soit environ 24 km de l'équateur (« moins de 30 km » selon Wikipédia en français) : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Quito",
+    "https://fr.wikipedia.org/wiki/Quito"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "6827f1a7-3d0b-416f-b676-432f667c8d95",
@@ -675,7 +1033,18 @@
   "dessin": "utile",
   "idee": "Quatre colonnes de casques : neuf pour Hailwood, Rossi et Márquez, puis celle d'Agostini qui continue de monter jusqu'à quinze, au carillon.",
   "aVerifier": "Neuf titres chacun : Hailwood (250, 350, 500), Rossi (125 à MotoGP), Márquez depuis son titre MotoGP 2025.",
-  "pourPierre": "L'accroche AGO joue sur l'anglais (« il y a »), comme on hésitait pour Persson ; si tu n'en veux pas, garder la seule première phrase."
+  "pourPierre": "L'accroche AGO joue sur l'anglais (« il y a »), comme on hésitait pour Persson ; si tu n'en veux pas, garder la seule première phrase.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Hailwood et Rossi en ont neuf, Márquez dix : Agostini, quinze, reste loin devant.",
+   "pourquoi": "Márquez a gagné le titre MotoGP 2026 et compte désormais dix titres ; Hailwood et Rossi restent à neuf. L'astuce du lot est donc fausse. La nouvelle écarte les trois autres propositions sans le jeu de mots anglais.",
+   "sources": [
+    "https://www.crash.net/motogp/news/1110804/1/marc-marquez-wins-2026-motogp-world-title-portuguese-gp",
+    "https://en.wikipedia.org/wiki/List_of_Grand_Prix_motorcycle_racing_World_Riders%27_Champions"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "68b28d50-bd9e-44fe-abd2-54f19b71452b",
@@ -684,7 +1053,17 @@
   "pourquoiInformation": "L'ancienne tenait en une ligne qui découpait la réponse en six plus un, sans rien apprendre d'autre.",
   "dessin": "utile",
   "idee": "Deux colonnes de bagues : six pour les meilleures franchises, Patriots et Steelers, et sept pour Brady seul, la septième au carillon.",
-  "aVerifier": "Aucune franchise ne dépasse six victoires au Super Bowl (Patriots et Steelers à six) : à revérifier après le dernier Super Bowl joué."
+  "aVerifier": "Aucune franchise ne dépasse six victoires au Super Bowl (Patriots et Steelers à six) : à revérifier après le dernier Super Bowl joué.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les Seahawks ont battu les Patriots au Super Bowl LX (février 2026) : Patriots et Steelers restent à six victoires. Le 199e choix, les dix Super Bowls et les 43 ans sont confirmés : l'astuce et l'information sont justes.",
+   "sources": [
+    "https://www.cbssports.com/nfl/news/super-bowl-results-winners-mvps-history-full-list/",
+    "https://en.wikipedia.org/wiki/Tom_Brady"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "69d0b821-393a-439a-81cf-3d4787cf4c83",
@@ -696,7 +1075,17 @@
   "id": "6ab9acce-c744-4aa4-b053-af6e07f8356a",
   "astuce": "GerWIG : « wig », c'est la perruque en anglais — de quoi coiffer une Barbie.",
   "dessin": "non",
-  "pourPierre": "Mot dans le mot, mais anglais : à toi de voir si le jeu en veut ; sinon, rien d'autre ne trie Gerwig parmi Jenkins, DuVernay et Coppola."
+  "pourPierre": "Mot dans le mot, mais anglais : à toi de voir si le jeu en veut ; sinon, rien d'autre ne trie Gerwig parmi Jenkins, DuVernay et Coppola.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "« Wig » veut bien dire perruque, et rien d'autre ne distingue Gerwig de Jenkins, DuVernay et Coppola. Le jeu se joue aussi en anglais, où le mot dans le mot porte encore mieux : je la garde.",
+   "sources": [
+    "https://fr.wiktionary.org/wiki/wig",
+    "https://fr.wikipedia.org/wiki/Greta_Gerwig"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "6b0325ef-c04d-4402-9910-a326ac4758e9",
@@ -726,14 +1115,35 @@
   "astuce": "Bornéo se partage à trois pays, la Nouvelle-Guinée à deux — et c'est elle, la plus grande.",
   "dessin": "utile",
   "idee": "Le contour de l'île fendu par une frontière presque droite, le long du 141e méridien : moitié indonésienne d'un côté, Papouasie-Nouvelle-Guinée de l'autre, la ligne tombant au carillon.",
-  "aVerifier": "Nouvelle-Guinée environ 786 000 km² (2e) contre environ 748 000 km² pour Bornéo (3e) : l'ordre est sûr, l'énoncé dit 775 000 km². Bornéo se partage entre Indonésie, Malaisie et Brunei."
+  "aVerifier": "Nouvelle-Guinée environ 786 000 km² (2e) contre environ 748 000 km² pour Bornéo (3e) : l'ordre est sûr, l'énoncé dit 775 000 km². Bornéo se partage entre Indonésie, Malaisie et Brunei.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Bornéo se partage entre trois pays, la Nouvelle-Guinée entre deux — et c'est elle, la plus grande.",
+   "pourquoi": "L'ordre est sûr : 774 000 à 786 000 km² pour la Nouvelle-Guinée (775 210 selon Wikipédia en français, comme l'énoncé), contre 723 000 à 748 000 pour Bornéo, partagée en trois. Seule la tournure « se partage à » est corrigée.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Nouvelle-Guin%C3%A9e",
+    "https://en.wikipedia.org/wiki/List_of_islands_by_area"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "6c7dd773-69d6-4a1e-97f8-f8f34b974b27",
   "astuce": "« Du pain avec de l'air » : l'azote de l'atmosphère devient engrais, et chacun a eu son Nobel.",
   "dessin": "utile",
   "idee": "Cent silhouettes semées en pâle ; la moitié s'allume au carillon : les personnes nourries grâce aux engrais azotés.",
-  "aVerifier": "Haber a le Nobel de chimie 1918 et Bosch celui de 1931 (partagé avec Bergius) ; « Brot aus Luft », du pain avec de l'air, est le mot resté attaché au procédé."
+  "aVerifier": "Haber a le Nobel de chimie 1918 et Bosch celui de 1931 (partagé avec Bergius) ; « Brot aus Luft », du pain avec de l'air, est le mot resté attaché au procédé.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Haber a reçu le Nobel 1918 et Bosch celui de 1931, et Der Freitag rattache « Brot aus Luft » à la découverte de Haber : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Haber_process",
+    "https://www.freitag.de/autoren/the-guardian/brot-aus-luft"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "6cb58d64-7d25-4cf3-b0b5-bd0e3ba28b80",
@@ -745,7 +1155,18 @@
   "astuce": "TOBA, l'éruption qui aurait fait TOmBer la Terre dans un hiver volcanique.",
   "dessin": "utile",
   "idee": "Les trois lacs de caldeira à la même échelle : Crater Lake en point, Taupo moyen, et Toba en rose qui les écrase, avec son île de Samosir au milieu.",
-  "aVerifier": "L'hiver volcanique après le Toba et son ampleur restent discutés : l'astuce dit « aurait » ; l'île centrale du lac est Samosir."
+  "aVerifier": "L'hiver volcanique après le Toba et son ampleur restent discutés : l'astuce dit « aurait » ; l'île centrale du lac est Samosir.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Au milieu du Toba trône Samosir, une île six fois grande comme Paris.",
+   "pourquoi": "Le moyen TOBA/TOmBer n'a pas de A, et l'hiver volcanique reste discuté. Samosir fait 630 km² et Paris 105,4 km² : six fois. Cette accroche tient au lac lui-même, et aucun autre lac proposé ne contient une telle île.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Samosir",
+    "https://fr.wikipedia.org/wiki/Paris"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "6d28e13e-06fc-4117-b914-19e1830d6fd6",
@@ -772,7 +1193,17 @@
   "dessin": "non",
   "information": "Émigré en France en 1975 pour enseigner à Rennes, déchu de sa nationalité tchécoslovaque en 1979 puis naturalisé français en 1981, Kundera n'écrit plus qu'en français à partir de « La Lenteur » (1995), une transition rare pour un écrivain déjà consacré dans sa langue maternelle.",
   "pourquoiInformation": "« La Lenteur » date de 1995, non de 1993 ; l'arrivée à Rennes est ajoutée pour situer l'exil.",
-  "aVerifier": "Date de « La Lenteur » (1995, Gallimard) et premier poste de Kundera à l'université de Rennes 2."
+  "aVerifier": "Date de « La Lenteur » (1995, Gallimard) et premier poste de Kundera à l'université de Rennes 2.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia confirment Rennes-II en 1975, la déchéance en 1979, la naturalisation en 1981 et « La Lenteur » en 1995, premier roman écrit en français. Havel est resté au pays : prison, puis présidence. L'astuce et l'information sont justes.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Milan_Kundera",
+    "https://fr.wikipedia.org/wiki/V%C3%A1clav_Havel"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "6e8804ca-36ea-4a79-8fcb-e5f71f7493b4",
@@ -783,7 +1214,18 @@
   "id": "6f32bc52-bd8d-4363-828e-c00f7530c294",
   "astuce": "Gödel a trouvé une faille jusque dans la Constitution, à son examen de naturalisation.",
   "dessin": "possible",
-  "aVerifier": "L'anecdote de l'examen de naturalisation américaine (1947), où Gödel aurait relevé une faille permettant un retour à la dictature, repose sur le récit de Morgenstern."
+  "aVerifier": "L'anecdote de l'examen de naturalisation américaine (1947), où Gödel aurait relevé une faille permettant un retour à la dictature, repose sur le récit de Morgenstern.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Gödel disait avoir trouvé une faille jusque dans la Constitution, à sa naturalisation.",
+   "pourquoi": "L'audience de 1947 est attestée, mais la faille n'a jamais été publiée. L'histoire vient surtout de Morgenstern, dont les notes ne sont sorties qu'en 2019 : on écrit donc « disait avoir trouvé ».",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kurt_G%C3%B6del",
+    "https://en.wikipedia.org/wiki/G%C3%B6del%27s_Loophole"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "6f59d0c8-1a67-4a19-aaf6-e76b3fd122ac",
@@ -800,13 +1242,33 @@
   "id": "700114bb-d8fd-4fa8-9b1f-c95e0d5f91c5",
   "astuce": "Trop peuplée, Jakarta s'enfonce : l'Indonésie bâtit une capitale neuve à Bornéo.",
   "dessin": "possible",
-  "aVerifier": "Le transfert de la capitale vers Nusantara (Bornéo) est engagé mais pas achevé : l'astuce dit « bâtit », pas « a déménagé »."
+  "aVerifier": "Le transfert de la capitale vers Nusantara (Bornéo) est engagé mais pas achevé : l'astuce dit « bâtit », pas « a déménagé ».",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Nusantara est toujours en construction en 2026, sans être capitale officielle, et Wikipédia donne l'enfoncement de Jakarta et sa surpopulation comme raisons du transfert : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nusantara_(city)",
+    "https://en.wikipedia.org/wiki/Jakarta"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "70712bb9-f06e-402a-8264-53a24bbdbec7",
   "astuce": "Assistant d'Adorno, Habermas rompt avec son pessimisme : on peut encore se parler.",
   "dessin": "non",
-  "aVerifier": "Habermas a bien été l'assistant d'Adorno à l'Institut de recherche sociale de Francfort, à la fin des années 1950."
+  "aVerifier": "Habermas a bien été l'assistant d'Adorno à l'Institut de recherche sociale de Francfort, à la fin des années 1950.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Habermas a été l'assistant d'Adorno à l'Institut de recherche sociale de 1956 à 1958 ou 1959 : l'astuce est juste. Il est mort le 14 mars 2026 ; « contemporain » tient encore dans l'énoncé.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/J%C3%BCrgen_Habermas",
+    "https://fr.wikipedia.org/wiki/J%C3%BCrgen_Habermas"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "70a5d99b-f652-4805-9ef1-f0ed9dea20b5",
@@ -839,7 +1301,17 @@
   "astuce": "Le saguaro signe le Sonora, l'arbre de Josué le Mojave : c'est lui qu'on croise vers Vegas.",
   "dessin": "utile",
   "idee": "Le sud-ouest américain en pâle, les quatre déserts posés en gris, le plus petit en rose avec Las Vegas en point unique dedans.",
-  "aVerifier": "L'arbre de Josué (Yucca brevifolia) est l'espèce emblème du Mojave et pousse autour de Las Vegas ; le saguaro, celle du Sonora."
+  "aVerifier": "L'arbre de Josué (Yucca brevifolia) est l'espèce emblème du Mojave et pousse autour de Las Vegas ; le saguaro, celle du Sonora.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le Service des parcs nationaux et Wikipédia font de l'arbre de Josué l'emblème du Mojave, et le saguaro est endémique du Sonora : l'astuce est juste.",
+   "sources": [
+    "https://www.nps.gov/jotr/learn/nature/jtrees.htm",
+    "https://en.wikipedia.org/wiki/Yucca_brevifolia"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "75341591-cb77-44c6-9b9e-b6826e9aac11",
@@ -863,13 +1335,33 @@
   "astuce": "Son 16e but, Klose le marque au Brésil, lors du 7-1, effaçant le Brésilien Ronaldo (15).",
   "dessin": "possible",
   "aVerifier": "L'information prête à Messi 21 buts et à Mbappé 22 au Mondial 2026 : cela suppose 8 et 10 buts dans un seul tournoi (13 et 12 avant), à vérifier avant de le laisser affiché.",
-  "pourPierre": "L'information sur le Mondial 2026 (Messi 21, Mbappé 22) me paraît improbable et je ne peux pas la vérifier : à confirmer, sinon à retirer."
+  "pourPierre": "L'information sur le Mondial 2026 (Messi 21, Mbappé 22) me paraît improbable et je ne peux pas la vérifier : à confirmer, sinon à retirer.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Klose a marqué son 16e but lors du 7-1 de 2014 en dépassant Ronaldo (15). Au Mondial 2026, Messi a fini à 21 buts et Mbappé à 22, meilleur buteur du tournoi avec dix : l'information est juste, et la réserve peut être levée.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Miroslav_Klose",
+    "https://fr.euronews.com/2026/07/20/kyllian-mbappe-meilleur-buteur-du-mondial-2026-et-de-lhistoire-de-la-coupe-du-monde"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "769a5c84-491e-4ef2-9fed-625846a838df",
   "astuce": "Le glissando de clarinette du début était une blague du clarinettiste : Gershwin l'a gardée.",
   "dessin": "possible",
-  "aVerifier": "Le glissando d'ouverture est attribué au clarinettiste Ross Gorman, qui l'aurait improvisé en répétition ; Gershwin l'a conservé."
+  "aVerifier": "Le glissando d'ouverture est attribué au clarinettiste Ross Gorman, qui l'aurait improvisé en répétition ; Gershwin l'a conservé.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Ross Gorman a fait le glissando en répétition, par plaisanterie, et Gershwin le lui a fait garder. Wikipédia en français confirme l'ajout de Gorman : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rhapsody_in_Blue",
+    "https://fr.wikipedia.org/wiki/Rhapsody_in_Blue"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "769c76b8-afe6-484c-a05b-72a175a2da16",
@@ -880,7 +1372,17 @@
   "id": "771562ec-581d-4568-a25b-9a02e063e5b6",
   "astuce": "Pour le comité d'Oslo, vaincre la pauvreté bâtit la paix : d'où ce Nobel-là.",
   "dessin": "non",
-  "aVerifier": "Le communiqué du comité Nobel norvégien de 2006 lie explicitement la paix durable à la sortie de la pauvreté de larges groupes de population."
+  "aVerifier": "Le communiqué du comité Nobel norvégien de 2006 lie explicitement la paix durable à la sortie de la pauvreté de larges groupes de population.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le communiqué du comité dit : « Lasting peace can not be achieved unless large population groups find ways in which to break out of poverty ». L'Irish Times le résume de même : l'astuce est juste.",
+   "sources": [
+    "https://idw-online.de/en/news180837",
+    "https://www.irishtimes.com/news/banker-to-the-poor-wins-nobel-peace-prize-1.797963"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "7732a752-8970-410a-8ffd-6ef7ea22694b",
@@ -892,13 +1394,34 @@
   "astuce": "CANARIES vient de canis, chien : les îles aux chiens, face au Maroc, ont donné leur nom au serin",
   "dessin": "utile",
   "idee": "Carte de l'Atlantique nord-est : Baléares en Méditerranée, Açores au large, Madère au nord, Canaries collées à la côte marocaine.",
-  "aVerifier": "Étymologie par canis (Pline, d'après Juba II) : c'est la tradition reçue, le serin tenant son nom des îles."
+  "aVerifier": "Étymologie par canis (Pline, d'après Juba II) : c'est la tradition reçue, le serin tenant son nom des îles.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les îles « aux chiens » (Canariae Insulae) sont l'étymologie reçue, à côté d'autres hypothèses, et le serin tient son nom des îles : l'astuce est juste. Il manque seulement le point final.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/%C3%8Eles_Canaries",
+    "https://en.wikipedia.org/wiki/Atlantic_canary"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "77495dcf-5632-423f-839a-96e341d4a608",
   "astuce": "Le Congo est si profond qu'un poisson aveugle et blanc vit dans ses gouffres, comme en grotte",
   "dessin": "possible",
-  "aVerifier": "Lamprologus lethops, cichlidé aveugle et dépigmenté du cours inférieur du Congo, supposé vivre en grande profondeur."
+  "aVerifier": "Lamprologus lethops, cichlidé aveugle et dépigmenté du cours inférieur du Congo, supposé vivre en grande profondeur.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Si profond, le Congo abriterait dans ses gouffres un poisson aveugle et blanc, comme en grotte.",
+   "pourquoi": "Lamprologus lethops est bien un cichlidé aveugle et dépigmenté du bas Congo, mais FishBase ne le connaît que dans des rapides : sa vie en profondeur (160 m) reste supposée. D'où le conditionnel.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lamprologus_lethops",
+    "https://www.fishbase.se/summary/Lamprologus-lethops.html"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "78232d30-e328-4095-bae9-c2444aa59548",
@@ -910,7 +1433,17 @@
   "id": "79a1c898-d707-4dfd-98ec-1c817c07b3f7",
   "astuce": "Mahler craignait la malédiction de la 9e : il refusa de numéroter « Le Chant de la terre »",
   "dessin": "non",
-  "aVerifier": "Anecdote rapportée par Alma Mahler ; certains biographes la tiennent pour embellie."
+  "aVerifier": "Anecdote rapportée par Alma Mahler ; certains biographes la tiennent pour embellie.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia (malédiction de la neuvième, Das Lied von der Erde) confirment que Mahler, par superstition, n'a pas compté l'œuvre comme sa 9e : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Curse_of_the_ninth",
+    "https://en.wikipedia.org/wiki/Das_Lied_von_der_Erde"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "79cccb86-56c7-4200-a712-b28bc0f4e0c0",
@@ -979,13 +1512,33 @@
   "astuce": "L'Algérie, quatre fois la France, ne devance la RDC que de moins d'une Suisse",
   "dessin": "utile",
   "idee": "Carte de l'Afrique : Algérie et RDC coloriées, presque égales ; la France, à la même échelle, posée quatre fois dans l'Algérie.",
-  "aVerifier": "Algérie 2 381 741 km², RDC 2 345 409 km² : écart d'environ 36 000 km², la Suisse en fait 41 285."
+  "aVerifier": "Algérie 2 381 741 km², RDC 2 345 409 km² : écart d'environ 36 000 km², la Suisse en fait 41 285.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Algérie 2 381 741 km², RDC 2 345 410 km² : l'écart de 36 000 km² est inférieur aux 41 285 km² de la Suisse. Avec 4,3 fois la France métropolitaine, l'astuce est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Alg%C3%A9rie",
+    "https://fr.wikipedia.org/wiki/R%C3%A9publique_d%C3%A9mocratique_du_Congo"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "800a4836-5d3c-4cf7-9a12-e799f0d568ad",
   "astuce": "Hahn eut le Nobel, Meitner eut un élément : le meitnérium, numéro 109",
   "dessin": "non",
-  "pourPierre": "L'astuce redit en partie l'information (Nobel à Hahn seul, Meitner écartée) et met Meitner, la proposition piège, dans sa moitié la plus frappante : à garder ou à vider ?"
+  "pourPierre": "L'astuce redit en partie l'information (Nobel à Hahn seul, Meitner écartée) et met Meitner, la proposition piège, dans sa moitié la plus frappante : à garder ou à vider ?",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia confirment le meitnérium, élément 109, nommé d'après Lise Meitner. L'astuce oppose Hahn et Meitner selon le procédé de la paire qu'on confond, et la réponse y reste en tête : elle peut partir.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Meitnérium",
+    "https://en.wikipedia.org/wiki/Meitnerium"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "800c3332-db6a-4a31-b40e-a710734b101a",
@@ -1085,7 +1638,17 @@
   "id": "82e6cab2-bfb9-43d8-8c86-6b78d96ae665",
   "astuce": "Freud gardait dans son cabinet une gravure de la « Leçon clinique » de Charcot à la Salpêtrière.",
   "dessin": "possible",
-  "aVerifier": "La gravure (d'après le tableau d'André Brouillet, 1887) accrochée dans le cabinet de Freud, à Vienne puis à Londres."
+  "aVerifier": "La gravure (d'après le tableau d'André Brouillet, 1887) accrochée dans le cabinet de Freud, à Vienne puis à Londres.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La lithographie de la Leçon clinique de Brouillet était accrochée dans le cabinet de Freud à Vienne (1886-1938), puis au-dessus du divan à Londres : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/A_Clinical_Lesson_at_the_Salpêtrière",
+    "https://fr.wikipedia.org/wiki/Une_leçon_clinique_à_la_Salpêtrière"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "831ef385-7a5e-403b-aa31-46e13a46c510",
@@ -1102,7 +1665,18 @@
   "id": "83ec51ff-817c-4a68-a76d-afb6ebe45985",
   "astuce": "Fille de Tantale, qui défia les dieux : l'orgueil est de famille. Et le niobium suit le tantale.",
   "dessin": "non",
-  "aVerifier": "Le niobium nommé par Heinrich Rose (1844) d'après Niobé, parce qu'il accompagne le tantale dans ses minerais et lui ressemble."
+  "aVerifier": "Le niobium nommé par Heinrich Rose (1844) d'après Niobé, parce qu'il accompagne le tantale dans ses minerais et lui ressemble.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Fille de Tantale, qui défia les dieux : l'orgueil est de famille, et le niobium suit le tantale.",
+   "pourquoi": "Heinrich Rose a bien nommé le niobium d'après Niobé, fille de Tantale, parce qu'il accompagne le tantale (1844 ou 1846 selon les sources, date absente de l'astuce). Seul défaut : l'astuce faisait deux phrases ; un point-virgule en fait une.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Niobium",
+    "https://fr.wikipedia.org/wiki/Niobium"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "84430b6d-0af9-48d3-9cdf-598c50f84142",
@@ -1127,7 +1701,18 @@
   "astuce": "Enfant, il bondit vers le Soleil, pris pour un fruit ; Indra le frappa à la mâchoire (hanu).",
   "dessin": "non",
   "aVerifier": "L'étymologie hanu = mâchoire (Hanumān, « à la mâchoire marquée ») et l'épisode du Soleil pris pour un fruit, frappé par la foudre d'Indra : version courante, mais d'autres étymologies existent.",
-  "pourPierre": "L'anecdote dit le bondisseur mais ne le sépare pas de Sugriva, roi des singes et allié de Rama lui aussi : le piège le plus proche reste entier."
+  "pourPierre": "L'anecdote dit le bondisseur mais ne le sépare pas de Sugriva, roi des singes et allié de Rama lui aussi : le piège le plus proche reste entier.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "HANUman vient de hanu, « mâchoire » : enfant, il visa le Soleil et Indra le frappa à la mâchoire.",
+   "pourquoi": "Wikipédia (fr) donne hanu = mâchoire, Wikipédia (en) l'épisode du Soleil pris pour un fruit et de la mâchoire brisée par Indra. L'astuce du lot ne nommait pas Hanuman : écrire HANUman accroche le nom, et le distingue de Sugriva, qui n'a pas cette histoire.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hanuman",
+    "https://fr.wikipedia.org/wiki/Hanumān"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8637abcc-2ebb-40c8-b1c4-e75b9bb5a995",
@@ -1152,7 +1737,17 @@
   "id": "869ad845-ff64-4027-b284-2a1ebe03de0c",
   "astuce": "Indonésie, plus de 17 000 îles ; Philippines, plus de 7 000 : ôte le 1 et tu changes de pays.",
   "dessin": "possible",
-  "aVerifier": "Le compte de l'Indonésie, souvent donné à « plus de 17 000 » mais ramené à environ 17 000 selon les recensements récents."
+  "aVerifier": "Le compte de l'Indonésie, souvent donné à « plus de 17 000 » mais ramené à environ 17 000 selon les recensements récents.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "L'agence géospatiale indonésienne compte 17 024 îles nommées (2023), les Philippines 7 641 : « plus de 17 000 » et « plus de 7 000 » sont justes, l'astuce aussi.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Islands_of_Indonesia",
+    "https://fr.wikipedia.org/wiki/Philippines"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "86bf0023-c61b-4e27-84fa-75639f34e0ee",
@@ -1169,7 +1764,17 @@
   "id": "871d9123-3587-491e-bc2f-d4aacffebb9e",
   "astuce": "Quand il nage, son cœur principal s'arrête : ne battent plus que les deux des branchies.",
   "dessin": "possible",
-  "aVerifier": "L'arrêt du cœur systémique pendant la nage (réacteur), souvent cité pour expliquer que le poulpe préfère ramper."
+  "aVerifier": "L'arrêt du cœur systémique pendant la nage (réacteur), souvent cité pour expliquer que le poulpe préfère ramper.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (en) dit le cœur systémique inactif pendant la nage ; une étude de 1987 citée par Le Tribunal du Net le montre arrêté pendant le jet, les cœurs branchiaux continuant : l'astuce tient.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Octopus",
+    "https://www.letribunaldunet.fr/insolite/pieuvre-trois-coeurs-vrai-faux.html"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "879095a3-c8a7-49b8-a1d5-838f51fad8f1",
@@ -1198,14 +1803,34 @@
   "astuce": "Le dernier élément naturel est le plutonium, numéro 94 : au-delà, tout est fabriqué.",
   "dessin": "utile",
   "idee": "Cent dix-huit cases en grille, remplies une à une : les 94 premières en encre, les 24 dernières restant pâles et vides. Le carillon tombe sur la 94e.",
-  "aVerifier": "Que le compte de 94 éléments naturels s'arrête bien au plutonium (Z = 94), qui n'existe sur Terre qu'à l'état de traces : certaines sources font de l'uranium (92) le dernier naturel et comptent autrement."
+  "aVerifier": "Que le compte de 94 éléments naturels s'arrête bien au plutonium (Z = 94), qui n'existe sur Terre qu'à l'état de traces : certaines sources font de l'uranium (92) le dernier naturel et comptent autrement.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia comptent 94 éléments naturels, les 94 premiers : le plutonium (Z = 94), présent à l'état de traces, est bien le dernier. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chemical_element",
+    "https://fr.wikipedia.org/wiki/Élément_chimique"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8850c6cc-2f85-4fc7-9cc9-0a550567e8b1",
   "astuce": "Cinq péninsules ibériques tiennent dans l'Arabique : c'est la plus grande du monde.",
   "dessin": "utile",
   "idee": "Le contour de la péninsule Arabique, net ; dedans, la silhouette ibérique posée cinq fois, en pâle, jusqu'à la remplir. Le carillon sur la cinquième.",
-  "aVerifier": "Le rapport des surfaces : 3,1 millions de km² contre environ 583 000 pour la péninsule ibérique, soit 5,3 fois. « Cinq » arrondit vers le bas."
+  "aVerifier": "Le rapport des surfaces : 3,1 millions de km² contre environ 583 000 pour la péninsule ibérique, soit 5,3 fois. « Cinq » arrondit vers le bas.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Arabique 3,1 millions de km² (3,24 selon Wikipédia en), Ibérique 582 000 : le rapport va de 5,3 à 5,6, donc cinq péninsules ibériques y tiennent bien. L'astuce est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Péninsule_Ibérique",
+    "https://en.wikipedia.org/wiki/Arabian_Peninsula"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "88ce0b79-31e1-4abe-9cd1-06201f649f08",
@@ -1237,7 +1862,17 @@
   "id": "8a909e07-dce2-40a7-b4b7-d0e11a8b0ab4",
   "astuce": "Nanook, c'est l'ours blanc en inuktitut : le Nord est dans le nom.",
   "dessin": "possible",
-  "aVerifier": "Que nanuq / nanook désigne bien l'ours polaire en inuktitut."
+  "aVerifier": "Que nanuq / nanook désigne bien l'ours polaire en inuktitut.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (en) dit que Flaherty a choisi « Nanook », l'ours polaire en inuktitut ; le Wiktionnaire donne nanuq, ours polaire. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nanook_of_the_North",
+    "https://en.wiktionary.org/wiki/nanuq"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8ab058da-8bc4-417f-a566-3c48c3d9d167",
@@ -1247,14 +1882,34 @@
   "dessin": "non",
   "aVerifier": "Le mot de Boulez sur la naissance de la musique moderne, et sa formulation exacte ; la lettre ouverte de Maeterlinck souhaitant l'échec de Pelléas, et le fait que sa compagne Georgette Leblanc visait le rôle ; la réaction de Mallarmé au Prélude ; les mises en musique de Pelléas par Fauré (1898), Sibelius (1905) et Schoenberg (1903).",
   "sansAstuce": "Nom propre sans crochet : « Debussy » ne ramène ni au faune ni à Pelléas, et la seule accroche proposée citait Fauré — une mauvaise proposition — à côté de Pelléas.",
-  "pourPierre": "Une astuce par élimination tiendrait (Ravel le Boléro, Satie les Gymnopédies, Fauré le Requiem : reste Debussy) ; même question que pour Plath, je l'ai laissée de côté."
+  "pourPierre": "Une astuce par élimination tiendrait (Ravel le Boléro, Satie les Gymnopédies, Fauré le Requiem : reste Debussy) ; même question que pour Plath, je l'ai laissée de côté.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Vérifié : Mallarmé écrit « Merveille ! » après la création, Boulez fait naître la musique moderne au Prélude, Maeterlinck souhaite dans Le Figaro l'échec de Pelléas (Georgette Leblanc écartée pour Mary Garden), c'est le seul opéra achevé de Debussy, qui rejetait le mot d'impressionnisme. Pas d'astuce, et l'information peut partir.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Prélude_à_l'après-midi_d'un_faune",
+    "https://en.wikipedia.org/wiki/Pelléas_et_Mélisande_(opera)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8b0a68f1-4a19-4a52-9093-d586e368481e",
   "astuce": "Héron d'Alexandrie, celui de la première machine à vapeur, donne l'aire par les trois côtés.",
   "dessin": "possible",
   "aVerifier": "Que l'éolipyle, attribué à Héron d'Alexandrie, est bien ce qu'on appelle la première machine à vapeur.",
-  "pourPierre": "L'éolipyle rend Héron mémorable mais ne le relie en rien à l'aire du triangle : je l'ai gardée faute de mieux, à toi de dire si elle vaut ses 6,4 s."
+  "pourPierre": "L'éolipyle rend Héron mémorable mais ne le relie en rien à l'aire du triangle : je l'ai gardée faute de mieux, à toi de dire si elle vaut ses 6,4 s.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (en) présente l'éolipyle de Héron comme la première machine à vapeur connue, et Héron comme l'homme de la formule. Accroche modeste mais juste, faute de mieux.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Aeolipile",
+    "https://en.wikipedia.org/wiki/Hero_of_Alexandria"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8bc01a2b-1943-4434-9862-902bdf7454eb",
@@ -1281,7 +1936,19 @@
   "astuce": "",
   "sansAstuce": "Nom propre sans crochet : « Sylvia Plath » n'offre ni étymologie ni mot dans le mot, et les deux seules accroches — le roman unique, le Pulitzer posthume — sont déjà dans l'énoncé et dans l'information.",
   "dessin": "non",
-  "pourPierre": "Une accroche restait possible : Plath est la seule des quatre propositions à avoir écrit un roman. Mais elle ne marche qu'avec les propositions sous les yeux, et l'astuce s'affiche après coup. J'ai préféré le vide — dis-moi si tu veux qu'on s'autorise ce genre d'astuce, qui aide à éliminer plutôt qu'à retrouver."
+  "pourPierre": "Une accroche restait possible : Plath est la seule des quatre propositions à avoir écrit un roman. Mais elle ne marche qu'avec les propositions sous les yeux, et l'astuce s'affiche après coup. J'ai préféré le vide — dis-moi si tu veux qu'on s'autorise ce genre d'astuce, qui aide à éliminer plutôt qu'à retrouver.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "",
+   "information": "Son unique roman, largement autobiographique, décrit la dépression et l'internement psychiatrique de son héroïne. Plath a reçu à titre posthume le prix Pulitzer de poésie en 1982, pour ses « Collected Poems ».\n\nSource : https://fr.wikipedia.org/wiki/Sylvia_Plath",
+   "pourquoi": "Le vide est juste (Plath est bien la seule romancière du lot). Mais l'explication en place dit le Pulitzer posthume « une première » : Wikipédia (en et fr) en fait la quatrième personne primée à titre posthume. L'information corrigée retire ce mot.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sylvia_Plath",
+    "https://fr.wikipedia.org/wiki/Sylvia_Plath"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8dc31d61-00d5-4b65-8df0-f33c198e5af1",
@@ -1297,7 +1964,17 @@
   "id": "8f77f3ea-f50a-40dc-93aa-e1249dc07c00",
   "astuce": "Juillet 1054 : Rome et Constantinople rompent, et la supernova du Crabe s'allume.",
   "dessin": "non",
-  "aVerifier": "La supernova SN 1054, observée par les astronomes chinois à partir du 4 juillet 1054, dont le reste est la nébuleuse du Crabe ; l'excommunication date du 16 juillet."
+  "aVerifier": "La supernova SN 1054, observée par les astronomes chinois à partir du 4 juillet 1054, dont le reste est la nébuleuse du Crabe ; l'excommunication date du 16 juillet.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "SN 1054 est vue à partir du 4 juillet 1054 (calendrier julien), et la nébuleuse du Crabe en est le reste ; l'excommunication date du 16 juillet. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/SN_1054",
+    "https://fr.wikipedia.org/wiki/SN_1054"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9098f53b-3944-448f-8f86-e765b40c1d3f",
@@ -1309,13 +1986,34 @@
   "astuce": "La France est la plus vaste de l'UE ; l'Ukraine, hors Union, la dépasse de plus d'une Suisse.",
   "dessin": "utile",
   "idee": "Le contour de l'Ukraine, net ; par-dessus, la silhouette de la France en pâle, qui n'arrive pas à le remplir. Le carillon quand le dernier point du contour ukrainien dépasse.",
-  "aVerifier": "Les surfaces : Ukraine 603 500 km², France métropolitaine environ 551 700 km² (ou 543 900 selon le calcul), Suisse 41 300 km² — l'écart, 52 000 à 59 000 km², dépasse bien une Suisse."
+  "aVerifier": "Les surfaces : Ukraine 603 500 km², France métropolitaine environ 551 700 km² (ou 543 900 selon le calcul), Suisse 41 300 km² — l'écart, 52 000 à 59 000 km², dépasse bien une Suisse.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "L'Ukraine dépasse la France métropolitaine, deuxième d'Europe, de plus d'une Suisse.",
+   "pourquoi": "Les chiffres tiennent : 603 549 km² contre 552 000 (ou 543 908) pour la métropole, soit plus que les 41 285 km² de la Suisse. Mais « la France, la plus vaste de l'UE » compte l'outre-mer, et avec ses régions d'outre-mer (632 000 km² environ) la France dépasse l'Ukraine : on compare donc à la métropole.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Ukraine",
+    "https://fr.wikipedia.org/wiki/France_métropolitaine"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "91bd01b8-6d3f-4e1f-babf-ac620cec08a7",
   "astuce": "Sam Mendes tient l'histoire de son grand-père, messager sur le front en 1917.",
   "dessin": "non",
-  "aVerifier": "Qu'Alfred Mendes, grand-père de Sam Mendes, a porté des messages sur le front en 1917 (Passchendaele), et que le film part de ses récits."
+  "aVerifier": "Qu'Alfred Mendes, grand-père de Sam Mendes, a porté des messages sur le front en 1917 (Passchendaele), et que le film part de ses récits.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Alfred Mendes, messager sur le front de l'Ouest, a traversé le no man's land en octobre 1917 à Poelcappelle (Passchendaele), et ses récits ont inspiré le film : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/1917_(2019_film)",
+    "https://historynet.com/alfred-mendes-and-the-story-that-inspired-the-upcoming-film-1917/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "91d161b1-dab1-45cb-8311-390cc03bc646",
@@ -1324,13 +2022,36 @@
   "pourquoiInformation": "L'ancienne redisait la réponse — siège en Suisse, tunnel en France — en ajoutant un nom de pays de Gex, et n'apprenait ni d'où vient l'anneau ni ce qu'on y a trouvé.",
   "dessin": "utile",
   "idee": "La frontière franco-suisse en décor, une ligne pâle ; Genève posée d'un côté, le Jura de l'autre. Le cercle de 27 km se trace point par point, nettement décalé vers la France ; au carillon, la part française du tracé se colore.",
-  "aVerifier": "Les dates du LEP dans ce tunnel (1989-2000), la profondeur de 50 à 175 m, l'emplacement d'ATLAS (point 1, Meyrin, Suisse) et de CMS (point 5, Cessy, France) ; la frontière du canton de Genève, environ 100 km avec la France contre quelques km avec Vaud."
+  "aVerifier": "Les dates du LEP dans ce tunnel (1989-2000), la profondeur de 50 à 175 m, l'emplacement d'ATLAS (point 1, Meyrin, Suisse) et de CMS (point 5, Cessy, France) ; la frontière du canton de Genève, environ 100 km avec la France contre quelques km avec Vaud.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Vérifié : tunnel du LEP (1989-2000), 50 à 175 m sous terre, ATLAS près de Meyrin en Suisse, CMS près de Cessy en France, annonce du boson en 2012 ; Genève partage 103 km de frontière avec la France. Astuce et information sont justes.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Large_Hadron_Collider",
+    "https://home.cern/science/experiments/cms",
+    "https://home.cern/science/experiments/atlas",
+    "https://fr.wikipedia.org/wiki/Canton_de_Genève"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "91d4c58d-ee4b-4336-b94b-a9f9a72cc488",
   "astuce": "Record ferroviaire : le Gothard, 57 km, en Suisse. Record routier : Lærdal, en Norvège.",
   "dessin": "possible",
-  "aVerifier": "Que le tunnel de base du Saint-Gothard (57 km) est bien le plus long tunnel ferroviaire du monde."
+  "aVerifier": "Que le tunnel de base du Saint-Gothard (57 km) est bien le plus long tunnel ferroviaire du monde.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Record ferroviaire : le Gothard, 57 km, en Suisse ; record routier : Lærdal, en Norvège.",
+   "pourquoi": "Le tunnel de base du Saint-Gothard (57,1 km) est bien le plus long tunnel ferroviaire du monde depuis 2016. L'astuce du lot est juste mais faisait deux phrases : un point-virgule les joint.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel",
+    "https://fr.wikipedia.org/wiki/Tunnel_de_base_du_Saint-Gothard"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9292e01d-5777-4ffe-b438-3f030fcde76e",
@@ -1348,7 +2069,17 @@
   "id": "93d3c252-bd18-4543-a3f5-59738809c1bd",
   "astuce": "Hodgkin, autre as des rayons X, a eu son Nobel en 1964 ; Franklin, elle, jamais.",
   "dessin": "possible",
-  "pourPierre": "L'accroche passe par Dorothy Hodgkin, le piège le plus proche parmi les propositions ; elle aide à écarter plus qu'à retrouver. À vider si tu la juges trop faible."
+  "pourPierre": "L'accroche passe par Dorothy Hodgkin, le piège le plus proche parmi les propositions ; elle aide à écarter plus qu'à retrouver. À vider si tu la juges trop faible.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Dorothy Hodgkin a bien reçu le Nobel de chimie 1964 pour ses structures aux rayons X. L'astuce départage la paire qu'on confond, procédé admis : à garder.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dorothy_Hodgkin",
+    "https://fr.wikipedia.org/wiki/Dorothy_Crowfoot_Hodgkin"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "96c9b1c0-9132-4725-929f-dedc8afa39d0",
@@ -1383,7 +2114,17 @@
   "information": "Fondé par Daniel Katz, David Fenkel et John Hodges, le studio s'est fait un nom avec un cinéma d'auteur à petit budget, de l'horreur d'« Hérédité » et de « Midsommar » à « Lady Bird ». « Moonlight » lui vaut son premier Oscar du meilleur film ; « Everything Everywhere All at Once » en remporte sept en 2023, dont celui-là.",
   "pourquoiInformation": "Elle répétait la question (fondé en 2012, les deux mêmes films) et n'ajoutait que l'année des deux Oscars.",
   "dessin": "non",
-  "aVerifier": "L'origine du nom : Daniel Katz aurait eu l'idée du studio en roulant sur l'autoroute A24, entre Rome et les Abruzzes."
+  "aVerifier": "L'origine du nom : Daniel Katz aurait eu l'idée du studio en roulant sur l'autoroute A24, entre Rome et les Abruzzes.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia rapportent que Daniel Katz roulait sur l'autoroute italienne A24 quand il a décidé de fonder le studio ; fondateurs, films et Oscars de l'information sont justes.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/A24",
+    "https://fr.wikipedia.org/wiki/A24"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "98e30080-7c68-4245-bcf2-7d934a033b02",
@@ -1458,7 +2199,18 @@
   "astuce": "KALAHARI viendrait du tswana, langue du BOTSWANA : Kgalagadi, « la grande soif ».",
   "dessin": "utile",
   "idee": "Carte de l'Afrique australe : une mince bande ocre le long de la côte atlantique, étiquetée Namib ; à l'intérieur, une vaste tache plus claire semée de buissons, étiquetée Kalahari, qui couvre le Botswana et déborde sur ses voisins.",
-  "aVerifier": "L'étymologie : Kalahari tiré du tswana Kgala / Kgalagadi, « la grande soif » ou « lieu sans eau » ; donnée par Wikipédia, mais au conditionnel."
+  "aVerifier": "L'étymologie : Kalahari tiré du tswana Kgala / Kgalagadi, « la grande soif » ou « lieu sans eau » ; donnée par Wikipédia, mais au conditionnel.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "KALAHARI viendrait du tswana, langue du BOTSWANA, et voudrait dire « la grande soif ».",
+   "pourquoi": "Les sources se contredisent sur le mot : Wikipédia (en) donne Kgala, « la grande soif », et Kgalagadi, « lieu sans eau » ; Wikipédia (fr) donne Kgalagadi, « grande soif ». L'astuce garde le sens commun aux deux, sans le mot disputé.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kalahari_Desert",
+    "https://fr.wikipedia.org/wiki/Désert_du_Kalahari"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9f38411c-c3a1-4668-a868-44ade3df2277",

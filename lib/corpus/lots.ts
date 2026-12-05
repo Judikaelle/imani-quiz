@@ -93,6 +93,45 @@ export interface AstuceRendue {
    * se fasse avec des agents.
    */
   pourPierre?: string;
+  /**
+   * L'avis d'une vérification faite après coup sur une entrée signalée : ce
+   * qu'elle conseille, pourquoi, contre quelles sources. Debug › Astuces le
+   * montre avec un bouton pour le suivre — mais c'est toujours une personne
+   * qui tranche, comme Pierre l'a demandé.
+   */
+  avis?: AvisVerifie;
+}
+
+export interface AvisVerifie {
+  decision: "gardee" | "corrigee" | "ecartee";
+  /** Pour « corrigée » : l'astuce conseillée ; vide, pas d'astuce. */
+  astuce?: string;
+  /** Pour « corrigée » : l'information conseillée, si elle change. */
+  information?: string;
+  pourquoi: string;
+  /** Deux adresses différentes, sauf pour écarter. */
+  sources: string[];
+  par: string;
+  /** AAAA-MM-JJ. */
+  le: string;
+}
+
+/** Ce qui ne va pas dans un avis, une phrase chacun ; vide s'il est bon. */
+export function defautsDeLAvis(avis: AvisVerifie): string[] {
+  const d: string[] = [];
+  if (!["gardee", "corrigee", "ecartee"].includes(avis.decision)) d.push(`décision « ${avis.decision} » inconnue`);
+  if (!avis.pourquoi?.trim()) d.push("l'avis ne dit pas pourquoi");
+  // Debug › Astuces lit `sources.length` : un avis sans tableau y faisait tomber la page entière.
+  if (!Array.isArray(avis.sources)) d.push("sources absentes (une liste, vide pour une écartée)");
+  if (avis.decision !== "ecartee" && new Set((avis.sources ?? []).filter((s) => /^https?:\/\//.test(s))).size < 2)
+    d.push("il faut deux sources différentes pour garder ou corriger");
+  if (avis.decision === "corrigee" && avis.astuce === undefined) d.push("corrigée sans astuce conseillée (vide : pas d'astuce)");
+  const a = avis.astuce?.trim() ?? "";
+  if (a.length > LONGUEUR_MAX_ASTUCE) d.push(`astuce conseillée de ${a.length} caractères, ${LONGUEUR_MAX_ASTUCE} au plus`);
+  if ((avis.information?.trim().length ?? 0) > LONGUEUR_MAX_INFORMATION)
+    d.push(`information conseillée de ${avis.information!.trim().length} caractères, ${LONGUEUR_MAX_INFORMATION} au plus`);
+  if (!avis.par?.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(avis.le ?? "")) d.push("l'avis ne dit pas qui l'a donné, ni quand");
+  return d;
 }
 
 /** Les défauts d'un lot rendu, une phrase chacun ; vide s'il est bon. */
@@ -118,6 +157,7 @@ export function verifierLot(rendues: readonly AstuceRendue[], attendues: readonl
       defauts.push(`${nom} : information de ${info.length} caractères, ${LONGUEUR_MAX_INFORMATION} au plus.`);
     if (!["utile", "possible", "non"].includes(r.dessin)) defauts.push(`${nom} : dessin « ${r.dessin} » inconnu.`);
     if (r.dessin === "utile" && !r.idee?.trim()) defauts.push(`${nom} : dessin utile sans idée.`);
+    if (r.avis) for (const x of defautsDeLAvis(r.avis)) defauts.push(`${nom} : avis — ${x}.`);
     if (q && q.mnemonic && a === q.mnemonic.trim()) defauts.push(`${nom} : astuce inchangée alors qu'elle était trop longue.`);
   }
   for (const q of attendues) if (!vues.has(q.id)) defauts.push(`${q.id.slice(0, 8)} : manquante.`);

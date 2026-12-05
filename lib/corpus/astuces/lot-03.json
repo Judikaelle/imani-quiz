@@ -8,7 +8,17 @@
   "id": "445943d0-397f-47d9-85ac-1cd1fc48c21f",
   "astuce": "Hor, en égyptien, c'est « celui d'en haut », « le lointain » : le faucon du ciel, Horus.",
   "dessin": "possible",
-  "aVerifier": "La glose de Hor par « le lointain », « celui d'en haut » est courante chez les égyptologues, mais le sens premier du nom reste discuté."
+  "aVerifier": "La glose de Hor par « le lointain », « celui d'en haut » est courante chez les égyptologues, mais le sens premier du nom reste discuté.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia donne pour Hor « le lointain », « celui qui est au-dessus » (en anglais) et « le supérieur » (en français), sens tenus pour probables. L'astuce reste dans ce qu'elles disent.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Horus",
+    "https://fr.wikipedia.org/wiki/Horus"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "45ec2c22-9e75-4023-9814-66acbf0562e9",
@@ -17,7 +27,14 @@
   "pourquoiInformation": "L'ancienne se bornait à répéter la réponse (« Ankara est la capitale de la Turquie »), et n'apprenait donc rien.",
   "dessin": "utile",
   "idee": "La Turquie en pointillé : Istanbul s'allume d'abord, tout au bord du détroit, puis le point d'Ankara au centre de l'Anatolie, qui carillonne.",
-  "pourPierre": "L'ancienne information classait Ankara « (Europe) », alors que la ville est en Anatolie, donc en Asie. L'étiquette vient sans doute d'un champ « continent » du corpus, partagé par toutes les questions de capitales : faut-il la corriger pour la Turquie, ou la laisser comme convention de jeu ?"
+  "pourPierre": "L'ancienne information classait Ankara « (Europe) », alors que la ville est en Anatolie, donc en Asie. L'étiquette vient sans doute d'un champ « continent » du corpus, partagé par toutes les questions de capitales : faut-il la corriger pour la Turquie, ou la laisser comme convention de jeu ?",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "472643e9-e7c4-42fd-a4a6-782a5bba3dcb",
@@ -57,7 +74,14 @@
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Islande »), alors que la question montre déjà le drapeau.",
   "dessin": "utile",
   "idee": "Le drapeau norvégien en pointillé, puis ses couleurs qui s'échangent bande par bande pour devenir l'islandais, qui carillonne.",
-  "aVerifier": "La date de 1915 est celle du décret royal sur le drapeau civil ; l'Islande n'a son drapeau d'État qu'avec la souveraineté de 1918, puis la République de 1944."
+  "aVerifier": "La date de 1915 est celle du décret royal sur le drapeau civil ; l'Islande n'a son drapeau d'État qu'avec la souveraineté de 1918, puis la République de 1944.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "53d8febd-3053-45a2-ae6c-9fca609e3c2d",
@@ -100,7 +124,17 @@
   "id": "5d8b1ae5-8370-4f6b-b95b-32681550c2e6",
   "astuce": "Le langage ADA porte son prénom, et sa norme militaire le n° 1815 : son année de naissance.",
   "dessin": "non",
-  "aVerifier": "Norme MIL-STD-1815 (1980) du langage Ada, numérotée d'après l'année de naissance d'Ada Lovelace, 1815."
+  "aVerifier": "Norme MIL-STD-1815 (1980) du langage Ada, numérotée d'après l'année de naissance d'Ada Lovelace, 1815.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia confirme que la norme Ada est MIL-STD-1815, numérotée d'après l'année de naissance d'Ada Lovelace, 1815. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ada_(programming_language)",
+    "https://en.wikipedia.org/wiki/Ada_Lovelace"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5d9444de-cc83-4e4b-9e47-aa4f2b4786b3",
@@ -109,7 +143,14 @@
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Belgique »), alors que la question montre déjà le drapeau.",
   "dessin": "utile",
   "idee": "Trois bandes noire, jaune et rouge debout, puis les mêmes qui basculent à l'horizontale pour devenir l'allemand : c'est la version debout qui carillonne.",
-  "aVerifier": "Le drapeau de 1830 à bandes horizontales, et le passage à la verticale en janvier 1831 d'après le modèle français."
+  "aVerifier": "Le drapeau de 1830 à bandes horizontales, et le passage à la verticale en janvier 1831 d'après le modèle français.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "5f2c6659-5250-4a4b-a375-a74c8705d795",
@@ -118,7 +159,14 @@
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Grèce »), alors que la question montre déjà le drapeau.",
   "dessin": "utile",
   "idee": "Les neuf bandes se posent une à une au tic, comptées, puis la croix blanche du canton carillonne.",
-  "aVerifier": "Les neuf syllabes sont l'explication traditionnelle des neuf bandes, pas une symbolique officielle : l'astuce la donne comme un moyen de retenir, non comme un fait d'État."
+  "aVerifier": "Les neuf syllabes sont l'explication traditionnelle des neuf bandes, pas une symbolique officielle : l'astuce la donne comme un moyen de retenir, non comme un fait d'État.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "61741fed-64eb-47b0-995b-0ac100455dfe",
@@ -126,7 +174,14 @@
   "information": "La Constitution suisse ne nomme aucune capitale : Berne est officiellement la « ville fédérale », siège du gouvernement et du Parlement. Les Chambres l'ont choisie en 1848, de préférence à Zurich et à Lucerne, parce qu'elle était assez centrale et assez modeste pour ne pas écraser les autres cantons. Le partage vaut encore : le Tribunal fédéral siège à Lausanne, et non à Berne. L'ours de ses armes a longtemps fait rattacher son nom à l'allemand Bär, mais l'origine reste discutée.",
   "pourquoiInformation": "L'ancienne répétait la réponse (« Berne est la capitale de la Suisse »), et passait à côté du fait notable : la Suisse n'a pas de capitale de droit.",
   "dessin": "possible",
-  "aVerifier": "L'étymologie de Berne par Bär, que donne l'information, est populaire ; d'autres pistes existent (la Vérone des Germains, une racine celtique)."
+  "aVerifier": "L'étymologie de Berne par Bär, que donne l'information, est populaire ; d'autres pistes existent (la Vérone des Germains, une racine celtique).",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "61e3b77c-9f48-4aba-a3b2-31eeecef6f60",
@@ -148,7 +203,17 @@
   "astuce": "FIbonacci, « FIlius Bonacci », le fils : chaque terme y est l'enfant des deux précédents.",
   "dessin": "utile",
   "idee": "Des groupes de points posés côte à côte : 1, 1, 2, 3, 5, 8 — chaque groupe se forme en avalant les deux d'avant, et le dernier carillonne.",
-  "aVerifier": "Leonardo de Pise se dit lui-même « filius Bonacci » dans le Liber abaci ; c'est la contraction « Fibonacci » qui date du XIXe siècle. L'accroche tient donc, sans donner « Fibonacci » pour un nom d'époque."
+  "aVerifier": "Leonardo de Pise se dit lui-même « filius Bonacci » dans le Liber abaci ; c'est la contraction « Fibonacci » qui date du XIXe siècle. L'accroche tient donc, sans donner « Fibonacci » pour un nom d'époque.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia : « Fibonacci » abrège filius Bonacci, le fils de Bonacci, et le nom ne se répand qu'au XIXe siècle. L'astuce est juste, et plus courte que l'actuelle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fibonacci",
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "63b7ebcd-3e64-499b-843b-84006f2a5cff",
@@ -168,7 +233,14 @@
   "pourquoiInformation": "L'ancienne se bornait à répéter la réponse (« Ankara est la capitale de la Turquie »), et n'apprenait donc rien.",
   "dessin": "utile",
   "idee": "La Turquie en pointillé : Istanbul s'allume d'abord, tout au bord du détroit, puis le point d'Ankara au centre de l'Anatolie, qui carillonne.",
-  "aVerifier": "Ancyra veut bien dire « ancre » en grec, mais c'est une lecture grecque d'un nom plus ancien (hittite Ankuwash, peut-être) : l'astuce dit le sens du mot grec, pas l'origine du nom."
+  "aVerifier": "Ancyra veut bien dire « ancre » en grec, mais c'est une lecture grecque d'un nom plus ancien (hittite Ankuwash, peut-être) : l'astuce dit le sens du mot grec, pas l'origine du nom.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "67b4c5e3-1cd3-44d0-b1d5-2772dd8a1656",
@@ -199,7 +271,14 @@
   "information": "Bangkok a poussé sur le delta de la Chao Phraya, sillonné de canaux qu'on a peu à peu comblés pour faire des routes — on la surnommait la Venise de l'Orient. Bâtie sur une argile molle et pompant son eau du sous-sol, elle s'enfonce de un à deux centimètres par an.",
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Bangkok est la capitale de la Thaïlande (Asie). »).",
   "aVerifier": "L'enfoncement de un à deux centimètres par an : l'ordre de grandeur est souvent cité, les chiffres varient selon les quartiers.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "71b6c29c-9f7c-4b57-bf6f-cce9540830fb",
@@ -214,7 +293,14 @@
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Wellington est la capitale de la Nouvelle-Zélande (Océanie). »).",
   "aVerifier": "Le poids, dans ce choix de 1865, des menaces de séparation de l'île du Sud enrichie par l'or : souvent avancé, je ne l'ai pas mis dans le texte faute de certitude.",
   "dessin": "utile",
-  "idee": "Deux latitudes sur un globe vu de côté : Canberra posée haut, Wellington nettement plus bas, et sous elle plus aucune capitale."
+  "idee": "Deux latitudes sur un globe vu de côté : Canberra posée haut, Wellington nettement plus bas, et sous elle plus aucune capitale.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "774e06dc-1510-4ab8-95f1-01ae5ce98492",
@@ -223,7 +309,14 @@
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Slovaquie (Europe). »).",
   "aVerifier": "La lecture des trois monts comme Tatra, Matra et Fatra, et le rattachement de la double croix à Cyrille et Méthode : interprétations traditionnelles, pas des définitions officielles.",
   "dessin": "utile",
-  "idee": "Russie et Slovaquie l'une sous l'autre, mêmes bandes blanc-bleu-rouge ; l'écu vient se poser côté hampe sur la seule Slovaquie."
+  "idee": "Russie et Slovaquie l'une sous l'autre, mêmes bandes blanc-bleu-rouge ; l'écu vient se poser côté hampe sur la seule Slovaquie.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "77599243-1d04-4c1c-a1e4-7f6eef95b25a",
@@ -239,7 +332,14 @@
   "information": "Israël y a installé son parlement, sa présidence et sa Cour suprême, et proclame la ville capitale depuis 1950. La plupart des États gardent cependant leur ambassade à Tel-Aviv : le statut de la ville reste contesté, et sa partie orientale est occupée depuis 1967.",
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Jérusalem est la capitale d'Israël (Asie). »), là où c'est justement la question qui demande une nuance.",
   "pourPierre": "Sujet sensible : j'ai écrit l'information au plus factuel et sans trancher, mais c'est à relire mot à mot. Et j'ai préféré laisser l'astuce vide plutôt que de faire tenir ce statut en cent caractères.",
-  "dessin": "non"
+  "dessin": "non",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "7ecd6713-4e67-41ac-9c89-b5d79bb91b80",
@@ -287,7 +387,17 @@
   "id": "8c49301f-a39c-4c13-b926-2f0f07a5f556",
   "astuce": "Les grands-parents maternels d'Al PACINO venaient de CORLEONE, en Sicile.",
   "aVerifier": "L'origine des grands-parents maternels d'Al Pacino à Corleone : c'est tout le ressort de l'astuce, donc à confirmer.",
-  "dessin": "non"
+  "dessin": "non",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia confirment que les grands-parents maternels d'Al Pacino, Kate et James Gerardi, venaient de Corleone. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Al_Pacino",
+    "https://fr.wikipedia.org/wiki/Al_Pacino"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8d013d97-e3a4-4026-bcc7-fccfd7b9ed5f",
@@ -301,7 +411,14 @@
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« C'est le drapeau Royaume-Uni (Europe). »), alors que les trois mauvaises propositions portent justement ce drapeau dans leur coin.",
   "aVerifier": "L'origine du nom « Union Jack » par le pavillon de proue : très répandue, parfois discutée. J'ai retiré l'affirmation qu'on dirait « plutôt Union Flag » à terre, que rien d'officiel ne tranche.",
   "dessin": "utile",
-  "idee": "Les trois croix arrivent l'une après l'autre sur la même toile — droite rouge, oblique blanche, oblique rouge — et le dernier temps les montre fondues en un seul drapeau."
+  "idee": "Les trois croix arrivent l'une après l'autre sur la même toile — droite rouge, oblique blanche, oblique rouge — et le dernier temps les montre fondues en un seul drapeau.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "8f9a6836-b2f0-40af-a2f1-32b983a3f0de",
@@ -309,7 +426,14 @@
   "information": "Le pays a déplacé sa capitale d'Almaty en 1997, à près de mille kilomètres au nord, vers une ville de la steppe largement rebâtie depuis. Elle a changé de nom à chaque époque — Akmolinsk, Tselinograd, Akmola, Astana, Nour-Soultan, puis Astana de nouveau en 2022. Le Kazakhstan est à cheval sur deux continents, mais Astana se trouve du côté asiatique.",
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse, et la situait en Europe (« Astana est la capitale du Kazakhstan (Europe). »).",
   "pourPierre": "Le corpus range le Kazakhstan en Europe. Une petite partie du pays l'est, mais Astana est en Asie : j'ai corrigé dans l'information, sans toucher au champ continent de la question, qui n'est pas de ce lot. À trancher.",
-  "dessin": "possible"
+  "dessin": "possible",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "95e8866e-dd6e-41f4-83d9-cdb2478f59a3",
@@ -332,14 +456,31 @@
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse (« Canberra est la capitale de l'Australie (Océanie). »).",
   "aVerifier": "Le partage du mérite du plan entre Walter Burley Griffin et Marion Mahony Griffin : le concours a été remporté sous son nom à lui, les planches sont d'elle, et la formulation mérite une relecture.",
   "dessin": "utile",
-  "idee": "Un segment de côte avec Sydney à un bout et Melbourne à l'autre ; Canberra s'allume entre les deux, en retrait dans les terres."
+  "idee": "Un segment de côte avec Sydney à un bout et Melbourne à l'autre ; Canberra s'allume entre les deux, en retrait dans les terres.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9a16a7c6-e098-4a5d-bdec-ce59c6176892",
   "astuce": "CURLing vient de to CURL, « courber » : lancée en rotation, la pierre courbe sur la glace.",
   "dessin": "utile",
   "idee": "La pierre part droit et sa trace s'infléchit en arc jusqu'à la cible, deux balais la précédant sur la glace.",
-  "aVerifier": "L'étymologie par to curl, « courber » : la plus citée, mais une autre la tire de l'écossais curr, le grondement de la pierre sur la glace."
+  "aVerifier": "L'étymologie par to curl, « courber » : la plus citée, mais une autre la tire de l'écossais curr, le grondement de la pierre sur la glace.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia tirent curling du verbe écossais curl, le mouvement de la pierre ; aucune ne retient « curr ». L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Curling",
+    "https://fr.wikipedia.org/wiki/Curling"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9a22d4f7-1a48-426c-b388-0d3f3ca873dd",
@@ -347,7 +488,14 @@
   "information": "Ce drapeau était celui du mouvement sioniste bien avant l'État : on le hisse dès le premier congrès de Bâle, en 1897, et il n'est adopté officiellement qu'en 1948, quelques mois après l'indépendance. Le bleu et le blanc viennent d'un poème de Ludwig August Frankl, « Les couleurs de Juda », publié en 1864 ; l'étoile à six branches est le Magen David, le « bouclier de David ».",
   "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent — « C'est le drapeau Israël (Asie). » — et n'apprenait donc rien.",
   "dessin": "possible",
-  "aVerifier": "Drapeau bleu et blanc à l'étoile hissé au congrès de Bâle en 1897, poème de Frankl de 1864 comme source des couleurs, adoption le 28 octobre 1948 : trois faits très repris, à confirmer."
+  "aVerifier": "Drapeau bleu et blanc à l'étoile hissé au congrès de Bâle en 1897, poème de Frankl de 1864 comme source des couleurs, adoption le 28 octobre 1948 : trois faits très repris, à confirmer.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "9c6e8ca2-ccfa-4f02-aefc-4575de545f68",
@@ -362,7 +510,19 @@
   "information": "L'OCDE réunit trente-huit pays, pour l'essentiel des démocraties à économie de marché, et sert surtout à comparer leurs politiques publiques : éducation, fiscalité, emploi. Fondée en 1961 à Paris par vingt États, elle s'est élargie au Japon, au Mexique, à la Corée du Sud, puis à l'Europe centrale et à l'Amérique latine. La Turquie, qu'on n'y attend pas toujours, en est membre fondatrice.",
   "pourquoiInformation": "Elle ne faisait que redire la réponse, et son compte de membres (36) était périmé : le Costa Rica a porté l'organisation à trente-huit en 2021.",
   "dessin": "possible",
-  "aVerifier": "Nombre de membres : trente-huit depuis l'entrée du Costa Rica en 2021, mais plusieurs adhésions sont en cours (Bulgarie, Croatie, Roumanie, Pérou…) et ont pu changer ce chiffre depuis."
+  "aVerifier": "Nombre de membres : trente-huit depuis l'entrée du Costa Rica en 2021, mais plusieurs adhésions sont en cours (Bulgarie, Croatie, Roumanie, Pérou…) et ont pu changer ce chiffre depuis.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Crimée, 2014 : l'OCDE gèle l'adhésion de la Russie, en pourparlers depuis 2007.",
+   "information": "L'OCDE comptait trente-huit pays en 2025, pour l'essentiel des démocraties à économie de marché ; elle sert surtout à comparer leurs politiques publiques : éducation, fiscalité, emploi. Fondée en 1961 à Paris par vingt États, elle s'est élargie au Japon, au Mexique, à la Corée du Sud, puis à l'Europe centrale et à l'Amérique latine. La Turquie, qu'on n'y attend pas toujours, en est membre fondatrice.",
+   "pourquoi": "Astuce juste : pourparlers ouverts en 2007, suspendus en mars 2014 pour la Crimée. Wikipédia compte toujours 38 membres, le Costa Rica étant le dernier entré. L'information prend la date de 2025, comme l'explication actuelle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/OECD",
+    "https://fr.wikipedia.org/wiki/Organisation_de_coop%C3%A9ration_et_de_d%C3%A9veloppement_%C3%A9conomiques"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "a0bc206c-d7a7-4109-9afa-a4375351ece0",
@@ -376,7 +536,14 @@
   "information": "Erevan est l'une des plus anciennes villes habitées du monde : la forteresse d'Erebouni y a été fondée en 782 avant notre ère, une trentaine d'années avant Rome. Redessinée dans les années 1920 sur les plans d'Alexandre Tamanian et bâtie en tuf rose, elle rassemble à elle seule plus d'un tiers de la population arménienne.",
   "pourquoiInformation": "L'ancienne répétait la réponse et son continent : « Erevan est la capitale de l'Arménie (Asie). »",
   "dessin": "possible",
-  "aVerifier": "Fondation d'Erebouni en 782 av. n. è. et part de la population (environ 1,1 million d'habitantes et habitants sur 2,8 millions) à confirmer. L'Ararat est bien visible d'Erevan par temps clair et figure sur les armes de l'Arménie, mais se trouve en Turquie."
+  "aVerifier": "Fondation d'Erebouni en 782 av. n. è. et part de la population (environ 1,1 million d'habitantes et habitants sur 2,8 millions) à confirmer. L'Ararat est bien visible d'Erevan par temps clair et figure sur les armes de l'Arménie, mais se trouve en Turquie.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "a45fd2fb-423f-4986-9932-5b8e0deb29ea",
@@ -385,7 +552,14 @@
   "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Espagne (Europe). »",
   "dessin": "possible",
   "aVerifier": "Le motif de visibilité en mer attribué au choix de 1785 est le récit traditionnel ; la date du pavillon de Charles III est sûre, l'intention l'est moins.",
-  "pourPierre": "L'anecdote de Charles III est juste mais ne relie pas les couleurs à l'Espagne : à garder, ou à vider faute de vraie accroche."
+  "pourPierre": "L'anecdote de Charles III est juste mais ne relie pas les couleurs à l'Espagne : à garder, ou à vider faute de vraie accroche.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "a98e66e3-6e2f-4f02-b250-06d6d137beb5",
@@ -406,7 +580,14 @@
   "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Tchéquie (Europe). »",
   "dessin": "utile",
   "idee": "Les deux drapeaux l'un sous l'autre : blanc sur rouge pour la Pologne, puis le triangle bleu qui s'enfonce depuis le mât et fait la Tchéquie — carillon sur le triangle.",
-  "aVerifier": "Ajout du bleu en 1920 et description du drapeau slovaque actuel : sûrs. En revanche l'accord de partage de 1992 aurait interdit aux deux États de reprendre les symboles de la fédération, que la Tchéquie a pourtant gardés — fait non vérifié, donc laissé hors de l'information."
+  "aVerifier": "Ajout du bleu en 1920 et description du drapeau slovaque actuel : sûrs. En revanche l'accord de partage de 1992 aurait interdit aux deux États de reprendre les symboles de la fédération, que la Tchéquie a pourtant gardés — fait non vérifié, donc laissé hors de l'information.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ad5c9180-034d-463c-9665-6ffb759adcf0",
@@ -439,7 +620,14 @@
   "pourquoiInformation": "L'ancienne répétait la réponse : « Caracas est la capitale du Venezuela (Amérique du Sud). »",
   "dessin": "possible",
   "aVerifier": "« Petite Venise » vue par l'expédition d'Alonso de Ojeda en 1499 sur le lac de Maracaibo : c'est l'explication la plus répandue du nom Venezuela, mais elle est discutée (une autre la rattache à un toponyme indigène).",
-  "pourPierre": "L'accroche explique le nom du pays sans relier Caracas au Venezuela ; Bolívar, l'autre crochet, pousserait vers la Colombie ou l'Équateur."
+  "pourPierre": "L'accroche explique le nom du pays sans relier Caracas au Venezuela ; Bolívar, l'autre crochet, pousserait vers la Colombie ou l'Équateur.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "b4d86659-b752-4f30-8cc4-058cda8e5a43",
@@ -473,7 +661,14 @@
   "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Turquie (Europe). »",
   "dessin": "utile",
   "idee": "Les deux drapeaux l'un sous l'autre : le croissant turc décalé vers le mât, l'étoile dans son ouverture ; puis le disque blanc tunisien qui vient les enfermer au centre — carillon sur le croissant turc.",
-  "aVerifier": "Loi turque sur le drapeau de 1936, ajout de l'étoile au drapeau ottoman à la fin du XVIIIe siècle (vers 1793) et nom « ay-yıldız » : à confirmer."
+  "aVerifier": "Loi turque sur le drapeau de 1936, ajout de l'étoile au drapeau ottoman à la fin du XVIIIe siècle (vers 1793) et nom « ay-yıldız » : à confirmer.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "b9fd73a5-ee12-4d91-a196-9e01e9d51613",
@@ -486,7 +681,14 @@
   "information": "Le vert et le rouge ont remplacé en 1911 le bleu et blanc de la monarchie, renversée l'année précédente par la révolution républicaine. La sphère armillaire était l'emblème personnel du roi Manuel Ier, celui de Vasco de Gama et des grandes expéditions. L'écu posé dessus porte sept châteaux, souvenir des places reprises aux Maures, et cinq petits écus bleus : les quinas, portant chacun cinq points.",
   "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Portugal (Europe). »",
   "dessin": "possible",
-  "aVerifier": "Sphère armillaire comme emblème de Manuel Ier : sûr. Les sept châteaux comme souvenir des places reprises aux Maures et les cinq points de chaque quina relèvent de l'interprétation traditionnelle du blason : à confirmer."
+  "aVerifier": "Sphère armillaire comme emblème de Manuel Ier : sûr. Les sept châteaux comme souvenir des places reprises aux Maures et les cinq points de chaque quina relèvent de l'interprétation traditionnelle du blason : à confirmer.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "bd9c36fb-7227-4155-8b0c-7e31b521b86e",
@@ -501,13 +703,30 @@
   "pourquoiInformation": "L'ancienne ne disait que la réponse et son continent : « C'est le drapeau Géorgie (Europe). »",
   "dessin": "possible",
   "aVerifier": "Adoption en 2004 après la révolution des Roses : sûr. Le drapeau grenat-noir-blanc de 1918-1921, repris en 1990, et l'attestation du motif à cinq croix sur des cartes de la fin du Moyen Âge (carte franciscaine du XIVe siècle) sont plus fragiles : à confirmer.",
-  "pourPierre": "L'astuce s'appuie sur le rapprochement entre « Géorgie » et saint Georges. Il est bien le patron du pays et la grande croix porte son nom, mais le nom du pays ne vient probablement pas de lui (on le rattache plutôt au persan gurg ou au grec geōrgia). Comme accroche c'est ce qui marche le mieux ; à toi de dire si ce raccourci passe."
+  "pourPierre": "L'astuce s'appuie sur le rapprochement entre « Géorgie » et saint Georges. Il est bien le patron du pays et la grande croix porte son nom, mais le nom du pays ne vient probablement pas de lui (on le rattache plutôt au persan gurg ou au grec geōrgia). Comme accroche c'est ce qui marche le mieux ; à toi de dire si ce raccourci passe.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c2cd9952-30da-4bde-b15c-38aa6c7d55d2",
   "astuce": "Six titres, un de plus que les doigts d'une main : le HANDball, la balle à la main.",
   "dessin": "possible",
-  "pourPierre": "Le pont « six titres, un de plus qu'une main » est arbitraire : seul HAND = main accroche vraiment, et il ne relie pas les titres au sport."
+  "pourPierre": "Le pont « six titres, un de plus qu'une main » est arbitraire : seul HAND = main accroche vraiment, et il ne relie pas les titres au sport.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Six titres mondiaux (1995 à 2017) et HAND, la main en allemand, sont justes. Le pont « un de plus que les doigts d'une main » est arbitraire, mais il est court et mène bien au HANDball : elle peut partir, l'actuelle faisant 102 caractères.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Équipe_de_France_masculine_de_handball",
+    "https://fr.wikipedia.org/wiki/Handball"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c4f0998c-43ea-4838-a756-26f7d2689291",
@@ -516,7 +735,14 @@
   "pourquoiInformation": "L'ancienne répétait la réponse : « Islamabad est la capitale du Pakistan (Asie). »",
   "dessin": "possible",
   "aVerifier": "Chantier ouvert en 1961, transfert effectif de la capitale en 1967, et attribution du plan à Constantinos Doxiadis : à confirmer. Le suffixe « -abad » est bien le persan pour « ville, lieu habité ».",
-  "pourPierre": "L'Afghanistan, autre proposition, s'est appelé République islamique jusqu'en 2021 : le mot ISLAMIQUE peut y tirer."
+  "pourPierre": "L'Afghanistan, autre proposition, s'est appelé République islamique jusqu'en 2021 : le mot ISLAMIQUE peut y tirer.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c6b0dfd2-b3a2-4444-a7a4-d80781386c28",
@@ -529,7 +755,14 @@
   "information": "Adopté en 1817, pendant la guerre d'indépendance, ce drapeau est surnommé « la Estrella Solitaria », l'étoile solitaire. La lecture traditionnelle donne le ciel au bleu, la neige des Andes au blanc, et le sang versé pour l'indépendance au rouge.",
   "pourquoiInformation": "L'ancienne ne faisait que répéter la réponse, dans une phrase mal formée (« C'est le drapeau Chili »).",
   "dessin": "possible",
-  "aVerifier": "La date d'adoption (18 octobre 1817) et le sens attribué aux trois couleurs, qui est une lecture traditionnelle et non un texte officiel."
+  "aVerifier": "La date d'adoption (18 octobre 1817) et le sens attribué aux trois couleurs, qui est une lecture traditionnelle et non un texte officiel.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c9347c21-7845-46dc-91bf-3e2066cb51ab",
@@ -556,7 +789,14 @@
   "pourquoiInformation": "L'ancienne (« Londres est la capitale du Royaume-Uni (Europe). ») recopiait la réponse et laissait le piège d'Édimbourg sans explication.",
   "dessin": "utile",
   "idee": "Les quatre nations du Royaume-Uni en points, chacune avec sa capitale qui s'allume, et Londres en dernier, en rose, pour le royaume entier.",
-  "pourPierre": "Astuce laissée vide faute de crochet : si tu préfères une phrase sur la paire Édimbourg/Londres, elle existe (« Édimbourg est la capitale de l'Écosse ; Londres, celle du royaume entier »), mais elle reformule la réponse plus qu'elle ne la fait retrouver."
+  "pourPierre": "Astuce laissée vide faute de crochet : si tu préfères une phrase sur la paire Édimbourg/Londres, elle existe (« Édimbourg est la capitale de l'Écosse ; Londres, celle du royaume entier »), mais elle reformule la réponse plus qu'elle ne la fait retrouver.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "d712b74d-ed38-4e20-98f6-e9d56f8a7a24",
@@ -577,7 +817,14 @@
   "pourquoiInformation": "L'ancienne (« Mexico est la capitale du Mexique (Amérique du Nord). ») ne faisait que répéter la réponse.",
   "dessin": "utile",
   "idee": "Le contour du lac Texcoco en points pâles, l'île de Tenochtitlan au milieu, puis la ville actuelle qui déborde du lac asséché.",
-  "aVerifier": "Le chiffre de l'agglomération (environ vingt-deux millions) varie selon le périmètre retenu."
+  "aVerifier": "Le chiffre de l'agglomération (environ vingt-deux millions) varie selon le périmètre retenu.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "dbb50c0d-fde8-4384-ae4c-344e580750e9",
@@ -585,7 +832,14 @@
   "information": "La roupie indienne se divise en cent paise, et son symbole ₹ — un र du devanagari barré d'un double trait — a été adopté en 2010. Le même nom court dans tout le sous-continent : roupie au Pakistan, au Népal, au Sri Lanka, et jusqu'à la roupiah indonésienne. Au dos des billets, le montant est écrit en quinze langues, en plus de l'hindi et de l'anglais.",
   "pourquoiInformation": "L'ancienne (« La monnaie de l'Inde est roupie indienne. ») répétait la réponse, dans une phrase sans article.",
   "dessin": "possible",
-  "pourPierre": "J'ai quitté l'accroche existante (la roupie, monnaie de tout le sous-continent) : elle disait bien le piège mais rendait la réponse moins repérable, puisqu'elle vaut pour quatre pays. L'étymologie sanskrite, elle, ramène à l'Inde."
+  "pourPierre": "J'ai quitté l'accroche existante (la roupie, monnaie de tout le sous-continent) : elle disait bien le piège mais rendait la réponse moins repérable, puisqu'elle vaut pour quatre pays. L'étymologie sanskrite, elle, ramène à l'Inde.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "dc09625b-cdad-432c-b971-6b897dff79d9",
@@ -635,7 +889,14 @@
   "information": "Riyad — « les jardins », en arabe — était une ville-oasis ceinte de murs quand Abdelaziz ibn Saoud la reprend en 1902 ; elle devient la capitale du royaume proclamé en 1932, et compte aujourd'hui plusieurs millions d'habitantes et d'habitants. Le berceau de la dynastie des Saoud, Diriyah, est à quelques kilomètres de là. La Mecque, ville sainte de l'islam, n'en est pas la capitale.",
   "pourquoiInformation": "L'ancienne (« Riyad est la capitale de l'Arabie saoudite (Asie). ») répétait la réponse ; elle porte maintenant l'histoire de la ville, le berceau des Saoud et la mise au point sur La Mecque.",
   "dessin": "possible",
-  "pourPierre": "L'astuce raisonne par élimination (les capitales du Koweït, du Qatar et des Émirats sont toutes sur le Golfe) plus qu'elle n'accroche le nom : à garder ou à vider selon ton goût."
+  "pourPierre": "L'astuce raisonne par élimination (les capitales du Koweït, du Qatar et des Émirats sont toutes sur le Golfe) plus qu'elle n'accroche le nom : à garder ou à vider selon ton goût.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "e3c924b8-6a49-441b-9b62-e3a76f251aa4",
@@ -644,7 +905,14 @@
   "information": "Ville et pays tiennent leur nom des Mexicas, le peuple aztèque qui fonda Tenochtitlan sur une île du lac Texcoco : c'est la ville qui l'a donné au pays. En espagnol, elle s'appelle Ciudad de México, et le pays, officiellement, les États-Unis mexicains. Avec son agglomération, elle approche les vingt-deux millions d'habitantes et d'habitants.",
   "pourquoiInformation": "L'ancienne (« Mexico est la capitale du Mexique (Amérique du Nord). ») répétait la réponse, sans dire d'où vient la quasi-homonymie ville/pays.",
   "dessin": "possible",
-  "aVerifier": "Le chiffre de l'agglomération (environ vingt-deux millions) varie selon le périmètre retenu."
+  "aVerifier": "Le chiffre de l'agglomération (environ vingt-deux millions) varie selon le périmètre retenu.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "e8a78de4-53c8-42bf-92df-d90c4808d671",
@@ -682,7 +950,14 @@
   "information": "Tokyo s'appelait Edo jusqu'en 1868, quand le pouvoir impérial quitte Kyoto ; la cour s'y installe l'année suivante. Aucun texte n'a jamais transféré formellement le titre de capitale, ce qui laisse vivre à Kyoto une vieille querelle. Avec plus de trente millions d'habitantes et d'habitants, l'agglomération de Tokyo est l'une des plus peuplées du monde.",
   "pourquoiInformation": "L'ancienne (« Tokyo est la capitale du Japon (Asie). ») répétait la réponse ; la nouvelle laisse l'étymologie est/ouest à l'astuce, et ne dit plus « la plus peuplée du monde », que l'ONU ne retient plus depuis 2025.",
   "dessin": "possible",
-  "aVerifier": "L'absence de texte transférant officiellement la capitale de Kyoto à Tokyo : c'est le point sur lequel repose la querelle, et il demande une source sûre."
+  "aVerifier": "L'absence de texte transférant officiellement la capitale de Kyoto à Tokyo : c'est le point sur lequel repose la querelle, et il demande une source sûre.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "f4d71f22-3ab0-4d87-b361-2e00df52e56e",
@@ -691,7 +966,14 @@
   "pourquoiInformation": "« C'est le drapeau Autriche (Europe). » ne disait rien de plus que la réponse, et la phrase était cassée.",
   "dessin": "utile",
   "idee": "La tunique du duc étendue à plat : trempée de rouge en haut et en bas, restée blanche sur la bande de la ceinture — le drapeau apparaît au carillon.",
-  "aVerifier": "La légende du siège d'Acre (1191) et la date d'apparition chez les Babenberg : je la donne pour une légende, mais le XIIIe siècle demande confirmation."
+  "aVerifier": "La légende du siège d'Acre (1191) et la date d'apparition chez les Babenberg : je la donne pour une légende, mais le XIIIe siècle demande confirmation.",
+  "avis": {
+   "decision": "ecartee",
+   "pourquoi": "La question a été réécrite le 5 décembre 2026 avec les capitales et drapeaux : explication sourcée et astuce vérifiées, déjà en base. Ce signalement visait l’ancienne version.",
+   "sources": [],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "f5db0594-750c-4b7d-b05b-17d1477cf3c2",
@@ -703,7 +985,17 @@
   "id": "f8adff3d-a0b3-48f7-80da-1f09943c1716",
   "astuce": "CRONOS sonne comme CHRONOS, le Temps, qui dévore tout ce qu'il fait naître.",
   "dessin": "possible",
-  "aVerifier": "Les deux noms ne sont pas apparentés : le rapprochement Cronos-Chronos est une confusion ancienne (déjà chez les Grecs), l'astuce le donne comme un écho, pas comme une étymologie."
+  "aVerifier": "Les deux noms ne sont pas apparentés : le rapprochement Cronos-Chronos est une confusion ancienne (déjà chez les Grecs), l'astuce le donne comme un écho, pas comme une étymologie.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia confirment que Cronos et Chronos sont distincts, mais rapprochés dès l'Antiquité : l'astuce parle d'écho, pas d'étymologie. Elle peut partir, l'actuelle faisant 103 caractères.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Cronos",
+    "https://en.wikipedia.org/wiki/Cronus"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "fa518fec-3106-4732-98e1-b14aab215785",
@@ -755,13 +1047,35 @@
   "information": "Elle fonde des écoles de danse à Berlin, Paris et Moscou, et ses élèves de la première reçoivent le surnom d'« isadorables ». Sa vie est traversée de deuils : en 1913, ses deux jeunes enfants se noient dans la Seine, la voiture où ils attendaient ayant roulé dans le fleuve. Elle meurt à Nice en 1927, étranglée par sa longue écharpe prise dans la roue d'une automobile découverte.",
   "pourquoiInformation": "L'ancienne reprenait mot pour mot ce que la question dit déjà — pieds nus, tunique grecque, refus du ballet, bases de la danse moderne — et n'ajoutait que deux dates.",
   "dessin": "non",
-  "aVerifier": "Le surnom d'« isadorables » : courant dans les sources, mais je ne sais pas qui l'a forgé ni s'il désigne bien les élèves de Berlin."
+  "aVerifier": "Le surnom d'« isadorables » : courant dans les sources, mais je ne sais pas qui l'a forgé ni s'il désigne bien les élèves de Berlin.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "ISADORA sonne grec, comme ses tuniques : le prénom vient d'Isidora, « don d'Isis ».",
+   "information": "Isadora Duncan fonde des écoles de danse à Berlin, Paris et Moscou, et les élèves de la première reçoivent le surnom d'« isadorables ». Sa vie est traversée de deuils : en 1913, ses deux jeunes enfants se noient dans la Seine, la voiture où les deux petits attendaient ayant roulé dans le fleuve. Isadora Duncan meurt à Nice en 1927, étranglée par sa longue écharpe prise dans la roue d'une automobile découverte. Source : https://fr.wikipedia.org/wiki/Isadora_Duncan",
+   "pourquoi": "Isidora veut bien dire « don d'Isis », et les « Isadorables » sont les élèves de l'école de Grunewald (Berlin, 1904) : l'astuce et les faits tiennent. L'information change pour deux raisons : elle disait « Elle » de la danseuse, ce que le jeu s'interdit, et elle perdait la ligne de source de l'explication actuelle.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Isadora_Duncan",
+    "https://en.wikipedia.org/wiki/Isidora"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "020074a1-5dea-4b80-84b9-0511d7ce943b",
   "astuce": "Ton visage, tu le préfères au miroir, tes proches en photo : l'EXPOSITION seule fait aimer.",
   "dessin": "possible",
-  "aVerifier": "L'expérience des visages inversés (Mita, Dermer et Knight, 1977) : c'est de là que vient l'exemple du miroir, et il est cité comme une illustration de l'effet de simple exposition — à confirmer."
+  "aVerifier": "L'expérience des visages inversés (Mita, Dermer et Knight, 1977) : c'est de là que vient l'exemple du miroir, et il est cité comme une illustration de l'effet de simple exposition — à confirmer.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "L'étude de Mita, Dermer et Knight (1977) montre que chacun préfère son visage en miroir, et ses proches la photo non inversée : c'est l'exemple même de l'effet de simple exposition. L'astuce est juste.",
+   "sources": [
+    "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full",
+    "https://www.mindomax.com/the-mere-exposure-effect"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "029cb000-f3f3-4bfd-872f-2f39edc1787e",
@@ -769,13 +1083,33 @@
   "dessin": "possible",
   "idee": "Un cheval dessiné nettement en encre, puis ses pattes qui s'allument une par une au tic — la huitième au carillon.",
   "aVerifier": "Skinfaxi tire le char du Jour (Dagr) et Hrímfaxi celui de la Nuit (Nótt) selon le Vafþrúðnismál ; Gulltoppr est le cheval de Heimdall selon la Gylfaginning.",
-  "pourPierre": "Astuce par élimination : le seul crochet du nom lui-même, « le glissant », est déjà dans l'information."
+  "pourPierre": "Astuce par élimination : le seul crochet du nom lui-même, « le glissant », est déjà dans l'information.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Skinfaxi tire le Jour, Hrímfaxi la Nuit, Gulltoppr est le cheval de Heimdall : c'est exact, et ce sont justement les trois autres propositions. L'astuce démêle le groupe qu'on confond, ce qui vaut mieux que de répéter « le glissant ».",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Skinfaxi_and_Hrímfaxi",
+    "https://fr.wikipedia.org/wiki/Gulltoppr"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "02c2ab1a-22d6-41bd-9483-66fff059f32d",
   "astuce": "Boas a vu le potlatch, Malinowski la kula ; Mauss, sans terrain, en a tiré l'Essai sur le don.",
   "dessin": "possible",
-  "aVerifier": "Mauss n'a mené aucune enquête de terrain : c'est le portrait courant, à confirmer. Le potlatch vient bien des travaux de Boas, la kula de ceux de Malinowski."
+  "aVerifier": "Mauss n'a mené aucune enquête de terrain : c'est le portrait courant, à confirmer. Le potlatch vient bien des travaux de Boas, la kula de ceux de Malinowski.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia note que Mauss a « très peu pratiqué » le terrain ; le potlatch passe par Boas, la kula par Malinowski (1922). Les trois autres noms sont les autres propositions : l'astuce est juste et utile.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Marcel_Mauss",
+    "https://en.wikipedia.org/wiki/Kula_ring"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "02c7fb77-fe73-4a45-8ea2-b18f4434a290",
@@ -787,28 +1121,68 @@
   "astuce": "Chongqing, taillée en 1997 dans le Sichuan avec ses campagnes : une « ville » grande comme un pays.",
   "dessin": "utile",
   "idee": "Le contour de la municipalité semé de points pâles, aussi large que celui de l'Autriche posé à côté ; au carillon, le cœur urbain s'allume en rose, un petit disque perdu au milieu.",
-  "aVerifier": "Chongqing devient municipalité autonome en 1997, détachée du Sichuan avec les préfectures rurales de Wanxian, Fuling et Qianjiang : à confirmer pour ces trois noms, la date est sûre."
+  "aVerifier": "Chongqing devient municipalité autonome en 1997, détachée du Sichuan avec les préfectures rurales de Wanxian, Fuling et Qianjiang : à confirmer pour ces trois noms, la date est sûre.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Chongqing devient municipalité en 1997, détachée du Sichuan avec Fuling, Wanzhou (ex-Wanxian) et Qianjiang : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chongqing",
+    "https://fr.wikipedia.org/wiki/Chongqing"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "02f206c2-7028-46b0-b3e6-3231d2e25c77",
   "astuce": "Sykes voulait un trait « du e d'Acre au dernier k de Kirkouk » : d'où les frontières au cordeau.",
   "dessin": "utile",
   "idee": "La côte est de la Méditerranée en points pâles ; un trait parfaitement droit part d'Acre et file jusqu'à Kirkouk, laissant une zone au nord et une au sud.",
-  "aVerifier": "La phrase « du e d'Acre au dernier k de Kirkouk » est prêtée à Sykes en 1915 et très citée, mais je n'ai pas vérifié la source de première main."
+  "aVerifier": "La phrase « du e d'Acre au dernier k de Kirkouk » est prêtée à Sykes en 1915 et très citée, mais je n'ai pas vérifié la source de première main.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La phrase de Mark Sykes devant le gouvernement britannique, en décembre 1915, « une ligne du e d'Acre au dernier k de Kirkouk », est rapportée par Wikipédia et le New Statesman : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sykes–Picot_Agreement",
+    "https://www.newstatesman.com/world/2016/05/paul-mason-sykes-picot-how-arbitrary-set-borders-created-modern-middle"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "03993bf4-33e7-4a69-9252-c2bb5494ac46",
   "astuce": "En anglais, le XIII est la « league » et le XV l'« union » : la ligue est celle du Nord qui paie.",
   "dessin": "possible",
   "idee": "Quinze points alignés en formation d'équipe ; deux s'éteignent au carillon, il en reste treize.",
-  "aVerifier": "La fédération dissidente de 1895 s'appelait d'abord Northern Rugby Football Union, et ne prend le nom de « league » qu'en 1922 : l'astuce vaut pour le nom d'aujourd'hui."
+  "aVerifier": "La fédération dissidente de 1895 s'appelait d'abord Northern Rugby Football Union, et ne prend le nom de « league » qu'en 1922 : l'astuce vaut pour le nom d'aujourd'hui.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La Northern Rugby Football Union de 1895 devient la Rugby Football League en 1922 ; l'astuce parle des noms d'aujourd'hui, elle est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rugby_league",
+    "https://fr.wikipedia.org/wiki/Rugby_à_XIII"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "03e66206-e23f-4845-b49c-94ad67f0260a",
   "astuce": "La moitié des 24 fuseaux du globe : voilà ce que couvrent les outre-mer français.",
   "dessin": "utile",
   "idee": "Un planisphère pâle découpé en vingt-quatre bandes verticales ; douze s'allument en rose au tic, une par une, là où la France a une terre.",
-  "aVerifier": "« Les vingt-quatre fuseaux du globe » est le découpage d'école : il existe en pratique une quarantaine de décalages, demi-heures comprises."
+  "aVerifier": "« Les vingt-quatre fuseaux du globe » est le découpage d'école : il existe en pratique une quarantaine de décalages, demi-heures comprises.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La France compte 12 fuseaux horaires, et le découpage de 1876 divise le globe en 24 : la moitié, l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Time_in_France",
+    "https://fr.wikipedia.org/wiki/Fuseau_horaire"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "044d1cdc-adf5-47b8-9984-1932ae11e13a",
@@ -820,7 +1194,17 @@
   "id": "046acda3-83d4-4b15-b965-8faa5ae0c481",
   "astuce": "Un Taïwanais pour adapter Jane Austen : Raison et sentiments, 1995, c'est déjà Ang Lee.",
   "dessin": "non",
-  "pourPierre": "L'anecdote frappe, mais elle ne mène au nom qu'en le donnant : à vider si tu la juges sans crochet."
+  "pourPierre": "L'anecdote frappe, mais elle ne mène au nom qu'en le donnant : à vider si tu la juges sans crochet.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Ang Lee, Taïwanais, a bien réalisé « Raison et Sentiments » en 1995. L'anecdote le distingue de John Woo, Wong Kar-wai et Zhang Yimou, aucun n'ayant adapté Austen : elle peut partir.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ang_Lee",
+    "https://fr.wikipedia.org/wiki/Raison_et_Sentiments_(film,_1995)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "05f3b7c1-fb1a-4420-a6a6-6ba0b9b23334",
@@ -838,14 +1222,34 @@
   "id": "068f51df-c18e-43ba-b84e-de94bc79df3d",
   "astuce": "LAKSHMI, c'est la chance même : en sanskrit, lakṣmī veut dire « bonne fortune ».",
   "dessin": "possible",
-  "aVerifier": "lakṣmī signifie d'abord « marque, signe » dans les textes védiques et prend le sens de « bonne fortune » ensuite : je donne le sens tardif, le courant."
+  "aVerifier": "lakṣmī signifie d'abord « marque, signe » dans les textes védiques et prend le sens de « bonne fortune » ensuite : je donne le sens tardif, le courant.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia donne pour Lakṣmī « beauté, splendeur, prospérité, fortune », et le Rig-Veda l'emploie déjà pour « signe de bonne fortune » : l'astuce est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Lakshmi",
+    "https://en.wikipedia.org/wiki/Lakshmi"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0790f8e6-8b1a-4a95-817d-ff1c149fe3da",
   "astuce": "L'Elbrouz a deux têtes, et même la plus basse dépasse le Mont Blanc de 800 m.",
   "dessin": "utile",
   "idee": "Deux silhouettes de sommets côte à côte en points : le Mont Blanc en pâle, l'Elbrouz en rose avec ses deux cônes, et l'écart de 800 mètres qui s'allume en dernier.",
-  "aVerifier": "Le sommet est de l'Elbrouz culmine vers 5 621 m, soit plus de 800 m au-dessus du Mont Blanc (4 806 m)."
+  "aVerifier": "Le sommet est de l'Elbrouz culmine vers 5 621 m, soit plus de 800 m au-dessus du Mont Blanc (4 806 m).",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Sommet est de l'Elbrouz : 5 621 m ; mont Blanc : 4 806 m. L'écart est de 815 m : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Elbrus",
+    "https://fr.wikipedia.org/wiki/Mont_Blanc"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "07c2ab2c-d16b-46ec-974e-ea3489e29fa1",
@@ -871,7 +1275,18 @@
   "id": "096e4df3-b467-4993-97be-b1358d9bc55b",
   "astuce": "SARRAUTE se dit « sa route » : celle qu'elle ouvre au Nouveau Roman dès 1939.",
   "dessin": "non",
-  "pourPierre": "Accroche purement phonétique (« sa route »), sans fait derrière : à garder ou à vider selon ton goût."
+  "pourPierre": "Accroche purement phonétique (« sa route »), sans fait derrière : à garder ou à vider selon ton goût.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Née Natalia Tcherniak en Russie, l'autrice a pris le nom de son mari, Raymond Sarraute.",
+   "pourquoi": "L'accroche du lot est fausse : Sarraute se prononce [saʁot], comme « haute », et non « sa route ». À la place, un fait vérifié qui s'accroche au nom : née Natalia Tcherniak à Ivanovo, elle a pris le nom de son mari.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Nathalie_Sarraute",
+    "https://en.wikipedia.org/wiki/Nathalie_Sarraute"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0a482718-02dd-49e2-8a5e-aeede43d3e8e",
@@ -882,7 +1297,17 @@
   "id": "0aa13eb7-70b3-4168-9021-e4008acf2243",
   "astuce": "Van Dyck fut l'élève ; le maître du grand atelier d'Anvers, c'est Rubens.",
   "dessin": "non",
-  "aVerifier": "Antoine van Dyck a bien travaillé dans l'atelier de Rubens avant de faire carrière seul."
+  "aVerifier": "Antoine van Dyck a bien travaillé dans l'atelier de Rubens avant de faire carrière seul.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Van Dyck a bien travaillé dans l'atelier de Rubens, dont il fut « disciple plus qu'élève » : l'astuce est juste et démêle deux propositions.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Anthony_van_Dyck",
+    "https://fr.wikipedia.org/wiki/Antoine_van_Dyck"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0ac06415-c454-443e-a65d-c8444883ec3e",
@@ -916,7 +1341,17 @@
   "id": "0d14d6c2-4676-41bf-8f67-3753989cb02c",
   "astuce": "Kate Sheppard, qui mena la pétition de 1893, est sur le billet néo-zélandais de 10 dollars.",
   "dessin": "possible",
-  "aVerifier": "Kate Sheppard, qui a porté la pétition de 1893, figure bien sur le billet néo-zélandais de 10 dollars."
+  "aVerifier": "Kate Sheppard, qui a porté la pétition de 1893, figure bien sur le billet néo-zélandais de 10 dollars.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Kate Sheppard figure sur le billet néo-zélandais de 10 dollars depuis 1991 : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kate_Sheppard",
+    "https://fr.wikipedia.org/wiki/Kate_Sheppard"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0d38c5d0-2da4-4e85-a3e8-7363f46e4551",
@@ -945,13 +1380,33 @@
   "astuce": "",
   "sansAstuce": "Un nom propre et un millésime, sans crochet : rien dans « Palme d'honneur 2025 » ne ramène à De Niro plutôt qu'à un autre acteur de sa génération, et toute phrase ne ferait que redire la réponse.",
   "dessin": "non",
-  "pourPierre": "Deux Palmes d'honneur ont été remises à Cannes 2025 — De Niro à l'ouverture, Denzel Washington six jours plus tard. Seule la mention « cérémonie d'ouverture » rend la réponse unique : à surveiller si l'énoncé est un jour raccourci."
+  "pourPierre": "Deux Palmes d'honneur ont été remises à Cannes 2025 — De Niro à l'ouverture, Denzel Washington six jours plus tard. Seule la mention « cérémonie d'ouverture » rend la réponse unique : à surveiller si l'énoncé est un jour raccourci.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "De Niro a bien reçu la Palme d'honneur en ouverture du Festival 2025 : pas d'astuce, faute de crochet sur le nom.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Robert_De_Niro",
+    "https://fr.wikipedia.org/wiki/Festival_de_Cannes_2025"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0f4eee4a-d8ad-47d5-a2ee-d4e196c34653",
   "astuce": "AMARTYA, c'est « a-mortel » en sanskrit : l'économiste des famines s'appelle l'Immortel.",
   "dessin": "possible",
-  "aVerifier": "Amartya signifie « immortel » en sanskrit (a- privatif + martya, « mortel », de la même racine que le latin mors)."
+  "aVerifier": "Amartya signifie « immortel » en sanskrit (a- privatif + martya, « mortel », de la même racine que le latin mors).",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le prénom a été choisi par Tagore et signifie « immortel » : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Amartya_Sen",
+    "https://www.nybooks.com/articles/2022/12/08/becoming-amartya-sen-home-in-the-world/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0f90224a-591e-4066-bb36-bcba0269f8e7",
@@ -959,7 +1414,19 @@
   "information": "Laplace y règle la question qui inquiétait les astronomes depuis Newton : les lentes irrégularités des orbites de Jupiter et de Saturne sont périodiques, et non le signe d'un système solaire qui se dérègle — la gravitation suffit à le tenir. L'ouvrage a aussi la réputation d'être redoutable : Laplace y écrit volontiers « il est aisé de voir » là où l'on passe des heures, et son traducteur américain Nathaniel Bowditch dut y ajouter des commentaires presque aussi longs que le texte. On raconte enfin que Napoléon, n'y trouvant pas Dieu, s'entendit répondre : « Je n'avais pas besoin de cette hypothèse ».",
   "pourquoiInformation": "L'ancienne ne faisait que redire l'énoncé — cinq volumes, 1799-1825, Newton traduit en analyse — sans rien apprendre de plus que la réponse.",
   "dessin": "non",
-  "aVerifier": "Trois points : « Exposition du système du monde » est bien l'ouvrage de Laplace sans équations ; les commentaires de Nathaniel Bowditch sont presque aussi longs que le texte traduit ; le mot à Napoléon est rapporté par la tradition, sans source directe."
+  "aVerifier": "Trois points : « Exposition du système du monde » est bien l'ouvrage de Laplace sans équations ; les commentaires de Nathaniel Bowditch sont presque aussi longs que le texte traduit ; le mot à Napoléon est rapporté par la tradition, sans source directe.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Chez Laplace, l'« Exposition » se lit sans équations ; la « Mécanique céleste » en déborde.",
+   "information": "Laplace y règle la question qui inquiétait les astronomes depuis Newton : les lentes irrégularités des orbites de Jupiter et de Saturne sont périodiques, et non le signe d'un système solaire qui se dérègle — la gravitation suffit à le tenir. L'ouvrage a aussi la réputation d'être redoutable : Laplace y écrit volontiers « il est aisé de voir » là où l'on passe des heures, et son traducteur américain Nathaniel Bowditch dut l'accompagner d'un abondant commentaire. On raconte enfin que Napoléon, n'y trouvant pas Dieu, s'entendit répondre : « Je n'avais pas besoin de cette hypothèse ». Source : https://fr.wikipedia.org/wiki/Pierre-Simon_de_Laplace",
+   "pourquoi": "L'astuce est juste : Arago voyait dans l'« Exposition » la Mécanique céleste sans son appareil analytique, et Biot rapporte le « il est aisé de voir ». Mais rien ne dit que les commentaires de Bowditch soient « presque aussi longs que le texte » : on les dit « abondants » ; et la ligne de source de l'explication actuelle revient.",
+   "sources": [
+    "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Laplace,_Pierre_Simon",
+    "https://en.wikipedia.org/wiki/Traité_de_mécanique_céleste"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "0f95b213-d56a-4ffc-82a8-87f23d43f454",
@@ -976,13 +1443,34 @@
   "id": "1014d2d3-3206-4bed-8507-2ff44af4234a",
   "astuce": "Nijinski a chorégraphié « Le Sacre du printemps » : première en 1913, bagarre dans la salle.",
   "dessin": "non",
-  "pourPierre": "L'astuce cale Nijinski dans les Ballets russes des années 1910 (contre Noureev et Barychnikov), mais ne dit rien du saut de l'énoncé : accroche de contexte plus que mnémotechnique."
+  "pourPierre": "L'astuce cale Nijinski dans les Ballets russes des années 1910 (contre Noureev et Barychnikov), mais ne dit rien du saut de l'énoncé : accroche de contexte plus que mnémotechnique.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Nijinski a chorégraphié « Le Sacre du printemps » : première en 1913, scandale dans la salle.",
+   "pourquoi": "La chorégraphie de 1913 est bien de Nijinski, mais Wikipédia en anglais note que le mot « émeute » n'est venu que des années plus tard : « scandale », le mot des sources françaises, remplace « bagarre ». L'astuce le distingue bien de Noureev, Lifar et Barychnikov.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Rite_of_Spring",
+    "https://fr.wikipedia.org/wiki/Le_Sacre_du_printemps"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "10641f98-4b4a-45d2-adcc-60ff14737ed7",
   "astuce": "Les guerres de Religion s'ouvrent en 1562 ; dix ans plus tard, la Saint-Barthélemy : 1572.",
   "dessin": "non",
-  "pourPierre": "L'accroche s'appuie sur 1562, qui est aussi un distracteur ; l'ancienne citait 1598, autre distracteur. À vider si tu juges le risque trop grand."
+  "pourPierre": "L'accroche s'appuie sur 1562, qui est aussi un distracteur ; l'ancienne citait 1598, autre distracteur. À vider si tu juges le risque trop grand.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les guerres de Religion commencent bien en 1562 et la Saint-Barthélemy est de 1572. Le risque de retenir 1562 existe, mais l'astuce la donne explicitement comme le début, ce qui aide aussi à l'écarter.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Guerres_de_Religion_(France)",
+    "https://en.wikipedia.org/wiki/French_Wars_of_Religion"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "10bf9240-6200-4869-aa2e-c11bb28e5dd2",
@@ -995,19 +1483,50 @@
   "astuce": "",
   "sansAstuce": "Définition qui est sa propre réponse : « la cérémonie annuelle qui récompense les meilleurs jeux vidéo » se traduit mot pour mot par le nom cherché. Aucun procédé ne mène au nom ; il ne reste que l'élimination des trois autres, qui n'apprend rien d'utile une fois la trappe passée.",
   "dessin": "non",
-  "pourPierre": "L'ancienne astuce rangeait les BAFTA Games Awards du côté du cinéma, à tort ; la seule accroche restante, Geoff Keighley, ne mène pas au nom — dis-le si tu en veux une quand même."
+  "pourPierre": "L'ancienne astuce rangeait les BAFTA Games Awards du côté du cinéma, à tort ; la seule accroche restante, Geoff Keighley, ne mène pas au nom — dis-le si tu en veux une quand même.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Créés en 2014 par Geoff Keighley, les Game Awards portent un nom qui est la définition même : pas d'astuce, comme le propose le lot.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Game_Awards",
+    "https://fr.wikipedia.org/wiki/The_Game_Awards"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "11b70300-1458-4f49-a95c-563846d08bb8",
   "astuce": "BARTÓK, presque un BARDE : il va de village en village ramasser les chansons.",
   "dessin": "possible",
-  "pourPierre": "Crochet de son et non étymologie — « barde » et « Bartók » n'ont aucun lien — mais Bartók est le seul B des quatre : dis-le si le procédé te gêne."
+  "pourPierre": "Crochet de son et non étymologie — « barde » et « Bartók » n'ont aucun lien — mais Bartók est le seul B des quatre : dis-le si le procédé te gêne.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "BARTÓK, presque un BARDE, allait de village en village recueillir les chansons.",
+   "pourquoi": "Bartók a bien parcouru les villages de Hongrie et de Roumanie avec Kodály, et il est le seul B des propositions : le crochet de son peut partir. Seul le « il » change, le jeu ne désignant personne par un pronom.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Béla_Bartók",
+    "https://en.wikipedia.org/wiki/Béla_Bartók"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "126219f7-e772-46d5-a6bc-50a3fd395cde",
   "astuce": "« It just works » : Todd Howard vantant Fallout 4 sur scène, et les joueurs en ont fait un mème.",
   "dessin": "non",
-  "aVerifier": "Origine du mème « It just works » : la présentation de Fallout 4 par Todd Howard (E3 2015, ou une conférence voisine) — à recouper avant de dater."
+  "aVerifier": "Origine du mème « It just works » : la présentation de Fallout 4 par Todd Howard (E3 2015, ou une conférence voisine) — à recouper avant de dater.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "« It just works » vient de la présentation de Fallout 4 par Todd Howard à l'E3, le 14 juin 2015 : l'astuce, qui ne date rien, est juste.",
+   "sources": [
+    "https://knowyourmeme.com/memes/it-just-works",
+    "https://kotaku.com/todd-howard-fallout-4-mod-blurbs-youtube-2000659450"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "12dde886-4378-4415-bb4c-9add2c167cdc",
@@ -1019,7 +1538,17 @@
   "id": "1365bee9-a9ee-4d58-a0c9-ae68246010d2",
   "astuce": "Mach 1 : Yeager, 1947. Mach 2 : Crossfield, 1953. Armstrong et Glenn, eux, iront dans l'espace.",
   "dessin": "possible",
-  "aVerifier": "Scott Crossfield premier à Mach 2 le 20 novembre 1953, sur le Douglas D-558-2 Skyrocket : fait très établi, mais non recoupé à une source ici."
+  "aVerifier": "Scott Crossfield premier à Mach 2 le 20 novembre 1953, sur le Douglas D-558-2 Skyrocket : fait très établi, mais non recoupé à une source ici.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Crossfield passe Mach 2 le 20 novembre 1953 sur le Skyrocket : l'astuce est juste et écarte les trois autres propositions.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Albert_Scott_Crossfield",
+    "https://en.wikipedia.org/wiki/Albert_Scott_Crossfield"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "137d3778-27bd-4714-a518-f183ad62fd48",
@@ -1031,7 +1560,17 @@
   "id": "1493f3d3-ac49-40b1-a8a4-9b61c231c045",
   "astuce": "Son museau ne ressemble à aucune bête connue : on l'appelle « l'animal SÉTHIEN ».",
   "dessin": "possible",
-  "pourPierre": "L'animal séthien est un vrai crochet pour le nom, mais rien dans l'astuce ne relie Seth au meurtre d'Osiris ni au chaos : à garder ou vider selon toi."
+  "pourPierre": "L'animal séthien est un vrai crochet pour le nom, mais rien dans l'astuce ne relie Seth au meurtre d'Osiris ni au chaos : à garder ou vider selon toi.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "L'animal de Seth est une composition qu'on ne rattache à aucune bête connue : l'astuce accroche le nom. Elle ne dit rien du meurtre, mais l'énoncé le fait déjà.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Set_animal",
+    "https://fr.wikipedia.org/wiki/Seth"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "157e8ba7-1ba5-4c1c-8bed-e96a411292d1",
@@ -1054,7 +1593,17 @@
   "astuce": "",
   "sansAstuce": "Nom propre sans crochet. La question donne déjà le rôle d'enfant et l'Oscar ; aucun procédé ne mène de « l'enfant d'Indiana Jones » aux syllabes de son nom plutôt qu'aux trois autres.",
   "dessin": "non",
-  "pourPierre": "Le seul angle que j'aie trouvé est qu'il jouait aussi Data dans Les Goonies. C'est une belle anecdote, mais elle demande de savoir ce que la question demande déjà : je m'abstiens. À toi de dire si tu la veux quand même."
+  "pourPierre": "Le seul angle que j'aie trouvé est qu'il jouait aussi Data dans Les Goonies. C'est une belle anecdote, mais elle demande de savoir ce que la question demande déjà : je m'abstiens. À toi de dire si tu la veux quand même.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Ke Huy Quan jouait bien Data dans « Les Goonies » (1985), mais l'anecdote suppose qu'on le connaisse déjà : pas d'astuce, comme le propose le lot.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ke_Huy_Quan",
+    "https://fr.wikipedia.org/wiki/Ke_Huy_Quan"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "15ec9138-51a5-4f1e-b654-0c990428a072",
@@ -1067,7 +1616,19 @@
   "dessin": "non",
   "information": "Longtemps studio d'un seul jeu — League of Legends, lancé en 2009 —, Riot Games signe avec Valorant son premier jeu de tir. Il y mêle les manches à désamorçage de bombe héritées de Counter-Strike et des personnages dotés de pouvoirs, les agents. Sa bêta fermée, dont l'accès se gagnait en regardant des diffusions sur Twitch, lui a valu une audience record avant même sa sortie. Source : https://fr.wikipedia.org/wiki/Valorant",
   "pourquoiInformation": "L'ancienne ne faisait que répéter la question et la réponse — le genre, le studio, la date — sans rien apprendre de plus.",
-  "aVerifier": "Dans l'information réécrite : l'accès à la bêta fermée par les diffusions Twitch et son record d'audience, à recouper."
+  "aVerifier": "Dans l'information réécrite : l'accès à la bêta fermée par les diffusions Twitch et son record d'audience, à recouper.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Overwatch, c'est Blizzard ; Rainbow Six, Ubisoft ; Call of Duty, Activision. Valorant : Riot.",
+   "information": "Longtemps studio d'un seul jeu — League of Legends, lancé en 2009 —, Riot Games signe avec Valorant son premier jeu de tir. Il y mêle les manches à désamorçage de bombe héritées de Counter-Strike et des personnages dotés de pouvoirs, les agents. Sa bêta fermée, dont l'accès se gagnait en regardant des diffusions sur Twitch, lui a valu une audience quasi record avant même sa sortie. Source : https://fr.wikipedia.org/wiki/Valorant",
+   "pourquoi": "L'accès par Twitch est confirmé, mais 1,73 million de spectateurs n'est pas un record : c'est le deuxième chiffre de Twitch, derrière la finale 2019 de League of Legends. L'information dit donc « quasi record » ; l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Valorant",
+    "https://fr.wikipedia.org/wiki/Valorant"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "173220f6-ecd0-4e8d-8eaa-9983e58fa798",
@@ -1083,7 +1644,18 @@
   "id": "18bf0bcf-c31d-4b38-b743-f3be358c3eda",
   "astuce": "L'American Mathematical Society a refusé l'adhésion de Nicolas Bourbaki : il n'existait pas.",
   "dessin": "non",
-  "aVerifier": "Le refus d'adhésion de « Nicolas Bourbaki » par l'American Mathematical Society est une anecdote très rapportée, dont je n'ai pas la source de première main."
+  "aVerifier": "Le refus d'adhésion de « Nicolas Bourbaki » par l'American Mathematical Society est une anecdote très rapportée, dont je n'ai pas la source de première main.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "L'American Mathematical Society a refusé l'adhésion de Nicolas Bourbaki, qui n'existait pas.",
+   "pourquoi": "Le refus est attesté : l'AMS répondit que Bourbaki n'était pas une personne et lui proposa une adhésion d'institution. Le fait est juste ; seul le « il » change.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nicolas_Bourbaki",
+    "https://abakcus.com/articles/nicolas-bourbaki"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "19e48de6-2ccc-465d-87f9-3868ab978ad1",
@@ -1168,7 +1740,18 @@
   "id": "204f205a-00b5-4a00-a3f7-6c5f747e2124",
   "astuce": "Heimdall garde le pont, Tyr donne sa main au loup, Baldr tombe sous le gui.",
   "dessin": "non",
-  "pourPierre": "Elle tient surtout par l'élimination de Heimdall et Tyr, et sa fin redit la question : à vider si tu la juges trop proche, faute de crochet sur le nom de Baldr."
+  "pourPierre": "Elle tient surtout par l'élimination de Heimdall et Tyr, et sa fin redit la question : à vider si tu la juges trop proche, faute de crochet sur le nom de Baldr.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Vidar venge Odin, Heimdall garde le pont, Tyr perd sa main : le gui, c'est Baldr.",
+   "pourquoi": "Les faits sont justes, mais l'astuce oubliait Vidar, quatrième proposition, qui tue Fenrir pour venger Odin. La version conseillée démêle les quatre dieux.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Víðarr",
+    "https://en.wikipedia.org/wiki/Týr"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "206d1f2b-fa26-44ac-8c40-bea981329c7c",
@@ -1181,7 +1764,17 @@
   "astuce": "C'est Ostwald qui définit le catalyseur : il change la vitesse sans figurer dans le bilan.",
   "dessin": "utile",
   "idee": "Deux molécules se posent sur une plaque de platine, repartent unies et plus vite, la plaque comptant les mêmes points qu'au départ.",
-  "aVerifier": "L'attribution à Ostwald de la définition moderne du catalyseur (vers 1894) : c'est Berzelius qui avait forgé le mot « catalyse » en 1835."
+  "aVerifier": "L'attribution à Ostwald de la définition moderne du catalyseur (vers 1894) : c'est Berzelius qui avait forgé le mot « catalyse » en 1835.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La Fondation Nobel et Wikipédia attribuent à Ostwald (1894) la définition moderne : le catalyseur change la vitesse sans figurer dans les produits. Le mot « catalyse » est de Berzelius, mais l'astuce dit « définit », et c'est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wilhelm_Ostwald",
+    "https://www.nobelprize.org/prizes/chemistry/1909/ostwald/facts/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "20b9539c-e3d1-4b6f-9d68-7fdf5bedfc44",
@@ -1194,7 +1787,17 @@
   "id": "20e93a9f-3bb9-4575-8f1f-841645f7f91d",
   "astuce": "Ans Botha entraînait van Niekerk à 74 ans : une arrière-grand-mère pour un record du monde.",
   "dessin": "possible",
-  "aVerifier": "L'âge d'Ans Botha en 2016 (74 ans, née en 1942) et le fait qu'elle était alors arrière-grand-mère."
+  "aVerifier": "L'âge d'Ans Botha en 2016 (74 ans, née en 1942) et le fait qu'elle était alors arrière-grand-mère.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "CNN la présente en 2016 comme une coach de 74 ans, « arrière-grand-mère de quatre enfants » : l'astuce est juste.",
+   "sources": [
+    "https://www.cnn.com/2016/08/15/sport/news-rio-olympics-van-niekerk-grandma-coach/index.html",
+    "https://olympics.nbcsports.com/2021/02/19/wayde-van-niekerk-coach-ans-botha/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "2135a557-af9f-4ff8-b347-a3562a108ab7",
@@ -1221,7 +1824,17 @@
   "astuce": "Un quart de la France en surface, deux fois et demie sa population : le Bangladesh.",
   "dessin": "utile",
   "idee": "La France en contour pâle, le Bangladesh au quart de sa surface posé dedans, puis les habitants en points qui tombent : 68 millions d'un côté, 170 de l'autre.",
-  "aVerifier": "Les ordres de grandeur : environ 148 000 km² contre 552 000 pour la France, 170 millions d'habitants contre 68."
+  "aVerifier": "Les ordres de grandeur : environ 148 000 km² contre 552 000 pour la France, 170 millions d'habitants contre 68.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "148 460 km² et 170 millions d'habitants pour le Bangladesh, contre 552 000 km² (métropole) et 68 millions pour la France : un quart, deux fois et demie. Juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bangladesh",
+    "https://fr.wikipedia.org/wiki/France"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "244e4dee-f235-4ee5-a12b-b10b4799f7f7",
@@ -1267,7 +1880,19 @@
   "information": "L'Espagnole Karla Sofía Gascón, née en 1972, a fait l'essentiel de sa carrière dans les telenovelas mexicaines avant de tenir le rôle-titre d'« Emilia Pérez », comédie musicale en espagnol réalisée par le Français Jacques Audiard. Le film récolte treize nominations aux Oscars 2025, un record pour un film non anglophone, et en remporte deux ; Gascón repart sans statuette. À Cannes, en 2024, le prix d'interprétation féminine avait été partagé entre ses quatre actrices principales : Gascón, Zoë Saldaña, Selena Gomez et Adriana Paz.",
   "pourquoiInformation": "L'ancienne recopiait la question mot pour mot — le film, la nomination, la première personne ouvertement transgenre — sans rien ajouter.",
   "dessin": "non",
-  "aVerifier": "Le compte des Oscars d'« Emilia Pérez » : treize nominations pour deux récompenses."
+  "aVerifier": "Le compte des Oscars d'« Emilia Pérez » : treize nominations pour deux récompenses.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "",
+   "information": "L'Espagnole Karla Sofía Gascón, née en 1972, a fait l'essentiel de sa carrière dans les telenovelas mexicaines avant de tenir le rôle-titre d'« Emilia Pérez », comédie musicale en espagnol réalisée par le Français Jacques Audiard. Le film récolte treize nominations aux Oscars 2025, un record pour un film non anglophone, et en remporte deux ; Gascón repart sans statuette. À Cannes, en 2024, le prix d'interprétation féminine avait été partagé entre ses quatre actrices principales : Gascón, Zoë Saldaña, Selena Gomez et Adriana Paz. Source : https://fr.wikipedia.org/wiki/Karla_Sofía_Gascón",
+   "pourquoi": "Treize nominations, deux Oscars (Saldaña et la chanson « El Mal ») et le prix d'interprétation partagé à Cannes sont confirmés : rien à redire, pas d'astuce. Seule la ligne de source de l'explication actuelle, que le lot avait perdue, est remise.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Emilia_Pérez",
+    "https://fr.wikipedia.org/wiki/Emilia_Pérez"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "27cbb525-240b-491a-807e-e794b0177b89",
@@ -1280,7 +1905,17 @@
   "astuce": "Plus longues côtes et plus longue frontière du monde : deux records de longueur au Canada.",
   "dessin": "utile",
   "idee": "Sur un globe en points, le trait droit du 49e parallèle file du Pacifique au lac des Bois, suit les Grands Lacs jusqu'à l'Atlantique, puis le second tronçon dessine l'Alaska ; à côté, la frontière Russie-Chine n'arrive qu'à la moitié.",
-  "aVerifier": "Le Canada détient le plus long littoral du monde (environ 200 000 km, îles arctiques comprises)."
+  "aVerifier": "Le Canada détient le plus long littoral du monde (environ 200 000 km, îles arctiques comprises).",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia donne au Canada à la fois le plus long littoral et la plus longue frontière terrestre, et la liste des côtes le place premier (202 080 km) : juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Canada",
+    "https://fr.wikipedia.org/wiki/Liste_des_pays_par_longueur_de_côtes"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "296d3378-8bf2-4443-8feb-733b2df82404",
@@ -1297,7 +1932,17 @@
   "id": "2bbf2cab-6569-4b9e-890d-1bec47d21c1a",
   "astuce": "« Quarante ans que je cours après Sidney », lance Denzel Washington, la statuette en main.",
   "dessin": "non",
-  "aVerifier": "La phrase du discours de 2002 : « Forty years I've been chasing Sidney, they finally give it to me… »"
+  "aVerifier": "La phrase du discours de 2002 : « Forty years I've been chasing Sidney, they finally give it to me… »",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La transcription du discours du 24 mars 2002 donne « Forty years I've been chasing Sidney » : l'astuce est juste.",
+   "sources": [
+    "https://americanrhetoric.com/speeches/denzelwashingtonoscar.htm",
+    "https://www.thedailybeast.com/obsessed/denzel-washington-pays-tribute-to-late-mentor-and-friend-sidney-poitier-he-opened-doors-for-all-of-us/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "2bd203ea-1aee-486e-b6f5-f8f2259df9b6",
@@ -1325,7 +1970,17 @@
   "dessin": "utile",
   "idee": "Trente-six pierres de curling roses s'alignent une à une au tic sur la glace, puis la pile suédoise, bien plus courte, se pose d'un souffle à côté.",
   "aVerifier": "« Plus d'un sur deux » : 36 titres pour 67 éditions de 1959 à 2026 (2020 annulée), soit 54 %. Dans l'information, la Scotch Cup de 1959 à deux nations et le Brier depuis 1927.",
-  "pourPierre": "L'astuce convertit 36 titres en « plus d'un sur deux » plutôt que d'accrocher quelque chose : à toi de dire si ce n'est pas l'énoncé retourné, auquel cas elle se vide."
+  "pourPierre": "L'astuce convertit 36 titres en « plus d'un sur deux » plutôt que d'accrocher quelque chose : à toi de dire si ce n'est pas l'énoncé retourné, auquel cas elle se vide.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "36 titres sur 67 éditions de 1959 à 2026 (2020 annulée) font 54 % ; la Scotch Cup de 1959 n'opposait que le Canada et l'Écosse, et le Brier existe depuis 1927. Rapporter 36 à « plus d'un sur deux » est un chiffre rendu parlant, pas l'énoncé retourné.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/World_Curling_Championships",
+    "https://en.wikipedia.org/wiki/The_Brier"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "2cd29c9e-a029-46be-9ab3-69756a479b75",
@@ -1363,7 +2018,18 @@
   "id": "2ddcb40b-6a12-4058-b514-c1ab5ee54534",
   "astuce": "« Neruda » est un pseudonyme pris au poète tchèque Jan Neruda ; le Chilien s'appelait Reyes.",
   "dessin": "non",
-  "aVerifier": "Le pseudonyme emprunté à Jan Neruda est l'hypothèse la plus répandue, et Neruda l'a confirmée tard ; son état civil est Ricardo Eliécer Neftalí Reyes Basoalto."
+  "aVerifier": "Le pseudonyme emprunté à Jan Neruda est l'hypothèse la plus répandue, et Neruda l'a confirmée tard ; son état civil est Ricardo Eliécer Neftalí Reyes Basoalto.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "« Neruda » viendrait du poète tchèque Jan Neruda ; le Chilien s'appelait en fait Reyes.",
+   "pourquoi": "L'état civil (Ricardo Eliécer Neftalí Reyes Basoalto) est sûr, mais l'emprunt à Jan Neruda reste une hypothèse : Wikipédia en français dit « aurait choisi » et en cite une autre. Le conditionnel suffit.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Pablo_Neruda",
+    "https://en.wikipedia.org/wiki/Pablo_Neruda"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "2e5109b6-ced0-4d67-a200-72e151a7b688",
@@ -1381,7 +2047,17 @@
   "astuce": "Volstead, l'alcool ; Glass-Steagall, les banques ; Wagner, les syndicats ; Smoot-Hawley, la douane.",
   "dessin": "possible",
   "idee": "Cent caisses de marchandises sur un quai ; soixante s'effacent une à une entre 1929 et 1934, et il n'en reste que quarante au carillon.",
-  "pourPierre": "J'ai remplacé l'accroche « Ferris Bueller » (le prof y ânonne « Hawley-Smoot ») par une grille qui écarte les trois autres lois pour tout le monde ; si le film te parle davantage, il peut revenir."
+  "pourPierre": "J'ai remplacé l'accroche « Ferris Bueller » (le prof y ânonne « Hawley-Smoot ») par une grille qui écarte les trois autres lois pour tout le monde ; si le film te parle davantage, il peut revenir.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Volstead (prohibition, 1919), Glass-Steagall (banques, 1933), Wagner (syndicats, 1935), Smoot-Hawley (douane, 1930) : la grille est juste et écarte les trois autres propositions.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Volstead_Act",
+    "https://en.wikipedia.org/wiki/National_Labor_Relations_Act_of_1935"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "30ab4a41-abe1-47a3-b180-64871820a46f",
@@ -1398,7 +2074,17 @@
   "id": "3151087a-2d67-44e1-87d4-58a3065e14f4",
   "astuce": "Trop vieux pour la Fields à 41 ans, Wiles a eu l'Abel en 2016 : celui-là n'a pas d'âge.",
   "dessin": "possible",
-  "aVerifier": "Wiles, né en avril 1953, achève sa preuve en septembre 1994 (41 ans) ; plaque d'argent de l'UMI en 1998, prix Abel 2016."
+  "aVerifier": "Wiles, né en avril 1953, achève sa preuve en septembre 1994 (41 ans) ; plaque d'argent de l'UMI en 1998, prix Abel 2016.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wiles, né le 11 avril 1953, avait dépassé quarante ans à sa preuve de 1994, reçut une plaque de l'UMI en 1998 et le prix Abel en 2016 : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Andrew_Wiles",
+    "https://fr.wikipedia.org/wiki/Andrew_Wiles"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "31d34edb-163d-486e-8207-eb7b1d906afd",
@@ -1428,7 +2114,17 @@
   "astuce": "",
   "sansAstuce": "Nom propre sans crochet : ni l'étymologie ni le chiffre de 9 126 points n'aident à retrouver Kevin Mayer plutôt qu'un autre décathlonien, et redire qu'il détient le record depuis 2018 ne ferait que reformuler la question.",
   "dessin": "non",
-  "pourPierre": "La seule accroche que j'aie trouvée — « Šebrle passe 9 000 points le premier, en 2001 » — fait retrouver Šebrle, pas Mayer. Laissée vide ; dis-moi si tu la veux quand même."
+  "pourPierre": "La seule accroche que j'aie trouvée — « Šebrle passe 9 000 points le premier, en 2001 » — fait retrouver Šebrle, pas Mayer. Laissée vide ; dis-moi si tu la veux quand même.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Mayer a bien fait 9 126 points au Décastar de Talence en 2018 ; aucune accroche ne mène à son nom : pas d'astuce.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kevin_Mayer",
+    "https://fr.wikipedia.org/wiki/Kevin_Mayer"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "342920e6-3efc-489c-8532-06aaaf2cedfa",
@@ -1439,7 +2135,17 @@
   "id": "3514646a-bd38-4a42-a02b-098a35430664",
   "astuce": "Tocqueville annonce dès 1835 que l'Amérique et la Russie tiendront chacune la moitié du monde.",
   "dessin": "non",
-  "aVerifier": "La prédiction sur les Anglo-Américains et les Russes, qui se partageront « les destinées de la moitié du monde », clôt le tome I (1835)."
+  "aVerifier": "La prédiction sur les Anglo-Américains et les Russes, qui se partageront « les destinées de la moitié du monde », clôt le tome I (1835).",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La conclusion du tome I (1835) annonce que Russes et Anglo-Américains tiendront « les destinées de la moitié du monde » : l'astuce est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/De_la_démocratie_en_Amérique",
+    "https://en.wikipedia.org/wiki/Alexis_de_Tocqueville"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "355d7018-23d5-4f69-987c-55ab9b83f964",
@@ -1450,7 +2156,17 @@
   "id": "361639cd-e2d7-4a33-96f2-28752a5e3fe2",
   "astuce": "Communiste exilé en France, Niemeyer y a bâti le siège du PCF et le Volcan du Havre.",
   "dessin": "possible",
-  "aVerifier": "Niemeyer a conçu le siège du PCF, place du Colonel-Fabien à Paris, et l'Espace Oscar-Niemeyer dit « Le Volcan » au Havre ; il quitte le Brésil pour la France sous la dictature, à la fin des années 1960."
+  "aVerifier": "Niemeyer a conçu le siège du PCF, place du Colonel-Fabien à Paris, et l'Espace Oscar-Niemeyer dit « Le Volcan » au Havre ; il quitte le Brésil pour la France sous la dictature, à la fin des années 1960.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Exilé en France au milieu des années 1960, Niemeyer y a construit le siège du PCF et le Volcan du Havre : l'astuce est juste et l'écarte de Costa, Le Corbusier et Burle Marx.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Oscar_Niemeyer",
+    "https://fr.wikipedia.org/wiki/Oscar_Niemeyer"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "3667a822-170a-40a2-a2d3-4e8bdf428180",
@@ -1472,19 +2188,49 @@
   "id": "37929538-1f4b-400a-b172-7a8d447248d0",
   "astuce": "Germaine Tillion a écrit une opérette en déportation : « Le Verfügbar aux Enfers ».",
   "dessin": "non",
-  "aVerifier": "« Le Verfügbar aux Enfers », opérette-revue écrite en cachette à Ravensbrück en 1944."
+  "aVerifier": "« Le Verfügbar aux Enfers », opérette-revue écrite en cachette à Ravensbrück en 1944.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia et La Vie des idées confirment que Germaine Tillion a écrit l'opérette-revue « Le Verfügbar aux Enfers » en cachette à Ravensbrück, fin 1944 : l'astuce est juste.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Le_Verf%C3%BCgbar_aux_Enfers",
+    "https://laviedesidees.fr/La-deportee-qui-chantait.html"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "37adabd3-5eed-49df-adc1-ea0771df1a51",
   "astuce": "Yharnam ne saigne que sur PlayStation : Bloodborne est resté une exclusivité Sony.",
   "dessin": "non",
-  "aVerifier": "Bloodborne toujours exclusif PlayStation (aucun portage PC ni autre console) à la date de mise en ligne."
+  "aVerifier": "Bloodborne toujours exclusif PlayStation (aucun portage PC ni autre console) à la date de mise en ligne.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia ne donne que la PS4 comme plateforme, et Shuhei Yoshida trouvait encore « mystérieuse » en août 2026 l'absence de version PC ou PS5. L'astuce est juste aujourd'hui, mais elle peut se périmer.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bloodborne",
+    "https://www.gamesradar.com/games/action-rpg/even-former-playstation-chief-shuhei-yoshida-doesnt-know-why-bloodborne-hasnt-been-remastered-or-released-on-pc-its-a-complete-mystery/"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "384cfddb-0ecf-4239-b327-70924fe762ff",
   "astuce": "Le jour du 5 000 m d'Emil, Dana Zátopková, née le même jour que lui, gagne aussi l'or.",
   "dessin": "possible",
-  "aVerifier": "Emil Zátopek et Dana Zátopková sont nés le 19 septembre 1922 ; elle gagne le javelot à Helsinki le 24 juillet 1952, le jour du 5 000 m d'Emil."
+  "aVerifier": "Emil Zátopek et Dana Zátopková sont nés le 19 septembre 1922 ; elle gagne le javelot à Helsinki le 24 juillet 1952, le jour du 5 000 m d'Emil.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia confirme que Dana et Emil sont nés tous deux le 19 septembre 1922 et que le javelot a été gagné quelques instants après le 5 000 m d'Emil, le 24 juillet 1952 : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Emil_Z%C3%A1topek",
+    "https://en.wikipedia.org/wiki/Dana_Z%C3%A1topkov%C3%A1"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "38925856-cfcf-49fd-baab-dc596b037d44",
@@ -1495,7 +2241,17 @@
   "id": "38ffe228-ab3e-4e4c-962b-b560ff66ea82",
   "astuce": "Ses amis l'appelaient « Modi », qui sonne comme « maudit » : Modigliani.",
   "dessin": "possible",
-  "aVerifier": "Le surnom « Modì » et son jeu de mots avec « maudit » sont rapportés par ses proches de Montparnasse."
+  "aVerifier": "Le surnom « Modì » et son jeu de mots avec « maudit » sont rapportés par ses proches de Montparnasse.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Sotheby's donne « Modi » comme jeu de mots sur « maudit », et Wikipédia confirme le surnom et l'image de l'artiste maudit : l'astuce est juste.",
+   "sources": [
+    "https://www.sothebys.com/en/articles/21-facts-about-amedeo-modigliani",
+    "https://fr.wikipedia.org/wiki/Amedeo_Modigliani"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "3982e4a7-0552-462a-a1cd-8d8e8e643447",
@@ -1514,7 +2270,17 @@
   "astuce": "Java : deux fois la population de la France sur un quart de sa superficie.",
   "dessin": "utile",
   "idee": "France et Java tracées à la même échelle ; la France se remplit de 68 points, Java en reçoit 151 sur une surface quatre fois plus petite.",
-  "aVerifier": "Java, 128 000 km² pour environ 151 millions d'habitants ; France métropolitaine, 551 000 km² pour 68 millions — la superficie de Java est d'un peu moins d'un quart."
+  "aVerifier": "Java, 128 000 km² pour environ 151 millions d'habitants ; France métropolitaine, 551 000 km² pour 68 millions — la superficie de Java est d'un peu moins d'un quart.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Java fait 128 000 à 133 000 km² pour 152 à 158 millions d'habitants : environ 2,3 fois la population de la France, sur 23 à 24 % de sa superficie. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Java",
+    "https://fr.wikipedia.org/wiki/Java_(%C3%AEle)"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "39fc4d8b-58d3-49ce-80f0-d3a2e745e3ce",
@@ -1536,7 +2302,17 @@
   "astuce": "Seul joueur à avoir gagné au moins trois fois chacun des quatre tournois majeurs : Djokovic.",
   "dessin": "utile",
   "idee": "Deux colonnes de trophées qu'on compte, 24 pour Djokovic contre 22 pour Nadal, les deux derniers de la colonne rose s'allumant au carillon.",
-  "aVerifier": "Djokovic est le seul homme à compter au moins trois titres dans chacun des quatre majeurs (10 à Melbourne, 3 à Roland-Garros, 7 à Wimbledon, 4 à l'US Open)."
+  "aVerifier": "Djokovic est le seul homme à compter au moins trois titres dans chacun des quatre majeurs (10 à Melbourne, 3 à Roland-Garros, 7 à Wimbledon, 4 à l'US Open).",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Djokovic compte 10 titres à Melbourne, 3 à Roland-Garros, 7 à Wimbledon et 4 à l'US Open (finale de Melbourne 2026 perdue contre Alcaraz). Nadal n'a que 2 titres en Australie et Federer 1 à Roland-Garros : l'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Novak_Djokovic_career_statistics",
+    "https://fr.wikipedia.org/wiki/Novak_Djokovic"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "3ce95523-cdac-4c5d-a4d0-ed210127fac0",
@@ -1560,6 +2336,17 @@
   "id": "3e88cc0d-840f-4f8a-bb5f-46a2a141e8b3",
   "astuce": "Verstappen est le plus jeune vainqueur d'un Grand Prix, Vettel le plus jeune champion.",
   "dessin": "non",
-  "aVerifier": "Vettel reste le plus jeune champion tant que le titre 2026 ne revient pas à plus jeune que 23 ans et 4 mois (Antonelli, par exemple)."
+  "aVerifier": "Vettel reste le plus jeune champion tant que le titre 2026 ne revient pas à plus jeune que 23 ans et 4 mois (Antonelli, par exemple).",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Plus jeune champion en 2010, Vettel l'est resté seize ans, jusqu'au sacre d'Antonelli à 20 ans.",
+   "pourquoi": "Kimi Antonelli est devenu champion à Mexico le 1er novembre 2026, à 20 ans et 68 jours, et Wikipédia dit que Vettel a tenu le record « jusqu'en 2026 ». L'astuce du lot est donc fausse ; l'énoncé, avec son « alors », reste juste.",
+   "sources": [
+    "https://www.aljazeera.com/amp/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city",
+    "https://en.wikipedia.org/wiki/Sebastian_Vettel"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  }
 ]

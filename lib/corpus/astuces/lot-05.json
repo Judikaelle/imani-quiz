@@ -18,7 +18,17 @@
   "id": "a1de821e-3fb1-4eed-9ee3-533dd872d221",
   "astuce": "La seule Biélorusse du lot, venue du pays le plus touché par les retombées de Tchernobyl.",
   "dessin": "non",
-  "pourPierre": "L'astuce accroche Tchernobyl au pays de l'autrice plutôt qu'à son nom : un nom propre sans prise, c'est le mieux trouvé."
+  "pourPierre": "L'astuce accroche Tchernobyl au pays de l'autrice plutôt qu'à son nom : un nom propre sans prise, c'est le mieux trouvé.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La Biélorussie a reçu environ 60 % des retombées tombées sur l'URSS (Wikipédia) et se dit la plus touchée, avec 70 % (ministère biélorusse) ; les autres autrices du lot ne sont pas biélorusses. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Effects_of_the_Chernobyl_disaster",
+    "https://mfa.gov.by/en/press/statements/ad248fd85a2a987d.html"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "a224639f-1ffb-4ca4-9606-dc3b0df3801a",
@@ -60,13 +70,33 @@
   "id": "a3a444a4-cc99-4214-a922-c445b31e3467",
   "astuce": "Space PROGRAM : tu diriges le programme spatial des Kerbals, qui s'appellent tous Kerman.",
   "dessin": "non",
-  "pourPierre": "Le nom du jeu dit déjà « programme spatial » ; l'astuce y ajoute le patronyme commun des Kerbals (Jebediah, Bill, Bob Kerman). Accroche modeste, à garder ou vider."
+  "pourPierre": "Le nom du jeu dit déjà « programme spatial » ; l'astuce y ajoute le patronyme commun des Kerbals (Jebediah, Bill, Bob Kerman). Accroche modeste, à garder ou vider.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wikipédia (en) et le lexique allemand de KSP montrent Jebediah, Bill, Bob et Valentina Kerman ; le wiki officiel, qui le dit de tous les Kerbals, refuse les robots, il n'a été vu qu'en résultat de recherche. Accroche modeste mais juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kerbal_Space_Program",
+    "https://kerbalspaceprogram.de/lexicon/entry-pdf-export/15-kerbonauten"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "a4407ef8-09df-4f29-8223-dcbaa9c76f3e",
   "astuce": "Neumann, c'est « homme nouveau » en allemand : celui des jeux et de l'ordinateur modernes.",
   "dessin": "non",
-  "pourPierre": "L'étymologie est sûre (neu Mann), mais elle ne dit rien du personnage : accroche faible, faute de mieux."
+  "pourPierre": "L'étymologie est sûre (neu Mann), mais elle ne dit rien du personnage : accroche faible, faute de mieux.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Neumann vient bien de neu + Mann, « homme nouveau » (Wiktionnaire, Wikipédia). Le jeu sur « modernes » rattache l'étymologie au personnage : faible mais juste.",
+   "sources": [
+    "https://en.wiktionary.org/wiki/Neumann",
+    "https://en.wikipedia.org/wiki/Neumann"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "a4431dce-3e1c-4d59-964e-6a6e936a20bf",
@@ -189,7 +219,17 @@
   "id": "ae4b5441-f5a5-48b7-b327-52301784d568",
   "astuce": "Même R pour l'hélium ou pour l'air : c'est pourquoi on la dit universelle, celle des gaz parfaits.",
   "dessin": "non",
-  "pourPierre": "Accroche modeste : elle explique « universelle » plus qu'elle ne fait retenir. À vider si tu la trouves creuse."
+  "pourPierre": "Accroche modeste : elle explique « universelle » plus qu'elle ne fait retenir. À vider si tu la trouves creuse.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia expliquent « universelle » par une même valeur pour tous les gaz parfaits. L'astuce est juste et fait retenir l'adjectif de la réponse.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gas_constant",
+    "https://fr.wikipedia.org/wiki/Constante_universelle_des_gaz_parfaits"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "aedfc637-b9e5-44f6-a7aa-97b8bbb8ee38",
@@ -225,7 +265,17 @@
   "id": "b22f1c7b-add8-47c0-93c1-eeff19f94440",
   "astuce": "Pour Le Bon, la foule a une seule âme, et elle n'est pas bonne : elle suit le meneur.",
   "dessin": "non",
-  "pourPierre": "Le jeu de mots sur « Le Bon » est léger ; l'« âme des foules » (unité mentale) est bien sa thèse. À juger."
+  "pourPierre": "Le jeu de mots sur « Le Bon » est léger ; l'« âme des foules » (unité mentale) est bien sa thèse. À juger.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "La « loi d'unité mentale des foules » et le rôle du meneur sont bien la thèse de Le Bon ; le jeu de mots est léger mais accroche le nom.",
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Psychologie_des_foules_(livre)",
+    "https://en.wikipedia.org/wiki/The_Crowd:_A_Study_of_the_Popular_Mind"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "b2a708fe-6bbc-4192-9ccf-5c4673e9a349",
@@ -377,7 +427,17 @@
   "id": "ba7ca0b4-d9b7-4f48-a188-b88b75538aa2",
   "astuce": "Chez Turnbull, la forêt des Mbuti est bienveillante, la montagne des Ik affamée et cruelle.",
   "dessin": "non",
-  "pourPierre": "L'énoncé dit déjà « forêt d'Ituri » : le titre se devine presque ; l'astuce sert surtout à ne pas le confondre avec « The Mountain People », du même auteur."
+  "pourPierre": "L'énoncé dit déjà « forêt d'Ituri » : le titre se devine presque ; l'astuce sert surtout à ne pas le confondre avec « The Mountain People », du même auteur.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les Mbuti appellent la forêt « mère » et « père » ; The Mountain People (1972) peint des Ik affamés et sans égards les uns pour les autres. L'astuce est juste et départage les deux livres.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mbuti_people",
+    "https://en.wikipedia.org/wiki/The_Mountain_People"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ba9b05ae-fd17-49a0-81a8-e65e75f34749",
@@ -475,7 +535,18 @@
   "id": "c3e5cd03-3bbb-470c-9043-5000a94af4fd",
   "astuce": "Anatomie d'une chute a la Palme 2023 ; un an plus tard, Emilia Pérez fait primer quatre actrices.",
   "dessin": "non",
-  "pourPierre": "Prise faible : l'astuce trie surtout contre « Anatomie d'une chute ». Si elle ne te convainc pas, la vider (titre sans crochet)."
+  "pourPierre": "Prise faible : l'astuce trie surtout contre « Anatomie d'une chute ». Si elle ne te convainc pas, la vider (titre sans crochet).",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Emilia Pérez, c'est le nom que choisit Manitas, à la tête d'un cartel, pour sa nouvelle vie.",
+   "pourquoi": "Le titre est le nom que prend Manitas Del Monte, chef de cartel, après sa transition (synopsis des deux Wikipédia). Ça accroche le titre lui-même, mieux qu'un tri contre Anatomie d'une chute.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Emilia_Pérez",
+    "https://fr.wikipedia.org/wiki/Emilia_Pérez"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c3e72134-37e2-4544-9a6f-b83a63ca9336",
@@ -524,7 +595,18 @@
   "id": "c5fadadc-fd63-4834-82fb-781ac6670564",
   "astuce": "Liszt tourna le piano de profil, pour qu'on voie son visage : le récital, c'était lui seul.",
   "dessin": "non",
-  "aVerifier": "Liszt passe pour le premier à placer le piano de profil sur scène ; c'est répété partout, sans source d'époque trouvée."
+  "aVerifier": "Liszt passe pour le premier à placer le piano de profil sur scène ; c'est répété partout, sans source d'époque trouvée.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "Liszt passe pour avoir tourné le piano de profil : le récital, c'était lui seul en scène.",
+   "pourquoi": "BBC Music Magazine et Steinway lui attribuent le piano tourné de côté, mais sans source d'époque, et pas pour la même raison (son profil, ses mains). « Passe pour » garde le fait sans le donner pour sûr, et ne dit plus pourquoi.",
+   "sources": [
+    "https://classical-music.com/composers/who-invented-the-piano-recital",
+    "https://www.steinway.com/news/features/disparate-genius-franz-liszt"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c63d5998-d187-488d-9c5f-bc192712569b",
@@ -806,7 +888,17 @@
   "id": "dccecad8-d31b-4d64-9876-cdd9ec7a58a1",
   "astuce": "Ironie : le théorème FONDAMENTAL de l'algèbre ne se démontre pas sans un peu d'analyse.",
   "dessin": "non",
-  "pourPierre": "L'accroche est juste (toutes les preuves connues s'appuient sur une propriété des réels, au moins le théorème des valeurs intermédiaires), mais elle parlera surtout aux matheux : à toi de voir si elle aide à retenir le nom."
+  "pourPierre": "L'accroche est juste (toutes les preuves connues s'appuient sur une propriété des réels, au moins le théorème des valeurs intermédiaires), mais elle parlera surtout aux matheux : à toi de voir si elle aide à retenir le nom.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Les deux Wikipédia l'affirment : il n'existe aucune démonstration purement algébrique, toutes passent par la continuité ou l'analyse. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fundamental_theorem_of_algebra",
+    "https://fr.wikipedia.org/wiki/Théorème_de_d'Alembert-Gauss"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "dd5823aa-f869-4f5c-b159-cb4fe890ad90",
@@ -936,7 +1028,17 @@
   "id": "e3c6defa-3662-4c80-9f16-cfba2a3c9549",
   "astuce": "Wren, en anglais, c'est le troglodyte, un oiseau minuscule : un nom tout petit sous un dôme immense.",
   "dessin": "non",
-  "pourPierre": "Mot dans le mot, mais anglais (wren = troglodyte mignon) : à toi de voir si le jeu en veut. Sinon, rien d'autre ne trie Wren parmi Jones, Hawksmoor et Vanbrugh, et l'épitaphe est déjà dans l'information."
+  "pourPierre": "Mot dans le mot, mais anglais (wren = troglodyte mignon) : à toi de voir si le jeu en veut. Sinon, rien d'autre ne trie Wren parmi Jones, Hawksmoor et Vanbrugh, et l'épitaphe est déjà dans l'information.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Wren est bien le nom anglais du troglodyte mignon, oiseau de 9 à 10 cm. L'anglais est permis, et c'est la seule accroche qui trie Wren parmi les propositions.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Eurasian_wren",
+    "https://fr.wikipedia.org/wiki/Troglodyte_mignon"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "e4718164-0381-40a6-8f5b-cbf25684961e",
@@ -1074,7 +1176,18 @@
   "id": "ecc0b2a9-c89a-4b2b-b102-78307b4ca22d",
   "astuce": "Le cinéma « bizarre » qu'on a nommé Greek Weird Wave a son chef de file grec : Lánthimos.",
   "dessin": "non",
-  "pourPierre": "Accroche un peu savante : l'étiquette Greek Weird Wave (critique anglophone, 2011) ne parle qu'aux cinéphiles ; elle sert surtout à retenir que le réalisateur est grec, face à un Autrichien, un Suédois et un Québécois. À vider si tu la trouves creuse."
+  "pourPierre": "Accroche un peu savante : l'étiquette Greek Weird Wave (critique anglophone, 2011) ne parle qu'aux cinéphiles ; elle sert surtout à retenir que le réalisateur est grec, face à un Autrichien, un Suédois et un Québécois. À vider si tu la trouves creuse.",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "La Greek Weird Wave, vague « bizarre » du cinéma grec, compte Lánthimos dans ses rangs.",
+   "pourquoi": "Wikipédia (en) range Lánthimos dans la Greek Weird Wave, nommée ainsi par la critique (Steve Rose, The Guardian, 2011), mais ne le dit nulle part chef de file : on retire ce titre.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Greek_Weird_Wave",
+    "https://en.wikipedia.org/wiki/Yorgos_Lanthimos"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ecc3bcee-0c4a-4f7d-995a-5289d1b0a5d0",
@@ -1085,7 +1198,17 @@
   "id": "ecf21f6d-5cea-442a-a71d-8281b8875b15",
   "astuce": "Ōe et Ishiguro ont eu le Nobel ; Murakami, l'éternel favori, l'attend encore.",
   "dessin": "non",
-  "pourPierre": "Astuce périssable : vraie au 24 novembre 2026 (Nobel 2026 à Anne Carson, vérifié) ; à revoir après chaque mois d'octobre."
+  "pourPierre": "Astuce périssable : vraie au 24 novembre 2026 (Nobel 2026 à Anne Carson, vérifié) ; à revoir après chaque mois d'octobre.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Le Nobel 2026 est allé à Anne Carson (annonce du 8 octobre) ; Ōe (1994) et Ishiguro (2017) l'ont eu. Juste aujourd'hui, périssable : à revoir chaque octobre.",
+   "sources": [
+    "https://fr.euronews.com/2026/10/08/la-poetesse-canadienne-anne-carson-remporte-le-prix-nobel-de-litterature-2026",
+    "https://www.livreshebdo.fr/article/la-canadienne-anne-carson-remporte-le-prix-nobel-de-litterature-2026"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "ecfb353a-1ead-449f-a089-765fb4b5cb07",
@@ -1278,7 +1401,17 @@
   "astuce": "Voyant ses os et sa bague, Anna Bertha aurait dit : « J'ai vu ma mort. »",
   "dessin": "utile",
   "idee": "Une main en points pâles ; les os apparaissent peu à peu, plus denses, pendant que la chair s'efface, et l'anneau au doigt s'allume en rose.",
-  "aVerifier": "La phrase « J'ai vu ma mort » est rapportée partout (PBS, National Geographic) mais sans source de première main ; d'où le conditionnel."
+  "aVerifier": "La phrase « J'ai vu ma mort » est rapportée partout (PBS, National Geographic) mais sans source de première main ; d'où le conditionnel.",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "PBS cite la phrase sans réserve, National Geographic « selon certains récits » : le conditionnel de l'astuce est la bonne mesure.",
+   "sources": [
+    "https://www.pbs.org/newshour/health/i-have-seen-my-death-how-the-world-discovered-the-x-ray",
+    "https://www.nationalgeographic.com/science/article/101108-x-rays-google-doodle-115th-anniversary-years-science-pictures"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "fa137025-c5e1-41bf-af69-e6226c3b31c1",

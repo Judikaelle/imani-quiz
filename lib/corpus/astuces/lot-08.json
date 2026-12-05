@@ -359,7 +359,17 @@
   "id": "c20a76c5-bc21-4d47-a8bd-1c24923b10c0",
   "astuce": "MANOR LORDS, les « seigneurs du manoir » : tu y gères un village médiéval en seigneur.",
   "dessin": "non",
-  "pourPierre": "L'information actuelle dit « plus de trois millions de joueurs » : ce sont en fait environ 3 millions d'ajouts à la liste de souhaits avant la sortie (plus d'un million de ventes le premier jour) ; à reformuler ?"
+  "pourPierre": "L'information actuelle dit « plus de trois millions de joueurs » : ce sont en fait environ 3 millions d'ajouts à la liste de souhaits avant la sortie (plus d'un million de ventes le premier jour) ; à reformuler ?",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "L'explication en place parle déjà de « plus de trois millions d'ajouts » (3,2 millions de souhaits selon Hooded Horse), pas de joueurs : rien à reformuler. L'astuce, une traduction du titre, est modeste mais juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Manor_Lords",
+    "https://www.gamedeveloper.com/business/manor-lords-tops-1-million-sales-after-garnering-3-2-million-wishlists"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "c244a784-e287-4a21-a59a-54d03e4bc3ee",
@@ -598,7 +608,17 @@
   "id": "db01315b-ba8c-4cdd-99b1-00a690aa6244",
   "astuce": "Pauling vanta aussi la vitamine C contre le cancer ; les essais de la clinique Mayo n'y virent rien.",
   "pourPierre": "Accroche faible : elle rattache un second engouement à Pauling plutôt qu'elle ne fait retenir son nom ; à vider si elle ne convainc pas.",
-  "dessin": "non"
+  "dessin": "non",
+  "avis": {
+   "decision": "gardee",
+   "pourquoi": "Pauling a promu la vitamine C contre le cancer avec Ewan Cameron, et les essais de la clinique Mayo (Creagan) ne l'ont pas trouvée meilleure qu'un placebo. L'astuce est juste.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Linus_Pauling",
+    "https://en.wikipedia.org/wiki/Vitamin_C_megadosage"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "dcb9db7e-8553-475b-9867-2b7cdb4149f4",
@@ -1066,7 +1086,18 @@
   "id": "231b170f-f5e4-44ad-8cd3-291c7d632091",
   "astuce": "WU, on dirait wǔ, « cinq » en chinois : WU Minxia, la première à cinq titres olympiques en plongeon.",
   "dessin": "non",
-  "pourPierre": "Homophonie approximative : son nom s'écrit 吴 (wú, 2e ton), « cinq » 五 (wǔ, 3e ton). Le « on dirait » couvre-t-il assez l'écart ?"
+  "pourPierre": "Homophonie approximative : son nom s'écrit 吴 (wú, 2e ton), « cinq » 五 (wǔ, 3e ton). Le « on dirait » couvre-t-il assez l'écart ?",
+  "avis": {
+   "decision": "corrigee",
+   "astuce": "WU, presque wǔ, « cinq » en chinois (au ton près) : Wu Minxia, première à cinq titres en plongeon.",
+   "pourquoi": "Le Wiktionnaire confirme : 吴 se dit wú (2e ton), 五 wǔ (3e ton). « On dirait » donnait l'homophonie pour exacte ; « presque », « au ton près » la donne pour ce qu'elle est.",
+   "sources": [
+    "https://en.wiktionary.org/wiki/吳",
+    "https://en.wiktionary.org/wiki/五"
+   ],
+   "par": "Claude",
+   "le": "2026-12-05"
+  }
  },
  {
   "id": "256700b6-3576-4669-b7aa-9fa51cb179b0",
