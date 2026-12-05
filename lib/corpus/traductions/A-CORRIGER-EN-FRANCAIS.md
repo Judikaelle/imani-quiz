@@ -13,7 +13,9 @@ une : les 134 « à adapter » et tout ce que cette page relevait.
   tutoyait, une proposition de plus de 60 caractères, une bonne réponse qui
   se reconnaissait à sa longueur. Chacune a sa note de vérification
   (« Corrigée par Claude, le 5 décembre 2026 : … », sources comprises) et sa
-  ligne au journal des retouches.
+  ligne au journal des retouches. Le tutoiement, lui, n'est pas un défaut
+  (`ASTUCES.md` le permet, et le jeu tutoie partout) : les quatre astuces
+  passées au « on » peuvent le rester, rien n'est à défaire.
 - **100 justes en français**, dont plusieurs signalements qui se trompaient
   (Berlin 1999, Abuja, l'icosaèdre, Typhon, Suger…).
 - **Toutes passent en anglais** : plus aucune question n'est écartée des
@@ -57,5 +59,11 @@ mauvaise proposition a sa note, et les astuces trop longues ou fausses
 **Jérusalem (`7880c1ec`) et le drapeau d'Israël (`9a22d4f7`) sont supprimés**,
 à la demande de Pierre (5 décembre 2026) : aucune partie ne les avait encore
 servies. Les deux bases ont été sauvegardées avant.
+
+Tranchés le même jour avec Pierre : Ronaldo compte **140** buts en Ligue des
+champions (141 avec un tour préliminaire), Kelvin est dit **britannique** (né
+à Belfast), et le Pulitzer posthume de Plath n'est plus « une première » —
+[`../corrections/2026-12-05-ronaldo-kelvin-plath.json`](../corrections/2026-12-05-ronaldo-kelvin-plath.json).
+Ushuaia reste telle quelle : l'énoncé demande une ville argentine.
 
 Le détail : [`../corrections/2026-12-05-capitales-et-drapeaux.json`](../corrections/2026-12-05-capitales-et-drapeaux.json).

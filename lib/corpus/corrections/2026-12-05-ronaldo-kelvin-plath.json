@@ -1,0 +1,40 @@
+[
+  {
+    "id": "d333e6e2-6368-4c1d-9832-255eae17b4b6",
+    "verdict": "corrigee",
+    "fr": {
+      "question": "Quel joueur détient le record du plus grand nombre de buts inscrits dans l’histoire de la Ligue des champions, avec 140 réalisations ?",
+      "explanation": "Ronaldo en a marqué 105 avec le Real Madrid, les autres avec Manchester United et la Juventus. On lit parfois 141 : c’est en comptant un but de tour préliminaire, que le décompte du record laisse de côté.\n\nSource : https://fr.wikipedia.org/wiki/Meilleurs_buteurs_de_la_Ligue_des_champions_de_l%27UEFA ; https://www.guinnessworldrecords.com/world-records/most-champions-league-goals"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_UEFA_Champions_League_top_scorers",
+      "https://www.guinnessworldrecords.com/world-records/most-champions-league-goals"
+    ],
+    "resume": "Le record est de 140 buts, tours préliminaires exclus (Guinness, liste Wikipédia) ; l’énoncé disait 141."
+  },
+  {
+    "id": "0f25b401-e99a-4c47-8559-17e0d3de074c",
+    "verdict": "corrigee",
+    "fr": {
+      "question": "Quel physicien britannique a donné son nom à l’échelle de température absolue du Système international, dont le zéro correspond au zéro absolu ?",
+      "explanation": "Lord Kelvin, né William Thomson à Belfast en 1824, a fait toute sa carrière à Glasgow ; son titre vient de la Kelvin, rivière qui coule près de l’université. Contrairement au Celsius, cette échelle n’a pas de valeurs négatives : elle part du zéro absolu, dont on peut s’approcher sans jamais l’atteindre.\n\nSource : https://fr.wikipedia.org/wiki/William_Thomson_(Lord_Kelvin) ; https://en.wikipedia.org/wiki/Lord_Kelvin"
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/William_Thomson_(Lord_Kelvin)",
+      "https://en.wikipedia.org/wiki/Lord_Kelvin"
+    ],
+    "resume": "« écossais » devient « britannique » : Kelvin est né à Belfast ; l’explication le dit."
+  },
+  {
+    "id": "8ca9ba10-44bc-4739-ae0f-dc1dc0519539",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son unique roman, largement autobiographique, décrit la dépression et l’internement psychiatrique de son héroïne. Plath a reçu à titre posthume le prix Pulitzer de poésie en 1982, pour ses « Collected Poems ».\n\nSource : https://fr.wikipedia.org/wiki/Sylvia_Plath ; https://en.wikipedia.org/wiki/Sylvia_Plath"
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Sylvia_Plath",
+      "https://en.wikipedia.org/wiki/Sylvia_Plath"
+    ],
+    "resume": "Retire « une première » pour le Pulitzer posthume, que les sources ne disent pas ainsi."
+  }
+]

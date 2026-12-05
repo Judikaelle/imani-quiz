@@ -144,6 +144,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.94.1",
+    date: "2026-12-05",
+    heure: "18:48",
+    pousseur: "Pierre",
+    title: "Trois chiffres remis droits",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Trois questions corrigées**&nbsp;: Cristiano Ronaldo compte 140 buts en Ligue des champions, pas 141 — le 141ᵉ venait d’un tour préliminaire&nbsp;; Lord Kelvin, né à Belfast, est dit britannique et non écossais&nbsp;; et le Pulitzer posthume de Sylvia Plath n’est plus présenté comme une première.",
+      },
+      {
+        kind: "changement",
+        text: "**Deux questions retirées**&nbsp;: celle sur la capitale d’Israël et celle sur son drapeau ne sortent plus en partie.",
+      },
+    ],
+  },
+  {
     version: "0.94.0",
     date: "2026-12-05",
     heure: "13:06",
