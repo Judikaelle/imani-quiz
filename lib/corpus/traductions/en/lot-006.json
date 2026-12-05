@@ -454,25 +454,6 @@
     "astuce": "Black-yellow-red vertical stripes: Belgium. Germany has the same colors, lying down."
   },
   {
-    "id": "9a22d4f7-1a48-426c-b388-0d3f3ca873dd",
-    "statut": "traduite",
-    "enonce": "Which country's flag is this?",
-    "reponse": "Israel",
-    "choix": [
-      "Israel",
-      "Argentina",
-      "Greece",
-      "Uruguay"
-    ],
-    "notesParChoix": {
-      "Argentina": "Sky blue-white-sky blue, with the Sun of May.",
-      "Greece": "Nine blue and white stripes, a white cross in the canton.",
-      "Uruguay": "Nine white and blue stripes, with the Sun of May in the canton."
-    },
-    "explication": "The Zionist movement adopted it as early as 1897, more than fifty years before the state. Israel officially took it up on 28 October 1948.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Israel ; https://fr.wikipedia.org/wiki/Drapeau_d'Israël",
-    "astuce": "Two blue stripes on white, as on a prayer shawl, with the Star of David in the center: Israel."
-  },
-  {
     "id": "5f2c6659-5250-4a4b-a375-a74c8705d795",
     "statut": "traduite",
     "enonce": "Which country's flag is this?",

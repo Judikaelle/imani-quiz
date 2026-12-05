@@ -54,8 +54,8 @@ vérifiés contre deux sources citées, en français et en anglais. Chaque
 mauvaise proposition a sa note, et les astuces trop longues ou fausses
 (Bakou, Berne, Bratislava, Astana, Kiev, Le Caire…) sont reprises.
 
-Jérusalem (`7880c1ec`) reste **à trancher par Pierre** : l'énoncé en fait la
-capitale d'Israël sans nuance ; l'explication dit désormais que ce statut
-n'est pas reconnu par la plupart des États.
+**Jérusalem (`7880c1ec`) et le drapeau d'Israël (`9a22d4f7`) sont supprimés**,
+à la demande de Pierre (5 décembre 2026) : aucune partie ne les avait encore
+servies. Les deux bases ont été sauvegardées avant.
 
 Le détail : [`../corrections/2026-12-05-capitales-et-drapeaux.json`](../corrections/2026-12-05-capitales-et-drapeaux.json).
