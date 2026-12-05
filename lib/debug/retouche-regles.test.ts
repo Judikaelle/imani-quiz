@@ -9,6 +9,7 @@ import {
   noteALaMain,
   resumerRetouche,
   type Saisie,
+  saisieDe,
   valider,
   versionDe,
 } from "./retouche-regles";
@@ -25,24 +26,6 @@ const QCM: EtatQuestion = {
   difficulty: "facile",
   variantes: null,
 };
-
-/** La saisie qui reproduit exactement QCM — chaque test n'en change qu'un trait. */
-function saisieDe(etat: EtatQuestion, retouche: Partial<Saisie> = {}): Saisie {
-  const choix = etat.choices ?? [];
-  return {
-    question: etat.question,
-    propositions: [...choix],
-    bonne: choix.indexOf(etat.answer),
-    notes: choix.map((c) => etat.choiceNotes?.[c] ?? ""),
-    reponse: etat.mode === "libre" ? etat.answer : "",
-    acceptees: etat.acceptedAnswers ?? [],
-    explication: etat.explanation ?? "",
-    astuce: etat.mnemonic ?? "",
-    niveau: etat.difficulty ?? "",
-    variantes: etat.variantes ?? [],
-    ...retouche,
-  };
-}
 
 function valide(resultat: ReturnType<typeof valider>): EtatQuestion {
   assert.ok("etat" in resultat, `refusée : ${"erreurs" in resultat ? resultat.erreurs.join(" ; ") : ""}`);
