@@ -1,0 +1,102 @@
+[
+  {
+    "id": "9dd0d8d3-1189-4769-9e8d-25aead0b3287",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Russie n'est pas membre de l'OCDE, contrairement à France, États-Unis, Turquie. L'organisation comptait 38 États membres en 2025.\n\nSource : https://www.wikidata.org/wiki/Q159 ; https://www.oecd.org/en/about/members-partners.html"
+    },
+    "sources": [
+      "https://www.oecd.org/en/about/members-partners.html",
+      "https://www.romania-insider.com/business/romania-4th-favorable-opinion-oecd-april-2026"
+    ],
+    "resume": "Le nombre de membres de l'OCDE est daté : 38 en 2025, la Roumanie étant en fin d'adhésion en 2026."
+  },
+  {
+    "id": "0dcddf55-08b1-4799-a7e5-1ade837ad45f",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Inde n'est pas membre de l'OCDE, contrairement à Japon, Italie, Allemagne. L'organisation comptait 38 États membres en 2025.\n\nSource : https://www.wikidata.org/wiki/Q668 ; https://www.oecd.org/en/about/members-partners.html"
+    },
+    "sources": [
+      "https://www.oecd.org/en/about/members-partners.html",
+      "https://www.romania-insider.com/business/romania-4th-favorable-opinion-oecd-april-2026"
+    ],
+    "resume": "Le nombre de membres de l'OCDE est daté : 38 en 2025, la Roumanie étant en fin d'adhésion en 2026."
+  },
+  {
+    "id": "b2a0d37d-cc79-4697-83d3-fc315d5c6203",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Fondée en 1961 pour prendre la suite de l'OECE, qui avait réparti l'aide du plan Marshall, l'OCDE réunit des économies de marché : l'Australie, la Finlande et le Mexique en sont membres, la république populaire de Chine non. L'organisation comptait 38 pays membres en 2025, depuis l'entrée de la Colombie, en 2020, et du Costa Rica, en 2021 ; d'autres, dont le Brésil, l'Argentine et l'Indonésie, sont en discussion pour la rejoindre."
+    },
+    "sources": [
+      "https://www.oecd.org/en/about/members-partners.html",
+      "https://www.romania-insider.com/business/romania-4th-favorable-opinion-oecd-april-2026"
+    ],
+    "resume": "Le nombre de membres de l'OCDE est daté : 38 en 2025, la Roumanie étant en fin d'adhésion en 2026."
+  },
+  {
+    "id": "2764c7df-f1da-4a7c-baa6-68e2cea6945e",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Égypte n'est pas membre de l'OCDE, contrairement à Canada, Espagne, Royaume-Uni. L'organisation comptait 38 États membres en 2025.\n\nSource : https://www.wikidata.org/wiki/Q79 ; https://www.oecd.org/en/about/members-partners.html"
+    },
+    "sources": [
+      "https://www.oecd.org/en/about/members-partners.html",
+      "https://www.romania-insider.com/business/romania-4th-favorable-opinion-oecd-april-2026"
+    ],
+    "resume": "Le nombre de membres de l'OCDE est daté : 38 en 2025, la Roumanie étant en fin d'adhésion en 2026."
+  },
+  {
+    "id": "208a8a78-bfd8-4578-bf62-4c7f61c6ab52",
+    "verdict": "corrigee",
+    "fr": {
+      "question": "Comment s'appelle l'isotope de l'hydrogène dont le noyau compte un proton et un neutron ?",
+      "choices": [
+        "Le deutérium",
+        "Le tritium",
+        "Le protium",
+        "L'hélium 3"
+      ],
+      "answer": "Le deutérium",
+      "choiceNotes": {
+        "Le tritium": "Un proton et deux neutrons : c'est l'isotope radioactif de l'hydrogène.",
+        "Le protium": "Un proton, aucun neutron : c'est l'hydrogène ordinaire, de loin le plus courant.",
+        "L'hélium 3": "Deux protons et un neutron : ce n'est plus de l'hydrogène, mais de l'hélium."
+      },
+      "explanation": "Découvert par Harold Urey, qui le publie en 1932 et reçoit pour cela le prix Nobel de chimie en 1934, le deutérium forme l'« eau lourde ». Dans l'eau de mer, on en compte environ un atome pour 6 400 atomes d'hydrogène.\n\nSource : https://fr.wikipedia.org/wiki/Deut%C3%A9rium ; https://www.nobelprize.org/prizes/chemistry/1934/summary/",
+      "mnemonic": "DEUtérium comme DEUx : deux particules dans le noyau, un proton et un neutron."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Deuterium",
+      "https://www.nobelprize.org/prizes/chemistry/1934/summary/"
+    ],
+    "resume": "Doublon de 11e755c0 (isotopes), réécrit à la demande de Pierre en une question sur le deutérium."
+  },
+  {
+    "id": "066735cc-cc85-484a-9ec8-fe5971ba3f1f",
+    "verdict": "corrigee",
+    "fr": {
+      "question": "Quel médecin écossais a isolé l'azote en 1772, sous le nom d'« air méphitique » ?",
+      "choices": [
+        "Daniel Rutherford",
+        "Antoine Lavoisier",
+        "Joseph Priestley",
+        "Henry Cavendish"
+      ],
+      "answer": "Daniel Rutherford",
+      "choiceNotes": {
+        "Antoine Lavoisier": "Il a baptisé ce gaz « azote », « privé de vie », mais ne l'a pas isolé le premier.",
+        "Joseph Priestley": "Il étudiait le même gaz à la même époque, mais on lui doit surtout l'oxygène, en 1774.",
+        "Henry Cavendish": "Il avait obtenu ce gaz sans publier ; on lui doit surtout l'hydrogène, en 1766."
+      },
+      "explanation": "Dans sa thèse d'Édimbourg, Daniel Rutherford décrit l'air qui reste après qu'une souris et une bougie ont consumé le reste : il éteint les flammes et étouffe les êtres vivants. Lavoisier le nomme « azote » ; l'anglais dit « nitrogen », d'après le « nitrogène » de Chaptal (1790).\n\nSource : https://en.wikipedia.org/wiki/Daniel_Rutherford ; https://www.lindahall.org/about/news/scientist-of-the-day/daniel-rutherford/",
+      "mnemonic": "Daniel, pas Ernest : un Rutherford isole l'azote en 1772, l'autre trouve le noyau atomique en 1911."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Daniel_Rutherford",
+      "https://www.lindahall.org/about/news/scientist-of-the-day/daniel-rutherford/"
+    ],
+    "resume": "Doublon de b5547704 (le gaz de 78 % de l'air), réécrit à la demande de Pierre en une question sur la découverte de l'azote."
+  }
+]

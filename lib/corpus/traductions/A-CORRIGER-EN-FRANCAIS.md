@@ -23,21 +23,21 @@ une : les 134 « à adapter » et tout ce que cette page relevait.
 Le détail, question par question — ce qui a changé, pourquoi, contre quelles
 sources : [`../corrections/2026-12-05-releve-de-la-traduction.json`](../corrections/2026-12-05-releve-de-la-traduction.json).
 
-## Ce qui reste, pour Pierre
+## Tranché le 5 décembre 2026
 
-- **Doublons** — on ne supprime rien sans toi :
-  - les isotopes, 208a8a78 et 11e755c0 (lot 014), posent la même question ;
-  - « diazote » et « azote » (lot 015) n'en font plus qu'une en anglais, où
-    les deux se disent *nitrogen* ;
-  - la Joconde, 37e79af5 (lot 020), en double avec une question du lot 004 ;
-  - Newton et Leibniz, 89a497a3 et c902090c, se posent à l'envers l'une de
-    l'autre.
-- **À confirmer** :
-  - l'OCDE est dite à **38 membres** : c'est sûr jusqu'en avril 2026, mais
-    l'adhésion de la Roumanie était alors en cours ;
-  - **Klæbo, « 11 ors »** : repris tel quel ;
-  - **Truffaut, « 21 longs métrages »** : une seule source lue confirme le
-    chiffre.
+- **Doublons** : les isotopes (208a8a78) et l'azote (066735cc) sont réécrits,
+  à la demande de Pierre, en deux questions neuves — le deutérium, et Daniel
+  Rutherford qui isole l'azote en 1772. Les trois questions sur la Joconde
+  (le peintre, le musée, le titre) et Newton–Leibniz (qui d'autre, et sous
+  quel nom) ne sont pas des doublons : gardées.
+- **Faits** : Klæbo a bien onze titres olympiques depuis Milan-Cortina 2026,
+  Truffaut 21 longs métrages. L'OCDE est dite « 38 membres en 2025 » : la
+  Roumanie était en fin d'adhésion en 2026, sans entrée confirmée.
+
+Le détail : [`../corrections/2026-12-05-doublons-et-ocde.json`](../corrections/2026-12-05-doublons-et-ocde.json).
+
+## Ce qui reste
+
 - **Forme, sans urgence** :
   - **bonne réponse pas en tête** dans la base pour une partie des questions
     de géographie (23 dans le lot 006) ;

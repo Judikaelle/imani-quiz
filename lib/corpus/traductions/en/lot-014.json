@@ -665,17 +665,21 @@
   {
     "id": "208a8a78-bfd8-4578-bf62-4c7f61c6ab52",
     "statut": "traduite",
-    "enonce": "What do you call two atoms of the same chemical element that have a different number of neutrons?",
-    "reponse": "Isotopes",
+    "enonce": "What is the hydrogen isotope whose nucleus has one proton and one neutron?",
+    "reponse": "Deuterium",
     "choix": [
-      "Isotopes",
-      "Isomers",
-      "Ions",
-      "Allotropes"
+      "Deuterium",
+      "Tritium",
+      "Protium",
+      "Helium-3"
     ],
-    "notesParChoix": null,
-    "explication": "Carbon-12 and carbon-14, used for dating, are two isotopes of the same element, carbon — they have the same number of protons but not the same number of neutrons.\n\nSource: https://fr.wikipedia.org/wiki/Isotope",
-    "astuce": "ISOTOPE, from the Greek isos, “same,” and topos, “place”: the same box in the periodic table."
+    "notesParChoix": {
+      "Tritium": "One proton and two neutrons: the radioactive isotope of hydrogen.",
+      "Protium": "One proton and no neutron: ordinary hydrogen, by far the most common.",
+      "Helium-3": "Two protons and one neutron: no longer hydrogen, but helium."
+    },
+    "explication": "Discovered by Harold Urey, who published it in 1932 and won the 1934 Nobel Prize in Chemistry for it, deuterium makes up \"heavy water\". Seawater holds roughly one deuterium atom for every 6,400 hydrogen atoms.\n\nSource: https://en.wikipedia.org/wiki/Deuterium ; https://www.nobelprize.org/prizes/chemistry/1934/summary/",
+    "astuce": "DEUterium, like DUO: two particles in the nucleus, a proton and a neutron."
   },
   {
     "id": "11e755c0-20fa-4349-8f55-6e0ff8e76212",

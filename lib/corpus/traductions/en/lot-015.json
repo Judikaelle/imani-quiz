@@ -670,17 +670,21 @@
   {
     "id": "066735cc-cc85-484a-9ec8-fe5971ba3f1f",
     "statut": "traduite",
-    "enonce": "Which gas is the most abundant in Earth's atmosphere, by volume?",
-    "reponse": "Nitrogen",
+    "enonce": "Which Scottish physician isolated nitrogen in 1772, calling it \"noxious air\"?",
+    "reponse": "Daniel Rutherford",
     "choix": [
-      "Nitrogen",
-      "Oxygen",
-      "Carbon dioxide",
-      "Argon"
+      "Daniel Rutherford",
+      "Antoine Lavoisier",
+      "Joseph Priestley",
+      "Henry Cavendish"
     ],
-    "notesParChoix": null,
-    "explication": "Nitrogen (N2) makes up about 78% of the atmosphere, compared with about 21% for oxygen — a proportion often underestimated in the popular imagination.\n\nSource: https://fr.wikipedia.org/wiki/Diazote",
-    "astuce": "The French still call it azote, \"lifeless\": the gas that feeds nothing is the one you breathe most."
+    "notesParChoix": {
+      "Antoine Lavoisier": "He named the gas \"azote\", \"lifeless\", but was not the first to isolate it.",
+      "Joseph Priestley": "He studied the same gas at the time, but is mainly known for oxygen, in 1774.",
+      "Henry Cavendish": "He obtained the gas without publishing; he is mainly known for hydrogen, in 1766."
+    },
+    "explication": "In his Edinburgh thesis, Daniel Rutherford described the air left after a mouse and a candle had used up the rest: it put out flames and suffocated living things. Lavoisier called it \"azote\"; the English \"nitrogen\" comes from Chaptal's \"nitrogène\" (1790).\n\nSource: https://en.wikipedia.org/wiki/Daniel_Rutherford ; https://www.lindahall.org/about/news/scientist-of-the-day/daniel-rutherford/",
+    "astuce": "Daniel, not Ernest: one Rutherford isolated nitrogen in 1772, the other found the nucleus in 1911."
   },
   {
     "id": "1c779e5d-cbe2-4af3-bbe2-6f39a81e5bea",
