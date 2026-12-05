@@ -10,8 +10,12 @@
    "Liechtenstein",
    "San Marino"
   ],
-  "notesParChoix": null,
-  "explication": "Monaco is the capital of Monaco (Europe).\n\nSource: https://www.wikidata.org/wiki/Q235#inverse",
+  "notesParChoix": {
+   "Andorra": "A Pyrenean principality whose capital is Andorra la Vella.",
+   "Liechtenstein": "An Alpine principality whose capital is Vaduz.",
+   "San Marino": "A microstate surrounded by Italy, whose capital is also called San Marino."
+  },
+  "explication": "At 2.08 km², Monaco is the second-smallest state in the world, after Vatican City, and the most densely populated.\n\nSource: https://fr.wikipedia.org/wiki/Monaco ; https://en.wikipedia.org/wiki/Monaco",
   "astuce": "Monaco is a city-state: the city is the country, there's nothing else to name."
  },
  {
@@ -40,8 +44,12 @@
    "Kazakhstan",
    "Ukraine"
   ],
-  "notesParChoix": null,
-  "explication": "Moscow is the capital of Russia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q159#inverse",
+  "notesParChoix": {
+   "Belarus": "Western neighbour, whose capital is Minsk.",
+   "Kazakhstan": "Central Asian neighbour, whose capital is Astana.",
+   "Ukraine": "South-western neighbour, whose capital is Kyiv."
+  },
+  "explication": "Moscow is first mentioned in 1147: a chronicle names it as the meeting place of Prince Yuri Dolgorukiy and Sviatoslav Olgovich.\n\nSource: https://fr.wikipedia.org/wiki/Moscou ; https://en.wikipedia.org/wiki/Moscow",
   "astuce": "Moscow, on the Moskva, the river that gives the city its name: Russia."
  },
  {
@@ -70,8 +78,12 @@
    "Tanzania",
    "Ethiopia"
   ],
-  "notesParChoix": null,
-  "explication": "Nairobi is the capital of Kenya (Africa).\n\nSource: https://www.wikidata.org/wiki/Q114#inverse",
+  "notesParChoix": {
+   "Uganda": "Western neighbour, whose capital is Kampala.",
+   "Tanzania": "Southern neighbour, whose capital is Dodoma.",
+   "Ethiopia": "Northern neighbour, whose capital is Addis Ababa."
+  },
+  "explication": "Its name comes from the Maasai Enkare Nyirobi, \"the place of cool waters\". Born as a depot on the Uganda Railway, the city has a national park within its own boundaries.\n\nSource: https://fr.wikipedia.org/wiki/Nairobi ; https://en.wikipedia.org/wiki/Nairobi",
   "astuce": "Nairobi: Kenya, which straddles the equator and takes its name from its mountain, Mount Kenya."
  },
  {
@@ -85,8 +97,12 @@
    "Laos",
    "Thailand"
   ],
-  "notesParChoix": null,
-  "explication": "Naypyidaw is the capital of Myanmar (Asia).\n\nSource: https://www.wikidata.org/wiki/Q836#inverse",
+  "notesParChoix": {
+   "Bangladesh": "Western neighbour, whose capital is Dhaka.",
+   "Laos": "Eastern neighbour, whose capital is Vientiane.",
+   "Thailand": "South-eastern neighbour, whose capital is Bangkok."
+  },
+  "explication": "Its name means \"abode of kings\". A new city built for the government, it has a 20-lane boulevard that, like most of its roads, is largely empty.\n\nSource: https://fr.wikipedia.org/wiki/Naypyidaw ; https://en.wikipedia.org/wiki/Naypyidaw",
   "astuce": "Naypyidaw was built from scratch and proclaimed capital in 2005, replacing Yangon: Myanmar."
  },
  {
@@ -205,8 +221,12 @@
    "Kazakhstan",
    "Kyrgyzstan"
   ],
-  "notesParChoix": null,
-  "explication": "Ulaanbaatar is the capital of Mongolia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q711#inverse",
+  "notesParChoix": {
+   "Bhutan": "A Himalayan kingdom whose capital is Thimphu.",
+   "Kazakhstan": "A Central Asian country whose capital is Astana.",
+   "Kyrgyzstan": "A Central Asian country whose capital is Bishkek."
+  },
+  "explication": "Founded in 1639 as a nomadic Buddhist monastery, the city moved many times before settling for good in 1778 on the Tuul River.\n\nSource: https://fr.wikipedia.org/wiki/Oulan-Bator ; https://en.wikipedia.org/wiki/Ulaanbaatar",
   "astuce": "Ulaanbaatar, “the red hero”: Mongolia, home to the coldest capital in the world."
  },
  {
@@ -220,8 +240,12 @@
    "Costa Rica",
    "United States"
   ],
-  "notesParChoix": null,
-  "explication": "Panama City is the capital of Panama (North America).\n\nSource: https://www.wikidata.org/wiki/Q804#inverse",
+  "notesParChoix": {
+   "Colombia": "Panama was part of it until 1903; its capital is Bogotá.",
+   "Costa Rica": "Western neighbour, whose capital is San José.",
+   "United States": "They built the Panama Canal; their capital is Washington."
+  },
+  "explication": "Founded in 1519, Panama City was the first European settlement on the Pacific coast of the Americas. Destroyed by the privateer Henry Morgan in 1671, it was rebuilt in 1673 on a new site, today's Casco Viejo.\n\nSource: https://fr.wikipedia.org/wiki/Panama_(ville) ; https://en.wikipedia.org/wiki/Panama_City",
   "astuce": "Panama: the city and the country share the same name, like Kuwait, Djibouti or Singapore."
  },
  {
@@ -254,8 +278,12 @@
    "Italy",
    "Switzerland"
   ],
-  "notesParChoix": null,
-  "explication": "Paris is the capital of France (Europe).\n\nSource: https://www.wikidata.org/wiki/Q142#inverse",
+  "notesParChoix": {
+   "Belgium": "Northern neighbour, whose capital is Brussels.",
+   "Italy": "South-eastern neighbour, whose capital is Rome.",
+   "Switzerland": "Eastern neighbour, whose federal capital is Bern."
+  },
+  "explication": "Paris lost the seat of power for a while: Louis XIV moved the government to Versailles in 1682, and the king was only forced back to live in Paris in 1789.\n\nSource: https://fr.wikipedia.org/wiki/Paris ; https://en.wikipedia.org/wiki/Paris",
   "astuce": "Paris is named for the Parisii, the Gaulish tribe that settled on the Île de la Cité: France."
  },
  {
@@ -269,8 +297,12 @@
    "Thailand",
    "Vietnam"
   ],
-  "notesParChoix": null,
-  "explication": "Phnom Penh is the capital of Cambodia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q424#inverse",
+  "notesParChoix": {
+   "Laos": "Northern neighbour, whose capital is Vientiane.",
+   "Thailand": "Western neighbour, whose capital is Bangkok.",
+   "Vietnam": "Eastern neighbour, whose capital is Hanoi."
+  },
+  "explication": "The city became the capital in the 15th century, when King Ponhea Yat left Angkor after its capture by Siam. In 1975 the Khmer Rouge emptied it, forcing its people into farm labour.\n\nSource: https://fr.wikipedia.org/wiki/Phnom_Penh ; https://en.wikipedia.org/wiki/Phnom_Penh",
   "astuce": "Phnom Penh, “Penh's hill,” named for the lady who had a shrine built there: Cambodia."
  },
  {
@@ -314,8 +346,12 @@
    "Poland",
    "Slovakia"
   ],
-  "notesParChoix": null,
-  "explication": "Prague is the capital of the Czech Republic (Europe).\n\nSource: https://www.wikidata.org/wiki/Q213#inverse",
+  "notesParChoix": {
+   "Austria": "Southern neighbour, whose capital is Vienna.",
+   "Poland": "Northern neighbour, whose capital is Warsaw.",
+   "Slovakia": "The other half of former Czechoslovakia; its capital is Bratislava."
+  },
+  "explication": "In the 14th century, Emperor Charles IV made it the capital of the Holy Roman Empire and founded Charles University there, the oldest in Central Europe.\n\nSource: https://fr.wikipedia.org/wiki/Prague ; https://en.wikipedia.org/wiki/Prague",
   "astuce": "Prague, Praha, “the threshold”: the ford on the Vltava, in the Czech Republic, old Bohemia."
  },
  {
@@ -329,8 +365,12 @@
    "Russia",
    "China"
   ],
-  "notesParChoix": null,
-  "explication": "Pyongyang is the capital of North Korea (Asia).\n\nSource: https://www.wikidata.org/wiki/Q423#inverse",
+  "notesParChoix": {
+   "South Korea": "The neighbouring country, whose capital is Seoul.",
+   "Russia": "North-eastern neighbour, whose capital is Moscow.",
+   "China": "Northern neighbour, whose capital is Beijing."
+  },
+  "explication": "Capital of the kingdom of Goguryeo from 427, the city has also been called Ryugyong, \"the capital of willows\".\n\nSource: https://fr.wikipedia.org/wiki/Pyongyang ; https://en.wikipedia.org/wiki/Pyongyang",
   "astuce": "Pyongyang, “the flat land,” is in North Korea; Seoul is in the south."
  },
  {
@@ -344,8 +384,12 @@
    "Mongolia",
    "Taiwan"
   ],
-  "notesParChoix": null,
-  "explication": "Beijing is the capital of the People's Republic of China (Asia).\n\nSource: https://www.wikidata.org/wiki/Q148#inverse",
+  "notesParChoix": {
+   "South Korea": "A country whose capital is Seoul.",
+   "Mongolia": "Northern neighbour, whose capital is Ulaanbaatar.",
+   "Taiwan": "Seat of the Republic of China, whose capital is Taipei."
+  },
+  "explication": "In 1928, China's capital moved to Nanjing and Beijing was renamed Beiping. In 1949, Mao proclaimed the People's Republic from Tiananmen, and the city became the capital again.\n\nSource: https://fr.wikipedia.org/wiki/Pékin ; https://en.wikipedia.org/wiki/Beijing",
   "astuce": "Beijing, “the northern capital”: Nanjing was the southern one."
  },
  {

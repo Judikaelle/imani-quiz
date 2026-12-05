@@ -199,8 +199,12 @@
       "Malaysia",
       "Uruguay"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of the United States (North America).\n\nSource: https://www.wikidata.org/wiki/Q30",
+    "notesParChoix": {
+      "Chile": "A single white star on a blue square, white and red bands.",
+      "Malaysia": "Fourteen red and white stripes, a yellow crescent and star on a blue canton.",
+      "Uruguay": "Nine white and blue stripes, with the Sun of May in the canton."
+    },
+    "explication": "It has had 27 versions: each new state adds a star, made official the following 4 July. The current one dates from 4 July 1960, after Hawaii joined, and is the longest-used.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_the_United_States ; https://fr.wikipedia.org/wiki/Drapeau_des_États-Unis",
     "astuce": "Fifty stars for today's states, thirteen stripes for the founding colonies: the United States."
   },
   {
@@ -214,8 +218,12 @@
       "Italy",
       "Mexico"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of France (Europe).\n\nSource: https://www.wikidata.org/wiki/Q142",
+    "notesParChoix": {
+      "Belgium": "Black, yellow and red vertical stripes.",
+      "Italy": "Green, white and red vertical stripes.",
+      "Mexico": "Green-white-red vertical, with the eagle and snake in the center."
+    },
+    "explication": "It was adopted on 15 February 1794, designed, by tradition, by the painter Jacques-Louis David. Article 2 of the 1958 Constitution makes it the national emblem.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_France ; https://fr.wikipedia.org/wiki/Drapeau_de_la_France",
     "astuce": "Blue-white-red vertical stripes: the king's white set between the blue and red of Paris."
   },
   {
@@ -229,8 +237,12 @@
       "Pakistan",
       "Tunisia"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Turkey (Europe).\n\nSource: https://www.wikidata.org/wiki/Q43",
+    "notesParChoix": {
+      "Azerbaijan": "Azerbaijan's flag: blue, red and green, white crescent and star on the red band.",
+      "Pakistan": "Pakistan's flag: white crescent and star on green, with a white band at the hoist.",
+      "Tunisia": "Tunisia's flag: red crescent and star inside a centered white disc."
+    },
+    "explication": "Nicknamed al bayrak, \"the red flag\", it carries on the Ottoman Empire's flag introduced in 1844. The Turkish Flag Law of 1936 fixed its exact proportions.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_de_la_Turquie ; https://en.wikipedia.org/wiki/Flag_of_Turkey",
     "astuce": "Red, white crescent and star near the hoist: Turkey. Tunisia's sit in a centered white disc."
   },
   {
@@ -274,8 +286,12 @@
       "Belgium",
       "Uganda"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Germany (Europe).\n\nSource: https://www.wikidata.org/wiki/Q183",
+    "notesParChoix": {
+      "Angola": "Red over black, with a yellow half cogwheel, machete and star.",
+      "Belgium": "Black, yellow and red vertical stripes.",
+      "Uganda": "Six black-yellow-red stripes, and a crowned crane in a white disc."
+    },
+    "explication": "These colors are said to come from the uniforms of the Lützow Free Corps, volunteers raised against Napoleon: black, with red facings and gold buttons.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Germany ; https://fr.wikipedia.org/wiki/Drapeau_de_l'Allemagne",
     "astuce": "Black-red-gold horizontal stripes: Germany. Belgium has the same colors, standing up."
   },
   {
@@ -289,8 +305,12 @@
       "Norway",
       "Sweden"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Finland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q33",
+    "notesParChoix": {
+      "Iceland": "Blue field, red cross edged in white.",
+      "Norway": "Red field, blue cross edged in white.",
+      "Sweden": "Blue field, yellow cross."
+    },
+    "explication": "In Finnish it is called siniristilippu, \"the blue cross flag\". It was adopted in 1918, shortly after independence in 1917.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Finland ; https://fr.wikipedia.org/wiki/Drapeau_de_la_Finlande",
     "astuce": "Blue cross on white: the Scandinavian cross, the blue of lakes on snow. Finland."
   },
   {
@@ -319,8 +339,12 @@
       "New Zealand",
       "United Kingdom"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Australia (Oceania).\n\nSource: https://www.wikidata.org/wiki/Q408",
+    "notesParChoix": {
+      "Brazil": "A yellow rhombus on green, with a starry blue globe.",
+      "New Zealand": "Union Jack and four white-edged red stars, with no large star under the Jack.",
+      "United Kingdom": "The Union Jack alone, with no stars."
+    },
+    "explication": "It was chosen through a competition in 1901, after federation. In the winning design, the Southern Cross stars had five to nine points according to their brightness; the Admiralty later standardized them.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Australia ; https://fr.wikipedia.org/wiki/Drapeau_de_l'Australie",
     "astuce": "Union Jack, Southern Cross, and a big seven-pointed star: six states plus the territories."
   },
   {
@@ -334,8 +358,12 @@
       "Portugal",
       "Zimbabwe"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Spain (Europe).\n\nSource: https://www.wikidata.org/wiki/Q29",
+    "notesParChoix": {
+      "South Africa": "A green Y edged in white and gold, with red, blue and a black triangle.",
+      "Portugal": "Green and red, with the armillary sphere.",
+      "Zimbabwe": "Green, yellow, red and black stripes, a white triangle with the Zimbabwe Bird."
+    },
+    "explication": "It comes from the ensign Charles III chose for his navy in 1785: a flag that could no longer be mistaken at sea for those of other nations.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Spain ; https://fr.wikipedia.org/wiki/Drapeau_de_l'Espagne",
     "astuce": "Red-yellow-red, the yellow twice as wide, with the arms toward the hoist: Spain."
   },
   {
@@ -349,8 +377,12 @@
       "Fiji",
       "New Zealand"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of the United Kingdom (Europe).\n\nSource: https://www.wikidata.org/wiki/Q145",
+    "notesParChoix": {
+      "Australia": "Union Jack, Southern Cross and a large seven-pointed star.",
+      "Fiji": "Light blue, Union Jack in the canton and a shield in the fly.",
+      "New Zealand": "Union Jack and four white-edged red stars, with no large star under the Jack."
+    },
+    "explication": "Wales does not appear on it: it was already part of the Kingdom of England when the flag was created. In 2007, an MP proposed adding the Welsh dragon.\n\nSource: https://en.wikipedia.org/wiki/Union_Jack ; https://fr.wikipedia.org/wiki/Drapeau_du_Royaume-Uni",
     "astuce": "Union Jack: crosses of St. George, St. Andrew, St. Patrick (England, Scotland, Ireland): the UK."
   },
   {
@@ -394,8 +426,12 @@
       "Poland",
       "Switzerland"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Ukraine (Europe).\n\nSource: https://www.wikidata.org/wiki/Q212",
+    "notesParChoix": {
+      "Albania": "Albania's flag: a black double-headed eagle on red.",
+      "Poland": "Poland's flag: white over red.",
+      "Switzerland": "Switzerland's flag: a white cross on a square red field."
+    },
+    "explication": "These colors flew over the town hall of Lemberg, today's Lviv, in 1848. The flag was adopted in 1918 by the Ukrainian People's Republic, and again after the Soviet Union broke up.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_de_l'Ukraine ; https://en.wikipedia.org/wiki/Flag_of_Ukraine",
     "astuce": "Two horizontal stripes, blue over yellow: the sky over wheat fields. Ukraine."
   },
   {
@@ -409,8 +445,12 @@
       "France",
       "Italy"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Belgium (Europe).\n\nSource: https://www.wikidata.org/wiki/Q31",
+    "notesParChoix": {
+      "Germany": "Black, red and gold horizontal stripes.",
+      "France": "Blue, white and red vertical stripes.",
+      "Italy": "Green, white and red vertical stripes."
+    },
+    "explication": "These are the colors of the former Duchy of Brabant. In 1830 the insurgents flew them in horizontal stripes; the official flag of 1831 turned them vertical.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Belgium ; https://fr.wikipedia.org/wiki/Drapeau_de_la_Belgique",
     "astuce": "Black-yellow-red vertical stripes: Belgium. Germany has the same colors, lying down."
   },
   {
@@ -424,8 +464,12 @@
       "Greece",
       "Uruguay"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Israel (Asia).\n\nSource: https://www.wikidata.org/wiki/Q801",
+    "notesParChoix": {
+      "Argentina": "Sky blue-white-sky blue, with the Sun of May.",
+      "Greece": "Nine blue and white stripes, a white cross in the canton.",
+      "Uruguay": "Nine white and blue stripes, with the Sun of May in the canton."
+    },
+    "explication": "The Zionist movement adopted it as early as 1897, more than fifty years before the state. Israel officially took it up on 28 October 1948.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Israel ; https://fr.wikipedia.org/wiki/Drapeau_d'Israël",
     "astuce": "Two blue stripes on white, as on a prayer shawl, with the Star of David in the center: Israel."
   },
   {
@@ -439,8 +483,12 @@
       "Israel",
       "Switzerland"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Greece (Europe).\n\nSource: https://www.wikidata.org/wiki/Q41",
+    "notesParChoix": {
+      "Argentina": "Sky blue-white-sky blue, with the Sun of May.",
+      "Israel": "White, two blue stripes and the Star of David.",
+      "Switzerland": "A white cross on a red square."
+    },
+    "explication": "Long the naval ensign, this design has been the sole national flag only since 1978. The white cross in the canton symbolizes Christianity.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Greece ; https://fr.wikipedia.org/wiki/Drapeau_de_la_Grèce",
     "astuce": "Nine stripes for the nine syllables of the cry for independence, and a white cross: Greece."
   },
   {
@@ -454,8 +502,12 @@
       "Uruguay",
       "United States"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Chile (South America).\n\nSource: https://www.wikidata.org/wiki/Q298",
+    "notesParChoix": {
+      "Malaysia": "Fourteen red and white stripes, a yellow crescent and star on a blue canton.",
+      "Uruguay": "Nine white and blue stripes, with the Sun of May in the canton.",
+      "United States": "Fifty stars and thirteen red and white stripes."
+    },
+    "explication": "Nicknamed \"the Lone Star\", it was adopted in 1817. The blue is read as the sky and the Pacific, the white as the Andes snow, the red as the blood shed for independence.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Chile ; https://fr.wikipedia.org/wiki/Drapeau_du_Chili",
     "astuce": "Blue canton with a white star, white and red bands: Chile. Texas puts its blue full height."
   },
   {
@@ -469,8 +521,12 @@
       "Switzerland",
       "Ukraine"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Albania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q222",
+    "notesParChoix": {
+      "Belgium": "Black, yellow and red vertical stripes.",
+      "Switzerland": "A white cross on a red square.",
+      "Ukraine": "Two horizontal stripes, blue over yellow."
+    },
+    "explication": "The double-headed eagle comes from the seal of Skanderbeg, who led the 15th-century revolt against the Ottomans. The flag was raised in Vlorë on 28 November 1912, when independence was proclaimed.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Albania ; https://fr.wikipedia.org/wiki/Drapeau_de_l'Albanie",
     "astuce": "Red field, a lone black double-headed eagle in the center: Albania, the land of eagles."
   },
   {
@@ -484,8 +540,12 @@
       "Jordan",
       "Syria"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Iran (Asia).\n\nSource: https://www.wikidata.org/wiki/Q794",
+    "notesParChoix": {
+      "Iraq": "Red-white-black, with \"Allahu akbar\" in green in the center.",
+      "Jordan": "Black-white-green, a red triangle with a white seven-pointed star.",
+      "Syria": "Three horizontal stripes and stars in the center, with no calligraphy."
+    },
+    "explication": "Adopted in July 1980, after the Islamic Revolution, it replaced the imperial flag, which bore a lion and sun in the center.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Iran ; https://fr.wikipedia.org/wiki/Drapeau_de_l'Iran",
     "astuce": "Green-white-red, red emblem, and a calligraphy frieze along the stripes: Allahu akbar, 22 times."
   },
   {
@@ -499,8 +559,12 @@
       "Pakistan",
       "Turkey"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Algeria (Africa).\n\nSource: https://www.wikidata.org/wiki/Q262",
+    "notesParChoix": {
+      "Azerbaijan": "Blue-red-green horizontal, with a white crescent and eight-pointed star.",
+      "Pakistan": "Green field, a white band at the hoist, white crescent and star.",
+      "Turkey": "A white crescent and star on red."
+    },
+    "explication": "The green, like the crescent and star, refers to Islam. Before it became independent Algeria's flag in 1962, it was flown by the provisional government during the war.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Algeria ; https://fr.wikipedia.org/wiki/Drapeau_de_l'Algérie",
     "astuce": "Green and white split vertically, a red crescent and star straddling both: Algeria."
   },
   {
@@ -514,8 +578,12 @@
       "Israel",
       "Uruguay"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Argentina (South America).\n\nSource: https://www.wikidata.org/wiki/Q414",
+    "notesParChoix": {
+      "Greece": "Nine blue and white stripes, a white cross in the canton.",
+      "Israel": "White, two blue stripes and the Star of David.",
+      "Uruguay": "Nine white and blue stripes, with the Sun of May in the canton."
+    },
+    "explication": "General Manuel Belgrano created it in Rosario from the colors of the Argentine cockade. It was first raised on 27 February 1812.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Argentina ; https://fr.wikipedia.org/wiki/Drapeau_de_l'Argentine",
     "astuce": "Sky blue, white, sky blue, with the Sun of May and its human face in the center: Argentina."
   },
   {
@@ -529,8 +597,12 @@
       "Latvia",
       "Peru"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Austria (Europe).\n\nSource: https://www.wikidata.org/wiki/Q40",
+    "notesParChoix": {
+      "Canada": "Red-white-red, but vertical, with a maple leaf.",
+      "Latvia": "Carmine red, crossed by a narrower white stripe.",
+      "Peru": "Red-white-red, but in vertical stripes."
+    },
+    "explication": "Legend says Duke Leopold V came out of a battle at the Siege of Acre, in 1191, with his white surcoat soaked in blood, except under his belt. Its first recorded use dates from 1230.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Austria ; https://fr.wikipedia.org/wiki/Drapeau_de_l'Autriche",
     "astuce": "Red-white-red horizontal: Austria. Latvia has the same idea, in a dark red with unequal stripes."
   },
   {
@@ -544,8 +616,12 @@
       "Spain",
       "Zimbabwe"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Portugal (Europe).\n\nSource: https://www.wikidata.org/wiki/Q45",
+    "notesParChoix": {
+      "South Africa": "A green Y edged in white and gold, with red, blue and a black triangle.",
+      "Spain": "Red-yellow-red horizontal, arms toward the hoist.",
+      "Zimbabwe": "Green, yellow, red and black stripes, a white triangle with the Zimbabwe Bird."
+    },
+    "explication": "Born of the republican revolution of 5 October 1910, it became official on 30 June 1911. It replaced the blue and white flag of the monarchy.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Portugal ; https://fr.wikipedia.org/wiki/Drapeau_du_Portugal",
     "astuce": "Green and red, an armillary sphere and shield at the seam: Portugal and its navigators' tool."
   },
   {
@@ -559,8 +635,12 @@
       "Iceland",
       "Norway"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Sweden (Europe).\n\nSource: https://www.wikidata.org/wiki/Q34",
+    "notesParChoix": {
+      "Finland": "Finland's flag: a blue cross on white.",
+      "Iceland": "Iceland's flag: a white-edged red cross on blue.",
+      "Norway": "Norway's flag: a white-edged blue cross on red."
+    },
+    "explication": "The blue and yellow come from the royal arms, three gold crowns on blue, and have stood for Sweden since at least 1275. The cross, a symbol of Christianity, appears in the 16th century, under King Gustav I Vasa.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_de_la_Su%C3%A8de ; https://en.wikipedia.org/wiki/Flag_of_Sweden",
     "astuce": "Yellow cross on blue: the Scandinavian cross, in the colors of the royal arms. Sweden."
   },
   {
@@ -574,8 +654,12 @@
       "Somalia",
       "China"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Vietnam (Asia).\n\nSource: https://www.wikidata.org/wiki/Q881",
+    "notesParChoix": {
+      "Morocco": "Morocco's flag: an interlaced green five-pointed star on red.",
+      "Somalia": "Somalia's flag: a white star on light blue.",
+      "China": "China's flag: one large yellow star and four small ones on red."
+    },
+    "explication": "The red recalls the blood that was shed, and the star's five points the main classes of society, united. Ho Chi Minh made it the national flag by decree in September 1945.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_du_Vietnam ; https://en.wikipedia.org/wiki/Flag_of_Vietnam",
     "astuce": "Red field, one yellow five-pointed star in the center: Vietnam. China has five, four of them small."
   },
   {
@@ -619,8 +703,12 @@
       "Norway",
       "Sweden"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Iceland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q189",
+    "notesParChoix": {
+      "Finland": "White field, blue cross.",
+      "Norway": "Red field, blue cross edged in white.",
+      "Sweden": "Blue field, yellow cross."
+    },
+    "explication": "The law describes it as sky blue, with a snow-white cross and a fiery-red one. Its design dates from 1915, under the Danish crown; it became the republic's flag on 17 June 1944.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Iceland ; https://fr.wikipedia.org/wiki/Drapeau_de_l'Islande",
     "astuce": "Blue field, red cross edged in white: the Scandinavian cross in Norway's colors, reversed. Iceland."
   },
   {
@@ -634,8 +722,12 @@
       "Estonia",
       "Iceland"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Czechia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q213",
+    "notesParChoix": {
+      "Croatia": "Croatia's flag: red, white and blue stripes with a checkered shield.",
+      "Estonia": "Estonia's flag: three horizontal stripes, blue, black and white.",
+      "Iceland": "Iceland's flag: a white-edged red cross on blue."
+    },
+    "explication": "White and red are the colors of Bohemia; the blue wedge, adopted on 30 March 1920, made it the flag of Czechoslovakia. When that country was dissolved, Czechia kept it.\n\nSource: https://fr.wikipedia.org/wiki/Drapeau_de_la_Tch%C3%A9quie ; https://en.wikipedia.org/wiki/Flag_of_the_Czech_Republic",
     "astuce": "White over red, with a blue wedge from the hoist: Czechia. Without the triangle, it'd be Poland."
   },
   {
@@ -649,8 +741,12 @@
       "Greece",
       "Switzerland"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Georgia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q230",
+    "notesParChoix": {
+      "Dominica": "Green field, a yellow-black-white cross and a parrot in a red disc.",
+      "Greece": "Nine blue and white stripes, a white cross in the canton.",
+      "Switzerland": "A white cross on a red square."
+    },
+    "explication": "It is known as the \"five-cross flag\", and its model goes back to the Middle Ages. A symbol of the Rose Revolution, it became the national flag again in January 2004.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Georgia_(country) ; https://fr.wikipedia.org/wiki/Drapeau_de_la_Géorgie",
     "astuce": "A large St George's cross and four Bolnisi crosses, red on white: Georgia."
   },
   {
@@ -724,8 +820,12 @@
       "Russia",
       "Serbia"
     ],
-    "notesParChoix": null,
-    "explication": "This is the flag of Slovakia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q214",
+    "notesParChoix": {
+      "Croatia": "Red-white-blue, with a red-and-white checkerboard shield.",
+      "Russia": "The same white-blue-red stripes, with no shield.",
+      "Serbia": "Red-blue-white, with arms bearing a double-headed eagle."
+    },
+    "explication": "Its stripes use the Pan-Slavic colors, already flown during the 1848 revolution. The shield at the hoist was added in 1992 by the Constitution.\n\nSource: https://en.wikipedia.org/wiki/Flag_of_Slovakia ; https://fr.wikipedia.org/wiki/Drapeau_de_la_Slovaquie",
     "astuce": "White-blue-red, with a double cross on three hills: Slovakia. Russia has the stripes, but no shield."
   },
   {

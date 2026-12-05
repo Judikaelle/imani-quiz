@@ -29,8 +29,12 @@
       "Cambodia",
       "Thailand"
     ],
-    "notesParChoix": null,
-    "explication": "Vientiane is the capital of Laos (Asia).\n\nSource: https://www.wikidata.org/wiki/Q819#inverse",
+    "notesParChoix": {
+      "Myanmar": "Its capital is Naypyidaw.",
+      "Cambodia": "Its capital is Phnom Penh.",
+      "Thailand": "Its capital is Bangkok; the country faces Vientiane across the Mekong."
+    },
+    "explication": "King Setthathirath made it the capital of the Lan Xang kingdom in the 16th century.\n\nSource: https://en.wikipedia.org/wiki/Vientiane ; https://fr.wikipedia.org/wiki/Vientiane",
     "astuce": "Vientiane, on the Mekong: capital of Laos, Southeast Asia's only landlocked country."
   },
   {
@@ -44,9 +48,13 @@
       "Estonia",
       "Latvia"
     ],
-    "notesParChoix": null,
-    "explication": "Vilnius is the capital of Lithuania (Europe).\n\nSource: https://www.wikidata.org/wiki/Q37#inverse",
-    "astuce": "Vilnius: Lithuania, which with Poland formed Europe's largest state in the 15th century."
+    "notesParChoix": {
+      "Belarus": "Its capital is Minsk.",
+      "Estonia": "Its capital is Tallinn.",
+      "Latvia": "Its capital is Riga."
+    },
+    "explication": "It first appears in writing in 1323, in a letter from Grand Duke Gediminas, who according to legend founded it after dreaming of an iron wolf.\n\nSource: https://en.wikipedia.org/wiki/Vilnius ; https://fr.wikipedia.org/wiki/Vilnius",
+    "astuce": "Vilnius: Lithuania, whose Grand Duchy was Europe's largest state in the 15th century."
   },
   {
     "id": "7ecd6713-4e67-41ac-9c89-b5d79bb91b80",
@@ -74,8 +82,12 @@
       "Fiji",
       "Papua New Guinea"
     ],
-    "notesParChoix": null,
-    "explication": "Wellington is the capital of New Zealand (Oceania).\n\nSource: https://www.wikidata.org/wiki/Q664#inverse",
+    "notesParChoix": {
+      "Australia": "Its capital is Canberra.",
+      "Fiji": "Its capital is Suva.",
+      "Papua New Guinea": "Its capital is Port Moresby."
+    },
+    "explication": "It is named after the Duke of Wellington, victor of Waterloo, and replaced Auckland as the capital in 1865.\n\nSource: https://en.wikipedia.org/wiki/Wellington ; https://fr.wikipedia.org/wiki/Wellington",
     "astuce": "Wellington, not Auckland: the world's southernmost capital, chosen for being mid-country."
   },
   {
@@ -89,8 +101,12 @@
       "Botswana",
       "Zambia"
     ],
-    "notesParChoix": null,
-    "explication": "Windhoek is the capital of Namibia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1030#inverse",
+    "notesParChoix": {
+      "Angola": "Its capital is Luanda.",
+      "Botswana": "Its capital is Gaborone.",
+      "Zambia": "Its capital is Lusaka."
+    },
+    "explication": "Chief Jonker Afrikaner settled there in the 1840s; in 1890, Curt von François made it the seat of the German colony and built a fort there.\n\nSource: https://en.wikipedia.org/wiki/Windhoek ; https://fr.wikipedia.org/wiki/Windhoek",
     "astuce": "Windhoek, “windy corner” in Afrikaans: Namibia and its coastal desert."
   },
   {
@@ -134,8 +150,12 @@
       "Serbia",
       "Slovenia"
     ],
-    "notesParChoix": null,
-    "explication": "Zagreb is the capital of Croatia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q224#inverse",
+    "notesParChoix": {
+      "Bosnia and Herzegovina": "Its capital is Sarajevo.",
+      "Serbia": "Its capital is Belgrade.",
+      "Slovenia": "Its capital is Ljubljana."
+    },
+    "explication": "King Ladislaus founded a diocese there in 1094, on the Kaptol hill; Kaptol and neighbouring Gradec only became a single city in 1850.\n\nSource: https://en.wikipedia.org/wiki/Zagreb ; https://fr.wikipedia.org/wiki/Zagreb",
     "astuce": "Zagreb, on the Sava: Croatia, whose flag bears the red-and-white checkerboard."
   },
   {

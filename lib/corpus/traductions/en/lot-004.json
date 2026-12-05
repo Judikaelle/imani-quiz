@@ -10,8 +10,12 @@
       "Zambia",
       "Zimbabwe"
     ],
-    "notesParChoix": null,
-    "explication": "Gaborone is the capital of Botswana (Africa).\n\nSource: https://www.wikidata.org/wiki/Q963#inverse",
+    "notesParChoix": {
+      "Namibia": "Namibia's capital is Windhoek.",
+      "Zambia": "Zambia's capital is Lusaka.",
+      "Zimbabwe": "Zimbabwe's capital is Harare."
+    },
+    "explication": "Built from 1964, shortly before independence in 1966, Gaborone replaced Mafeking as the capital of the Bechuanaland Protectorate. It is named after Gaborone, a chief of the Tlokwa people.\n\nSource: https://fr.wikipedia.org/wiki/Gaborone ; https://en.wikipedia.org/wiki/Gaborone",
     "astuce": "Gaborone: Botswana, most of which is covered by the Kalahari Desert."
   },
   {
@@ -55,8 +59,12 @@
       "Mozambique",
       "Zambia"
     ],
-    "notesParChoix": null,
-    "explication": "Harare is the capital of Zimbabwe (Africa).\n\nSource: https://www.wikidata.org/wiki/Q954#inverse",
+    "notesParChoix": {
+      "Botswana": "Botswana's capital is Gaborone.",
+      "Mozambique": "Mozambique's capital is Maputo.",
+      "Zambia": "Zambia's capital is Lusaka."
+    },
+    "explication": "Founded in 1890 as Fort Salisbury, after the British prime minister, the city was renamed Harare in 1982, after the Shona chief Neharawa.\n\nSource: https://fr.wikipedia.org/wiki/Harare ; https://en.wikipedia.org/wiki/Harare",
     "astuce": "Harare: Zimbabwe, named after the stone ruins of Great Zimbabwe."
   },
   {
@@ -70,8 +78,12 @@
       "Norway",
       "Sweden"
     ],
-    "notesParChoix": null,
-    "explication": "Helsinki is the capital of Finland (Europe).\n\nSource: https://www.wikidata.org/wiki/Q33#inverse",
+    "notesParChoix": {
+      "Estonia": "Estonia's capital is Tallinn.",
+      "Norway": "Norway's capital is Oslo.",
+      "Sweden": "Sweden's capital is Stockholm."
+    },
+    "explication": "King Gustav I of Sweden founded it in 1550 as Helsingfors, to rival Reval, today's Tallinn. Helsingfors is still its Swedish name.\n\nSource: https://fr.wikipedia.org/wiki/Helsinki ; https://en.wikipedia.org/wiki/Helsinki",
     "astuce": "Helsinki faces Tallinn, eighty kilometers to the south: Finland."
   },
   {
@@ -85,8 +97,12 @@
       "Bangladesh",
       "India"
     ],
-    "notesParChoix": null,
-    "explication": "Islamabad is the capital of Pakistan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q843#inverse",
+    "notesParChoix": {
+      "Afghanistan": "Afghanistan's capital is Kabul.",
+      "Bangladesh": "Bangladesh's capital is Dhaka.",
+      "India": "India's capital is New Delhi."
+    },
+    "explication": "Its name means \"City of Islam\". Its master plan was drawn up by the firm of planner Constantinos Doxiadis.\n\nSource: https://fr.wikipedia.org/wiki/Islamabad ; https://en.wikipedia.org/wiki/Islamabad",
     "astuce": "Islamabad was built from scratch in the 1960s, next to Rawalpindi, to replace Karachi: Pakistan."
   },
   {
@@ -100,8 +116,12 @@
       "Malaysia",
       "Philippines"
     ],
-    "notesParChoix": null,
-    "explication": "Jakarta is the capital of Indonesia (Asia).\n\nSource: https://www.wikidata.org/wiki/Q252#inverse",
+    "notesParChoix": {
+      "Brunei": "Brunei's capital is Bandar Seri Begawan.",
+      "Malaysia": "Malaysia's capital is Kuala Lumpur.",
+      "Philippines": "The Philippines' capital is Manila."
+    },
+    "explication": "In 1619, the Dutch East India Company seized Jayakarta and rebuilt the town as Batavia. Jayakarta meant \"victorious deed\" in Sanskrit.\n\nSource: https://fr.wikipedia.org/wiki/Jakarta ; https://en.wikipedia.org/wiki/Jakarta",
     "astuce": "Jakarta, on Java: Indonesia, the world's largest archipelago and most populous Muslim country."
   },
   {
@@ -115,8 +135,12 @@
       "Jordan",
       "Lebanon"
     ],
-    "notesParChoix": null,
-    "explication": "Jerusalem is the capital of Israel (Asia).\n\nSource: https://www.wikidata.org/wiki/Q801#inverse",
+    "notesParChoix": {
+      "Cyprus": "Cyprus's capital is Nicosia.",
+      "Jordan": "Jordan's capital is Amman.",
+      "Lebanon": "Lebanon's capital is Beirut."
+    },
+    "explication": "Israel proclaimed it its capital, but most countries do not recognise its sovereignty over the city, and Palestinians claim East Jerusalem as their capital. It is holy to Judaism, Christianity and Islam.\n\nSource: https://fr.wikipedia.org/wiki/J%C3%A9rusalem ; https://en.wikipedia.org/wiki/Jerusalem",
     "astuce": "Israel proclaims Jerusalem its capital; most embassies stay in Tel Aviv, for lack of recognition."
   },
   {
@@ -130,8 +154,12 @@
       "Pakistan",
       "Tajikistan"
     ],
-    "notesParChoix": null,
-    "explication": "Kabul is the capital of Afghanistan (Asia).\n\nSource: https://www.wikidata.org/wiki/Q889#inverse",
+    "notesParChoix": {
+      "Iran": "Iran's capital is Tehran.",
+      "Pakistan": "Pakistan's capital is Islamabad.",
+      "Tajikistan": "Tajikistan's capital is Dushanbe."
+    },
+    "explication": "Babur, founder of the Mughal Empire, took Kabul in 1504 and made it his base before conquering India; he wished to be buried there.\n\nSource: https://fr.wikipedia.org/wiki/Kaboul ; https://en.wikipedia.org/wiki/Kabul",
     "astuce": "Kabul, in a valley at 1,800 meters, commanding the passes into India: Afghanistan."
   },
   {
@@ -145,8 +173,12 @@
       "Tanzania",
       "Democratic Republic of the Congo"
     ],
-    "notesParChoix": null,
-    "explication": "Kampala is the capital of Uganda (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1036#inverse",
+    "notesParChoix": {
+      "Rwanda": "Rwanda's capital is Kigali.",
+      "Tanzania": "Tanzania's capital is Dodoma; its largest city is Dar es Salaam.",
+      "Democratic Republic of the Congo": "The Democratic Republic of the Congo's capital is Kinshasa."
+    },
+    "explication": "Its name comes from a Luganda phrase, \"hill of the impala\". Mengo Hill was the seat of the Buganda kingdom, around which the city grew.\n\nSource: https://fr.wikipedia.org/wiki/Kampala ; https://en.wikipedia.org/wiki/Kampala",
     "astuce": "Kampala is built on hills by Lake Victoria: Uganda."
   },
   {
@@ -175,8 +207,12 @@
       "Egypt",
       "Eritrea"
     ],
-    "notesParChoix": null,
-    "explication": "Khartoum is the capital of Sudan (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1049#inverse",
+    "notesParChoix": {
+      "Chad": "Sudan's western neighbour, whose capital is N'Djamena.",
+      "Egypt": "The northern neighbour, whose capital is Cairo.",
+      "Eritrea": "A Red Sea country whose capital is Asmara."
+    },
+    "explication": "Founded in 1821 by the troops of Muhammad Ali, ruler of Egypt, Khartoum fell to the Mahdi's forces in January 1885, after a long siege of the Anglo-Egyptian garrison led by the British general Gordon.\n\nSource: https://fr.wikipedia.org/wiki/Khartoum ; https://en.wikipedia.org/wiki/Khartoum",
     "astuce": "Khartoum, “the elephant's trunk”: the spit of land where the White Nile meets the Blue. Sudan."
   },
   {
@@ -190,9 +226,13 @@
       "Poland",
       "Russia"
     ],
-    "notesParChoix": null,
-    "explication": "Kyiv is the capital of Ukraine (Europe).\n\nSource: https://www.wikidata.org/wiki/Q212#inverse",
-    "astuce": "Kyiv, on the Dnieper: Kievan Rus', the shared cradle claimed by both Ukraine and Russia."
+    "notesParChoix": {
+      "Belarus": "The northern neighbour, whose capital is Minsk.",
+      "Poland": "The western neighbour, whose capital is Warsaw.",
+      "Russia": "The eastern neighbour, whose capital is Moscow."
+    },
+    "explication": "Kyiv's Saint Sophia Cathedral, built under Yaroslav the Wise, keeps some 260 m² of 11th-century mosaics; in 1990 it became Ukraine's first site on UNESCO's World Heritage List.\n\nSource: https://fr.wikipedia.org/wiki/Cathédrale_Sainte-Sophie_de_Kiev ; https://en.wikipedia.org/wiki/Saint_Sophia_Cathedral,_Kyiv",
+    "astuce": "Kyiv, on the Dnieper, was the capital of medieval Kievan Rus’: Ukraine."
   },
   {
     "id": "491008dd-a207-488b-aee5-6bfd165593f4",
@@ -205,8 +245,12 @@
       "Uganda",
       "Tanzania"
     ],
-    "notesParChoix": null,
-    "explication": "Kigali is the capital of Rwanda (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1037#inverse",
+    "notesParChoix": {
+      "Burundi": "The southern neighbour, whose capital is Gitega.",
+      "Uganda": "The northern neighbour, whose capital is Kampala.",
+      "Tanzania": "The eastern neighbour, whose capital is Dodoma."
+    },
+    "explication": "Kigali grew from 1907 around the post of Richard Kandt, Rwanda's first German resident. At independence in 1962 it was chosen over Nyanza, the royal seat, and Butare for its more central location.\n\nSource: https://fr.wikipedia.org/wiki/Kigali ; https://en.wikipedia.org/wiki/Kigali",
     "astuce": "Kigali, on its hills: Rwanda, “the land of a thousand hills.”"
   },
   {
@@ -235,8 +279,12 @@
       "Iraq",
       "Iran"
     ],
-    "notesParChoix": null,
-    "explication": "Kuwait City is the capital of Kuwait (Asia).\n\nSource: https://www.wikidata.org/wiki/Q817#inverse",
+    "notesParChoix": {
+      "Saudi Arabia": "The large southern neighbour, whose capital is Riyadh.",
+      "Iraq": "The northern neighbour, whose capital is Baghdad.",
+      "Iran": "Across the Persian Gulf; its capital is Tehran."
+    },
+    "explication": "The name Kuwait is an Arabic diminutive: it means a small fortress built near the water.\n\nSource: https://fr.wikipedia.org/wiki/Koweït ; https://en.wikipedia.org/wiki/Kuwait",
     "astuce": "Kuwait: city and country share a name, like San Marino, Djibouti, Panama or Singapore."
   },
   {
@@ -265,8 +313,12 @@
       "United Kingdom",
       "United States"
     ],
-    "notesParChoix": null,
-    "explication": "Havana is the capital of Cuba (North America).\n\nSource: https://www.wikidata.org/wiki/Q241#inverse",
+    "notesParChoix": {
+      "Costa Rica": "A Central American country whose capital is San José.",
+      "United Kingdom": "Its capital is London.",
+      "United States": "Cuba's large northern neighbour, whose capital is Washington."
+    },
+    "explication": "Havana was first founded by Diego Velázquez on Cuba's south coast, then moved in 1519 to its present site on the other side of the island. Its old town, Old Havana, is a UNESCO World Heritage Site.\n\nSource: https://fr.wikipedia.org/wiki/La_Havane ; https://en.wikipedia.org/wiki/Havana",
     "astuce": "Havana, La Habana: the port that sheltered Spain's galleons before the crossing. Cuba."
   },
   {
@@ -280,8 +332,12 @@
       "Italy",
       "Tunisia"
     ],
-    "notesParChoix": null,
-    "explication": "Valletta is the capital of Malta (Europe).\n\nSource: https://www.wikidata.org/wiki/Q233#inverse",
+    "notesParChoix": {
+      "Cyprus": "Another Mediterranean island state, whose capital is Nicosia.",
+      "Italy": "The northern neighbour, beyond Sicily; capital Rome.",
+      "Tunisia": "A North African country whose capital is Tunis."
+    },
+    "explication": "Valletta was founded in 1566, just after the Great Siege of 1565, as a fortified city. It has been a UNESCO World Heritage Site since 1980.\n\nSource: https://fr.wikipedia.org/wiki/La_Valette ; https://en.wikipedia.org/wiki/Valletta",
     "astuce": "Valletta is named after Grand Master Jean de Valette, who withstood the 1565 siege: Malta."
   },
   {
@@ -295,9 +351,13 @@
       "Libya",
       "Sudan"
     ],
-    "notesParChoix": null,
-    "explication": "Cairo is the capital of Egypt (Africa).\n\nSource: https://www.wikidata.org/wiki/Q79#inverse",
-    "astuce": "Cairo, al-Qāhira, “the Victorious”: Africa's largest city, set on the Nile."
+    "notesParChoix": {
+      "Jordan": "A Middle Eastern country whose capital is Amman.",
+      "Libya": "The western neighbour, whose capital is Tripoli.",
+      "Sudan": "The southern neighbour, whose capital is Khartoum."
+    },
+    "explication": "While building Cairo, General Jawhar had the al-Azhar Mosque raised, around 970. It grew into a university, one of the oldest in the world.\n\nSource: https://fr.wikipedia.org/wiki/Le_Caire ; https://en.wikipedia.org/wiki/Cairo",
+    "astuce": "Cairo, al-Qāhira, “the Victorious,” set on the Nile."
   },
   {
     "id": "9dd0d8d3-1189-4769-9e8d-25aead0b3287",
@@ -550,8 +610,12 @@
       "Spain",
       "Morocco"
     ],
-    "notesParChoix": null,
-    "explication": "Lisbon is the capital of Portugal (Europe).\n\nSource: https://www.wikidata.org/wiki/Q45#inverse",
+    "notesParChoix": {
+      "Brazil": "A former Portuguese colony whose capital is Brasília.",
+      "Spain": "Portugal's only land neighbour; capital Madrid.",
+      "Morocco": "A North African country whose capital is Rabat."
+    },
+    "explication": "On 1 November 1755, an earthquake followed by a tsunami and fires destroyed some 85% of Lisbon. The Marquis of Pombal had the centre rebuilt on a grid: the Pombaline Baixa.\n\nSource: https://fr.wikipedia.org/wiki/Lisbonne ; https://en.wikipedia.org/wiki/Lisbon",
     "astuce": "Lisbon, on the Tagus, the westernmost capital of mainland Europe: Portugal."
   },
   {
@@ -565,8 +629,12 @@
       "Croatia",
       "Slovakia"
     ],
-    "notesParChoix": null,
-    "explication": "Ljubljana is the capital of Slovenia (Europe).\n\nSource: https://www.wikidata.org/wiki/Q215#inverse",
+    "notesParChoix": {
+      "Austria": "The northern neighbour, whose capital is Vienna.",
+      "Croatia": "The southern neighbour, whose capital is Zagreb.",
+      "Slovakia": "The name often mixed up with Slovenia; capital Bratislava."
+    },
+    "explication": "Ljubljana grew from Emona, a Roman camp of the 1st century BC that became a town. It has been Slovenia's capital since the country left Yugoslavia in 1991.\n\nSource: https://fr.wikipedia.org/wiki/Ljubljana ; https://en.wikipedia.org/wiki/Ljubljana",
     "astuce": "Ljubljana has a dragon on its coat of arms and its bridge: Slovenia, between Alps and Adriatic."
   },
   {
@@ -580,8 +648,12 @@
       "Benin",
       "Ghana"
     ],
-    "notesParChoix": null,
-    "explication": "Lomé is the capital of Togo (Africa).\n\nSource: https://www.wikidata.org/wiki/Q945#inverse",
+    "notesParChoix": {
+      "Burkina Faso": "The landlocked northern neighbour; capital Ouagadougou.",
+      "Benin": "The eastern neighbour; capital Porto-Novo, government in Cotonou.",
+      "Ghana": "The western neighbour, whose capital is Accra."
+    },
+    "explication": "Lomé became the capital of Togo, then a German colony, in 1897. Its port, opened in 1904, made it the country's only sea outlet and ruined its rival Aného, until then far more important.\n\nSource: https://fr.wikipedia.org/wiki/Lomé ; https://en.wikipedia.org/wiki/Lomé",
     "astuce": "Lomé, on the Gulf of Guinea: Togo, a narrow strip squeezed between Ghana and Benin."
   },
   {
@@ -610,9 +682,13 @@
       "Namibia",
       "Zambia"
     ],
-    "notesParChoix": null,
-    "explication": "Luanda is the capital of Angola (Africa).\n\nSource: https://www.wikidata.org/wiki/Q916#inverse",
-    "astuce": "Luanda, on the Atlantic: Angola, Portuguese-speaking, long Portugal's richest colony."
+    "notesParChoix": {
+      "Mozambique": "Southern Africa's other large Portuguese-speaking country; capital Maputo.",
+      "Namibia": "The southern neighbour, whose capital is Windhoek.",
+      "Zambia": "The eastern neighbour, whose capital is Lusaka."
+    },
+    "explication": "Luanda was founded by the Portuguese navigator Paulo Dias de Novais as São Paulo da Assunção de Loanda. For centuries it was a hub of the slave trade to Brazil.\n\nSource: https://fr.wikipedia.org/wiki/Luanda ; https://en.wikipedia.org/wiki/Luanda",
+    "astuce": "Luanda, on the Atlantic: Angola, Portuguese-speaking, a Portuguese colony until 1975."
   },
   {
     "id": "16255d93-b801-4677-abd4-dd23634721d4",
@@ -625,8 +701,12 @@
       "Mozambique",
       "Namibia"
     ],
-    "notesParChoix": null,
-    "explication": "Lusaka is the capital of Zambia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q953#inverse",
+    "notesParChoix": {
+      "Botswana": "A Southern African country whose capital is Gaborone.",
+      "Mozambique": "The eastern neighbour, on the Indian Ocean; capital Maputo.",
+      "Namibia": "A South Atlantic country whose capital is Windhoek."
+    },
+    "explication": "Lusaka is named after Chief Lusaaka, head of a nearby village. It replaced Livingstone as capital of Northern Rhodesia in 1935, for its central position on the railway.\n\nSource: https://fr.wikipedia.org/wiki/Lusaka ; https://en.wikipedia.org/wiki/Lusaka",
     "astuce": "Lusaka: Zambia takes its name from the Zambezi, the river of Victoria Falls."
   },
   {
@@ -640,8 +720,12 @@
       "Belgium",
       "Liechtenstein"
     ],
-    "notesParChoix": null,
-    "explication": "Luxembourg is the capital of Luxembourg (Europe).\n\nSource: https://www.wikidata.org/wiki/Q32#inverse",
+    "notesParChoix": {
+      "Andorra": "A small Pyrenean country; capital Andorra la Vella.",
+      "Belgium": "The western neighbour, whose capital is Brussels.",
+      "Liechtenstein": "A small Alpine country whose capital is Vaduz."
+    },
+    "explication": "Luxembourg grew around the castle Count Siegfried established in 963 on the Bock rock. Its fortress earned it the nickname \"Gibraltar of the North\".\n\nSource: https://fr.wikipedia.org/wiki/Luxembourg_(ville) ; https://en.wikipedia.org/wiki/Luxembourg_City",
     "astuce": "Luxembourg: the city and the country share a name, like Monaco or Djibouti."
   },
   {
@@ -655,9 +739,13 @@
       "Morocco",
       "Portugal"
     ],
-    "notesParChoix": null,
-    "explication": "Madrid is the capital of Spain (Europe).\n\nSource: https://www.wikidata.org/wiki/Q29#inverse",
-    "astuce": "Madrid, at the country's geometric center, chosen by Philip II for exactly that reason: Spain."
+    "notesParChoix": {
+      "Italy": "A Mediterranean country whose capital is Rome.",
+      "Morocco": "The southern neighbour, across the Strait of Gibraltar; capital Rabat.",
+      "Portugal": "The western neighbour, whose capital is Lisbon."
+    },
+    "explication": "Madrid grew from a fortress built in the 9th century by Emir Muhammad I to protect Toledo. Philip II settled his court there in 1561; it lost that role only from 1601 to 1606, to Valladolid.\n\nSource: https://fr.wikipedia.org/wiki/Madrid ; https://en.wikipedia.org/wiki/Madrid",
+    "astuce": "Madrid sits near the geographic centre of the Iberian Peninsula: Spain."
   },
   {
     "id": "defdd78b-7969-4bd0-a53f-97c0820236ce",
@@ -685,8 +773,12 @@
       "Malaysia",
       "Vietnam"
     ],
-    "notesParChoix": null,
-    "explication": "Manila is the capital of the Philippines (Asia).\n\nSource: https://www.wikidata.org/wiki/Q928#inverse",
+    "notesParChoix": {
+      "Indonesia": "A large neighbouring archipelago; Jakarta is its historic capital.",
+      "Malaysia": "The western neighbour, whose capital is Kuala Lumpur.",
+      "Vietnam": "A South China Sea country whose capital is Hanoi."
+    },
+    "explication": "In 1571 the conquistador Miguel López de Legazpi made Manila a Spanish city and began Intramuros, the walled city that remains its historic core.\n\nSource: https://fr.wikipedia.org/wiki/Manille ; https://en.wikipedia.org/wiki/Manila",
     "astuce": "Manila: the Philippines, named after Philip II of Spain."
   },
   {
@@ -700,8 +792,12 @@
       "Malawi",
       "Zambia"
     ],
-    "notesParChoix": null,
-    "explication": "Maputo is the capital of Mozambique (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1029#inverse",
+    "notesParChoix": {
+      "Comoros": "An Indian Ocean archipelago whose capital is Moroni.",
+      "Malawi": "A landlocked neighbour whose capital is Lilongwe.",
+      "Zambia": "The western neighbour, whose capital is Lusaka."
+    },
+    "explication": "Maputo was first called Lourenço Marques, after a Portuguese navigator who explored the bay in 1544. It became the capital in 1898, replacing the Island of Mozambique, far to the north.\n\nSource: https://fr.wikipedia.org/wiki/Maputo ; https://en.wikipedia.org/wiki/Maputo",
     "astuce": "Maputo, on the Indian Ocean: Mozambique, Portuguese-speaking, between South Africa and Tanzania."
   },
   {
@@ -715,8 +811,12 @@
       "Guatemala",
       "Peru"
     ],
-    "notesParChoix": null,
-    "explication": "Mexico City is the capital of Mexico (North America).\n\nSource: https://www.wikidata.org/wiki/Q96#inverse",
+    "notesParChoix": {
+      "Colombia": "A South American country whose capital is Bogotá.",
+      "Guatemala": "The southern neighbour, whose capital is also called Guatemala.",
+      "Peru": "An Andean country whose capital is Lima."
+    },
+    "explication": "Perched at 2,240 m, Mexico City is sinking: pumping of groundwater lowers the ground by several centimetres a year, and by tens of centimetres in places.\n\nSource: https://fr.wikipedia.org/wiki/Mexico ; https://en.wikipedia.org/wiki/Mexico_City",
     "astuce": "Mexico City stands on the drained lake of Tenochtitlan: the Aztec capital became Mexico's."
   },
   {
@@ -730,8 +830,12 @@
       "Lithuania",
       "Ukraine"
     ],
-    "notesParChoix": null,
-    "explication": "Minsk is the capital of Belarus (Europe).\n\nSource: https://www.wikidata.org/wiki/Q184#inverse",
+    "notesParChoix": {
+      "Latvia": "A Baltic country whose capital is Riga.",
+      "Lithuania": "A Baltic country whose capital is Vilnius.",
+      "Ukraine": "Southern neighbour, whose capital is Kyiv."
+    },
+    "explication": "Minsk first appears in the chronicles in 1067. Largely destroyed in 1944, the city was rebuilt in the Stalinist style, with wide avenues.\n\nSource: https://fr.wikipedia.org/wiki/Minsk ; https://en.wikipedia.org/wiki/Minsk",
     "astuce": "Minsk: Belarus, “White Russia” — bela means white."
   },
   {
@@ -745,8 +849,12 @@
       "Kenya",
       "Ethiopia"
     ],
-    "notesParChoix": null,
-    "explication": "Mogadishu is the capital of Somalia (Africa).\n\nSource: https://www.wikidata.org/wiki/Q1045#inverse",
-    "astuce": "Mogadishu, on the Indian Ocean, at the tip of the Horn of Africa: Somalia."
+    "notesParChoix": {
+      "Djibouti": "A neighbouring country whose capital shares its name, Djibouti.",
+      "Kenya": "South-western neighbour, whose capital is Nairobi.",
+      "Ethiopia": "Landlocked western neighbour; its capital is Addis Ababa."
+    },
+    "explication": "An Indian Ocean port since antiquity, Mogadishu was at its height when the traveller Ibn Battuta visited it in 1331: he described it as an exceedingly large city.\n\nSource: https://fr.wikipedia.org/wiki/Mogadiscio ; https://en.wikipedia.org/wiki/Mogadishu",
+    "astuce": "Mogadishu, on the Indian Ocean coast of the Horn of Africa: Somalia."
   }
 ]

@@ -1,0 +1,2478 @@
+[
+  {
+    "id": "87d2fc9e-bb38-47b6-99aa-0fd282691916",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Accra est née de la réunion des quartiers qui avaient grandi autour de trois forts européens : le néerlandais Crèvecœur, le danois Christiansborg et le britannique James.\n\nSource : https://fr.wikipedia.org/wiki/Accra ; https://en.wikipedia.org/wiki/Accra",
+      "choiceNotes": {
+        "Côte d'Ivoire": "Sa capitale est Yamoussoukro ; Abidjan en est la capitale économique.",
+        "Nigeria": "Sa capitale est Abuja ; Lagos en est la plus grande ville.",
+        "Togo": "Sa capitale est Lomé."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Accra",
+      "https://en.wikipedia.org/wiki/Accra"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "ec9b5e9e-c58e-49c4-bf72-f12f0c581411",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Menelik II et l'impératrice Taytu l'ont fondée en 1886, près de sources chaudes. À plus de 2 300 mètres d'altitude, c'est la plus haute capitale d'Afrique.\n\nSource : https://fr.wikipedia.org/wiki/Addis-Abeba ; https://en.wikipedia.org/wiki/Addis_Ababa",
+      "choiceNotes": {
+        "Kenya": "Sa capitale est Nairobi.",
+        "Somalie": "Sa capitale est Mogadiscio.",
+        "Érythrée": "Sa capitale est Asmara ; le pays s'est séparé de l'Éthiopie en 1993."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Addis-Abeba",
+      "https://en.wikipedia.org/wiki/Addis_Ababa"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "293b3062-deeb-4c4d-b60f-cbb80a68ad28",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La ville actuelle a été fondée au Xe siècle par le souverain berbère Bologhine ibn Ziri, sur les ruines d'Icosium, comptoir phénicien devenu romain. Ses façades blanchies lui valent le surnom d'« Alger la Blanche ».\n\nSource : https://fr.wikipedia.org/wiki/Alger ; https://en.wikipedia.org/wiki/Algiers",
+      "choiceNotes": {
+        "Libye": "Sa capitale est Tripoli.",
+        "Maroc": "Sa capitale est Rabat, et non Casablanca.",
+        "Tunisie": "Sa capitale est Tunis."
+      },
+      "mnemonic": "Alger, al-Jazā'ir, « les îles » en arabe, pour les îlots de sa baie : elle a nommé l'Algérie."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Alger",
+      "https://en.wikipedia.org/wiki/Algiers"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres, une astuce réécrite (trop longue ou inexacte)."
+  },
+  {
+    "id": "5ca0fc03-c6ce-4952-873b-d586894fc967",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Capitale des Ammonites sous le nom de Rabbath Ammon, elle a été rebaptisée Philadelphia à l'époque hellénistique. Bâtie d'abord sur sept collines, elle devient en 1921 la capitale de l'émirat de Transjordanie, future Jordanie.\n\nSource : https://fr.wikipedia.org/wiki/Amman ; https://en.wikipedia.org/wiki/Amman",
+      "choiceNotes": {
+        "Arabie saoudite": "Sa capitale est Riyad.",
+        "Irak": "Sa capitale est Bagdad.",
+        "Syrie": "Sa capitale est Damas."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Amman",
+      "https://en.wikipedia.org/wiki/Amman"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "45ec2c22-9e75-4023-9814-66acbf0562e9",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Dans l'Antiquité, la ville s'appelait Ancyre ; les Occidentaux l'ont ensuite connue sous le nom d'Angora, resté aux chats, aux chèvres et aux lapins angoras.\n\nSource : https://fr.wikipedia.org/wiki/Ankara ; https://en.wikipedia.org/wiki/Ankara",
+      "choiceNotes": {
+        "Azerbaïdjan": "Sa capitale est Bakou.",
+        "Grèce": "Sa capitale est Athènes.",
+        "Iran": "Sa capitale est Téhéran."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Ankara",
+      "https://en.wikipedia.org/wiki/Ankara"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "6671b102-5179-4937-b343-0d4821c11e39",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Pendant la guerre d'indépendance, Mustafa Kemal en fait le centre de la lutte nationale : la Grande Assemblée nationale de Turquie y est inaugurée le 23 avril 1920. Ankara devient la capitale en 1923, avec la République.\n\nSource : https://fr.wikipedia.org/wiki/Ankara ; https://en.wikipedia.org/wiki/Ankara",
+      "choiceNotes": {
+        "Antalya": "Station balnéaire de la côte méditerranéenne, pas la capitale.",
+        "Istanbul": "La plus grande ville du pays et l'ancienne capitale ottomane, mais plus la capitale.",
+        "Izmir": "Grand port sur la mer Égée, pas la capitale."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Ankara",
+      "https://en.wikipedia.org/wiki/Ankara"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "8282b043-ce78-42ff-a6a7-9ebdf492de5e",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Vers 1610, le roi merina Andrianjaka chasse les Vazimba de la colline d'Analamanga et y bâtit son rova, l'enceinte royale fortifiée qui s'agrandira jusqu'à devenir le palais des souverains de l'Imerina.\n\nSource : https://fr.wikipedia.org/wiki/Antananarivo ; https://en.wikipedia.org/wiki/Antananarivo",
+      "choiceNotes": {
+        "Comores": "Archipel voisin, dont la capitale est Moroni.",
+        "Maurice": "Île voisine, dont la capitale est Port-Louis.",
+        "Mozambique": "Pays du continent, en face de Madagascar ; sa capitale est Maputo."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Antananarivo",
+      "https://en.wikipedia.org/wiki/Antananarivo"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "8023c7e9-bf43-4932-b11b-3f1e7c4b6331",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Perchée à 2 325 mètres, c'est la deuxième capitale la plus haute d'Afrique. Ses bâtiments modernistes de l'époque coloniale italienne l'ont fait inscrire au patrimoine mondial de l'UNESCO en 2017.\n\nSource : https://fr.wikipedia.org/wiki/Asmara ; https://en.wikipedia.org/wiki/Asmara",
+      "choiceNotes": {
+        "Djibouti": "Sa capitale porte le même nom : Djibouti.",
+        "Soudan": "Sa capitale est Khartoum.",
+        "Éthiopie": "Sa capitale est Addis-Abeba ; l'Érythrée s'en est séparée en 1993."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Asmara",
+      "https://en.wikipedia.org/wiki/Asmara"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "8f9a6836-b2f0-40af-a2f1-32b983a3f0de",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La capitale y a été transférée à la fin des années 1990 depuis Almaty, à près de 1 000 km de là. En hiver, c'est la capitale la plus froide du monde après Oulan-Bator.\n\nSource : https://fr.wikipedia.org/wiki/Astana ; https://en.wikipedia.org/wiki/Astana",
+      "choiceNotes": {
+        "Kirghizistan": "Sa capitale est Bichkek.",
+        "Mongolie": "Sa capitale est Oulan-Bator.",
+        "Ouzbékistan": "Sa capitale est Tachkent."
+      },
+      "mnemonic": "Astana veut simplement dire « capitale » en kazakh : celle du Kazakhstan s'appelle Capitale."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Astana",
+      "https://en.wikipedia.org/wiki/Astana"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres, une astuce réécrite (trop longue ou inexacte)."
+  },
+  {
+    "id": "9d173a4d-6e42-401d-b698-d09a5d2deb80",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Fondée le 15 août 1537, jour de l'Assomption, d'où son nom, c'est l'une des plus anciennes villes d'Amérique du Sud ; on la surnomme « la mère des villes ».\n\nSource : https://fr.wikipedia.org/wiki/Asuncion ; https://en.wikipedia.org/wiki/Asunción",
+      "choiceNotes": {
+        "Argentine": "Sa capitale est Buenos Aires.",
+        "Brésil": "Sa capitale est Brasilia.",
+        "Équateur": "Sa capitale est Quito."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Asuncion",
+      "https://en.wikipedia.org/wiki/Asunción"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "ec828bec-6be1-43f9-a455-59ccf43b83c0",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Malgré son passé antique, Athènes n'est devenue la capitale du royaume de Grèce, tout juste indépendant, qu'en 1834.\n\nSource : https://fr.wikipedia.org/wiki/Athènes ; https://en.wikipedia.org/wiki/Athens",
+      "choiceNotes": {
+        "Héraklion": "La plus grande ville de Crète.",
+        "Patras": "Grand port du nord du Péloponnèse.",
+        "Thessalonique": "La deuxième ville du pays, en Macédoine grecque."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Athènes",
+      "https://en.wikipedia.org/wiki/Athens"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "759b0677-f76e-494e-937e-884fcb8f076a",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La démocratie athénienne s'y met en place vers 508 av. J.-C. ; au siècle suivant, la ville est celle de Socrate et de Platon, et des tragiques Eschyle, Sophocle et Euripide.\n\nSource : https://fr.wikipedia.org/wiki/Athènes ; https://en.wikipedia.org/wiki/Athens",
+      "choiceNotes": {
+        "Albanie": "Sa capitale est Tirana.",
+        "Bulgarie": "Sa capitale est Sofia.",
+        "Chypre": "Sa capitale est Nicosie."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Athènes",
+      "https://en.wikipedia.org/wiki/Athens"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "6fc10772-2809-46c9-aa4f-c85cf1a04967",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Au IXe siècle, sa Maison de la sagesse en fait un grand centre du savoir, où l'on traduit les savants grecs. En 1258, les Mongols ravagent la ville.\n\nSource : https://fr.wikipedia.org/wiki/Bagdad ; https://en.wikipedia.org/wiki/Baghdad",
+      "choiceNotes": {
+        "Iran": "Sa capitale est Téhéran.",
+        "Jordanie": "Sa capitale est Amman.",
+        "Syrie": "Sa capitale est Damas."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bagdad",
+      "https://en.wikipedia.org/wiki/Baghdad"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "42442458-6f01-4631-84d2-7550b8afe877",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Sa vieille ville fortifiée, avec la tour de la Vierge et le palais des Chirvanchahs, a été inscrite au patrimoine mondial de l'UNESCO en 2000.\n\nSource : https://fr.wikipedia.org/wiki/Bakou ; https://en.wikipedia.org/wiki/Baku",
+      "choiceNotes": {
+        "Arménie": "Sa capitale est Erevan.",
+        "Géorgie": "Sa capitale est Tbilissi.",
+        "Turkménistan": "Sa capitale est Achgabat, de l'autre côté de la Caspienne."
+      },
+      "mnemonic": "Bakou, 28 m sous le niveau de la mer : l'Azerbaïdjan a la capitale la plus basse du monde."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bakou",
+      "https://en.wikipedia.org/wiki/Baku"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres, une astuce réécrite (trop longue ou inexacte)."
+  },
+  {
+    "id": "266a14da-33ef-4fa9-bc02-de437dacddbd",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Gros village fortifié au bord du Niger, Bamako voit entrer les troupes françaises de Borgnis-Desbordes le 1er février 1883 ; le chemin de fer, arrivé en 1904, la fait grandir.\n\nSource : https://fr.wikipedia.org/wiki/Bamako ; https://en.wikipedia.org/wiki/Bamako",
+      "choiceNotes": {
+        "Burkina Faso": "Sa capitale est Ouagadougou.",
+        "Côte d'Ivoire": "Sa capitale est Yamoussoukro ; Abidjan en est la capitale économique.",
+        "Sénégal": "Sa capitale est Dakar."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bamako",
+      "https://en.wikipedia.org/wiki/Bamako"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "71909341-c00f-4bc3-bac8-13a1b0080b21",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le roi Rama Ier y installe la capitale en 1782, sur la rive est du fleuve Chao Phraya, face à Thonburi, la capitale précédente.\n\nSource : https://fr.wikipedia.org/wiki/Bangkok ; https://en.wikipedia.org/wiki/Bangkok",
+      "choiceNotes": {
+        "Cambodge": "Sa capitale est Phnom Penh.",
+        "Laos": "Sa capitale est Vientiane.",
+        "Vietnam": "Sa capitale est Hanoï, et non Hô Chi Minh-Ville."
+      },
+      "mnemonic": "Les Thaïs disent Krung Thep, « la cité des anges » : le début du plus long nom de ville du monde."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bangkok",
+      "https://en.wikipedia.org/wiki/Bangkok"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres, une astuce réécrite (trop longue ou inexacte)."
+  },
+  {
+    "id": "473f392b-75ef-4310-9449-f3d0f8c26f12",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Fondée par les Français le 26 juin 1889, elle tient son nom des rapides de l'Oubangui, juste à côté, qui arrêtaient la navigation sur le fleuve.\n\nSource : https://fr.wikipedia.org/wiki/Bangui ; https://en.wikipedia.org/wiki/Bangui",
+      "choiceNotes": {
+        "Cameroun": "Sa capitale est Yaoundé.",
+        "République du Congo": "Sa capitale est Brazzaville.",
+        "Tchad": "Sa capitale est N'Djaména."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bangui",
+      "https://en.wikipedia.org/wiki/Bangui"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "2e6a684e-3695-4dc6-aa6b-a03a79dc463f",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Fondée au XIIIe siècle, Berlin a été la capitale du royaume de Prusse, puis de l'Empire allemand à partir de 1871 ; le mur qui la coupait en deux est tombé en 1989.\n\nSource : https://fr.wikipedia.org/wiki/Berlin ; https://en.wikipedia.org/wiki/Berlin",
+      "choiceNotes": {
+        "Autriche": "Sa capitale est Vienne.",
+        "Pays-Bas": "Sa capitale est Amsterdam.",
+        "Pologne": "Sa capitale est Varsovie."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Berlin",
+      "https://en.wikipedia.org/wiki/Berlin"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "61741fed-64eb-47b0-995b-0ac100455dfe",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La Suisse n'a pas de capitale en droit : depuis 1848, Berne est la « ville fédérale », siège du gouvernement et du Parlement. Sa vieille ville médiévale est inscrite au patrimoine mondial de l'UNESCO.\n\nSource : https://fr.wikipedia.org/wiki/Berne ; https://en.wikipedia.org/wiki/Bern",
+      "choiceNotes": {
+        "Autriche": "Sa capitale est Vienne.",
+        "Belgique": "Sa capitale est Bruxelles.",
+        "Luxembourg": "Sa capitale porte le même nom : Luxembourg."
+      },
+      "mnemonic": "Ni Zurich ni Genève : Berne, ville de l'ours (Bär), siège fédéral de la Suisse."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Berne",
+      "https://en.wikipedia.org/wiki/Bern"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres, une astuce réécrite (trop longue ou inexacte)."
+  },
+  {
+    "id": "fc17e9da-dd05-4d19-990a-cffc69c81f40",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Sous Rome, la ville, appelée Berytus, abritait une école de droit renommée dans tout l'Empire ; en 551, un violent séisme la ravage.\n\nSource : https://fr.wikipedia.org/wiki/Beyrouth ; https://en.wikipedia.org/wiki/Beirut",
+      "choiceNotes": {
+        "Chypre": "Île voisine, dont la capitale est Nicosie.",
+        "Jordanie": "Sa capitale est Amman.",
+        "Syrie": "Sa capitale est Damas."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Beyrouth",
+      "https://en.wikipedia.org/wiki/Beirut"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "f27fb207-1666-40a0-8419-e28e571dcbee",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Née d'une forteresse du khanat de Kokand, Pichpek, la ville a porté sous l'URSS le nom de Frounzé, en l'honneur du chef bolchevique Mikhaïl Frounzé.\n\nSource : https://fr.wikipedia.org/wiki/Bichkek ; https://en.wikipedia.org/wiki/Bishkek",
+      "choiceNotes": {
+        "Kazakhstan": "Sa capitale est Astana.",
+        "Ouzbékistan": "Sa capitale est Tachkent.",
+        "Tadjikistan": "Sa capitale est Douchanbé."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bichkek",
+      "https://en.wikipedia.org/wiki/Bishkek"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "b17b1611-a2e2-4398-85fb-ea9198a59de5",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Les Portugais l'ont fondée en 1687 comme comptoir fortifié, sur l'estuaire du fleuve Geba, face à l'Atlantique.\n\nSource : https://fr.wikipedia.org/wiki/Bissau ; https://en.wikipedia.org/wiki/Bissau",
+      "choiceNotes": {
+        "Gambie": "Sa capitale est Banjul.",
+        "Guinée": "Sa capitale est Conakry.",
+        "Sénégal": "Sa capitale est Dakar."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bissau",
+      "https://en.wikipedia.org/wiki/Bissau"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "86e96cd0-67d1-4d4a-86cc-6de9d60509e4",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le conquistador Gonzalo Jiménez de Quesada l'a fondée le 6 août 1538 ; son nom vient de Bacatá, nom que les Chibchas donnaient au lieu.\n\nSource : https://fr.wikipedia.org/wiki/Bogota ; https://en.wikipedia.org/wiki/Bogotá",
+      "choiceNotes": {
+        "Panama": "Sa capitale porte le même nom : Panama.",
+        "Venezuela": "Sa capitale est Caracas.",
+        "Équateur": "Sa capitale est Quito."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bogota",
+      "https://en.wikipedia.org/wiki/Bogotá"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres."
+  },
+  {
+    "id": "2e75312f-e4ef-477b-bb28-5cef86a18468",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Jusqu'en 1919, la ville s'appelait Pressburg en allemand et Pozsony en hongrois : le nom de Bratislava n'est devenu officiel qu'avec la naissance de la Tchécoslovaquie.\n\nSource : https://fr.wikipedia.org/wiki/Bratislava ; https://en.wikipedia.org/wiki/Bratislava",
+      "choiceNotes": {
+        "Autriche": "Sa capitale est Vienne, à une cinquantaine de kilomètres.",
+        "Hongrie": "Sa capitale est Budapest.",
+        "Tchéquie": "Sa capitale est Prague."
+      },
+      "mnemonic": "Bratislava et Vienne, à 50 km : les deux capitales les plus proches d'Europe. Slovaquie."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bratislava",
+      "https://en.wikipedia.org/wiki/Bratislava"
+    ],
+    "resume": "Ajoute une explication avec un fait nouveau et deux sources, les notes des leurres, une astuce réécrite (trop longue ou inexacte)."
+  },
+  {
+    "id": "be0a5f46-618c-4ca0-bed2-407c81d93ae3",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son nom vient du vieux néerlandais et signifie « habitation dans le marais ». On date sa naissance de 979, quand Charles de Basse-Lotharingie installe son siège sur une île de la Senne.\n\nSource : https://fr.wikipedia.org/wiki/Bruxelles ; https://en.wikipedia.org/wiki/Brussels",
+      "choiceNotes": {
+        "France": "Capitale : Paris.",
+        "Luxembourg": "Sa capitale porte le même nom : Luxembourg.",
+        "Pays-Bas": "Capitale : Amsterdam ; le gouvernement siège à La Haye."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bruxelles",
+      "https://en.wikipedia.org/wiki/Brussels"
+    ],
+    "resume": "Explication sur l'origine du nom (« habitation dans le marais ») et la fondation de 979, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "1ca3ce51-0db8-4f39-8588-8b1855d75467",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La révolution belge éclate à Bruxelles le 25 août 1830, à la sortie d'une représentation de l'opéra La Muette de Portici. La ville devient alors la capitale du nouveau royaume.\n\nSource : https://fr.wikipedia.org/wiki/Bruxelles ; https://en.wikipedia.org/wiki/Brussels",
+      "choiceNotes": {
+        "Anvers": "Grand port flamand, sur l'Escaut.",
+        "Gand": "Ville flamande, chef-lieu de la Flandre-Orientale.",
+        "Liège": "Grande ville wallonne, sur la Meuse."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bruxelles",
+      "https://en.wikipedia.org/wiki/Brussels"
+    ],
+    "resume": "Explication sur la révolution de 1830 partie d'un opéra bruxellois (fait différent de la question inverse), deux sources, notes des trois leurres."
+  },
+  {
+    "id": "994ddca8-4cb9-4325-9bcf-57742d09fe13",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Mentionnée pour la première fois en 1459, Bucarest était alors une résidence de Vlad l'Empaleur, prince de Valachie. Elle ne devient capitale de la Roumanie qu'au XIXe siècle.\n\nSource : https://fr.wikipedia.org/wiki/Bucarest ; https://en.wikipedia.org/wiki/Bucharest",
+      "choiceNotes": {
+        "Bulgarie": "Capitale : Sofia.",
+        "Hongrie": "Capitale : Budapest, au nom proche.",
+        "Moldavie": "Capitale : Chișinău ; on y parle aussi roumain."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bucarest",
+      "https://en.wikipedia.org/wiki/Bucharest"
+    ],
+    "resume": "Explication sur la première mention de 1459 sous Vlad l'Empaleur et l'accès tardif au rang de capitale, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "1d04dc73-41c4-4769-9d6c-21747af319d3",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La ville a été fondée deux fois : par Pedro de Mendoza en 1536, abandonnée quelques années plus tard, puis pour de bon par Juan de Garay en 1580. Ses habitants sont les Porteños.\n\nSource : https://fr.wikipedia.org/wiki/Buenos_Aires ; https://en.wikipedia.org/wiki/Buenos_Aires",
+      "choiceNotes": {
+        "Chili": "Capitale : Santiago.",
+        "Paraguay": "Capitale : Asunción.",
+        "Uruguay": "Capitale : Montevideo, de l'autre côté du Río de la Plata."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Buenos_Aires",
+      "https://en.wikipedia.org/wiki/Buenos_Aires"
+    ],
+    "resume": "Explication sur la double fondation (1536 puis 1580) et le nom des Porteños, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "8b342138-6ddc-4298-9cde-b06276046080",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "L'aigle à deux têtes vient du sceau de Skanderbeg, qui mena au XVe siècle la révolte contre les Ottomans. Ce drapeau fut hissé à Vlora le 28 novembre 1912, jour de la proclamation de l'indépendance.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Albanie ; https://en.wikipedia.org/wiki/Flag_of_Albania",
+      "choiceNotes": {
+        "Belgique": "Noir-jaune-rouge, en bandes verticales.",
+        "Suisse": "Une croix blanche sur un carré rouge.",
+        "Ukraine": "Deux bandes horizontales, bleu sur jaune."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Albanie",
+      "https://en.wikipedia.org/wiki/Flag_of_Albania"
+    ],
+    "resume": "Explication sur l'aigle de Skanderbeg et l'indépendance proclamée à Vlora en 1912, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "66f4143e-c352-46fb-907f-23ff75225fbc",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le vert, comme le croissant et l'étoile, renvoie à l'islam. Avant d'être celui de l'Algérie indépendante en 1962, ce fut le drapeau du gouvernement provisoire pendant la guerre.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Algérie ; https://en.wikipedia.org/wiki/Flag_of_Algeria",
+      "choiceNotes": {
+        "Azerbaïdjan": "Bleu-rouge-vert horizontal, croissant et étoile à huit branches blancs.",
+        "Pakistan": "Champ vert, bande blanche côté mât, croissant et étoile blancs.",
+        "Turquie": "Croissant et étoile blancs sur fond rouge."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Algérie",
+      "https://en.wikipedia.org/wiki/Flag_of_Algeria"
+    ],
+    "resume": "Explication sur le sens du vert et l'usage du drapeau par le gouvernement provisoire avant 1962, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "f5a868af-0196-47d4-a72a-d730d3c4788b",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Ces couleurs viendraient des uniformes du corps franc de Lützow, volontaires levés contre Napoléon : noirs, à parements rouges et boutons dorés.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Allemagne ; https://en.wikipedia.org/wiki/Flag_of_Germany",
+      "choiceNotes": {
+        "Angola": "Rouge sur noir, avec une demi-roue dentée, une machette et une étoile jaunes.",
+        "Belgique": "Noir-jaune-rouge, en bandes verticales.",
+        "Ouganda": "Six bandes noir-jaune-rouge, et une grue royale dans un disque blanc."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Allemagne",
+      "https://en.wikipedia.org/wiki/Flag_of_Germany"
+    ],
+    "resume": "Explication sur l'origine des couleurs (uniformes du corps franc de Lützow), deux sources, notes des trois leurres."
+  },
+  {
+    "id": "78fdd88a-9112-4e97-a632-df3540ac1e78",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le général Manuel Belgrano le crée à Rosario à partir des couleurs de la cocarde argentine. Il est hissé pour la première fois le 27 février 1812.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Argentine ; https://en.wikipedia.org/wiki/Flag_of_Argentina",
+      "choiceNotes": {
+        "Grèce": "Neuf bandes bleues et blanches, croix blanche au canton.",
+        "Israël": "Blanc, deux bandes bleues et l'étoile de David.",
+        "Uruguay": "Neuf bandes blanches et bleues, avec le soleil de Mai au canton."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Argentine",
+      "https://en.wikipedia.org/wiki/Flag_of_Argentina"
+    ],
+    "resume": "Explication sur la création par Belgrano à Rosario en 1812, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "0042042a-804e-42a1-92fd-84726591d4ab",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Il est choisi par concours en 1901, à la naissance de la fédération. Dans le dessin gagnant, les étoiles de la Croix du Sud avaient de cinq à neuf branches selon leur éclat ; l'Amirauté les a uniformisées.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Australie ; https://en.wikipedia.org/wiki/Flag_of_Australia",
+      "choiceNotes": {
+        "Brésil": "Un losange jaune sur fond vert, et un globe bleu étoilé.",
+        "Nouvelle-Zélande": "Union Jack et quatre étoiles rouges bordées de blanc, sans grande étoile sous le Jack.",
+        "Royaume-Uni": "L'Union Jack seul, sans aucune étoile."
+      },
+      "mnemonic": "Union Jack, Croix du Sud et grande étoile à sept branches : six États plus les territoires."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Australie",
+      "https://en.wikipedia.org/wiki/Flag_of_Australia"
+    ],
+    "resume": "Explication sur le concours de 1901 et les branches des étoiles selon leur éclat, deux sources, notes des leurres ; astuce raccourcie (140 → moins de 100 caractères)."
+  },
+  {
+    "id": "f4d71f22-3ab0-4d87-b361-2e00df52e56e",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Selon la légende, le duc Léopold V sortit d'un combat du siège d'Acre, en 1191, la tunique blanche trempée de sang, sauf sous sa ceinture. Son premier usage attesté remonte à 1230.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Autriche ; https://en.wikipedia.org/wiki/Flag_of_Austria",
+      "choiceNotes": {
+        "Canada": "Rouge-blanc-rouge, mais vertical, avec une feuille d'érable.",
+        "Lettonie": "Rouge carmin, coupé d'une bande blanche plus fine.",
+        "Pérou": "Rouge-blanc-rouge, mais en bandes verticales."
+      },
+      "mnemonic": "Rouge-blanc-rouge à bandes égales : Autriche. La Lettonie est d'un rouge sombre, au blanc plus fin."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Autriche",
+      "https://en.wikipedia.org/wiki/Flag_of_Austria"
+    ],
+    "resume": "Explication sur la légende de Léopold V à Acre et l'usage attesté dès 1230, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "5d9444de-cc83-4e4b-9e47-aa4f2b4786b3",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Ce sont les couleurs de l'ancien duché de Brabant. En 1830, les insurgés les arboraient en bandes horizontales ; le drapeau officiel de 1831 les met à la verticale.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_la_Belgique ; https://en.wikipedia.org/wiki/Flag_of_Belgium",
+      "choiceNotes": {
+        "Allemagne": "Noir-rouge-or, en bandes horizontales.",
+        "France": "Bleu-blanc-rouge, en bandes verticales.",
+        "Italie": "Vert-blanc-rouge, en bandes verticales."
+      },
+      "mnemonic": "Noir-jaune-rouge debout : Belgique. L'Allemagne a les mêmes couleurs, mais couchées."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_Belgique",
+      "https://en.wikipedia.org/wiki/Flag_of_Belgium"
+    ],
+    "resume": "Explication sur les couleurs du Brabant et les bandes d'abord horizontales en 1830, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "c8c54e27-edc2-4d69-bd80-764f48ab20fe",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Surnommé « l'étoile solitaire », il est adopté en 1817. On lit dans le bleu le ciel et le Pacifique, dans le blanc la neige des Andes, dans le rouge le sang versé pour l'indépendance.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_du_Chili ; https://en.wikipedia.org/wiki/Flag_of_Chile",
+      "choiceNotes": {
+        "Malaisie": "Quatorze bandes rouges et blanches, croissant et étoile jaunes sur canton bleu.",
+        "Uruguay": "Neuf bandes blanches et bleues, avec le soleil de Mai au canton.",
+        "États-Unis": "Cinquante étoiles et treize bandes rouges et blanches."
+      },
+      "mnemonic": "Étoile blanche sur carré bleu, bandes blanche et rouge : Chili. Au Texas, le bleu va jusqu'en bas."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_du_Chili",
+      "https://en.wikipedia.org/wiki/Flag_of_Chile"
+    ],
+    "resume": "Explication sur le surnom, l'adoption en 1817 et le sens des couleurs, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "a45fd2fb-423f-4986-9932-5b8e0deb29ea",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Il vient du pavillon choisi en 1785 par Charles III pour sa marine : un pavillon qu'on ne confonde plus en mer avec ceux des autres nations.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Espagne ; https://en.wikipedia.org/wiki/Flag_of_Spain",
+      "choiceNotes": {
+        "Afrique du Sud": "Un Y vert bordé de blanc et de jaune, avec du rouge, du bleu et un triangle noir.",
+        "Portugal": "Vert et rouge, avec la sphère armillaire.",
+        "Zimbabwe": "Bandes vertes, jaunes, rouges et noires, triangle blanc à l'oiseau du Zimbabwe."
+      },
+      "mnemonic": "Rouge-jaune-rouge, le jaune deux fois plus large, armes côté mât : Espagne."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Espagne",
+      "https://en.wikipedia.org/wiki/Flag_of_Spain"
+    ],
+    "resume": "Explication sur le pavillon naval de Charles III (1785), deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "993fb4df-631c-4c5f-b5be-d65df30fc1d5",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Il a connu 27 versions : chaque nouvel État ajoute une étoile, officielle le 4 juillet suivant. L'actuelle date du 4 juillet 1960, après l'entrée d'Hawaï, et c'est la plus longtemps restée en usage.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_des_États-Unis ; https://en.wikipedia.org/wiki/Flag_of_the_United_States",
+      "choiceNotes": {
+        "Chili": "Une seule étoile blanche sur un carré bleu, bandes blanche et rouge.",
+        "Malaisie": "Quatorze bandes rouges et blanches, croissant et étoile jaunes sur canton bleu.",
+        "Uruguay": "Neuf bandes blanches et bleues, avec le soleil de Mai au canton."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_des_États-Unis",
+      "https://en.wikipedia.org/wiki/Flag_of_the_United_States"
+    ],
+    "resume": "Explication sur les 27 versions, la règle du 4 juillet et la version de 1960, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "e31a0d34-1b3f-4943-ab1f-e8669a3a36a1",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "En finnois, on l'appelle siniristilippu, « le drapeau à croix bleue ». Il est adopté en 1918, peu après l'indépendance de 1917.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_la_Finlande ; https://en.wikipedia.org/wiki/Flag_of_Finland",
+      "choiceNotes": {
+        "Islande": "Fond bleu, croix rouge bordée de blanc.",
+        "Norvège": "Fond rouge, croix bleue bordée de blanc.",
+        "Suède": "Fond bleu, croix jaune."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_Finlande",
+      "https://en.wikipedia.org/wiki/Flag_of_Finland"
+    ],
+    "resume": "Explication sur le nom finnois et l'adoption en 1918, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "1a8a527d-2e11-4ac6-bb22-9fb90543af99",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Il est adopté le 15 février 1794, dessiné selon la tradition par le peintre Jacques-Louis David. L'article 2 de la Constitution de 1958 en fait l'emblème national.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_la_France ; https://en.wikipedia.org/wiki/Flag_of_France",
+      "choiceNotes": {
+        "Belgique": "Noir-jaune-rouge, en bandes verticales.",
+        "Italie": "Vert-blanc-rouge, en bandes verticales.",
+        "Mexique": "Vert-blanc-rouge vertical, avec l'aigle et le serpent au centre."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_France",
+      "https://en.wikipedia.org/wiki/Flag_of_France"
+    ],
+    "resume": "Explication sur l'adoption de 1794, le dessin attribué à David et l'article 2 de la Constitution, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "befba5e1-f939-4281-9698-fbd76ffd3a5e",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "On l'appelle le « drapeau aux cinq croix » ; son modèle remonte au Moyen Âge. Symbole de la révolution des Roses, il redevient le drapeau national en janvier 2004.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_la_Géorgie ; https://en.wikipedia.org/wiki/Flag_of_Georgia_(country)",
+      "choiceNotes": {
+        "Dominique": "Fond vert, croix jaune-noir-blanc et un perroquet dans un disque rouge.",
+        "Grèce": "Neuf bandes bleues et blanches, croix blanche au canton.",
+        "Suisse": "Une croix blanche sur un carré rouge."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_Géorgie",
+      "https://en.wikipedia.org/wiki/Flag_of_Georgia_(country)"
+    ],
+    "resume": "Explication sur le « drapeau aux cinq croix » et son retour en 2004 avec la révolution des Roses, deux sources, notes des trois leurres."
+  },
+  {
+    "id": "5f2c6659-5250-4a4b-a375-a74c8705d795",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Longtemps pavillon de la marine, ce dessin n'est le seul drapeau national que depuis 1978. La croix blanche du canton symbolise la foi chrétienne.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_la_Grèce ; https://en.wikipedia.org/wiki/Flag_of_Greece",
+      "choiceNotes": {
+        "Argentine": "Bleu ciel-blanc-bleu ciel, avec le soleil de Mai.",
+        "Israël": "Blanc, deux bandes bleues et l'étoile de David.",
+        "Suisse": "Une croix blanche sur un carré rouge."
+      },
+      "mnemonic": "Neuf bandes pour les neuf syllabes de « Eleftheria i thanatos », et une croix : Grèce."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_Grèce",
+      "https://en.wikipedia.org/wiki/Flag_of_Greece"
+    ],
+    "resume": "Explication sur le statut de seul drapeau national depuis 1978 et le sens de la croix, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "2d6ba16a-882a-4336-b1da-3991f8c18925",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Adopté en juillet 1980, après la révolution islamique, il remplace le drapeau impérial, qui portait au centre un lion et un soleil.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Iran ; https://en.wikipedia.org/wiki/Flag_of_Iran",
+      "choiceNotes": {
+        "Irak": "Rouge-blanc-noir, « Allahu akbar » écrit en vert au centre.",
+        "Jordanie": "Noir-blanc-vert, triangle rouge à étoile blanche à sept branches.",
+        "Syrie": "Trois bandes horizontales et des étoiles au centre, sans calligraphie."
+      },
+      "mnemonic": "Vert-blanc-rouge, emblème rouge, et « Allahu akbar » écrit 22 fois le long des bandes : Iran."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Iran",
+      "https://en.wikipedia.org/wiki/Flag_of_Iran"
+    ],
+    "resume": "Explication sur l'adoption en 1980 et le lion et soleil du drapeau impérial, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "4d78177c-1b70-464c-beab-1bdfed38b9fb",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La loi le décrit bleu ciel, à croix blanc de neige et rouge de feu. Son dessin date de 1915, sous la couronne danoise ; il devient celui de la république le 17 juin 1944.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Islande ; https://en.wikipedia.org/wiki/Flag_of_Iceland",
+      "choiceNotes": {
+        "Finlande": "Fond blanc, croix bleue.",
+        "Norvège": "Fond rouge, croix bleue bordée de blanc.",
+        "Suède": "Fond bleu, croix jaune."
+      },
+      "mnemonic": "Croix rouge bordée de blanc sur fond bleu : les couleurs norvégiennes, inversées. Islande."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Islande",
+      "https://en.wikipedia.org/wiki/Flag_of_Iceland"
+    ],
+    "resume": "Explication sur la description légale des couleurs, le dessin de 1915 et la république de 1944, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "9a22d4f7-1a48-426c-b388-0d3f3ca873dd",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le mouvement sioniste l'adopte dès 1897, plus de cinquante ans avant l'État. Israël le reprend officiellement le 28 octobre 1948.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_d'Israël ; https://en.wikipedia.org/wiki/Flag_of_Israel",
+      "choiceNotes": {
+        "Argentine": "Bleu ciel-blanc-bleu ciel, avec le soleil de Mai.",
+        "Grèce": "Neuf bandes bleues et blanches, croix blanche au canton.",
+        "Uruguay": "Neuf bandes blanches et bleues, avec le soleil de Mai au canton."
+      },
+      "mnemonic": "Deux bandes bleues, comme sur le châle de prière, et l'étoile de David : Israël."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_d'Israël",
+      "https://en.wikipedia.org/wiki/Flag_of_Israel"
+    ],
+    "resume": "Explication sur l'adoption par le mouvement sioniste en 1897 puis par l'État en 1948, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "bb729ea8-3e00-4f69-97d6-c4663df863ba",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Né de la révolution républicaine du 5 octobre 1910, il devient officiel le 30 juin 1911. Il remplace le drapeau bleu et blanc de la monarchie.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_du_Portugal ; https://en.wikipedia.org/wiki/Flag_of_Portugal",
+      "choiceNotes": {
+        "Afrique du Sud": "Un Y vert bordé de blanc et de jaune, avec du rouge, du bleu et un triangle noir.",
+        "Espagne": "Rouge-jaune-rouge horizontal, armes côté mât.",
+        "Zimbabwe": "Bandes vertes, jaunes, rouges et noires, triangle blanc à l'oiseau du Zimbabwe."
+      },
+      "mnemonic": "Vert et rouge, sphère armillaire au joint : Portugal, et son instrument de navigateurs."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_du_Portugal",
+      "https://en.wikipedia.org/wiki/Flag_of_Portugal"
+    ],
+    "resume": "Explication sur l'origine républicaine (1910-1911) et le drapeau bleu et blanc remplacé, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "8f34e667-9b20-4ea1-936b-30dd634ebcc0",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le pays de Galles n'y figure pas : il faisait déjà partie du royaume d'Angleterre quand le drapeau est né. En 2007, un député a proposé d'y ajouter le dragon gallois.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_du_Royaume-Uni ; https://en.wikipedia.org/wiki/Union_Jack",
+      "choiceNotes": {
+        "Australie": "Union Jack, Croix du Sud et grande étoile à sept branches.",
+        "Fidji": "Bleu ciel, Union Jack au canton et un écu côté battant.",
+        "Nouvelle-Zélande": "Union Jack et quatre étoiles rouges bordées de blanc, sans grande étoile sous le Jack."
+      },
+      "mnemonic": "Union Jack : croix de saint Georges, saint André et saint Patrick superposées. Royaume-Uni."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_du_Royaume-Uni",
+      "https://en.wikipedia.org/wiki/Union_Jack"
+    ],
+    "resume": "Explication sur l'absence du pays de Galles et la proposition du dragon en 2007, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "774e06dc-1510-4ab8-95f1-01ae5ce98492",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Ses bandes reprennent les couleurs panslaves, déjà arborées lors de la révolution de 1848. L'écu côté mât est ajouté en 1992 par la Constitution.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_la_Slovaquie ; https://en.wikipedia.org/wiki/Flag_of_Slovakia",
+      "choiceNotes": {
+        "Croatie": "Rouge-blanc-bleu, avec un écu en damier rouge et blanc.",
+        "Russie": "Les mêmes bandes blanc-bleu-rouge, sans écu.",
+        "Serbie": "Rouge-bleu-blanc, avec des armoiries à l'aigle bicéphale."
+      },
+      "mnemonic": "Blanc-bleu-rouge avec un écu à double croix : Slovaquie. La Russie a les bandes, sans écu."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_Slovaquie",
+      "https://en.wikipedia.org/wiki/Flag_of_Slovakia"
+    ],
+    "resume": "Explication sur les couleurs panslaves de 1848 et l'écu ajouté en 1992, deux sources, notes des leurres ; astuce raccourcie."
+  },
+  {
+    "id": "c8b5ce9b-8deb-4aec-97ec-3adb86233b35",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le bleu et le jaune sont ceux des armes du royaume, trois couronnes d'or sur fond d'azur, et désignent la Suède depuis au moins 1275. La forme en croix, symbole du christianisme, apparaît au XVIe siècle, sous le roi Gustave Ier Vasa.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_la_Su%C3%A8de ; https://en.wikipedia.org/wiki/Flag_of_Sweden",
+      "choiceNotes": {
+        "Finlande": "Le drapeau de la Finlande : une croix bleue sur fond blanc.",
+        "Islande": "Le drapeau de l'Islande : une croix rouge bordée de blanc sur fond bleu.",
+        "Norvège": "Le drapeau de la Norvège : une croix bleue bordée de blanc sur fond rouge."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_Su%C3%A8de",
+      "https://en.wikipedia.org/wiki/Flag_of_Sweden"
+    ],
+    "resume": "Origine des couleurs (armes aux trois couronnes, 1275) et de la croix (XVIe siècle), notes des leurres."
+  },
+  {
+    "id": "aacfb30d-6758-46fa-8d71-192c49deadf4",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le blanc et le rouge sont les couleurs de la Bohême ; le coin bleu, adopté le 30 mars 1920, en a fait le drapeau de la Tchécoslovaquie. À la disparition de celle-ci, la Tchéquie l'a conservé.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_la_Tch%C3%A9quie ; https://en.wikipedia.org/wiki/Flag_of_the_Czech_Republic",
+      "choiceNotes": {
+        "Croatie": "Le drapeau de la Croatie : rouge, blanc, bleu en bandes horizontales, avec un blason en damier.",
+        "Estonie": "Le drapeau de l'Estonie : trois bandes horizontales, bleu, noir et blanc.",
+        "Islande": "Le drapeau de l'Islande : une croix rouge bordée de blanc sur fond bleu."
+      },
+      "mnemonic": "Blanc sur rouge, avec un coin bleu au mât : la Tchéquie. Sans le coin, ce serait la Pologne."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_Tch%C3%A9quie",
+      "https://en.wikipedia.org/wiki/Flag_of_the_Czech_Republic"
+    ],
+    "resume": "Origine des couleurs (Bohême) et du coin bleu (1920), notes des leurres, astuce raccourcie."
+  },
+  {
+    "id": "b96ae824-fc24-409d-b006-9d7dcc5fc584",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Surnommé al bayrak, « le drapeau rouge », il reprend le drapeau de l'Empire ottoman, adopté en 1844. La loi turque sur le drapeau de 1936 en a fixé les proportions exactes.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_la_Turquie ; https://en.wikipedia.org/wiki/Flag_of_Turkey",
+      "choiceNotes": {
+        "Azerbaïdjan": "Le drapeau de l'Azerbaïdjan : bleu, rouge et vert, croissant et étoile blancs sur la bande rouge.",
+        "Pakistan": "Le drapeau du Pakistan : croissant et étoile blancs sur fond vert, avec une bande blanche au mât.",
+        "Tunisie": "Le drapeau de la Tunisie : croissant et étoile rouges dans un disque blanc, au centre."
+      },
+      "mnemonic": "Croissant et étoile blancs près du mât : Turquie. La Tunisie les met dans un disque blanc centré."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_la_Turquie",
+      "https://en.wikipedia.org/wiki/Flag_of_Turkey"
+    ],
+    "resume": "Héritage ottoman (1844) et loi de 1936, notes des leurres, astuce raccourcie."
+  },
+  {
+    "id": "46958804-e164-4455-b973-a19ee066d14c",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Ces couleurs ont flotté sur l'hôtel de ville de Lemberg, l'actuelle Lviv, en 1848. Le drapeau a été adopté en 1918 par la République populaire ukrainienne, puis de nouveau après la dislocation de l'URSS.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_de_l'Ukraine ; https://en.wikipedia.org/wiki/Flag_of_Ukraine",
+      "choiceNotes": {
+        "Albanie": "Le drapeau de l'Albanie : un aigle noir à deux têtes sur fond rouge.",
+        "Pologne": "Le drapeau de la Pologne : blanc au-dessus, rouge en dessous.",
+        "Suisse": "Le drapeau de la Suisse : une croix blanche sur fond rouge, carré."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_de_l'Ukraine",
+      "https://en.wikipedia.org/wiki/Flag_of_Ukraine"
+    ],
+    "resume": "Histoire du drapeau (Lviv 1848, 1918, après l'URSS), notes des leurres."
+  },
+  {
+    "id": "3422f613-2cda-4644-9001-d6867a700e9d",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le rouge rappelle le sang versé, et les cinq branches de l'étoile, les grandes classes de la société unies. Hô Chi Minh en a fait l'emblème national par décret en septembre 1945.\n\nSource : https://fr.wikipedia.org/wiki/Drapeau_du_Vietnam ; https://en.wikipedia.org/wiki/Flag_of_Vietnam",
+      "choiceNotes": {
+        "Maroc": "Le drapeau du Maroc : une étoile verte à cinq branches, en entrelacs, sur fond rouge.",
+        "Somalie": "Le drapeau de la Somalie : une étoile blanche sur fond bleu clair.",
+        "république populaire de Chine": "Le drapeau de la Chine : une grande étoile jaune et quatre petites sur fond rouge."
+      },
+      "mnemonic": "Une seule grande étoile jaune sur fond rouge : le Vietnam. La Chine en a cinq."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Drapeau_du_Vietnam",
+      "https://en.wikipedia.org/wiki/Flag_of_Vietnam"
+    ],
+    "resume": "Sens des couleurs et de l'étoile, décret de 1945, notes des leurres, astuce raccourcie."
+  },
+  {
+    "id": "967c69db-985b-419a-be31-2974f0db762a",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Ville dessinée avant d'être bâtie, Canberra suit le plan des architectes américains Walter Burley Griffin et Marion Mahony Griffin, lauréats d'un concours international. Elle a reçu son nom le 12 mars 1913, un nom tiré de la langue ngunnawal.\n\nSource : https://fr.wikipedia.org/wiki/Canberra ; https://en.wikipedia.org/wiki/Canberra",
+      "choiceNotes": {
+        "Afrique du Sud": "L'Afrique du Sud a trois capitales : Pretoria, Le Cap et Bloemfontein.",
+        "Canada": "Le Canada a pour capitale Ottawa.",
+        "Nouvelle-Zélande": "La Nouvelle-Zélande a pour capitale Wellington."
+      },
+      "mnemonic": "Ni Sydney ni Melbourne : l'Australie a bâti Canberra entre ses deux grandes rivales."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Canberra",
+      "https://en.wikipedia.org/wiki/Canberra"
+    ],
+    "resume": "Plan des Griffin et baptême de 1913, notes des leurres, astuce raccourcie (164 caractères)."
+  },
+  {
+    "id": "b242ec6e-a08d-4822-a41e-fdba31c6eaa9",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le conquistador Diego de Losada l'a fondée en 1567 sous le nom de Santiago de León de Caracas, dans une vallée de montagne proche de la mer des Caraïbes.\n\nSource : https://fr.wikipedia.org/wiki/Caracas ; https://en.wikipedia.org/wiki/Caracas",
+      "choiceNotes": {
+        "Colombie": "La Colombie a pour capitale Bogota.",
+        "Guyana": "Le Guyana a pour capitale Georgetown.",
+        "Équateur": "L'Équateur a pour capitale Quito."
+      },
+      "mnemonic": "Caracas : Venezuela, « petite Venise », pour les maisons sur pilotis du lac Maracaibo."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Caracas",
+      "https://en.wikipedia.org/wiki/Caracas"
+    ],
+    "resume": "Fondation par Diego de Losada en 1567, notes des leurres, astuce raccourcie."
+  },
+  {
+    "id": "1c390e8d-9fe4-4f77-9c00-f4444f6adda9",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Quand l'Empire russe a annexé la Bessarabie, en 1812, Chișinău en est devenue la capitale, sous le nom russifié de Kichinev.\n\nSource : https://fr.wikipedia.org/wiki/Chi%C8%99in%C4%83u ; https://en.wikipedia.org/wiki/Chi%C8%99in%C4%83u",
+      "choiceNotes": {
+        "Biélorussie": "La Biélorussie a pour capitale Minsk.",
+        "Roumanie": "La Roumanie a pour capitale Bucarest.",
+        "Ukraine": "L'Ukraine a pour capitale Kiev."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Chi%C8%99in%C4%83u",
+      "https://en.wikipedia.org/wiki/Chi%C8%99in%C4%83u"
+    ],
+    "resume": "Capitale de la Bessarabie russe en 1812, sous le nom de Kichinev, notes des leurres."
+  },
+  {
+    "id": "ae5d65e9-0049-42b4-93af-8602319c1906",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Au XVIIe siècle, sous le nom de Jahangirnagar, Dacca fut la capitale du Bengale moghol.\n\nSource : https://fr.wikipedia.org/wiki/Dacca ; https://en.wikipedia.org/wiki/Dhaka",
+      "choiceNotes": {
+        "Birmanie": "La Birmanie a pour capitale Naypyidaw.",
+        "Inde": "L'Inde a pour capitale New Delhi.",
+        "Népal": "Le Népal a pour capitale Katmandou."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Dacca",
+      "https://en.wikipedia.org/wiki/Dhaka"
+    ],
+    "resume": "Capitale du Bengale moghol sous le nom de Jahangirnagar, notes des leurres."
+  },
+  {
+    "id": "82a74c4d-ab17-41ce-9cce-d297beaa1dbc",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "En 1902, Dakar a ravi à Saint-Louis le rôle de capitale de l'Afrique-Occidentale française.\n\nSource : https://fr.wikipedia.org/wiki/Dakar ; https://en.wikipedia.org/wiki/Dakar",
+      "choiceNotes": {
+        "Guinée": "La Guinée a pour capitale Conakry.",
+        "Mali": "Le Mali a pour capitale Bamako.",
+        "Mauritanie": "La Mauritanie a pour capitale Nouakchott."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Dakar",
+      "https://en.wikipedia.org/wiki/Dakar"
+    ],
+    "resume": "Capitale de l'AOF à la place de Saint-Louis en 1902, notes des leurres."
+  },
+  {
+    "id": "c04f632d-cf1a-4ea2-ba39-faa5024dc2ea",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "De 661 à 750, Damas fut la capitale du califat omeyyade. On la surnomme aussi « la ville du jasmin ».\n\nSource : https://fr.wikipedia.org/wiki/Damas ; https://en.wikipedia.org/wiki/Damascus",
+      "choiceNotes": {
+        "Irak": "L'Irak a pour capitale Bagdad.",
+        "Jordanie": "La Jordanie a pour capitale Amman.",
+        "Liban": "Le Liban a pour capitale Beyrouth."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Damas",
+      "https://en.wikipedia.org/wiki/Damascus"
+    ],
+    "resume": "Capitale omeyyade (661-750) et surnom de « ville du jasmin », notes des leurres."
+  },
+  {
+    "id": "87c7e270-5e5b-4cbb-b139-38721a9e6fde",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Les Français l'ont fondée en 1888, puis en ont fait en 1896 le chef-lieu de la Côte française des Somalis.\n\nSource : https://fr.wikipedia.org/wiki/Djibouti_(ville) ; https://en.wikipedia.org/wiki/Djibouti_(city)",
+      "choiceNotes": {
+        "Somalie": "La Somalie a pour capitale Mogadiscio.",
+        "Érythrée": "L'Érythrée a pour capitale Asmara.",
+        "Éthiopie": "L'Éthiopie a pour capitale Addis-Abeba."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Djibouti_(ville)",
+      "https://en.wikipedia.org/wiki/Djibouti_(city)"
+    ],
+    "resume": "Fondation française (1888) et chef-lieu de la Côte française des Somalis (1896), notes des leurres."
+  },
+  {
+    "id": "2a1e8e8f-de32-4f21-bbde-cd0a03a24a53",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "De 1929 à 1961, la ville s'est appelée Stalinabad, en l'honneur de Staline, avant de reprendre son nom.\n\nSource : https://fr.wikipedia.org/wiki/Douchanb%C3%A9 ; https://en.wikipedia.org/wiki/Dushanbe",
+      "choiceNotes": {
+        "Afghanistan": "L'Afghanistan a pour capitale Kaboul.",
+        "Kirghizistan": "Le Kirghizistan a pour capitale Bichkek.",
+        "Ouzbékistan": "L'Ouzbékistan a pour capitale Tachkent."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Douchanb%C3%A9",
+      "https://en.wikipedia.org/wiki/Dushanbe"
+    ],
+    "resume": "Ancien nom de Stalinabad (1929-1961), notes des leurres."
+  },
+  {
+    "id": "4e1c247c-9ca1-4f85-9ad4-8ca3a3c7156f",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Les Vikings y ont établi une base fortifiée au IXe siècle. En irlandais, la ville s'appelle aussi Baile Átha Cliath, « la ville du gué des claies ».\n\nSource : https://fr.wikipedia.org/wiki/Dublin ; https://en.wikipedia.org/wiki/Dublin",
+      "choiceNotes": {
+        "Islande": "L'Islande a pour capitale Reykjavik.",
+        "Pays-Bas": "Les Pays-Bas ont pour capitale Amsterdam.",
+        "Royaume-Uni": "Le Royaume-Uni a pour capitale Londres."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Dublin",
+      "https://en.wikipedia.org/wiki/Dublin"
+    ],
+    "resume": "Base viking du IXe siècle et nom irlandais Baile Átha Cliath, notes des leurres."
+  },
+  {
+    "id": "a359fce8-d44a-4d24-9d00-4993d2476632",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son nom vient d'Erebuni, la forteresse bâtie par le roi Argishti Ier d'Ourartou. Erevan est la capitale de l'Arménie depuis 1918.\n\nSource : https://fr.wikipedia.org/wiki/Erevan ; https://en.wikipedia.org/wiki/Yerevan",
+      "choiceNotes": {
+        "Azerbaïdjan": "L'Azerbaïdjan a pour capitale Bakou.",
+        "Géorgie": "La Géorgie a pour capitale Tbilissi.",
+        "Turquie": "La Turquie a pour capitale Ankara."
+      },
+      "mnemonic": "Erevan, fondée en 782 avant notre ère, est l'une des plus vieilles villes du monde : Arménie."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Erevan",
+      "https://en.wikipedia.org/wiki/Yerevan"
+    ],
+    "resume": "Origine du nom (Erebuni) et capitale depuis 1918, notes des leurres, astuce raccourcie."
+  },
+  {
+    "id": "fbe88109-a0c3-4223-b44e-4d1e7e43e959",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Bâtie à partir de 1964, peu avant l'indépendance de 1966, Gaborone a remplacé Mafeking comme capitale du protectorat du Bechuanaland. Elle porte le nom de Gaborone, chef du peuple tlokwa.\n\nSource : https://fr.wikipedia.org/wiki/Gaborone ; https://en.wikipedia.org/wiki/Gaborone",
+      "choiceNotes": {
+        "Namibie": "La Namibie a pour capitale Windhoek.",
+        "Zambie": "La Zambie a pour capitale Lusaka.",
+        "Zimbabwe": "Le Zimbabwe a pour capitale Harare."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Gaborone",
+      "https://en.wikipedia.org/wiki/Gaborone"
+    ],
+    "resume": "Ville bâtie en 1964 pour remplacer Mafeking, nom d'un chef tlokwa, notes des leurres."
+  },
+  {
+    "id": "ea2adda9-4ccf-4731-9f30-5df77449ef67",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Fondée en 1890 sous le nom de Fort Salisbury, en l'honneur du Premier ministre britannique, la ville a pris en 1982 le nom de Harare, venu du chef shona Neharawa.\n\nSource : https://fr.wikipedia.org/wiki/Harare ; https://en.wikipedia.org/wiki/Harare",
+      "choiceNotes": {
+        "Botswana": "Le Botswana a pour capitale Gaborone.",
+        "Mozambique": "Le Mozambique a pour capitale Maputo.",
+        "Zambie": "La Zambie a pour capitale Lusaka."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Harare",
+      "https://en.wikipedia.org/wiki/Harare"
+    ],
+    "resume": "Ancien nom de Fort Salisbury (1890) et origine du nom Harare (1982), notes des leurres."
+  },
+  {
+    "id": "c9c97c67-fbaf-4ba2-a854-4bcb41e0f67b",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le 8 avril 1812, sous la domination russe, la capitale de la Finlande a quitté Turku pour Helsinki.\n\nSource : https://fr.wikipedia.org/wiki/Helsinki ; https://en.wikipedia.org/wiki/Helsinki",
+      "choiceNotes": {
+        "Espoo": "Deuxième ville de Finlande, voisine de Helsinki.",
+        "Tampere": "Grande ville de l'intérieur de la Finlande, ancien centre industriel.",
+        "Turku": "Ancienne capitale de la Finlande, jusqu'en 1812."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Helsinki",
+      "https://en.wikipedia.org/wiki/Helsinki"
+    ],
+    "resume": "Transfert de la capitale de Turku à Helsinki en 1812, notes des leurres."
+  },
+  {
+    "id": "33d1887d-c0d2-4ed1-85b4-e419a9d7c2bc",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le roi de Suède Gustave Vasa l'a fondée en 1550 sous le nom de Helsingfors, pour concurrencer Reval, l'actuelle Tallinn. Helsingfors reste son nom suédois.\n\nSource : https://fr.wikipedia.org/wiki/Helsinki ; https://en.wikipedia.org/wiki/Helsinki",
+      "choiceNotes": {
+        "Estonie": "L'Estonie a pour capitale Tallinn.",
+        "Norvège": "La Norvège a pour capitale Oslo.",
+        "Suède": "La Suède a pour capitale Stockholm."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Helsinki",
+      "https://en.wikipedia.org/wiki/Helsinki"
+    ],
+    "resume": "Fondation suédoise en 1550 sous le nom de Helsingfors (fait distinct de la question jumelle), notes des leurres."
+  },
+  {
+    "id": "c4f0998c-43ea-4838-a756-26f7d2689291",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son nom signifie « ville de l'islam ». Son plan d'urbanisme est l'œuvre de l'agence de l'urbaniste Constantinos Doxiadis.\n\nSource : https://fr.wikipedia.org/wiki/Islamabad ; https://en.wikipedia.org/wiki/Islamabad",
+      "choiceNotes": {
+        "Afghanistan": "L'Afghanistan a pour capitale Kaboul.",
+        "Bangladesh": "Le Bangladesh a pour capitale Dacca.",
+        "Inde": "L'Inde a pour capitale New Delhi."
+      },
+      "mnemonic": "Islamabad, bâtie de rien dans les années 1960 près de Rawalpindi, a remplacé Karachi : Pakistan."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Islamabad",
+      "https://en.wikipedia.org/wiki/Islamabad"
+    ],
+    "resume": "Sens du nom et plan de Doxiadis, notes des leurres, astuce raccourcie."
+  },
+  {
+    "id": "2dbabe5e-b2a5-403f-867b-e38fb5ef9731",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "En 1619, la Compagnie néerlandaise des Indes orientales a pris Jayakarta et rebâti la ville sous le nom de Batavia. Jayakarta voulait dire « acte victorieux » en sanskrit.\n\nSource : https://fr.wikipedia.org/wiki/Jakarta ; https://en.wikipedia.org/wiki/Jakarta",
+      "choiceNotes": {
+        "Brunei": "Le Brunei a pour capitale Bandar Seri Begawan.",
+        "Malaisie": "La Malaisie a pour capitale Kuala Lumpur.",
+        "Philippines": "Les Philippines ont pour capitale Manille."
+      },
+      "mnemonic": "Jakarta, sur l'île de Java : l'Indonésie, le plus grand État archipel du monde."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Jakarta",
+      "https://en.wikipedia.org/wiki/Jakarta"
+    ],
+    "resume": "Batavia (1619) et sens de Jayakarta, notes des leurres, astuce raccourcie."
+  },
+  {
+    "id": "7880c1ec-1d8b-4464-b291-51b052d49442",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Israël l'a proclamée capitale, mais la plupart des pays ne reconnaissent pas sa souveraineté sur la ville, et les Palestiniens revendiquent Jérusalem-Est comme capitale. Elle est sainte pour le judaïsme, le christianisme et l'islam.\n\nSource : https://fr.wikipedia.org/wiki/J%C3%A9rusalem ; https://en.wikipedia.org/wiki/Jerusalem",
+      "choiceNotes": {
+        "Chypre": "Chypre a pour capitale Nicosie.",
+        "Jordanie": "La Jordanie a pour capitale Amman.",
+        "Liban": "Le Liban a pour capitale Beyrouth."
+      },
+      "mnemonic": "Israël y siège, mais la plupart des ambassades restent à Tel-Aviv."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/J%C3%A9rusalem",
+      "https://en.wikipedia.org/wiki/Jerusalem"
+    ],
+    "resume": "Statut contesté de la ville et ses trois religions, notes des leurres, astuce raccourcie. À trancher : l'énoncé présente sans nuance Jérusalem comme capitale d'Israël, ce que la plupart des pays ne reconnaissent pas (Wikipédia FR dit Tel-Aviv « internationalement reconnue comme capitale »)."
+  },
+  {
+    "id": "be325314-b5d8-4abe-8045-761b46085c6a",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Bâbur, le fondateur de l'Empire moghol, a pris Kaboul en 1504 et en a fait sa base avant de conquérir l'Inde ; il a voulu y être enterré.\n\nSource : https://fr.wikipedia.org/wiki/Kaboul ; https://en.wikipedia.org/wiki/Kabul",
+      "choiceNotes": {
+        "Iran": "L'Iran a pour capitale Téhéran.",
+        "Pakistan": "Le Pakistan a pour capitale Islamabad.",
+        "Tadjikistan": "Le Tadjikistan a pour capitale Douchanbé."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Kaboul",
+      "https://en.wikipedia.org/wiki/Kabul"
+    ],
+    "resume": "Bâbur, maître de Kaboul en 1504 et enterré là, notes des leurres."
+  },
+  {
+    "id": "5a529828-d249-43f2-a8c9-c0d1bbd8c6b6",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son nom vient d'une expression luganda, « la colline des impalas ». La colline de Mengo abritait la cour du roi du Buganda, autour de laquelle la ville a grandi.\n\nSource : https://fr.wikipedia.org/wiki/Kampala ; https://en.wikipedia.org/wiki/Kampala",
+      "choiceNotes": {
+        "Rwanda": "Le Rwanda a pour capitale Kigali.",
+        "Tanzanie": "La Tanzanie a pour capitale Dodoma ; sa plus grande ville est Dar es Salaam.",
+        "république démocratique du Congo": "La république démocratique du Congo a pour capitale Kinshasa."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Kampala",
+      "https://en.wikipedia.org/wiki/Kampala"
+    ],
+    "resume": "Origine du nom (colline des impalas) et Mengo, cour du Buganda, notes des leurres."
+  },
+  {
+    "id": "1ada52e2-7287-431c-98d8-d1ba46a83c39",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Fondée en 1821 par les troupes de Méhémet Ali, vice-roi d'Égypte, Khartoum fut prise en janvier 1885 par les forces du Mahdi, après un long siège contre la garnison anglo-égyptienne du général britannique Gordon.\n\nSource : https://fr.wikipedia.org/wiki/Khartoum ; https://en.wikipedia.org/wiki/Khartoum",
+      "choiceNotes": {
+        "Tchad": "Voisin occidental du Soudan, dont la capitale est N'Djamena.",
+        "Égypte": "Voisin du nord, dont la capitale est Le Caire.",
+        "Érythrée": "Pays de la mer Rouge, dont la capitale est Asmara."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Khartoum",
+      "https://en.wikipedia.org/wiki/Khartoum"
+    ],
+    "resume": "Ajoute la fondation de Khartoum en 1821 et sa prise par le Mahdi en 1885, les notes des leurres et deux sources."
+  },
+  {
+    "id": "518f5f79-94f6-41bd-b8a8-d646b5356619",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Selon la légende rapportée par la Chronique des temps passés, Kiev fut fondée par trois frères, Kyï, Chtchek et Khoryv, et leur sœur Lybid ; la ville tiendrait son nom de l'aîné, Kyï.\n\nSource : https://fr.wikipedia.org/wiki/Kiev ; https://en.wikipedia.org/wiki/Kyiv",
+      "choiceNotes": {
+        "Kharkiv": "Deuxième ville d'Ukraine, dans le nord-est, près de la frontière russe.",
+        "Lviv": "Grande ville de l'ouest de l'Ukraine, ancienne Lemberg, en Galicie.",
+        "Odessa": "Le grand port ukrainien de la mer Noire."
+      },
+      "mnemonic": "Kiev, sur le Dniepr, fut au Moyen Âge la capitale de la Rus’ de Kiev : Ukraine."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Kiev",
+      "https://en.wikipedia.org/wiki/Kyiv"
+    ],
+    "resume": "Ajoute la légende de fondation de Kiev et l'origine de son nom, les notes des leurres et deux sources. Astuce : la Rus’ de Kiev n’est plus dite « revendiquée »."
+  },
+  {
+    "id": "4e0a8749-ace4-4dc5-9d80-d5dfa1094ca6",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La cathédrale Sainte-Sophie de Kiev, élevée sous Iaroslav le Sage, garde quelque 260 m² de mosaïques du XIe siècle ; elle fut en 1990 le premier site d'Ukraine inscrit au patrimoine mondial de l'UNESCO.\n\nSource : https://fr.wikipedia.org/wiki/Cathédrale_Sainte-Sophie_de_Kiev ; https://en.wikipedia.org/wiki/Saint_Sophia_Cathedral,_Kyiv",
+      "choiceNotes": {
+        "Biélorussie": "Voisine du nord, dont la capitale est Minsk.",
+        "Pologne": "Voisine de l'ouest, dont la capitale est Varsovie.",
+        "Russie": "Voisine de l'est, dont la capitale est Moscou."
+      },
+      "mnemonic": "Kiev, sur le Dniepr, fut au Moyen Âge la capitale de la Rus’ de Kiev : Ukraine."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Cathédrale_Sainte-Sophie_de_Kiev",
+      "https://en.wikipedia.org/wiki/Saint_Sophia_Cathedral,_Kyiv"
+    ],
+    "resume": "Ajoute la cathédrale Sainte-Sophie, premier site ukrainien de l'UNESCO, les notes des leurres et deux sources. Astuce : la Rus’ de Kiev n’est plus dite « revendiquée »."
+  },
+  {
+    "id": "491008dd-a207-488b-aee5-6bfd165593f4",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Kigali naît en 1907 autour du poste de Richard Kandt, premier résident allemand du Rwanda. À l'indépendance, en 1962, elle est préférée à Nyanza, siège royal, et à Butare pour sa position plus centrale.\n\nSource : https://fr.wikipedia.org/wiki/Kigali ; https://en.wikipedia.org/wiki/Kigali",
+      "choiceNotes": {
+        "Burundi": "Voisin du sud, dont la capitale est Gitega.",
+        "Ouganda": "Voisin du nord, dont la capitale est Kampala.",
+        "Tanzanie": "Voisine de l'est, dont la capitale est Dodoma."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Kigali",
+      "https://en.wikipedia.org/wiki/Kigali"
+    ],
+    "resume": "Ajoute la fondation de Kigali en 1907 et son choix comme capitale en 1962, les notes des leurres et deux sources."
+  },
+  {
+    "id": "4fb2a311-441b-403d-b68f-7b7ae416cc7b",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le nom Koweït est un diminutif arabe : il désigne une petite forteresse bâtie près de l'eau.\n\nSource : https://fr.wikipedia.org/wiki/Koweït ; https://en.wikipedia.org/wiki/Kuwait",
+      "choiceNotes": {
+        "Arabie saoudite": "Grand voisin du sud, dont la capitale est Riyad.",
+        "Irak": "Voisin du nord, dont la capitale est Bagdad.",
+        "Iran": "Pays de l'autre rive du golfe Persique, dont la capitale est Téhéran."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Koweït",
+      "https://en.wikipedia.org/wiki/Kuwait"
+    ],
+    "resume": "Ajoute l'origine du nom Koweït (petite forteresse près de l'eau), les notes des leurres et deux sources."
+  },
+  {
+    "id": "0e9362e3-c3e0-49b8-9748-d1b95c085228",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La Havane fut d'abord fondée par Diego Velázquez sur la côte sud de Cuba, puis déplacée en 1519 sur son site actuel, de l'autre côté de l'île. Sa vieille ville, La Habana Vieja, est inscrite au patrimoine mondial de l'UNESCO.\n\nSource : https://fr.wikipedia.org/wiki/La_Havane ; https://en.wikipedia.org/wiki/Havana",
+      "choiceNotes": {
+        "Costa Rica": "Pays d'Amérique centrale, dont la capitale est San José.",
+        "Royaume-Uni": "Sa capitale est Londres.",
+        "États-Unis": "Le grand voisin du nord, dont la capitale est Washington."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/La_Havane",
+      "https://en.wikipedia.org/wiki/Havana"
+    ],
+    "resume": "Ajoute la fondation de La Havane sur la côte sud et son déplacement en 1519, les notes des leurres et deux sources."
+  },
+  {
+    "id": "dbb50c0d-fde8-4384-ae4c-344e580750e9",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le mot roupie remonte au sanskrit rūpya, terme lié à l'argent métal. Depuis 2010, la roupie indienne a son symbole, ₹, qui mêle la lettre devanagari र (« ra ») et le R latin privé de sa barre verticale.\n\nSource : https://fr.wikipedia.org/wiki/Roupie_indienne ; https://en.wikipedia.org/wiki/Indian_rupee",
+      "choiceNotes": {
+        "afghani": "La monnaie de l'Afghanistan.",
+        "diram": "Le centième du somoni, la monnaie du Tadjikistan.",
+        "renminbi": "La monnaie de la Chine, dont l'unité est le yuan."
+      },
+      "mnemonic": "L'Inde a la roupie, comme le Pakistan, le Népal et le Sri Lanka : la monnaie du sous-continent."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Roupie_indienne",
+      "https://en.wikipedia.org/wiki/Indian_rupee"
+    ],
+    "resume": "Ajoute l'origine du mot roupie et le symbole ₹ de 2010, les notes des leurres, deux sources, et raccourcit l'astuce (101 caractères)."
+  },
+  {
+    "id": "4ae42266-bd14-4b27-9239-fef13359e33b",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le 1er janvier 2005, la Turquie a remplacé son ancienne livre par une nouvelle, au taux d'une nouvelle livre pour un million d'anciennes : six zéros effacés d'un coup.\n\nSource : https://fr.wikipedia.org/wiki/Livre_turque ; https://en.wikipedia.org/wiki/Turkish_lira",
+      "choiceNotes": {
+        "dinar": "La monnaie de l'Algérie, de la Tunisie, de l'Irak ou de la Serbie.",
+        "dram": "La monnaie de l'Arménie.",
+        "lari": "La monnaie de la Géorgie."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Livre_turque",
+      "https://en.wikipedia.org/wiki/Turkish_lira"
+    ],
+    "resume": "Ajoute la réforme de 2005 (un million d'anciennes livres pour une nouvelle), les notes des leurres et deux sources."
+  },
+  {
+    "id": "e0e94f70-d5bb-4ac1-8eac-f7ee1940f8cb",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La livre sterling est la plus ancienne monnaie encore en circulation. Jusqu'au 15 février 1971, elle valait 20 shillings de 12 pence, soit 240 pence ; depuis, 100 pence.\n\nSource : https://fr.wikipedia.org/wiki/Livre_sterling ; https://en.wikipedia.org/wiki/Pound_sterling",
+      "choiceNotes": {
+        "dollar": "La monnaie des États-Unis, du Canada ou de l'Australie.",
+        "euro": "La monnaie de l'Irlande voisine et de la zone euro.",
+        "rouble": "La monnaie de la Russie."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Livre_sterling",
+      "https://en.wikipedia.org/wiki/Pound_sterling"
+    ],
+    "resume": "Ajoute l'ancienneté de la livre et la décimalisation de 1971, les notes des leurres et deux sources."
+  },
+  {
+    "id": "5719a102-8964-4d30-9981-910c087fc274",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La Valette fut fondée en 1566, au lendemain du Grand Siège de 1565, comme ville fortifiée. Elle est inscrite au patrimoine mondial de l'UNESCO depuis 1980.\n\nSource : https://fr.wikipedia.org/wiki/La_Valette ; https://en.wikipedia.org/wiki/Valletta",
+      "choiceNotes": {
+        "Chypre": "Autre île-État de la Méditerranée, dont la capitale est Nicosie.",
+        "Italie": "Voisine du nord, au-delà de la Sicile ; capitale Rome.",
+        "Tunisie": "Pays d'Afrique du Nord, dont la capitale est Tunis."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/La_Valette",
+      "https://en.wikipedia.org/wiki/Valletta"
+    ],
+    "resume": "Ajoute la fondation de La Valette en 1566 et son inscription à l'UNESCO en 1980, les notes des leurres et deux sources."
+  },
+  {
+    "id": "a9499354-759b-4738-8a3a-b0e3df0b67bf",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le Caire fut fondé en 969 par Jawhar, général de la dynastie fatimide, l'année même où celle-ci conquit l'Égypte.\n\nSource : https://fr.wikipedia.org/wiki/Le_Caire ; https://en.wikipedia.org/wiki/Cairo",
+      "choiceNotes": {
+        "Alexandrie": "Grand port méditerranéen, fondé par Alexandre le Grand.",
+        "Gizeh": "La ville des grandes pyramides, sur l'autre rive du Nil face au Caire.",
+        "Louxor": "La ville des temples de Karnak et de Louxor, l'antique Thèbes."
+      },
+      "mnemonic": "Le Caire, al-Qāhira, « la Victorieuse », posée sur le Nil : Égypte."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Le_Caire",
+      "https://en.wikipedia.org/wiki/Cairo"
+    ],
+    "resume": "Ajoute la fondation du Caire en 969 par le général fatimide Jawhar, les notes des leurres et deux sources. Astuce : « la plus grande ville d’Afrique », discuté, est retiré."
+  },
+  {
+    "id": "040a086e-b848-475c-9c47-29ceac80a0d1",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "En bâtissant Le Caire, le général Jawhar fit élever la mosquée al-Azhar, vers 970. Devenue une université, elle compte parmi les plus anciennes du monde.\n\nSource : https://fr.wikipedia.org/wiki/Le_Caire ; https://en.wikipedia.org/wiki/Cairo",
+      "choiceNotes": {
+        "Jordanie": "Pays du Proche-Orient, dont la capitale est Amman.",
+        "Libye": "Voisine de l'ouest, dont la capitale est Tripoli.",
+        "Soudan": "Voisin du sud, dont la capitale est Khartoum."
+      },
+      "mnemonic": "Le Caire, al-Qāhira, « la Victorieuse », posée sur le Nil."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Le_Caire",
+      "https://en.wikipedia.org/wiki/Cairo"
+    ],
+    "resume": "Ajoute la mosquée-université al-Azhar, l'une des plus anciennes du monde, les notes des leurres et deux sources. Astuce : « la plus grande ville d’Afrique », discuté, est retiré."
+  },
+  {
+    "id": "79de7e54-d90a-4e3f-8b24-a35507023d37",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le 1er novembre 1755, un séisme suivi d'un raz-de-marée et d'incendies détruisit environ 85 % de Lisbonne. Le marquis de Pombal fit rebâtir le centre en damier : c'est la Baixa pombaline.\n\nSource : https://fr.wikipedia.org/wiki/Lisbonne ; https://en.wikipedia.org/wiki/Lisbon",
+      "choiceNotes": {
+        "Brésil": "Ancienne colonie portugaise, dont la capitale est Brasília.",
+        "Espagne": "Seul voisin terrestre du Portugal ; capitale Madrid.",
+        "Maroc": "Pays d'Afrique du Nord, dont la capitale est Rabat."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Lisbonne",
+      "https://en.wikipedia.org/wiki/Lisbon"
+    ],
+    "resume": "Ajoute le séisme de 1755 et la reconstruction pombaline de Lisbonne, les notes des leurres et deux sources."
+  },
+  {
+    "id": "31f49b82-ba0c-4c1d-9886-9c843129cf80",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Ljubljana succède à Emona, un camp romain du Ier siècle av. J.-C. devenu ville. Elle est la capitale de la Slovénie depuis l'indépendance du pays, sorti de la Yougoslavie en 1991.\n\nSource : https://fr.wikipedia.org/wiki/Ljubljana ; https://en.wikipedia.org/wiki/Ljubljana",
+      "choiceNotes": {
+        "Autriche": "Voisine du nord, dont la capitale est Vienne.",
+        "Croatie": "Voisine du sud, dont la capitale est Zagreb.",
+        "Slovaquie": "Le nom qu'on confond avec la Slovénie ; capitale Bratislava."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Ljubljana",
+      "https://en.wikipedia.org/wiki/Ljubljana"
+    ],
+    "resume": "Ajoute l'origine romaine de Ljubljana (Emona) et l'indépendance de 1991, les notes des leurres et deux sources."
+  },
+  {
+    "id": "51dc8aa3-96f9-448a-b698-de928b594478",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Lomé devint en 1897 la capitale du Togo, alors colonie allemande. Son port, ouvert en 1904, en fit le seul débouché maritime du pays et ruina sa rivale Aného, jusque-là bien plus importante.\n\nSource : https://fr.wikipedia.org/wiki/Lomé ; https://en.wikipedia.org/wiki/Lomé",
+      "choiceNotes": {
+        "Burkina Faso": "Voisin du nord, sans accès à la mer ; capitale Ouagadougou.",
+        "Bénin": "Voisin de l'est ; capitale Porto-Novo, gouvernement à Cotonou.",
+        "Ghana": "Voisin de l'ouest, dont la capitale est Accra."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Lomé",
+      "https://en.wikipedia.org/wiki/Lomé"
+    ],
+    "resume": "Ajoute Lomé capitale du Togo allemand en 1897 et l'essor de son port, les notes des leurres et deux sources."
+  },
+  {
+    "id": "d5cb8240-997f-432c-8177-76feb2a140e9",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Londres est née de Londinium, fondée par les Romains il y a près de 2 000 ans. En 2012, elle est devenue la première ville à accueillir trois fois les Jeux olympiques d'été, après 1908 et 1948.\n\nSource : https://fr.wikipedia.org/wiki/Londres ; https://en.wikipedia.org/wiki/London",
+      "choiceNotes": {
+        "Birmingham": "Grande ville des Midlands, au centre de l'Angleterre.",
+        "Manchester": "Grande ville du nord-ouest de l'Angleterre.",
+        "Édimbourg": "La capitale de l'Écosse, pas du Royaume-Uni."
+      },
+      "mnemonic": "Londres, sur la Tamise : capitale de tout le Royaume-Uni, pas seulement de l'Angleterre."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Londres",
+      "https://en.wikipedia.org/wiki/London"
+    ],
+    "resume": "Ajoute Londinium et les trois Jeux olympiques de Londres, les notes des leurres, deux sources, et raccourcit l'astuce (131 caractères)."
+  },
+  {
+    "id": "a4b803b2-5cb6-4982-a86b-5a83e329b9ee",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Luanda fut fondée par le navigateur portugais Paulo Dias de Novais sous le nom de São Paulo da Assunção de Loanda. Elle fut longtemps un centre de la traite des esclaves vers le Brésil.\n\nSource : https://fr.wikipedia.org/wiki/Luanda ; https://en.wikipedia.org/wiki/Luanda",
+      "choiceNotes": {
+        "Mozambique": "L'autre grand pays lusophone d'Afrique australe ; capitale Maputo.",
+        "Namibie": "Voisine du sud, dont la capitale est Windhoek.",
+        "Zambie": "Voisine de l'est, dont la capitale est Lusaka."
+      },
+      "mnemonic": "Luanda, sur l'Atlantique : l'Angola, lusophone, colonie portugaise jusqu'en 1975."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Luanda",
+      "https://en.wikipedia.org/wiki/Luanda"
+    ],
+    "resume": "Ajoute la fondation portugaise de Luanda et la traite vers le Brésil, les notes des leurres, deux sources, et remplace « la colonie la plus riche », que le Brésil contredit."
+  },
+  {
+    "id": "16255d93-b801-4677-abd4-dd23634721d4",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Lusaka doit son nom au chef Lusaaka, à la tête d'un village voisin. Elle remplaça Livingstone comme capitale de la Rhodésie du Nord en 1935, pour sa position centrale sur le chemin de fer.\n\nSource : https://fr.wikipedia.org/wiki/Lusaka ; https://en.wikipedia.org/wiki/Lusaka",
+      "choiceNotes": {
+        "Botswana": "Pays d'Afrique australe, dont la capitale est Gaborone.",
+        "Mozambique": "Voisin de l'est, sur l'océan Indien ; capitale Maputo.",
+        "Namibie": "Pays de l'Atlantique sud, dont la capitale est Windhoek."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Lusaka",
+      "https://en.wikipedia.org/wiki/Lusaka"
+    ],
+    "resume": "Ajoute l'origine du nom de Lusaka et son choix comme capitale en 1935, les notes des leurres et deux sources."
+  },
+  {
+    "id": "8211505e-2801-4ec2-9ba7-5deb5dcee7fb",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Luxembourg est née autour du château que le comte Sigefroy établit en 963 sur le rocher du Bock. Sa forteresse lui valut le surnom de « Gibraltar du Nord ».\n\nSource : https://fr.wikipedia.org/wiki/Luxembourg_(ville) ; https://en.wikipedia.org/wiki/Luxembourg_City",
+      "choiceNotes": {
+        "Andorre": "Petit pays des Pyrénées ; capitale Andorre-la-Vieille.",
+        "Belgique": "Voisine de l'ouest, dont la capitale est Bruxelles.",
+        "Liechtenstein": "Petit pays alpin, dont la capitale est Vaduz."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Luxembourg_(ville)",
+      "https://en.wikipedia.org/wiki/Luxembourg_City"
+    ],
+    "resume": "Ajoute le château de 963 et le surnom de « Gibraltar du Nord », les notes des leurres et deux sources."
+  },
+  {
+    "id": "f31556a6-2d40-418e-ad0a-a137f507cee1",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Madrid est née d'une forteresse élevée au IXe siècle par l'émir Muhammad Ier pour protéger Tolède. Philippe II y installa la cour en 1561 ; elle ne perdit ce rang qu'entre 1601 et 1606, au profit de Valladolid.\n\nSource : https://fr.wikipedia.org/wiki/Madrid ; https://en.wikipedia.org/wiki/Madrid",
+      "choiceNotes": {
+        "Italie": "Pays méditerranéen, dont la capitale est Rome.",
+        "Maroc": "Voisin du sud, au-delà du détroit de Gibraltar ; capitale Rabat.",
+        "Portugal": "Voisin de l'ouest, dont la capitale est Lisbonne."
+      },
+      "mnemonic": "Madrid, presque au centre géographique de la péninsule Ibérique : l'Espagne."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Madrid",
+      "https://en.wikipedia.org/wiki/Madrid"
+    ],
+    "resume": "Ajoute la forteresse du IXe siècle et la cour de 1561, les notes des leurres, deux sources, et réécrit l'astuce : rien n'établit que Philippe II a choisi Madrid pour sa centralité."
+  },
+  {
+    "id": "e8005a8a-350b-4a49-89ed-f600ed2c12ed",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "En 1571, le conquistador Miguel López de Legazpi fit de Manille une ville espagnole, et y fit bâtir Intramuros, la cité fortifiée qui reste son cœur historique.\n\nSource : https://fr.wikipedia.org/wiki/Manille ; https://en.wikipedia.org/wiki/Manila",
+      "choiceNotes": {
+        "Indonésie": "Grand archipel voisin, dont Jakarta est la capitale historique.",
+        "Malaisie": "Voisine de l'ouest, dont la capitale est Kuala Lumpur.",
+        "Vietnam": "Pays de la mer de Chine méridionale, dont la capitale est Hanoï."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Manille",
+      "https://en.wikipedia.org/wiki/Manila"
+    ],
+    "resume": "Ajoute la fondation espagnole de Manille en 1571 et Intramuros, les notes des leurres et deux sources."
+  },
+  {
+    "id": "602b37c1-3cc9-489e-a979-cbafe764e1bc",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Maputo s'appela d'abord Lourenço Marques, du nom d'un navigateur portugais qui explora la baie en 1544. Elle devint capitale en 1898, à la place de l'île de Mozambique, bien plus au nord.\n\nSource : https://fr.wikipedia.org/wiki/Maputo ; https://en.wikipedia.org/wiki/Maputo",
+      "choiceNotes": {
+        "Comores": "Archipel de l'océan Indien, dont la capitale est Moroni.",
+        "Malawi": "Voisin enclavé, dont la capitale est Lilongwe.",
+        "Zambie": "Voisine de l'ouest, dont la capitale est Lusaka."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Maputo",
+      "https://en.wikipedia.org/wiki/Maputo"
+    ],
+    "resume": "Ajoute l'ancien nom Lourenço Marques et le transfert de capitale en 1898, les notes des leurres et deux sources."
+  },
+  {
+    "id": "dbacd6bf-6720-4514-a858-b46881bf30e3",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Les Mexicas fondèrent Tenochtitlan vers 1325 sur un îlot du lac Texcoco. La cité aztèque tomba aux mains des Espagnols en août 1521.\n\nSource : https://fr.wikipedia.org/wiki/Mexico ; https://en.wikipedia.org/wiki/Mexico_City",
+      "choiceNotes": {
+        "Guadalajara": "Grande ville de l'ouest du Mexique, capitale de l'État de Jalisco.",
+        "Monterrey": "Grande ville industrielle du nord du Mexique.",
+        "Puebla": "Ville coloniale au sud-est de Mexico."
+      },
+      "mnemonic": "Mexico s'élève sur le lac asséché où se dressait Tenochtitlan, la capitale aztèque."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Mexico",
+      "https://en.wikipedia.org/wiki/Mexico_City"
+    ],
+    "resume": "Ajoute la fondation de Tenochtitlan vers 1325 et sa chute en 1521, les notes des leurres, deux sources, et raccourcit l'astuce (113 caractères)."
+  },
+  {
+    "id": "e3c924b8-6a49-441b-9b62-e3a76f251aa4",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Perchée à 2 240 m d'altitude, Mexico s'enfonce : le pompage de l'eau souterraine fait descendre le sol de plusieurs centimètres par an, et de plusieurs dizaines par endroits.\n\nSource : https://fr.wikipedia.org/wiki/Mexico ; https://en.wikipedia.org/wiki/Mexico_City",
+      "choiceNotes": {
+        "Colombie": "Pays d'Amérique du Sud, dont la capitale est Bogota.",
+        "Guatemala": "Voisin du sud, dont la capitale porte aussi le nom de Guatemala.",
+        "Pérou": "Pays des Andes, dont la capitale est Lima."
+      },
+      "mnemonic": "Mexico s'élève sur le lac asséché où se dressait Tenochtitlan, la capitale aztèque."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Mexico",
+      "https://en.wikipedia.org/wiki/Mexico_City"
+    ],
+    "resume": "Ajoute l'altitude de Mexico et l'affaissement de son sol, les notes des leurres, deux sources, et raccourcit l'astuce (113 caractères)."
+  },
+  {
+    "id": "5003c55c-993b-476d-a5fb-3d9d8c807b84",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Minsk apparaît pour la première fois dans les chroniques en 1067. En grande partie détruite en 1944, la ville a été rebâtie dans le style stalinien, avec de larges avenues.\n\nSource : https://fr.wikipedia.org/wiki/Minsk ; https://en.wikipedia.org/wiki/Minsk",
+      "choiceNotes": {
+        "Lettonie": "Pays balte, dont la capitale est Riga.",
+        "Lituanie": "Pays balte, dont la capitale est Vilnius.",
+        "Ukraine": "Voisine du sud, dont la capitale est Kiev."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Minsk",
+      "https://en.wikipedia.org/wiki/Minsk"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "102963b0-ada7-4059-9a3a-33afabe6b8c9",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Port de l'océan Indien depuis l'Antiquité, Mogadiscio était à son apogée quand le voyageur Ibn Battuta la visita, en 1331 : il la décrivit comme une ville immense.\n\nSource : https://fr.wikipedia.org/wiki/Mogadiscio ; https://en.wikipedia.org/wiki/Mogadishu",
+      "choiceNotes": {
+        "Djibouti": "Pays voisin, dont la capitale porte le même nom, Djibouti.",
+        "Kenya": "Voisin du sud-ouest, dont la capitale est Nairobi.",
+        "Éthiopie": "Voisine de l'ouest, sans accès à la mer ; capitale Addis-Abeba."
+      },
+      "mnemonic": "Mogadiscio, sur la côte de l'océan Indien, dans la Corne de l'Afrique : Somalie."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Mogadiscio",
+      "https://en.wikipedia.org/wiki/Mogadishu"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres, astuce FR réécrite, astuce EN réécrite (l'ancienne astuce plaçait Mogadiscio à la pointe de la Corne de l'Afrique, ce qu'elle n'est pas)."
+  },
+  {
+    "id": "6044f7b1-2aef-4bd1-92f8-415d8ed5d940",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son cœur est Monaco-Ville, « le Rocher », qui abrite le palais princier et le gouvernement. Les Grimaldi y règnent depuis 1297, quand François Grimaldi prit la forteresse déguisé en moine franciscain.\n\nSource : https://fr.wikipedia.org/wiki/Monaco-Ville ; https://en.wikipedia.org/wiki/Monaco-Ville",
+      "choiceNotes": {
+        "Fontvieille": "Quartier de Monaco gagné sur la mer.",
+        "La Condamine": "Quartier du port de Monaco, autour du port Hercule.",
+        "Monte-Carlo": "Quartier de Monaco célèbre pour son casino."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Monaco-Ville",
+      "https://en.wikipedia.org/wiki/Monaco-Ville"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "a8bebff2-3bd0-46cb-934d-8b351c899a30",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Avec 2,08 km², Monaco est le deuxième plus petit État du monde, après le Vatican, et le plus densément peuplé.\n\nSource : https://fr.wikipedia.org/wiki/Monaco ; https://en.wikipedia.org/wiki/Monaco",
+      "choiceNotes": {
+        "Andorre": "Principauté des Pyrénées, dont la capitale est Andorre-la-Vieille.",
+        "Liechtenstein": "Principauté alpine, dont la capitale est Vaduz.",
+        "Saint-Marin": "Micro-État enclavé en Italie, dont la capitale s'appelle aussi Saint-Marin."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Monaco",
+      "https://en.wikipedia.org/wiki/Monaco"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "e4405d42-44ce-41b6-962d-81dd5dbb90c9",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Moscou n'a pas toujours été la capitale : Pierre le Grand l'a transférée à Saint-Pétersbourg au début du XVIIIe siècle, et elle n'est revenue à Moscou qu'après la révolution de 1917.\n\nSource : https://fr.wikipedia.org/wiki/Moscou ; https://en.wikipedia.org/wiki/Moscow",
+      "choiceNotes": {
+        "Iekaterinbourg": "Grande ville de l'Oural, aux portes de l'Asie.",
+        "Novossibirsk": "Plus grande ville de Sibérie.",
+        "Saint-Pétersbourg": "Capitale de la Russie de 1712 à 1918, fondée par Pierre le Grand."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Moscou",
+      "https://en.wikipedia.org/wiki/Moscow"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "bdc695a9-f04a-4b81-a5ac-60868b509bf3",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La première mention de Moscou date de 1147 : une chronique en fait le lieu d'une rencontre entre le prince Iouri Dolgorouki et Sviatoslav Olgovitch.\n\nSource : https://fr.wikipedia.org/wiki/Moscou ; https://en.wikipedia.org/wiki/Moscow",
+      "choiceNotes": {
+        "Biélorussie": "Voisine de l'ouest, dont la capitale est Minsk.",
+        "Kazakhstan": "Voisin d'Asie centrale, dont la capitale est Astana.",
+        "Ukraine": "Voisine du sud-ouest, dont la capitale est Kiev."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Moscou",
+      "https://en.wikipedia.org/wiki/Moscow"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "70abe643-1cf7-475c-ad06-22b0f2eb7576",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son nom vient du massaï Enkare Nyirobi, « l'endroit de l'eau fraîche ». Née d'un dépôt du chemin de fer de l'Ouganda, la ville abrite un parc national dans ses propres limites.\n\nSource : https://fr.wikipedia.org/wiki/Nairobi ; https://en.wikipedia.org/wiki/Nairobi",
+      "choiceNotes": {
+        "Ouganda": "Voisin de l'ouest, dont la capitale est Kampala.",
+        "Tanzanie": "Voisine du sud, dont la capitale est Dodoma.",
+        "Éthiopie": "Voisine du nord, dont la capitale est Addis-Abeba."
+      },
+      "mnemonic": "Nairobi : le Kenya, à cheval sur l'équateur, qui tient son nom du mont Kenya."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Nairobi",
+      "https://en.wikipedia.org/wiki/Nairobi"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres, astuce FR réécrite (l'ancienne astuce FR laissait croire Nairobi au pied du mont Kenya)."
+  },
+  {
+    "id": "f5e8af91-1b71-45d2-98a8-b70baf8736eb",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son nom signifie « demeure des rois ». Ville nouvelle bâtie pour l'administration, elle compte un boulevard à vingt voies, peu fréquenté comme la plupart de ses routes.\n\nSource : https://fr.wikipedia.org/wiki/Naypyidaw ; https://en.wikipedia.org/wiki/Naypyidaw",
+      "choiceNotes": {
+        "Bangladesh": "Voisin de l'ouest, dont la capitale est Dacca.",
+        "Laos": "Voisin de l'est, dont la capitale est Vientiane.",
+        "Thaïlande": "Voisine du sud-est, dont la capitale est Bangkok."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Naypyidaw",
+      "https://en.wikipedia.org/wiki/Naypyidaw"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "42f953dc-4621-44e6-9ed6-508a7cac6fad",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Selon les sagas, Oslo a été fondée vers 1048 par le roi Harald Hardrada, et elle s'affirme comme capitale sous Håkon V, à partir de 1299. Après l'incendie de 1624, le roi danois Christian IV la reconstruit.\n\nSource : https://fr.wikipedia.org/wiki/Oslo ; https://en.wikipedia.org/wiki/Oslo",
+      "choiceNotes": {
+        "Bergen": "Deuxième ville de Norvège, grand port de la côte ouest.",
+        "Stavanger": "Ville de la côte sud-ouest, capitale norvégienne du pétrole.",
+        "Trondheim": "Ville du centre de la Norvège, capitale à l'époque viking."
+      },
+      "mnemonic": "Oslo s'est appelée Christiania pendant trois siècles, avant de reprendre son nom en 1925."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Oslo",
+      "https://en.wikipedia.org/wiki/Oslo"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres, astuce FR réécrite (l'ancienne astuce FR dépassait 100 caractères)."
+  },
+  {
+    "id": "98cfe8bc-7fc1-4c9b-9f82-c04a6d8c5464",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Fondée en 1639 comme monastère bouddhiste nomade, la ville a changé de site bien des fois avant de se fixer en 1778 au bord de la Toula.\n\nSource : https://fr.wikipedia.org/wiki/Oulan-Bator ; https://en.wikipedia.org/wiki/Ulaanbaatar",
+      "choiceNotes": {
+        "Bhoutan": "Royaume himalayen, dont la capitale est Thimphou.",
+        "Kazakhstan": "Pays d'Asie centrale, dont la capitale est Astana.",
+        "Kirghizistan": "Pays d'Asie centrale, dont la capitale est Bichkek."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Oulan-Bator",
+      "https://en.wikipedia.org/wiki/Ulaanbaatar"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "75d068f2-0a2f-4467-9b64-d1fe5fc98ce0",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Fondée en 1519, Panama est la première ville européenne de la côte pacifique des Amériques. Détruite par le pirate Henry Morgan en 1671, elle est rebâtie en 1673 sur un autre site, l'actuel Casco Viejo.\n\nSource : https://fr.wikipedia.org/wiki/Panama_(ville) ; https://en.wikipedia.org/wiki/Panama_City",
+      "choiceNotes": {
+        "Colombie": "Le Panama en a fait partie jusqu'en 1903 ; capitale Bogota.",
+        "Costa Rica": "Voisin de l'ouest, dont la capitale est San José.",
+        "États-Unis": "Ils ont construit le canal de Panama ; capitale Washington."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Panama_(ville)",
+      "https://en.wikipedia.org/wiki/Panama_City"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "4758f183-26d9-4107-9c81-b52f621ee814",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Les Romains l'appelaient Lutèce. Au début du VIe siècle, Clovis, roi des Francs, en fait la capitale de son royaume.\n\nSource : https://fr.wikipedia.org/wiki/Paris ; https://en.wikipedia.org/wiki/Paris",
+      "choiceNotes": {
+        "Bruxelles": "Capitale de la Belgique.",
+        "Lyon": "Grande ville de France, au confluent du Rhône et de la Saône.",
+        "Marseille": "Deuxième ville de France, grand port de la Méditerranée."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Paris",
+      "https://en.wikipedia.org/wiki/Paris"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "371feb30-d032-40dc-8c25-6ad399768f49",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Paris a perdu un temps le siège du pouvoir : Louis XIV installe le gouvernement à Versailles en 1682, et le roi n'est contraint de revenir résider à Paris qu'en 1789.\n\nSource : https://fr.wikipedia.org/wiki/Paris ; https://en.wikipedia.org/wiki/Paris",
+      "choiceNotes": {
+        "Belgique": "Voisine du nord, dont la capitale est Bruxelles.",
+        "Italie": "Voisine du sud-est, dont la capitale est Rome.",
+        "Suisse": "Voisine de l'est, dont la capitale fédérale est Berne."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Paris",
+      "https://en.wikipedia.org/wiki/Paris"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "2967eab7-6787-4185-9315-398348820771",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Au début du XVe siècle, l'empereur Yongle, de la dynastie Ming, y transfère sa capitale depuis Nankin et y fait bâtir la Cité interdite.\n\nSource : https://fr.wikipedia.org/wiki/Pékin ; https://en.wikipedia.org/wiki/Beijing",
+      "choiceNotes": {
+        "Canton": "Grande ville portuaire du sud de la Chine, Guangzhou.",
+        "Hong Kong": "Région administrative spéciale, rendue à la Chine par le Royaume-Uni en 1997.",
+        "Shanghai": "Plus grande ville de Chine, mais pas sa capitale."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Pékin",
+      "https://en.wikipedia.org/wiki/Beijing"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "335adc8c-85c3-4dad-874e-d37deb5af27f",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "En 1928, la capitale de la Chine passe à Nankin et Pékin est rebaptisée Beiping. En 1949, Mao proclame la république populaire depuis Tian'anmen, et la ville redevient capitale.\n\nSource : https://fr.wikipedia.org/wiki/Pékin ; https://en.wikipedia.org/wiki/Beijing",
+      "choiceNotes": {
+        "Corée du Sud": "Pays dont la capitale est Séoul.",
+        "Mongolie": "Voisine du nord, dont la capitale est Oulan-Bator.",
+        "Taïwan": "Siège de la république de Chine, dont la capitale est Taipei."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Pékin",
+      "https://en.wikipedia.org/wiki/Beijing"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "4050cd0f-3a41-41ef-89eb-076fcc80c580",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "La ville devient capitale au XVe siècle, quand le roi Ponhea Yat quitte Angkor, tombée aux mains du Siam. En 1975, les Khmers rouges la vident de ses habitants, envoyés de force aux champs.\n\nSource : https://fr.wikipedia.org/wiki/Phnom_Penh ; https://en.wikipedia.org/wiki/Phnom_Penh",
+      "choiceNotes": {
+        "Laos": "Voisin du nord, dont la capitale est Vientiane.",
+        "Thaïlande": "Voisine de l'ouest, dont la capitale est Bangkok.",
+        "Vietnam": "Voisin de l'est, dont la capitale est Hanoï."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Phnom_Penh",
+      "https://en.wikipedia.org/wiki/Phnom_Penh"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "1d565c78-4a2d-4096-bb1d-4146dd5e4c9e",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Au XIVe siècle, l'empereur Charles IV en fait la capitale du Saint-Empire et y fonde l'université Charles, la plus ancienne d'Europe centrale.\n\nSource : https://fr.wikipedia.org/wiki/Prague ; https://en.wikipedia.org/wiki/Prague",
+      "choiceNotes": {
+        "Autriche": "Voisine du sud, dont la capitale est Vienne.",
+        "Pologne": "Voisine du nord, dont la capitale est Varsovie.",
+        "Slovaquie": "L'autre moitié de l'ex-Tchécoslovaquie ; capitale Bratislava."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Prague",
+      "https://en.wikipedia.org/wiki/Prague"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "7fbef5d7-ea08-40fd-803d-36bd9c0b1a58",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Capitale du royaume de Koguryo dès 427, la ville a aussi porté le nom de Ryugyŏng, « la capitale des saules ».\n\nSource : https://fr.wikipedia.org/wiki/Pyongyang ; https://en.wikipedia.org/wiki/Pyongyang",
+      "choiceNotes": {
+        "Corée du Sud": "Le pays voisin, dont la capitale est Séoul.",
+        "Russie": "Voisine du nord-est, dont la capitale est Moscou.",
+        "république populaire de Chine": "Voisine du nord, dont la capitale est Pékin."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Pyongyang",
+      "https://en.wikipedia.org/wiki/Pyongyang"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "511a7b89-505a-4da9-8ae0-98392c023ffb",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Fondée par les Espagnols en 1534, Quito est en 1978 l'un des tout premiers sites inscrits au patrimoine mondial de l'Unesco.\n\nSource : https://fr.wikipedia.org/wiki/Quito ; https://en.wikipedia.org/wiki/Quito",
+      "choiceNotes": {
+        "Colombie": "Voisine du nord, dont la capitale est Bogota.",
+        "Paraguay": "Pays enclavé, dont la capitale est Asunción.",
+        "Pérou": "Voisin du sud, dont la capitale est Lima."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Quito",
+      "https://en.wikipedia.org/wiki/Quito"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "e38cd5a3-a925-45cb-9853-8b352add9bc7",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son nom signifie « les jardins », d'après les oasis du lieu. Elle est la capitale saoudienne depuis 1824, quand elle devient le siège du deuxième État saoudien.\n\nSource : https://fr.wikipedia.org/wiki/Riyad ; https://en.wikipedia.org/wiki/Riyadh",
+      "choiceNotes": {
+        "Koweït": "Émirat dont la capitale s'appelle aussi Koweït.",
+        "Qatar": "Émirat de la péninsule de Qatar, capitale Doha.",
+        "Émirats arabes unis": "Fédération de sept émirats, capitale Abou Dabi."
+      },
+      "mnemonic": "La Mecque est la ville sainte de l'Arabie saoudite, mais pas sa capitale : c'est Riyad."
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Riyad",
+      "https://en.wikipedia.org/wiki/Riyadh"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres, astuce FR réécrite (l'ancienne astuce FR dépassait 100 caractères)."
+  },
+  {
+    "id": "d3dce00b-66ef-457b-9af4-2fa2aa4530f8",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Annexée au royaume d'Italie en 1870, Rome en devient la capitale ; elle était jusque-là celle des États pontificaux, gouvernés par le pape.\n\nSource : https://fr.wikipedia.org/wiki/Rome ; https://en.wikipedia.org/wiki/Rome",
+      "choiceNotes": {
+        "Milan": "Capitale économique de l'Italie, en Lombardie.",
+        "Naples": "Grande ville du sud de l'Italie, au pied du Vésuve.",
+        "Turin": "Première capitale de l'Italie unifiée, de 1861 à 1865."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Rome",
+      "https://en.wikipedia.org/wiki/Rome"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "79e15b6f-8d2b-4915-b569-cd3df709410b",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Selon la légende, Rome a été fondée par Romulus en 753 av. J.-C.\n\nSource : https://fr.wikipedia.org/wiki/Rome ; https://en.wikipedia.org/wiki/Rome",
+      "choiceNotes": {
+        "Espagne": "Pays dont la capitale est Madrid.",
+        "Grèce": "Pays dont la capitale est Athènes.",
+        "Portugal": "Pays dont la capitale est Lisbonne."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Rome",
+      "https://en.wikipedia.org/wiki/Rome"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "99ef113f-ae9c-43db-ac05-818b11c808df",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "San José ne devient la capitale qu'en 1823 : elle remplace alors Cartago, première capitale du pays.\n\nSource : https://fr.wikipedia.org/wiki/San_José_(Costa_Rica) ; https://en.wikipedia.org/wiki/Cartago,_Costa_Rica",
+      "choiceNotes": {
+        "Honduras": "Pays dont la capitale est Tegucigalpa.",
+        "Nicaragua": "Voisin du nord, dont la capitale est Managua.",
+        "Panama": "Voisin du sud-est, dont la capitale s'appelle aussi Panama."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/San_José_(Costa_Rica)",
+      "https://en.wikipedia.org/wiki/Cartago,_Costa_Rica"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "56563b25-bbc7-4fe1-90ce-fc0caa7d4ece",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le conquistador Pedro de Valdivia fonde Santiago le 12 février 1541, près de la colline Huelén, devenue Santa Lucía.\n\nSource : https://fr.wikipedia.org/wiki/Santiago_(Chili) ; https://en.wikipedia.org/wiki/Santiago",
+      "choiceNotes": {
+        "Antofagasta": "Port du nord du Chili, aux portes du désert d'Atacama.",
+        "Concepción": "Grande ville du sud du Chili.",
+        "Valparaíso": "Port du Pacifique où siège le Congrès national, mais pas la capitale."
+      }
+    },
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Santiago_(Chili)",
+      "https://en.wikipedia.org/wiki/Santiago"
+    ],
+    "resume": "Explication étoffée et sourcée, notes des trois leurres."
+  },
+  {
+    "id": "b992603c-fa94-4e91-80c2-24911dac6056",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le conquistador Pedro de Valdivia l'a fondée le 12 février 1541, et son nom honore l'apôtre saint Jacques, Santiago en espagnol, patron de l'Espagne.\n\nSource : https://en.wikipedia.org/wiki/Santiago ; https://fr.wikipedia.org/wiki/Santiago_(Chili)",
+      "choiceNotes": {
+        "Argentine": "Sa capitale est Buenos Aires, de l'autre côté des Andes.",
+        "Bolivie": "Sa capitale constitutionnelle est Sucre ; le gouvernement siège à La Paz.",
+        "Pérou": "Sa capitale est Lima."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Santiago",
+      "https://fr.wikipedia.org/wiki/Santiago_(Chili)"
+    ],
+    "resume": "Fondation par Valdivia en 1541 et origine du nom ; notes des leurres."
+  },
+  {
+    "id": "cd5e311e-b723-41c2-9998-f554e933edc2",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Les Ottomans l'ont fondée vers 1461 : leur premier gouverneur de Bosnie, Isa-beg Isaković, y bâtit un palais, en turc « saray », qui a donné son nom à la ville.\n\nSource : https://en.wikipedia.org/wiki/Sarajevo ; https://fr.wikipedia.org/wiki/Sarajevo",
+      "choiceNotes": {
+        "Croatie": "Sa capitale est Zagreb.",
+        "Monténégro": "Sa capitale est Podgorica.",
+        "Serbie": "Sa capitale est Belgrade."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sarajevo",
+      "https://fr.wikipedia.org/wiki/Sarajevo"
+    ],
+    "resume": "Fondation ottomane vers 1461 et origine du nom (saray, palais) ; notes des leurres."
+  },
+  {
+    "id": "cf5c8525-6eaf-48bc-89d1-94a1d785b24a",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Capitale depuis 1394, quand la dynastie Joseon s'y installa, la ville porte un nom coréen qui veut simplement dire « capitale ».\n\nSource : https://en.wikipedia.org/wiki/Seoul ; https://fr.wikipedia.org/wiki/Séoul",
+      "choiceNotes": {
+        "Corée du Nord": "Sa capitale est Pyongyang.",
+        "Japon": "Sa capitale est Tokyo.",
+        "Taïwan": "Sa capitale est Taipei."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Seoul",
+      "https://fr.wikipedia.org/wiki/Séoul"
+    ],
+    "resume": "Capitale depuis 1394 (Joseon) et sens du nom ; notes des leurres."
+  },
+  {
+    "id": "790dcb58-6774-48c3-aeea-06a3be9902d3",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Son nom vient du sanskrit Singapura, « la ville du lion ». La ville moderne naît en 1819, quand Stamford Raffles y fonde un comptoir britannique.\n\nSource : https://en.wikipedia.org/wiki/Singapore ; https://fr.wikipedia.org/wiki/Singapour",
+      "choiceNotes": {
+        "Batam": "Île indonésienne, juste au sud de Singapour.",
+        "Johor Bahru": "Ville malaisienne, de l'autre côté du détroit de Johor.",
+        "Kuala Lumpur": "Capitale de la Malaisie."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Singapore",
+      "https://fr.wikipedia.org/wiki/Singapour"
+    ],
+    "resume": "Origine du nom (ville du lion) et comptoir de Raffles en 1819 ; notes des leurres."
+  },
+  {
+    "id": "d19bc6e4-fb2d-4ffa-b7fa-b62d138f8dcc",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Singapour n'est pas indépendante par choix : entrée dans la fédération de Malaisie en 1963, elle en a été exclue et est devenue souveraine le 9 août 1965.\n\nSource : https://en.wikipedia.org/wiki/Singapore ; https://fr.wikipedia.org/wiki/Singapour",
+      "choiceNotes": {
+        "Brunei": "Sa capitale est Bandar Seri Begawan.",
+        "Indonésie": "Sa capitale est Jakarta.",
+        "Malaisie": "Sa capitale est Kuala Lumpur ; Singapour en a fait partie de 1963 à 1965."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Singapore",
+      "https://fr.wikipedia.org/wiki/Singapour"
+    ],
+    "resume": "Exclusion de la Malaisie et indépendance du 9 août 1965 ; notes des leurres."
+  },
+  {
+    "id": "6e624ae7-8f15-4d4a-acc9-1200a8098709",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Dans l'Antiquité, elle s'appelait Serdica, du nom du peuple des Serdes. Elle n'est devenue capitale de la Bulgarie qu'en 1879, après le départ des Ottomans.\n\nSource : https://en.wikipedia.org/wiki/Sofia ; https://fr.wikipedia.org/wiki/Sofia",
+      "choiceNotes": {
+        "Macédoine du Nord": "Sa capitale est Skopje.",
+        "Roumanie": "Sa capitale est Bucarest.",
+        "Serbie": "Sa capitale est Belgrade."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sofia",
+      "https://fr.wikipedia.org/wiki/Sofia"
+    ],
+    "resume": "Nom antique (Serdica) et capitale depuis 1879 ; notes des leurres."
+  },
+  {
+    "id": "a007d017-dac9-4e09-9c64-1c2d01cbbcc5",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le séisme du 26 avril 1966 a durement frappé Tachkent ; un vaste chantier de reconstruction a suivi, d'où son visage largement soviétique.\n\nSource : https://en.wikipedia.org/wiki/1966_Tashkent_earthquake ; https://fr.wikipedia.org/wiki/Tachkent",
+      "choiceNotes": {
+        "Kirghizistan": "Sa capitale est Bichkek.",
+        "Tadjikistan": "Sa capitale est Douchanbé.",
+        "Turkménistan": "Sa capitale est Achgabat."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/1966_Tashkent_earthquake",
+      "https://fr.wikipedia.org/wiki/Tachkent"
+    ],
+    "resume": "Séisme de 1966 et reconstruction ; notes des leurres."
+  },
+  {
+    "id": "2946afb3-2708-4209-aad3-7514b14b7f03",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le gouvernement de la république de Chine, chassé du continent par la guerre civile, en a fait sa capitale le 7 décembre 1949.\n\nSource : https://en.wikipedia.org/wiki/Taipei ; https://fr.wikipedia.org/wiki/Taipei",
+      "choiceNotes": {
+        "Japon": "Sa capitale est Tokyo ; Taïwan a été une colonie japonaise de 1895 à 1945.",
+        "Philippines": "Sa capitale est Manille.",
+        "république populaire de Chine": "Sa capitale est Pékin ; elle revendique Taïwan sans la gouverner."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Taipei",
+      "https://fr.wikipedia.org/wiki/Taipei"
+    ],
+    "resume": "Capitale de la république de Chine depuis 1949 ; notes des leurres."
+  },
+  {
+    "id": "12c7e012-ebec-4ef3-8dd5-9254358c206d",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Longtemps appelée Reval, nom qu'elle a gardé jusqu'à l'indépendance de 1918, la ville était membre de la Hanse au Moyen Âge ; sa vieille ville est inscrite à l'UNESCO depuis 1997.\n\nSource : https://en.wikipedia.org/wiki/Tallinn ; https://fr.wikipedia.org/wiki/Tallinn",
+      "choiceNotes": {
+        "Finlande": "Sa capitale est Helsinki, face à Tallinn de l'autre côté du golfe de Finlande.",
+        "Lettonie": "Sa capitale est Riga.",
+        "Lituanie": "Sa capitale est Vilnius."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tallinn",
+      "https://fr.wikipedia.org/wiki/Tallinn"
+    ],
+    "resume": "Ancien nom Reval, Hanse et UNESCO ; notes françaises des leurres (les anglaises existaient)."
+  },
+  {
+    "id": "67fefc4e-ece8-4053-9033-3e8985a5abf7",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le roi Vakhtang Gorgassali l'a fondée au Ve siècle, et son successeur y a transféré la capitale, jusque-là à Mtskheta.\n\nSource : https://en.wikipedia.org/wiki/Tbilisi ; https://fr.wikipedia.org/wiki/Tbilissi",
+      "choiceNotes": {
+        "Arménie": "Sa capitale est Erevan.",
+        "Azerbaïdjan": "Sa capitale est Bakou.",
+        "Turquie": "Sa capitale est Ankara."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tbilisi",
+      "https://fr.wikipedia.org/wiki/Tbilissi"
+    ],
+    "resume": "Fondation par Vakhtang Gorgassali et transfert depuis Mtskheta ; notes des leurres."
+  },
+  {
+    "id": "14b5c152-5e41-4f9f-a8ee-b3e7c7cb31d6",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Elle n'est capitale que depuis 1786 : Agha Mohammad Khan, premier souverain de la dynastie qadjare, l'a choisie cette année-là.\n\nSource : https://en.wikipedia.org/wiki/Tehran ; https://fr.wikipedia.org/wiki/Téhéran",
+      "choiceNotes": {
+        "Afghanistan": "Sa capitale est Kaboul.",
+        "Irak": "Sa capitale est Bagdad.",
+        "Turkménistan": "Sa capitale est Achgabat."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tehran",
+      "https://fr.wikipedia.org/wiki/Téhéran"
+    ],
+    "resume": "Capitale depuis 1786 sous Agha Mohammad Khan ; notes des leurres."
+  },
+  {
+    "id": "36f847da-cb03-4dc1-9769-3e60dc75a0c5",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Elle est née en 1614, quand le pacha ottoman Sulejman Bargjini y fit bâtir une mosquée, une boulangerie et un bain turc autour desquels la ville a grandi.\n\nSource : https://en.wikipedia.org/wiki/Tirana ; https://fr.wikipedia.org/wiki/Tirana",
+      "choiceNotes": {
+        "Durrës": "Grand port de la côte adriatique, capitale de l'Albanie de 1914 à 1920.",
+        "Shkodër": "Grande ville du nord du pays, près du lac du même nom.",
+        "Vlora": "Port du sud, où l'indépendance fut proclamée en 1912."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tirana",
+      "https://fr.wikipedia.org/wiki/Tirana"
+    ],
+    "resume": "Fondation en 1614 par Sulejman Pacha ; notes des leurres."
+  },
+  {
+    "id": "19fd601c-e90b-479b-977c-35b89738291a",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Elle n'est capitale que depuis 1920 : c'est le congrès de Lushnjë, réuni après la Première Guerre mondiale, qui l'a choisie.\n\nSource : https://en.wikipedia.org/wiki/Tirana ; https://fr.wikipedia.org/wiki/Tirana",
+      "choiceNotes": {
+        "Kosovo": "Sa capitale est Pristina.",
+        "Macédoine du Nord": "Sa capitale est Skopje.",
+        "Monténégro": "Sa capitale est Podgorica."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tirana",
+      "https://fr.wikipedia.org/wiki/Tirana"
+    ],
+    "resume": "Choisie comme capitale au congrès de Lushnjë en 1920 ; notes des leurres."
+  },
+  {
+    "id": "f234e731-9e20-4635-aec3-3050a395cfb8",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Elle s'appelait Edo, ancien village de pêcheurs devenu en 1603 le siège du shogunat Tokugawa ; elle a pris le nom de Tokyo en 1868.\n\nSource : https://en.wikipedia.org/wiki/Tokyo ; https://fr.wikipedia.org/wiki/Tokyo",
+      "choiceNotes": {
+        "Corée du Sud": "Sa capitale est Séoul.",
+        "Taïwan": "Sa capitale est Taipei.",
+        "Thaïlande": "Sa capitale est Bangkok."
+      },
+      "mnemonic": "Tokyo veut dire « capitale de l'Est » : tō, l'est, et kyō, la capitale. Japon."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tokyo",
+      "https://fr.wikipedia.org/wiki/Tokyo"
+    ],
+    "resume": "Ancien nom Edo, shogunat en 1603, Tokyo en 1868 ; notes des leurres ; astuce raccourcie (132 caractères) et sans la fausse inversion avec Kyoto."
+  },
+  {
+    "id": "6aa7e0f6-6798-4084-a9d8-470b6b7c4f4d",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Les Phéniciens l'ont fondée au VIIe siècle av. J.-C. sous le nom d'Oea, l'une des trois cités, avec Sabratha et Leptis Magna, qui ont donné son nom à la Tripolitaine.\n\nSource : https://en.wikipedia.org/wiki/Tripoli,_Libya ; https://fr.wikipedia.org/wiki/Tripoli_(Libye)",
+      "choiceNotes": {
+        "Algérie": "Sa capitale est Alger.",
+        "Tunisie": "Sa capitale est Tunis.",
+        "Égypte": "Sa capitale est Le Caire."
+      },
+      "mnemonic": "Tripoli, « trois villes » en grec : la Libye. L'autre Tripoli est au Liban."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tripoli,_Libya",
+      "https://fr.wikipedia.org/wiki/Tripoli_(Libye)"
+    ],
+    "resume": "Fondation phénicienne (Oea) et les trois cités ; notes des leurres ; astuce française raccourcie (115 caractères)."
+  },
+  {
+    "id": "e8ac0a98-895a-4908-969b-5aa0d333f1ef",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Capitale depuis 1159, quand les Almohades la choisirent, elle l'est restée sous les Hafsides au XIIIe siècle.\n\nSource : https://en.wikipedia.org/wiki/Tunis ; https://fr.wikipedia.org/wiki/Tunis",
+      "choiceNotes": {
+        "Algérie": "Sa capitale est Alger.",
+        "Libye": "Sa capitale est Tripoli.",
+        "Maroc": "Sa capitale est Rabat."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tunis",
+      "https://fr.wikipedia.org/wiki/Tunis"
+    ],
+    "resume": "Capitale depuis 1159 (Almohades, puis Hafsides) ; notes des leurres."
+  },
+  {
+    "id": "844d743c-4371-412c-9252-8ac167e8a7ee",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Avec 44 hectares, c'est le plus petit État du monde, né des accords du Latran signés le 11 février 1929 entre le Saint-Siège et l'Italie.\n\nSource : https://en.wikipedia.org/wiki/Vatican_City ; https://fr.wikipedia.org/wiki/Vatican",
+      "choiceNotes": {
+        "Assise": "Ville d'Ombrie, patrie de saint François.",
+        "Florence": "Chef-lieu de la Toscane, capitale de l'Italie de 1865 à 1871.",
+        "Rome": "Capitale de l'Italie, qui entoure entièrement le Vatican."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vatican_City",
+      "https://fr.wikipedia.org/wiki/Vatican"
+    ],
+    "resume": "Superficie et accords du Latran de 1929 ; notes des leurres."
+  },
+  {
+    "id": "5e0ca7dd-2dee-450b-9cd1-9cd9df8bcf38",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Enclavé dans Rome, c'est aussi le pays le moins peuplé du monde : moins de mille habitants.\n\nSource : https://en.wikipedia.org/wiki/Vatican_City ; https://fr.wikipedia.org/wiki/Vatican",
+      "choiceNotes": {
+        "Italie": "Sa capitale est Rome, qui entoure le Vatican.",
+        "Monaco": "Autre cité-État, sur la Côte d'Azur.",
+        "Saint-Marin": "Sa capitale est la ville de Saint-Marin."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vatican_City",
+      "https://fr.wikipedia.org/wiki/Vatican"
+    ],
+    "resume": "Enclave dans Rome et pays le moins peuplé ; notes des leurres."
+  },
+  {
+    "id": "12442112-0a16-4469-af2c-126a6af8b148",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le roi Setthathirath en a fait la capitale du royaume du Lan Xang au XVIe siècle.\n\nSource : https://en.wikipedia.org/wiki/Vientiane ; https://fr.wikipedia.org/wiki/Vientiane",
+      "choiceNotes": {
+        "Birmanie": "Sa capitale est Naypyidaw.",
+        "Cambodge": "Sa capitale est Phnom Penh.",
+        "Thaïlande": "Sa capitale est Bangkok ; le pays fait face à Vientiane, de l'autre côté du Mékong."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vientiane",
+      "https://fr.wikipedia.org/wiki/Vientiane"
+    ],
+    "resume": "Capitale du Lan Xang sous Setthathirath ; notes des leurres."
+  },
+  {
+    "id": "8d23cd34-11a7-4977-827f-dcea4f916274",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Elle apparaît pour la première fois par écrit en 1323, dans une lettre du grand-duc Gediminas, qui selon la légende la fonda après avoir rêvé d'un loup de fer.\n\nSource : https://en.wikipedia.org/wiki/Vilnius ; https://fr.wikipedia.org/wiki/Vilnius",
+      "choiceNotes": {
+        "Biélorussie": "Sa capitale est Minsk.",
+        "Estonie": "Sa capitale est Tallinn.",
+        "Lettonie": "Sa capitale est Riga."
+      },
+      "mnemonic": "Vilnius : la Lituanie, dont le grand-duché fut le plus vaste État d'Europe au XVe siècle."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vilnius",
+      "https://fr.wikipedia.org/wiki/Vilnius"
+    ],
+    "resume": "Première mention en 1323 et légende du loup de fer ; notes des leurres ; astuce corrigée : c'est le grand-duché seul, pas l'union avec la Pologne, qui fut le plus vaste État d'Europe au XVe siècle."
+  },
+  {
+    "id": "71d4aa83-1e2a-4bee-a774-3fdefc9c4e00",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Elle porte le nom du duc de Wellington, vainqueur de Waterloo, et a remplacé Auckland comme capitale en 1865.\n\nSource : https://en.wikipedia.org/wiki/Wellington ; https://fr.wikipedia.org/wiki/Wellington",
+      "choiceNotes": {
+        "Australie": "Sa capitale est Canberra.",
+        "Fidji": "Sa capitale est Suva.",
+        "Papouasie-Nouvelle-Guinée": "Sa capitale est Port Moresby."
+      },
+      "mnemonic": "Wellington, pas Auckland : la capitale la plus australe du monde, choisie au centre du pays."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wellington",
+      "https://fr.wikipedia.org/wiki/Wellington"
+    ],
+    "resume": "Origine du nom et capitale depuis 1865 ; notes des leurres ; astuce française raccourcie (124 caractères)."
+  },
+  {
+    "id": "5a14d32e-60fd-4458-bb35-71c794437698",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le chef Jonker Afrikaner s'y établit dans les années 1840 ; en 1890, Curt von François en fit le siège de la colonie allemande et y bâtit un fort.\n\nSource : https://en.wikipedia.org/wiki/Windhoek ; https://fr.wikipedia.org/wiki/Windhoek",
+      "choiceNotes": {
+        "Angola": "Sa capitale est Luanda.",
+        "Botswana": "Sa capitale est Gaborone.",
+        "Zambie": "Sa capitale est Lusaka."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Windhoek",
+      "https://fr.wikipedia.org/wiki/Windhoek"
+    ],
+    "resume": "Établissement de Jonker Afrikaner et siège colonial allemand en 1890 ; notes des leurres."
+  },
+  {
+    "id": "581df79a-ce2a-43ec-94a3-0136fcaa97ae",
+    "verdict": "corrigee",
+    "fr": {
+      "explanation": "Le roi Ladislas y fonda un évêché en 1094, sur la colline de Kaptol ; celle-ci et sa voisine Gradec ne formèrent une seule ville qu'en 1850.\n\nSource : https://en.wikipedia.org/wiki/Zagreb ; https://fr.wikipedia.org/wiki/Zagreb",
+      "choiceNotes": {
+        "Bosnie-Herzégovine": "Sa capitale est Sarajevo.",
+        "Serbie": "Sa capitale est Belgrade.",
+        "Slovénie": "Sa capitale est Ljubljana."
+      }
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zagreb",
+      "https://fr.wikipedia.org/wiki/Zagreb"
+    ],
+    "resume": "Évêché de 1094 et union de Kaptol et Gradec en 1850 ; notes des leurres."
+  }
+]
