@@ -1,6 +1,6 @@
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
-import { astuceDeLot, questionRetouche, quizQuestion } from "@/lib/db/schema";
+import { astuceDeLot, questionRetouche, questionTraduction, quizQuestion } from "@/lib/db/schema";
 import { viderCacheQuestions } from "@/lib/duel/cache-questions";
 import { getDuelDb } from "@/lib/duel/db";
 import { type Decision, DECISIONS, type EtatDAstuce, jugerCorrection, type Sort } from "./application";
@@ -98,6 +98,17 @@ export async function lireEtats(ids: string[]): Promise<Map<string, EtatDAstuce 
   return new Map(lignes.map(({ id, ...reste }) => [id, reste]));
 }
 
+/** L'astuce et l'explication anglaises de chaque question qui en a une. */
+export async function lireEtatsAnglais(ids: string[]): Promise<Map<string, EtatDAstuce>> {
+  if (ids.length === 0) return new Map();
+  const lignes = await getDb()
+    .select({ id: questionTraduction.questionId, mnemonic: questionTraduction.mnemonic, explanation: questionTraduction.explanation })
+    .from(questionTraduction)
+    .where(and(eq(questionTraduction.langue, "en"), inArray(questionTraduction.questionId, ids)))
+    .all();
+  return new Map(lignes.map(({ id, ...reste }) => [id, reste]));
+}
+
 /**
  * Écrit une entrée dans la base de questions, et la consigne.
  *
@@ -112,11 +123,21 @@ export async function appliquer(
   questionId: string,
   avant: EtatDAstuce,
   ecrire: Partial<EtatDAstuce>,
+  // La traduction anglaise, écrite dans le même geste (lib/corpus/application.ts, cibleAnglaiseDe).
+  anglais?: { avant: EtatDAstuce; ecrire: Partial<EtatDAstuce> },
   quand = new Date(),
 ): Promise<void> {
   const champs = Object.keys(ecrire) as (keyof EtatDAstuce)[];
-  if (champs.length) {
-    await getDb().update(quizQuestion).set(ecrire).where(eq(quizQuestion.id, questionId)).run();
+  const champsEn = Object.keys(anglais?.ecrire ?? {}) as (keyof EtatDAstuce)[];
+  if (champs.length) await getDb().update(quizQuestion).set(ecrire).where(eq(quizQuestion.id, questionId)).run();
+  if (anglais && champsEn.length) {
+    await getDb()
+      .update(questionTraduction)
+      .set({ ...anglais.ecrire, majLe: quand })
+      .where(and(eq(questionTraduction.questionId, questionId), eq(questionTraduction.langue, "en")))
+      .run();
+  }
+  if (champs.length || champsEn.length) {
     await getDuelDb()
       .insert(questionRetouche)
       .values({
@@ -124,6 +145,7 @@ export async function appliquer(
         username,
         changements: {
           ...Object.fromEntries(champs.map((c) => [c, { avant: avant[c], apres: ecrire[c] }])),
+          ...Object.fromEntries(champsEn.map((c) => [`${c}En`, { avant: anglais!.avant[c], apres: anglais!.ecrire[c] }])),
           lotDAstuces: { avant: null, apres: numero },
         },
       })
@@ -134,5 +156,5 @@ export async function appliquer(
     .values({ questionId, lot: numero, username, appliqueeLe: quand })
     .onConflictDoUpdate({ target: astuceDeLot.questionId, set: { appliqueeLe: quand } })
     .run();
-  if (champs.length) viderCacheQuestions();
+  if (champs.length || champsEn.length) viderCacheQuestions();
 }

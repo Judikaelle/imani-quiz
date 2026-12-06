@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { type AvisVerifie, defautsDeLAvis } from "../lots";
+import { type AstuceRendue, type AvisVerifie, defautsDeLAnglais, defautsDeLAvis } from "../lots";
 import { LOTS_D_ASTUCES } from "./index";
 
 /**
@@ -34,6 +34,41 @@ describe("les lots d'astuces rendus", () => {
 
   it("ne portent que des avis bien formés", () => {
     const defauts = LOTS_D_ASTUCES.flatMap((l) => l.entrees.flatMap((e) => (e.avis ? defautsDeLAvis(e.avis).map((d) => `lot ${l.numero}, ${e.id.slice(0, 8)} : ${d}`) : [])));
+    assert.deepEqual(defauts, []);
+  });
+});
+
+describe("l'anglais d'un avis", () => {
+  /*
+   * Suivre un avis réécrit l'astuce française. Sans son anglais à côté, la
+   * partie en anglais gardait l'astuce d'avant — celle que l'avis venait
+   * d'écarter, ou aucune — et rien ne le disait.
+   */
+  const avis: AvisVerifie = { decision: "corrigee", astuce: "La neuve.", pourquoi: "Faux.", sources: ["https://a.org/x", "https://b.org/y"], par: "Claude", le: "2026-12-06" };
+  const entree = (plus: Partial<AstuceRendue> = {}): AstuceRendue => ({ id: "q1", astuce: "Celle du lot.", dessin: "non", avis, ...plus });
+
+  it("est demandé pour l'astuce qu'un avis corrige", () => {
+    assert.ok(defautsDeLAnglais(entree()).some((d) => d.includes("anglais")));
+    assert.deepEqual(defautsDeLAnglais(entree({ avis: { ...avis, anglais: { astuce: "The new one." } } })), []);
+  });
+
+  it("et pour celle du lot, quand l'avis la garde, explication comprise", () => {
+    const gardee: AvisVerifie = { ...avis, decision: "gardee", astuce: undefined };
+    assert.ok(defautsDeLAnglais(entree({ avis: gardee, information: "Un corps." })).length === 2);
+    assert.deepEqual(defautsDeLAnglais(entree({ avis: { ...gardee, anglais: { astuce: "The lot's.", information: "A body." } }, information: "Un corps." })), []);
+  });
+
+  it("n'est pas demandé quand l'avis écarte, ou conseille de n'écrire aucune astuce", () => {
+    assert.deepEqual(defautsDeLAnglais(entree({ avis: { ...avis, decision: "ecartee", sources: [] } })), []);
+    assert.deepEqual(defautsDeLAnglais(entree({ avis: { ...avis, astuce: "" } })), []);
+  });
+
+  it("tient dans les cent caractères, comme le français", () => {
+    assert.ok(defautsDeLAnglais(entree({ avis: { ...avis, anglais: { astuce: "x".repeat(101) } } })).some((d) => d.includes("101")));
+  });
+
+  it("accompagne chaque avis des lots rendus", () => {
+    const defauts = LOTS_D_ASTUCES.flatMap((l) => l.entrees.flatMap((e) => defautsDeLAnglais(e).map((d) => `lot ${l.numero}, ${e.id.slice(0, 8)} : ${d}`)));
     assert.deepEqual(defauts, []);
   });
 });

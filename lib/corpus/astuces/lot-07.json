@@ -62,7 +62,10 @@
     "https://www.jstage.jst.go.jp/article/jjcanth/81/1/81_080/_article/-char/en"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "For Strathern, the Melanesian person isn't individual but “dividual”: divisible."
+   }
   }
  },
  {
@@ -258,7 +261,10 @@
     "https://en.wikipedia.org/wiki/Kelvin_Kiptum"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Don't mix up the two Kips: Kiptum, the Kenyan, in the marathon; Kiplimo, the Ugandan, in the half."
+   }
   }
  },
  {
@@ -1237,7 +1243,10 @@
     "https://fr.wikipedia.org/wiki/Norbert_Elias"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "In Frankfurt, Norbert Elias was assistant to Mannheim, the master of generations."
+   }
   }
  },
  {

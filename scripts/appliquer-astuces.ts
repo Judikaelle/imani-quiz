@@ -15,12 +15,13 @@
  * Sur une base distante, `--ecrire` exige une sauvegarde de la base de
  * questions de moins de deux heures (data/sauvegardes).
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Cible, cibleDe, planDe } from "@/lib/corpus/application";
+import { type Cible, cibleAnglaiseDe, cibleDe, type EtatDAstuce, planDe } from "@/lib/corpus/application";
 import { lotDAstuces } from "@/lib/corpus/astuces";
 import type { QuestionDuCorpus } from "@/lib/corpus/csv";
-import { appliquer, lireEtats, lireSorts } from "@/lib/corpus/sort-des-astuces";
+import { appliquer, lireEtats, lireEtatsAnglais, lireSorts } from "@/lib/corpus/sort-des-astuces";
+import { type QuestionTraduite, reporterDansLeLot } from "@/lib/corpus/traductions";
 import { estLocale, exigerUneBaseDeQuestionsDeTricky } from "@/lib/db/cible";
 
 const args = process.argv.slice(2);
@@ -57,8 +58,12 @@ async function main() {
 
   const sorts = await lireSorts(numero);
   const etats = await lireEtats(lot.entrees.map((e) => e.id));
+  const etatsEn = await lireEtatsAnglais(lot.entrees.map((e) => e.id));
+  // Ce que l'anglais devient, pour le reporter dans les lots de traduction :
+  // `npm run traductions:importer` les relit, et sans ça défairait l'écriture.
+  const anglaisEcrit = new Map<string, Partial<EtatDAstuce>>();
 
-  const compte = { ecrites: 0, inchangees: 0, deja: 0, ecartees: 0, aTrancher: 0, conflits: 0 };
+  const compte = { ecrites: 0, inchangees: 0, deja: 0, ecartees: 0, aTrancher: 0, conflits: 0, sansAnglais: 0 };
   const laissees: string[] = [];
   const nom = (id: string) => `${id.slice(0, 8)} ${(etats.get(id)?.question ?? "").slice(0, 60)}`;
 
@@ -86,17 +91,53 @@ async function main() {
       laissees.push(`conflit      ${nom(e.id)} — ${plan.conflit}`);
       continue;
     }
-    if (Object.keys(plan.ecrire).length) compte.ecrites++;
+    // L'anglais part avec le français qu'il traduit, ou pas du tout : une
+    // correction retouchée à la main n'a pas encore le sien, et le script le dit.
+    const cibleEn = cibleAnglaiseDe(e, cible as Cible);
+    const actuelEn = etatsEn.get(e.id);
+    const planEn = cibleEn && actuelEn ? planDe(cibleEn, actuelEn, actuelEn) : null;
+    if (planEn && "conflit" in planEn) {
+      compte.conflits++;
+      laissees.push(`conflit      ${nom(e.id)} — en anglais, ${planEn.conflit}`);
+      continue;
+    }
+    const ecrireEn = planEn?.ecrire ?? {};
+    if (!planEn && Object.keys(plan.ecrire).length && actuelEn) {
+      compte.sansAnglais++;
+      laissees.push(`sans anglais ${nom(e.id)} — le français change, l'anglais reste à écrire`);
+    }
+    if (Object.keys(plan.ecrire).length || Object.keys(ecrireEn).length) compte.ecrites++;
     else compte.inchangees++;
-    if (ecrire) await appliquer(par, numero, e.id, actuel, plan.ecrire);
+    if (Object.keys(ecrireEn).length) anglaisEcrit.set(e.id, ecrireEn);
+    if (ecrire) await appliquer(par, numero, e.id, actuel, plan.ecrire, actuelEn && { avant: actuelEn, ecrire: ecrireEn });
   }
 
   console.log(`\nLot ${numero} (${lot.auteur}), ${lot.entrees.length} entrées${ecrire ? "" : " — À BLANC, rien n'est écrit"} :`);
   console.log(`  ${compte.ecrites} ${ecrire ? "écrites" : "à écrire"}, ${compte.inchangees} déjà conformes`);
   console.log(`  ${compte.deja} appliquées avant, ${compte.ecartees} écartées`);
   console.log(`  ${compte.aTrancher} à trancher dans Debug › Astuces, ${compte.conflits} en conflit`);
+  console.log(`  ${anglaisEcrit.size} avec leur anglais, ${compte.sansAnglais} dont l'anglais reste à écrire`);
+  if (ecrire && anglaisEcrit.size) {
+    const fichiers = reporterLAnglais(anglaisEcrit);
+    console.log(`\nTraductions reportées dans ${fichiers.join(", ")} : à committer.`);
+  }
   if (laissees.length) console.log(`\nLaissées :\n  ${laissees.join("\n  ")}`);
   if (!ecrire && compte.ecrites) console.log(`\nPour écrire : npm run sauvegarde, puis npm run astuces:appliquer -- ${numero} --ecrire`);
+}
+
+/** Reporte l'anglais écrit dans les lots de traduction, qui font foi pour `traductions:importer`. */
+function reporterLAnglais(anglais: Map<string, Partial<EtatDAstuce>>): string[] {
+  const dossier = join("lib", "corpus", "traductions", "en");
+  const touches: string[] = [];
+  for (const f of readdirSync(dossier).filter((n) => /^lot-\d+\.json$/.test(n))) {
+    const chemin = join(dossier, f);
+    const lot = JSON.parse(readFileSync(chemin, "utf8")) as QuestionTraduite[];
+    if (reporterDansLeLot(lot, anglais)) {
+      writeFileSync(chemin, `${JSON.stringify(lot, null, 2)}\n`);
+      touches.push(chemin);
+    }
+  }
+  return touches;
 }
 
 main().catch((e) => sortir(e instanceof Error ? e.message : String(e)));

@@ -114,6 +114,34 @@ export interface AvisVerifie {
   par: string;
   /** AAAA-MM-JJ. */
   le: string;
+  /**
+   * L'anglais de ce que l'avis fait écrire, s'il est suivi : l'astuce et
+   * l'information du lot quand il garde, les siennes quand il corrige. Le
+   * script d'application l'écrit avec le français — sans lui, la partie en
+   * anglais gardait l'astuce que l'avis venait de remplacer.
+   */
+  anglais?: { astuce?: string; information?: string };
+}
+
+/** Ce que suivre l'avis fait écrire en français — `null` s'il écarte, ou s'il n'y en a pas. */
+export function conseilDe(entree: AstuceRendue): { astuce: string; information: string } | null {
+  const a = entree.avis;
+  if (!a || a.decision === "ecartee") return null;
+  if (a.decision === "corrigee") return { astuce: a.astuce?.trim() ?? "", information: a.information?.trim() ?? "" };
+  return { astuce: entree.astuce.trim(), information: entree.information?.trim() ?? "" };
+}
+
+/** Ce qui manque à l'anglais d'un avis, une phrase chacun ; vide s'il est bon. */
+export function defautsDeLAnglais(entree: AstuceRendue): string[] {
+  const conseil = conseilDe(entree);
+  if (!conseil) return [];
+  const en = { astuce: entree.avis?.anglais?.astuce?.trim() ?? "", information: entree.avis?.anglais?.information?.trim() ?? "" };
+  const d: string[] = [];
+  if (conseil.astuce && !en.astuce) d.push("astuce conseillée sans son anglais");
+  if (conseil.information && !en.information) d.push("information conseillée sans son anglais");
+  if (en.astuce.length > LONGUEUR_MAX_ASTUCE) d.push(`astuce anglaise de ${en.astuce.length} caractères, ${LONGUEUR_MAX_ASTUCE} au plus`);
+  if (en.information.length > LONGUEUR_MAX_INFORMATION) d.push(`information anglaise de ${en.information.length} caractères, ${LONGUEUR_MAX_INFORMATION} au plus`);
+  return d;
 }
 
 /** Ce qui ne va pas dans un avis, une phrase chacun ; vide s'il est bon. */
@@ -158,6 +186,7 @@ export function verifierLot(rendues: readonly AstuceRendue[], attendues: readonl
     if (!["utile", "possible", "non"].includes(r.dessin)) defauts.push(`${nom} : dessin « ${r.dessin} » inconnu.`);
     if (r.dessin === "utile" && !r.idee?.trim()) defauts.push(`${nom} : dessin utile sans idée.`);
     if (r.avis) for (const x of defautsDeLAvis(r.avis)) defauts.push(`${nom} : avis — ${x}.`);
+    for (const x of defautsDeLAnglais(r)) defauts.push(`${nom} : avis — ${x}.`);
     if (q && q.mnemonic && a === q.mnemonic.trim()) defauts.push(`${nom} : astuce inchangée alors qu'elle était trop longue.`);
   }
   for (const q of attendues) if (!vues.has(q.id)) defauts.push(`${q.id.slice(0, 8)} : manquante.`);

@@ -2,7 +2,7 @@ import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
-import { document, questionRetouche, quizQuestion } from "@/lib/db/schema";
+import { document, questionRetouche, questionTraduction, quizQuestion } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
 import { lotDAstuces } from "./astuces";
 
@@ -32,6 +32,10 @@ before(async () => {
       explanation: "Ancien corps.\n\nSource : https://exemple.org",
       mnemonic: null,
     })
+    .run();
+  await contentDb
+    .insert(questionTraduction)
+    .values({ questionId: ENTREE.id, langue: "en", statut: "traduite", question: "Q?", choices: ["A", "B", "C", "D"], answer: "A", explanation: "Old body.\n\nSource: https://example.org", mnemonic: "The old hint.", lot: "lot-001" })
     .run();
 });
 after(() => cleanup());
@@ -79,5 +83,19 @@ describe("le sort des astuces d'un lot", () => {
 
     const r = await trancher(PIERRE, 4, ENTREE.id, "ecartee");
     assert.equal(r.ok, false);
+  });
+
+  it("écrit l'anglais avec le français, et le consigne", async () => {
+    // Sans lui, la partie en anglais gardait l'astuce que la relecture venait de remplacer.
+    const { appliquer } = await import("./sort-des-astuces");
+    const avant = { mnemonic: "Reprise.", explanation: "Ancien corps.\n\nSource : https://exemple.org" };
+    const avantEn = { mnemonic: "The old hint.", explanation: "Old body.\n\nSource: https://example.org" };
+    await appliquer(PIERRE, 4, ENTREE.id, avant, { mnemonic: "Reprise deux." }, { avant: avantEn, ecrire: { mnemonic: "Second take." } });
+
+    const en = await contentDb.select().from(questionTraduction).where(eq(questionTraduction.questionId, ENTREE.id)).get();
+    assert.equal(en!.mnemonic, "Second take.");
+    assert.equal(en!.explanation, avantEn.explanation);
+    const traces = await db.select().from(questionRetouche).where(eq(questionRetouche.questionId, ENTREE.id)).all();
+    assert.deepEqual(traces.at(-1)!.changements.mnemonicEn, { avant: "The old hint.", apres: "Second take." });
   });
 });

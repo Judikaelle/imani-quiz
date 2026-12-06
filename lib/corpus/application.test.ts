@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { aTrancher, bilanDuLot, cibleDe, corpsDe, entreesDeLaVue, jugerCorrection, planDe, propositionDe, type Sort, sourceDe } from "./application";
+import { aTrancher, bilanDuLot, cibleAnglaiseDe, cibleDe, corpsDe, entreesDeLaVue, jugerCorrection, planDe, propositionDe, type Sort, sourceDe } from "./application";
 import type { AstuceRendue } from "./lots";
 
 const entree = (plus: Partial<AstuceRendue> = {}): AstuceRendue => ({
@@ -46,6 +46,34 @@ describe("ce qu'une entrée d'un lot écrirait", () => {
   it("ne repart pas une fois appliquée", () => {
     const c = cibleDe(entree(), sort({ decision: "gardee", appliqueeLe: new Date() }));
     assert.equal("retenue" in c && c.retenue, "deja");
+  });
+});
+
+describe("l'anglais qui part avec le français", () => {
+  const avis = { decision: "corrigee" as const, astuce: "La neuve.", information: "Le corps neuf.", pourquoi: "Faux.", sources: [], par: "Claude", le: "2026-12-06", anglais: { astuce: "The new one.", information: "The new body." } };
+
+  it("suit l'avis quand on le suit", () => {
+    const e = entree({ aVerifier: "la date", avis });
+    const c = cibleDe(e, sort({ decision: "corrigee", astuce: "La neuve.", information: "Le corps neuf." }));
+    assert.deepEqual(cibleAnglaiseDe(e, c as { astuce: string | null; information: string | null }), { astuce: "The new one.", information: "The new body." });
+  });
+
+  it("suit l'astuce du lot quand l'avis la garde", () => {
+    const e = entree({ aVerifier: "la date", avis: { ...avis, decision: "gardee", astuce: undefined, information: undefined, anglais: { astuce: "A short hint." } } });
+    const c = cibleDe(e, sort({ decision: "gardee" }));
+    assert.deepEqual(cibleAnglaiseDe(e, c as { astuce: string | null; information: string | null }), { astuce: "A short hint.", information: null });
+  });
+
+  it("n'est pas connu d'une correction retouchée à la main, ni d'une entrée sans avis", () => {
+    const e = entree({ aVerifier: "la date", avis });
+    assert.equal(cibleAnglaiseDe(e, { astuce: "Une autre.", information: "Le corps neuf." }), null);
+    assert.equal(cibleAnglaiseDe(e, { astuce: "La neuve.", information: "Un autre corps." }), null);
+    assert.equal(cibleAnglaiseDe(entree(), { astuce: "Une astuce courte.", information: null }), null);
+  });
+
+  it("laisse l'explication anglaise quand le français ne touche pas à la sienne", () => {
+    const e = entree({ aVerifier: "la date", avis });
+    assert.deepEqual(cibleAnglaiseDe(e, { astuce: "La neuve.", information: null }), { astuce: "The new one.", information: null });
   });
 });
 
