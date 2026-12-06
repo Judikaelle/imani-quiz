@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { CONTENU_ID, titleOf } from "@/lib/nav/routes";
@@ -33,8 +33,14 @@ export function RouteAnnouncer() {
   }
 
   // Le focus, lui, est un effet de bord sur le DOM : il attend le rendu.
+  //
+  // `useLayoutEffect` et non `useEffect` : un effet passif peut attendre la
+  // fin d'une transition d'écran, 300 ms environ. Entre-temps, la manette avait
+  // posé son curseur sur la première entrée et l'on avait déjà descendu
+  // d'un cran — puis <main> reprenait le focus, et le curseur revenait en
+  // haut (parcours manette, Firefox, 6 fois sur 8 le 6 décembre 2026).
   const premier = useRef(true);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (premier.current) {
       premier.current = false;
       return;
