@@ -13,8 +13,14 @@
  * Pur, sans écran : importable du serveur comme d'un test.
  */
 
-/** Le temps de réponse, en secondes. Le premier est celui d'avant, et le défaut. */
-export const TEMPS_DE_REPONSE = [15, 30, 60] as const;
+import { SANS_LIMITE } from "@/lib/duel/chrono";
+
+/**
+ * Le temps de réponse, en secondes. Le premier est celui d'avant, et le
+ * défaut ; le dernier, zéro, veut dire « sans limite » (lib/duel/chrono.ts) —
+ * pour qui lit ou vise lentement, et ne devrait pas avoir à courir.
+ */
+export const TEMPS_DE_REPONSE = [15, 30, 60, SANS_LIMITE] as const;
 export type TempsDeReponse = (typeof TEMPS_DE_REPONSE)[number];
 
 /**

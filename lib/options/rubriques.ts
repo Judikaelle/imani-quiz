@@ -19,6 +19,7 @@ export interface Rubrique {
 /** Le nom de chaque rubrique et ce qu'elle contient sont dans le dictionnaire : `options.rubriques`. */
 export const RUBRIQUES = [
   { id: "audio", icone: "🔊" },
+  { id: "accessibilite", icone: "♿" },
   { id: "apparence", icone: "🎨" },
   { id: "animations", icone: "✨" },
   { id: "affichage", icone: "🖥️" },

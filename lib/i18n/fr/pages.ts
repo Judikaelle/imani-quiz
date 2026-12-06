@@ -45,6 +45,62 @@ export const pages = {
       lienDeLicence: "https://creativecommons.org/licenses/by/4.0/deed.fr",
     },
   },
+  accessibilite: {
+    titre: "Accessibilité",
+    accroche: "Ce que le jeu fait pour être jouable par le plus grand nombre — et où le régler.",
+    sections: {
+      lire: {
+        titre: "Lire",
+        points: [
+          "Le texte grandit jusqu'à 200 %, en six crans, sans toucher au zoom du navigateur.",
+          "Deux polices pensées pour la basse vision : Atkinson Hyperlegible et Luciole.",
+          "Des fonds clairs comme sombres, et un verdict qui ne se dit jamais par la seule couleur.",
+        ],
+      },
+      rythme: {
+        titre: "Jouer à son rythme",
+        points: [
+          "À l'Entraînement, le temps de réponse se règle : 15, 30 ou 60 secondes, ou sans limite.",
+          "L'énoncé s'écrit à la vitesse choisie, ou paraît d'un coup.",
+          "La pause arrête le chrono de l'Entraînement. À plusieurs, la table choisit son temps, de 10 à 30 secondes.",
+        ],
+      },
+      mouvement: {
+        titre: "Moins de mouvement",
+        points: [
+          "Les animations se réduisent dans le jeu, et suivent d'elles-mêmes le réglage du système.",
+          "Les effets lumineux ont été revus pour ne jamais clignoter en rafale.",
+        ],
+      },
+      commandes: {
+        titre: "Les commandes",
+        points: [
+          "Souris, clavier, écran tactile ou manette, et même plusieurs à la fois.",
+          "Tout le jeu se joue au clavier ; les raccourcis sont listés dans les Options.",
+        ],
+      },
+      ecoute: {
+        titre: "À l'écoute",
+        points: [
+          "Les questions, le temps restant et le verdict s'annoncent au lecteur d'écran.",
+          "La musique et les bruitages se règlent, ou se coupent, chacun de leur côté.",
+        ],
+      },
+      tous: {
+        titre: "Pour tout le monde",
+        points: [
+          "Le jeu ne demande qu'un pseudo, et nomme les personnes plutôt que de leur prêter un pronom.",
+          "Une question qui blesse, ou qui se trompe, se signale depuis la partie.",
+        ],
+      },
+    },
+    options: "Régler tout ça dans les Options",
+    luciole: {
+      intro: "Police Luciole © Laurent Bourcellier & Jonathan Perez,",
+      licence: "CC BY 4.0",
+      lienDeLicence: "https://creativecommons.org/licenses/by/4.0/deed.fr",
+    },
+  },
   nouveautes: {
     titre: "Nouveautés",
     version: (v: string) => `Version ${v} — la v1 sera là quand tous les modes de jeu le seront.`,

@@ -136,6 +136,7 @@ const TITRES: Record<string, CleDeTitre> = {
   "/options": "options",
   "/nouveautes": "nouveautes",
   "/a-propos": "aPropos",
+  "/accessibilite": "accessibilite",
   "/debug": "debug",
   "/login": "connexion",
 };

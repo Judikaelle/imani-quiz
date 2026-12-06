@@ -6,17 +6,21 @@ import {
   readFxVolume,
   readMasquerEmotes,
   readMusicVolume,
-  readPoliceLisible,
+  readEnonceEntier,
+  readPolice,
   readRevealAuto,
   readRevealMultiAuto,
+  readRythmeSolo,
   readTempo,
   SETTINGS_DEFAULTS,
   TEMPOS,
   writeMasquerEmotes,
   writeMusicVolume,
-  writePoliceLisible,
+  writeEnonceEntier,
+  writePolice,
   writeRevealAuto,
   writeRevealMultiAuto,
+  writeRythmeSolo,
   writeTempo,
 } from "./settings";
 
@@ -136,20 +140,40 @@ describe("masquer les emotes des autres", () => {
   });
 });
 
-describe("la police très lisible", () => {
-  it("est éteinte par défaut, retenue une fois choisie, puis rendue", () => {
+describe("la police lisible", () => {
+  it("est celle d'origine par défaut, retenue une fois choisie, puis rendue", () => {
     store.clear();
-    assert.equal(readPoliceLisible(), false);
-    writePoliceLisible(true);
+    assert.equal(readPolice(), "origine");
+    writePolice("lisible");
     assert.equal(store.get("duel-police"), "lisible");
-    assert.equal(readPoliceLisible(), true);
-    writePoliceLisible(false);
-    assert.equal(readPoliceLisible(), false);
+    assert.equal(readPolice(), "lisible");
+    writePolice("luciole");
+    assert.equal(readPolice(), "luciole");
+    writePolice("origine");
+    assert.equal(readPolice(), "origine");
   });
 
   it("ignore une valeur inconnue", () => {
     store.clear();
     store.set("duel-police", "1");
-    assert.equal(readPoliceLisible(), false);
+    assert.equal(readPolice(), "origine");
   });
+});
+
+test("un rythme jamais réglé n'est pas « sans limite »", () => {
+  // Zéro seconde veut dire « sans limite » ; un stockage vide se lisait
+  // Number(null), soit zéro — toute première séance serait partie sans chrono.
+  store.clear();
+  assert.equal(readRythmeSolo().tempsDeReponse, 15);
+  writeRythmeSolo({ tempsDeReponse: 0, lecture: 100 });
+  assert.equal(readRythmeSolo().tempsDeReponse, 0);
+});
+
+test("l'énoncé s'écrit par défaut, et paraît entier une fois demandé", () => {
+  store.clear();
+  assert.equal(readEnonceEntier(), false);
+  writeEnonceEntier(true);
+  assert.equal(readEnonceEntier(), true);
+  writeEnonceEntier(false);
+  assert.equal(readEnonceEntier(), false);
 });

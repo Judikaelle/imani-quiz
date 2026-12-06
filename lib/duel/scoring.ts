@@ -1,4 +1,4 @@
-import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
+import { DUEL_STAKE_GRACE_SECONDS, limiteEnMs, SANS_LIMITE } from "@/lib/duel/chrono";
 import type { Confidence } from "@/lib/quiz/confidence";
 import type { SessionQuestion } from "@/lib/quiz/queries";
 
@@ -33,8 +33,15 @@ export interface ReglageDuChrono {
  * qu'aucun appel ne puisse l'oublier.
  */
 export function questionTimerSeconds(question: SessionQuestion | null, partie: ReglageDuChrono): number {
+  // Sans limite, rien à étirer : un chrono étiré de zéro en ferait un vrai.
+  if (partie.timerSeconds === SANS_LIMITE) return SANS_LIMITE;
   if (partie.chronoVersion !== null && partie.chronoVersion >= 2) return partie.timerSeconds;
   return chronoEtire(question, partie.timerSeconds);
+}
+
+/** La limite de CETTE question, en millisecondes — l'infini quand la partie est sans limite. */
+export function questionLimitMs(question: SessionQuestion | null, partie: ReglageDuChrono): number {
+  return limiteEnMs(questionTimerSeconds(question, partie));
 }
 
 /**
@@ -205,7 +212,8 @@ export function questionPoints({
   const vitesse = speedBonus ? DUEL_SPEED_BONUS : 0;
   const serie = correct ? comboBonus(combo) : 0;
   const engageMs = stakedAtMs ?? answeredAtMs;
-  const retardMs = engageMs === null ? 0 : Math.max(0, engageMs - limitMs);
+  // Sans limite, aucun retard : l'infini moins l'infini ferait une saignée NaN.
+  const retardMs = engageMs === null || !Number.isFinite(limitMs) ? 0 : Math.max(0, engageMs - limitMs);
   return {
     base: DUEL_POINTS_BASE,
     correct,

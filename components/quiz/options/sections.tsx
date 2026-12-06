@@ -18,19 +18,14 @@ import {
   readHideCode,
   readMasquerEmotes,
   readMusicVolume,
-  readPoliceLisible,
-  readTailleDeTexte,
   SETTINGS_DEFAULTS,
   writeFxEnabled,
   writeFxVolume,
   writeHideCode,
   writeMasquerEmotes,
   writeMusicVolume,
-  writePoliceLisible,
-  writeTailleDeTexte,
 } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
-import { TAILLES_DE_TEXTE } from "@/lib/apparence";
 
 /**
  * Le contenu de chaque rubrique.
@@ -95,7 +90,6 @@ export function SectionAffichage() {
   const fullscreen = useIsFullscreen();
   const hideCode = useReglage(readHideCode, SETTINGS_DEFAULTS.hideCode);
   const masquerEmotes = useReglage(readMasquerEmotes, SETTINGS_DEFAULTS.masquerEmotes);
-  const policeLisible = useReglage(readPoliceLisible, false);
 
   return (
     <>
@@ -131,59 +125,8 @@ export function SectionAffichage() {
         hint={t.masquerEmotesAide}
       />
 
-      <ChoixDeLaTailleDuTexte />
-
-      {/* Sous la taille du texte : les deux servent à lire. La police change
-          dans tout le jeu à l'instant, cette bascule comprise. */}
-      <Toggle
-        on={policeLisible}
-        onChange={() => writePoliceLisible(!policeLisible)}
-        icon="👓"
-        tone="var(--candy-gold)"
-        label={t.policeLisible}
-        hint={t.policeLisibleAide}
-      />
-
       <ChoixDeLArrivee />
     </>
-  );
-}
-
-/**
- * La taille du texte, posée sur la racine (voir TAILLES_DE_TEXTE dans
- * lib/apparence.ts) : tout le jeu grandit d'un bloc, et le choix se voit à
- * l'instant où on le fait — y compris sur ce réglage.
- */
-function ChoixDeLaTailleDuTexte() {
-  const t = useT().options.tailleDuTexte;
-  const taille = useReglage(readTailleDeTexte, 100);
-  return (
-    <div className="candy-card p-6">
-      <p className="text-lg font-black" id="titre-taille-du-texte">
-        {t.titre}
-      </p>
-      <p className="mb-4 mt-1 text-xs text-muted-foreground">
-        {t.aide}
-      </p>
-      <div role="group" aria-labelledby="titre-taille-du-texte" className="flex flex-wrap gap-2">
-        {TAILLES_DE_TEXTE.map((px) => (
-          <button
-            key={px}
-            type="button"
-            onClick={() => writeTailleDeTexte(px)}
-            aria-pressed={taille === px}
-            className="candy-btn px-5 py-2.5 text-sm"
-            style={
-              taille === px
-                ? { background: "var(--candy-gold)", borderColor: "var(--candy-p1-deep)", color: "var(--candy-ink)" }
-                : { background: "var(--card)", borderColor: "var(--border)" }
-            }
-          >
-            {px} %
-          </button>
-        ))}
-      </div>
-    </div>
   );
 }
 

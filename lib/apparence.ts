@@ -204,7 +204,7 @@ export const ATTRIBUTS = {
   texte: "data-taille-texte",
   /** « reduit » quand les animations sont réduites dans les Options — voir lib/a11y/mouvement.ts. */
   mouvement: "data-mouvement",
-  /** « lisible » quand la police très lisible est choisie — absente sinon. Voir POLICE_LISIBLE. */
+  /** La police choisie (« lisible », « luciole ») — absente pour celle d'origine. Voir POLICES. */
   police: "data-police",
 } as const;
 
@@ -229,6 +229,23 @@ export const ATTRIBUTS = {
 export const POLICE_LISIBLE = { valeur: "lisible", variable: "--font-lisible" } as const;
 
 /**
+ * Luciole, l'autre police lisible : dessinée en France par le Centre
+ * technique régional pour la déficience visuelle et le studio typographies.fr
+ * pour les personnes malvoyantes — accents compris, ce qu'une police anglaise
+ * soigne moins. Sous licence CC BY 4.0 : l'usage commercial est permis, à
+ * condition de la créditer (page Accessibilité).
+ *
+ * Elle n'est ni chez Google Fonts ni en paquet : ses deux fichiers vivent
+ * dans app/fonts/, chargés par next/font/local, sans préchargement non plus.
+ */
+export const POLICE_LUCIOLE = { valeur: "luciole", variable: "--font-luciole" } as const;
+
+/** Les polices qu'on peut choisir à la place de celle d'origine (Geist). */
+export const POLICES = [POLICE_LISIBLE, POLICE_LUCIOLE] as const;
+export type PoliceId = "origine" | (typeof POLICES)[number]["valeur"];
+export const estPolice = (v: unknown): v is (typeof POLICES)[number]["valeur"] => POLICES.some((p) => p.valeur === v);
+
+/**
  * Les tailles du texte proposées, en pour cent de celle d'origine.
  *
  * LE TEXTE GRANDIT, PAS LA MISE EN PAGE. Agrandir la racine aurait tout fait
@@ -240,11 +257,19 @@ export const POLICE_LISIBLE = { valeur: "lisible", variable: "--font-lisible" } 
  * qui gardent leur place. Pour tout agrandir, le zoom du navigateur reste là
  * — et à 200 %, le jeu tient (audit d'accessibilité du 20 novembre 2026).
  */
-export const TAILLES_DE_TEXTE = [100, 115, 130, 150] as const;
+export const TAILLES_DE_TEXTE = [100, 115, 130, 150, 175, 200] as const;
 export type TailleDeTexte = (typeof TAILLES_DE_TEXTE)[number];
 export const estTailleDeTexte = (v: unknown): v is TailleDeTexte => TAILLES_DE_TEXTE.some((t) => t === v);
 
-/** Les tailles de texte de Tailwind, en rem — celles de node_modules/tailwindcss/theme.css. */
+/**
+ * Les tailles de texte de Tailwind qui suivent l'échelle, en rem — celles de
+ * node_modules/tailwindcss/theme.css.
+ *
+ * Pas au-delà de 3xl : à partir de 4xl (36 px), c'est un grand titre, déjà du
+ * grand texte. Doublés à 200 %, ils élargissaient les pages d'un téléphone
+ * — « Accessibilité » mesurait 635 px sur 390 — et « Entraînement » passait
+ * sous la carte de départ.
+ */
 const TAILLES_TAILWIND = [
   ["xs", 0.75],
   ["sm", 0.875],
@@ -253,12 +278,6 @@ const TAILLES_TAILWIND = [
   ["xl", 1.25],
   ["2xl", 1.5],
   ["3xl", 1.875],
-  ["4xl", 2.25],
-  ["5xl", 3],
-  ["6xl", 3.75],
-  ["7xl", 4.5],
-  ["8xl", 6],
-  ["9xl", 8],
 ] as const;
 
 /**
@@ -315,10 +334,13 @@ export function feuilleDApparence(): string {
   // pas la racine. Voir TAILLES_DE_TEXTE.
   regles.push(`html{${TAILLES_TAILWIND.map(([nom, rem]) => `--text-${nom}:calc(${rem}rem * var(--echelle-texte, 1))`).join(";")}}`);
   for (const t of TAILLES_DE_TEXTE.slice(1)) regles.push(`html[${ATTRIBUTS.texte}="${t}"]{--echelle-texte:${t / 100}}`);
+  // Agrandi, un mot peut dépasser l'écran d'un téléphone : il se coupe plutôt
+  // que d'élargir la page.
+  regles.push(`html[${ATTRIBUTS.texte}]{overflow-wrap:anywhere;hyphens:auto}`);
 
   // LA POLICE TRÈS LISIBLE : la variable du texte courant, que lisent le
   // corps de page et les règles qui la nomment. Voir POLICE_LISIBLE.
-  regles.push(`html[${ATTRIBUTS.police}="${POLICE_LISIBLE.valeur}"]{--font-sans:var(${POLICE_LISIBLE.variable}), var(--font-geist-sans)}`);
+  for (const p of POLICES) regles.push(`html[${ATTRIBUTS.police}="${p.valeur}"]{--font-sans:var(${p.variable}), var(--font-geist-sans)}`);
 
   return regles.join("\n");
 }
@@ -360,7 +382,8 @@ export function scriptDApparence(): string {
     `var x=s.getItem(${JSON.stringify(CLES_D_APPARENCE.texte)});`,
     `if(${JSON.stringify(TAILLES_DE_TEXTE.slice(1).map(String))}.indexOf(x)>=0)h.setAttribute(${JSON.stringify(ATTRIBUTS.texte)},x);`,
     `if(s.getItem(${JSON.stringify(CLES_D_APPARENCE.mouvement)})==="reduit")h.setAttribute(${JSON.stringify(ATTRIBUTS.mouvement)},"reduit");`,
-    `if(s.getItem(${JSON.stringify(CLES_D_APPARENCE.police)})===${JSON.stringify(POLICE_LISIBLE.valeur)})h.setAttribute(${JSON.stringify(ATTRIBUTS.police)},${JSON.stringify(POLICE_LISIBLE.valeur)});`,
+    `var p=s.getItem(${JSON.stringify(CLES_D_APPARENCE.police)});`,
+    `if(${JSON.stringify(POLICES.map((x) => x.valeur))}.indexOf(p)>=0)h.setAttribute(${JSON.stringify(ATTRIBUTS.police)},p);`,
     "}catch{}",
   ].join("");
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Atkinson_Hyperlegible, Geist, Geist_Mono, Modak } from "next/font/google";
+import localFont from "next/font/local";
 import { AnnonceDeSignalement } from "@/components/signalement/annonce-de-signalement";
 import { BrouilleurReseau } from "@/components/debug/brouilleur-reseau";
 import { PlancheDeStickers } from "@/components/stickers/planche";
@@ -53,6 +54,18 @@ const atkinson = Atkinson_Hyperlegible({
   preload: false,
 });
 
+// Luciole, l'autre police lisible (voir POLICE_LUCIOLE, lib/apparence.ts) :
+// ni chez Google Fonts ni en paquet, ses fichiers sont dans app/fonts/.
+// Licence CC BY 4.0, créditée sur la page Accessibilité.
+const luciole = localFont({
+  src: [
+    { path: "./fonts/Luciole-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Luciole-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-luciole",
+  preload: false,
+});
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await traductions();
   return { title: t.meta.titre, description: t.meta.description };
@@ -65,7 +78,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     // l'animation d'arrivée avant l'hydratation, que le serveur ne connaît pas.
     <html
       lang={langue}
-      className={`dark ${geistSans.variable} ${geistMono.variable} ${modak.variable} ${atkinson.variable} h-full antialiased`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${modak.variable} ${atkinson.variable} ${luciole.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

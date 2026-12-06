@@ -5,7 +5,7 @@ import { getDuelDb } from "@/lib/duel/db";
 import { playerName } from "@/lib/duel/display";
 import { getQuestionsByIds, getQuestionsEnLangues } from "@/lib/duel/question-pool";
 import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
-import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
+import { questionLimitMs, scoreDuel } from "@/lib/duel/scoring";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { reponsesDe } from "@/lib/stats/reponses";
 
@@ -72,7 +72,7 @@ export async function listDuelHistory(username: string): Promise<DuelHistoryRow[
       s.hostUsername,
       s.guestUsername,
       answers.filter((a) => a.duelSessionId === s.id),
-      (qid) => questionTimerSeconds(byId.get(qid) ?? null, s) * 1000,
+      (qid) => questionLimitMs(byId.get(qid) ?? null, s),
     );
     return {
       id: s.id,

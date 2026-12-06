@@ -16,6 +16,7 @@ import {
   feuilleDApparence,
   FONDS,
   POLICE_LISIBLE,
+  POLICE_LUCIOLE,
   scriptDApparence,
   TAILLES_DE_TEXTE,
   finDuChrono,
@@ -217,8 +218,31 @@ describe("la taille du texte et le mouvement réduit", () => {
 
   it("fait suivre l'échelle aux tailles de texte de Tailwind", () => {
     const feuille = feuilleDApparence();
-    for (const [nom, rem] of [["xs", 0.75], ["sm", 0.875], ["base", 1], ["2xl", 1.5], ["6xl", 3.75]] as const) {
+    for (const [nom, rem] of [["xs", 0.75], ["sm", 0.875], ["base", 1], ["2xl", 1.5], ["3xl", 1.875]] as const) {
       assert.ok(feuille.includes(`--text-${nom}:calc(${rem}rem * var(--echelle-texte, 1))`), `--text-${nom}`);
+    }
+  });
+
+  /*
+   * SAUF LES GRANDS TITRES. À 200 %, « Accessibilité » en text-5xl mesurait
+   * 635 px sur un écran de 390, « Entraînement » passait sous la carte de
+   * départ, et chaque page d'un téléphone défilait de côté. Un titre de 36 px
+   * et plus est déjà du grand texte : il garde sa taille.
+   */
+  /*
+   * Un mot plus large que l'écran. À 200 % sur un téléphone, « Multijoueur »
+   * dans le menu Jouer ou un titre du journal élargissaient la page, qui
+   * défilait de côté. Agrandi, le texte peut couper un mot ; à 100 %, rien ne
+   * change.
+   */
+  it("laisse couper un mot trop long, dès que le texte grandit", () => {
+    assert.ok(feuilleDApparence().includes(`html[${ATTRIBUTS.texte}]{overflow-wrap:anywhere;hyphens:auto}`));
+  });
+
+  it("laisse les grands titres à leur taille", () => {
+    const feuille = feuilleDApparence();
+    for (const nom of ["4xl", "5xl", "6xl", "7xl", "8xl", "9xl"]) {
+      assert.doesNotMatch(feuille, new RegExp(`--text-${nom}:`), `--text-${nom} suit l'échelle`);
     }
   });
 
@@ -261,6 +285,7 @@ describe("la taille du texte et le mouvement réduit", () => {
 describe("la police très lisible", () => {
   it("le script d'avant hydratation la pose", () => {
     assert.equal(jouer({ [CLES_D_APPARENCE.police]: "lisible" })[ATTRIBUTS.police], "lisible");
+    assert.equal(jouer({ [CLES_D_APPARENCE.police]: "luciole" })[ATTRIBUTS.police], "luciole");
   });
 
   it("et ignore une valeur qu'aucune règle ne lit", () => {
@@ -272,6 +297,9 @@ describe("la police très lisible", () => {
     assert.ok(
       feuilleDApparence().includes(`html[${ATTRIBUTS.police}="lisible"]{--font-sans:var(${POLICE_LISIBLE.variable}), var(--font-geist-sans)}`),
     );
+    assert.ok(
+      feuilleDApparence().includes(`html[${ATTRIBUTS.police}="luciole"]{--font-sans:var(${POLICE_LUCIOLE.variable}), var(--font-geist-sans)}`),
+    );
   });
 
   it("la mise en page charge la police sous cette variable, sans la précharger", () => {
@@ -280,6 +308,10 @@ describe("la police très lisible", () => {
     assert.match(appel, new RegExp(`variable: "${POLICE_LISIBLE.variable}"`));
     assert.match(appel, /preload: false/, "préchargée, elle partirait avec chaque page");
     assert.match(layout, /\$\{atkinson\.variable\}/, "la variable doit être posée sur <html>");
+    const luciole = layout.match(/localFont\(\{([\s\S]*?)\}\);/)?.[1] ?? "";
+    assert.match(luciole, new RegExp(`variable: "${POLICE_LUCIOLE.variable}"`));
+    assert.match(luciole, /preload: false/, "Luciole non plus ne part pas avec chaque page");
+    assert.match(layout, /\$\{luciole\.variable\}/);
   });
 
   it("ne touche pas aux titres", () => {

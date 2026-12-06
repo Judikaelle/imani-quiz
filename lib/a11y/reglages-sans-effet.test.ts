@@ -23,4 +23,10 @@ describe("les Options ne proposent que des réglages qui agissent", () => {
     assert.doesNotMatch(lire("components/quiz/options/sections.tsx"), /ChoixDuRythme/);
   });
 
+  it("« Énoncé affiché d'un coup » arrête bien la frappe", () => {
+    // Le réglage s'écrit dans les Options ; c'est la machine à écrire qui
+    // doit le lire, sans quoi il ne ferait rien.
+    assert.match(lire("components/quiz/reveal/machine-a-ecrire.tsx"), /readEnonceEntier/);
+  });
+
 });

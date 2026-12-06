@@ -79,6 +79,38 @@ describe("le rythme d'une séance", () => {
     assert.equal(etat.lecture, 1.5);
   });
 
+  it("attend la réponse sans limite : ni fermeture, ni saignée", async () => {
+    const { creerSeance, engagerSolo, lireSeance, repondreSolo } = await import("./queries");
+    const { id } = await creerSeance(JOUEUR, { count: 3, theme: null, timerSeconds: 0 });
+    assert.deepEqual(rythmeRecevable({ tempsDeReponse: 0 }).tempsDeReponse, 0);
+    // Dix minutes après le départ : bien au-delà de tout chrono et de toute grâce.
+    db.update(soloSession).set({ questionStartedAt: new Date(Date.now() - 600_000) }).where(eq(soloSession.id, id)).run();
+    const avant = (await lireSeance(id, JOUEUR))!;
+    assert.equal(avant.timerSeconds, 0);
+    assert.equal(avant.corrige, null, "la question ne se referme pas d'elle-même");
+
+    const seance = (await ligne(id))!;
+    const { getQuestionsByIds } = await import("@/lib/duel/question-pool");
+    const question = (await getQuestionsByIds([seance.questionIds[0]])).get(seance.questionIds[0])!;
+    await repondreSolo(id, JOUEUR, seance.questionIds[0], question.answer);
+    await engagerSolo(id, JOUEUR, seance.questionIds[0], "certain");
+    const apres = (await lireSeance(id, JOUEUR))!;
+    assert.ok(apres.corrige, "la certitude ferme la question");
+    assert.equal(apres.corrige.correct, true);
+    assert.equal(apres.corrige.saignee, 0);
+    assert.ok(apres.points > 0 && Number.isFinite(apres.points), `points : ${apres.points}`);
+  });
+
+  it("ne fait pas saigner une question laissée sans réponse, sans limite", async () => {
+    const { scoreSeance } = await import("./scoring");
+    // Une séance abandonnée : la question sans réponse comptait « la grâce
+    // entière », soit l'infini moins l'infini — une saignée NaN.
+    const bilan = scoreSeance(["a", "b"], [], () => Infinity);
+    assert.equal(bilan.detail.get("a")!.saignee, 0);
+    assert.equal(bilan.detail.get("a")!.retardMs, 0);
+    assert.equal(bilan.points, 0);
+  });
+
   it("garde le rythme d'avant pour les séances qui n'en ont pas choisi", async () => {
     const { creerSeance, lireSeance } = await import("./queries");
     const { id } = await creerSeance(JOUEUR, { count: 3, theme: null });

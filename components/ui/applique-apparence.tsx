@@ -2,12 +2,12 @@
 
 import { useEffect } from "react";
 import { forcerLeMouvementReduit } from "@/lib/a11y/mouvement";
-import { ATTRIBUTS, fondDe, POLICE_LISIBLE } from "@/lib/apparence";
+import { ATTRIBUTS, fondDe } from "@/lib/apparence";
 import {
   readDecor,
   readFond,
   readMouvementReduit,
-  readPoliceLisible,
+  readPolice,
   readTailleDeTexte,
   readTouche,
   sAbonnerAuxReglages,
@@ -38,8 +38,9 @@ export function AppliqueApparence() {
       const taille = readTailleDeTexte();
       if (taille === 100) h.removeAttribute(ATTRIBUTS.texte);
       else h.setAttribute(ATTRIBUTS.texte, String(taille));
-      if (readPoliceLisible()) h.setAttribute(ATTRIBUTS.police, POLICE_LISIBLE.valeur);
-      else h.removeAttribute(ATTRIBUTS.police);
+      const police = readPolice();
+      if (police === "origine") h.removeAttribute(ATTRIBUTS.police);
+      else h.setAttribute(ATTRIBUTS.police, police);
       const reduit = readMouvementReduit();
       if (reduit) h.setAttribute(ATTRIBUTS.mouvement, "reduit");
       else h.removeAttribute(ATTRIBUTS.mouvement);
