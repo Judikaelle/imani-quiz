@@ -154,8 +154,10 @@ test("les réglages d'appareil ne cassent pas l'hydratation", async ({ page }) =
   await page.getByRole("button", { name: "Affichage" }).click();
   await expect(page.getByRole("button", { name: /Masquer le code du salon/ })).toHaveAttribute("aria-pressed", "true", { timeout: 20_000 });
   // La police très lisible : posée sur <html> par le script d'avant
-  // hydratation, que le serveur ne connaît pas.
-  await expect(page.getByRole("button", { name: /Police très lisible/ })).toHaveAttribute("aria-pressed", "true");
+  // hydratation, que le serveur ne connaît pas. Son choix vit dans la
+  // rubrique Accessibilité depuis la 0.95.0.
+  await page.getByRole("button", { name: "Accessibilité" }).click();
+  await expect(page.getByRole("button", { name: /Atkinson Hyperlegible/ })).toHaveAttribute("aria-pressed", "true", { timeout: 20_000 });
   await expect(page.locator("html")).toHaveAttribute("data-police", "lisible");
 
   await page.waitForTimeout(1_000);
