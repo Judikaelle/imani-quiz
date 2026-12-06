@@ -120,6 +120,7 @@ export const fr = {
       options: "Options",
       nouveautes: "Nouveautés",
       aPropos: "À propos",
+      accessibilite: "Accessibilité",
       debug: "Debug",
       connexion: "Connexion",
       salonMatchMulti: "Salon des Playoffs à plusieurs",
@@ -269,16 +270,19 @@ export const fr = {
       titre: "Entraînement",
       accroche: "En solo, à ton rythme, avec la correction après chaque question.",
       commencer: "Commencer une séance",
+      // Zéro seconde, c'est « sans limite » (lib/duel/chrono.ts).
       note: (secondes: number) =>
-        `Chaque question te laisse ${secondes} secondes, une fois l’énoncé lu. La pause arrête le chrono.`,
+        secondes === 0
+          ? "Aucun chrono : chaque question attend ta réponse, aussi longtemps qu’il le faut."
+          : `Chaque question te laisse ${secondes} secondes, une fois l’énoncé lu. La pause arrête le chrono.`,
       resume: (n: number, secondes: number, lecture: string, matieres: string) =>
-        `${pluriel("fr", n, { one: "# question", other: "# questions" })} · ${secondes} s · lecture ${lecture} · ${matieres}`,
+        `${pluriel("fr", n, { one: "# question", other: "# questions" })} · ${secondes === 0 ? "sans limite" : `${secondes} s`} · lecture ${lecture} · ${matieres}`,
       ajuster: "Ajuster la séance",
       questions: "Questions",
       dansLaSeance: "dans la séance",
       tempsDeReponse: "Temps de réponse",
       parQuestion: "par question, après la lecture",
-      secondes: (s: number) => `${s} s`,
+      secondes: (s: number) => (s === 0 ? "Sans limite" : `${s} s`),
       lecture: "Lecture",
       vitesse: "la vitesse à laquelle l’énoncé s’écrit",
       lectures: { 100: "Normale", 150: "Posée", 200: "Lente" },
@@ -325,6 +329,7 @@ export const fr = {
       question: (numero: number, total: number) => `Question ${numero}/${total}`,
       justes: (n: number) => pluriel("fr", n, { one: "juste", other: "justes" }),
       tempsPasse: "Le temps imparti est passé.",
+      sansLimite: "Sans limite de temps : la question attend ta réponse.",
       changerDAvis: "Tu peux encore changer d'avis.",
       confiance:
         "Quelle confiance donnes-tu à ta réponse ? C’est ce choix qui la valide — et qui déclenche la correction.",

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { avanceeDeFrappe } from "@/lib/duel/lecture";
 import { useMouvementReduit } from "@/lib/a11y/mouvement";
+import { readEnonceEntier } from "@/lib/settings";
+import { useReglage } from "@/lib/use-reglage";
 
 /**
  * L'énoncé qui s'écrit, avec sa tête de lecture.
@@ -52,9 +54,12 @@ export function MachineAEcrire({
   // L'ancre : la dernière valeur reçue, et l'instant local où elle est
   // arrivée. La boucle d'images extrapole à partir de là.
   const ancre = useRef({ valeur: depuisMs, a: 0 });
-  // Sous mouvement réduit — du système ou des Options —, l'énoncé paraît
-  // entier : la frappe est un effet, et sa lecture garde sa durée.
-  const calme = useMouvementReduit();
+  // Sous mouvement réduit — du système ou des Options — ou quand on l'a
+  // demandé (Options › Accessibilité), l'énoncé paraît entier : la frappe est
+  // un effet, et sa lecture garde sa durée.
+  const mouvementReduit = useMouvementReduit();
+  const enonceEntier = useReglage(readEnonceEntier, false);
+  const calme = mouvementReduit || enonceEntier;
   const [local, setLocal] = useState(depuisMs);
 
   /*

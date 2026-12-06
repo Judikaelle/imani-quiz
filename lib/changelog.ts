@@ -144,6 +144,43 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.95.0",
+    date: "2026-12-06",
+    heure: "12:12",
+    pousseur: "Pierre",
+    title: "Un menu Accessibilité",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Options › Accessibilité**&nbsp;: un menu qui rassemble la taille du texte, la police, le mouvement réduit et l’énoncé affiché d’un coup — les trois premiers quittent Affichage et Animations. Une page «&nbsp;Accessibilité&nbsp;», ouverte depuis ce menu, dit ce que le jeu fait pour être jouable par le plus grand nombre, et où le régler.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’Entraînement peut se jouer sans limite de temps**&nbsp;: un quatrième temps de réponse, «&nbsp;Sans limite&nbsp;», après 15, 30 et 60 secondes. La question attend la réponse, sans barre de temps ni points qui fondent.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le texte grandit jusqu’à 200&nbsp;%**, en six crans au lieu de quatre. Les grands titres gardent leur taille, et un mot trop long pour l’écran se coupe plutôt que d’élargir la page&nbsp;: à 200&nbsp;% sur un téléphone, les menus, les Options et l’Entraînement ne défilent plus de côté.",
+      },
+      {
+        kind: "ajout",
+        text: "**Luciole, une seconde police pensée pour la basse vision**, à côté d’Atkinson Hyperlegible&nbsp;: dessinée en France pour les personnes malvoyantes, accents compris. Chaque police se montre dans sa propre écriture au moment de la choisir. Police Luciole © Laurent Bourcellier & Jonathan Perez, sous licence CC BY 4.0.",
+      },
+      {
+        kind: "ajout",
+        text: "**L’énoncé peut paraître d’un coup**&nbsp;: un réglage l’affiche entier au lieu de l’écrire lettre à lettre. Le temps laissé pour le lire ne change pas.",
+      },
+      {
+        kind: "correctif",
+        text: "**À 200&nbsp;%, plus rien ne dépasse**&nbsp;: la version sortait du bouton Nouveautés, la colonne des Options coupait «&nbsp;Accessibilité&nbsp;», le champ du code de table élargissait l’écran Jouer, et le score de l’Entraînement passait hors de l’écran d’un téléphone. Les niveaux de confiance et le choix de la police s’étalent sur moins de colonnes quand le texte grandit.",
+      },
+      {
+        kind: "correctif",
+        text: "**Outillage — un rythme jamais réglé n’est pas «&nbsp;Sans limite&nbsp;»**&nbsp;: le rythme de l’Entraînement jamais réglé sur un appareil se lisait comme un zéro, et serait devenu «&nbsp;Sans limite&nbsp;» par défaut. Un test le tient.",
+      },
+    ],
+  },
+  {
     version: "0.94.1",
     date: "2026-12-05",
     heure: "18:48",

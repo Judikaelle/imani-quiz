@@ -12,7 +12,8 @@ import { MEDIA_MOUVEMENT_REDUIT } from "@/lib/a11y/mouvement";
 import { useReglage } from "@/lib/use-reglage";
 
 /**
- * La rubrique Animations : le mouvement réduit, et l'habit de la saignée.
+ * La rubrique Animations : l'habit de la saignée. Le mouvement réduit est
+ * passé dans Accessibilité, avec la taille du texte et la police.
  *
  * Une animation se choisit en la regardant, pas en lisant son nom : chaque
  * choix a son aperçu. La saignée coule en boucle, trois fois plus vite qu'en
@@ -25,7 +26,6 @@ export function SectionAnimations() {
   return (
     <section className="candy-card flex flex-col gap-6 p-6">
       <h2 className="text-lg font-black">{t.titre}</h2>
-      <ReduireLesAnimations />
       <ChoixDeLaSaignee />
     </section>
   );
@@ -168,7 +168,7 @@ function ApercuDeSaignee({
  * 20 novembre 2026). Il fait valoir les règles que le jeu applique déjà sous
  * `prefers-reduced-motion`, voir lib/a11y/mouvement.ts.
  */
-function ReduireLesAnimations() {
+export function ReduireLesAnimations() {
   const t = useT().options.animations;
   const reduit = useReglage(readMouvementReduit, false);
   const [systeme] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.(MEDIA_MOUVEMENT_REDUIT).matches);

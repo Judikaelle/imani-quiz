@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { SectionApparence } from "@/components/quiz/options/apparence";
 import { SectionAnimations } from "@/components/quiz/options/animations";
+import { SectionAccessibilite } from "@/components/quiz/options/accessibilite";
 import {
   SectionAffichage,
   SectionAudio,
@@ -43,7 +44,7 @@ export function OptionsPanel({ profil }: { profil?: { playerName: string; isDemo
   const rubrique = rubriques.find((r) => r.id === ouverte) ?? rubriques[0];
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
+    <div className="grid gap-8 lg:grid-cols-[minmax(12rem,max-content)_minmax(0,1fr)]">
       <div
         role="group"
         aria-label={t.groupeDesRubriques}
@@ -81,6 +82,7 @@ export function OptionsPanel({ profil }: { profil?: { playerName: string; isDemo
           en-tête ferait une carte dans une carte. */}
       <div role="region" aria-label={t.rubriques[rubrique.id].label} className="flex flex-col gap-6">
         {ouverte === "audio" && <SectionAudio />}
+        {ouverte === "accessibilite" && <SectionAccessibilite lienVersLaPage={!!profil} />}
         {ouverte === "apparence" && <SectionApparence />}
         {ouverte === "animations" && <SectionAnimations />}
         {ouverte === "affichage" && <SectionAffichage />}

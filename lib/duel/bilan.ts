@@ -2,7 +2,7 @@ import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
 import { duelAnswer, duelSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
-import { questionTimerSeconds, scoreDuel } from "@/lib/duel/scoring";
+import { questionLimitMs, scoreDuel } from "@/lib/duel/scoring";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { slugsDeMatieres } from "@/lib/quiz/matieres";
 import { lirePartiesJouees } from "@/lib/stats/parties-jouees";
@@ -141,7 +141,7 @@ export async function getDuelBilan(username: string): Promise<Bilan> {
         s.hostUsername,
         s.guestUsername,
         answers.filter((a) => a.duelSessionId === s.id),
-        (qid) => questionTimerSeconds(byId.get(qid) ?? null, s) * 1000,
+        (qid) => questionLimitMs(byId.get(qid) ?? null, s),
       );
       return {
         quand: s.createdAt,

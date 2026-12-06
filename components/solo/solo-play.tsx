@@ -25,7 +25,7 @@ import { ignorerLaRepetition, useFocusDEntree } from "@/components/quiz/use-focu
 import { useDansLaVue } from "@/components/quiz/use-dans-la-vue";
 import { useHorlogePartagee } from "@/components/quiz/use-horloge-partagee";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
-import { propositionRecevable } from "@/lib/duel/chrono";
+import { limiteEnMs, propositionRecevable } from "@/lib/duel/chrono";
 import { chiffreDuDecompte, depuisDebutDeLecture, frappeDe, lectureDe, phaseDeQuestion } from "@/lib/duel/lecture";
 import { etatDeSaignee, perteSurLeScore, saigneeVue } from "@/lib/duel/saignee-ecran";
 import { couchesDeSaignee, SAIGNEE_PAR_DEFAUT } from "@/lib/animations";
@@ -142,7 +142,9 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   const lectureMs = lectureDe(etat.question?.question ?? "", etat.lecture);
   const phase = phaseDeQuestion(ecoule, etat.currentIndex === 0, lectureMs);
   const decompte = chiffreDuDecompte(ecoule, etat.currentIndex === 0, lectureMs);
-  const limitMs = etat.timerSeconds * 1000;
+  const limitMs = limiteEnMs(etat.timerSeconds);
+  // Une séance sans limite n'a ni barre, ni décompte, ni saignée : la question attend.
+  const sansLimite = !Number.isFinite(limitMs);
   const tempsEcoule = ecoule >= limitMs;
   const restant = Math.max(0, Math.ceil((limitMs - Math.max(0, ecoule)) / 1000));
   const part = Math.min(1, Math.max(0, 1 - ecoule / limitMs));
@@ -246,7 +248,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
           </span>
         </div>
       )}
-      <TimeAnnouncer actif={!corrige && phase === "reponse"} secondsLeft={restant} saignee />
+      <TimeAnnouncer actif={!sansLimite && !corrige && phase === "reponse"} secondsLeft={restant} saignee />
       {/*
        * Une seule région pour la question et son verdict : ils se succèdent,
        * et deux régions polies parleraient l'une sur l'autre. Le verdict
@@ -280,7 +282,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
         }
       />
 
-      <div className="mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground">
         <span className="flex items-center gap-2.5">
           <span>{t.solo.jeu.question(etat.currentIndex + 1, etat.total)}</span>
           {etat.question && phase !== "decompte" && (
@@ -307,6 +309,9 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
 
       {saigneeVisible && couches.vignette && <VignetteDeSaignee etat={saigneeVisible} />}
       {/* La barre s'arrête à la correction : le temps ne décide plus de rien. */}
+      {sansLimite ? (
+        <p className="mb-4 text-center text-sm font-bold text-muted-foreground">{t.solo.jeu.sansLimite}</p>
+      ) : (
       <div className="relative mb-4">
         <div
           role="progressbar"
@@ -332,6 +337,7 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
         </div>
         {saigneeVisible && couches.barre && <SangDeLaBarre etat={saigneeVisible} />}
       </div>
+      )}
 
       {etat.question && phase !== "decompte" && (
         <div key={etat.question.id} className="duel-rise">
@@ -430,7 +436,8 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
               >
                 {tempsEcoule ? t.quiz.chaqueSecondeCoute(saignee) : t.solo.jeu.confiance}
               </p>
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+              {/* Texte agrandi : les colonnes s'élargissent avec lui — à 200 %, « Moyen » se coupait en deux sur trois colonnes. */}
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 [html[data-taille-texte]_&]:grid-cols-[repeat(auto-fit,minmax(calc(4rem*var(--echelle-texte)),1fr))]">
                 {CONFIDENCE_OPTIONS.map((opt, i) => (
                   <button
                     key={opt.value}

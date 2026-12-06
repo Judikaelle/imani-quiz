@@ -132,6 +132,7 @@ export const en: Traduction = {
       solo: "Practice",
       nouveautes: "What's new",
       aPropos: "About",
+      accessibilite: "Accessibility",
       connexion: "Log in",
       salonMatchMulti: "Multiplayer Playoffs lobby",
       salleMulti: "Multiplayer game",
@@ -272,14 +273,16 @@ export const en: Traduction = {
       aReprendre: "to resume",
     },
     creer: {
-      secondes: (s: number) => `${s} s`,
+      secondes: (s: number) => (s === 0 ? "No limit" : `${s} s`),
       titre: "Practice",
       accroche: "Solo, at your own pace, with the correction after every question.",
       commencer: "Start a session",
       note: (secondes: number) =>
-        `Every question gives you ${secondes} seconds, once the statement is read. Pausing stops the timer.`,
+        secondes === 0
+          ? "No timer: every question waits for your answer, as long as it takes."
+          : `Every question gives you ${secondes} seconds, once the statement is read. Pausing stops the timer.`,
       resume: (n: number, secondes: number, lecture: string, matieres: string) =>
-        `${pluriel("en", n, { one: "# question", other: "# questions" })} · ${secondes} s · ${lecture} reading · ${matieres}`,
+        `${pluriel("en", n, { one: "# question", other: "# questions" })} · ${secondes === 0 ? "no limit" : `${secondes} s`} · ${lecture} reading · ${matieres}`,
       ajuster: "Adjust the session",
       questions: "Questions",
       dansLaSeance: "in the session",
@@ -330,6 +333,7 @@ export const en: Traduction = {
       question: (numero: number, total: number) => `Question ${numero}/${total}`,
       justes: () => "right",
       tempsPasse: "The allotted time is up.",
+      sansLimite: "No time limit: the question waits for your answer.",
       changerDAvis: "You can still change your mind.",
       confiance:
         "How confident are you in your answer? This choice is what confirms it — and triggers the correction.",

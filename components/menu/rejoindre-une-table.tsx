@@ -58,13 +58,16 @@ export function RejoindreUneTable() {
         <label htmlFor="code-de-la-table" className="text-sm font-black">
           {t.menu.rejoindre.code}
         </label>
-        <div className="flex gap-3">
+        {/* `size` : sans lui, le champ réclame vingt caractères de large, et à
+            200 % il élargissait l'écran Jouer d'un téléphone. */}
+        <div className="flex flex-wrap gap-3">
           <input
             id="code-de-la-table"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder={t.menu.rejoindre.modeleDeCode}
             maxLength={5}
+            size={5}
             autoComplete="off"
             className="min-w-0 flex-1 rounded-2xl border-[3px] border-foreground/15 bg-card px-3 py-3 text-center font-mono text-2xl font-black tracking-[0.3em] outline-none transition placeholder:text-border focus:border-foreground/35"
           />

@@ -8,9 +8,10 @@ export const options = {
   /** Le nom de chaque rubrique, et ce qu'elle contient (lib/options/rubriques.ts). */
   rubriques: {
     audio: { label: "Audio", quoi: "musique · bruitages" },
+    accessibilite: { label: "Accessibilité", quoi: "texte · police · mouvement · lecture" },
     apparence: { label: "Apparence", quoi: "fond · couleurs · décor" },
-    animations: { label: "Animations", quoi: "mouvement · saignée" },
-    affichage: { label: "Affichage", quoi: "plein écran · taille du texte · langue" },
+    animations: { label: "Animations", quoi: "saignée" },
+    affichage: { label: "Affichage", quoi: "plein écran · langue · arrivée" },
     manette: { label: "Manette", quoi: "boutons · diagnostic" },
     clavier: { label: "Clavier", quoi: "raccourcis" },
     profil: { label: "Profil", quoi: "figure · compte" },
@@ -29,8 +30,21 @@ export const options = {
     masquerCodeAide: "Pour diffuser sa partie : le code reste copiable, mais n'est plus lisible à l'écran.",
     masquerEmotes: "Masquer les emotes des autres",
     masquerEmotesAide: "Les réactions des autres ne s'affichent plus, ni ne sonnent. Les tiennes, si.",
-    policeLisible: "Police très lisible",
-    policeLisibleAide: "Atkinson Hyperlegible, dessinée pour la basse vision : des lettres qu'on ne confond pas.",
+  },
+  accessibilite: {
+    titre: "Accessibilité",
+    police: "Police du texte",
+    policeAide: "Les titres gardent la leur ; tout le reste change à l'instant.",
+    /** Chaque police, montrée dans ses propres lettres (lib/apparence.ts, POLICES). */
+    polices: {
+      origine: { nom: "D'origine", quoi: "Geist, la police du jeu." },
+      lisible: { nom: "Atkinson Hyperlegible", quoi: "Dessinée pour la basse vision : I, l et 1 ne se confondent plus." },
+      luciole: { nom: "Luciole", quoi: "Dessinée en France pour les personnes malvoyantes, accents compris." },
+    },
+    enonceEntier: "Énoncé affiché d'un coup",
+    enonceEntierAide: "La question paraît entière au lieu de s'écrire lettre à lettre. Le temps laissé pour la lire ne change pas.",
+    sansLimite: "Besoin de plus de temps ? À l'Entraînement, le temps de réponse peut être « Sans limite » : la question attend ta réponse.",
+    page: "Tout ce que le jeu fait pour l'accessibilité",
   },
   tailleDuTexte: {
     titre: "Taille du texte",

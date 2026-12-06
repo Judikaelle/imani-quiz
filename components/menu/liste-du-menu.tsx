@@ -50,7 +50,7 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
           href={entree.href}
           data-gamepad-default={i === 0 ? "" : undefined}
           transitionTypes={[NAV_FORWARD]}
-          className="ui-arrivee candy-btn flex items-center gap-4 px-7 py-5 text-xl"
+          className="ui-arrivee candy-btn flex flex-wrap items-center gap-x-4 gap-y-1 px-7 py-5 text-xl"
           style={{
             background: entree.background,
             borderColor: entree.border,

@@ -21,7 +21,8 @@ import {
   estTouche,
   FOND_PAR_DEFAUT,
   type FondId,
-  POLICE_LISIBLE,
+  estPolice,
+  type PoliceId,
   type TailleDeTexte,
   TOUCHE_PAR_DEFAUT,
   type ToucheId,
@@ -53,6 +54,8 @@ export const SETTINGS_KEYS = {
   /** Le temps de réponse et la lecture des séances d'entraînement — voir lib/solo/rythme.ts. */
   soloTemps: "duel-solo-temps",
   soloLecture: "duel-solo-lecture",
+  /** L'énoncé paraît entier au lieu de s'écrire — voir readEnonceEntier. */
+  enonceEntier: "duel-enonce-entier",
   /** Le fond, la touche de couleur et le décor — voir lib/apparence.ts, d'où viennent les clés. */
   ...CLES_D_APPARENCE,
 } as const;
@@ -279,7 +282,12 @@ export const writeSaignee = (id: SaigneeId) => write(SETTINGS_KEYS.saignee, id);
  * l'Historique. Une valeur inconnue rend le rythme d'avant.
  */
 export const readRythmeSolo = (): Rythme => {
-  const lu = rythmeRecevable({ tempsDeReponse: Number(stored(SETTINGS_KEYS.soloTemps)), lecture: Number(stored(SETTINGS_KEYS.soloLecture)) });
+  // Rien de stocké reste rien : Number(null) vaudrait zéro, qui veut dire « sans limite ».
+  const nombre = (cle: string) => {
+    const v = stored(cle);
+    return v === null || v === "" ? undefined : Number(v);
+  };
+  const lu = rythmeRecevable({ tempsDeReponse: nombre(SETTINGS_KEYS.soloTemps), lecture: nombre(SETTINGS_KEYS.soloLecture) });
   // Le même objet tant que rien ne change : `useReglage` compare les lectures
   // par identité, et un objet neuf à chaque lecture le ferait boucler.
   if (dernierRythme.tempsDeReponse !== lu.tempsDeReponse || dernierRythme.lecture !== lu.lecture) dernierRythme = lu;
@@ -306,9 +314,22 @@ export const readMouvementReduit = () => stored(SETTINGS_KEYS.mouvement) === "re
 export const writeMouvementReduit = (reduit: boolean) => write(SETTINGS_KEYS.mouvement, reduit ? "reduit" : "normal");
 
 /**
- * « Police très lisible », dans les Options — voir POLICE_LISIBLE dans
- * lib/apparence.ts. Seul « lisible » l'allume : une clé absente ou inconnue
- * garde la police d'origine.
+ * La police du texte, dans les Options › Accessibilité — voir POLICES dans
+ * lib/apparence.ts. Une clé absente ou inconnue garde celle d'origine ;
+ * « lisible », la valeur d'avant Luciole, reste Atkinson.
  */
-export const readPoliceLisible = () => stored(SETTINGS_KEYS.police) === POLICE_LISIBLE.valeur;
-export const writePoliceLisible = (lisible: boolean) => write(SETTINGS_KEYS.police, lisible ? POLICE_LISIBLE.valeur : "origine");
+export const readPolice = (): PoliceId => {
+  const v = stored(SETTINGS_KEYS.police);
+  return estPolice(v) ? v : "origine";
+};
+export const writePolice = (id: PoliceId) => write(SETTINGS_KEYS.police, id);
+
+/**
+ * « Énoncé affiché d'un coup », dans les Options › Accessibilité : la
+ * question paraît entière au lieu de s'écrire lettre à lettre
+ * (components/quiz/reveal/machine-a-ecrire.tsx). Seul l'affichage change —
+ * le temps de lecture et le départ du chrono restent ceux de la partie, les
+ * mêmes pour toute la table.
+ */
+export const readEnonceEntier = () => stored(SETTINGS_KEYS.enonceEntier) === "1";
+export const writeEnonceEntier = (entier: boolean) => write(SETTINGS_KEYS.enonceEntier, entier ? "1" : "0");

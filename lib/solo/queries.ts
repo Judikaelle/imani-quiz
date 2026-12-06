@@ -9,7 +9,7 @@ import { isDemoUsername } from "@/lib/auth/demo";
 import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
 import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
-import { questionTimerSeconds } from "@/lib/duel/scoring";
+import { questionLimitMs, questionTimerSeconds } from "@/lib/duel/scoring";
 import { type BilanSeance, scoreSeance } from "@/lib/solo/scoring";
 import { SeanceVide } from "@/lib/solo/echec-de-creation";
 import { facteurDeLecture } from "@/lib/solo/rythme";
@@ -214,7 +214,7 @@ export async function pauseSolo(id: string, username: string): Promise<void> {
   if (ecoule === null) return;
   const questionId = seance.questionIds[seance.currentIndex];
   const question = (await getQuestionsByIds([questionId], langueDeLaPartie(seance))).get(questionId) ?? null;
-  if (!propositionRecevable(ecoule, questionTimerSeconds(question, seance) * 1000)) return;
+  if (!propositionRecevable(ecoule, questionLimitMs(question, seance))) return;
   const db = getDuelDb();
   const engagee = await db
     .select({ confidence: soloAnswer.confidence })
@@ -272,7 +272,7 @@ export async function repondreSolo(
   // Personne en face ici, mais la ligne part en base et dans chaque
   // sauvegarde : voir choixRecevable.
   if (!choixRecevable(question, choice)) return;
-  const limitMs = questionTimerSeconds(question, seance) * 1000;
+  const limitMs = questionLimitMs(question, seance);
   const serveurMs = ecouleDe(seance)!;
   // Passé le chrono, la saignée court et la question reste jouable, comme en
   // duel : la refuser ici figeait l'écran de qui n'avait rien choisi à temps.
@@ -333,7 +333,7 @@ export async function engagerSolo(
   // verdict.
   if (serveurMs !== null) {
     const question = (await getQuestionsByIds([questionId], langueDeLaPartie(seance))).get(questionId) ?? null;
-    if (!propositionRecevable(serveurMs, questionTimerSeconds(question, seance) * 1000)) return;
+    if (!propositionRecevable(serveurMs, questionLimitMs(question, seance))) return;
   }
   const stakedAtMs = serveurMs !== null ? borne(annonceMs, serveurMs) : null;
 
@@ -421,7 +421,7 @@ export async function lireSeance(id: string, username: string): Promise<EtatSolo
 
   const reponses = await getDuelDb().select().from(soloAnswer).where(eq(soloAnswer.soloSessionId, id)).all();
   const questions = await getQuestionsByIds(seance.questionIds, langueDeLaPartie(seance));
-  const limitMsDe = (qid: string) => questionTimerSeconds(questions.get(qid) ?? null, seance) * 1000;
+  const limitMsDe = (qid: string) => questionLimitMs(questions.get(qid) ?? null, seance);
 
   const questionId = seance.questionIds[seance.currentIndex];
   const question = questions.get(questionId) ?? null;
@@ -483,7 +483,7 @@ export async function recapSeance(id: string, username: string): Promise<RecapSo
   const bilan = scoreSeance(
     seance.questionIds,
     reponses.filter((r) => r.confidence !== null),
-    (qid) => questionTimerSeconds(questions.get(qid) ?? null, seance) * 1000,
+    (qid) => questionLimitMs(questions.get(qid) ?? null, seance),
   );
 
   // En pleine séance, le récap ne corrige que ce qui est réglé : les questions

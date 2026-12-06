@@ -44,6 +44,62 @@ export const pages: NonNullable<Traduction["pages"]> = {
       lienDeLicence: "https://creativecommons.org/licenses/by/4.0/deed.en",
     },
   },
+  accessibilite: {
+    titre: "Accessibility",
+    accroche: "What the game does to be playable by as many people as possible — and where to set it.",
+    sections: {
+      lire: {
+        titre: "Reading",
+        points: [
+          "Text grows up to 200%, in six steps, without touching the browser zoom.",
+          "Two fonts designed for low vision: Atkinson Hyperlegible and Luciole.",
+          "Light and dark backgrounds, and a verdict that is never told by color alone.",
+        ],
+      },
+      rythme: {
+        titre: "Playing at your own pace",
+        points: [
+          "In Practice, the answer time can be set: 15, 30 or 60 seconds, or no limit.",
+          "The question types out at the chosen speed, or appears all at once.",
+          "Pausing stops the Practice timer. With others, the table picks its time, from 10 to 30 seconds.",
+        ],
+      },
+      mouvement: {
+        titre: "Less motion",
+        points: [
+          "Animations can be reduced in the game, and follow the system setting automatically.",
+          "Light effects have been reworked so they never flash in bursts.",
+        ],
+      },
+      commandes: {
+        titre: "Controls",
+        points: [
+          "Mouse, keyboard, touchscreen or gamepad, even several at once.",
+          "The whole game plays with the keyboard; shortcuts are listed in the Options.",
+        ],
+      },
+      ecoute: {
+        titre: "Listening",
+        points: [
+          "Questions, time left and the verdict are announced to screen readers.",
+          "Music and sound effects can each be adjusted, or turned off.",
+        ],
+      },
+      tous: {
+        titre: "For everyone",
+        points: [
+          "The game only asks for a nickname, and names players instead of using pronouns.",
+          "A hurtful or wrong question can be reported from within the game.",
+        ],
+      },
+    },
+    options: "Set all this in the Options",
+    luciole: {
+      intro: "Luciole font © Laurent Bourcellier & Jonathan Perez,",
+      licence: "CC BY 4.0",
+      lienDeLicence: "https://creativecommons.org/licenses/by/4.0/deed.en",
+    },
+  },
   nouveautes: {
     titre: "What's new",
     version: (v: string) => `Version ${v} — v1 will be here once every game mode is.`,

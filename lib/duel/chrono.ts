@@ -10,6 +10,19 @@
 export const DUEL_TIMER_SECONDS = 15;
 
 /**
+ * Un chrono réglé à zéro n'en est pas un : la question attend sa réponse.
+ *
+ * C'est l'Entraînement « sans limite » (lib/solo/rythme.ts) — tout le reste
+ * du jeu est minuté, et une personne qui lit ou vise lentement n'avait aucun
+ * moyen de jouer sans courir. Pas de saignée, pas de grâce qui referme la
+ * question : seule la certitude la ferme.
+ */
+export const SANS_LIMITE = 0;
+
+/** La limite d'une question en millisecondes — l'infini pour un chrono sans limite. */
+export const limiteEnMs = (timerSeconds: number): number => (timerSeconds === SANS_LIMITE ? Infinity : timerSeconds * 1000);
+
+/**
  * La version du chrono des parties créées aujourd'hui — voir
  * `questionTimerSeconds` (lib/duel/scoring.ts).
  *
