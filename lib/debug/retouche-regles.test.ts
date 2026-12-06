@@ -170,6 +170,13 @@ describe("l'historique d'une fiche", () => {
     );
   });
 
+  it("dit la traduction anglaise retouchée avec le français, et non « mnemonicEn »", () => {
+    assert.deepEqual(
+      resumerRetouche({ mnemonic: { avant: null, apres: "Un crochet." }, mnemonicEn: { avant: null, apres: "A hook." }, lotDAstuces: { avant: null, apres: 2 } }),
+      ["astuce", "astuce (anglais)", "lot d'astuces 2"],
+    );
+  });
+
   it("dit la levée d'un signalement d'un mot, et non par les colonnes qu'elle écrit", () => {
     // C'est ce que leverSignalement consigne : deux colonnes hors du
     // formulaire, qui s'affichaient « factCheck, factCheckNote ».

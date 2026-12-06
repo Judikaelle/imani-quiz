@@ -20,7 +20,10 @@
     "https://en.wikipedia.org/wiki/Macondo"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "The 2010 oil spill gushed from the Macondo well, named after the novel's village."
+   }
   }
  },
  {
@@ -52,7 +55,10 @@
     "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "The three women winners, in order: Bigelow, Zhao, Campion. Gerwig, nominated, is still waiting."
+   }
   }
  },
  {
@@ -148,7 +154,10 @@
     "https://fr.wikipedia.org/wiki/Effet_Venturi"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Venturi effect: where the pipe narrows, the water flows faster and its pressure drops."
+   }
   }
  },
  {
@@ -167,7 +176,10 @@
    ],
    "information": "Romancier égyptien, Naguib Mahfouz est notamment connu pour sa « Trilogie du Caire », vaste fresque de la société égyptienne du XXe siècle. Mahfouz reste, en 2026, le seul auteur de langue arabe lauréat du prix. Source : https://fr.wikipedia.org/wiki/Naguib_Mahfouz",
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "information": "An Egyptian novelist, Naguib Mahfouz is best known for his Cairo Trilogy, a vast portrait of 20th-century Egyptian society. As of 2026, Mahfouz remains the only Arabic-language author to have won the prize."
+   }
   }
  },
  {
@@ -209,7 +221,10 @@
     "https://www.boxofficemojo.com/title/tt34956443/"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Two billion earned almost entirely in one country: China, and its child god Ne Zha."
+   }
   }
  },
  {
@@ -229,7 +244,11 @@
    ],
    "information": "Au Fayoum, les pèlerins nourrissaient un crocodile sacré que Strabon appelle Souchos : on lui apportait galettes, viande et vin miellé. Des milliers de crocodiles momifiés ont été retrouvés dans la région, et le temple de Kôm Ombo, plus au sud, lui reste dédié avec Haroëris. Sobek fut aussi fondu avec le soleil sous le nom de Sobek-Rê, le crocodile devenant une forme de Rê. Source : https://fr.wikipedia.org/wiki/Sobek",
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Sarcosuchus, the “flesh crocodile”: -suchus comes from Souchos, the Greek name for Sobek.",
+    "information": "In the Faiyum, pilgrims fed a sacred crocodile that Strabo calls Souchos, bringing it cakes, meat and honeyed wine. Thousands of mummified crocodiles have been found in the region, and the temple of Kom Ombo, farther south, is still dedicated to him together with Haroeris. Sobek was also merged with the sun under the name Sobek-Ra, the crocodile becoming a form of Ra."
+   }
   }
  },
  {
@@ -251,7 +270,10 @@
     "https://fr.wikipedia.org/wiki/%C3%89criture_cun%C3%A9iforme"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Go back one carbon-14 half-life, 5,730 years, and you reach the invention of writing."
+   }
   }
  },
  {
@@ -267,7 +289,10 @@
     "https://en.wikipedia.org/wiki/Samuel_Beckett"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "A French Resistance member awarded the Croix de Guerre: Beckett wrote Godot in French."
+   }
   }
  },
  {
@@ -294,7 +319,10 @@
     "https://fr.wikipedia.org/wiki/Les_Thesmophories"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "In Aristophanes, Athenian women plot against Euripides, who portrays them as murderers."
+   }
   }
  },
  {
@@ -347,7 +375,10 @@
     "https://fr.wikipedia.org/wiki/Alexander_Calder"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Three generations of sculptors named Alexander Calder: the third lifted sculpture off the floor."
+   }
   }
  },
  {
@@ -379,7 +410,10 @@
     "https://fr.wikipedia.org/wiki/Krzysztof_Kie%C5%9Blowski"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Before Three Colors, ten films for ten commandments: Kieślowski's Dekalog."
+   }
   }
  },
  {
@@ -401,7 +435,10 @@
     "https://en.wikipedia.org/wiki/Iguazu_Falls"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Iguazu is wider, but split into 275 falls; Victoria drops in a single sheet."
+   }
   }
  },
  {
@@ -418,7 +455,10 @@
     "https://en.wikipedia.org/wiki/El_Greco"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Born in Crete, an icon painter, Theotokópoulos stayed “the Greek” to Toledo: El Greco."
+   }
   }
  },
  {
@@ -452,7 +492,10 @@
     "https://fr.wikipedia.org/wiki/Civilization_(jeu_vid%C3%A9o)"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "In the first Civilization, you won by reaching Alpha Centauri."
+   }
   }
  },
  {
@@ -468,7 +511,10 @@
     "https://www.tcm.com/articles/286320/the-big-idea-gigi"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "The role that made Audrey Hepburn: Colette wanted her for Gigi on Broadway in 1951."
+   }
   }
  },
  {
@@ -501,7 +547,10 @@
     "https://en.wikipedia.org/wiki/J._M._G._Le_Cl%C3%A9zio"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "“Ecstasy,” as in “L'Extase matérielle” (material ecstasy), his 1967 essay: that's Le Clézio."
+   }
   }
  },
  {
@@ -518,7 +567,10 @@
     "https://quotewise.io/q/me2ete/"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Braque compared his partnership with Picasso to two mountaineers roped together."
+   }
   }
  },
  {
@@ -573,7 +625,10 @@
     "https://en.wikipedia.org/wiki/Constitutional_Court_of_South_Africa"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Johannesburg, the largest city, isn't a capital: the country already has three."
+   }
   }
  },
  {
@@ -630,7 +685,11 @@
    ],
    "information": "Créée au Carnegie Hall de New York le 16 décembre 1893, la symphonie naît du séjour américain de Dvořák, qui pressait ses élèves d'aller chercher une musique nationale du côté des mélodies afro-américaines et amérindiennes. Son Largo, confié au cor anglais, a connu une seconde vie comme chanson sous le titre « Going Home ». C'est de loin la plus jouée de ses neuf symphonies. Source : https://fr.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k",
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Armstrong took Dvořák's “New World” along on tape, on his way to the Moon.",
+    "information": "Premiered at Carnegie Hall in New York on December 16, 1893, the symphony grew out of Dvořák's American stay; he urged his students to seek a national music in African American and Native American melodies. Its Largo, given to the English horn, found a second life as a song titled “Going Home.” It is by far the most performed of his nine symphonies."
+   }
   }
  },
  {
@@ -655,7 +714,11 @@
    ],
    "information": "Le gros globe de cristal récompense le meilleur total de points d'une saison entière, toutes épreuves confondues ; les petits globes, chaque discipline. Martin Fourcade y ajoute six titres olympiques, dont la mass-start de Vancouver 2010, réattribuée en 2025 après un cas de dopage, et treize titres mondiaux. Fourcade a rangé ses skis en mars 2020, à 31 ans, après deux hivers laissés à Johannes Thingnes Bø. Source : https://fr.wikipedia.org/wiki/Martin_Fourcade",
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Bjørndalen rules the Games; Fourcade rules the World Cup's big globes.",
+    "information": "The big crystal globe rewards the best points total over a whole season, all events combined; the small globes reward each discipline. Martin Fourcade also has six Olympic titles, including the Vancouver 2010 mass start, reawarded in 2025 after a doping case, and thirteen world titles. Fourcade hung up his skis in March 2020, at 31, after two winters in which the big globe went to Johannes Thingnes Bø."
+   }
   }
  },
  {
@@ -692,7 +755,10 @@
     "https://fr.wiktionary.org/wiki/fellinien"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "A circus dream, a gaudy parade: in English, that's called “Felliniesque.”"
+   }
   }
  },
  {
@@ -710,7 +776,10 @@
     "https://www.koreajoongangdaily.com/sports/nations-archery-queen-right-on-target-in-competition-and-life/11760244"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "They say making Korea's archery team is harder than winning Olympic gold."
+   }
   }
  },
  {
@@ -733,7 +802,10 @@
     "https://fr.wikipedia.org/wiki/Mer_Noire"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Mont Blanc would drown in the Mediterranean; the Black Sea would cover only half of it."
+   }
   }
  },
  {
@@ -759,7 +831,11 @@
    ],
    "information": "La déesse est Artémis, surprise au bain dans la vallée de Gargaphie, près du mont Cithéron ; Ovide y nomme la meute chien par chien, trente-six noms, avant qu'elle ne se jette sur son maître. Petit-fils de Cadmos, le fondateur de Thèbes, Actéon avait appris la chasse auprès du centaure Chiron. D'autres versions le punissent moins d'avoir vu la déesse que de s'être vanté de mieux chasser qu'elle. Source : https://fr.wikipedia.org/wiki/Actéon",
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Hippolytus dies under his horses; Actaeon, under his hounds.",
+    "information": "The goddess is Artemis, caught bathing in the valley of Gargaphia, near Mount Cithaeron; Ovid names the pack dog by dog, thirty-six names, before it falls upon its master. A grandson of Cadmus, the founder of Thebes, Actaeon had learned to hunt from the centaur Chiron. Other versions punish him less for seeing the goddess than for boasting that he hunted better than she did."
+   }
   }
  },
  {
@@ -800,7 +876,10 @@
     "https://www.meer.com/en/114820-the-photography-collection-man-ray-kiki"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Man Ray drew violin f-holes on a bare back à la Ingres: “Le Violon d'Ingres.”"
+   }
   }
  },
  {
@@ -861,7 +940,10 @@
     "https://fr.wikipedia.org/wiki/J%C3%B6rmungand"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "In Old Norse, jörmun means immense and gandr monster: the monster that girdles the world."
+   }
   }
  },
  {
@@ -888,7 +970,10 @@
     "https://en.wikipedia.org/wiki/L%27%C3%82ge_d%27Or"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Two Buñuel–Dalí films: the CHIEN in 1929, silent, slit eye; L'Âge d'Or in 1930, with sound."
+   }
   }
  },
  {
@@ -926,7 +1011,10 @@
     "https://en.wikipedia.org/wiki/Atalanta"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Atalanta comes from atalantos, “of equal weight”: the equal of men in a race."
+   }
   }
  },
  {
@@ -942,7 +1030,10 @@
     "https://fr.wikipedia.org/wiki/Henri_Becquerel"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "1896, photo plates fogged by uranium in a drawer: Becquerel got the discovery and the unit."
+   }
   }
  },
  {
@@ -961,7 +1052,11 @@
     "https://en.wikipedia.org/wiki/CinemaScope"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Three projectors for Cinerama; for CinemaScope, just one and an ordinary theater.",
+    "information": "The process is based on the Hypergonar, a lens developed in the 1920s by the Frenchman Henri Chrétien, whose rights Fox bought in the early 1950s: it squeezes a wide image onto ordinary 35 mm film, and a twin lens stretches it back out during projection. The image thus becomes nearly two and a half times wider than it is tall, whereas earlier films fit in a rectangle barely wider than it was tall. The word has stuck in the trade: “scope” is used for any widescreen film."
+   }
   }
  },
  {
@@ -980,7 +1075,10 @@
     "https://en.wikipedia.org/wiki/Michael_Haneke"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "information": "Only about ten filmmakers have won two Palmes d'Or, and the other three names offered here are among them: Ken Loach, Emir Kusturica and Ruben Östlund. The Austrian Michael Haneke won his three years apart, with “The White Ribbon,” shot in black and white in a German village before 1914, then “Amour,” a Parisian chamber drama about the end of life, which also earned him the Oscar for Best Foreign Language Film."
+   }
   }
  },
  {
@@ -1001,7 +1099,10 @@
    ],
    "information": "Avant « Anora », trois films seulement avaient obtenu la plus haute récompense de Cannes puis l'Oscar du meilleur film : « Le Poison » (Grand Prix 1946, avant la Palme), « Marty » en 1955 et « Parasite » en 2019. Sean Baker, déjà auteur de « The Florida Project » (2017), l'a écrit, réalisé, monté et produit, et a reçu quatre Oscars le même soir. Le film a été tourné en 35 mm avec un budget d'environ 6 millions de dollars, loin des usages d'Hollywood. Source : https://fr.wikipedia.org/wiki/Anora_(film)",
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "information": "Before “Anora,” only three films had won Cannes's top award and then the Oscar for Best Picture: “The Lost Weekend” (Grand Prix 1946, before the Palme existed), “Marty” in 1955 and “Parasite” in 2019. Sean Baker, already the maker of “The Florida Project” (2017), wrote, directed, edited and produced it, and won four Oscars the same night. The film was shot on 35 mm on a budget of about $6 million, far from Hollywood norms."
+   }
   }
  },
  {
@@ -1024,7 +1125,10 @@
     "https://fr.wikipedia.org/wiki/Quito"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Quito, 25 km from the equator: a lofty capital almost at latitude zero."
+   }
   }
  },
  {
@@ -1043,7 +1147,10 @@
     "https://en.wikipedia.org/wiki/List_of_Grand_Prix_motorcycle_racing_World_Riders%27_Champions"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Hailwood and Rossi have nine, Márquez ten: Agostini, with fifteen, is still far ahead."
+   }
   }
  },
  {
@@ -1062,7 +1169,11 @@
     "https://en.wikipedia.org/wiki/Tom_Brady"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Brady, seven rings: more on his own than any franchise, which tops out at six.",
+    "information": "Picked only 199th in the 2000 draft, Tom Brady played in ten Super Bowls, a record, and won seven: six with the New England Patriots, then one in February 2021 with the Tampa Bay Buccaneers, at 43. He played twenty-three seasons before retiring in 2023."
+   }
   }
  },
  {
@@ -1084,7 +1195,10 @@
     "https://fr.wikipedia.org/wiki/Greta_Gerwig"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "GerWIG: a wig hides in her name, just the thing to style a Barbie's hair."
+   }
   }
  },
  {
@@ -1125,7 +1239,10 @@
     "https://en.wikipedia.org/wiki/List_of_islands_by_area"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Borneo is shared by three countries, New Guinea by two — and New Guinea is the bigger one."
+   }
   }
  },
  {
@@ -1142,7 +1259,10 @@
     "https://www.freitag.de/autoren/the-guardian/brot-aus-luft"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "“Bread from air”: atmospheric nitrogen becomes fertilizer, and Haber and Bosch each got a Nobel."
+   }
   }
  },
  {
@@ -1165,7 +1285,10 @@
     "https://fr.wikipedia.org/wiki/Paris"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "In the middle of Toba sits Samosir, an island six times the size of Paris."
+   }
   }
  },
  {
@@ -1202,7 +1325,11 @@
     "https://fr.wikipedia.org/wiki/V%C3%A1clav_Havel"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Havel stayed home, prison then presidency; Kundera left, and wrote in France.",
+    "information": "Having emigrated to France in 1975 to teach in Rennes, stripped of his Czechoslovak citizenship in 1979 and then naturalized French in 1981, Kundera wrote only in French from Slowness (1995) on, a rare transition for a writer already acclaimed in his mother tongue."
+   }
   }
  },
  {
@@ -1224,7 +1351,10 @@
     "https://en.wikipedia.org/wiki/G%C3%B6del%27s_Loophole"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Gödel claimed to have found a flaw even in the Constitution, at his naturalization."
+   }
   }
  },
  {
@@ -1251,7 +1381,10 @@
     "https://en.wikipedia.org/wiki/Jakarta"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Overcrowded, Jakarta is sinking: Indonesia is building a new capital on Borneo."
+   }
   }
  },
  {
@@ -1267,7 +1400,10 @@
     "https://fr.wikipedia.org/wiki/J%C3%BCrgen_Habermas"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Adorno's assistant, Habermas broke with his pessimism: we can still talk to each other."
+   }
   }
  },
  {
@@ -1310,7 +1446,10 @@
     "https://en.wikipedia.org/wiki/Yucca_brevifolia"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "The saguaro marks the Sonoran, the Joshua tree the Mojave: that's the one you pass near Vegas."
+   }
   }
  },
  {
@@ -1344,7 +1483,10 @@
     "https://fr.euronews.com/2026/07/20/kyllian-mbappe-meilleur-buteur-du-mondial-2026-et-de-lhistoire-de-la-coupe-du-monde"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Klose scored his 16th in Brazil, in the 7–1, overtaking Brazil's Ronaldo (15)."
+   }
   }
  },
  {
@@ -1360,7 +1502,10 @@
     "https://fr.wikipedia.org/wiki/Rhapsody_in_Blue"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "The opening clarinet glissando was the clarinetist's joke: Gershwin kept it."
+   }
   }
  },
  {
@@ -1381,7 +1526,10 @@
     "https://www.irishtimes.com/news/banker-to-the-poor-wins-nobel-peace-prize-1.797963"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "To the Oslo committee, beating poverty builds peace: hence that particular Nobel."
+   }
   }
  },
  {
@@ -1403,7 +1551,10 @@
     "https://en.wikipedia.org/wiki/Atlantic_canary"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "CANARY comes from canis, dog: the dog islands, off Morocco, gave the canary bird its name."
+   }
   }
  },
  {
@@ -1420,7 +1571,10 @@
     "https://www.fishbase.se/summary/Lamprologus-lethops.html"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "So deep is the Congo that its chasms are said to hide a blind white fish, as in a cave."
+   }
   }
  },
  {
@@ -1442,7 +1596,10 @@
     "https://en.wikipedia.org/wiki/Das_Lied_von_der_Erde"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Fearing the curse of the Ninth, Mahler refused to number “Das Lied von der Erde.”"
+   }
   }
  },
  {
@@ -1521,7 +1678,10 @@
     "https://fr.wikipedia.org/wiki/R%C3%A9publique_d%C3%A9mocratique_du_Congo"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Algeria, four times the size of France, beats the DRC by less than one Switzerland."
+   }
   }
  },
  {
@@ -1537,7 +1697,10 @@
     "https://en.wikipedia.org/wiki/Meitnerium"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Hahn got the Nobel, Meitner got an element: meitnerium, number 109."
+   }
   }
  },
  {
@@ -1647,7 +1810,10 @@
     "https://fr.wikipedia.org/wiki/Une_leçon_clinique_à_la_Salpêtrière"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "In his office, Freud kept a print of Charcot's “Clinical Lesson at the Salpêtrière.”"
+   }
   }
  },
  {
@@ -1675,7 +1841,10 @@
     "https://fr.wikipedia.org/wiki/Niobium"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Daughter of Tantalus, who defied the gods: pride runs in the family, and niobium follows tantalum."
+   }
   }
  },
  {
@@ -1711,7 +1880,10 @@
     "https://fr.wikipedia.org/wiki/Hanumān"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "HANUman comes from hanu, “jaw”: as a child he went for the Sun, and Indra struck his jaw."
+   }
   }
  },
  {
@@ -1746,7 +1918,10 @@
     "https://fr.wikipedia.org/wiki/Philippines"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Indonesia, over 17,000 islands; the Philippines, over 7,000: drop the 1 and you change country."
+   }
   }
  },
  {
@@ -1773,7 +1948,10 @@
     "https://www.letribunaldunet.fr/insolite/pieuvre-trois-coeurs-vrai-faux.html"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "When it swims, its main heart stops: only the two gill hearts keep beating."
+   }
   }
  },
  {
@@ -1812,7 +1990,10 @@
     "https://fr.wikipedia.org/wiki/Élément_chimique"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "The last natural element is plutonium, number 94: beyond it, everything is man-made."
+   }
   }
  },
  {
@@ -1829,7 +2010,10 @@
     "https://en.wikipedia.org/wiki/Arabian_Peninsula"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Five Iberian peninsulas fit inside the Arabian one: it's the largest in the world."
+   }
   }
  },
  {
@@ -1871,7 +2055,10 @@
     "https://en.wiktionary.org/wiki/nanuq"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Nanook means polar bear in Inuktitut: the North is right there in the name."
+   }
   }
  },
  {
@@ -1891,7 +2078,10 @@
     "https://en.wikipedia.org/wiki/Pelléas_et_Mélisande_(opera)"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "information": "The Prelude (1894) grew out of an eclogue by Mallarmé, who declared himself delighted with it, and Pierre Boulez saw in it the birth of modern music. Pelléas et Mélisande, premiered in 1902 at the Opéra-Comique after Maeterlinck's play, is the only opera Debussy completed: the playwright, furious that the role of Mélisande went to the singer Mary Garden rather than to his partner, published a letter wishing the work would fail. Debussy, for his part, rejected the Impressionist label that people pinned on him."
+   }
   }
  },
  {
@@ -1908,7 +2098,10 @@
     "https://en.wikipedia.org/wiki/Hero_of_Alexandria"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Heron of Alexandria, of first-steam-engine fame, gets the area from the three sides."
+   }
   }
  },
  {
@@ -1968,7 +2161,10 @@
     "https://fr.wikipedia.org/wiki/SN_1054"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "July 1054: Rome and Constantinople split, and the Crab supernova lights up."
+   }
   }
  },
  {
@@ -1991,7 +2187,10 @@
     "https://fr.wikipedia.org/wiki/France_métropolitaine"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Ukraine beats metropolitan France, Europe's runner-up, by more than one Switzerland."
+   }
   }
  },
  {
@@ -2007,7 +2206,10 @@
     "https://historynet.com/alfred-mendes-and-the-story-that-inspired-the-upcoming-film-1917/"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Sam Mendes got the story from his grandfather, a messenger at the front in 1917."
+   }
   }
  },
  {
@@ -2028,7 +2230,11 @@
     "https://fr.wikipedia.org/wiki/Canton_de_Genève"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "The canton of Geneva is nearly encircled by France: a 27 km ring spills over the border.",
+    "information": "The 27 km tunnel was not dug for the LHC: since 1989 it had housed LEP, an electron-positron collider, and it runs between 50 and 175 meters underground. Since the ring passes under both countries, the major experiments are spread on either side of the border: ATLAS at Meyrin, in Switzerland, and CMS at Cessy, in France. It was from these two detectors that the announcement of the Higgs boson came, in 2012."
+   }
   }
  },
  {
@@ -2045,7 +2251,10 @@
     "https://fr.wikipedia.org/wiki/Tunnel_de_base_du_Saint-Gothard"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Rail record: the Gotthard Base Tunnel, 57 km, Switzerland; road record: Lærdal, Norway."
+   }
   }
  },
  {
@@ -2073,7 +2282,10 @@
     "https://fr.wikipedia.org/wiki/Dorothy_Crowfoot_Hodgkin"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "Hodgkin, another X-ray ace, got her Nobel in 1964; Franklin never did."
+   }
   }
  },
  {
@@ -2118,7 +2330,11 @@
     "https://fr.wikipedia.org/wiki/A24"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "The studio is named after Italy's A24 highway, where one of the founders had the idea.",
+    "information": "Founded by Daniel Katz, David Fenkel and John Hodges, the studio made its name with low-budget auteur cinema, from the horror of “Hereditary” and “Midsommar” to “Lady Bird.” “Moonlight” earned it its first Best Picture Oscar; “Everything Everywhere All at Once” won seven Oscars in 2023, Best Picture among them."
+   }
   }
  },
  {
@@ -2204,7 +2420,10 @@
     "https://fr.wikipedia.org/wiki/Désert_du_Kalahari"
    ],
    "par": "Claude",
-   "le": "2026-12-05"
+   "le": "2026-12-05",
+   "anglais": {
+    "astuce": "KALAHARI is said to come from Tswana, language of BOTSWANA, and to mean “the great thirst.”"
+   }
   }
  },
  {

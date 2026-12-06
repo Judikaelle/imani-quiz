@@ -183,6 +183,13 @@ function AvisAffiche({ avis }: { avis: AvisVerifie }) {
         </p>
       )}
       {avis.decision === "corrigee" && avis.information?.trim() && <p className="whitespace-pre-line text-muted-foreground">{avis.information}</p>}
+      {/* L'anglais que le script écrira avec — seulement si l'on suit l'avis tel quel. */}
+      {avis.anglais?.astuce && (
+        <p lang="en">
+          En anglais&nbsp;: <span className="font-bold">« {avis.anglais.astuce} »</span>
+        </p>
+      )}
+      {avis.anglais?.information && <p lang="en" className="whitespace-pre-line text-muted-foreground">{avis.anglais.information}</p>}
       {avis.sources.length > 0 && (
         <p className="text-xs text-muted-foreground">
           Sources&nbsp;:{" "}

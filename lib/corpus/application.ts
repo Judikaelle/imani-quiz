@@ -1,4 +1,4 @@
-import { type AstuceRendue, LONGUEUR_MAX_ASTUCE, LONGUEUR_MAX_INFORMATION } from "./lots";
+import { type AstuceRendue, conseilDe, LONGUEUR_MAX_ASTUCE, LONGUEUR_MAX_INFORMATION } from "./lots";
 
 /**
  * Faire passer un lot d'astuces dans la base de questions : ce qui part, et ce
@@ -56,6 +56,22 @@ export function cibleDe(entree: AstuceRendue, sort: Sort | undefined): Cible | R
   }
   if (!sort?.decision && aTrancher(entree)) return { retenue: "a-trancher", pourquoi: "signalée, pas encore tranchée" };
   return { astuce: entree.astuce.trim() || null, information: entree.information?.trim() || null };
+}
+
+/**
+ * L'anglais à écrire avec le français — `null` quand personne ne l'a écrit.
+ *
+ * Il n'est connu que du français qu'il traduit : celui que l'avis conseille.
+ * Une correction retouchée à la main, ou une entrée sans avis, n'en a pas ;
+ * le script le dit, et l'anglais reste ce qu'il était.
+ */
+export function cibleAnglaiseDe(entree: AstuceRendue, cible: Cible): Cible | null {
+  const conseil = conseilDe(entree);
+  const en = entree.avis?.anglais;
+  if (!conseil || !en) return null;
+  if (!pareil(cible.astuce, conseil.astuce)) return null;
+  if (cible.information && !pareil(cible.information, conseil.information)) return null;
+  return { astuce: cible.astuce ? (en.astuce?.trim() ?? null) : null, information: cible.information ? (en.information?.trim() ?? null) : null };
 }
 
 /**

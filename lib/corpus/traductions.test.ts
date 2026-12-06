@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { sql } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { useTestDb, seedThemes } from "@/lib/test-support/db";
-import { defautsDuLotTraduit, ecrireLesTraductions, lignesDuLot, type QuestionTraduite } from "./traductions";
+import { defautsDuLotTraduit, ecrireLesTraductions, lignesDuLot, type QuestionTraduite, reporterDansLeLot } from "./traductions";
 
 const bonne = (id: string, plus: Partial<QuestionTraduite> = {}): QuestionTraduite => ({
   id,
@@ -105,5 +105,24 @@ describe("l'écriture en base", () => {
   it("part avec la question française qu'on supprime", async () => {
     await contentDb.run(sql`delete from quiz_question where id = ${ids[1]}`);
     assert.deepEqual((await lire()).map((l) => l.question_id), [ids[0]]);
+  });
+});
+
+describe("l'anglais écrit par le script d'application des astuces", () => {
+  // `traductions:importer` relit les lots : un anglais écrit en base sans eux serait défait au prochain import.
+  const q = (id: string): QuestionTraduite => ({ id, statut: "traduite", enonce: "Q?", reponse: "A", choix: ["A", "B"], notesParChoix: null, explication: "Old body.", astuce: "Old hint." });
+
+  it("se reporte dans le lot de la question, champ par champ", () => {
+    const lot = [q("a"), q("b")];
+    assert.equal(reporterDansLeLot(lot, new Map([["b", { mnemonic: "New hint." }]])), true);
+    assert.deepEqual(lot[1], { ...q("b"), astuce: "New hint." });
+    assert.deepEqual(lot[0], q("a"));
+  });
+
+  it("efface l'astuce quand le français n'en a plus, et dit quand le lot ne change pas", () => {
+    const lot = [q("a")];
+    assert.equal(reporterDansLeLot(lot, new Map([["a", { mnemonic: null, explanation: "New body." }]])), true);
+    assert.deepEqual(lot[0], { ...q("a"), astuce: null, explication: "New body." });
+    assert.equal(reporterDansLeLot(lot, new Map([["z", { mnemonic: "x" }]])), false);
   });
 });

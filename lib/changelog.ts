@@ -175,6 +175,10 @@ export const CHANGELOG: Release[] = [
         text: "**À 200&nbsp;%, plus rien ne dépasse**&nbsp;: la version sortait du bouton Nouveautés, la colonne des Options coupait «&nbsp;Accessibilité&nbsp;», le champ du code de table élargissait l’écran Jouer, et le score de l’Entraînement passait hors de l’écran d’un téléphone. Les niveaux de confiance et le choix de la police s’étalent sur moins de colonnes quand le texte grandit.",
       },
       {
+        kind: "ajout",
+        text: "**Debug › Astuces — chaque avis a son anglais**&nbsp;: les 366 avis qui gardent ou corrigent une astuce portent sa traduction anglaise, et l’explication réécrite quand il y en a une. Suivre l’avis puis lancer le script d’application écrit les deux langues ensemble, et reporte l’anglais dans les lots de traduction&nbsp;; une correction retouchée à la main laisse l’anglais tel qu’il était, et le script le dit. Avant, seul le français changeait.",
+      },
+      {
         kind: "correctif",
         text: "**Outillage — un rythme jamais réglé n’est pas «&nbsp;Sans limite&nbsp;»**&nbsp;: le rythme de l’Entraînement jamais réglé sur un appareil se lisait comme un zéro, et serait devenu «&nbsp;Sans limite&nbsp;» par défaut. Un test le tient.",
       },

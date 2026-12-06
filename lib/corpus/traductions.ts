@@ -123,3 +123,21 @@ export async function ecrireLesTraductions(db: DrizzleDb, lignes: LigneTraduite[
   }
   return { ecrites: aEcrire.length, orphelines };
 }
+
+/**
+ * Reporte dans un lot l'anglais qu'a écrit le script d'application des
+ * astuces (`mnemonic`, `explanation`, au nom du schéma). Le lot fait foi pour
+ * `traductions:importer` : sans ce report, le prochain import défaisait
+ * l'écriture. Rend vrai si le lot a changé.
+ */
+export function reporterDansLeLot(lot: QuestionTraduite[], anglais: Map<string, { mnemonic?: string | null; explanation?: string | null }>): boolean {
+  let change = false;
+  for (const q of lot) {
+    const en = anglais.get(q.id);
+    if (!en) continue;
+    if ("mnemonic" in en) q.astuce = en.mnemonic ?? null;
+    if ("explanation" in en) q.explication = en.explanation ?? null;
+    change = true;
+  }
+  return change;
+}
