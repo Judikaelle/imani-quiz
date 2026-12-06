@@ -199,7 +199,7 @@ async function ouvrirUneRoyale(page: Page, vies: string, bots: number): Promise<
  * parcours qui expire.
  */
 test("une royale s'ouvre, s'assoit à dix, se lance et rend son classement", async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(360_000);
   await seConnecter(page, "Pierre", "pierre");
 
   const code = await ouvrirUneRoyale(page, "1", BOTS);
@@ -248,7 +248,13 @@ test("une royale s'ouvre, s'assoit à dix, se lance et rend son classement", asy
 
   // La royale va au bout sans nous. Le classement porte les dix, et notre sortie
   // est datée de la question où elle a eu lieu.
-  await expect(page.getByRole("heading", { name: /Fin de la royale|Victoire/ })).toBeVisible({ timeout: 180_000 });
+  //
+  // Cinq minutes, soit sept questions : chacune coûte une quarantaine de
+  // secondes, et les bots tiennent parfois jusqu'à la cinquième. À trois
+  // minutes, le parcours échouait au reveal de cette cinquième, la fin à
+  // quelques secondes (mesuré le 6 décembre 2026 : 1, 2 ou 4 questions sur
+  // six parties, de 19 à 147 s).
+  await expect(page.getByRole("heading", { name: /Fin de la royale|Victoire/ })).toBeVisible({ timeout: 300_000 });
   await expect(page.getByRole("table", { name: "Classement de la royale" })).toBeVisible();
   await expect(page.locator("[data-classement]")).toHaveCount(JOUEURS);
   await expect(page.locator('[data-classement="pierre"]')).toContainText("Question 1");
