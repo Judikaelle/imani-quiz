@@ -180,6 +180,10 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "correctif",
+        text: "**À la manette, le curseur ne remonte plus tout seul en changeant d’écran**&nbsp;: en arrivant sur Jouer, un appui rapide vers le bas pouvait être défait un quart de seconde plus tard, le curseur revenant sur Multijoueur. Le focus que le jeu pose pour les lecteurs d’écran arrivait trop tard, et reprenait la main à qui l’avait déjà déplacé.",
+      },
+      {
+        kind: "correctif",
         text: "**Outillage — un rythme jamais réglé n’est pas «&nbsp;Sans limite&nbsp;»**&nbsp;: le rythme de l’Entraînement jamais réglé sur un appareil se lisait comme un zéro, et serait devenu «&nbsp;Sans limite&nbsp;» par défaut. Un test le tient.",
       },
     ],
