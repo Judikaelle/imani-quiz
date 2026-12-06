@@ -186,6 +186,10 @@ export const CHANGELOG: Release[] = [
         kind: "correctif",
         text: "**Outillage — un rythme jamais réglé n’est pas «&nbsp;Sans limite&nbsp;»**&nbsp;: le rythme de l’Entraînement jamais réglé sur un appareil se lisait comme un zéro, et serait devenu «&nbsp;Sans limite&nbsp;» par défaut. Un test le tient.",
       },
+      {
+        kind: "correctif",
+        text: "**Outillage — le parcours de la royale laisse la partie finir**&nbsp;: il attendait l’écran de fin trois minutes, soit quatre questions à quarante secondes&nbsp;; quand les bots tenaient jusqu’à la cinquième, il échouait à quelques secondes de la fin et refusait la poussée. Il attend désormais cinq minutes.",
+      },
     ],
   },
   {
