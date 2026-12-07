@@ -206,7 +206,6 @@ export function planche(graine: string): { P: Pinceau } & Planche {
       for (let k = 0; k < nb; k++) {
         const x = x0 + rng() * (x1 - x0);
         const y = y0 + rng() * (y1 - y0);
-        if (!dedans(x, y)) continue;
         const gx = Math.floor((x - x0) / cell);
         const gy = Math.floor((y - y0) / cell);
         let libre = true;
@@ -218,7 +217,9 @@ export function planche(graine: string): { P: Pinceau } & Planche {
               break;
             }
           }
-        if (!libre) continue;
+        // La place d'abord, la forme ensuite : la grille se lit en vingt-cinq cases, `dedans` parcourt
+        // souvent un polygone entier. Les deux tests sont purs, donc l'ordre ne change aucun grain posé.
+        if (!libre || !dedans(x, y)) continue;
         grille[gy * gw + gx] = [x, y];
         if (proba && rng() > proba(x, y)) continue;
         P.point(x, y, val(r, x, y), val(c, x, y), t ? t(x, y) : t0 + (t1 - t0) * rng());
