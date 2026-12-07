@@ -144,6 +144,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.95.1",
+    date: "2026-12-07",
+    heure: "11:47",
+    pousseur: "Pierre",
+    title: "Des dessins qui se posent plus vite",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Les dessins du mot de la fin se calculent plus vite**&nbsp;: la page se figeait le temps de les calculer, jusqu’à un tiers de seconde sur un ordinateur — l’Alaska et Berlin presque deux fois moins longtemps, les plus lents d’un quart. Chaque dessin reste identique au grain près.",
+      },
+    ],
+  },
+  {
     version: "0.95.0",
     date: "2026-12-06",
     heure: "12:12",
