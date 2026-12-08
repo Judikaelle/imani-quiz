@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { adresseEn, aiguiller, alternatesDe } from "@/lib/seo/public";
+
+describe("ce qu'on montre sans compte", () => {
+  it("rend l'accueil public sur /, en français, et sur /en, en anglais", () => {
+    assert.deepEqual(aiguiller("/", false), { type: "reecrire", vers: "/accueil", langue: "fr" });
+    assert.deepEqual(aiguiller("/en", false), { type: "reecrire", vers: "/accueil", langue: "en" });
+  });
+
+  it("ouvre les trois pages éditoriales, dans la langue de leur adresse", () => {
+    for (const page of ["/a-propos", "/accessibilite", "/nouveautes"]) {
+      assert.deepEqual(aiguiller(page, false), { type: "suite", langue: "fr" });
+      assert.deepEqual(aiguiller(`/en${page}`, false), { type: "reecrire", vers: page, langue: "en" });
+    }
+  });
+
+  it("garde tout le reste derrière la connexion, préfixe ou non", () => {
+    for (const chemin of ["/jouer", "/solo", "/historique", "/options", "/debug", "/multi/ABCDE", "/en/jouer", "/english"]) {
+      const a = aiguiller(chemin, false);
+      assert.equal(a.type, "connexion", chemin);
+    }
+    assert.deepEqual(aiguiller("/en/jouer", false), { type: "connexion", suite: "/jouer" });
+  });
+
+  it("ne change rien avec une session, et ramène les adresses anglaises au jeu", () => {
+    assert.deepEqual(aiguiller("/", true), { type: "suite" });
+    assert.deepEqual(aiguiller("/jouer", true), { type: "suite" });
+    assert.deepEqual(aiguiller("/en/a-propos", true), { type: "rediriger", vers: "/a-propos" });
+    assert.deepEqual(aiguiller("/en", true), { type: "rediriger", vers: "/" });
+  });
+
+  it("ne laisse pas visiter la page qui rend l'accueil, qui ferait doublon", () => {
+    assert.deepEqual(aiguiller("/accueil", false), { type: "rediriger", vers: "/" });
+    assert.deepEqual(aiguiller("/accueil", true), { type: "rediriger", vers: "/" });
+    assert.deepEqual(aiguiller("/en/accueil", false), { type: "rediriger", vers: "/en" });
+  });
+
+  it("dit à chaque page ses deux versions", () => {
+    assert.equal(adresseEn("/", "en"), "/en");
+    assert.deepEqual(alternatesDe("/a-propos", "en"), {
+      canonical: "/en/a-propos",
+      languages: { fr: "/a-propos", en: "/en/a-propos", "x-default": "/a-propos" },
+    });
+  });
+});

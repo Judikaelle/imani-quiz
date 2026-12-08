@@ -1,12 +1,21 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
+import { aiguiller, ENTETE_LANGUE } from "@/lib/seo/public";
 
 // Next.js 16 renamed middleware.ts to proxy.ts (see node_modules/next/dist/docs
 // .../file-conventions/proxy.md) — same mechanism, new name/export. Defaults
 // to the Node.js runtime already (setting `runtime` here would throw), which
 // is what lets verifySessionToken use node:crypto directly.
 export function proxy(request: NextRequest) {
+  const reponse = aiguillage(request);
+  // tricky-quiz.vercel.app sert le même site qu'imaniquiz.co : seul le second
+  // doit être indexé (les déploiements de prévisualisation le sont déjà par Vercel).
+  if (request.nextUrl.hostname.endsWith(".vercel.app")) reponse.headers.set("X-Robots-Tag", "noindex");
+  return reponse;
+}
+
+function aiguillage(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = verifySessionToken(token);
@@ -17,13 +26,20 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (!session) {
+  // La langue d'une page publique vient de son adresse, jamais du client :
+  // l'en-tête est effacé à chaque requête, et reposé ici seulement.
+  const entetes = new Headers(request.headers);
+  entetes.delete(ENTETE_LANGUE);
+  const a = aiguiller(pathname, !!session);
+  if (a.type === "connexion") {
     const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set("next", pathname);
+    loginUrl.searchParams.set("next", a.suite);
     return NextResponse.redirect(loginUrl);
   }
-
-  return NextResponse.next();
+  if (a.type === "rediriger") return NextResponse.redirect(new URL(a.vers, request.url));
+  if (a.langue) entetes.set(ENTETE_LANGUE, a.langue);
+  if (a.type === "reecrire") return NextResponse.rewrite(new URL(a.vers, request.url), { request: { headers: entetes } });
+  return NextResponse.next({ request: { headers: entetes } });
 }
 
 export const config = {
@@ -49,6 +65,10 @@ export const config = {
     //
     // Et /api/sante, qu'un service de surveillance externe interroge sans
     // session : elle ne dit que la version et si les bases répondent.
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|api/parcours/copie|api/multi/|api/royale/|api/sante).*)",
+    //
+    // Et ce que lisent les robots et les aperçus de liens — robots.txt,
+    // sitemap.xml, llms.txt, le manifeste, l'image d'aperçu : derrière la connexion,
+    // ils recevaient la page de connexion (audit du 8 décembre 2026).
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|llms.txt|manifest.webmanifest|opengraph-image|api/parcours/copie|api/multi/|api/royale/|api/sante).*)",
   ],
 };

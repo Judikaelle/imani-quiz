@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.96.0",
+    date: "2026-12-08",
+    heure: "14:55",
+    pousseur: "Pierre",
+    title: "Imani Quiz se présente",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Une page d’accueil pour qui arrive sans compte**&nbsp;: ce qu’est Imani Quiz, ses trois façons de jouer, ce qui le distingue et les questions fréquentes, en français sur imaniquiz.co et en anglais sur imaniquiz.co/en. Le bouton «&nbsp;Jouer&nbsp;» mène à la connexion&nbsp;; avec une session, on arrive toujours sur le menu.",
+      },
+      {
+        kind: "ajout",
+        text: "**À propos, Accessibilité et Nouveautés se lisent sans compte**, chacune en français et sous /en en anglais, avec son titre et sa description.",
+      },
+      {
+        kind: "ajout",
+        text: "**Un aperçu pour chaque lien partagé**&nbsp;: sur Discord, WhatsApp, X ou iMessage, un lien vers le jeu s’affiche désormais avec une image, un titre et une description.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le jeu sur imaniquiz.co**&nbsp;: le domaine est relié au projet. tricky-quiz.vercel.app sert toujours le jeu, mais demande aux moteurs de ne pas l’indexer.",
+      },
+      {
+        kind: "ajout",
+        text: "**Outillage — référencement, pour les moteurs et pour les IA**&nbsp;: robots.txt (robots des IA nommés et admis, le jeu lui-même fermé), sitemap.xml avec les deux langues, llms.txt, manifeste, adresse canonique, versions par langue (hreflang), données structurées du jeu et de sa FAQ. La langue d’une page publique vient désormais de son adresse, et plus du navigateur&nbsp;: le robot de Google n’aurait vu que l’anglais. L’audit est dans docs/audit-seo-2026-12-08.md.",
+      },
+    ],
+  },
+  {
     version: "0.95.1",
     date: "2026-12-07",
     heure: "11:47",

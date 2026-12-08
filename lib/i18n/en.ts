@@ -48,7 +48,47 @@ export const en: Traduction = {
   },
   meta: {
     titre: "Imani Quiz",
-    description: "Real-time multiplayer quiz",
+    titreComplet: "Imani Quiz — the multiplayer quiz where you bet on your confidence",
+    description:
+      "A real-time multiplayer trivia game: bet on your confidence, 2 to 8 players in Multiplayer or up to 50 in Battle Royale. Every question checked and explained.",
+    pages: {
+      aPropos: "Who makes Imani Quiz, how the game came about, and how to support it.",
+      accessibilite:
+        "What Imani Quiz does to be playable by as many people as possible: text up to 200%, low-vision fonts, no time limit, keyboard and gamepad.",
+      nouveautes: "Imani Quiz's changelog: every release, and what it adds, changes and fixes.",
+    },
+  },
+  accueil: {
+    sousTitre: "The multiplayer quiz where you bet on your confidence.",
+    intro:
+      "Same question, same moment, for the whole table. Pick your answer and say how sure you are: a confident right answer scores big, a confident wrong one costs you. Streaks and speed do the rest.",
+    jouer: "Play",
+    autreLangue: "Version française",
+    modesTitre: "Three ways to play",
+    modes: [
+      { nom: "Multiplayer", texte: "2 to 8 players around a table, with a code to share: a quick game, or Playoffs in BO3, BO5 or BO7." },
+      { nom: "Battle Royale", texte: "Up to 50 players at the same table. Every mistake costs a life, and the last one standing wins." },
+      { nom: "Practice", texte: "Solo, at your own pace — even with no time limit — to go over the questions you missed." },
+    ],
+    atoutsTitre: "What sets it apart",
+    atouts: [
+      "Every question checked one by one, and explained after the answer.",
+      "A tip to remember each answer, and drawings where they help.",
+      "Five confidence levels, streaks and speed bonuses.",
+      "Playable with a mouse, a keyboard or a gamepad.",
+      "Text up to 200%, low-vision fonts, reduced motion.",
+      "In English and French.",
+    ],
+    plus: "Learn more",
+    faqTitre: "Frequently asked questions",
+    faq: [
+      { q: "What is Imani Quiz?", r: "A real-time multiplayer trivia game you play in your browser. For each question, you pick an answer and how confident you are: the surer you are, the more you win — or lose." },
+      { q: "Can I play with others online?", r: "Yes. Multiplayer brings 2 to 8 players around a table, with a code to share, for a quick game or Playoffs. Battle Royale takes up to 50 players. Bots can fill the table." },
+      { q: "Can I play alone?", r: "Yes, with Practice: solo, at your own pace, even with no time limit, to go over the questions you missed." },
+      { q: "Do I need to install anything?", r: "No. Imani Quiz runs in the browser, on a computer or a phone, with a mouse, a keyboard or a gamepad." },
+      { q: "Which languages?", r: "English and French: the interface and the questions alike." },
+      { q: "Where do the questions come from?", r: "They are written and checked one by one, and each one is explained after the answer, with a tip to remember it." },
+    ],
   },
   connexion: {
     accroche:
