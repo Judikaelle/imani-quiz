@@ -23,6 +23,12 @@ describe("le garde d'authentification", () => {
     }
   });
 
+  it("laisse passer ce que lisent les robots et les aperçus de liens", () => {
+    for (const chemin of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/manifest.webmanifest", "/opengraph-image", "/opengraph-image-1a2b3c"]) {
+      assert.equal(motif.test(chemin), false, `${chemin} ne doit pas être gardé`);
+    }
+  });
+
   it("laisse passer ce que Next sert pour lui-même", () => {
     for (const chemin of ["/_next/static/chunk.js", "/_next/image"]) {
       assert.equal(motif.test(chemin), false, `${chemin} ne doit pas être gardé`);
@@ -31,7 +37,7 @@ describe("le garde d'authentification", () => {
 
   it("garde bien les écrans du jeu", () => {
     // Le revers : trop élargir le filtre ouvrirait les pages elles-mêmes.
-    for (const chemin of ["/", "/duel", "/duel/match", "/solo", "/debug", "/duel/stats"]) {
+    for (const chemin of ["/", "/duel", "/duel/match", "/solo", "/debug", "/duel/stats", "/en", "/a-propos", "/accueil"]) {
       assert.equal(motif.test(chemin), true, `${chemin} doit rester gardé`);
     }
   });

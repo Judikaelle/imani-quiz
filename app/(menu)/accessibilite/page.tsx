@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { enTexte } from "@/lib/apparence";
-import { traductions } from "@/lib/i18n/serveur";
+import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
+import { alternatesDe } from "@/lib/seo/public";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 
 /**
@@ -24,6 +26,12 @@ const SECTIONS = [
   { id: "ecoute", icone: "🔊", ton: "var(--candy-p2)" },
   { id: "tous", icone: "🌈", ton: "var(--candy-gold)" },
 ] as const;
+
+/** Une page publique : son titre, sa description et ses deux versions (lib/seo/public.ts). */
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, langue] = await Promise.all([traductions(), langueDeLaRequete()]);
+  return { title: t.nav.titres.accessibilite, description: t.meta.pages.accessibilite, alternates: alternatesDe("/accessibilite", langue) };
+}
 
 export default async function AccessibilitePage() {
   const t = (await traductions()).pages.accessibilite;

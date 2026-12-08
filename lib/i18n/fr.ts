@@ -35,7 +35,50 @@ export const fr = {
   },
   meta: {
     titre: "Imani Quiz",
-    description: "Quiz à plusieurs, en temps réel",
+    /** Le titre de l'accueil, dans les résultats de recherche et les aperçus de liens. */
+    titreComplet: "Imani Quiz — le quiz à plusieurs où l'on mise sur sa certitude",
+    description:
+      "Quiz de culture générale à plusieurs, en temps réel : mise sur ta certitude, de 2 à 8 en Multijoueur ou jusqu'à 50 en Battle Royale. Questions vérifiées et expliquées.",
+    pages: {
+      aPropos: "Qui fait Imani Quiz, comment le jeu est né, et comment le soutenir.",
+      accessibilite:
+        "Ce qu'Imani Quiz fait pour être jouable par le plus grand nombre : texte jusqu'à 200 %, polices pour la basse vision, jeu sans limite de temps, clavier et manette.",
+      nouveautes: "Le journal des nouveautés d'Imani Quiz : chaque livraison, ce qu'elle ajoute, change et corrige.",
+    },
+  },
+  /** L'accueil public, ce que voit qui arrive sans compte — et ce que lisent les moteurs de recherche. */
+  accueil: {
+    sousTitre: "Le quiz à plusieurs où l'on mise sur sa certitude.",
+    intro:
+      "Même question, même instant, pour toute la table. Choisis ta réponse, dis à quel point tu y crois : une bonne réponse assumée rapporte gros, une erreur assumée coûte cher. Les séries et la vitesse font le reste.",
+    jouer: "Jouer",
+    autreLangue: "English version",
+    modesTitre: "Trois façons de jouer",
+    modes: [
+      { nom: "Multijoueur", texte: "De 2 à 8 autour d'une table, avec un code à partager : partie rapide, ou Playoffs en BO3, BO5 ou BO7." },
+      { nom: "Battle Royale", texte: "Jusqu'à 50 à la même table. Chaque erreur coûte une vie, et qui reste debout gagne." },
+      { nom: "Entraînement", texte: "En solo, à ton rythme — même sans limite de temps —, pour revoir les questions manquées." },
+    ],
+    atoutsTitre: "Ce qui le distingue",
+    atouts: [
+      "Des questions vérifiées une à une, et expliquées après la réponse.",
+      "Une astuce pour retenir chaque réponse, et des dessins quand ils aident.",
+      "Certitude à cinq niveaux, séries et bonus de vitesse.",
+      "Jouable à la souris, au clavier et à la manette.",
+      "Texte jusqu'à 200 %, polices pour la basse vision, mouvement réduit.",
+      "En français et en anglais.",
+    ],
+    plus: "En savoir plus",
+    /** Des réponses directes : la forme que les moteurs et les IA reprennent telle quelle. */
+    faqTitre: "Questions fréquentes",
+    faq: [
+      { q: "Qu'est-ce qu'Imani Quiz ?", r: "Un jeu de quiz de culture générale à plusieurs, en temps réel, qui se joue dans le navigateur. À chaque question, on choisit sa réponse et son niveau de certitude : plus la certitude est haute, plus on gagne — ou on perd." },
+      { q: "Peut-on jouer à plusieurs en ligne ?", r: "Oui. Le Multijoueur réunit de 2 à 8 joueurs autour d'une table, avec un code à partager, en partie rapide ou en Playoffs. La Battle Royale accueille jusqu'à 50 joueurs. Des bots peuvent compléter la table." },
+      { q: "Peut-on jouer seul ?", r: "Oui, avec l'Entraînement : en solo, au rythme de son choix, même sans limite de temps, pour revoir les questions manquées." },
+      { q: "Faut-il installer quelque chose ?", r: "Non. Imani Quiz se joue dans le navigateur, sur ordinateur comme sur téléphone, à la souris, au clavier ou à la manette." },
+      { q: "Dans quelles langues ?", r: "En français et en anglais : l'interface comme les questions." },
+      { q: "D'où viennent les questions ?", r: "Elles sont écrites et vérifiées une à une, et chacune s'explique après la réponse, avec une astuce pour la retenir." },
+    ],
   },
   connexion: {
     accroche:

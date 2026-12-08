@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import type { Langue } from "@/lib/i18n/langues";
+
+/**
+ * Ce qu'on montre sans compte, et dans quelle langue.
+ *
+ * Jusqu'au 8 décembre 2026, tout renvoyait à la connexion : un moteur de
+ * recherche ou une IA ne lisait que l'écran de connexion. Quatre pages sont
+ * désormais publiques — l'accueil, À propos, Accessibilité, Nouveautés —, et
+ * chacune a deux adresses : sans préfixe en français, sous `/en` en anglais.
+ *
+ * La langue suit l'ADRESSE pour qui n'a pas de session, et non le navigateur :
+ * le robot de Google n'envoie pas d'`Accept-Language`, il aurait vu l'anglais
+ * partout et jamais le français. Pas de redirection selon la langue non plus,
+ * ce que Google déconseille : chaque page dit ses deux versions (`hreflang`),
+ * et un lien sur la page permet de changer.
+ *
+ * Avec une session, rien ne change : le jeu suit la langue choisie dans les
+ * Options, et les adresses en `/en` ramènent à l'adresse sans préfixe.
+ */
+
+/** L'adresse qui fait foi ; tricky-quiz.vercel.app sert le même site en double. */
+export const ADRESSE_DU_SITE = "https://imaniquiz.co";
+
+/** Les pages que tout le monde peut lire, sans préfixe de langue. */
+export const PAGES_PUBLIQUES = ["/", "/a-propos", "/accessibilite", "/nouveautes"] as const;
+
+/** L'en-tête que le proxy pose pour imposer la langue d'une page publique. */
+export const ENTETE_LANGUE = "x-tq-langue";
+
+/** La page qui rend l'accueil public, derrière l'adresse `/`. */
+export const PAGE_D_ACCUEIL = "/accueil";
+
+export type Aiguillage =
+  | { type: "suite"; langue?: Langue }
+  | { type: "reecrire"; vers: string; langue: Langue }
+  | { type: "rediriger"; vers: string }
+  | { type: "connexion"; suite: string };
+
+const estPublique = (chemin: string) => (PAGES_PUBLIQUES as readonly string[]).includes(chemin);
+
+/** L'adresse d'une page publique dans une langue. */
+export function adresseEn(chemin: string, langue: Langue): string {
+  if (langue === "fr") return chemin;
+  return chemin === "/" ? "/en" : `/en${chemin}`;
+}
+
+/** Où va une requête, selon son chemin et la présence d'une session. `/login` est traité avant. */
+export function aiguiller(chemin: string, session: boolean): Aiguillage {
+  const anglais = chemin === "/en" || chemin.startsWith("/en/");
+  const base = anglais ? chemin.slice(3) || "/" : chemin;
+
+  // L'accueil public n'a qu'une adresse, `/` : la page qui le rend ne se visite pas.
+  if (base === PAGE_D_ACCUEIL) return { type: "rediriger", vers: adresseEn("/", anglais ? "en" : "fr") };
+
+  if (session) return anglais ? { type: "rediriger", vers: base } : { type: "suite" };
+
+  if (!estPublique(base)) return { type: "connexion", suite: base };
+  const langue: Langue = anglais ? "en" : "fr";
+  const vers = base === "/" ? PAGE_D_ACCUEIL : base;
+  return vers === chemin ? { type: "suite", langue } : { type: "reecrire", vers, langue };
+}
+
+/** Le lien canonique d'une page publique, et ses deux versions. */
+export function alternatesDe(chemin: string, langue: Langue): Metadata["alternates"] {
+  return {
+    canonical: adresseEn(chemin, langue),
+    languages: { fr: adresseEn(chemin, "fr"), en: adresseEn(chemin, "en"), "x-default": adresseEn(chemin, "fr") },
+  };
+}

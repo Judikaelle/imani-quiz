@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { JournalFiltrable } from "@/components/menu/journal-filtrable";
 import { CHANGELOG, VERSION } from "@/lib/changelog";
-import { traductions } from "@/lib/i18n/serveur";
+import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
+import { alternatesDe } from "@/lib/seo/public";
 import { navTransition } from "@/lib/nav/transition";
+
+/** Une page publique : son titre, sa description et ses deux versions (lib/seo/public.ts). */
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, langue] = await Promise.all([traductions(), langueDeLaRequete()]);
+  return { title: t.nav.titres.nouveautes, description: t.meta.pages.nouveautes, alternates: alternatesDe("/nouveautes", langue) };
+}
 
 /**
  * Ce qui a changé dans le jeu, lisible depuis le menu.

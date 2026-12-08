@@ -18,6 +18,8 @@ import { CONTENU_ID } from "@/lib/nav/routes";
 import { Signature } from "@/components/ui/signature";
 import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
+import { LANGUES, type Langue } from "@/lib/i18n/langues";
+import { ADRESSE_DU_SITE } from "@/lib/seo/public";
 import { SystemBar } from "@/components/ui/system-bar";
 import "./globals.css";
 
@@ -66,9 +68,31 @@ const luciole = localFont({
   preload: false,
 });
 
+/** La forme qu'Open Graph attend : langue et pays. */
+const LOCALE_OG: Record<Langue, string> = { fr: "fr_FR", en: "en_US" };
+
+/**
+ * Ce que lisent les moteurs de recherche, les IA et les aperçus de liens.
+ *
+ * Une seule adresse fait foi, imaniquiz.co : les liens relatifs des
+ * métadonnées (canonique, versions par langue, image d'aperçu) s'y
+ * résolvent, même servis depuis tricky-quiz.vercel.app.
+ */
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await traductions();
-  return { title: t.meta.titre, description: t.meta.description };
+  const [t, langue] = await Promise.all([traductions(), langueDeLaRequete()]);
+  return {
+    metadataBase: new URL(ADRESSE_DU_SITE),
+    applicationName: t.meta.titre,
+    title: { default: t.meta.titreComplet, template: `%s · ${t.meta.titre}` },
+    description: t.meta.description,
+    openGraph: {
+      type: "website",
+      siteName: t.meta.titre,
+      locale: LOCALE_OG[langue],
+      alternateLocale: LANGUES.filter((l) => l !== langue).map((l) => LOCALE_OG[l]),
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

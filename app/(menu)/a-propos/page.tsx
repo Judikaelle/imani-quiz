@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { ANCRE_SOUTIEN, LIEN_DE_SOUTIEN, LIEN_DU_CODE } from "@/lib/a-propos";
 import { VERSION } from "@/lib/changelog";
-import { traductions } from "@/lib/i18n/serveur";
+import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
+import { alternatesDe } from "@/lib/seo/public";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 
 /**
@@ -19,6 +21,12 @@ const RAISONS = [
   { id: "ouvert", icone: "🔓", ton: "var(--candy-win)" },
   { id: "tous", icone: "🌈", ton: "var(--candy-magic)" },
 ] as const;
+
+/** Une page publique : son titre, sa description et ses deux versions (lib/seo/public.ts). */
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, langue] = await Promise.all([traductions(), langueDeLaRequete()]);
+  return { title: t.nav.titres.aPropos, description: t.meta.pages.aPropos, alternates: alternatesDe("/a-propos", langue) };
+}
 
 export default async function AProposPage() {
   const t = (await traductions()).pages.aPropos;
