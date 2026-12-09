@@ -222,8 +222,7 @@ export const fr = {
     connexion: "Connexion perdue — on réessaie…",
   },
   signature: {
-    studio: "La singerie grecque",
-    version: (v: string) => `· v${v}`,
+    version: (v: string) => `v${v}`,
   },
   erreur: {
     surtitre: "Aïe",
