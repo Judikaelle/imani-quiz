@@ -199,7 +199,8 @@ describe("la frise d'une question", () => {
   });
 
   it("au bout des trappes, le verdict tombe quand elles le disent, et tout le reste suit", () => {
-    const avant = friseDe(sans, 6);
+    // Le même format des deux côtés : l'Arène, par défaut depuis le 14/11, garde en plus le temps du grand reclassement.
+    const avant = friseDe(sans, 6, "urnes");
     const apres = friseDe(sans, 6, "urnes", 800, avant.verdict + 6_000);
     assert.equal(apres.verdict, avant.verdict + 6_000);
     assert.equal(apres.tableau - avant.tableau, 6_000);
@@ -237,7 +238,7 @@ describe("la frise d'une question", () => {
   });
 
   it("la course au classement tient le temps qu'il lui faut : le reclassement et la fin l'attendent", () => {
-    const courte = friseDe(sans, 6);
+    const courte = friseDe(sans, 6, "urnes");
     const longue = friseDe(sans, 6, "urnes", 6_000);
     assert.equal(longue.vagues, longue.tableau + 600);
     assert.equal(longue.reclassement, longue.vagues + 6_000);
@@ -294,7 +295,7 @@ describe("la forme du projecteur selon la table", () => {
 
   it("une petite table voit son projecteur raccourci : plus de scène des vedettes", () => {
     for (const n of [2, 4, 6]) {
-      assert.ok(friseDe(deuxVedettes, n).fin < friseDe(deuxVedettes, n, "foule").fin, `${n} joueurs`);
+      assert.ok(friseDe(deuxVedettes, n, "colonnes").fin < friseDe(deuxVedettes, n, "foule").fin, `${n} joueurs`);
     }
   });
 });

@@ -110,6 +110,27 @@ describe("les trappes", () => {
     assert.deepEqual(t.chutes.length, 1, "seule l'adversaire tombe");
   });
 
+  it("pas de face-à-face entre deux tuiles où personne n'est : elles tombent avec les autres (Tony, 9 décembre 2026)", () => {
+    // Toute la table sur la Seine : la Loire est vide, et l'adversaire tiré l'est souvent aussi.
+    const tous = Object.fromEntries(JOUEURS.map((u): [string, Rep] => [u, ["La Seine", "medium", 3_000]]));
+    let sansFace = 0;
+    let avecFace = 0;
+    for (let k = 0; k < 30; k++) {
+      const t = trappes(question(tous, { questionId: `vide-${k}` }));
+      if (t.face) {
+        avecFace++;
+        assert.ok(t.face.tuiles.includes("La Seine"), `vide-${k} : un face-à-face oppose au moins une tuile habitée`);
+        continue;
+      }
+      sansFace++;
+      assert.equal(t.chutes.length, 2, "deux trappes au plus, sans adversaire à part");
+      const derniere = Math.max(...TUILES.filter((x) => x !== "La Loire").map((x) => t.quand[x]));
+      assert.ok(derniere < t.verdict, "les trois fausses tombent avant que la bonne ne s'allume");
+      assert.equal(t.quand["La Loire"], t.verdict);
+    }
+    assert.ok(sansFace > 0 && avecFace > 0, `les deux cas se sont présentés (${sansFace} sans, ${avecFace} avec)`);
+  });
+
   it("un 🎯 qui tombe fait un choc", () => {
     const t = trappes(question(VOTES));
     const seine = t.chutes.find((c) => c.tuiles.includes("La Seine"))!;

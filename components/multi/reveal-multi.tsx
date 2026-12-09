@@ -16,13 +16,14 @@ import { BulleSi, classesDeLaTuile, etatDeLaTuile, mouvementDuJeton } from "@/co
 import { mancheDe, type SonDuRecap, sonsDe, tempsDe } from "@/lib/multi/recap-gros-plan";
 import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import { SceneArene } from "@/components/multi/arene";
-import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, histoireSansAutocollants, horlogeDeLArene, motsDeLEnonce, numeroDeLaCourse } from "@/lib/multi/arene";
+import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, histoireSansAutocollants, horlogeDeLArene, numeroDeLaCourse, PRELUDE_DE_CONFIANCE_MS, preludeDeConfiance } from "@/lib/multi/arene";
 import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
 import { SceneBataille } from "@/components/multi/bataille-au-temps";
 import { RecapGrosPlan } from "@/components/multi/recap-gros-plan";
 import {
   type Autocollant as DonneesDAutocollant,
   CHUTE_PAR_FIGURE_MS,
+  DEBUT_DES_TUILES_MS,
   debutDesTuiles,
   formatDuProjecteur,
   friseDe,
@@ -54,6 +55,8 @@ export function RevealMulti({
   playFx,
   onAvancer,
   onVoirClassement,
+  horlogeImposee = null,
+  preludeImpose = null,
 }: {
   /** Pour retrouver l'ordre où ce joueur a vu les propositions. */
   partieId: string;
@@ -67,6 +70,14 @@ export function RevealMulti({
   onAvancer: (depuis: number) => void;
   /** Quitte le projecteur pour soi seul. */
   onVoirClassement: () => void;
+  /**
+   * L'heure du projecteur, imposée de l'extérieur, en millisecondes — celle
+   * du serveur sinon. Le debug s'en sert pour lire, arrêter et rembobiner
+   * une partie fabriquée (components/debug/banc-de-l-arene.tsx).
+   */
+  horlogeImposee?: number | null;
+  /** Le debug force (vrai) ou interdit (faux) la révélation des confiances d'abord ; null : la table en décide. */
+  preludeImpose?: boolean | null;
 }) {
   const tr = useT();
   const m = tr.multi.reveal;
@@ -81,7 +92,8 @@ export function RevealMulti({
     () => (brute?.choices ? { ...brute, choices: ordreDesTuiles(brute.choices, brute.questionId, ordresVus[brute.questionId]) } : brute),
     [brute, ordresVus],
   );
-  const horlogePartagee = useHorlogePartagee(etat.revealElapsedMs, index);
+  const horlogeDuServeur = useHorlogePartagee(etat.revealElapsedMs, index);
+  const horlogePartagee = horlogeImposee ?? horlogeDuServeur;
   // Tenus par leur contenu, pas par l'état que le sondage renouvelle chaque
   // seconde : la course au classement ne se recalcule qu'à chaque question.
   const cleJoueurs = etat.joueurs.map((j) => j.username).join("\n");
@@ -148,6 +160,17 @@ export function RevealMulti({
     const T = tempsDe(M);
     return { M, T, sons: sonsDe(M, T) };
   }, [finale, classement, joueurs, recap, recapMots]);
+  // LA CONFIANCE D'ABORD, dans l'Arène, quand quelqu'un détonne (lib/multi/arene.ts) :
+  // les confiances se révèlent avant la question, et tout le reste part d'autant plus tard.
+  const prelude = useMemo(
+    () => (ligne && format === "arene" ? preludeDeConfiance(ligne, joueurs, preludeImpose) : null),
+    [ligne, format, joueurs, preludeImpose],
+  );
+  const decalage = prelude ? PRELUDE_DE_CONFIANCE_MS : 0;
+  // Il commence quand la question commencerait : après l'annonce, à la finale.
+  const debutDuPrelude = debutDesTuiles(finale) - DEBUT_DES_TUILES_MS;
+  // Tenu par sa valeur : un nouvel objet à chaque battement relancerait le peintre de la salle.
+  const preludeDeLaScene = useMemo(() => (prelude ? { p: prelude, debut: debutDuPrelude } : null), [prelude, debutDuPrelude]);
   // Les trappes et le face-à-face : quand chaque tuile tombe, puis la bonne
   // (lib/multi/trappes.ts). Le verdict de la frise vient d'elles.
   const trappes = useMemo(() => {
@@ -160,15 +183,15 @@ export function RevealMulti({
       series: seriesAvant(recap, index, joueurs),
       // Dans l'Arène, les figures volent jusqu'à leur tuile : la première
       // trappe attend qu'elles s'y soient posées (lib/multi/arene.ts).
-      finChute: debutDesTuiles(finale) + joueurs.length * CHUTE_PAR_FIGURE_MS + (format === "arene" ? DUREE_DU_VOL_MS : 0),
+      finChute: debutDesTuiles(finale) + decalage + joueurs.length * CHUTE_PAR_FIGURE_MS + (format === "arene" ? DUREE_DU_VOL_MS : 0),
       finale,
       moi: username,
       mots: tr.multi.si,
     });
-  }, [ligne, avant, joueurs, recap, index, finale, username, format, tr.multi.si]);
+  }, [ligne, avant, joueurs, recap, index, finale, username, format, tr.multi.si, decalage]);
   const frise = useMemo(
-    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale, grosPlan?.T.fin) : null),
-    [histoire, joueurs.length, format, course, trappes, finale, grosPlan],
+    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale, grosPlan?.T.fin, decalage) : null),
+    [histoire, joueurs.length, format, course, trappes, finale, grosPlan, decalage],
   );
   // Les sons de la course : un dépassement sur plusieurs à la fois suffit.
   const sonsDeLaCourse = useMemo(() => {
@@ -307,9 +330,12 @@ export function RevealMulti({
   const enonce = !enRecap && (
     <div className={`candy-card relative flex shrink-0 items-center gap-4 px-8 ${enArene ? "mb-4 justify-center py-4 text-center" : "mb-6 py-6"}`}>
       <p className={`min-w-0 flex-1 break-words font-extrabold leading-snug ${enArene ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}>
-        {enArene ? <EnonceQuiTombe key={ligne.question.id} texte={ligne.question.question} elapsed={elapsed} /> : ligne.question.question}
+        {enArene ? (
+          <EnonceRevele key={ligne.question.id} texte={ligne.question.question} elapsed={elapsed} debut={prelude ? debutDuPrelude + decalage : 0} />
+        ) : (
+          ligne.question.question
+        )}
       </p>
-      {enArene && <EnonceEnLumiere key={ligne.question.id} elapsed={elapsed} />}
       {histoire.surEnonce && (
         <Creneau largeur="9.5rem">
           {elapsed >= frise.verdict + 500 && (
@@ -367,7 +393,8 @@ export function RevealMulti({
     </div>
   );
   const laScene = (
-    <div className={enArene ? "arene-cadre min-h-0 min-w-0 flex-1" : "min-w-0"}>
+    // Dans l'Arène, la salle se range elle-même dans le cadre commun (plus bas) : pas de boîte autour d'elle.
+    <div className={enArene ? "contents" : "min-w-0"}>
       {gauche === "prelude" && (
         <p className="duel-pulse py-16 text-center text-sm font-black uppercase tracking-[0.2em] text-muted-foreground">
           {m.allume}
@@ -392,6 +419,7 @@ export function RevealMulti({
         <SceneArene
           {...petiteTable}
           course={bataille && course.bataille ? { bataille, debut: frise.vagues + course.bataille.debut, eclair, fete } : null}
+          prelude={preludeDeLaScene}
         />
       )}
       {gauche === "colonnes" && <SceneColonnes {...petiteTable} tempsLisible={tempsLisible} />}
@@ -438,6 +466,7 @@ export function RevealMulti({
       // Les urnes n'ont pas de scène des vedettes : leurs autocollants se collent sur leur ligne.
       vedettes={format === "urnes" && frise.enPlace !== null ? { liste: histoire.vedettes, enPlace: frise.enPlace } : undefined}
       epure={enArene}
+      remplir={enArene}
     />
   );
 
@@ -447,27 +476,39 @@ export function RevealMulti({
    * la hauteur, à côté de tout le reste ; l'énoncé centré sur l'arène, et non
    * sur la page ; le bouton à gauche, sous la salle.
    */
+  /*
+   * Le 9 décembre 2026 (Tony : « intègre le classement dans le design global »),
+   * le classement entre DANS le cadre de la salle : un seul panneau, la salle à
+   * gauche, le classement à droite derrière un pointillé, de la même hauteur.
+   * Ses lignes se partagent cette hauteur — grandes à deux, serrées à huit
+   * (components/multi/classement-en-direct.tsx, `remplir`).
+   */
   if (enArene) {
     return (
       <div
-        className="mx-auto grid h-dvh w-full max-w-[110rem] grid-cols-[minmax(0,1fr)_22rem] gap-6 overflow-hidden px-10 pb-5 pt-[max(3vh,4.5rem)]"
+        className="mx-auto flex h-dvh w-full max-w-[110rem] flex-col overflow-hidden px-10 pb-5 pt-[max(3vh,4.5rem)]"
         data-reveal-multi={scene}
         data-format={format}
       >
-        <div className="flex min-h-0 min-w-0 flex-col">
-          {enTete}
-          {enonce}
-          <div className="relative flex min-h-0 flex-1 flex-col">
-            {frise.annonce && elapsed < frise.annonce.a && <AnnonceDeLaFinale elapsed={elapsed} annonce={frise.annonce} />}
-            {laScene}
+        {enTete}
+        {enonce}
+        <div className="relative flex min-h-0 flex-1 flex-col">
+          {frise.annonce && elapsed < frise.annonce.a && <AnnonceDeLaFinale elapsed={elapsed} annonce={frise.annonce} />}
+          <div className="arene-cadre min-h-0 min-w-0 flex-1">
+            <div className="arene-ensemble" data-arene-ensemble="">
+              {gauche === "arene" ? (
+                laScene
+              ) : (
+                // Avant le départ, la place de la salle est gardée : le classement ne saute pas.
+                <div className="arene-salle arene-salle--attente">{laScene}</div>
+              )}
+              <div className="arene-ensemble__classement" data-joueurs={joueurs.length}>
+                {classementEnDirect}
+              </div>
+            </div>
           </div>
-          {boutons}
         </div>
-        {/* Le classement au milieu de la hauteur, quel que soit le nombre de joueurs (Tony, 30/11) : `my-auto`
-            le centre, et le laisse défiler depuis son haut s'il ne tient pas. */}
-        <div className="flex min-h-0 flex-col overflow-y-auto">
-          <div className="my-auto">{classementEnDirect}</div>
-        </div>
+        {boutons}
       </div>
     );
   }
@@ -506,37 +547,17 @@ export function RevealMulti({
 }
 
 /**
- * L'énoncé de l'Arène, mot par mot (lib/multi/arene.ts, `motsDeLEnonce`) : chaque mot
- * tombe à son tour. Des animations CSS, pour la fluidité — l'horloge partagée ne
- * bat que toutes les 60 ms —, calées sur elle au montage : un écran qui arrive en
- * cours de question les voit déjà posés.
+ * LE REVEAL DE LA QUESTION, SIMPLE (Tony, 2 décembre 2026 : « fais un truc plus
+ * simple ») : l'énoncé paraît en fondu en montant à peine. Une animation CSS,
+ * calée sur l'horloge au montage : un écran qui arrive en cours de question le
+ * trouve déjà là. `debut` : quand il paraît — plus tard quand les confiances se
+ * révèlent d'abord (`preludeDeConfiance`, lib/multi/arene.ts).
  */
-function EnonceQuiTombe({ texte, elapsed }: { texte: string; elapsed: number }) {
+function EnonceRevele({ texte, elapsed, debut }: { texte: string; elapsed: number; debut: number }) {
   const [depart] = useState(elapsed);
   return (
-    <>
-      {motsDeLEnonce(texte).map((m, k) =>
-        m.mot.trim() ? (
-          <span key={k} className="enonce-mot" style={{ animationDelay: `${Math.round(m.retard - depart)}ms` }}>
-            {m.mot}
-          </span>
-        ) : (
-          m.mot
-        ),
-      )}
-    </>
-  );
-}
-
-/**
- * Puis un reflet doré balaie la carte. Le soulignement au pointillé est retiré
- * (Tony, 1er décembre 2026), comme la pente des mots : l'énoncé se lit droit.
- */
-function EnonceEnLumiere({ elapsed }: { elapsed: number }) {
-  const [depart] = useState(elapsed);
-  return (
-    <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-      <span className="enonce-reflet" style={{ animationDelay: `${380 - depart}ms` }} />
+    <span className="enonce-revele" style={{ animationDelay: `${Math.round(debut - depart)}ms` }}>
+      {texte}
     </span>
   );
 }

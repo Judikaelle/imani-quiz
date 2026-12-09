@@ -144,6 +144,55 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.97.0",
+    date: "2026-12-09",
+    heure: "16:00",
+    pousseur: "Tony",
+    title: "L’Arène se dévoile, et son classement entre dans la salle",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le classement entre dans la salle**&nbsp;: dans l’Arène, la salle et le classement ne font plus qu’un panneau, le classement à droite derrière un pointillé, de la même hauteur. **Ses lignes se partagent cette hauteur**&nbsp;: grandes à deux, serrées à huit, avec leur texte et leur figure à la même échelle.",
+      },
+      {
+        kind: "changement",
+        text: "**Plus de pile ou face entre deux propositions où personne n’est**&nbsp;: quand ni la bonne réponse ni sa rivale n’ont de figure, le face-à-face et son «&nbsp;Si c’est ça&nbsp;» n’ont d’enjeu pour personne. Elles tombent avec les autres, et la bonne s’allume.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les propositions se lisent en entier dans l’Arène**&nbsp;: «&nbsp;Le gouffre Krube…&nbsp;» devient «&nbsp;Le gouffre Krubera-Voronja&nbsp;». Une proposition garde sa taille tant qu’elle tient, rétrécit un peu sur une ligne, puis passe sur deux lignes équilibrées — la trappe et les figures descendent d’autant.",
+      },
+      {
+        kind: "correctif",
+        text: "**Plus rien ne se cache dans l’Arène**&nbsp;: les temps de la course cherchent une place libre, loin des figures arrêtées et des autres temps&nbsp;; temps et chrono passent sous les coureuses au lieu de les couvrir&nbsp;; mon halo passe sous les figures et sous les propositions&nbsp;; les figures d’une proposition très choisie ne se cachent plus l’une l’autre&nbsp;; et au grand reclassement, la ligne qui monte passe bien devant celle qui descend.",
+      },
+      {
+        kind: "changement",
+        text: "**La question paraît en fondu** dans l’Arène, simplement. **Les propositions paraissent l’une après l’autre** et montent doucement à leur place — plus de chute, d’écrasement ni de poussière.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le grand reclassement**&nbsp;: dans l’Arène, le classement garde l’ordre d’avant la question pendant que les points arrivent, puis tout se reclasse d’un coup, une fois le calcul fini&nbsp;: les lignes se soulèvent, celles qui montent filent vers le haut dans une traînée verte, celles qui descendent plongent en rouge, les rangs basculent, et la couronne tombe sur le nouveau meneur dans un éclat d’or.",
+      },
+      {
+        kind: "ajout",
+        text: "**La confiance d’abord**&nbsp;: quand la table s’y prête, l’Arène révèle d’abord les niveaux de confiance — une bulle au-dessus de chaque figure, l’une après l’autre, et celle qui détonne en dernier, plus grande et cerclée d’or —, puis la question, puis les propositions, puis la réponse.",
+      },
+      {
+        kind: "ajout",
+        text: "**Une vraie aura dorée** entoure qui gagne le plus à la question&nbsp;: un cœur de lumière qui respire, des rayons fins qui tournent, des grains d’or qui montent. Seule bonne réponse&nbsp;: elle s’allume au verdict. Plusieurs&nbsp;: seulement sur la plus rapide, quand elle passe sa ligne dans la course — personne à égalité. Elle reste jusqu’à la fin de la question.",
+      },
+      {
+        kind: "correctif",
+        text: "**Le classement de l’Arène est arrondi de bout en bout**&nbsp;: la barre du score et les points qui arrivent suivent la forme de leur ligne, au lieu de rectangles en travers. **« Si c’est ça… » ne se cache plus**&nbsp;: la bulle se pose au-dessus de la rangée du haut, ou sous celle du bas, par-dessus tout — elle passait sous les figures et derrière la proposition d’en dessous. **Plus de «&nbsp;Clac&nbsp;!&nbsp;»** à l’ouverture d’une trappe, **plus de «&nbsp;La table est coupée en deux&nbsp;»**, et la jointure des deux battants n’est plus qu’un fil.",
+      },
+      {
+        kind: "ajout",
+        text: "**Debug › Outils › «&nbsp;Le reveal de l’Arène&nbsp;»**&nbsp;: le vrai projecteur sur une partie fabriquée (scorée par le vrai barème), avec ses réglages — de 2 à 8 à table, la situation, ma réponse et ma mise, la question, la finale —, une horloge qu’on lit, arrête et rembobine, les chevauchements cerclés de rouge en direct, et la liste de ce qui a changé, à cocher. Les réglages se rangent dans une colonne à côté de la scène&nbsp;: le classement reste visible.",
+      },
+    ],
+  },
+  {
     version: "0.96.0",
     date: "2026-12-08",
     heure: "14:55",
