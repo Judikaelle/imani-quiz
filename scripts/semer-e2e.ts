@@ -1,11 +1,8 @@
 /**
- * Sème de quoi jouer un parcours sur un compte ordinaire.
- *
- * Le compte de démonstration tire ses questions du code et ne voit jamais de
- * thème : l'écran de choix par manche lui est donc invisible, et le parcours
- * qui le vérifie ne pouvait que s'ignorer lui-même. Ce semis donne trois
- * thèmes de culture générale à la base de contenu jetable, pour qu'un second
- * compte y accède réellement.
+ * Sème de quoi jouer les parcours : trois thèmes de culture générale dans la
+ * base de contenu jetable. Tous les comptes les jouent, invités compris depuis
+ * le 9 décembre 2026 — avant, le compte de démonstration tirait dans le code
+ * et ne voyait jamais de thème.
  *
  * Idempotent : relancé, il ne duplique rien.
  */

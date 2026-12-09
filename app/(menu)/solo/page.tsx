@@ -5,7 +5,6 @@ import { DuelStage } from "@/components/quiz/duel-stage";
 import { CeQueTuRetiens } from "@/components/solo/ce-que-tu-retiens";
 import { SoloCreatePanel } from "@/components/solo/solo-create";
 import { traductions } from "@/lib/i18n/serveur";
-import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { NAV_FORWARD, navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
@@ -38,11 +37,8 @@ export default async function SoloConfigPage() {
   if (!username) return null; // proxy.ts garantit déjà une session
   const t = await traductions();
 
-  // Même règle qu'au duel : un compte de démonstration ne lit jamais le
-  // corpus, pas même la liste des matières.
-  const isDemo = isDemoUsername(username);
   const [allThemes, seances, retenues] = await Promise.all([
-    isDemo ? Promise.resolve([]) : listQuizThemes(),
+    listQuizThemes(),
     listerSeances(username),
     // Les retenues ne lisent que la base de jeu : un compte de démonstration a
     // les siennes, sur les questions de démonstration.

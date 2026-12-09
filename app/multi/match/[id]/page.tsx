@@ -14,7 +14,7 @@ export default async function MultiMatchRoomPage({ params }: { params: Promise<{
   if (!username) return null;
 
   const langue = await langueDeLaRequete();
-  const [themes, auSalon] = await Promise.all([listQuizThemes(), matieresDuSalon(username)]);
+  const [themes, auSalon] = await Promise.all([listQuizThemes(), matieresDuSalon()]);
   const themeNames = Object.fromEntries(themes.map((t) => [t.slug, nomDeMatiere(t.slug, t.name, langue)]));
 
   return (

@@ -79,7 +79,6 @@ export function LoginForm({ next }: { next: string }) {
         <input
           ref={identifiant}
           id="identifiant"
-          autoFocus
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder={t.connexion.identifiant}

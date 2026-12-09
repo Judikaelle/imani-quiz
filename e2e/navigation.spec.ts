@@ -93,6 +93,14 @@ test("la roue crantée ouvre les options, que la croix ou un clic à côté refe
   await expect(options).toBeVisible();
 });
 
+test("on joue sans compte, avec un pseudo seul", async ({ page }) => {
+  // Ce que trouve qui arrive de l'accueil public : pas d'inscription, un
+  // pseudo suffit (9 décembre 2026). Une session d'invité, donc sans debug.
+  await seConnecter(page, "Camille", "invite");
+  await expect(page.getByText(/Bienvenue, Camille/i)).toBeVisible();
+  await expect(page.locator('a[href="/debug"]')).toHaveCount(0);
+});
+
 test("le mode debug est fermé au compte de démonstration", async ({ page }) => {
   // La garde est côté serveur : masquer l'entrée du menu ne ferme pas une
   // adresse, et c'est l'adresse qu'on essaie ici.

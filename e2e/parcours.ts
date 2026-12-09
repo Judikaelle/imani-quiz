@@ -67,6 +67,7 @@ export async function attendreAdresse(page: Page, url: string | RegExp, timeout:
   await page.waitForURL(url, { timeout, waitUntil: "domcontentloaded" });
 }
 
+/** `identifiant` : un compte du roster, « demo » et son mot de passe partagé, ou « invite » — jouer sans compte. */
 export async function seConnecter(page: Page, prenom = "Testeuse", identifiant = "demo"): Promise<void> {
   await page.addInitScript(() => {
     try {
@@ -103,6 +104,22 @@ export async function seConnecter(page: Page, prenom = "Testeuse", identifiant =
     }
   });
   await page.goto("/login");
+  if (identifiant === "invite") {
+    // Jouer sans compte : un pseudo seul, sans identifiant ni mot de passe.
+    await page.getByLabel("Ton pseudo", { exact: true }).fill(prenom);
+    await page.getByRole("button", { name: /Jouer/ }).click();
+  } else {
+    await seConnecterAvecUnCompte(page, prenom, identifiant);
+  }
+  // On attend le menu, pas le titre : « Imani Quiz » s'affiche aussi sur
+  // l'écran de connexion, si bien qu'une attente sur lui passait avant même
+  // que le cookie ne soit posé — tous les parcours se jouaient alors sur la
+  // page de connexion, et leurs assertions négatives y passaient au vert.
+  await page.waitForURL("/", { timeout: 30_000 });
+  await expect(page.getByRole("link", { name: /Jouer/ }).first()).toBeVisible({ timeout: 30_000 });
+}
+
+async function seConnecterAvecUnCompte(page: Page, prenom: string, identifiant: string): Promise<void> {
   await page.getByPlaceholder("Identifiant").fill(identifiant);
   await page.getByPlaceholder("Mot de passe").fill(E2E_MOT_DE_PASSE);
   // Ce champ n'apparaît que pour le compte de démonstration.
@@ -110,12 +127,6 @@ export async function seConnecter(page: Page, prenom = "Testeuse", identifiant =
   // prénom vient du compte.
   if (identifiant.startsWith("demo")) await page.getByPlaceholder(/Ton pseudo/).fill(prenom);
   await page.getByRole("button", { name: "Se connecter" }).click();
-  // On attend le menu, pas le titre : « Imani Quiz » s'affiche aussi sur
-  // l'écran de connexion, si bien qu'une attente sur lui passait avant même
-  // que le cookie ne soit posé — tous les parcours se jouaient alors sur la
-  // page de connexion, et leurs assertions négatives y passaient au vert.
-  await page.waitForURL("/", { timeout: 30_000 });
-  await expect(page.getByRole("link", { name: /Jouer/ }).first()).toBeVisible({ timeout: 30_000 });
 }
 
 /**

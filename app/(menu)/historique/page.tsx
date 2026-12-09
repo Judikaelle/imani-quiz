@@ -2,7 +2,6 @@ import { nomDeMatiere } from "@/lib/i18n/matieres";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { ViewTransition } from "react";
 import { ListeDesParties } from "@/components/historique/liste-des-parties";
-import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { navTransition } from "@/lib/nav/transition";
 import { libelleDesMatieres } from "@/lib/quiz/matieres";
@@ -30,7 +29,7 @@ export default async function HistoriquePage() {
     // Toutes, ou presque : l'écran Entraînement n'en montre que les six dernières.
     listerSeances(username, 500),
     // Un compte de démonstration ne lit jamais le corpus, pas même la liste des matières.
-    isDemoUsername(username) ? Promise.resolve([]) : listQuizThemes(),
+    listQuizThemes(),
   ]);
   const nomDe = new Map(themes.map((t) => [t.slug, nomDeMatiere(t.slug, t.name, langue)]));
   const lignes = historiqueDe({ resultats, matchs, seances }, username, (theme) => libelleDesMatieres(theme, (slug) => nomDe.get(slug), t));

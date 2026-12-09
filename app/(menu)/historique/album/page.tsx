@@ -4,7 +4,6 @@ import { ViewTransition } from "react";
 import { AlbumDAutocollants } from "@/components/album/album";
 import { albumDe, succesDe } from "@/lib/album/catalogue";
 import { lireAutocollantsGagnes } from "@/lib/album/lire";
-import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
@@ -21,7 +20,7 @@ export default async function AlbumPage() {
   const [gagnes, themes] = await Promise.all([
     lireAutocollantsGagnes(username),
     // Un compte de démonstration ne lit jamais le corpus, pas même la liste des matières.
-    isDemoUsername(username) ? Promise.resolve([]) : listQuizThemes(),
+    listQuizThemes(),
   ]);
 
   return (

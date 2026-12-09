@@ -46,7 +46,7 @@ export default async function RoyaleRoomPage({ params }: { params: Promise<{ id:
     <>
       <DuelStage />
       <ViewTransition {...navTransition}>
-        <RoyalePlay partieId={id} username={username} themes={await matieresDuSalon(username)} />
+        <RoyalePlay partieId={id} username={username} themes={await matieresDuSalon()} />
       </ViewTransition>
     </>
   );

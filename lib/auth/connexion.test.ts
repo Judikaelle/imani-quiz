@@ -111,3 +111,30 @@ describe("le prénom d'un compte de démonstration", () => {
     assert.equal((await verifierConnexion({ identifiant: "demo", motDePasse: BON, adresse: null, prenom: "Pierrette" })).ok, true);
   });
 });
+
+describe("verifierInvite — jouer sans compte", () => {
+  it("laisse entrer avec un pseudo seul, sans mot de passe", async () => {
+    const { verifierInvite } = await import("./connexion");
+    assert.deepEqual(verifierInvite("Camille"), { ok: true });
+  });
+
+  it("garde les refus du pseudo d'invité", async () => {
+    const { verifierInvite } = await import("./connexion");
+    assert.deepEqual(verifierInvite("   "), { ok: false, erreur: "pseudo-manquant" });
+    assert.deepEqual(verifierInvite("Pierre"), { ok: false, erreur: "pseudo-d-un-compte" });
+    assert.deepEqual(verifierInvite("👾 Bip"), { ok: false, erreur: "pseudo-imite-un-bot" });
+  });
+
+  it("se ferme quand le compte « demo » quitte le roster", async () => {
+    // C'est l'interrupteur : sans lui, la session d'invité posée ne serait de
+    // toute façon pas reconnue (compteDeSession), et l'invité tournerait en rond.
+    const { verifierInvite } = await import("./connexion");
+    const avant = process.env.AUTH_USERS;
+    process.env.AUTH_USERS = JSON.stringify(JSON.parse(avant!).filter((u: { username: string }) => u.username !== "demo"));
+    try {
+      assert.deepEqual(verifierInvite("Camille"), { ok: false, erreur: "invites-fermes" });
+    } finally {
+      process.env.AUTH_USERS = avant;
+    }
+  });
+});
