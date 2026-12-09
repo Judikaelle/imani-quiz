@@ -4326,6 +4326,53 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   width: min(100cqw, calc(100cqh * 1.6));
   flex-shrink: 0;
 }
+/* LA SALLE ET LE CLASSEMENT, UN SEUL PANNEAU (Tony, 9 décembre 2026 :
+   « intègre le classement dans le design global ») : le cadre de la salle
+   s'élargit d'une colonne, le classement, derrière un pointillé — celui des
+   gradins. `--h` : la hauteur que la fenêtre laisse, ou celle que la largeur
+   permet une fois la colonne ôtée (la salle garde son 1,6). */
+.arene-ensemble {
+  --col: clamp(18rem, 26cqw, 27rem);
+  --bord: 3px;
+  --h: min(100cqh, calc((100cqw - var(--col)) / 1.6 + 2 * var(--bord)));
+  display: flex;
+  flex-shrink: 0;
+  height: var(--h);
+  width: calc((var(--h) - 2 * var(--bord)) * 1.6 + var(--col) + 2 * var(--bord));
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: var(--bord) solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  background: color-mix(in srgb, var(--card) 70%, var(--background));
+  box-shadow: 0 10px 0 -2px color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+.arene-ensemble .arene-salle {
+  width: calc((var(--h) - 2 * var(--bord)) * 1.6);
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 0;
+}
+.arene-salle--attente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1.6;
+}
+.arene-ensemble__classement {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.1rem 0.9rem;
+  /* Le classement est la tribune de la salle : un ton plus sombre, et le pointillé des gradins pour la séparer. */
+  background-color: color-mix(in srgb, var(--background) 45%, transparent);
+  background-image:
+    radial-gradient(ellipse 120% 40% at 50% 0%, color-mix(in srgb, var(--candy-gold) 7%, transparent), transparent 70%),
+    radial-gradient(circle, color-mix(in srgb, var(--foreground) 22%, transparent) 1.6px, transparent 2px);
+  background-size: auto, 6px 14px;
+  background-position: 0 0, left top;
+  background-repeat: no-repeat, repeat-y;
+}
 .arene-monde {
   position: absolute;
   inset: 0;
@@ -4367,31 +4414,55 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   box-shadow: 0 0.38cqw 0 var(--candy-shadow);
   transition: background-color 0.25s, box-shadow 0.25s;
 }
+/* La réponse en entier (Tony, 9 décembre 2026) : plus de « Le gouffre Krube… ».
+   `--echelle-du-texte` vient de `texteDeLaTuile` (lib/multi/arene.ts) : sa taille
+   tant qu'elle tient, un peu plus petite sur une ligne, puis deux lignes
+   équilibrées — et la trappe descend sous elles. */
 .arene-tuile__texte {
   position: absolute;
   left: 1.1cqw;
   right: 1.1cqw;
   top: 0.7cqw;
   font-weight: 900;
-  font-size: 1.9cqw;
+  font-size: calc(1.9cqw * var(--echelle-du-texte, 1));
   line-height: 1.15;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+.arene-tuile--deux-lignes .arene-tuile__texte {
+  top: 0.5cqw;
+  line-height: 1.05;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.arene-tuile--deux-lignes .arene-plancher {
+  top: calc(0.5cqw + 2 * 1.05 * 1.9cqw * var(--echelle-du-texte, 1) + 0.4cqw);
 }
 /* Le plancher de la trappe de la Royale, posé dans le bas de la tuile : ses
    classes (`trappe-plancher`, `trappe-trou`, `trappe-vantail`, `trappe-clac`)
    font le dessin, et ces règles les branchent sur les attributs de la tuile,
    comme `.trappe-dalle` le fait dans la Royale. */
+/* La jointure des deux battants, à peine marquée : le trait du milieu se
+   voyait comme une barre (Tony, 2 décembre 2026). Les battants se touchent
+   sans bordure ni ombre au milieu, et un fil clair très fin dit qu'ils sont
+   deux. */
+.arene-plancher .trappe-vantail {
+  box-shadow: inset 0 0.15cqw 0.3cqw rgb(10 4 20 / 0.18);
+}
+.arene-plancher .trappe-vantail--g {
+  border-right: 0;
+  width: calc(50% + 0.5px);
+  background-image: linear-gradient(to left, color-mix(in srgb, var(--foreground) 7%, transparent) 0.06cqw, transparent 0.06cqw);
+}
+.arene-plancher .trappe-vantail--d {
+  width: calc(50% + 0.5px);
+}
 .arene-plancher {
   position: absolute;
   inset: 34% 3.5% 7% 3.5%;
   min-height: 0;
   margin: 0;
-}
-.arene-plancher .trappe-clac {
-  font-size: 2.6cqw;
-  -webkit-text-stroke: 0.5cqw var(--candy-ink);
 }
 .arene-tuile[data-tremble] {
   animation: trappe-tremble 90ms linear infinite;
@@ -4424,10 +4495,6 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 .arene-tuile[data-refermee] .trappe-vantail--d {
   animation: trappe-referme-d 450ms cubic-bezier(0.3, 0, 0.3, 1) both;
 }
-.arene-tuile[data-clac] .trappe-clac {
-  opacity: 1;
-  scale: 1;
-}
 @media (prefers-reduced-motion: reduce) {
   .arene-tuile[data-tremble],
   .arene-tuile[data-ouverte] .trappe-vantail,
@@ -4445,9 +4512,19 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   box-shadow: 0 0 0 0.3cqw var(--foreground), 0 0 3cqw 0.6cqw color-mix(in srgb, var(--candy-win) 70%, transparent);
 }
 /* « Si c'est ça » sous la tuile, et non dessus : la bulle cachait les figures posées. */
-.arene-tuile .multi-si {
-  bottom: auto;
-  top: calc(100% + 0.5cqw);
+/* « Si c'est ça… », posée hors de la tuile (`placeDeLEtiquette`), par-dessus
+   tuiles et figures : dans la tuile, elle passait dessous (2 décembre 2026). */
+.arene-si {
+  z-index: 135;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.arene-si .multi-si {
+  position: static;
+  translate: none;
+  display: block;
+  max-width: 22cqw;
+  font-size: 1.15cqw;
 }
 .arene-figure {
   width: 6.25cqw;
@@ -4457,10 +4534,12 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 .arene-figure--partie {
   opacity: 0.55;
 }
+/* Posé par le peintre sur ma figure, sous les tuiles (5) et sous toutes les figures (20 et plus). */
 .arene-halo {
-  position: absolute;
-  inset: -40%;
-  z-index: -1;
+  z-index: 4;
+  width: 11.25cqw;
+  height: 11.25cqw;
+  pointer-events: none;
   border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--candy-gold) 45%, transparent), transparent 62%);
 }
@@ -4647,8 +4726,10 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   color: var(--foreground);
   border-color: color-mix(in srgb, var(--foreground) 35%, transparent);
 }
+/* Sous les figures (20 et plus) : une coureuse qui rentre à son siège passe devant
+   les drapeaux plantés, au lieu de passer dessous (Tony, 9 décembre 2026). */
 .arene-drapeau {
-  z-index: 115;
+  z-index: 18;
   opacity: 0;
   white-space: nowrap;
   font-weight: 900;
@@ -4684,8 +4765,11 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   line-height: 1;
   color: var(--candy-ink);
 }
+/* Sous les figures, comme les drapeaux : posée au milieu de la piste, l'horloge
+   cachait les coureuses des anneaux du dedans pendant six secondes (sonde du
+   9 décembre 2026, à huit). */
 .arene-horloge {
-  z-index: 115;
+  z-index: 17;
   transform: translate(-50%, -50%);
   display: grid;
   justify-items: center;
@@ -4804,82 +4888,302 @@ html[data-gamepad="on"] [data-touche="clavier"] {
     display: none;
   }
 }
-.arene-halo-juste {
+/* LE GRAND RECLASSEMENT (2 décembre 2026, lib/multi/grand-reclassement.ts) :
+   à la fin du calcul des points, les lignes se soulèvent, voyagent (la
+   transition de `top` est posée ligne par ligne), et à l'arrivée les rangs
+   basculent ; qui monte laisse une traînée verte, qui descend plonge en rouge,
+   le nouveau meneur reçoit sa couronne dans un éclat d'or. Les temps viennent
+   de variables posées sur la ligne : --reclasse-depart, --reclasse-arrivee,
+   --reclasse-duree. Les animations portent `scale`, jamais `transform` (la
+   ligne s'en sert pour trembler ailleurs). */
+.reclasse-leve {
+  animation: reclasse-leve var(--reclasse-duree, 1s) cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+@keyframes reclasse-leve {
+  0% {
+    scale: 1;
+  }
+  14% {
+    scale: 1.035;
+    box-shadow: 0 0.9rem 1.6rem -0.6rem rgb(0 0 0 / 0.55);
+  }
+  82% {
+    scale: 1.035;
+    box-shadow: 0 0.9rem 1.6rem -0.6rem rgb(0 0 0 / 0.55);
+  }
+  100% {
+    scale: 1;
+  }
+}
+/* Qui monte : une lueur verte qui s'allume au départ et s'éteint après l'arrivée, et une traînée sous la ligne. */
+.reclasse-monte::after {
+  content: "";
   position: absolute;
-  inset: -16%;
+  left: 8%;
+  right: 8%;
+  top: 55%;
+  height: 160%;
+  z-index: -2;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--candy-win) 55%, transparent), transparent);
+  filter: blur(0.5rem);
+  opacity: 0;
+  animation: reclasse-trainee calc(var(--reclasse-arrivee) - var(--reclasse-depart) + 500ms) ease-out var(--reclasse-depart) both;
+}
+.reclasse-monte {
+  animation:
+    reclasse-leve var(--reclasse-duree, 1s) cubic-bezier(0.3, 0.7, 0.3, 1) both,
+    reclasse-lueur-verte 1.4s ease-out var(--reclasse-depart) both;
+}
+@keyframes reclasse-trainee {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes reclasse-lueur-verte {
+  0% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  30% {
+    box-shadow: 0 0 0 3px var(--candy-win), 0 0 26px 6px color-mix(in srgb, var(--candy-win) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+/* Qui descend : il rougit et accuse le coup en arrivant. */
+.reclasse-recule {
+  animation:
+    reclasse-leve var(--reclasse-duree, 1s) cubic-bezier(0.3, 0.7, 0.3, 1) both,
+    reclasse-lueur-rouge 900ms ease-out var(--reclasse-arrivee) both;
+}
+@keyframes reclasse-lueur-rouge {
+  0% {
+    box-shadow: 0 0 0 3px var(--candy-lose), 0 0 20px 4px color-mix(in srgb, var(--candy-lose) 50%, transparent);
+    translate: 0 0;
+  }
+  15% {
+    translate: -4px 0;
+  }
+  30% {
+    translate: 4px 0;
+  }
+  45% {
+    translate: -2px 0;
+  }
+  60% {
+    translate: 0 0;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    translate: 0 0;
+  }
+}
+/* Le rang bascule sur sa nouvelle valeur, à l'arrivée. */
+.reclasse-rang {
+  display: inline-block;
+  animation: reclasse-rang 420ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes reclasse-rang {
+  from {
+    rotate: x 90deg;
+    opacity: 0;
+  }
+  to {
+    rotate: x 0deg;
+    opacity: 1;
+  }
+}
+/* Le nouveau meneur : la couronne tombe en tournoyant, un éclat d'or part de la ligne. */
+.reclasse-couronne {
+  animation: reclasse-couronne 700ms cubic-bezier(0.3, 1.3, 0.5, 1) var(--reclasse-arrivee) both;
+}
+@keyframes reclasse-couronne {
+  from {
+    translate: 0 -2.2rem;
+    rotate: -200deg;
+    scale: 1.8;
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+  }
+}
+.reclasse-eclat {
+  position: absolute;
+  inset: -0.35rem;
+  z-index: -3;
+  border-radius: 999px;
+  pointer-events: none;
+  border: 3px solid var(--candy-gold);
+  box-shadow: 0 0 2.2rem 0.6rem color-mix(in srgb, var(--candy-gold) 55%, transparent);
+  opacity: 0;
+  animation: reclasse-eclat 1.1s ease-out var(--reclasse-arrivee) both;
+}
+@keyframes reclasse-eclat {
+  0% {
+    opacity: 1;
+    scale: 0.96;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.12;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reclasse-leve,
+  .reclasse-monte,
+  .reclasse-recule,
+  .reclasse-rang,
+  .reclasse-couronne,
+  .reclasse-eclat,
+  .reclasse-monte::after {
+    animation: none;
+  }
+}
+/* LA CONFIANCE D'ABORD (2 décembre 2026) : l'emoji de la confiance de chacun,
+   dans une bulle au-dessus de sa figure ; celle de qui détonne, plus grande et
+   cerclée d'or. Le peintre pose opacité, place et échelle (`bulleDeConfianceA`). */
+.arene-confiance {
+  z-index: 132;
+  display: grid;
+  place-items: center;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  border-radius: 50%;
+  background: #fffdf5;
+  border: 0.2cqw solid var(--candy-ink);
+  box-shadow: 0 0.3cqw 0 var(--candy-ink);
+  font-family: "Firefox Emoji", system-ui, sans-serif;
+  font-size: 2.5cqw;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.arene-confiance--vedette {
+  border-color: var(--candy-gold);
+  box-shadow:
+    0 0.3cqw 0 var(--candy-ink),
+    0 0 0 0.35cqw color-mix(in srgb, var(--candy-gold) 55%, transparent),
+    0 0 2.4cqw 0.6cqw color-mix(in srgb, var(--candy-gold) 60%, transparent);
+}
+/* L'AURA DE QUI A BON (Tony, 2 décembre 2026 : « une vraie aura, couleur or,
+   jolie, en mode grand sachant » — l'anneau d'avant n'en était pas une). Un
+   cœur de lumière dorée qui respire, des rayons fins qui tournent lentement
+   derrière la figure, et quelques grains d'or qui montent. Le peintre pose
+   l'opacité et l'échelle de l'ensemble (`lumiereA`, halo). */
+.arene-aura {
+  position: absolute;
+  inset: -115%;
   z-index: -1;
   border-radius: 50%;
-  box-shadow: 0 0 0 0.25cqw color-mix(in srgb, var(--candy-win) 85%, white), 0 0 1.9cqw 0.5cqw color-mix(in srgb, var(--candy-win) 55%, transparent);
   opacity: 0;
+  pointer-events: none;
+}
+.arene-aura__rayons {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--candy-gold) 75%, transparent) 0deg 3deg, transparent 3deg 14deg);
+  mask-image: radial-gradient(circle closest-side, #000 18%, transparent 75%);
+  animation: arene-aura-tourne 14s linear infinite;
+}
+.arene-aura__coeur {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 248 214 / 1) 0%,
+    color-mix(in srgb, var(--candy-gold) 92%, white) 26%,
+    color-mix(in srgb, var(--candy-gold) 60%, transparent) 50%,
+    transparent 72%
+  );
+  filter: blur(0.25cqw);
+  animation: arene-aura-respire 2.6s ease-in-out infinite;
+}
+.arene-aura__grain {
+  position: absolute;
+  left: var(--x);
+  bottom: 30%;
+  width: 0.6cqw;
+  height: 0.6cqw;
+  border-radius: 50%;
+  background: #fff3c4;
+  box-shadow: 0 0 0.6cqw 0.15cqw color-mix(in srgb, var(--candy-gold) 80%, transparent);
+  opacity: 0;
+  animation: arene-aura-grain 2.8s ease-out infinite;
+  animation-delay: var(--retard);
+}
+@keyframes arene-aura-tourne {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes arene-aura-respire {
+  0%,
+  100% {
+    scale: 0.92;
+    opacity: 0.85;
+  }
+  50% {
+    scale: 1.06;
+    opacity: 1;
+  }
+}
+@keyframes arene-aura-grain {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -2.6cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arene-aura__rayons,
+  .arene-aura__coeur,
+  .arene-aura__grain {
+    animation: none;
+  }
 }
 /* L'ENTRÉE (30/11/2026) : la poussière de grains d'une tuile qui se pose, et
    l'énoncé dont les mots tombent, puis le reflet et le pointillé. */
-.arene-poussiere {
-  z-index: 6;
-  pointer-events: none;
-  opacity: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--foreground) 70%, transparent) 1.2px, transparent 1.6px) 0 0 / 0.9cqw 0.9cqw;
-  mask-image: radial-gradient(ellipse closest-side, transparent 45%, #000 60%, transparent 100%);
-}
-/* Les mots se posent droits, sans grossir ni pencher : grossis et penchés, ils
-   se lisaient de travers (Tony, 1er décembre 2026). */
-.enonce-mot {
+/* LE REVEAL DE LA QUESTION, simple (2 décembre 2026) : un fondu qui monte à peine. */
+.enonce-revele {
   display: inline-block;
-  animation: enonce-mot-tombe 320ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  animation: enonce-parait 500ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
-@keyframes enonce-mot-tombe {
+@keyframes enonce-parait {
   from {
     opacity: 0;
-    translate: 0 -0.35em;
+    translate: 0 0.3em;
   }
   to {
     opacity: 1;
     translate: 0 0;
   }
 }
-.enonce-reflet {
-  position: absolute;
-  inset: -20% auto -20% 0;
-  width: 22%;
-  translate: -120% 0;
-  rotate: 18deg;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--candy-gold) 45%, transparent), transparent);
-  animation: enonce-reflet 650ms ease-in-out both;
-}
-@keyframes enonce-reflet {
-  from {
-    left: 0;
-    translate: -120% 0;
-  }
-  to {
-    left: 100%;
-    translate: 20% 0;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .enonce-mot,
-  .enonce-reflet {
+  .enonce-revele {
     animation-duration: 1ms;
-  }
-}
-/* Le suspense, avant le verdict (30/11/2026). Les affiches des situations, leur
-   pluie d'emoji et leurs halos sont retirés avec les autocollants (Tony, 01/12). */
-.arene-suspense {
-  z-index: 130;
-  transform: translate(-50%, -50%);
-  font-weight: 900;
-  font-size: 2.2cqw;
-  white-space: nowrap;
-  color: var(--candy-gold);
-  -webkit-text-stroke: 0.15cqw var(--candy-ink);
-  paint-order: stroke fill;
-  animation: duel-pulse 0.9s ease-in-out infinite;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .arene-suspense {
-    animation: none;
   }
 }
 .arene-voile {

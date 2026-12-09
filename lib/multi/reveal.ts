@@ -1,6 +1,7 @@
 import type { DetailDesPoints } from "@/lib/multi/course-au-classement";
 import { DUREE_DU_PODIUM_MS } from "@/lib/multi/podium";
 import { REPLI_DU_REVEAL_MS } from "@/lib/multi/regles";
+import { GRAND_RECLASSEMENT_MS } from "@/lib/multi/grand-reclassement";
 import { rareteDe, type Rarete } from "@/lib/reveal/rarete";
 import type { Confidence } from "@/lib/quiz/confidence";
 
@@ -330,8 +331,14 @@ export function friseDe(
   finale = false,
   /** Ce que dure la fin de partie : le récap dure selon la partie qu'il raconte. */
   dureeDeLaFin = DUREE_DU_PODIUM_MS,
+  /**
+   * Le temps pris AVANT la question par la révélation des confiances, dans
+   * l'Arène (`preludeDeConfiance`, lib/multi/arene.ts) : tout le reste —
+   * figures, trappes, verdict, course — part d'autant plus tard.
+   */
+  prelude = 0,
 ): Frise {
-  const tuiles = debutDesTuiles(finale);
+  const tuiles = debutDesTuiles(finale) + prelude;
   const verdict = verdictDesTrappes ?? tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
   const n = histoire.vedettes.length;
   let t = verdict + 1_600;
@@ -354,7 +361,10 @@ export function friseDe(
   // Dans les urnes, les vedettes se collent sur leur ligne une fois le
   // tableau rangé : avant, elles glisseraient avec elle.
   if (format === "urnes" && n > 0) enPlace = reclassement + 500;
-  const stickerDuTableau = (format === "urnes" && enPlace !== null ? enPlace + n * VEDETTE_EN_PLACE_MS : reclassement) + 900;
+  // Dans l'Arène, le grand reclassement se joue après le calcul des points
+  // (lib/multi/grand-reclassement.ts) : la frise lui garde son temps.
+  const apresLeReclassement = format === "arene" ? GRAND_RECLASSEMENT_MS : 900;
+  const stickerDuTableau = (format === "urnes" && enPlace !== null ? enPlace + n * VEDETTE_EN_PLACE_MS : reclassement) + apresLeReclassement;
   return {
     tuiles,
     verdict,
@@ -365,7 +375,8 @@ export function friseDe(
     reclassement,
     stickerDuTableau,
     finDePartie: finale ? stickerDuTableau + 900 : null,
-    annonce: finale ? { de: 0, a: tuiles - 350 } : null,
+    // L'annonce de la finale passe avant le prélude des confiances : il ne la prolonge pas.
+    annonce: finale ? { de: 0, a: tuiles - prelude - 350 } : null,
     fin: stickerDuTableau + 900 + (finale ? dureeDeLaFin : 0),
   };
 }

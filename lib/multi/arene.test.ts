@@ -7,8 +7,19 @@ import {
   feteDe,
   medailleA,
   MEDAILLE_A_LA_HANCHE,
+  bulleDeConfianceA,
+  PRELUDE_DE_CONFIANCE_MS,
+  preludeDeConfiance,
+  quandSaConfianceSeRevele,
+  auraA,
   placeDeLEtiquette,
   placeDuDrapeau,
+  texteDeLaTuile,
+  largeurDuTexte,
+  LARGEUR_DU_TEXTE_DE_TUILE,
+  ECHELLE_MINIMALE_D_UNE_LIGNE,
+  ECHELLE_MINIMALE_DE_DEUX_LIGNES,
+  ECART_MINIMAL_SUR_LA_TUILE,
   CONFETTIS,
   confettiA,
   ondeA,
@@ -80,7 +91,7 @@ function plan(
     moi: "tony",
   });
   // La course part bien après le verdict, comme dans la frise : après les vedettes et le début du tableau.
-  const bataille = avecCourse ? batailleDe({ reponses: q.reponses, ordre: [...joueurs].reverse(), vitesse: null }) : null;
+  const bataille = avecCourse ? batailleDe({ reponses: q.reponses, ordre: [...joueurs].reverse(), vitesse: joueurs.find((u) => q.reponses[u]?.correct) ?? null }) : null;
   const course = bataille ? { bataille, debut: trappes.verdict + 4_000, fete } : null;
   return planDArene({ ligne: q, tuiles: TUILES, joueurs, partis, trappes, debut: DEBUT_DES_TUILES_MS, pasParFigure: CHUTE_PAR_FIGURE_MS, course });
 }
@@ -197,6 +208,23 @@ describe("les temps de l'Arène", () => {
     assert.equal(p.gros, "Sydney");
     const chutes = new Set(p.figures.filter((f) => f.choix === "Sydney").map((f) => f.chute));
     assert.equal(chutes.size, 1);
+  });
+
+  // Tony, 9 décembre 2026 : « des éléments cachés sous d'autres ». Le gros
+  // groupe se serrait de 30 % : à 62 × 0,7, une figure passait derrière l'autre.
+  it("serrées sur la tuile du gros groupe, les figures ne se cachent pas l'une l'autre", () => {
+    const p = plan(["Canberra", "Sydney", "Sydney", "Sydney", "Sydney", "Sydney"]);
+    assert.equal(p.gros, "Sydney");
+    // Pendant toute la pose, déambulation comprise, jusqu'à la première trappe.
+    const premiere = Math.min(...Object.values(p.trappes.quand));
+    for (let t = p.finPose + 600; t < premiere; t += 97) {
+      const xs = p.figures
+        .filter((f) => f.choix === "Sydney")
+        .map((f) => poseA(p, f, t).x)
+        .sort((a, b) => a - b);
+      for (let k = 1; k < xs.length; k++)
+        assert.ok(xs[k] - xs[k - 1] >= ECART_MINIMAL_SUR_LA_TUILE - 6, `à ${t} ms, écart ${k} : ${(xs[k] - xs[k - 1]).toFixed(1)}`);
+    }
   });
 });
 
@@ -460,35 +488,31 @@ describe("l'entrée de la question et de ses réponses", () => {
     assert.ok(dernier + 250 <= 700, `le dernier mot posé à ${dernier + 250} ms`);
   });
 
-  it("une tuile n'est pas là avant sa sortie, puis tombe d'en haut", () => {
-    const e0 = entreeDeTuileA(0, 0);
-    assert.equal(e0.a, 0);
-    const milieu = entreeDeTuileA(0, 260);
-    assert.ok(milieu.a > 0 && milieu.dy < 0, "en l'air, au-dessus de sa place");
-    assert.ok(entreeDeTuileA(0, 120).dy < entreeDeTuileA(0, 300).dy, "elle descend vers sa place, elle ne monte pas");
+  it("une tuile n'est pas là avant sa sortie, puis monte doucement à sa place, sans dépasser", () => {
+    assert.equal(entreeDeTuileA(0, 0).a, 0);
+    let avant = entreeDeTuileA(0, 60);
+    for (let t = 80; t <= 600; t += 20) {
+      const e = entreeDeTuileA(0, t);
+      assert.ok(e.dy >= 0 && e.dy <= avant.dy, `à ${t} ms elle monte vers sa place, jamais au-delà`);
+      assert.ok(e.s <= 1 && e.s >= avant.s, `à ${t} ms elle grandit sans rebondir`);
+      avant = e;
+    }
+    assert.deepEqual(entreeDeTuileA(0, 2_000), { dy: 0, s: 1, a: 1 });
   });
 
   it("toutes les tuiles sont posées avant que la première figure ne quitte son siège, à quatre comme à six", () => {
     const p = plan(choix);
     const premier = Math.min(...p.figures.filter((f) => f.depart !== null).map((f) => f.depart!));
-    for (let k = 0; k < 6; k++) {
-      const e = entreeDeTuileA(k, premier);
-      assert.ok(e.a === 1 && e.dy === 0, `tuile ${k} posée à ${premier} ms`);
-    }
+    for (let k = 0; k < 6; k++) assert.deepEqual(entreeDeTuileA(k, premier), { dy: 0, s: 1, a: 1 }, `tuile ${k} posée à ${premier} ms`);
   });
 
-  it("elles se posent dans l'ordre de l'écran, et s'écrasent un instant en touchant", () => {
-    const pose = (k: number) => {
+  it("elles paraissent dans l'ordre de l'écran", () => {
+    const paraît = (k: number) => {
       let t = 0;
-      // Posée, c'est arrivée à sa place ET visible : avant sa sortie, elle est à sa place mais absente.
-      while (!(entreeDeTuileA(k, t).dy === 0 && entreeDeTuileA(k, t).a === 1)) t += 5;
+      while (entreeDeTuileA(k, t).a === 0) t += 5;
       return t;
     };
-    assert.ok(pose(0) < pose(1) && pose(1) < pose(2) && pose(2) < pose(3));
-    const t = pose(1);
-    assert.ok(entreeDeTuileA(1, t + 30).sy < 1, "écrasée");
-    assert.ok(entreeDeTuileA(1, t + 30).poussiere !== null, "la poussière se soulève");
-    assert.equal(entreeDeTuileA(1, t + 2_000).sy, 1, "puis plus rien");
+    assert.ok(paraît(0) < paraît(1) && paraît(1) < paraît(2) && paraît(2) < paraît(3));
   });
 });
 
@@ -708,6 +732,129 @@ describe("le reveal de l'Arène, revu le 1er décembre 2026", () => {
       const tete = { x: pose.x, y: pose.y - 30 * pose.s };
       const d = placeDuDrapeau(p, f);
       assert.ok(Math.hypot(d.x - tete.x, d.y - tete.y) >= 50 * pose.s + 20, `${f.username} : loin de sa tête`);
+    }
+  });
+
+  // Tony, 9 décembre 2026 : « des éléments cachés sous d'autres ». La sonde du
+  // banc a trouvé les drapeaux : plantés à 60 du dehors de leur anneau, ils
+  // tombaient sur l'anneau voisin, où s'arrêtait une autre figure, et sur le
+  // drapeau d'à côté quand deux temps se suivaient de près.
+  it("un drapeau ne recouvre ni une figure arrêtée ni un autre drapeau, de 3 à 8", () => {
+    const ROSE = ["Canberra", "Sydney", "Canberra", "Melbourne", "Canberra", "Perth", "Canberra", "Sydney"];
+    for (let n = 3; n <= 8; n++)
+      for (let k = 0; k < 6; k++) {
+        const p = plan(ROSE.slice(0, n), BONNE, [], `q-drapeaux-${k}`, true, "cou");
+        const C = p.course!;
+        const fin = C.debut + C.b.duree + 50;
+        const coureuses = p.figures.filter((x) => x.anneau !== null);
+        const drapeaux = coureuses.map((f) => ({ u: f.username, ...placeDuDrapeau(p, f) }));
+        for (const d of drapeaux) {
+          for (const f of p.figures) {
+            const pose = poseA(p, f, fin);
+            const corps = { x: pose.x, y: pose.y - 30 * pose.s, r: 42 * pose.s };
+            // Le rectangle du drapeau (±48 × ±17) contre le cercle du corps.
+            const dx = Math.max(Math.abs(corps.x - d.x) - 48, 0);
+            const dy = Math.max(Math.abs(corps.y - d.y) - 17, 0);
+            assert.ok(Math.hypot(dx, dy) >= corps.r, `${n} · ${k} : le drapeau de ${d.u} sur ${f.username}`);
+          }
+          for (const e of drapeaux)
+            if (e !== d) assert.ok(Math.abs(e.x - d.x) >= 96 || Math.abs(e.y - d.y) >= 34, `${n} · ${k} : ${d.u} et ${e.u} se chevauchent`);
+        }
+      }
+  });
+
+  it("l'aura, à plusieurs bonnes réponses : seulement sur la plus rapide, quand elle passe sa ligne", () => {
+    const p = plan(["Canberra", "Sydney", "Canberra", "Sydney", "Canberra", "Melbourne", "Canberra", "Sydney"], BONNE, [], "q-arene", true, "cou");
+    const C = p.course!;
+    const eclair = C.b.eclair!;
+    assert.ok(eclair, "la table a un Éclair");
+    for (const f of p.figures) {
+      assert.equal(auraA(p, f, p.verdict + 1_000), 0, `${f.username} : rien au verdict, la course n'a rien dit`);
+      const apres = auraA(p, f, C.debut + C.b.duree);
+      assert.equal(apres, f.username === eclair ? 1 : 0, `${f.username} : seul l'Éclair rayonne`);
+      assert.equal(auraA(p, f, p.fin), 0, `${f.username} : éteinte à la fin`);
+    }
+    const f = p.figures.find((x) => x.username === eclair)!;
+    assert.equal(auraA(p, f, C.debut + C.b.arrivees[eclair] - 1), 0, "pas avant d'avoir passé sa ligne");
+  });
+
+  it("l'aura, à une seule bonne réponse : dès le verdict", () => {
+    const p = plan(["Canberra", "Sydney", "Perth", "Sydney"]);
+    const seule = p.figures.find((x) => x.juste)!;
+    assert.equal(auraA(p, seule, p.verdict - 1), 0);
+    assert.equal(auraA(p, seule, p.verdict + 1_000), 1);
+    for (const f of p.figures.filter((x) => !x.juste)) assert.equal(auraA(p, f, p.verdict + 1_000), 0);
+  });
+
+});
+
+describe("la confiance d'abord", () => {
+  const q = question(["Canberra", "Sydney", "Perth", "Sydney"], BONNE, ["certain", "low", "unsure", "low"]);
+  const joueurs = NOMS.slice(0, 4);
+
+  it("forcée, elle révèle les confiances de la plus basse à la plus haute, la plus haute en dernier", () => {
+    const p = preludeDeConfiance(q, joueurs, true)!;
+    assert.deepEqual(p.ordre, ["pierre", "sami", "lea", "tony"]);
+    const quand = p.ordre.map((u) => quandSaConfianceSeRevele(p, u)!);
+    for (let k = 1; k < quand.length; k++) assert.ok(quand[k] > quand[k - 1], `${p.ordre[k]} après ${p.ordre[k - 1]}`);
+    assert.ok(quand[3] - quand[2] > quand[2] - quand[1], "un temps de suspense avant la dernière");
+  });
+
+  it("interdite, ou sans assez de réponses, elle n'a pas lieu", () => {
+    assert.equal(preludeDeConfiance(q, joueurs, false), null);
+    assert.equal(preludeDeConfiance(question(["Canberra"], BONNE, ["certain"]), NOMS.slice(0, 1), true), null);
+  });
+
+  it("chaque bulle paraît à son tour, claque plus fort pour la dernière, et tout est effacé quand la question paraît", () => {
+    const p = preludeDeConfiance(q, joueurs, true)!;
+    for (const u of p.ordre) {
+      const t = quandSaConfianceSeRevele(p, u)!;
+      assert.equal(bulleDeConfianceA(p, u, t - 1), null, `${u} : pas avant son tour`);
+      assert.ok(bulleDeConfianceA(p, u, t + 600)!.a === 1, `${u} : là après son tour`);
+      assert.equal(bulleDeConfianceA(p, u, PRELUDE_DE_CONFIANCE_MS), null, `${u} : effacée à la fin du prélude`);
+    }
+    const derniere = p.ordre[3];
+    const t = quandSaConfianceSeRevele(p, derniere)! + 600;
+    assert.ok(bulleDeConfianceA(p, derniere, t)!.s > bulleDeConfianceA(p, p.ordre[0], t)!.s, "la dernière est plus grande");
+    assert.ok(quandSaConfianceSeRevele(p, derniere)! + 600 < PRELUDE_DE_CONFIANCE_MS, "on a le temps de la voir");
+  });
+
+  it("la frise part d'autant plus tard : figures, verdict, course et fin", () => {
+    const h = histoireSansAutocollants({ vedettes: [], surEnonce: null, troupeau: null });
+    const sans = friseDe(h, 4, "arene", 3_000, 9_000);
+    const avec = friseDe(h, 4, "arene", 3_000, 9_000 + PRELUDE_DE_CONFIANCE_MS, false, undefined, PRELUDE_DE_CONFIANCE_MS);
+    assert.equal(avec.tuiles - sans.tuiles, PRELUDE_DE_CONFIANCE_MS);
+    assert.equal(avec.fin - sans.fin, PRELUDE_DE_CONFIANCE_MS);
+  });
+
+  it("à la finale, l'annonce ne s'allonge pas : le prélude vient après elle", () => {
+    const h = histoireSansAutocollants({ vedettes: [], surEnonce: null, troupeau: null });
+    const sans = friseDe(h, 4, "arene", 3_000, 12_000, true);
+    const avec = friseDe(h, 4, "arene", 3_000, 12_000 + PRELUDE_DE_CONFIANCE_MS, true, undefined, PRELUDE_DE_CONFIANCE_MS);
+    assert.deepEqual(avec.annonce, sans.annonce);
+  });
+});
+
+// Tony, 9 décembre 2026 : « des réponses ne s'affichent pas entièrement ».
+// « Le gouffre Krubera-Voronja » finissait en « Le gouffre Krube… ».
+describe("le texte d'une tuile", () => {
+  it("une réponse courte garde sa taille, sur une ligne", () => {
+    assert.deepEqual(texteDeLaTuile("Canberra"), { echelle: 1, lignes: 1 });
+  });
+
+  it("une réponse un peu longue rétrécit, sur une ligne, sans descendre trop bas", () => {
+    const m = texteDeLaTuile("Le gouffre Veryovkina");
+    assert.equal(m.lignes, 1);
+    assert.ok(m.echelle < 1 && m.echelle >= ECHELLE_MINIMALE_D_UNE_LIGNE);
+  });
+
+  it("une réponse longue passe sur deux lignes, chacune tient dans la tuile", () => {
+    for (const r of ["Le gouffre Krubera-Voronja", "Le gouffre Lamprechtsofen-Vogelschacht", "La première cavité naturelle explorée au-delà"]) {
+      const m = texteDeLaTuile(r);
+      assert.equal(m.lignes, 2, r);
+      assert.ok(m.echelle >= ECHELLE_MINIMALE_DE_DEUX_LIGNES, `${r} : lisible (${m.echelle})`);
+      // Ce qu'il faut de largeur, coupé en deux au mieux, à l'échelle retenue : jamais plus que la tuile.
+      assert.ok((largeurDuTexte(r) * m.echelle) / 2 <= LARGEUR_DU_TEXTE_DE_TUILE * 1.15, `${r} tient`);
     }
   });
 });

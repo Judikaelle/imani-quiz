@@ -225,7 +225,12 @@ export function trappesDe({
   // c'est le nombre de figures, puis la hauteur de leurs mises.
   const poids = (t: string) =>
     figures(t).length * 100 + figures(t).reduce((s, u) => s + CHUTE_DE_LA_MISE[ligne.reponses[u]!.confidence ?? "medium"], 0);
-  const eliminees = autres.filter((t) => t !== adversaire).sort((a, b) => poids(a) - poids(b) || a.localeCompare(b));
+  // PAS DE FACE-À-FACE ENTRE DEUX TUILES VIDES (Tony, 9 décembre 2026) : le
+  // pile ou face n'a d'enjeu pour personne. L'adversaire tombe alors avec les
+  // autres, et la bonne s'allume. Rien ne s'y devine : tout le monde voit ces
+  // deux tuiles vides.
+  const sansEnjeu = figures(bonne).length === 0 && figures(adversaire).length === 0;
+  const eliminees = autres.filter((t) => sansEnjeu || t !== adversaire).sort((a, b) => poids(a) - poids(b) || a.localeCompare(b));
   // Deux trappes au plus : au-delà de quatre propositions, les plus légères tombent ensemble.
   const groupes = eliminees.length <= 2 ? eliminees.map((t) => [t]) : [eliminees.slice(0, -1), eliminees.slice(-1)];
 
@@ -236,6 +241,10 @@ export function trappesDe({
     for (const t of groupe) quand[t] = c;
     chutes.push({ t: c, tuiles: groupe, choc: choc(groupe) });
     c += groupe.some((t) => figures(t).length > 0) ? TRAPPE_MS : TRAPPE_VIDE_MS;
+  }
+  if (sansEnjeu) {
+    quand[bonne] = c;
+    return { quand, face: null, verdict: c, chutes };
   }
   const duo: [string, string] = tuiles.indexOf(adversaire) < tuiles.indexOf(bonne) ? [adversaire, bonne] : [bonne, adversaire];
   const face: FaceAFace = {
