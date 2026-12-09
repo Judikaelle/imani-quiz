@@ -5,6 +5,7 @@ import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { createPortal } from "react-dom";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { CroixDeFermeture } from "@/components/ui/croix-de-fermeture";
+import { FigureSvg } from "@/components/figure/figure";
 import { creerMoteur, ARRET, type Moteur } from "@/components/tuto/moteur";
 import { SCENES } from "@/components/tuto/scenes";
 import { DUEL_POINTS_BASE } from "@/lib/duel/scoring";
@@ -44,9 +45,16 @@ const ATTENTE_AVANT_OUVERTURE_MS = 700;
 export function TutoDesPoints({
   figure,
   nom,
+  enBulle = false,
 }: {
   figure: Figure;
   nom: string;
+  /**
+   * Ta figure qui propose le tuto dans une bulle, le bouton à côté — le
+   * salon, depuis la piste A du 9 décembre 2026. Tony ne voulait pas d'un
+   * barème mis en avant, seulement d'une porte vers l'explication.
+   */
+  enBulle?: boolean;
 }) {
   const m = useT().multi.tuto;
   const [ouvert, setOuvert] = useState<IdDeScene | null>(null);
@@ -71,8 +79,28 @@ export function TutoDesPoints({
     return () => clearTimeout(id);
   }, []);
 
+  const bouton = enBulle ? (
+    <button
+      type="button"
+      onClick={() => setOuvert(SCENE_D_OUVERTURE)}
+      className="candy-btn shrink-0 bg-card px-5 py-3 text-sm"
+      style={{ borderColor: "var(--candy-gold)", color: "var(--candy-gold)" }}
+    >
+      {m.ouvrir} ›
+    </button>
+  ) : null;
+
   return (
     <>
+      {enBulle ? (
+        <div className="tuto-en-bulle candy-card flex min-w-0 flex-1 items-center gap-4 px-5 py-3">
+          <FigureSvg figure={figure} className="size-16 shrink-0" vivante />
+          <p className="tuto-en-bulle__bulle relative min-w-0 flex-1 rounded-2xl border-[3px] px-4 py-2 text-sm font-bold leading-snug">
+            {m.bulle}
+          </p>
+          {bouton}
+        </div>
+      ) : (
       <button
         type="button"
         onClick={() => setOuvert(SCENE_D_OUVERTURE)}
@@ -87,6 +115,7 @@ export function TutoDesPoints({
         </span>
         {m.ouvrir}
       </button>
+      )}
 
       {/* RENDUE DANS <body>, ET NON SUR PLACE. Le bouton vit dans des écrans
           posés en `relative z-10` — le salon —, et ce conteneur bornait la

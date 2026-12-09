@@ -6917,3 +6917,26 @@ html[data-gamepad="on"] [data-touche="clavier"] {
     transition-duration: 0.001ms !important;
   }
 }
+
+/*
+ * La bulle du tuto, au salon (components/quiz/tuto-des-points.tsx, `enBulle`) :
+ * ta figure propose d'expliquer le jeu. Une bulle de BD claire, cernée
+ * d'encre, dont la pointe vise la figure à sa gauche.
+ */
+.tuto-en-bulle__bulle {
+  /* Fixes, et non tirées du thème : en clair, `--foreground` est sombre, et
+     la bulle aurait viré au noir sur noir. */
+  background: #fff7fb;
+  color: #2b0f52;
+  border-color: #2b0f52;
+}
+.tuto-en-bulle__bulle::before {
+  content: "";
+  position: absolute;
+  left: -0.8rem;
+  top: 50%;
+  margin-top: -0.55rem;
+  border-top: 0.55rem solid transparent;
+  border-bottom: 0.55rem solid transparent;
+  border-right: 0.8rem solid #2b0f52;
+}

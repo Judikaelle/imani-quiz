@@ -237,7 +237,7 @@ test("au salon, B referme le tuto puis annule l'abandon", async ({ page }) => {
   await partieContreUnBot(page, { lancer: false });
   const salon = page.url();
 
-  await page.getByRole("button", { name: /Comment on marque des points/ }).focus();
+  await page.getByRole("button", { name: /Découvrir le jeu/ }).focus();
   await presser(page, A);
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect.poll(() => dansLaFenetre(page), { message: "le tuto n'a pas pris le curseur" }).toBe(true);
