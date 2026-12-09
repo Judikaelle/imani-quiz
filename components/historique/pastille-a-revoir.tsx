@@ -1,4 +1,3 @@
-import { isDemoUsername } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { traductions } from "@/lib/i18n/serveur";
 import { listDuelMistakes } from "@/lib/duel/history";
@@ -13,12 +12,11 @@ import { listDuelMistakes } from "@/lib/duel/history";
  * 2026. Plus rien à revoir, plus de pastille.
  *
  * Elle arrive après les onglets, sous un Suspense : on ne fait pas attendre
- * l'Historique pour un chiffre. Un compte de démonstration n'en a pas — il ne
- * lit pas le corpus, et l'onglet Parties, où elle s'affiche aussi, non plus.
+ * l'Historique pour un chiffre.
  */
 export async function PastilleARevoir() {
   const username = await getSessionUsername();
-  if (!username || isDemoUsername(username)) return null;
+  if (!username) return null;
   const aRevoir = (await listDuelMistakes(username)).filter((m) => !m.recovered).length;
   if (aRevoir === 0) return null;
   const t = await traductions();

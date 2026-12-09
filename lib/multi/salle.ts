@@ -7,11 +7,10 @@ import { BORNES, borner } from "@/lib/duel/bornes";
 import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
 import { getDuelDb } from "@/lib/duel/db";
-import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
 import { codeNormalise } from "@/lib/duel/entree";
 import { lectureDe } from "@/lib/duel/lecture";
 import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
-import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
+import { getQuestionsByIds, tirerPourLaPartie } from "@/lib/duel/question-pool";
 import { figureDuCompte } from "@/lib/figure/compte";
 import { estFigure, figureDe, paireDe } from "@/lib/figure/figure";
 import { emoteParTexte, peutEmettre } from "@/lib/figure/emotes";
@@ -116,11 +115,10 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   // La colonne a le même défaut que BORNES.vies.defaut, mais on l'écrit quand
   // même : c'est `viesInitiales` qui fait foi si elle change.
   const vies = borner(options.viesInitiales ?? BORNES.vies.defaut, BORNES.vies);
-  // Les comptes de démonstration jouent sur leur petit lot de questions,
-  // jamais sur le contenu — voir lib/duel/demo-questions.ts.
-  const demo = isDemoUsername(hote);
   const langue: Langue = langueDeLHote;
-  const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme, [], langue);
+  // Un invité devant un corpus vide tire dans le lot de démonstration, sans
+  // matière — voir tirerPourLaPartie.
+  const { questionIds, theme: matiere } = await tirerPourLaPartie(hote, count, "qcm", theme, [], langue);
   if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce thème.");
   const db = getDuelDb();
   const code = await codeUnique(
@@ -144,7 +142,7 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
       questionIds,
       mode: "qcm",
       timerSeconds,
-      theme: demo ? null : theme,
+      theme: matiere,
       modeDeJeu,
       viesInitiales: modeDeJeu === "royale" ? vies : null,
       langue,
@@ -412,16 +410,14 @@ export async function modifierReglagesPartie(partieId: string, username: string,
   const vies = royale ? borner(reglages.viesInitiales ?? p.viesInitiales ?? BORNES.vies.defaut, BORNES.vies) : null;
   if (vies !== null) maj.viesInitiales = vies;
   // Les matières se choisissent au salon depuis que la configuration s'y est
-  // fondue (30 octobre 2026) : d'autres matières, d'autres questions. Une
-  // démonstration joue sur son petit lot, sans matière.
-  const demo = isDemoUsername(p.hostUsername);
-  const theme = reglages.theme === undefined || demo ? p.theme : themeRecevable(reglages.theme);
+  // fondue (30 octobre 2026) : d'autres matières, d'autres questions.
+  const theme = reglages.theme === undefined ? p.theme : themeRecevable(reglages.theme);
   const count = royale ? p.questionIds.length : borner(reglages.count ?? p.questionIds.length, BORNES.questions);
   if (count !== p.questionIds.length || theme !== p.theme) {
-    const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, p.mode, theme, [], langueDeLaPartie(p));
-    if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce réglage.");
-    maj.questionIds = questionIds;
-    maj.theme = theme;
+    const tirage = await tirerPourLaPartie(p.hostUsername, count, p.mode, theme, [], langueDeLaPartie(p));
+    if (tirage.questionIds.length === 0) throw new Error("Aucune question disponible pour ce réglage.");
+    maj.questionIds = tirage.questionIds;
+    maj.theme = tirage.theme;
   }
 
   const ecrite = await db

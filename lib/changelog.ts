@@ -144,6 +144,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.97.0",
+    date: "2026-12-09",
+    heure: "11:26",
+    pousseur: "Pierre",
+    title: "Jouer sans compte",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Un pseudo suffit pour jouer**&nbsp;: l’écran de connexion propose d’abord «&nbsp;Jouer sans compte&nbsp;», sans identifiant ni mot de passe. C’est là que mène le bouton «&nbsp;Jouer&nbsp;» de l’accueil public. La session d’invité dure une semaine, sans mode debug, et les tables sans code réunissent les invités entre eux, comme avant.",
+      },
+      {
+        kind: "changement",
+        text: "**Les invités jouent les vraies questions**, vérifiées et sourcées, avec leurs astuces et leurs dessins, et choisissent leurs matières en Entraînement comme au salon. Jusqu’ici, ils ne tiraient que dans une trentaine de questions écrites à la main. Ce petit lot ne sert plus que devant un corpus vide, comme dans un dépôt fraîchement cloné.",
+      },
+      {
+        kind: "changement",
+        text: "**Les erreurs à revoir d’un invité** ont leur pastille dans l’Historique, et ses parties comptent dans la fenêtre qui évite de reposer les mêmes questions d’une partie à l’autre.",
+      },
+      {
+        kind: "ajout",
+        text: "**La FAQ de l’accueil** répond désormais à «&nbsp;Faut-il un compte&nbsp;?&nbsp;», en français et en anglais.",
+      },
+      {
+        kind: "changement",
+        text: "**Outillage**&nbsp;: les parcours savent entrer sans compte (`seConnecter(page, pseudo, \"invite\")`), et un parcours le vérifie.",
+      },
+    ],
+  },
+  {
     version: "0.96.0",
     date: "2026-12-08",
     heure: "14:55",

@@ -2,7 +2,7 @@ import { and, desc, eq, inArray } from "drizzle-orm";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getDb } from "@/lib/db/client";
 import { document, partie, questionTraduction, quizQuestion } from "@/lib/db/schema";
-import { DEMO_QUESTIONS, isDemoQuestionId, questionDeDemo } from "@/lib/duel/demo-questions";
+import { DEMO_QUESTIONS, isDemoQuestionId, pickDemoQuestionIds, questionDeDemo } from "@/lib/duel/demo-questions";
 import { getDuelDb } from "@/lib/duel/db";
 import { mettreEnCache, questionsEnCache } from "@/lib/duel/cache-questions";
 import type { Langue } from "@/lib/i18n/langues";
@@ -87,17 +87,19 @@ export async function pickDuelQuestions(
   const horsMatch = tout.filter((q) => !exclues.has(q.id));
   const pool = horsMatch.length >= count ? horsMatch : tout;
 
-  // Les parties de démo tirent dans leur propre pool (lib/duel/demo-questions.ts),
-  // donc leurs identifiants n'excluent jamais rien — mais elles occupaient les
-  // cinq places de la fenêtre, et cinq d'affilée la vidaient entièrement : le
-  // tirage suivant reprenait les questions de la partie d'avant.
+  // Les parties jouées sur le lot de démonstration (lib/duel/demo-questions.ts)
+  // n'excluent jamais rien — mais elles occupaient les cinq places de la
+  // fenêtre, et cinq d'affilée la vidaient entièrement : le tirage suivant
+  // reprenait les questions de la partie d'avant. Ce sont leurs QUESTIONS qui
+  // les écartent, et non leur hôte : un invité joue le corpus depuis le
+  // 9 décembre 2026, et ses parties comptent comme les autres.
   const parties = await db
     .select({ questionIds: partie.questionIds, hostUsername: partie.hostUsername, createdAt: partie.createdAt })
     .from(partie)
     .orderBy(desc(partie.createdAt))
     .limit(DUEL_NO_REPEAT_LOOKBACK)
     .all();
-  const recent = parties.filter((r) => !isDemoUsername(r.hostUsername)).slice(0, DUEL_NO_REPEAT_SESSIONS);
+  const recent = parties.filter((r) => !r.questionIds.some(isDemoQuestionId)).slice(0, DUEL_NO_REPEAT_SESSIONS);
 
   for (let keep = recent.length; keep > 0; keep--) {
     const used = new Set(recent.slice(0, keep).flatMap((r) => r.questionIds));
@@ -112,6 +114,31 @@ export async function pickDuelQuestions(
   return shuffled(pool)
     .slice(0, count)
     .map((q) => q.id);
+}
+
+/**
+ * Le tirage d'une partie ou d'une séance ouverte par `hote`, et la matière
+ * qu'elle annoncera.
+ *
+ * Le corpus pour tout le monde, invités compris, depuis le 9 décembre 2026 :
+ * un invité ne jouait qu'une trentaine de questions écrites à la main
+ * (lib/duel/demo-questions.ts), une règle d'avant que le corpus n'appartienne
+ * à Tricky Quiz — et c'est ce petit lot que l'accueil public aurait servi.
+ * Il ne sert plus qu'à un invité devant un corpus vide (un dépôt fraîchement
+ * cloné, les parcours), et la partie n'a alors pas de matière : le lot n'en a
+ * pas.
+ */
+export async function tirerPourLaPartie(
+  hote: string,
+  count: number,
+  mode: "qcm" | "libre",
+  theme: string | null,
+  exclure: string[] = [],
+  langue: Langue = "fr",
+): Promise<{ questionIds: string[]; theme: string | null }> {
+  const questionIds = await pickDuelQuestions(count, mode, theme, exclure, langue);
+  if (questionIds.length > 0 || mode !== "qcm" || !isDemoUsername(hote)) return { questionIds, theme };
+  return { questionIds: pickDemoQuestionIds(count), theme: null };
 }
 
 /**

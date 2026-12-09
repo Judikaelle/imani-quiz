@@ -85,6 +85,7 @@ export const en: Traduction = {
       { q: "What is Imani Quiz?", r: "A real-time multiplayer trivia game you play in your browser. For each question, you pick an answer and how confident you are: the surer you are, the more you win — or lose." },
       { q: "Can I play with others online?", r: "Yes. Multiplayer brings 2 to 8 players around a table, with a code to share, for a quick game or Playoffs. Battle Royale takes up to 50 players. Bots can fill the table." },
       { q: "Can I play alone?", r: "Yes, with Practice: solo, at your own pace, even with no time limit, to go over the questions you missed." },
+      { q: "Do I need an account?", r: "No. A nickname is enough to play as a guest, alone or with others, on the same questions as everyone. A guest session lasts a week." },
       { q: "Do I need to install anything?", r: "No. Imani Quiz runs in the browser, on a computer or a phone, with a mouse, a keyboard or a gamepad." },
       { q: "Which languages?", r: "English and French: the interface and the questions alike." },
       { q: "Where do the questions come from?", r: "They are written and checked one by one, and each one is explained after the answer, with a tip to remember it." },
@@ -104,6 +105,13 @@ export const en: Traduction = {
     pseudo: "Your nickname",
     consigneDuPseudo: "This is what the others see during games.",
     seConnecter: "Log in",
+    sansCompte: {
+      titre: "Play without an account",
+      texte: "A nickname is all it takes. A guest session lasts a week on this device.",
+      jouer: "Play",
+      enCours: "Here we go…",
+      ouCompte: "I have an account",
+    },
     connexionEnCours: "Logging in…",
     manque: {
       identifiant: "Your username is missing.",
@@ -116,6 +124,7 @@ export const en: Traduction = {
       "pseudo-manquant": "Pick a nickname to display.",
       "pseudo-imite-un-bot": "This nickname looks like a bot — pick another one.",
       "pseudo-d-un-compte": "This nickname belongs to a game account — pick another one.",
+      "invites-fermes": "Playing without an account is closed for now.",
     },
   },
   menu: {

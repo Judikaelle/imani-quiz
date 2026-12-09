@@ -26,7 +26,7 @@ export default async function MultiRoomPage({ params }: { params: Promise<{ id: 
     <>
       <DuelStage />
       <ViewTransition {...navTransition}>
-        <MultiPlay partieId={id} username={username} themes={await matieresDuSalon(username)} />
+        <MultiPlay partieId={id} username={username} themes={await matieresDuSalon()} />
       </ViewTransition>
     </>
   );

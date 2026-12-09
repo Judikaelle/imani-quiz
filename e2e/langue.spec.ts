@@ -173,9 +173,9 @@ test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Op
   await expect(page.getByText("Reading the question…")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("progressbar", { name: "Time left" })).toBeVisible();
   await expect(page.getByText("Question 1/5")).toBeVisible();
-  // L'énoncé traduit, et non le français : le compte de démonstration joue
-  // le pool écrit dans le code (lib/duel/demo-questions.ts), anglais compris.
-  await expect(page.getByRole("paragraph").filter({ hasText: /^(What|How|Who|Which|In which|Roughly) .*[^ ]\?$/ }).first()).toBeVisible();
+  // L'énoncé traduit, et non le français : un invité joue le corpus — ici le
+  // semis des parcours (scripts/semer-e2e.ts) —, anglais compris.
+  await expect(page.getByRole("paragraph").filter({ hasText: /(History|Geography|Science) — question \d+|What is the difference/ }).first()).toBeVisible();
   const active = page.locator('[data-testid="proposition"]:enabled').first();
   await expect(active).toBeVisible({ timeout: 40_000 });
   await active.click();

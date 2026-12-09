@@ -7,8 +7,9 @@
  * valeurs n'ouvre quoi que ce soit — les mettre dans le dépôt est ce qui rend
  * les parcours reproductibles, en local comme en intégration continue.
  *
- * Le compte « demo » tire ses questions de lib/duel/demo-questions.ts : la
- * base de contenu peut donc rester vide, seules ses tables doivent exister.
+ * Le compte « demo » joue le corpus comme tout invité depuis le 9 décembre
+ * 2026 : ici, les trois thèmes de scripts/semer-e2e.ts. Devant une base de
+ * contenu vide, il retomberait sur lib/duel/demo-questions.ts.
  */
 import { realpathSync } from "node:fs";
 import { resolve } from "node:path";

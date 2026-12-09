@@ -2,7 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { verifierConnexion } from "@/lib/auth/connexion";
+import { verifierConnexion, verifierInvite } from "@/lib/auth/connexion";
 import { DEMO_LOGIN_USERNAME, makeDemoIdentity } from "@/lib/auth/demo";
 import { cheminDeRetour } from "@/lib/auth/retour";
 import { createSessionToken, dureeDeSessionMs, SESSION_COOKIE_NAME } from "@/lib/auth/session";
@@ -26,7 +26,17 @@ export async function login(username: string, password: string, next: string, di
   // using "demo" literally. See lib/auth/demo.ts.
   const sessionUsername =
     verdict.compte.username === DEMO_LOGIN_USERNAME ? makeDemoIdentity((displayName ?? "").trim()) : verdict.compte.username;
+  await ouvrirLaSession(sessionUsername, next);
+}
 
+/** Jouer sans compte : un pseudo, et la même session d'invité — voir verifierInvite. */
+export async function entrerSansCompte(pseudo: string, next: string) {
+  const verdict = verifierInvite(pseudo);
+  if (!verdict.ok) return { error: verdict.erreur };
+  await ouvrirLaSession(makeDemoIdentity(pseudo.trim()), next);
+}
+
+async function ouvrirLaSession(sessionUsername: string, next: string) {
   const jar = await cookies();
   jar.set(SESSION_COOKIE_NAME, createSessionToken(sessionUsername), {
     httpOnly: true,

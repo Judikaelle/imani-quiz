@@ -75,6 +75,7 @@ export const fr = {
       { q: "Qu'est-ce qu'Imani Quiz ?", r: "Un jeu de quiz de culture générale à plusieurs, en temps réel, qui se joue dans le navigateur. À chaque question, on choisit sa réponse et son niveau de certitude : plus la certitude est haute, plus on gagne — ou on perd." },
       { q: "Peut-on jouer à plusieurs en ligne ?", r: "Oui. Le Multijoueur réunit de 2 à 8 joueurs autour d'une table, avec un code à partager, en partie rapide ou en Playoffs. La Battle Royale accueille jusqu'à 50 joueurs. Des bots peuvent compléter la table." },
       { q: "Peut-on jouer seul ?", r: "Oui, avec l'Entraînement : en solo, au rythme de son choix, même sans limite de temps, pour revoir les questions manquées." },
+      { q: "Faut-il un compte ?", r: "Non. Un pseudo suffit pour jouer en invité, seul ou à plusieurs, sur les mêmes questions que tout le monde. La session d'invité dure une semaine." },
       { q: "Faut-il installer quelque chose ?", r: "Non. Imani Quiz se joue dans le navigateur, sur ordinateur comme sur téléphone, à la souris, au clavier ou à la manette." },
       { q: "Dans quelles langues ?", r: "En français et en anglais : l'interface comme les questions." },
       { q: "D'où viennent les questions ?", r: "Elles sont écrites et vérifiées une à une, et chacune s'explique après la réponse, avec une astuce pour la retenir." },
@@ -94,6 +95,14 @@ export const fr = {
     pseudo: "Ton pseudo",
     consigneDuPseudo: "C'est lui qui s'affiche aux autres pendant les parties.",
     seConnecter: "Se connecter",
+    /** Jouer sans compte : un pseudo, une session d'invité (lib/auth/connexion.ts, verifierInvite). */
+    sansCompte: {
+      titre: "Jouer sans compte",
+      texte: "Un pseudo suffit. La session d'invité dure une semaine sur cet appareil.",
+      jouer: "Jouer",
+      enCours: "C'est parti…",
+      ouCompte: "J'ai un compte",
+    },
     connexionEnCours: "Connexion…",
     /** Ce qui manque à une soumission incomplète, par champ. */
     manque: {
@@ -108,6 +117,7 @@ export const fr = {
       "pseudo-manquant": "Choisis un pseudo à afficher.",
       "pseudo-imite-un-bot": "Ce pseudo imite un bot — choisis-en un autre.",
       "pseudo-d-un-compte": "Ce pseudo est celui d'un compte du jeu — choisis-en un autre.",
+      "invites-fermes": "Le jeu sans compte est fermé pour l'instant.",
     },
   },
   menu: {

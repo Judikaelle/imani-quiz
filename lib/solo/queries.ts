@@ -5,9 +5,7 @@ import { getDuelDb } from "@/lib/duel/db";
 import { DUEL_TIMER_SECONDS, nextWholeSecond, propositionRecevable, tempsRetenu } from "@/lib/duel/chrono";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { lectureDe } from "@/lib/duel/lecture";
-import { isDemoUsername } from "@/lib/auth/demo";
-import { pickDemoQuestionIds } from "@/lib/duel/demo-questions";
-import { getQuestionsByIds, pickDuelQuestions } from "@/lib/duel/question-pool";
+import { getQuestionsByIds, tirerPourLaPartie } from "@/lib/duel/question-pool";
 import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
 import { questionLimitMs, questionTimerSeconds } from "@/lib/duel/scoring";
 import { type BilanSeance, scoreSeance } from "@/lib/solo/scoring";
@@ -147,15 +145,10 @@ export async function creerSeance(
   options: { count: number; theme: string | null; timerSeconds?: number; lecture?: number; langue?: Langue },
 ): Promise<{ id: string }> {
   const count = Math.min(50, Math.max(1, Math.floor(options.count)));
-  // Comme en duel : un compte de démonstration ne touche jamais
-  // quiz_question, son pool est écrit en dur. Sans cette bascule, l'unique
-  // façon de faire tourner le jeu sans le corpus de Hyphe — celle du
-  // démarrage rapide — n'ouvrait aucune séance. Le pool local n'étant pas
-  // thématisé, la matière est laissée tomber plutôt que refusée.
-  const demo = isDemoUsername(username);
-  const theme = demo ? null : themeRecevable(options.theme);
+  // Un invité devant un corpus vide tire dans le lot de démonstration, sans
+  // matière — voir tirerPourLaPartie.
   const langue: Langue = options.langue ?? "fr";
-  const questionIds = demo ? pickDemoQuestionIds(count) : await pickDuelQuestions(count, "qcm", theme, [], langue);
+  const { questionIds, theme } = await tirerPourLaPartie(username, count, "qcm", themeRecevable(options.theme), [], langue);
   // Une erreur à elle : l'action la reconnaît et la rend en refus, que
   // l'écran peut dire (lib/solo/echec-de-creation.ts).
   if (questionIds.length === 0) throw new SeanceVide();

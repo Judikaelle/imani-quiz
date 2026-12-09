@@ -20,7 +20,8 @@ export type ErreurDeConnexion =
   | "identifiants-incorrects"
   | "pseudo-manquant"
   | "pseudo-imite-un-bot"
-  | "pseudo-d-un-compte";
+  | "pseudo-d-un-compte"
+  | "invites-fermes";
 
 /**
  * Un mot de passe haché pour personne, contre lequel vérifier quand le compte
@@ -54,13 +55,34 @@ export async function verifierConnexion(
   await place.rendre();
 
   if (compte.username === DEMO_LOGIN_USERNAME) {
-    const prenom = (saisie.prenom ?? "").trim();
-    if (!prenom) return { ok: false, erreur: "pseudo-manquant" };
-    const refus = prenomDeDemoRefuse(
-      prenom,
-      getAuthUsers().map((u) => u.username),
-    );
-    if (refus) return { ok: false, erreur: refus };
+    const pseudo = pseudoDInviteRefuse(saisie.prenom ?? "");
+    if (pseudo) return { ok: false, erreur: pseudo };
   }
   return { ok: true, compte };
+}
+
+function pseudoDInviteRefuse(prenom: string): ErreurDeConnexion | null {
+  if (!prenom.trim()) return "pseudo-manquant";
+  return prenomDeDemoRefuse(
+    prenom.trim(),
+    getAuthUsers().map((u) => u.username),
+  );
+}
+
+/**
+ * Jouer sans compte : un pseudo suffit, sans mot de passe (décision de
+ * Pierre, 9 décembre 2026, pour l'accueil public). Il ouvre la même session
+ * d'invité que le mot de passe partagé « demo », et rien de plus — pas de
+ * debug, des parties entre invités.
+ *
+ * Pas de limite d'essais : rien n'est deviné ni écrit, la session est un
+ * cookie signé. Ce que l'invité crée ensuite passe par les quotas de création.
+ *
+ * Le compte « demo » du roster reste l'interrupteur : le retirer ferme cette
+ * entrée, et invalide les sessions d'invité déjà ouvertes (compteDeSession).
+ */
+export function verifierInvite(prenom: string): { ok: true } | { ok: false; erreur: ErreurDeConnexion } {
+  if (!findUser(DEMO_LOGIN_USERNAME)) return { ok: false, erreur: "invites-fermes" };
+  const refus = pseudoDInviteRefuse(prenom);
+  return refus ? { ok: false, erreur: refus } : { ok: true };
 }
