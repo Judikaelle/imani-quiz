@@ -24,7 +24,7 @@ test("un BO3 à trois — deux joueurs et un bot — du salon au résumé, et l'
   // Des bots à table, mais toujours en salon — comme la partie rapide.
   await expect(hote.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
-  const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
+  const code = (await hote.locator("[data-code-du-salon]").textContent())?.trim() ?? "";
   await rejoindreAuCode(invite, code);
   await expect(invite.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
   await expect(hote.getByText("3/8 joueurs")).toBeVisible({ timeout: 20_000 });
@@ -119,7 +119,7 @@ test("un code de Playoffs se rejoint depuis Jouer, et par son lien d'invitation"
 
   await ouvrirUnSalon(hote, "/multi/match");
   await expect(hote.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible();
-  const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
+  const code = (await hote.locator("[data-code-du-salon]").textContent())?.trim() ?? "";
   const salon = hote.url();
 
   await rejoindreAuCode(parLeCode, code);

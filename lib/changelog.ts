@@ -144,6 +144,27 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.97.0",
+    date: "2026-12-09",
+    heure: "04:35",
+    pousseur: "Tony",
+    title: "Un salon plus aéré",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le salon se lit d’un coup d’œil**&nbsp;: la table passe au centre, avec des figures plus grandes et des places libres en pointillé. Les réglages tiennent sur une ligne de crans, chaque valeur écrite une seule fois (leur légende est dans l’infobulle). Le code devient un petit billet à côté du titre, et le conseil du stream est dans l’infobulle de l’œil.",
+      },
+      {
+        kind: "changement",
+        text: "**Ta figure propose le tuto**&nbsp;: à côté de «&nbsp;Lancer la partie&nbsp;», elle t’explique le jeu et les points en une minute, par le bouton «&nbsp;Découvrir le jeu&nbsp;» (il s’appelait «&nbsp;Comment on marque des points&nbsp;»).",
+      },
+      {
+        kind: "changement",
+        text: "**Les coins de l’écran changent de place**&nbsp;: en haut à droite, le plein écran au coin, puis les options, puis le volume. Le drapeau de la langue descend en bas à gauche, et son menu s’ouvre vers le haut.",
+      },
+    ],
+  },
+  {
     version: "0.96.0",
     date: "2026-12-08",
     heure: "14:55",

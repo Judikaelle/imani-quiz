@@ -59,7 +59,7 @@ export async function copierLeLienDInvitation(code: string): Promise<boolean> {
  * c'est même là qu'il devient indispensable, puisqu'on ne peut plus le lire
  * pour le recopier.
  */
-export function CodeCard({ code }: { code: string }) {
+export function CodeCard({ code, billet = false }: { code: string; billet?: boolean }) {
   const t = useT().quiz.codeDuSalon;
   // Initialiseur gardé pour le SSR : ce composant s'exécute aussi au rendu
   // serveur, où le réglage de l'appareil n'existe pas.
@@ -87,11 +87,58 @@ export function CodeCard({ code }: { code: string }) {
   const iconBtn =
     "flex size-11 items-center justify-center rounded-xl border-[3px] border-border bg-card transition-colors hover:border-foreground/35";
 
+  /*
+   * En billet — le salon, depuis la piste A du 9 décembre 2026 : le code
+   * n'y fait plus d'ombre au titre. Une ligne, les deux boutons à côté, et
+   * le conseil du stream passe dans l'infobulle de l'œil ; seuls les
+   * messages d'un geste (« Lien copié ») s'écrivent encore dessous.
+   */
+  if (billet) {
+    const message = copied ? t.lienCopieFait : hidden ? t.masqueConseil : null;
+    return (
+      <div className="ui-arrivee relative flex items-center gap-2">
+        <p className="text-sm text-muted-foreground">{t.partage}</p>
+        <p
+          data-code-du-salon=""
+          className="candy-card px-4 py-1.5 text-2xl font-black tracking-[0.3em]"
+          style={{ color: hidden ? "var(--muted-foreground)" : undefined }}
+        >
+          {hidden ? "•".repeat(code.length) : code}
+        </p>
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={copied ? t.lienCopie : t.copierLeLien}
+          title={copied ? t.lienCopie : t.copierLeLien}
+          className={iconBtn}
+          style={copied ? { borderColor: "var(--candy-win)", color: "var(--candy-win-texte)" } : undefined}
+        >
+          {copied ? <IconCheck /> : <IconCopy />}
+        </button>
+        <button
+          type="button"
+          onClick={toggleHidden}
+          aria-pressed={hidden}
+          aria-label={hidden ? t.afficher : t.masquer}
+          title={hidden ? t.afficher : t.streamConseil}
+          className={iconBtn}
+          style={hidden ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)" } : undefined}
+        >
+          <IconEye off={hidden} />
+        </button>
+        <p className="absolute right-0 top-full mt-1 whitespace-nowrap text-xs text-muted-foreground" aria-live="polite">
+          {message}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="ui-arrivee">
       <p className="mb-2 text-sm text-muted-foreground">{t.partage}</p>
       <div className="flex items-center justify-center gap-2">
         <p
+          data-code-du-salon=""
           className="duel-wobble candy-card inline-block px-7 py-3 text-4xl font-black tracking-[0.3em]"
           style={{ color: hidden ? "var(--muted-foreground)" : undefined }}
         >

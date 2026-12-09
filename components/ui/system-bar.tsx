@@ -243,21 +243,11 @@ export function SystemBar() {
           />
         </div>
 
-        <MenuDesLangues className={BOUTON} />
+        {/* De droite à gauche : plein écran au coin, puis les options, puis
+            le son — Tony, le 9 décembre 2026. Le drapeau a quitté ce coin
+            pour celui d'en bas à gauche, plus bas.
 
-        <button
-          type="button"
-          onClick={toggleFullscreen}
-          aria-pressed={fullscreen}
-          className={BOUTON}
-          title={fullscreen ? t.barre.quitterLePleinEcran : t.barre.passerEnPleinEcran}
-          aria-label={fullscreen ? t.barre.quitterLePleinEcran : t.barre.passerEnPleinEcran}
-          style={fullscreen ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)" } : undefined}
-        >
-          {fullscreen ? <IconCompress /> : <IconExpand />}
-        </button>
-
-        {/* Les options, d'un clic, sur tous les écrans — Pierre, le 1er
+            Les options, d'un clic, sur tous les écrans — Pierre, le 1er
             novembre 2026 : elles n'étaient atteignables que par la pause
             (Échap, Start) ou depuis le menu principal. Elles s'ouvrent dans
             la même fenêtre que la pause (components/ui/pause-menu.tsx). */}
@@ -273,6 +263,25 @@ export function SystemBar() {
             <IconGear />
           </button>
         )}
+
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-pressed={fullscreen}
+          className={BOUTON}
+          title={fullscreen ? t.barre.quitterLePleinEcran : t.barre.passerEnPleinEcran}
+          aria-label={fullscreen ? t.barre.quitterLePleinEcran : t.barre.passerEnPleinEcran}
+          style={fullscreen ? { borderColor: "var(--candy-gold)", color: "var(--candy-gold)" } : undefined}
+        >
+          {fullscreen ? <IconCompress /> : <IconExpand />}
+        </button>
+      </div>
+
+      {/* La langue, seule dans le coin d'en bas à gauche : elle se choisit
+          une fois, et n'a rien à faire entre le son et les options. Son menu
+          s'ouvre vers le haut. */}
+      <div className="fixed bottom-4 left-4 z-50">
+        <MenuDesLangues className={BOUTON} versLeHaut />
       </div>
 
       {aConfirmer && (
