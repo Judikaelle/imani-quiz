@@ -471,7 +471,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**1&nbsp;227 astuces de plus à la fin des questions**&nbsp;: celles des lots 1 à 5, 7 et 8, écrites en novembre et restées dans leurs fichiers, sont passées dans la base. 452 attendent encore qu’on les tranche dans Debug › Astuces.",
+        text: "**1&nbsp;227 astuces de plus à la fin des questions**&nbsp;: celles des lots 1 à 5, 7 et 8, écrites en novembre et restées dans leurs fichiers, sont passées dans la base.",
       },
       {
         kind: "ajout", coulisses: true,
@@ -838,7 +838,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quatorze dessins de plus, et le dernier lot**&nbsp;: 415 questions du corpus ont maintenant un dessin — toutes celles où un dessin aide à comprendre la réponse. Le Mékong et ses six pays, Chongqing aussi vaste que l’Autriche, l’Outback vide au cœur de l’Australie, la Gambie enclavée dans le Sénégal, et la dorsale qui écarte les deux rives de l’Atlantique. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quatorze dessins de plus, et le dernier lot**&nbsp;: 415 questions du corpus ont maintenant un dessin — toutes celles où un dessin aide à comprendre la réponse. Le Mékong et ses six pays, Chongqing aussi vaste que l’Autriche, l’Outback vide au cœur de l’Australie, la Gambie enclavée dans le Sénégal, et la dorsale qui écarte les deux rives de l’Atlantique.",
       },
     ],
   },
@@ -851,7 +851,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 401 questions du corpus en ont un. La Bolivie privée de sa côte, les 7&nbsp;000&nbsp;km des Andes, la baie d’Hudson qui gèle mois après mois, l’Empire mongol d’un seul tenant sur 24 millions de km², et la ceinture de feu qui fait le tour du Pacifique. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 401 questions du corpus en ont un. La Bolivie privée de sa côte, les 7&nbsp;000&nbsp;km des Andes, la baie d’Hudson qui gèle mois après mois, l’Empire mongol d’un seul tenant sur 24 millions de km², et la ceinture de feu qui fait le tour du Pacifique.",
       },
     ],
   },
@@ -864,7 +864,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 386 questions du corpus en ont un. Plus d’un habitant de l’Afrique sur sept au Nigeria, les routes qui partent du km&nbsp;0 de Madrid, Berne entre Zurich et Genève, le soleil de minuit sur la Norvège, et Kaliningrad coupée du reste de la Russie. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 386 questions du corpus en ont un. Plus d’un habitant de l’Afrique sur sept au Nigeria, les routes qui partent du km&nbsp;0 de Madrid, Berne entre Zurich et Genève, le soleil de minuit sur la Norvège, et Kaliningrad coupée du reste de la Russie.",
       },
     ],
   },
@@ -877,7 +877,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 371 questions du corpus en ont un. La route de Vasco de Gama autour de l’Afrique, le détour que le canal de Suez épargne, les quatre nations du Royaume-Uni, les 118&nbsp;km du mur d’Hadrien et les 75 volcans de l’Indonésie. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 371 questions du corpus en ont un. La route de Vasco de Gama autour de l’Afrique, le détour que le canal de Suez épargne, les quatre nations du Royaume-Uni, les 118&nbsp;km du mur d’Hadrien et les 75 volcans de l’Indonésie.",
       },
     ],
   },
@@ -961,7 +961,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 356 questions du corpus en ont un. Le lac Tchad passé de 25&nbsp;000 à moins de 2&nbsp;000&nbsp;km², les quatorze voisins de la Chine, le bail de Hong Kong compté en 99 points de 1898 à 1997, et le Bosphore qui coupe Istanbul entre l’Europe et l’Asie. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 356 questions du corpus en ont un. Le lac Tchad passé de 25&nbsp;000 à moins de 2&nbsp;000&nbsp;km², les quatorze voisins de la Chine, le bail de Hong Kong compté en 99 points de 1898 à 1997, et le Bosphore qui coupe Istanbul entre l’Europe et l’Asie.",
       },
     ],
   },
@@ -974,7 +974,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 341 questions du corpus en ont un. La courbe de l’éléphant et sa trompe, Java qui loge 56&nbsp;% des habitants de l’Indonésie sur 7&nbsp;% de son territoire, les 8&nbsp;891&nbsp;km de frontière entre le Canada et les États-Unis, et l’Asie et l’Amérique à un détroit l’une de l’autre. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 341 questions du corpus en ont un. La courbe de l’éléphant et sa trompe, Java qui loge 56&nbsp;% des habitants de l’Indonésie sur 7&nbsp;% de son territoire, les 8&nbsp;891&nbsp;km de frontière entre le Canada et les États-Unis, et l’Asie et l’Amérique à un détroit l’une de l’autre.",
       },
     ],
   },
@@ -987,7 +987,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 326 questions du corpus en ont un. Les 230 pyramides du Soudan rangées face à celles de l’Égypte, la Caspienne aussi vaste que l’Allemagne, l’Alaska plus grande que le Texas, la Californie et le Montana réunis, et le Liechtenstein, à deux frontières de la mer. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 326 questions du corpus en ont un. Les 230 pyramides du Soudan rangées face à celles de l’Égypte, la Caspienne aussi vaste que l’Allemagne, l’Alaska plus grande que le Texas, la Californie et le Montana réunis, et le Liechtenstein, à deux frontières de la mer.",
       },
     ],
   },
@@ -1000,7 +1000,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 311 questions du corpus en ont un. Le Nil qui remonte l’Égypte du sud au nord, l’Ukraine posée sur la France à la même échelle, la marée de 15&nbsp;m qui encercle le Mont-Saint-Michel, et le Lesotho tout entier enclavé dans l’Afrique du Sud. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 311 questions du corpus en ont un. Le Nil qui remonte l’Égypte du sud au nord, l’Ukraine posée sur la France à la même échelle, la marée de 15&nbsp;m qui encercle le Mont-Saint-Michel, et le Lesotho tout entier enclavé dans l’Afrique du Sud.",
       },
     ],
   },
@@ -1072,7 +1072,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 296 questions du corpus en ont un. Le corps d’Andy Serkis et ses marqueurs sous Gollum, la Grande Muraille à 21&nbsp;196&nbsp;km contre 8&nbsp;850, le lac Volta qui couvre 3,6&nbsp;% du Ghana, et six personnes qui regardent sans aider là où une seule s’agenouille. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 296 questions du corpus en ont un. Le corps d’Andy Serkis et ses marqueurs sous Gollum, la Grande Muraille à 21&nbsp;196&nbsp;km contre 8&nbsp;850, le lac Volta qui couvre 3,6&nbsp;% du Ghana, et six personnes qui regardent sans aider là où une seule s’agenouille.",
       },
     ],
   },
@@ -1085,7 +1085,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 281 questions du corpus en ont un. Andromède à 2,5&nbsp;millions d’années-lumière, les cinq solides de Platon, le serpent d’ombre qui descend l’escalier de Chichén Itzá aux équinoxes, la particule alpha qui rebondit sur la feuille d’or, et le plan de Harry Beck qui redresse les lignes du métro de Londres. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 281 questions du corpus en ont un. Andromède à 2,5&nbsp;millions d’années-lumière, les cinq solides de Platon, le serpent d’ombre qui descend l’escalier de Chichén Itzá aux équinoxes, la particule alpha qui rebondit sur la feuille d’or, et le plan de Harry Beck qui redresse les lignes du métro de Londres.",
       },
     ],
   },
@@ -1098,7 +1098,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 266 questions du corpus en ont un. L’ombre du trou noir de M87, photographiée en 2019&nbsp;; les 100&nbsp;000&nbsp;km de vaisseaux du corps humain, qui font deux fois et demie le tour de la Terre&nbsp;; l’anneau du LHC, surtout sous la France&nbsp;; et la file devant une banque qu’une rumeur suffit à faire tomber. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 266 questions du corpus en ont un. L’ombre du trou noir de M87, photographiée en 2019&nbsp;; les 100&nbsp;000&nbsp;km de vaisseaux du corps humain, qui font deux fois et demie le tour de la Terre&nbsp;; l’anneau du LHC, surtout sous la France&nbsp;; et la file devant une banque qu’une rumeur suffit à faire tomber.",
       },
     ],
   },
@@ -1111,7 +1111,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 251 questions du corpus en ont un. Le chat de Schrödinger dans sa boîte, entre la vie et la mort, le phasme qu’on prend pour une brindille, Berlin-Ouest refermé par 155&nbsp;km de mur, et Jupiter qui fait pencher la balance face aux sept autres planètes réunies. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 251 questions du corpus en ont un. Le chat de Schrödinger dans sa boîte, entre la vie et la mort, le phasme qu’on prend pour une brindille, Berlin-Ouest refermé par 155&nbsp;km de mur, et Jupiter qui fait pencher la balance face aux sept autres planètes réunies.",
       },
     ],
   },
@@ -1124,7 +1124,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 236 questions du corpus en ont un. Un traitement meilleur pour les petits calculs comme pour les gros, et pourtant moins bon une fois tout réuni&nbsp;; le tablier du pont du canyon de Huajiang à 625&nbsp;m au-dessus de la rivière&nbsp;; la coupole de Brunelleschi qui monte anneau par anneau de 1420 à 1436&nbsp;; et le rideau des chutes Victoria, à l’échelle. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 236 questions du corpus en ont un. Un traitement meilleur pour les petits calculs comme pour les gros, et pourtant moins bon une fois tout réuni&nbsp;; le tablier du pont du canyon de Huajiang à 625&nbsp;m au-dessus de la rivière&nbsp;; la coupole de Brunelleschi qui monte anneau par anneau de 1420 à 1436&nbsp;; et le rideau des chutes Victoria, à l’échelle.",
       },
     ],
   },
@@ -1137,7 +1137,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 221 questions du corpus en ont un. La plume de Maât face au cœur sur la balance, les 104 pole positions de Lewis Hamilton une à une, l’électron qui est aussi une onde, et dix mille personnes en cent carrés où les faux positifs noient le seul vrai malade. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 221 questions du corpus en ont un. La plume de Maât face au cœur sur la balance, les 104 pole positions de Lewis Hamilton une à une, l’électron qui est aussi une onde, et dix mille personnes en cent carrés où les faux positifs noient le seul vrai malade.",
       },
     ],
   },
@@ -1150,7 +1150,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 206 questions du corpus en ont un. Le carré de côté √π qu’aucun compas ne trace, six personnes et leurs quinze liens où un triangle d’une seule couleur finit toujours par paraître, les étoiles du bord d’une galaxie qui tournent aussi vite que celles du centre, la main d’Anna Bertha et sa bague sous les rayons X. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 206 questions du corpus en ont un. Le carré de côté √π qu’aucun compas ne trace, six personnes et leurs quinze liens où un triangle d’une seule couleur finit toujours par paraître, les étoiles du bord d’une galaxie qui tournent aussi vite que celles du centre, la main d’Anna Bertha et sa bague sous les rayons X.",
       },
     ],
   },
@@ -1163,7 +1163,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 191 questions du corpus en ont un. Huit rayons qui traversent une cuve et n’en ressortent que quatre, puis deux, puis un quand la concentration double et triple (Beer-Lambert), les gouttes de Millikan qui ne portent que 2, 3 ou 4 fois la même charge, le pendule de 67&nbsp;m sous la coupole du Panthéon, la banane mûre qui fait mûrir l’avocat. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 191 questions du corpus en ont un. Huit rayons qui traversent une cuve et n’en ressortent que quatre, puis deux, puis un quand la concentration double et triple (Beer-Lambert), les gouttes de Millikan qui ne portent que 2, 3 ou 4 fois la même charge, le pendule de 67&nbsp;m sous la coupole du Panthéon, la banane mûre qui fait mûrir l’avocat.",
       },
     ],
   },
@@ -1176,7 +1176,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 176 questions du corpus en ont un. L’atome de Thomson piqué d’électrons comme de prunes, puis la feuille d’or de Rutherford où un tir rebondit, la lumière qui arrache des électrons au métal ou reste piégée dans le verre, la presse de Pascal qui soulève une voiture, les couches d’une étoile jusqu’à son cœur de fer. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 176 questions du corpus en ont un. L’atome de Thomson piqué d’électrons comme de prunes, puis la feuille d’or de Rutherford où un tir rebondit, la lumière qui arrache des électrons au métal ou reste piégée dans le verre, la presse de Pascal qui soulève une voiture, les couches d’une étoile jusqu’à son cœur de fer.",
       },
     ],
   },
@@ -1189,7 +1189,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 161 questions du corpus en ont un. L’aire d’un polygone qu’on retrouve en comptant ses points (Pick), le triangle équilatéral qui naît de n’importe quel triangle (Napoléon, Morley), les 60 atomes du ballon C60, l’abeille mâle née d’un œuf non fécondé, la danse qui pointe la fleur par rapport au soleil. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 161 questions du corpus en ont un. L’aire d’un polygone qu’on retrouve en comptant ses points (Pick), le triangle équilatéral qui naît de n’importe quel triangle (Napoléon, Morley), les 60 atomes du ballon C60, l’abeille mâle née d’un œuf non fécondé, la danse qui pointe la fleur par rapport au soleil.",
       },
     ],
   },
@@ -1202,7 +1202,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 146 questions du corpus en ont un. Le marsupial qui naît à 12&nbsp;% de son développement contre 56&nbsp;% pour un placentaire, deux trous noirs de 36 et 29 masses solaires qui n’en font que 62, les cent centuries de Tendulkar, le globule rouge qui se tord en faucille, le gamma que seul le plomb arrête. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 146 questions du corpus en ont un. Le marsupial qui naît à 12&nbsp;% de son développement contre 56&nbsp;% pour un placentaire, deux trous noirs de 36 et 29 masses solaires qui n’en font que 62, les cent centuries de Tendulkar, le globule rouge qui se tord en faucille, le gamma que seul le plomb arrête.",
       },
     ],
   },
@@ -1215,7 +1215,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 131 questions du corpus en ont un, jusqu’à des questions expertes. La bande étroite du pH sanguin sous la loupe, les deux tiers de Monty Hall, 8 et 9 seules puissances consécutives, les cinq façons de partager trois éléments, la planche de Galton qui dessine sa cloche. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 131 questions du corpus en ont un, jusqu’à des questions expertes. La bande étroite du pH sanguin sous la loupe, les deux tiers de Monty Hall, 8 et 9 seules puissances consécutives, les cinq façons de partager trois éléments, la planche de Galton qui dessine sa cloche.",
       },
     ],
   },
@@ -1228,7 +1228,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 116 questions du corpus en ont un, et pour la première fois des questions de niveau moyen. Les quinze titres d’Agostini sur deux étagères, les 94 éléments naturels dont onze nés de la radioactivité, le grêlon de Syracuse parti de 27, le patron du dodécaèdre et ses douze faces, cent vingt bâtonnets de la rétine pour cinq cônes. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 116 questions du corpus en ont un, et pour la première fois des questions de niveau moyen. Les quinze titres d’Agostini sur deux étagères, les 94 éléments naturels dont onze nés de la radioactivité, le grêlon de Syracuse parti de 27, le patron du dodécaèdre et ses douze faces, cent vingt bâtonnets de la rétine pour cinq cônes.",
       },
     ],
   },
@@ -1241,7 +1241,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Quinze dessins de plus**&nbsp;: 101 questions du corpus en ont un. Les dix fuseaux horaires de la Russie d’un seul tenant, vingt-trois moutons pour cinq personnes en Nouvelle-Zélande, l’année de Mercure et sa journée deux fois plus longue, les trois isotopes du carbone, l’écho de la chauve-souris et du dauphin. Ils se regardent dans Debug › Corpus, filtre «&nbsp;avec un dessin&nbsp;».",
+        text: "**Quinze dessins de plus**&nbsp;: 101 questions du corpus en ont un. Les dix fuseaux horaires de la Russie d’un seul tenant, vingt-trois moutons pour cinq personnes en Nouvelle-Zélande, l’année de Mercure et sa journée deux fois plus longue, les trois isotopes du carbone, l’écho de la chauve-souris et du dauphin.",
       },
     ],
   },
@@ -1305,7 +1305,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**Le lot 6 est écrit**&nbsp;: 205 questions moyennes et 45 expertes. 195 avaient une astuce trop longue pour s’afficher en entier&nbsp;: la plupart gardent leur accroche, resserrée sous cent caractères, les autres en changent quand elle était fausse ou redisait la réponse. 237 astuces, 13 laissées vides avec leur raison, et 36 informations refaites — surtout des capitales et des drapeaux qui ne faisaient que répéter la réponse. Cinq agents l’ont écrit, cinq autres l’ont relu pour le contredire&nbsp;; 11 réserves et 1 fait à vérifier attendent une personne dans Debug › Astuces.",
+        text: "**Le lot 6 est écrit**&nbsp;: 205 questions moyennes et 45 expertes. 195 avaient une astuce trop longue pour s’afficher en entier&nbsp;: la plupart gardent leur accroche, resserrée sous cent caractères, les autres en changent quand elle était fausse ou redisait la réponse. 237 astuces, 13 laissées vides avec leur raison, et 36 informations refaites — surtout des capitales et des drapeaux qui ne faisaient que répéter la réponse.",
       },
       {
         kind: "ajout",
@@ -1317,7 +1317,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**Le lot 9, le dernier, est écrit**&nbsp;: les 24 questions qui restaient, presque toutes à l’astuce trop longue. Toutes les questions de l’export du 10 novembre ont maintenant leur lot&nbsp;: rien ne change pour les joueurs tant qu’un lot n’est pas relu dans Debug › Astuces puis appliqué.",
+        text: "**Le lot 9, le dernier, est écrit**&nbsp;: les 24 questions qui restaient, presque toutes à l’astuce trop longue.",
       },
       {
         kind: "changement", coulisses: true,
@@ -1346,7 +1346,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**Le lot 5 est écrit**&nbsp;: 250 questions moyennes de plus, 241 astuces et 9 laissées vides avec leur raison. Cinq agents l’ont écrit, cinq autres l’ont relu pour le contredire. 11 réserves et 2 faits à vérifier attendent une personne dans Debug › Astuces.",
+        text: "**Le lot 5 est écrit**&nbsp;: 250 questions moyennes de plus, 241 astuces et 9 laissées vides avec leur raison.",
       },
     ],
   },
@@ -1400,7 +1400,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "**« Rythme du reveal » quitte les Options&nbsp;: il ne réglait plus rien.** Il rythmait le projecteur du duel, retiré le 4 octobre&nbsp;; ni le récapitulatif du Multijoueur ni la trappe ne le lisent. Il reste au Banc d’essai et dans l’onglet Animations du mode debug.",
+        text: "**« Rythme du reveal » quitte les Options&nbsp;: il ne réglait plus rien.** Il rythmait le projecteur du duel, retiré le 4 octobre&nbsp;; ni le récapitulatif du Multijoueur ni la trappe ne le lisent.",
       },
       {
         kind: "changement", coulisses: true,
@@ -4023,7 +4023,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "correctif",
-        text: "**L’écran Jouer annonce trois modes**, et non deux, au-dessus de ses trois tuiles. Outillage&nbsp;: la documentation dit enfin ce que fait le code — le jeu écrit ses statistiques de séance dans la base de Hyphe, la base de jeu compte une quinzaine de tables, le README présente le Multijoueur, le Battle Royale et l’Entraînement — et quelques commentaires orphelins ont retrouvé leur fonction.",
+        text: "**L’écran Jouer annonce trois modes**, et non deux, au-dessus de ses trois tuiles.",
       },
     ],
   },
@@ -4675,7 +4675,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "correctif",
-        text: "**« Rejoindre » sans code ne peut plus t'asseoir dans une partie d'un autre mode.** La recherche de la dernière salle ouverte ne regardait pas le mode de jeu&nbsp;: avec un Battle Royale ouvert quelque part, quelqu'un qui demandait une partie à plusieurs pouvait tomber dedans, et l'inverse. Le défaut était déjà écrit&nbsp;; il dormait en attendant la première royale. Outillage, au passage&nbsp;: les vies initiales sont désormais bornées comme les autres réglages de création, et un mode de jeu inconnu ne peut plus ouvrir un salon sans plafond — une création est une adresse qu'on peut appeler avec n'importe quelle valeur.",
+        text: "**« Rejoindre » sans code ne peut plus t'asseoir dans une partie d'un autre mode.** La recherche de la dernière salle ouverte ne regardait pas le mode de jeu&nbsp;: avec un Battle Royale ouvert quelque part, quelqu'un qui demandait une partie à plusieurs pouvait tomber dedans, et l'inverse. Le défaut était déjà écrit&nbsp;; il dormait en attendant la première royale.",
       },
       {
         kind: "ajout",
@@ -4720,7 +4720,7 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "correctif",
-        text: "**Une royale que termine tôt le départ d'un adversaire ne traîne plus ses questions jamais posées.** Sans ce correctif, le projecteur aurait fait défiler jusqu'à vingt-trois diapositives vides, et le classement aurait compté trente questions pour une partie qui n'en avait joué que sept. Le défaut vivait dans un mécanisme sans écran ni route&nbsp;: rien ne s'en voit encore en jouant, mais c'est bien de jeu qu'il s'agit. Outillage, au passage&nbsp;: une aide de test reculait l'horloge sur le mauvais chrono et rendait trois tests capricieux — cinq échecs sur vingt-cinq exécutions avant, zéro sur cinquante après.",
+        text: "**Une royale que termine tôt le départ d'un adversaire ne traîne plus ses questions jamais posées.** Sans ce correctif, le projecteur aurait fait défiler jusqu'à vingt-trois diapositives vides, et le classement aurait compté trente questions pour une partie qui n'en avait joué que sept. Le défaut vivait dans un mécanisme sans écran ni route&nbsp;: rien ne s'en voit encore en jouant, mais c'est bien de jeu qu'il s'agit.",
       },
       {
         kind: "correctif", coulisses: true,
