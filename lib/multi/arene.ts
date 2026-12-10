@@ -114,6 +114,71 @@ export function placesDesTuiles(tuiles: string[]): Record<string, Rect> {
   return places;
 }
 
+/**
+ * LE TEXTE D'UNE TUILE, EN ENTIER (Tony, 9 décembre 2026 : « des réponses ne
+ * s'affichent pas entièrement »). Une ligne coupée de points de suspension
+ * — « Le gouffre Krube… » — ne laissait pas lire la réponse. Désormais : sa
+ * taille tant qu'elle tient ; sinon elle rétrécit un peu, sur une ligne ; et
+ * au-delà, deux lignes équilibrées, la trappe descend d'autant
+ * (`.arene-tuile--deux-lignes`) et les figures avec elle (`surSaTuile`).
+ *
+ * Estimé, pas mesuré : le même partout, au rendu du serveur comme sur
+ * chaque écran, et testable. Les largeurs, en em, sont celles d'un gras
+ * proportionnel ; la CSS (`text-wrap: balance`, césure) couvre l'écart.
+ */
+// 295 de place réelle ; 275 pour l'estimation, qui sous-compte la police du jeu (« Veryovkina » débordait).
+export const LARGEUR_DU_TEXTE_DE_TUILE = 275;
+/** La taille du texte d'une tuile, en unités de la salle (1,9 cqw). */
+const CORPS_DU_TEXTE_DE_TUILE = 30.4;
+export const ECHELLE_MINIMALE_D_UNE_LIGNE = 0.78;
+export const ECHELLE_MINIMALE_DE_DEUX_LIGNES = 0.6;
+const DEUX_LIGNES_AU_PLUS = 0.82;
+
+/** Ce que le texte demande de largeur, à la taille pleine, en unités de la salle. */
+export function largeurDuTexte(texte: string): number {
+  let em = 0;
+  for (const c of texte) {
+    if (" ,.;:'’!|-ilIjtf".includes(c)) em += 0.32;
+    else if ("rJ()«»".includes(c)) em += 0.42;
+    else if ("mwMWœæŒÆ".includes(c)) em += 0.9;
+    else if (c >= "A" && c <= "Z") em += 0.7;
+    else if (/\d/.test(c)) em += 0.6;
+    else em += 0.58;
+  }
+  return em * CORPS_DU_TEXTE_DE_TUILE;
+}
+
+/** La plus longue des deux lignes, coupées au meilleur espace (ou au milieu d'un mot trop long). */
+function demiLargeur(texte: string): number {
+  const mots = texte.split(" ");
+  if (mots.length < 2) return largeurDuTexte(texte) / 2;
+  let mieux = Infinity;
+  for (let k = 1; k < mots.length; k++)
+    mieux = Math.min(mieux, Math.max(largeurDuTexte(mots.slice(0, k).join(" ")), largeurDuTexte(mots.slice(k).join(" "))));
+  return mieux;
+}
+
+/**
+ * De combien le plancher descend sous un texte de deux lignes, en unités de la
+ * salle — la même règle que `.arene-tuile--deux-lignes .arene-plancher`, dont
+ * le haut suit le bas du texte. Les figures en prennent les deux cinquièmes :
+ * debout sur la trappe, pas dans le vide.
+ */
+export function descenteDuPlancher(texte: string, h: number): number {
+  const m = texteDeLaTuile(texte);
+  if (m.lignes === 1) return 0;
+  const basDuTexte = 8 + 2 * 1.05 * CORPS_DU_TEXTE_DE_TUILE * m.echelle + 6.4;
+  return Math.max(0, basDuTexte - 0.34 * h) * 0.4;
+}
+
+export function texteDeLaTuile(texte: string): { echelle: number; lignes: 1 | 2 } {
+  const une = LARGEUR_DU_TEXTE_DE_TUILE / largeurDuTexte(texte);
+  if (une >= 1) return { echelle: 1, lignes: 1 };
+  if (une >= ECHELLE_MINIMALE_D_UNE_LIGNE) return { echelle: Math.floor(une * 100) / 100, lignes: 1 };
+  const deux = LARGEUR_DU_TEXTE_DE_TUILE / demiLargeur(texte);
+  return { echelle: Math.max(ECHELLE_MINIMALE_DE_DEUX_LIGNES, Math.min(DEUX_LIGNES_AU_PLUS, Math.floor(deux * 100) / 100)), lignes: 2 };
+}
+
 
 /* ---------------------------------------------------------------------------
    LES TEMPS DES GESTES — repris de lib/multi/trappe.ts quand ils existent
@@ -599,7 +664,9 @@ export function tuileA(plan: PlanDArene, texte: string, t: number): EtatDeTuile 
 }
 
 /** La place d'une figure sur sa tuile : en rang, serrée quand c'est un gros groupe. */
-function surSaTuile(plan: PlanDArene, f: FigureDArene, t: number): Point & { tuile: EtatDeTuile } {
+/** L'écart le plus serré entre deux figures d'une même tuile, en unités de la salle (une figure y fait 60). */
+export const ECART_MINIMAL_SUR_LA_TUILE = 50;
+function surSaTuile(plan: PlanDArene, f: FigureDArene, t: number): Point & { tuile: EtatDeTuile; pas: number } {
   const T = tuileA(plan, f.choix!, t);
   const nb = plan.tuiles.find((x) => x.texte === f.choix)!.charge;
   const serre = f.choix === plan.gros ? 1 - 0.3 * doux(prog(t, plan.finPose - 300, 700)) : 1;
@@ -608,10 +675,14 @@ function surSaTuile(plan: PlanDArene, f: FigureDArene, t: number): Point & { tui
   const r = Math.floor(f.place / parRang);
   const col = f.place % parRang;
   const dansLeRang = r < rangs - 1 ? parRang : nb - parRang * (rangs - 1);
-  const dx = (col - (dansLeRang - 1) / 2) * 62 * serre;
-  const dy = T.h * 0.17 + (rangs === 1 ? 0 : r === 0 ? -18 : 22);
+  // Serrées, jamais à se cacher : 50 entre deux figures de 60 laisse chaque visage entier
+  // (à 62 × 0,7, l'une passait derrière l'autre — Tony, 9 décembre 2026).
+  const pas = Math.max(ECART_MINIMAL_SUR_LA_TUILE, 62 * serre);
+  const dx = (col - (dansLeRang - 1) / 2) * pas;
+  // Sur deux lignes, le texte descend la trappe : les figures descendent avec elle.
+  const dy = T.h * 0.17 + (rangs === 1 ? 0 : r === 0 ? -18 : 22) + descenteDuPlancher(f.choix!, T.h);
   const a = (T.rot * Math.PI) / 180;
-  return { x: T.x + dx * Math.cos(a) - dy * Math.sin(a), y: T.y + dx * Math.sin(a) + dy * Math.cos(a), tuile: T };
+  return { x: T.x + dx * Math.cos(a) - dy * Math.sin(a), y: T.y + dx * Math.sin(a) + dy * Math.cos(a), tuile: T, pas: dansLeRang > 1 ? pas : Infinity };
 }
 
 /* ---------------------------------------------------------------------------
@@ -769,7 +840,10 @@ export function poseA(plan: PlanDArene, f: FigureDArene, t: number): PoseDArene 
   const posee = t - f.arrive;
   const monte = clamp(posee / 600);
   const e = ecrase(posee);
-  let x = ici.x + monte * D * K * 0.2 * Math.sin(t / 1_900 + f.phase * 3);
+  // Elle déambule dans la place qu'elle a : deux voisines serrées, chacune à sa
+  // phase, se croisaient et l'une cachait l'autre (9 décembre 2026).
+  const flane = Math.min(D * K * 0.2, Math.max(0, (ici.pas - ECART_MINIMAL_SUR_LA_TUILE + 4) / 2));
+  let x = ici.x + monte * flane * Math.sin(t / 1_900 + f.phase * 3);
   let y = ici.y + monte * D * K * 0.1 * Math.sin(t / 2_700 + f.phase * 5) + respire(K) + 0.12 * D * K * e;
   const propre = (((f.phase * 7_919) % 1) * 2 - 1) * 9;
   const rot = monte * (propre + 3 * Math.sin(t / 1_300 + f.phase * 4)) + ici.tuile.rot;
@@ -907,13 +981,50 @@ export function arretSurLAnneau(plan: PlanDArene, f: FigureDArene): Point {
  * tombait sur la tête (mesuré au film du 1er décembre 2026).
  */
 export const DRAPEAU_HORS_DE_L_ANNEAU = 60;
-export function placeDuDrapeau(plan: PlanDArene, f: FigureDArene): Point {
+/** Le drapeau, en unités de la salle : son demi-encombrement (« 4,75 s » en 1,3 cqw), marge comprise. */
+const DEMI_DRAPEAU = { w: 50, h: 19 };
+
+/**
+ * PLUS DE DRAPEAU SUR UNE FIGURE (Tony, 9 décembre 2026 : « des éléments
+ * cachés sous d'autres »). À 60 du dehors de son anneau, un drapeau tombait
+ * sur l'anneau voisin — 34 plus loin —, où une autre s'était arrêtée, et sur
+ * le drapeau d'à côté quand deux temps se suivaient de près. Chacun, dans
+ * l'ordre des arrivées, prend le premier écart à son anneau — dehors, puis
+ * dedans, de plus en plus loin — qui ne touche ni une figure arrêtée ni un
+ * drapeau déjà planté. Rien de libre (une table très serrée) : la place
+ * d'avant. Calculé une fois par plan.
+ */
+const DRAPEAUX = new WeakMap<PlanDArene, Map<string, Point>>();
+function placesDesDrapeaux(plan: PlanDArene): Map<string, Point> {
+  const deja = DRAPEAUX.get(plan);
+  if (deja) return deja;
   const C = plan.course!;
   const arc = arcDe(plan.n);
-  const a = C.b.temps[f.username] / C.max;
-  const r = arc.rayon - 150 - f.anneau! * ECART_DES_ANNEAUX + DRAPEAU_HORS_DE_L_ANNEAU;
-  const q = surLArc(plan.n, r, -arc.ouverture / 2 + arc.ouverture * (0.12 + 0.76 * a));
-  return { x: q.x, y: q.y - 20 };
+  const fin = C.debut + C.b.duree + 50;
+  const corps = plan.figures.map((f) => {
+    const p = poseA(plan, f, fin);
+    return { x: p.x, y: p.y - 30 * p.s, r: 44 * p.s };
+  });
+  const coureuses = plan.figures.filter((f) => f.anneau !== null).sort((a, b) => C.b.temps[a.username] - C.b.temps[b.username]);
+  const places = new Map<string, Point>();
+  const ECARTS = [60, -60, 95, -95, 130, -130, 165, 200, 235];
+  for (const f of coureuses) {
+    const phi = -arc.ouverture / 2 + arc.ouverture * (0.12 + 0.76 * (C.b.temps[f.username] / C.max));
+    const a = (e: number) => {
+      const q = surLArc(plan.n, arc.rayon - 150 - f.anneau! * ECART_DES_ANNEAUX + e, phi);
+      return { x: q.x, y: q.y - 20 };
+    };
+    const libre = (d: Point) =>
+      corps.every((c) => Math.hypot(Math.max(Math.abs(c.x - d.x) - DEMI_DRAPEAU.w, 0), Math.max(Math.abs(c.y - d.y) - DEMI_DRAPEAU.h, 0)) >= c.r) &&
+      [...places.values()].every((e) => Math.abs(e.x - d.x) >= 2 * DEMI_DRAPEAU.w || Math.abs(e.y - d.y) >= 2 * DEMI_DRAPEAU.h);
+    places.set(f.username, ECARTS.map(a).find(libre) ?? a(DRAPEAU_HORS_DE_L_ANNEAU));
+  }
+  DRAPEAUX.set(plan, places);
+  return places;
+}
+
+export function placeDuDrapeau(plan: PlanDArene, f: FigureDArene): Point {
+  return placesDesDrapeaux(plan).get(f.username)!;
 }
 
 /**
@@ -1094,6 +1205,120 @@ export function lumiereA(plan: PlanDArene, t: number): Lumiere {
   };
 }
 
+/**
+ * L'AURA de qui gagne le plus à la question (Tony, 2 décembre 2026 : « une
+ * vraie aura, en mode grand sachant » ; puis : « quand plusieurs ont bon,
+ * c'est seulement la personne qui a répondu le plus vite qui gagne le plus de
+ * points, et qui reçoit le halo »).
+ *
+ * - Une seule bonne réponse : elle s'allume au verdict.
+ * - Plusieurs : seulement sur l'Éclair de la bataille au temps (le point de
+ *   vitesse), et seulement quand il passe sa ligne — avant, rien ne doit dire
+ *   qui gagne. Ex æquo, personne ne l'a.
+ *
+ * Elle reste ensuite jusqu'à la fin de la question, où elle s'éteint
+ * doucement. De 0 à 1.
+ */
+export function auraA(plan: PlanDArene, f: FigureDArene, t: number): number {
+  if (!f.juste || !f.choix) return 0;
+  const justes = plan.figures.filter((x) => x.juste && x.choix);
+  let allume: number;
+  if (justes.length === 1) allume = plan.verdict + 250;
+  else {
+    const C = plan.course;
+    if (!C || C.b.eclair !== f.username) return 0;
+    allume = C.debut + C.b.arrivees[f.username];
+  }
+  return doux(prog(t, allume, 450)) * (1 - prog(t, plan.fin - 500, 500));
+}
+
+/* ---------------------------------------------------------------------------
+   LA CONFIANCE D'ABORD (Tony, 2 décembre 2026 : « quand c'est marrant —
+   une seule personne ultra confiante et les autres qui ne savent pas —,
+   révèle le niveau de confiance d'abord, ensuite la question, ensuite la
+   réponse »)
+   --------------------------------------------------------------------------- */
+
+/** Ce que dure la révélation des confiances, avant que la question ne paraisse. */
+export const PRELUDE_DE_CONFIANCE_MS = 3_400;
+/** Le premier emoji paraît un peu après le début, le temps que la salle se pose. */
+const PREMIERE_CONFIANCE_MS = 350;
+/** L'écart entre deux confiances révélées. */
+const PAS_DES_CONFIANCES_MS = 230;
+/** La vedette attend un temps de plus : c'est elle qu'on est venu voir. */
+const SUSPENSE_AVANT_LA_VEDETTE_MS = 550;
+const POP_D_UNE_CONFIANCE_MS = 280;
+
+const RANG_DE_LA_MISE: Record<Confidence, number> = { low: 0, unsure: 1, medium: 2, high: 3, certain: 4 };
+
+export interface PreludeDeConfiance {
+  /** Qui se révèle, dans l'ordre : les autres d'abord, la vedette en dernier. */
+  ordre: string[];
+  /** Celle ou celui dont la confiance détonne — révélé·e en dernier, plus grand. Null : personne ne détonne. */
+  vedette: string | null;
+}
+
+/**
+ * Qui détonne à cette table : la personne dont on révèlera la confiance en
+ * dernier, et pour qui toute la question commence par les confiances. Null :
+ * la question se joue comme d'habitude.
+ *
+ * `mises` : la confiance de chaque joueur qui a répondu (les silences n'y
+ * sont pas).
+ */
+export function quiDetonne(mises: Record<string, Confidence>): string | null {
+  // TODO(human)
+  return null;
+}
+
+/**
+ * La révélation des confiances de cette question, si elle a lieu (`quiDetonne`
+ * a trouvé quelqu'un, ou le debug la force) : les autres dans l'ordre de leur
+ * confiance, de la plus basse à la plus haute, et la vedette en dernier.
+ */
+export function preludeDeConfiance(
+  ligne: Pick<QuestionAuProjecteur, "reponses">,
+  joueurs: string[],
+  forcer: boolean | null = null,
+): PreludeDeConfiance | null {
+  const mises: Record<string, Confidence> = {};
+  for (const u of joueurs) {
+    const c = ligne.reponses[u]?.confidence;
+    if (c) mises[u] = c;
+  }
+  const repondants = Object.keys(mises);
+  if (forcer === false || repondants.length < 2) return null;
+  const vedette = quiDetonne(mises);
+  if (!vedette && !forcer) return null;
+  const parConfiance = [...repondants].sort((a, b) => RANG_DE_LA_MISE[mises[a]] - RANG_DE_LA_MISE[mises[b]] || joueurs.indexOf(a) - joueurs.indexOf(b));
+  const derniere = vedette ?? parConfiance[parConfiance.length - 1];
+  return { ordre: [...parConfiance.filter((u) => u !== derniere), derniere], vedette: vedette ?? null };
+}
+
+/** Quand la confiance de `u` se révèle, depuis le début du prélude ; null s'il n'y figure pas. */
+export function quandSaConfianceSeRevele(p: PreludeDeConfiance, u: string): number | null {
+  const k = p.ordre.indexOf(u);
+  if (k < 0) return null;
+  const t = PREMIERE_CONFIANCE_MS + k * PAS_DES_CONFIANCES_MS;
+  return k === p.ordre.length - 1 ? t + SUSPENSE_AVANT_LA_VEDETTE_MS : t;
+}
+
+/**
+ * La bulle de confiance de `u` au-dessus de sa figure, `t` millisecondes après
+ * le début du prélude : son échelle (elle claque en arrivant, plus fort pour
+ * la vedette) et sa présence (elle s'efface à la fin du prélude). Null avant
+ * qu'elle ne paraisse, et après.
+ */
+export function bulleDeConfianceA(p: PreludeDeConfiance, u: string, t: number): { s: number; a: number; vedette: boolean } | null {
+  const debut = quandSaConfianceSeRevele(p, u);
+  if (debut === null || t < debut || t >= PRELUDE_DE_CONFIANCE_MS) return null;
+  const vedette = u === (p.vedette ?? p.ordre[p.ordre.length - 1]);
+  const d = t - debut;
+  const pop = d < POP_D_UNE_CONFIANCE_MS ? 1.5 - 0.5 * doux(d / POP_D_UNE_CONFIANCE_MS) : 1 + 0.05 * Math.exp(-(d - POP_D_UNE_CONFIANCE_MS) / 90) * Math.cos((d - POP_D_UNE_CONFIANCE_MS) / 40);
+  const a = Math.min(1, d / 90) * (1 - prog(t, PRELUDE_DE_CONFIANCE_MS - 400, 400));
+  return { s: pop * (vedette ? 1.45 : 1), a, vedette };
+}
+
 /* ---------------------------------------------------------------------------
    LA FÊTE DU VERDICT — l'onde et les confettis (Tony, 1er décembre 2026 :
    « rajoute des effets sympas »)
@@ -1173,30 +1398,27 @@ export function motsDeLEnonce(texte: string): { mot: string; retard: number }[] 
   return morceaux.map((mot) => ({ mot, retard: mot.trim() ? pas * k++ : pas * Math.max(0, k - 1) }));
 }
 
-const SORTIE_DES_TUILES_MS = 80;
-const PAS_DES_TUILES_MS = 55;
-const CHUTE_DES_TUILES_MS = 260;
-const ECRASEMENT_MS = 260;
-export const POUSSIERE_MS = 520;
-/** D'où tombent les tuiles : de la question, au-dessus de la salle. */
-const HAUT_DE_LA_CHUTE = -120;
-
 /**
- * La tuile `k` (dans l'ordre de l'écran) à l'instant t : son décalage vertical
- * pendant la chute, son écrasement à l'arrivée, sa présence, et la poussière
- * de grains qu'elle soulève (de 0, le choc, à 1, plus rien ; null hors d'elle).
+ * L'ENTRÉE DES TUILES, REFAITE (Tony, 2 décembre 2026 : la chute, l'écrasement
+ * et la poussière, « c'est pas très joli, c'est pas bien fait ») : chacune
+ * paraît à son tour, monte de quelques unités jusqu'à sa place en grandissant
+ * à peine, et s'y pose sans rebond. Rien n'éclabousse.
  */
-export function entreeDeTuileA(k: number, t: number): { dy: number; sx: number; sy: number; a: number; poussiere: number | null } {
+const SORTIE_DES_TUILES_MS = 60;
+const PAS_DES_TUILES_MS = 60;
+export const ARRIVEE_D_UNE_TUILE_MS = 300;
+/** D'où elle monte, sous sa place. */
+const MONTEE_D_UNE_TUILE = 22;
+
+const sortDoucement = (p: number) => 1 - (1 - p) ** 3;
+
+/** La tuile `k` (dans l'ordre de l'écran) à l'instant t : son décalage vertical, son échelle, sa présence. */
+export function entreeDeTuileA(k: number, t: number): { dy: number; s: number; a: number } {
   const sortie = SORTIE_DES_TUILES_MS + k * PAS_DES_TUILES_MS;
-  const pose = sortie + CHUTE_DES_TUILES_MS;
-  if (t < sortie) return { dy: 0, sx: 1, sy: 1, a: 0, poussiere: null };
-  if (t < pose) {
-    const p = (t - sortie) / CHUTE_DES_TUILES_MS;
-    return { dy: (HAUT_DE_LA_CHUTE - HAUT_DES_TUILES) * (1 - accelere(p)), sx: 0.92, sy: 1.06, a: Math.min(1, p * 3), poussiere: null };
-  }
-  const q = t - pose;
-  const e = q < ECRASEMENT_MS ? Math.exp(-q / 70) * Math.cos(q / 40) : 0;
-  return { dy: 0, sx: 1 + 0.1 * e, sy: 1 - 0.14 * e, a: 1, poussiere: q < POUSSIERE_MS ? q / POUSSIERE_MS : null };
+  if (t < sortie) return { dy: MONTEE_D_UNE_TUILE, s: 0.94, a: 0 };
+  const p = Math.min(1, (t - sortie) / ARRIVEE_D_UNE_TUILE_MS);
+  const e = sortDoucement(p);
+  return p >= 1 ? { dy: 0, s: 1, a: 1 } : { dy: MONTEE_D_UNE_TUILE * (1 - e), s: 0.94 + 0.06 * e, a: Math.min(1, p * 1.6) };
 }
 
 /* ---------------------------------------------------------------------------
