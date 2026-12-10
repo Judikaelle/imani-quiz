@@ -13,16 +13,22 @@
  * qui poussent ici, à deux fuseaux d'écart, et qui lisent ce journal pour
  * savoir ce que l'autre a fait.
  *
- * Le tri se fera avant la sortie : ce qui ne regarde que le chantier
- * disparaîtra alors du journal, d'un coup et en connaissance de cause. D'ici
- * là, mieux vaut y mettre trop que d'avoir à reconstituer une semaine de
- * mémoire.
+ * Le tri est fait depuis le 10 décembre 2026 (décision de Pierre) : ce qui
+ * ne regarde que le chantier porte `coulisses: true`, reste ici, et l'écran
+ * Nouveautés le tait (`JOURNAL_DES_JOUEURS`, lib/changelog-filtre.ts).
  */
 export type ChangeKind = "ajout" | "correctif" | "changement";
 
 export interface ChangeEntry {
   kind: ChangeKind;
   text: string;
+  /**
+   * Ne regarde que le chantier — outillage, mode debug, déploiement, base,
+   * tests. Gardée pour nous deux, qui lisons ce fichier pour savoir ce que
+   * l'autre a fait ; jamais montrée aux joueurs (décision de Pierre, 10
+   * décembre 2026 : l'écran Nouveautés ne parle qu'aux joueurs).
+   */
+  coulisses?: true;
 }
 
 /**
@@ -144,6 +150,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.99.1",
+    date: "2026-12-10",
+    pousseur: "Pierre",
+    title: "Des nouveautés pour les joueurs",
+    entries: [
+      {
+        kind: "changement",
+        text: "**L’écran Nouveautés ne parle plus que de ce qui se joue**&nbsp;: l’outillage, les tests, le mode debug et la base n’y paraissent plus, et une livraison qui ne touchait qu’eux disparaît. Il ne dit plus non plus qui a livré, ni d’où, ni à quelle heure, et la pastille du menu ne s’allume plus pour une livraison sans rien de neuf à jouer.",
+      },
+      {
+        kind: "changement",
+        coulisses: true,
+        text: "**Outillage**&nbsp;: 291 entrées passées en coulisses (`coulisses: true`) — gardées dans `lib/changelog.ts` pour nous deux, tues à l’écran. Les branches de Tony du 9 décembre sont fusionnées et renumérotées en 0.98.0 (le salon) et 0.99.0 (l’Arène).",
+      },
+    ],
+  },
+  {
     version: "0.99.0",
     date: "2026-12-09",
     heure: "16:00",
@@ -187,7 +210,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le classement de l’Arène est arrondi de bout en bout**&nbsp;: la barre du score et les points qui arrivent suivent la forme de leur ligne, au lieu de rectangles en travers. **« Si c’est ça… » ne se cache plus**&nbsp;: la bulle se pose au-dessus de la rangée du haut, ou sous celle du bas, par-dessus tout — elle passait sous les figures et derrière la proposition d’en dessous. **Plus de «&nbsp;Clac&nbsp;!&nbsp;»** à l’ouverture d’une trappe, **plus de «&nbsp;La table est coupée en deux&nbsp;»**, et la jointure des deux battants n’est plus qu’un fil.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Debug › Outils › «&nbsp;Le reveal de l’Arène&nbsp;»**&nbsp;: le vrai projecteur sur une partie fabriquée (scorée par le vrai barème), avec ses réglages — de 2 à 8 à table, la situation, ma réponse et ma mise, la question, la finale —, une horloge qu’on lit, arrête et rembobine, les chevauchements cerclés de rouge en direct, et la liste de ce qui a changé, à cocher. Les réglages se rangent dans une colonne à côté de la scène&nbsp;: le classement reste visible.",
       },
     ],
@@ -237,7 +260,7 @@ export const CHANGELOG: Release[] = [
         text: "**La FAQ de l’accueil** répond désormais à «&nbsp;Faut-il un compte&nbsp;?&nbsp;», en français et en anglais.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Outillage**&nbsp;: les parcours savent entrer sans compte (`seConnecter(page, pseudo, \"invite\")`), et un parcours le vérifie.",
       },
     ],
@@ -266,7 +289,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le jeu sur imaniquiz.co**&nbsp;: le domaine est relié au projet. tricky-quiz.vercel.app sert toujours le jeu, mais demande aux moteurs de ne pas l’indexer.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Outillage — référencement, pour les moteurs et pour les IA**&nbsp;: robots.txt (robots des IA nommés et admis, le jeu lui-même fermé), sitemap.xml avec les deux langues, llms.txt, manifeste, adresse canonique, versions par langue (hreflang), données structurées du jeu et de sa FAQ. La langue d’une page publique vient désormais de son adresse, et plus du navigateur&nbsp;: le robot de Google n’aurait vu que l’anglais. L’audit est dans docs/audit-seo-2026-12-08.md.",
       },
     ],
@@ -316,7 +339,7 @@ export const CHANGELOG: Release[] = [
         text: "**À 200&nbsp;%, plus rien ne dépasse**&nbsp;: la version sortait du bouton Nouveautés, la colonne des Options coupait «&nbsp;Accessibilité&nbsp;», le champ du code de table élargissait l’écran Jouer, et le score de l’Entraînement passait hors de l’écran d’un téléphone. Les niveaux de confiance et le choix de la police s’étalent sur moins de colonnes quand le texte grandit.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Debug › Astuces — chaque avis a son anglais**&nbsp;: les 366 avis qui gardent ou corrigent une astuce portent sa traduction anglaise, et l’explication réécrite quand il y en a une. Suivre l’avis puis lancer le script d’application écrit les deux langues ensemble, et reporte l’anglais dans les lots de traduction&nbsp;; une correction retouchée à la main laisse l’anglais tel qu’il était, et le script le dit. Avant, seul le français changeait.",
       },
       {
@@ -324,11 +347,11 @@ export const CHANGELOG: Release[] = [
         text: "**À la manette, le curseur ne remonte plus tout seul en changeant d’écran**&nbsp;: en arrivant sur Jouer, un appui rapide vers le bas pouvait être défait un quart de seconde plus tard, le curseur revenant sur Multijoueur. Le focus que le jeu pose pour les lecteurs d’écran arrivait trop tard, et reprenait la main à qui l’avait déjà déplacé.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Outillage — un rythme jamais réglé n’est pas «&nbsp;Sans limite&nbsp;»**&nbsp;: le rythme de l’Entraînement jamais réglé sur un appareil se lisait comme un zéro, et serait devenu «&nbsp;Sans limite&nbsp;» par défaut. Un test le tient.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Outillage — le parcours de la royale laisse la partie finir**&nbsp;: il attendait l’écran de fin trois minutes, soit quatre questions à quarante secondes&nbsp;; quand les bots tenaient jusqu’à la cinquième, il échouait à quelques secondes de la fin et refusait la poussée. Il attend désormais cinq minutes.",
       },
     ],
@@ -366,7 +389,7 @@ export const CHANGELOG: Release[] = [
         text: "**Deux doublons réécrits**&nbsp;: les isotopes et l’azote deviennent deux questions neuves, le deutérium et Daniel Rutherford qui isole l’azote en 1772. Le nombre de membres de l’OCDE est daté de 2025.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Debug › Astuces — un avis vérifié sur chaque astuce à trancher**&nbsp;: les 466 entrées signalées portent un avis — la garder, la corriger ou l’écarter —, avec ce qui a été vérifié et contre quelles sources. Un bouton « Suivre l’avis » le reprend d’un clic&nbsp;; la décision reste à qui tranche, et rien ne s’applique sans le script d’application.",
       },
     ],
@@ -387,7 +410,7 @@ export const CHANGELOG: Release[] = [
         text: "**Plus aucune question n’est écartée des parties en anglais**&nbsp;: les 134 qu’on mettait de côté — jeux de mots, leurres qui ne piégeaient qu’en français, références surtout françaises — sont adaptées, et toute la matière se joue désormais dans les deux langues.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Outillage — une question naît avec sa traduction anglaise**&nbsp;: un lot de nouvelles questions qui n’en porte pas, ou dont la traduction reste « à adapter », n’écrit rien, et `questions:ajouter` écrit les deux ensemble. Et `questions:corriger` verse un fichier de corrections vérifiées comme autant de retouches de Debug › Corpus, consignées au journal.",
       },
     ],
@@ -404,7 +427,7 @@ export const CHANGELOG: Release[] = [
         text: "**On joue en anglais**&nbsp;: une partie ouverte depuis l’interface en anglais pose ses questions en anglais — énoncé, propositions, explication, notes et astuce. Toute la table joue dans la langue de qui ouvre la partie, Entraînement, Multijoueur, Battle Royale et Playoffs compris, et la partie se relit dans cette langue dans l’Historique et «&nbsp;Mes erreurs&nbsp;». Les 134 questions encore à adapter ne sortent qu’en français. Les questions de démonstration sont traduites elles aussi.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Outillage — les usages du dépôt remis à jour**&nbsp;: AGENTS.md ne se contredit plus sur les parcours qui figent en Firefox (un jeu ouvert à côté, mesuré le 22 novembre, et non la charge), renvoie aux deux commandes de migration qui marchent plutôt qu’à `npm run db:migrate` seul, dit que Hyphe lira la base de questions — il ne la lit pas encore —, et perd les récits d’outils retirés.",
       },
     ],
@@ -421,11 +444,11 @@ export const CHANGELOG: Release[] = [
         text: "**Le jeu s’écrit Imani Quiz, avec un seul z**, comme son domaine, imaniquiz.co&nbsp;: l’onglet du navigateur, l’écran de connexion, le tuto, la page «&nbsp;À propos&nbsp;» et la trappe de la Battle Royale.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Outillage — tout le corpus traduit en anglais, hors du jeu**&nbsp;: les 3&nbsp;238 questions vérifiées, en 65 lots, dont 3&nbsp;104 prêtes et 134 à adapter (jeux de mots, références surtout françaises, astuces à réécrire, faits douteux). Quatre traducteurs en même temps font un lot de cinquante par minute environ. Les traducteurs ont aussi relevé des erreurs dans des questions «&nbsp;vérifiées&nbsp;» en français — effectifs de l’OCDE, de l’OTAN, de l’UE et de l’OMC périmés, une quarantaine de dates et de chiffres à reprendre, deux astuces interverties —, rassemblées pour être corrigées.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Outillage — les traductions rangées dans la base de questions**&nbsp;: une table à part, une ligne par question et par langue, que la question supprimée emporte avec elle. Les 3&nbsp;238 questions y sont en anglais&nbsp;; le jeu ne les montre pas encore. `npm run traductions:importer -- en` les y reverse après une retouche de lot, à blanc d’abord.",
       },
       {
@@ -433,7 +456,7 @@ export const CHANGELOG: Release[] = [
         text: "**1&nbsp;227 astuces de plus à la fin des questions**&nbsp;: celles des lots 1 à 5, 7 et 8, écrites en novembre et restées dans leurs fichiers, sont passées dans la base. 452 attendent encore qu’on les tranche dans Debug › Astuces.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Outillage — ces astuces traduites en anglais**&nbsp;: les jeux de mots qui ne tenaient qu’en français sont réécrits avec une accroche anglaise. 2&nbsp;751 des 3&nbsp;238 traductions ont désormais une astuce. Les traducteurs ont relevé cinq faits douteux dans les astuces françaises (saint Denis, Foucault, la Switch 2, M-Two, les côtes du Canada), notés pour être corrigés.",
       },
     ],
@@ -446,19 +469,19 @@ export const CHANGELOG: Release[] = [
     title: "La surveillance, et le debug trié",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Outillage — Debug › Surveillance**&nbsp;: le site tient-il (version servie, chaque base sondée avec son aller-retour, pannes du jour), qui joue (personnes distinctes par jour, bots exclus, et parties par mode sur quatorze jours), ce qui casse (pannes du serveur et rapports des navigateurs, par jour), et ce que ça coûte (les appels Vercel du mois, estimés d’après les parties, face au quota de l’offre gratuite, avec la projection de fin de mois). Tout vient de nos propres tables&nbsp;: aucune mesure d’audience, donc aucun bandeau de cookies.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Outillage — être prévenu**&nbsp;: une adresse publique, `/api/sante`, dit si le site et ses deux bases répondent, pour un service de surveillance externe qui l’interroge toutes les cinq minutes. Et chaque panne du serveur peut sonner sur un salon Discord — une fois par heure au plus pour la même, sans le nom de qui jouait —, dès que le webhook est posé chez Vercel. Un bouton l’essaie depuis l’onglet.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Outillage — un premier lot de questions en anglais**, en pilote&nbsp;: quarante questions vérifiées, dans un fichier du dépôt et pas encore dans le jeu. Trente-huit traduites, deux à adapter&nbsp;; les astuces bâties sur un mot français sont réécrites, pas traduites.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Outillage — le debug fait le tri**&nbsp;: «&nbsp;Éprouver&nbsp;» part (les pièces du reveal du duel et le barème ne servaient plus), et «&nbsp;Système&nbsp;» se fond dans la Surveillance, qui s’ouvre désormais en arrivant — avec le journal détaillé des erreurs sous ses graphiques, et le nombre de signalements à traiter. Le brouilleur de réseau, le diagnostic de manette et un autocollant à décoller vont dans un petit onglet «&nbsp;Outils&nbsp;». Les anciennes adresses mènent toujours quelque part.",
       },
     ],
@@ -471,7 +494,7 @@ export const CHANGELOG: Release[] = [
     title: "Le serveur déménage à côté des bases",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Outillage — le serveur du jeu tourne à Dublin, à côté des bases**&nbsp;: il tournait à Washington pendant que les deux bases sont en Irlande, et chaque relevé d’une partie — une fois par seconde et par joueur — traversait l’Atlantique pour chaque requête à la base. Et les relevés des parties ne passent plus par le garde de connexion, qui les comptait une seconde fois chez Vercel&nbsp;: ils vérifient la session eux-mêmes. Deux fois moins d’appels comptés pour la même partie.",
       },
     ],
@@ -564,7 +587,7 @@ export const CHANGELOG: Release[] = [
         text: "**Un programme de Playoffs inventé ne bloque plus un match**&nbsp;: une manche dont la matière n’existe pas est tirée au sort au lieu d’être écrite telle quelle — elle faisait échouer le lancement de la manche suivante, et le match restait en cours, sans suite, pour toute la table.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Outillage — le journal des erreurs garde les pannes du serveur**&nbsp;: les rapports des navigateurs et les pannes du serveur ont chacun leurs trois cents lignes (il en gardait d’ailleurs trois cent une), et un rapport ne peut plus se faire passer pour une panne du serveur. Les signalements ont aussi un plafond par adresse — cent par jour, retirés compris —, plus seulement par identité&nbsp;: une identité de démonstration naît à chaque connexion.",
       },
     ],
@@ -590,7 +613,7 @@ export const CHANGELOG: Release[] = [
     title: "Next.js à jour de ses failles",
     entries: [
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Outillage — Next.js passe de la 16.3.0 à la 16.4.6**, qui corrige des failles connues&nbsp;: un déni de service par les Server Actions, que le jeu emploie partout, et plusieurs exécutions de code à distance par l’optimisation d’images. Les dépendances servies aux joueurs n’ont plus aucune faille connue&nbsp;; il en reste quatre, modérées, dans l’outil de migration, qui ne tourne jamais sur le site.",
       },
     ],
@@ -619,7 +642,7 @@ export const CHANGELOG: Release[] = [
         text: "**Revenir en arrière depuis le bilan montre la séance qu’on vient de finir**&nbsp;: la page de l’Entraînement revenait de la mémoire du navigateur, d’avant la séance, et «&nbsp;Tes dernières séances&nbsp;» disait «&nbsp;Rien encore&nbsp;».",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Outillage**&nbsp;: les six scénarios de l’Entraînement qui ont trouvé ces défauts — marteler, recharger, deux onglets, Échap martelé, retour arrière, «&nbsp;Commencer&nbsp;» martelé — rejoignent les parcours de chaque poussée (`e2e/comportements-solo.spec.ts`), pour environ une minute et demie de plus.",
       },
     ],
@@ -732,7 +755,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le décompte de la Battle Royale dit «&nbsp;On compte qui reste…&nbsp;»**&nbsp;: l’ancienne formule supposait un féminin.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Outillage**&nbsp;: la liste des écrans traduits couvre tous les écrans du jeu, hors debug, et un test les relit pour refuser tout texte en dur qui reviendrait. Un parcours en anglais fait le tour de l’Entraînement, du salon et du tuto des points, des Options, de l’Historique et des Statistiques, avec une capture de chaque écran.",
       },
     ],
@@ -749,7 +772,7 @@ export const CHANGELOG: Release[] = [
         text: "**La connexion, le menu, la barre du haut, la pause et les écrans d’erreur se traduisent en anglais** avec la langue choisie. Les refus de la connexion (trop d’essais, pseudo refusé…) passent par des codes que l’écran met en phrase, au lieu d’arriver en français du serveur. Sur l’écran de connexion, le surtitre «&nbsp;Quiz en duel · à deux&nbsp;» et la ligne «&nbsp;Pas d’inscription — deux comptes, plus le compte de démonstration&nbsp;» sont supprimés. **Un drapeau dans la barre du haut, à côté du volume, donne la langue d’un clic**&nbsp;: le drapeau du Royaume-Uni pour l’anglais, celui de la France pour le français, et un petit menu pour passer de l’une à l’autre — sur tous les écrans, connexion comprise, où le choix de langue sous le formulaire disparaît.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Outillage**&nbsp;: le détecteur de texte en dur reconnaît aussi les gabarits à variables et les libellés conditionnels dans un objet, et laisse passer les codes en minuscules à tirets. Un parcours joue la connexion et le menu en anglais.",
       },
     ],
@@ -783,7 +806,7 @@ export const CHANGELOG: Release[] = [
         text: "**Dix-neuf questions relues**, après un audit du corpus&nbsp;: Frida Kahlo n’est plus présentée par Diego Rivera, ni Marie Curie, Beauvoir ou Lee Krasner par leur conjoint, Anna Bertha Röntgen a son nom sur la radiographie, et Judith Butler n’est plus genrée («&nbsp;Qui a théorisé…&nbsp;»). Les tournures «&nbsp;cloué au lit&nbsp;», «&nbsp;nain grotesque&nbsp;», «&nbsp;pygmées&nbsp;» ou «&nbsp;Indiens du Brésil&nbsp;» sont reprises. Et **238 astuces du lot&nbsp;6** sont arrivées dans le jeu.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Les nouvelles questions naissent dans Tricky Quiz**, plus dans Hyphe. `npm run questions:ajouter` les écrit, à blanc d’abord, et refuse un lot incomplet&nbsp;: deux sources par question, une astuce, un niveau, une note par mauvaise proposition, des propositions de 60&nbsp;caractères au plus, et une bonne réponse qu’on ne reconnaît pas à sa longueur.",
       },
     ],
@@ -893,7 +916,7 @@ export const CHANGELOG: Release[] = [
         text: "**Au projecteur de l’Arène, l’hémicycle prend toute la place**&nbsp;: il occupe la largeur de la fenêtre, et la page ne défile plus. Sur un écran haut, le classement passe dessous, sur deux colonnes&nbsp;; sur un écran large et bas, il reste à côté — chaque fois là où il laisse la plus grande salle. Sur un écran de 1600 × 1305, l’hémicycle passe de 800 à 1520 points de large.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Outillage — un test de la royale ne fait plus refuser une poussée sous la charge**&nbsp;: il mesurait un délai sans compter le temps écoulé entre ses deux appels, et la suite entière lui en faisait perdre plus d’une demi-seconde.",
       },
     ],
@@ -971,7 +994,7 @@ export const CHANGELOG: Release[] = [
     title: "Le debug sans son onglet Régler",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**L’onglet «&nbsp;Régler&nbsp;» quitte le debug**, et le Banc d’essai avec lui&nbsp;: il ne servait plus, et plus rien ne le vérifiait. Le debug s’ouvre désormais sur «&nbsp;Éprouver&nbsp;», et un lien gardé sur l’ancien onglet y mène aussi. Les réglages du reveal déjà enregistrés restent ceux que le jeu applique. Partent avec lui le projecteur du duel, qui ne vivait plus que pour lui, et une quarantaine de fichiers que rien d’autre n’employait.",
       },
     ],
@@ -984,15 +1007,15 @@ export const CHANGELOG: Release[] = [
     title: "Tous les dessins d’un seul défilement, et la progression du corpus",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Debug › Dessins montre toutes les questions qui ont un dessin, sur une seule page.** Pour chacune&nbsp;: l’énoncé, les propositions et la bonne réponse, l’information, l’astuce, et le dessin à côté, qui se joue seul quand il arrive à l’écran — sans bouton, sans le son, et un clic le rejoue. Le Corpus les montrait vingt par page, une fiche à déplier et un bouton à cliquer pour chacune&nbsp;; ici on les passe toutes en revue d’un coup d’œil. Seuls les dessins à l’écran avancent, pour que la page reste fluide.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**La revue voit aussi ce que le filtre «&nbsp;avec un dessin&nbsp;» ne voyait pas**&nbsp;: les questions du corpus retrouvées par leur énoncé, les questions écrites pour leur dessin qui ne sont pas encore dans la base — leur dessin attend sa question —, et celles de la démo. On y passe du Corpus par «&nbsp;tous en revue, dessins joués&nbsp;».",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Debug › Corpus montre où en est le traitement des questions**, en barres de progression&nbsp;: l’astuce (présente et lisible en 100 caractères, ou un lot qui a décidé qu’aucune ne s’y prête), l’information, le dessin (parmi les questions qu’un lot a jugé utile de dessiner) et la vérification à la main, puis les questions complètement traitées. Chaque barre a son «&nbsp;reste&nbsp;», qui liste dans la fouille du Corpus les questions à qui cette étape manque encore.",
       },
     ],
@@ -1212,7 +1235,7 @@ export const CHANGELOG: Release[] = [
     title: "La proposition d’une relecture se prend d’un geste",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Debug › Astuces&nbsp;: «&nbsp;Prendre la proposition&nbsp;».** Quand une relecture propose une autre astuce, le bouton la recopie dans «&nbsp;Corriger&nbsp;», à garder d’un clic ou à retoucher avant&nbsp;; quand elle propose de n’en mettre aucune, il écarte l’entrée. Les 207 réserves du lot 1 en portent toutes une — 163 astuces et 44 «&nbsp;pas d’astuce&nbsp;» —, qu’il fallait jusqu’ici recopier à la main.",
       },
     ],
@@ -1225,7 +1248,7 @@ export const CHANGELOG: Release[] = [
     title: "Les dessins se regardent dans le debug, et quinze de plus",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Debug › Corpus montre le dessin d’une question.** Un filtre «&nbsp;avec un dessin&nbsp;» liste les questions qui en ont un, une pastille les signale, et un bouton rejoue le dessin dans la fiche, avec le moteur de la Battle Royale&nbsp;: révélation, sons, puis sa vie une fois posé. Jusqu’ici, un dessin ne se voyait qu’en tombant sur sa question en pleine partie&nbsp;; Tony peut maintenant les juger tous, tels que les joueurs les verront.",
       },
       {
@@ -1279,7 +1302,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le lot 9, le dernier, est écrit**&nbsp;: les 24 questions qui restaient, presque toutes à l’astuce trop longue. Toutes les questions de l’export du 10 novembre ont maintenant leur lot&nbsp;: rien ne change pour les joueurs tant qu’un lot n’est pas relu dans Debug › Astuces puis appliqué.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Le lot 1 est relu, et signalé**&nbsp;: écrit quand chaque question devait avoir son astuce, il n’avait jamais été relu. Cinq agents l’ont fait, cinq autres ont contre-vérifié&nbsp;: 207 astuces sur 250 portent maintenant un signalement, la plupart parce qu’elles redisent la réponse, et chacun propose une autre astuce ou de n’en mettre aucune. Cinq faits faux, dont les 42,195 km du marathon prêtés au trajet de Marathon à Athènes. Les astuces de Tony restent telles quelles&nbsp;: c’est à une personne de trancher, dans Debug › Astuces.",
       },
     ],
@@ -1292,11 +1315,11 @@ export const CHANGELOG: Release[] = [
     title: "Les lots d’astuces se relisent, puis s’appliquent",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Debug › Astuces&nbsp;: relire un lot avant qu’il parte.** Les agents qui écrivent les astuces signalent ce qu’ils ne tranchent pas seuls — une réserve, un fait à vérifier. Chaque entrée signalée se montre avec sa question, sa réponse, l’information affichée avant, et trois gestes&nbsp;: **garder**, **corriger**, **écarter**. Trancher n’écrit que la décision&nbsp;: aucune question ne change pour les joueurs.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**`npm run astuces:appliquer -- N`** écrit un lot relu dans la base de questions. À blanc par défaut, il dit ce qui partirait&nbsp;; `--ecrire` exige une sauvegarde de moins de deux heures. Il écrit ce qui a été gardé ou corrigé, et les entrées sans signalement que personne n’a écartées. Une question retouchée depuis l’export du lot est laissée, et dite. Chaque écriture part au journal des retouches, avant et après, avec le numéro du lot.",
       },
       {
@@ -1333,7 +1356,7 @@ export const CHANGELOG: Release[] = [
         text: "**En pause, l’énoncé s’arrête avec le chrono.** Depuis la 0.85.0, la pause figeait le temps de l’Entraînement, mais la frappe de l’énoncé continuait sur sa lancée.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **la base de jeu reçoit sa migration 0022**, une colonne `lecture` sur `solo_session`, et **les écrans demandent le mouvement réduit à un seul endroit** (`lib/a11y/mouvement.ts`)&nbsp;: un test refuse désormais tout appel direct à `prefers-reduced-motion`.",
       },
     ],
@@ -1362,7 +1385,7 @@ export const CHANGELOG: Release[] = [
         text: "**« Rythme du reveal » quitte les Options&nbsp;: il ne réglait plus rien.** Il rythmait le projecteur du duel, retiré le 4 octobre&nbsp;; ni le récapitulatif du Multijoueur ni la trappe ne le lisent. Il reste au Banc d’essai et dans l’onglet Animations du mode debug.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **la base de jeu reçoit sa migration 0021**, une colonne `pause_depuis` sur `solo_session`, qui retient l’instant de la pause.",
       },
     ],
@@ -1375,11 +1398,11 @@ export const CHANGELOG: Release[] = [
     title: "La base de questions se sauvegarde et se vérifie",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **`npm run sauvegarde` copie aussi la base de questions, et `npm run deployer` vérifie aussi ses migrations.** Plus aucune sauvegarde de Hyphe ne copie les questions depuis qu’elles sont à Tricky Quiz. Les deux commandes refusent une base de questions qui n’est pas la nôtre — le fichier de production visait celle de Hyphe jusqu’à la bascule —, en disant quoi y reporter.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Debug&nbsp;: **« À relire (Hyphe) » devient « À relire »**, et la retouche d’une question dit qu’elle s’écrit dans la base de questions de Tricky Quiz. AGENTS.md et le README racontent les trois bases et qui possède quoi.",
       },
     ],
@@ -1392,7 +1415,7 @@ export const CHANGELOG: Release[] = [
     title: "Les questions passent dans la base de Tricky Quiz",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **les questions se lisent désormais dans la base de Tricky Quiz, et non plus dans celle de Hyphe.** Les 3&nbsp;222 questions de la sauvegarde de Hyphe du 20 novembre y sont copiées sous leurs identifiants, relues identiques champ par champ&nbsp;; les 1&nbsp;741 que l’historique des parties cite y sont toutes. Rien ne change en jouant. Les retouches de Debug › Corpus s’écrivent maintenant ici seulement, et rien ne s’écrit plus chez Hyphe.",
       },
     ],
@@ -1405,7 +1428,7 @@ export const CHANGELOG: Release[] = [
     title: "Le hook refuse de partir quand un jeu tourne",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le hook d’avant poussée refuse de partir quand un jeu tourne sur la machine.** Les parcours Firefox s’y figeaient&nbsp;: 9 fois sur 12 avec Rocket League ouvert, jamais sans — pas même avec vingt-quatre cœurs occupés&nbsp;; le rendu logiciel de Firefox n’y changeait rien. La poussée tombait au bout de vingt minutes sur un parcours sans reproche&nbsp;; elle s’arrête maintenant tout de suite, en nommant le jeu. `PORTE_JEU=1` passe outre.",
       },
     ],
@@ -1485,11 +1508,11 @@ export const CHANGELOG: Release[] = [
     title: "Les statistiques ne partent plus vers Hyphe",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Les séances de Pierre ne sont plus envoyées au quiz de Hyphe.** Elles partaient, à la fin de chaque partie multijoueur, dans les tables de statistiques de Hyphe, par la base qu’ils partageaient. Les questions passent à Tricky Quiz, dans une base à lui que Hyphe lit seulement&nbsp;: à la bascule, ces écritures seraient parties dans cette base-là. Coupé avant, comme décidé. Les parties elles-mêmes restent entières dans la base de jeu.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Un test interdit désormais à tout le code d’écrire dans ces tables**&nbsp;: elles existent encore dans la base de questions, et rien d’autre n’empêcherait d’y écrire de nouveau.",
       },
     ],
@@ -1518,7 +1541,7 @@ export const CHANGELOG: Release[] = [
         text: "**Dans l’Arène, la bataille au temps court deux fois et demie plus lentement**&nbsp;: elle allait trop vite pour qu’on la suive. L’horloge dit toujours le vrai temps, et la question s’allonge d’autant. Le face-à-face à deux garde son allure.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Outillage&nbsp;: la forme de la table (`formeDe`) attend son ordre**, écrit par Tony. Ses quatre tests sont mis en attente d’ici là&nbsp;; sans elle, le carton plein, l’hécatombe ou «&nbsp;contre tous&nbsp;» ne changent pas encore la mise en scène.",
       },
     ],
@@ -1531,11 +1554,11 @@ export const CHANGELOG: Release[] = [
     title: "La base de questions existe",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Tricky Quiz a sa base de questions**, créée et prête, encore vide&nbsp;: les questions y entreront le jour de la bascule. Le jeu lit toujours celles de Hyphe d’ici là. Rien ne change pour les joueurs.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**La migration de la base de questions vise désormais la base de Tricky Quiz, nommément**, et refuse toujours celle de Hyphe. C’est le même script, et seul le fichier d’environnement dit laquelle il vise&nbsp;: la liste des bases autorisées est écrite dans le code, et un nom qui ne fait que ressembler ne passe pas.",
       },
     ],
@@ -1548,15 +1571,15 @@ export const CHANGELOG: Release[] = [
     title: "Les questions savent passer à Tricky Quiz",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Le corpus de culture générale peut se copier dans une base de questions à Tricky Quiz**&nbsp;: `npm run questions:importer` lit une sauvegarde de Hyphe, garde les identifiants, et relit ce qu’il a écrit, champ par champ. Première étape du transfert décidé par Pierre&nbsp;: les questions passent à Tricky Quiz, Hyphe garde ses propres données et pourra les lire. Essayé en local seulement&nbsp;: 3 222 questions. Rien ne change encore pour les joueurs.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Il a deux modes**&nbsp;: remplacer, avant la mise en service, et ajouter, après — qui ne touche jamais une question déjà là, pour que les retouches faites dans le jeu restent prioritaires. Il refuse de remplacer dans une base distante déjà en service.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Les quatre questions de la base de connaissance déjà jouées partent aussi, sans thème**&nbsp;: l’historique ne les perd pas, et elles ne peuvent plus jamais être tirées. Les fiches n’emportent que leur titre — les articles et les notes restent chez Hyphe.",
       },
     ],
@@ -1569,11 +1592,11 @@ export const CHANGELOG: Release[] = [
     title: "Joueur et administrateur ne se confondent plus",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Le mode debug est réservé aux administrateurs, nommés un par un.** Il s’ouvrait à tout compte qui n’était pas la démonstration&nbsp;: c’était juste tant que les comptes étaient les deux personnes qui font le jeu. Avec l’inscription libre prévue pour la V1, n’importe quel inscrit aurait pu réécrire les questions dans la base de Hyphe, les marquer vérifiées et vider le journal d’erreurs.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Le quota de création de parties vaut désormais pour tous, sauf les administrateurs.** Il n’épargnait que les comptes nommés&nbsp;; ouvert à tous, chaque inscrit aurait pu lancer des royales à quarante-neuf bots en boucle et épuiser la base pour tout le monde. Aujourd’hui, rien ne change pour personne&nbsp;: les seuls comptes nommés sont les deux administrateurs.",
       },
     ],
@@ -1590,7 +1613,7 @@ export const CHANGELOG: Release[] = [
         text: "**«&nbsp;Quitter la partie&nbsp;?&nbsp;» perdait son focus quand on l’ouvrait depuis la pause.** La pause se refermait dans le même geste et rendait le focus à la proposition d’avant, cachée sous le voile&nbsp;: au clavier, une Entrée y répondait à une question qu’on ne voyait plus. À la manette, le curseur rentrait dans la fenêtre par son premier bouton — «&nbsp;Quitter&nbsp;» — et le A qui devait être absorbé abandonnait la partie, en fermant le salon pour un hôte. Le focus reste maintenant sur «&nbsp;Continuer à jouer&nbsp;», au clavier comme à la manette.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Toute fenêtre qui demande confirmation doit désormais faire entrer la manette par le choix sûr**, et un test le vérifie. L’atelier des figures le faisait déjà&nbsp;; la confirmation de départ l’avait oublié.",
       },
     ],
@@ -1632,7 +1655,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le vert et le rouge écrits en texte passent par leur version lisible.** Sur un fond clair, «&nbsp;Juste&nbsp;» et «&nbsp;Raté&nbsp;», la bonne réponse du récapitulatif, la saignée qui coule tombaient sous 3&nbsp;:&nbsp;1 — le verdict fait maintenant 6,49&nbsp;:&nbsp;1. Rien ne change sur les fonds sombres, où ils se lisaient déjà. Quarante-huit endroits.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Deux tests gardent la règle**, pour qu’un nouvel écran ne la rouvre pas&nbsp;: plus de blanc sur un aplat vif, plus de vert ni de rouge bruts en texte. Le premier recalcule aussi les contrastes depuis la feuille de style, et tombera si une couleur change sans que la règle suive.",
       },
     ],
@@ -1683,7 +1706,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les lots 3 et 4 sont faits&nbsp;: 447 astuces nouvelles**, pour les dernières questions faciles et les premières moyennes. 53 questions sont restées sans astuce, chacune avec sa raison écrite, et 77 explications ont été refaites. Au lot 3, les 109 astuces trop longues ont été resserrées plutôt que réécrites&nbsp;: on garde l’accroche quand elle est bonne, on coupe le délayage.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Toutes les tranches ont eu leur relecture adverse**, y compris celles écrites avant une interruption&nbsp;: faute de savoir lesquelles l’avaient eue, toutes l’ont repassée. 43 réserves et 126 faits à vérifier attendent une relecture humaine avant d’entrer dans la base de Hyphe&nbsp;; rien n’y est écrit.",
       },
     ],
@@ -1704,7 +1727,7 @@ export const CHANGELOG: Release[] = [
         text: "**Une question peut désormais n’avoir aucune astuce.** La règle était «&nbsp;chaque question doit en avoir une&nbsp;», et elle produisait, pour celles qui n’ont aucune prise — un nom propre sans crochet, une définition qui est sa propre réponse, un calcul — des phrases qui redisaient la réponse. Une astuce inutile coûte 6,4&nbsp;s à chaque joueur et occupe la place d’une vraie. Quatorze des 250 sont restées vides, chacune avec sa raison écrite.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Ce dont on doute se signale au lieu de se trancher**&nbsp;: 26 réserves de pertinence et 46 faits à vérifier attendent une relecture humaine avant que quoi que ce soit n’entre dans la base de Hyphe. Rien n’y est écrit pour l’instant.",
       },
     ],
@@ -1751,11 +1774,11 @@ export const CHANGELOG: Release[] = [
         text: "**Deux cent cinquante astuces nouvelles**, pour les questions faciles qui n’en avaient pas&nbsp;: celles que la Battle Royale pose à ses premiers tours, donc celles que tout le monde voit. Une phrase chacune, cent caractères au plus, le temps qu’elle reste à l’écran. Elles sont dans `lib/corpus/astuces/lot-01.json`, à relire avant d’entrer dans la base de Hyphe.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Le corpus se travaille en lots, à deux**&nbsp;: `npm run corpus:importer` range un export CSV de Hyphe dans le projet, et `npm run astuces -- sortir 2` puis `verifier 2` sortent et contrôlent le lot n°&nbsp;2. L’ordre se calcule depuis l’export, le même pour chacun&nbsp;: «&nbsp;je prends le lot 2&nbsp;» suffit pour ne jamais traiter deux fois la même question. Le mode d’emploi, les règles d’une bonne astuce, celles des dessins et un prompt prêt à coller sont dans `lib/corpus/ASTUCES.md`.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Chaque question du lot dit si un dessin l’expliquerait**, et lequel&nbsp;: 46 des 250 premières, comme Canberra entre Sydney et Melbourne ou les cinq litres de sang en cinq bouteilles. Ce sera la liste des prochains dessins.",
       },
     ],
@@ -1768,11 +1791,11 @@ export const CHANGELOG: Release[] = [
     title: "Les parcours disent leur vrai prix",
     entries: [
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**AGENTS.md annonçait cinq minutes et demie de parcours&nbsp;; c’est vingt.** Le chiffre datait d’une suite plus courte et a survécu à sa vérité. Quatre poussées du jour, 130 parcours sur deux moteurs&nbsp;: 15,1 — 20,5 — 17,9 — 18,6 minutes, dont 8 à 9 pour le seul Battle Royale. Prévoir cinq minutes et en attendre vingt, c’est ce qui pousse à contourner la porte.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Deux parcours demandent régulièrement une reprise sous charge**, en Firefox seulement, et c’est maintenant écrit&nbsp;: joués seuls ils passent trois fois sur trois en soixante secondes, là où l’expiration est à deux minutes. Ce n’est pas le jeu, c’est ce que trois travailleurs et deux moteurs se disputent.",
       },
     ],
@@ -1785,11 +1808,11 @@ export const CHANGELOG: Release[] = [
     title: "L’export lit une sauvegarde",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**L’export des questions lit maintenant une sauvegarde Hyphe&nbsp;:** `npm run questions:export -- --sauvegarde <dossier>`. C’est le seul chemin qui marche **sans secret** — l’adresse de la base de contenu est marquée «&nbsp;Sensitive&nbsp;» chez Vercel, donc elle ne se relit plus, par personne. Une sauvegarde quotidienne de Hyphe est un dossier de JSON, un par table&nbsp;; 4042 questions en sont sorties.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Les colonnes gardées en texte JSON sont relues.** Une sauvegarde recopie la colonne telle quelle&nbsp;: les choix y sont une chaîne, là où une base vivante rend déjà un tableau. Sans ça, une cellule du CSV affichait `[\"Storyboard\",\"Moodboard\"]`.",
       },
     ],
@@ -1823,11 +1846,11 @@ export const CHANGELOG: Release[] = [
     title: "Les questions s’exportent",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Tout le corpus sort en deux fichiers&nbsp;:** `npm run questions:export` écrit un CSV, qui s’ouvre dans un tableur et se relit à l’œil, et un JSON, qui garde les listes et les notes telles que la base les porte. Énoncé, choix, réponse, notes par choix, explication, astuce, variantes, niveau, vérification&nbsp;: tout y est. Avant, «&nbsp;partage-moi les questions&nbsp;» demandait une console et du SQL.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**L’export dit quelle base il lit** — LOCALE ou DISTANTE — avant d’écrire quoi que ce soit, et compte les questions sorties. La base de démarrage rapide en porte deux douzaines, le corpus de Hyphe des milliers&nbsp;: les deux fichiers se ressemblent, et seul ce compte les distingue avant l’envoi.",
       },
     ],
@@ -1848,7 +1871,7 @@ export const CHANGELOG: Release[] = [
         text: "**Toute la salle la voit, et l’entend.** L’emote s’affiche dans une bulle de bande dessinée au-dessus de ta figure, ta figure joue le geste, et chaque emote a ses particules (confettis, «&nbsp;HA&nbsp;», flammes, larmes, étoiles…) et son propre son, synthétisé. Le son suit le réglage «&nbsp;Effets sonores&nbsp;»&nbsp;; celui des autres passe plus bas, pour qu’une salle de cinquante ne fasse pas un vacarme. Repris du Labo de la trappe du 14 octobre.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Deux colonnes de plus dans la base de jeu**, `emote` et `emote_at_ms` sur `partie_joueur` (migration 0020)&nbsp;: à appliquer sur la production avant de déployer. Une emote n’est jamais effacée&nbsp;: passé 2,6&nbsp;s, la lecture l’ignore, sans écriture sur le sondage de chaque seconde.",
       },
       {
@@ -1909,7 +1932,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les autres écrans ne coupent plus une question longue du projecteur.** Passé trente secondes, le premier écran autre que celui du meneur faisait avancer tout le monde, même en pleine scène&nbsp;; une question chargée — trappes, course, bataille au temps — en dure presque autant, et le podium bien davantage. Ce filet, prévu pour un meneur parti, attend désormais la fin de la question et sa pause.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le parcours à deux mène le projecteur jusqu’à la finale**, son annonce puis les deux marches du podium et sa victoire.",
       },
     ],
@@ -1955,7 +1978,7 @@ export const CHANGELOG: Release[] = [
         text: "La page du projecteur s’élargit pour tenir le classement à côté des tuiles — il passe dessous sur un écran étroit —, et **les autocollants détachés y vont dans la pile de la barre du haut**, plutôt que dans des marges qui n’existent plus. Ils retrouvent les marges au classement de fin. Les bulles «&nbsp;Si c’est…&nbsp;» tiennent dans la largeur de leur tuile.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le parcours à trois vérifie le classement à côté des tuiles** et la pile de la barre pendant le projecteur&nbsp;; celui à deux, le score sur chaque panneau.",
       },
     ],
@@ -1972,11 +1995,11 @@ export const CHANGELOG: Release[] = [
         text: "**La proposition qu’on vient de choisir se dit aussi aux lecteurs d’écran**, en Multijoueur comme en royale&nbsp;: elle n’était marquée que par sa couleur, et en royale — où choisir ne ferme rien avant l’échéance — rien d’autre ne disait quelle réponse on avait donnée. Elle s’annonce désormais sélectionnée.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le parcours de la royale au clavier ne vacille plus en Firefox**. Pour savoir qu’Entrée avait répondu, il attendait que les propositions se ferment — or en royale c’est le chrono qui les ferme, 9,7&nbsp;s après leur ouverture, et l’attente ne durait que dix secondes depuis Entrée. Mesurée, elle prenait 9,4 à 9,98&nbsp;s, et sous la charge du hook elle a dépassé. Elle passait aussi quand Entrée ne faisait rien. Le parcours lit maintenant la proposition choisie&nbsp;: vu rouge sans le correctif, et avec Entrée cassée exprès, là où l’ancien passait.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **les parcours ne jouent plus contre le serveur d’une autre copie de travail**. Hors de la porte, ils réutilisaient le premier serveur levé sur leur port, celui de toutes les copies de la machine&nbsp;: lancés dans un worktree, ils ont joué en silence le code de la copie principale, puis perdu la connexion quand elle s’est arrêtée. Le serveur des parcours dit maintenant d’où il vient (`/api/parcours/copie`, muette hors d’eux), et leur préparation refuse un autre serveur — ou un serveur qui ne sait pas le dire — en disant lequel, et quoi faire. Neuf tests, vus rouges en cassant chaque règle.",
       },
     ],
@@ -2005,7 +2028,7 @@ export const CHANGELOG: Release[] = [
         text: "**Rien ne s’y devine avant le verdict**&nbsp;: chaque temps a sa durée fixe, et la tuile qui affronte la bonne est tirée au sort parmi les autres, la question pour graine — le même tirage sur tous les écrans. Le panneau ou la colonne de chacun prend son verdict avec sa tuile, et l’autocollant du troupeau se colle quand elle tombe. Une question prend environ cinq secondes de plus. Une question à réponse libre garde le verdict d’avant.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **treize tests pour les trappes** — l’ordre de chute, le face-à-face qui ne dépend pas des votes, «&nbsp;Si c’est…&nbsp;» avec la série, la lumière qui accélère —, vus rouges sur le verdict d’avant. Le parcours à deux vérifie les deux bulles du face-à-face.",
       },
     ],
@@ -2042,7 +2065,7 @@ export const CHANGELOG: Release[] = [
         text: "Sur un téléphone, **la bande d’onglets de l’Historique défile** au lieu de couper le dernier.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **des tests pour l’ordre des tuiles, le retour depuis l’Historique, le détail de fin de partie, les questions rencontrées et leurs filtres** — ceux de l’ordre des tuiles et du retour vus rouges sans leur correctif. Le parcours de Mes erreurs passe par le résultat, le retour vers l’Historique et le nouvel onglet&nbsp;; un parcours ouvre et referme les options par la roue, la croix, un clic à côté et Échap, puis vérifie la roue en partie.",
       },
     ],
@@ -2059,7 +2082,7 @@ export const CHANGELOG: Release[] = [
         text: "**Une place libre touchée juste après avoir fait défiler le salon ouvre sa bulle**&nbsp;: le navigateur annonce un défilement à l’image suivante, une fois fini, et la bulle le prenait pour un défilement qui l’éloignait de sa place — elle se refermait à peine ouverte, et le toucher restait sans effet. Elle ne se referme plus que si la place a vraiment bougé.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le parcours de la place libre ne vacille plus** — il échouait une fois sur deux, parce que Playwright fait défiler jusqu’à la place avant de la toucher —, et un parcours provoque ce défilement à coup sûr, vu rouge sans le correctif sur les deux moteurs.",
       },
     ],
@@ -2084,7 +2107,7 @@ export const CHANGELOG: Release[] = [
         text: "**Une mise se voit payer ou coûter sur la barre**&nbsp;: pendant la vague des mises, la part reprise reste hachurée en rouge au bout de la barre, et la pièce de chacun porte son emoji. Le détail des points de chaque question part désormais avec le récapitulatif de la partie.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **la course se calcule à part, et se teste** (`lib/multi/course-au-classement.ts`)&nbsp;: l’ordre des vagues, les dépassements nommés au bon moment, le ralenti unique, les égalités, la première question sans annonce, les joueurs partis jamais nommés, et le détail du barème qui retombe sur les points — treize tests, plus un pour la frise, vus rouges en cassant la règle qu’ils gardent.",
       },
     ],
@@ -2105,7 +2128,7 @@ export const CHANGELOG: Release[] = [
         text: "**Au départ d’une partie, l’en-tête et la barre du chrono arrivent avec la question**&nbsp;: pendant le «&nbsp;3, 2, 1&nbsp;», ils attendaient seuls à l’écran, la barre pleine et les joueurs alignés. Le décompte est désormais seul, en Multijoueur, en Playoffs et en Battle Royale.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le parcours de la place libre mesure le bouton contre sa case**, et celui du salon sans bot vérifie qu’aucune barre ne s’affiche pendant le décompte — tous deux vus rouges sans leur correctif.",
       },
     ],
@@ -2126,7 +2149,7 @@ export const CHANGELOG: Release[] = [
         text: "**L’album enregistre tes autocollants** au lieu de rejouer toutes tes parties à chaque ouverture&nbsp;: chaque partie se compte une fois — à l’écran de fin, ou à ta première visite de l’album pour celles d’avant —, et ce qu’elle a donné ne bouge plus, même si une question est retouchée depuis. La migration 0019 ajoute deux tables à la base de jeu.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **un parcours pour la place libre** — la bulle, le focus rendu à Échap, un bot, puis la table remplie —, et quatre tests de l’album enregistré&nbsp;: une partie comptée une fois, seulement finie, marquée même sans autocollant, et deux lectures croisées qui n’écrivent qu’une fois.",
       },
     ],
@@ -2155,7 +2178,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les raretés deviennent bronze, argent, or et shiny**&nbsp;: la commune se cuivre, le foil s’argente, l’holographique se dore, et la légendaire devient un shiny irisé, avec son halo. Les chances ne changent pas&nbsp;: 70, 17, 10 et 3 %.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le parcours de Mes erreurs passe par le bandeau du classement et l’onglet Album**, où la partie jouée doit avoir rempli une case.",
       },
     ],
@@ -2188,7 +2211,7 @@ export const CHANGELOG: Release[] = [
         text: "**Revenir d’un salon mène à Jouer**, et quelqu’un qui n’est pas de la table y est renvoyé&nbsp;: l’écran d’un mode ouvre désormais un salon, y revenir en aurait ouvert un autre.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **les parcours ouvrent leurs salons d’emblée** et règlent les tuiles sur place&nbsp;; ils rejoignent par la carte de Jouer, et vérifient qu’un invité lit les réglages sans les toucher.",
       },
     ],
@@ -2234,7 +2257,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le rendement par question compte les manches de Playoffs**, en tête des Statistiques, avec la ventilation et le détail par matière&nbsp;: elles se jouent au même barème, et en étaient absentes.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **un parcours rejoint des Playoffs depuis la royale puis par le lien d’invitation**, et celui de Mes erreurs vérifie la pastille.",
       },
     ],
@@ -2255,7 +2278,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les Playoffs comptent dans les victoires et les défaites** de l’onglet Statistiques, dans les séries et par thème&nbsp;: un match y vaut une partie, quel que soit son nombre de manches. Ils n’y étaient pas, alors que l’onglet Parties les montre.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le parcours du Multijoueur revient à l’accueil** après le classement, et vérifie qu’aucun autocollant ne l’y a suivi.",
       },
     ],
@@ -2280,7 +2303,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les Statistiques** perdent la liste des parties, partie dans l’onglet Parties&nbsp;; le reste ne change pas.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **les parcours vérifient l’onglet Parties**, où la partie jouée doit paraître et mener à son classement, et les anciennes adresses.",
       },
     ],
@@ -2313,7 +2336,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le projecteur raccourcit aux petites tables**&nbsp;: sans scène des vedettes, chacun étant déjà à l’écran. À sept ou huit, rien ne change.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **les parcours vérifient les nouvelles formes** — les colonnes d’une partie à trois, et le face-à-face d’une partie à deux jusqu’à son score.",
       },
     ],
@@ -2350,7 +2373,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les autocollants se rangent dans les marges**, de part et d’autre de la question, et chacun se décolle seul&nbsp;: ils s’empilaient au milieu de la barre du haut. Sous 1 212 px de large, et au Battle Royale, dont les colonnes de figures occupent les côtés, la pile reprend.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **les parcours vérifient le présentateur**, le même chez deux personnes d’une même partie, **et les autocollants en marge**, hors de la colonne du jeu.",
       },
     ],
@@ -2367,7 +2390,7 @@ export const CHANGELOG: Release[] = [
         text: "**Musique coupée, les pistes ne se téléchargent plus**&nbsp;: au menu comme en salle, le lecteur attend qu’on remonte le son pour charger la sienne. Sous Firefox, une piste arrivée à l’instant où l’on changeait de page restait accrochée à la page suivante, dont le chargement ne se terminait plus.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **les parcours Firefox n’attendent plus deux minutes et demie une page déjà affichée.** C’était cette piste&nbsp;: neuf parcours expiraient ainsi à la poussée de la 0.62.0, tous au premier changement de page après la connexion, et le blocage de 17&nbsp;secondes relevé sur le mode debug venait de là. Un nouveau parcours vérifie qu’une musique coupée ne se télécharge pas.",
       },
     ],
@@ -2392,7 +2415,7 @@ export const CHANGELOG: Release[] = [
         text: "**Au téléphone, les boutons de l’atelier restent collés en bas de l’écran**&nbsp;: «&nbsp;Garder cette figure&nbsp;» ne se cherche plus sous le pli.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Les parcours de l’atelier visent sa porte par son attribut**&nbsp;: les deux moteurs jouent le même fichier avec les mêmes comptes, et la figure que l’un compose peut déjà avoir été gardée par l’autre — la porte dit alors «&nbsp;Fermer&nbsp;».",
       },
     ],
@@ -2417,11 +2440,11 @@ export const CHANGELOG: Release[] = [
         text: "**Ta figure bouge aussi en haut à droite**, à côté du volume&nbsp;: elle respire et cligne, comme partout ailleurs.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Un parcours vérifie les trois**&nbsp;: la figure vivante dans la barre, la fermeture à côté et à la croix, et les touches selon qu’on tient une manette ou non.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Ce parcours attend la fin de la transition d’arrivée sur le menu avant de cliquer à côté**&nbsp;: donné pendant qu’elle courait encore, le clic s’est perdu une fois au hook, en Chromium, et l’atelier était resté ouvert.",
       },
     ],
@@ -2458,7 +2481,7 @@ export const CHANGELOG: Release[] = [
         text: "**L’adresse directe des Playoffs ouvre l’écran Multijoueur réglé sur un BO3**, au lieu de sa propre configuration, restée en arrière quand le format est monté sur le Multijoueur.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Les parcours rejoignent au code par «&nbsp;J’ai un code&nbsp;»**, et vérifient que le champ prend le curseur en s’ouvrant.",
       },
     ],
@@ -2512,7 +2535,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les 43 dernières questions de culture générale passent en vérifiées, le lot 60, chacune avec deux sources&nbsp;: toute la file est vérifiée.** Sept portaient une erreur de fond&nbsp;: les boîtes de soupe Campbell de Warhol y étaient sérigraphiées, quand les toiles de 1962 sont peintes à la main&nbsp;; P Studio y était une filiale d’Atlus, quand c’est une équipe interne&nbsp;; et l’astuce de Gagarine y faisait attendre les Américains un an, quand Alan Shepard vole moins d’un mois plus tard. Sept questions changent de sujet, du plasma au condensat de Bose-Einstein, de la vitamine D à la vitamine K, de «&nbsp;Don Quichotte&nbsp;» à la captivité de Cervantès à Alger. Les astuces restent des crochets&nbsp;: «&nbsp;Le X romain vaut 10&nbsp;: la Series X sort le 10 novembre 2020&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 60 dans Debug › Corpus**, où son filtre retrouve les 43 questions&nbsp;; huit y portent une marque, sept «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Cinq doutes des lots 22, 32, 36, 55 et 57 se lèvent, la question qui les causait étant déplacée ou reformulée. Trois questions déjà vérifiées, des lots 8 et 21, ont une note retouchée.",
       },
     ],
@@ -2529,7 +2552,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 59, chacune avec deux sources.** Sept portaient une erreur de fond&nbsp;: les bajoues de Brando dans «&nbsp;Le Parrain&nbsp;» y venaient de coton, quand c’est une prothèse dentaire&nbsp;; le détroit de Malacca y voyait passer des dizaines de milliers de navires par jour, quand c’est par an&nbsp;; Tolkien y avait achevé ses langues elfiques, qu’il n’a jamais terminées&nbsp;; et Benedict Anderson y était un politologue américain, quand il est historien irlandais. Six questions changent de sujet, de Napoléon à Pie VII, des isotopes aux isobares, de la loi de Hubble à l’atome primitif de Lemaître. Les astuces restent des crochets&nbsp;: «&nbsp;Les silhouettes de GiacoMETTI, maigres comme des alluMETTES&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 59 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent une marque, sept «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Six doutes des lots 22, 37, 44, 47, 48 et 52 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 1 du lot 42, de la n° 2 du lot 43 et de la n° 35 du lot 55 se resserrent. Sept questions déjà vérifiées, des lots 6 à 45, ont une note ou une explication retouchée.",
       },
     ],
@@ -2546,7 +2569,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 58, chacune avec deux sources.** Onze portaient une erreur de fond&nbsp;: le cloisonnisme y était «&nbsp;développé par Gauguin&nbsp;», quand il vient d’Anquetin et de Bernard&nbsp;; le foie y stockait la bile, quand c’est la vésicule qui en garde une part&nbsp;; Charles Tilly y signait un livre qui n’existe pas&nbsp;; et l’astuce de la Xbox y tirait son X de Windows, quand il vient de DirectX. Trois questions changent de sujet, de Gabe Newell à son surnom, de Pigou à l’effet qui porte son nom, des Ménines au portrait d’Innocent X. Les astuces restent des crochets&nbsp;: «&nbsp;Hannah aRENDt a RENDu compte du procès Eichmann&nbsp;: le verbe se lit dans son nom&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 58 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; six y portent une marque, cinq «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Cinq doutes des lots 21, 41, 43, 45 et 46 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 8 du lot 46 et de la n° 34 du lot 54 se resserrent. Quatorze questions déjà vérifiées, du lot 1 au lot 45, ont une note ou une explication retouchée.",
       },
     ],
@@ -2559,7 +2582,7 @@ export const CHANGELOG: Release[] = [
     title: "Un parcours de l’Entraînement qui ne bloque plus les poussées",
     entries: [
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **le parcours «&nbsp;une séance n’est lisible que par qui la joue&nbsp;» ne fait plus refuser de poussée en Firefox.** Il attendait l’événement `load` de pages que Firefox tarde parfois à fermer&nbsp;: `waitForURL` attend lui aussi le `load` du document en cours, même quand l’adresse change sans le quitter, et l’ouverture de la séance par un second compte attendait le sien. Deux poussées refusées, le 18 et le 19 octobre, une fois sur neuf environ. Sur les pages ouvertes sans attendre `load`, les parcours attendent désormais l’adresse par `attendreAdresse`, qui n’attend que le document&nbsp;; celui de la pause en profite. Vérifié en retenant `load` exprès&nbsp;: l’ancienne attente expire, la nouvelle passe aussitôt, en Firefox comme en Chromium.",
       },
     ],
@@ -2576,7 +2599,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 57, chacune avec deux sources.** Treize portaient une erreur de fond&nbsp;: Antonio Casilli y était un sociologue français, quand il est italien&nbsp;; le Web y était inventé en 1991, quand le CERN date l’invention de 1989&nbsp;; les îles Féroé y étaient «&nbsp;bien plus vastes que le Danemark&nbsp;», qui les dépasse une trentaine de fois&nbsp;; et un piège, «&nbsp;la Fédération internationale du sport&nbsp;», n’existait pas. Trois questions en double changent de sujet, de l’Etna au Stromboli, de FromSoftware à Sekiro. Les astuces restent des crochets&nbsp;: «&nbsp;Harry Haller, héros du Loup des steppes, porte les initiales de son auteur&nbsp;: H. H., Hermann Hesse&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 57 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent une marque, quatre «&nbsp;pas sûre&nbsp;» et quatre «&nbsp;datée&nbsp;», avec leur motif. Quatre doutes des lots 18, 34 et 52 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 50 du lot 36 et de la n° 9 du lot 47 se resserrent. Une question déjà vérifiée, au lot 21, a une note retouchée.",
       },
     ],
@@ -2593,7 +2616,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 56, chacune avec deux sources.** Treize portaient une erreur de fond&nbsp;: «&nbsp;Les Triplettes de Belleville&nbsp;» y étaient un film «&nbsp;en volume&nbsp;», quand il est dessiné à la main&nbsp;; la pasteurisation y gardait intact le goût du vin, quand l’Institut Pasteur écrit qu’elle peut l’altérer&nbsp;; Malevitch y était «&nbsp;d’origine ukrainienne&nbsp;», quand il est né à Kiev de parents polonais&nbsp;; et les records de Gretzky y restaient «&nbsp;jamais rattrapés&nbsp;», quand Ovetchkine lui a pris celui des buts en 2025. Quatre questions changent de sujet, du neutron au muon, de la Grande Dépression au New Deal. Les astuces restent des crochets&nbsp;: «&nbsp;BRAN veut dire «&nbsp;corbeau&nbsp;»&nbsp;: comme les corbeaux de la Tour de Londres, sa tête enterrée veille sur l’île&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 56 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; neuf y portent une marque, quatre «&nbsp;pas sûre&nbsp;» et cinq «&nbsp;datée&nbsp;», avec leur motif. Trois doutes des lots 39, 53 et 54 se lèvent, la question qui les causait étant déplacée, et ceux de la n° 18 du lot 53, de la n° 36 du lot 41 et de la n° 48 du lot 55 se resserrent.",
       },
     ],
@@ -2610,7 +2633,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 55, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: James Watson y était britannique, quand il est américain&nbsp;; Peano y formulait en 1889 «&nbsp;cinq axiomes&nbsp;», quand son système en comptait neuf&nbsp;; Rockstar Games y était «&nbsp;à l’origine&nbsp;» de Grand Theft Auto, dont le premier jeu l’a précédé&nbsp;; et quatre astuces apprenaient faux, dont Galilée, «&nbsp;le premier&nbsp;» à tourner une lunette vers le ciel, quand Thomas Harriot l’avait fait avant lui. Six questions en double changent de sujet, de la Palme d’or à Chopard, qui la fabrique, de l’expérience de Stanford à la Troisième Vague. Les astuces restent des crochets&nbsp;: «&nbsp;ASTANA veut dire «&nbsp;la capitale&nbsp;»&nbsp;: son nom dit ce qu’elle est devenue en 1998&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 55 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; onze y portent une marque, dix «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Cinq doutes des lots 37, 39, 47, 48 et 51 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 18 du lot 29 et de la n° 2 du lot 40 se resserrent. Quatre questions déjà vérifiées, aux lots 25, 31, 37 et 41, ont une note ou une explication retouchée.",
       },
     ],
@@ -2627,7 +2650,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 54, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: Pierre Richard y jouait «&nbsp;Bernard&nbsp;» dans «&nbsp;Les Compères&nbsp;», quand son personnage s’appelle François Pignon&nbsp;; Karelin n’y avait «&nbsp;perdu que deux combats en treize ans&nbsp;», quand sa seule défaite internationale est venue au bout de ces treize ans&nbsp;; le Mékong y «&nbsp;traversait&nbsp;» la Birmanie et la Thaïlande, dont il trace la frontière&nbsp;; Nietzsche y publiait «&nbsp;La Naissance de la tragédie&nbsp;» à 28 ans, pour 27. Sept questions en double changent de sujet, du nombre d’Avogadro à la constante de Faraday, du romantisme à la bataille d’Hernani. Les astuces restent des crochets&nbsp;: «&nbsp;RedGRAVE a GRAVÉ son nom sur cinq Jeux olympiques de suite&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 54 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; dix y portent une marque, neuf «&nbsp;pas sûre&nbsp;» et deux «&nbsp;datée&nbsp;», dont une les deux, avec leur motif. Cinq doutes des lots 19, 31, 33, 37 et 48 se lèvent, la question qui les causait étant déplacée ou reformulée, et ceux de la n° 36 du lot 17 et de la n° 26 du lot 23 se resserrent. Deux questions déjà vérifiées, aux lots 23 et 28, ne nomment plus Yggdrasil.",
       },
     ],
@@ -2644,7 +2667,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 53, chacune avec deux sources.** Neuf portaient une erreur de fond&nbsp;: l’énoncé de Journey commençait par un brouillon resté en place&nbsp;; Nash y recevait son Nobel pour «&nbsp;l’équilibre général&nbsp;», qui est une autre théorie&nbsp;; Nadal y comptait dix-huit Roland-Garros disputés, pour dix-neuf&nbsp;; et quatre astuces apprenaient faux, dont celle du Kazakhstan, d’où il faudrait «&nbsp;traverser plusieurs pays&nbsp;» pour atteindre la mer&nbsp;: c’est le double enclavement de l’Ouzbékistan, un des pièges. Cinq questions en double changent de sujet, de Waterloo à Austerlitz, du biais de disponibilité à l’effet de cadrage. Les astuces restent des crochets&nbsp;: «&nbsp;Même tableau, autre CADRE&nbsp;: c’est l’effet de CADRAGE&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 53 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent une marque «&nbsp;pas sûre&nbsp;», avec leur motif. Quatre doutes des lots 14, 25, 34 et 35 se lèvent, la question qui les causait étant déplacée, et ceux de la n° 37 du lot 21 et de la n° 8 du lot 38 se resserrent. Deux questions déjà vérifiées, aux lots 10 et 18, ont une note retouchée.",
       },
     ],
@@ -2661,7 +2684,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 52, chacune avec deux sources.** Seize portaient une erreur de fond&nbsp;: «&nbsp;Tenir la mélodie&nbsp;», la réponse d’une question de musique, n’est un terme nulle part&nbsp;; «&nbsp;Avatar&nbsp;» y restait le plus grand succès du box-office, quand «&nbsp;Avengers: Endgame&nbsp;» l’a repris début octobre&nbsp;; la Grèce y avait le plus long littoral d’Europe, qui est celui de la Norvège&nbsp;; Yalta y «&nbsp;organisait le partage de l’Europe&nbsp;», une légende&nbsp;; et quatre astuces apprenaient faux, dont Saturne «&nbsp;fils&nbsp;» de Jupiter, qui est son père. Sept questions changent de sujet, de la vitamine C de Pauling à «&nbsp;Quake&nbsp;» pour id Software. Les astuces restent des crochets&nbsp;: «&nbsp;PHELPS a autant de médailles olympiques qu’un février ordinaire a de jours&nbsp;: 28&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 52 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; treize y portent une marque, neuf «&nbsp;pas sûre&nbsp;» et quatre «&nbsp;datée&nbsp;», avec leur motif. Trois doutes des lots 18, 32 et 34 se lèvent, la question qui les causait étant reprise, et ceux de la n° 13 du lot 20, de la n° 13 du lot 28, de la n° 50 du lot 47 et de la n° 24 du lot 51 se resserrent. La question sur Dada, au lot 13, est retouchée.",
       },
     ],
@@ -2678,7 +2701,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 51, chacune avec deux sources.** Neuf portaient une erreur de fond&nbsp;: Engels y coécrivait «&nbsp;Le Capital&nbsp;», dont Marx est seul auteur&nbsp;; Lance Armstrong y perdait «&nbsp;tous ses titres&nbsp;», quand son titre mondial de 1993 demeure&nbsp;; «&nbsp;Le Joueur d’échecs&nbsp;» y devenait un roman posthume de 1943, quand c’est une nouvelle parue en décembre 1942&nbsp;; et deux astuces apprenaient faux, dont une qui faisait venir Indiana Jones après Lara Croft. Trois questions en double changent de sujet&nbsp;: la bataille de Castillon, la liaison ionique, la paresse sociale. Les astuces restent des crochets&nbsp;: «&nbsp;Plus on est de fous, moins on tire&nbsp;: c’est la PARESSE sociale&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 51 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; quatre y portent une marque «&nbsp;pas sûre&nbsp;», avec leur motif. Le doute de la n° 19 du lot 31 se lève, la question qui le causait étant réécrite, et ceux de la n° 44 du lot 17 et de la n° 8 du lot 48 se resserrent. Deux questions déjà vérifiées sont retouchées&nbsp;: la chute de Constantinople et le siège d’Orléans.",
       },
     ],
@@ -2695,7 +2718,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 50, chacune avec deux sources.** Seize portaient une erreur de fond&nbsp;: «&nbsp;la guerre de Bloodbath&nbsp;», piège d’EVE Online, n’a jamais existé, pas plus que les trois fratries proposées pour avoir fondé Studio MDHR&nbsp;; la Finlande y comptait «&nbsp;le plus grand nombre de lacs&nbsp;», quand la Norvège et la Suède en recensent davantage&nbsp;; Djokovic y avait «&nbsp;dépassé&nbsp;» les 24 titres de Margaret Court, qu’il n’a qu’égalés&nbsp;; Colbert y fondait une manufacture «&nbsp;de Saint-Gobain&nbsp;», qui ne s’y établit qu’en 1693&nbsp;; et deux astuces apprenaient faux. Sept questions en double changent de sujet, du canon au principe de Fermat en optique. Les astuces restent des crochets&nbsp;: «&nbsp;«&nbsp;Frère Jacques&nbsp;» se chante en CANON&nbsp;: chaque voix part à son tour&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 50 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent une marque, sept «&nbsp;pas sûre&nbsp;» et deux «&nbsp;datée&nbsp;», dont une les deux, avec leur motif. Deux doutes des lots 26 et 45 se lèvent, la question qui les causait étant déplacée, et ceux de la n° 10 du lot 39 et de la n° 2 du lot 40 se resserrent. La question sur Outer Wilds, au lot 2, est retouchée.",
       },
     ],
@@ -2712,7 +2735,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 49, chacune avec deux sources.** Dix-neuf portaient une erreur de fond&nbsp;: «&nbsp;L’agora circulaire&nbsp;», piège, n’existait pas&nbsp;; Bogolioubov y passait pour lauréat du Nobel&nbsp;; la mer Morte y restait à −430 m, quand elle était à −441 m en juillet 2026&nbsp;; un égaliseur à phase linéaire y «&nbsp;corrigeait&nbsp;» un déphasage qu’il ne crée pas&nbsp;; et six astuces apprenaient faux. Deux questions en double changent de sujet&nbsp;: Frederick Banting pour l’insuline, le Suriname pour la Russie. Les astuces restent des crochets&nbsp;: «&nbsp;Le symbole Ω a été choisi parce qu’OMéga sonne comme OHM&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 49 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; cinq y portent une marque, trois «&nbsp;pas sûre&nbsp;» et deux «&nbsp;datée&nbsp;», avec leur motif. Trois doutes des lots 36 et 39 se lèvent, la question qui les causait étant réécrite, et la question sur Michel Foucault, au lot 1, est retouchée.",
       },
     ],
@@ -2729,7 +2752,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 48, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: «&nbsp;les frères Gaumont&nbsp;», piège, n’ont jamais existé&nbsp;; la fosse des Tonga y plongeait à 10 882 m, quand les mesures de 2019 la ramènent près de 10 800&nbsp;; le Débarquement y ouvrait «&nbsp;la libération de la France&nbsp;», quand la Corse l’était dès 1943&nbsp;; Mayweather y avait «&nbsp;achevé sa carrière&nbsp;», quand il a annoncé son retour&nbsp;; et quatre astuces apprenaient faux. Sept questions en double changent de sujet, de la carboxyhémoglobine à l’origine macédonienne de la dynastie de Cléopâtre. Les astuces restent des crochets&nbsp;: «&nbsp;Dans SaLOVEy, on lit LOVE&nbsp;: l’émotion est inscrite dans son nom&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 48 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; douze y portent une marque, dix «&nbsp;pas sûre&nbsp;» et deux «&nbsp;datée&nbsp;», avec leur motif. Six doutes des lots 17, 21, 32, 34, 38 et 47 se lèvent, la question qui les causait étant réécrite ou déplacée, et celui de la n° 28 du lot 41 se resserre. Deux questions déjà vérifiées sont retouchées&nbsp;: l’équation d’Arrhenius et l’Ojos del Salado.",
       },
     ],
@@ -2746,7 +2769,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 47, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: Lucain y était historien, quand il est poète&nbsp;; le Machu Picchu y restait inconnu des conquistadors jusqu’en 1911&nbsp;; «&nbsp;La bataille de Tours&nbsp;», piège, était la bataille de Poitiers sous un autre nom&nbsp;; Kaliningrad y était séparée de la Russie par la Pologne&nbsp;; et une astuce n’avait pas de sens. Cinq questions en double changent de sujet&nbsp;: le «&nbsp;Traité élémentaire de chimie&nbsp;», le pot catalytique, l’Oscar de Robert Downey Jr., la bataille de Gettysburg, Ken Kutaragi. Les astuces restent des crochets&nbsp;: «&nbsp;Louis XV monte sur le trône en 17-QUINZE&nbsp;: son numéro est dans la date&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 47 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; neuf y portent une marque, huit «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Trois doutes des lots 16 et 32 se lèvent, la question qui les causait étant réécrite ou déplacée, et trois autres, des lots 37, 44 et 45, se resserrent.",
       },
     ],
@@ -2763,7 +2786,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 46, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: Maryam Mirzakhani y restait la seule femme médaillée Fields, quand Maryna Viazovska l’a été en 2022 et Hong Wang en 2026&nbsp;; Piero Sraffa y devenait «&nbsp;italo-britannique&nbsp;», et Cambridge (Massachusetts) une université&nbsp;; la typologie des croyances de Raymond Boudon y était mal définie&nbsp;; et deux astuces apprenaient faux. Deux questions en double changent de sujet&nbsp;: la bataille du pont Milvius, la théorie de la comparaison sociale. Les astuces restent des crochets&nbsp;: «&nbsp;Comme le cheval de TROIE, le traité de TROYES fait entrer l’ennemi anglais dans la place&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 46 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; quatre y portent une marque, trois «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Deux doutes des lots 22 et 32 se lèvent, la question qui les causait étant réécrite, et celui de la n° 47 du lot 42 se resserre.",
       },
     ],
@@ -2780,7 +2803,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 45, chacune avec deux sources.** Douze portaient une erreur de fond&nbsp;: «&nbsp;Corrado Rossi&nbsp;», un piège, n’a jamais existé&nbsp;; le maximum de densité de l’eau à 4&nbsp;°C y expliquait que la glace flotte, quand il explique que les lacs gèlent par la surface&nbsp;; la Game Developers Conference a changé de nom en 2026&nbsp;; deux énoncés donnaient leur propre réponse&nbsp;; et une astuce apprenait faux. Trois questions en double changent de sujet&nbsp;: Poudlard, Yersinia pestis, le traité de Saint-Germain-en-Laye&nbsp;; et la structure du sel perd le «&nbsp;(NaCl)&nbsp;» qui soufflait une réponse du lot. Les astuces restent des crochets&nbsp;: «&nbsp;Pour fuir la Terre en urgence, compose le 112&nbsp;: 11,2&nbsp;km/s&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 45 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; onze y portent une marque, six «&nbsp;pas sûre&nbsp;» et cinq «&nbsp;datée&nbsp;», avec leur motif. Quatre doutes des lots 16 à 30 se lèvent, la question qui les causait étant réécrite.",
       },
     ],
@@ -2797,7 +2820,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 44, chacune avec deux sources.** Sept portaient une erreur de fond&nbsp;: le lac Tchad y perdait 90&nbsp;% de sa surface «&nbsp;par le changement climatique&nbsp;», quand ce sont les sécheresses des années 1970 et 1980&nbsp;; Chostakovitch y commençait sa Septième «&nbsp;durant le siège&nbsp;» de Leningrad, quand il l’écrivait depuis juillet 1941&nbsp;; le supplice de Prométhée y était éternel, quand Héraclès le délivre&nbsp;; et deux astuces apprenaient faux. Trois questions en double changent de sujet&nbsp;: Pachacutec, le Musée national d’Oslo, Santiago Bernabéu&nbsp;; et quatre questions déjà vérifiées perdent le mot qui soufflait une réponse du lot. Les astuces restent des crochets&nbsp;: «&nbsp;En thaï, BANG désigne un village au bord de l’eau&nbsp;: BANGkok, la Venise de l’Orient&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 44 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; cinq y portent une marque, quatre «&nbsp;pas sûre&nbsp;» et une «&nbsp;datée&nbsp;», avec leur motif. Deux doutes des lots 24 et 42 se lèvent, la question qui les causait étant réécrite.",
       },
     ],
@@ -2959,7 +2982,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 43, chacune avec deux sources.** Vingt et une portaient une erreur de fond&nbsp;: le record du monde du 400&nbsp;m haies de Karsten Warholm est tombé le 27&nbsp;août 2026, et sa question porte désormais sur le premier homme sous les 46&nbsp;secondes&nbsp;; la pièce de 20&nbsp;centimes d’euro y passait pour un heptagone, quand elle est ronde&nbsp;; «&nbsp;l’osselet temporal&nbsp;» et «&nbsp;le millénarisme mau-mau&nbsp;», deux pièges, n’existent pas&nbsp;; et cinq astuces apprenaient faux. Deux questions en double changent de sujet&nbsp;: Moctezuma II, Rangoun. Les astuces restent des crochets&nbsp;: «&nbsp;3&nbsp;404&nbsp;m, comme une erreur 404&nbsp;: le toit des Pyrénées est introuvable en France, l’Aneto est en Espagne&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 43 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Un doute du lot 21 se lève, la question qui le causait étant réécrite.",
       },
     ],
@@ -2976,7 +2999,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions de culture générale passent en vérifiées, le lot 42, chacune avec deux sources.** Dix-huit portaient une erreur de fond&nbsp;: la question du snowboard décrivait le monoski, l’un de ses pièges&nbsp;; le record de précocité de Max Verstappen y était «&nbsp;impossible à battre&nbsp;», quand la FIA peut de nouveau accorder la superlicence dès 17&nbsp;ans&nbsp;; les Andes y étaient la plus longue chaîne du monde, titre de la dorsale océanique&nbsp;; Persée y pétrifiait le monstre marin avec la tête de Méduse, quand il le tue à l’épée&nbsp;; et trois astuces apprenaient faux. Quatre questions en double changent de sujet&nbsp;: l’effet Veblen, la constante des gaz parfaits, l’empoisonnement de Litvinenko, Burt Lancaster dans «&nbsp;Le Guépard&nbsp;». Les astuces restent des crochets&nbsp;: «&nbsp;Tenir en équilibre sur un VÉLO, c’est l’affaire du cerVELet&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 42 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Quatre doutes des lots 32 à 41 se lèvent ou se resserrent, la question qui les causait étant réécrite.",
       },
     ],
@@ -2993,7 +3016,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les 46 dernières questions signalées par Hyphe passent en vérifiées, le lot 41, chacune avec deux sources.** Plus aucune question de culture générale n’est signalée. Pour 33, l’article cité disait le fait autrement&nbsp;; pour 12, il ne le disait pas, et un n’existait plus&nbsp;: la source a changé. Onze portaient en plus une erreur de fond&nbsp;: Glenn Seaborg y codécouvrait cinq éléments, quand il en a codécouvert dix&nbsp;; le «&nbsp;cattle complex&nbsp;» y était d’Evans-Pritchard, quand c’est le titre de la thèse de Melville Herskovits&nbsp;; Dirac y prédisait l’antimatière dès 1929, quand c’est en 1931&nbsp;; un piège, «&nbsp;Vazha Margiev&nbsp;», ne correspondait à aucun lanceur de marteau connu&nbsp;; et une astuce apprenait faux. Quatre questions en double, ou qui donnaient leur réponse, changent de sujet&nbsp;: Geiger et Marsden, la piézoélectricité du quartz, l’ampholyte, le tampon épisodique. Les astuces restent des crochets&nbsp;: «&nbsp;Imagine deux dés pendus au rétro du taxi 1729&nbsp;: deux CUBES, qu’on additionne de deux façons&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 41 dans Debug › Corpus**, où son filtre retrouve les 46 questions&nbsp;; onze y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Quatre doutes des lots 16 à 38 se lèvent ou se resserrent, la question signalée qui les causait étant corrigée.",
       },
     ],
@@ -3010,7 +3033,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 questions signalées par Hyphe passent en vérifiées, le lot 40, chacune avec deux sources.** La relecture automatique de Hyphe les avait signalées&nbsp;: les mots de leur réponse manquaient à l’article cité. Pour 36, l’article le disait autrement&nbsp;; pour 11, il ne le disait pas, et 3 n’existaient plus&nbsp;: la source a changé. Onze portaient en plus une erreur de fond&nbsp;: Eddington observait l’éclipse de 1919 depuis Príncipe, pas Sao Tomé&nbsp;; les deux trous noirs de 2015 pesaient 65 masses solaires, pas 62&nbsp;; «&nbsp;endotherme&nbsp;» n’est pas un synonyme d’«&nbsp;homéotherme&nbsp;»&nbsp;; le tableau de Bruxelles n’est sans doute qu’une copie de Bruegel. Cinq questions en double, ou qui en soufflaient une autre, changent de sujet&nbsp;: les Pachtounes de Barth, la loi de Dalton, le suicide fataliste, Kapitsa, les admissions de Berkeley en 1973. Les astuces restent des crochets&nbsp;: «&nbsp;«&nbsp;Dites 33&nbsp;!&nbsp;»&nbsp;: comme si le médecin qui palpe ton dos comptait tes vertèbres&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 40 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Cinq doutes des lots 14 à 39 se lèvent ou se resserrent, la question signalée qui les causait étant corrigée.",
       },
     ],
@@ -3027,7 +3050,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 39, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: la Namibie y donnait son nom au désert du Namib, quand c’est l’inverse&nbsp;; Bjørn Dæhlie y détenait encore le record de titres olympiques en ski de fond, que Johannes Høsflot Klæbo porte à onze depuis Milan-Cortina 2026&nbsp;; le neutron y était une particule élémentaire, quand il est fait de trois quarks&nbsp;; une citation prêtée à Myriam Revault d’Allonnes y était introuvable&nbsp;; et une astuce apprenait faux. La question de la Magna Carta, que soufflait une autre, se demande désormais par le pape qui l’annula, Innocent III. Vingt-sept énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;On dirait «&nbsp;lac À SEL&nbsp;»&nbsp;: ASSAL&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 39 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; six y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3044,7 +3067,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 38, chacune avec deux sources.** Dix-sept portaient une erreur de fond&nbsp;: Gramsci y mourait «&nbsp;en prison&nbsp;», quand il meurt dans une clinique de Rome, sa peine purgée&nbsp;; Richard Darbois y doublait Kevin Costner, dont la voix française est Bernard Lanneau&nbsp;; le studio de Kerbal Space Program y était néo-zélandais, quand il est mexicain&nbsp;; la Game Boy y restait «&nbsp;plus de 25 ans&nbsp;» en production, quand elle s’arrête en 2003&nbsp;; et trois astuces apprenaient faux. Sept questions en double, ou qui donnaient leur réponse, changent de sujet&nbsp;: la comptabilité mentale de Thaler, Currer Bell, Thomas Jefferson, la sensible, les Ménades, Fritz Roethlisberger et Peter Wason. Trente énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;P = U × I&nbsp;: les trois lettres PUI ouvrent le mot PUIssance&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 38 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; onze y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3061,7 +3084,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 37, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: le J y était «&nbsp;la seule lettre&nbsp;» absente du tableau périodique, quand le Q l’est aussi&nbsp;; l’Épopée de Gilgamesh y était «&nbsp;la plus ancienne œuvre littéraire connue&nbsp;», quand des textes sumériens la précèdent&nbsp;; le roi Jean y «&nbsp;signait&nbsp;» la Magna Carta, qu’il a scellée&nbsp;; le livre de Sennett y portait un titre français qu’il n’a jamais eu&nbsp;; et trois astuces apprenaient faux. Cinq questions en double ou trop proches d’une autre changent de sujet&nbsp;: Assurbanipal, Tristram, Runnymede, la maison d’Orléans et «&nbsp;Les Maîtres fous&nbsp;». Trente-quatre énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;TUESday, c’est le jour de TYR&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 37 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; neuf y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3078,7 +3101,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 36, chacune avec deux sources.** Dix portaient une erreur de fond&nbsp;: Yves Klein y avait «&nbsp;fait breveter&nbsp;» son bleu, quand il n’en a déposé que la formule, sous enveloppe Soleau&nbsp;; les cinq étapes du design thinking y étaient celles d’IDEO, quand elles viennent de l’école de design de Stanford&nbsp;; un piège sur Andreï Makine était un roman qui n’existe pas&nbsp;; et l’antihydrogène y naissait «&nbsp;par l’expérience LEAR&nbsp;», qui est un anneau. Trois questions en double changent de sujet&nbsp;: Mendeleïev laisse la place à Lothar Meyer, le football à Didier Deschamps, la guerre du Péloponnèse à Thucydide. Vingt-sept énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;ZéNON dit NON au mouvement&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 36 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; onze y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3095,7 +3118,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 35, chacune avec deux sources.** Onze portaient une erreur de fond&nbsp;: Dwarf Fortress y était suédois, quand il est américain&nbsp;; Austfonna y était le plus grand glacier d’Europe, quand la calotte de Nouvelle-Zemble est plus de deux fois plus étendue&nbsp;; la parodie de «&nbsp;Paméla&nbsp;» par Fielding y était «&nbsp;Tom Jones&nbsp;», quand c’est «&nbsp;Shamela&nbsp;»&nbsp;; et trois astuces apprenaient faux, comme un Concorde «&nbsp;à 680 m/s&nbsp;». Deux questions en double changent de sujet&nbsp;: le dioxyde de carbone devient le méthane, et Miyazaki se demande par son Oscar de 2024. Vingt-quatre énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Dans l’ARN, le T de la Thymine cède sa place à la lettre suivante&nbsp;: U, l’Uracile&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 35 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3112,7 +3135,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 34, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: deux nations seulement y partageaient le record olympique du volley-ball masculin, quand les États-Unis comptent aussi trois titres&nbsp;; le Nobel n’y était «&nbsp;jamais décerné à titre posthume&nbsp;», quand Karlfeldt et Hammarskjöld l’ont reçu après leur mort&nbsp;; l’argent y conduisait le mieux la chaleur «&nbsp;de tous les éléments&nbsp;», quand le diamant fait mieux&nbsp;; Skadi y fuyait «&nbsp;le bruit des vagues&nbsp;», quand ce sont les cris des mouettes. Quatre autres laissaient deux bonnes réponses ou avaient vieilli, dont «&nbsp;Yesterday&nbsp;», qui n’est pas en AABA, et la Caspienne, qui a rétréci. Une question en double change de sujet&nbsp;: La Divine Comédie se demande désormais par ses 100 chants. Vingt énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Loi de buveurs&nbsp;: elle porte le nom de BEER, «&nbsp;bière&nbsp;» en anglais&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 34 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question vérifiée sur Elvis Presley (lot 33) ne nomme plus le rock and roll, réponse d’une question du lot.",
       },
     ],
@@ -3265,7 +3288,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 25, chacune avec deux sources.** Onze portaient une erreur de fond&nbsp;: Atlas y était un géant, quand c’est un Titan, et l’atlas des cartes lui devait son nom, quand Mercator honorait un roi de Maurétanie&nbsp;; le lac Toba y couvrait 1&nbsp;741&nbsp;km², quand l’UNESCO en compte 1&nbsp;100&nbsp;; le langage «&nbsp;client&nbsp;» y décrivait l’affichage et le «&nbsp;serveur&nbsp;» le comportement, quand ils se distinguent par l’endroit où ils s’exécutent. Deux faits avaient vieilli&nbsp;: le plus haut pont du monde est désormais celui du canyon de Huajiang, ouvert en 2025, et «&nbsp;Des chiffres et des lettres&nbsp;» a quitté l’antenne en 2024. Vingt-quatre énoncés sont réécrits, dont trois doublons déplacés sur un autre fait (le plus petit nombre premier, les Lusiades de Vasco de Gama, les périodes bleue et rose de Picasso). Les astuces restent des crochets&nbsp;: «&nbsp;WATTEAU rime avec BATEAU&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 25 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3340,7 +3363,7 @@ export const CHANGELOG: Release[] = [
         text: "**Partout, la figure a pris la place de l’emoji**&nbsp;: les colonnes du Battle Royale, les boules de la trappe, le projecteur et le classement du Multijoueur, le cahier de classe, Options. En petit, elle est cadrée serré, le corps plus gros d’un cinquième. Les parties d’avant gardent un visage&nbsp;: chaque ancien emoji devient une figure tirée de lui, toujours la même.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **une table `figure_joueur` dans la base de jeu**, migration 0018, à appliquer en production avant de servir cette version.",
       },
     ],
@@ -3394,7 +3417,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le bouton «&nbsp;Auto&nbsp;» revient à côté de «&nbsp;Question suivante&nbsp;»** dans le projecteur du Multijoueur, pour la personne qui mène&nbsp;: allumé, la question suivante part seule à la fin du projecteur. L’appareil s’en souvient.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **Debug › Corpus marque une question vérifiée à la main**, par un bouton ou dès qu’une retouche est enregistrée&nbsp;: elle passe «&nbsp;vérifiée&nbsp;», sa note dit qui l’a relue et quand, en tête de l’ancienne, et un badge «&nbsp;✋ à la main&nbsp;» la signale. Le filtre d’origine les retrouve. Comme les retouches, ça s’écrit dans la base de Hyphe et se consigne dans le journal des retouches.",
       },
     ],
@@ -3415,7 +3438,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les astuces des 1&nbsp;150 questions vérifiées ont été revues**, lots 1 à 23&nbsp;: une astuce doit faire retrouver la réponse — un son, une étymologie, un nombre, une image —, pas redire l’explication. 570 restent, ramenées à leur crochet («&nbsp;BES se cache dans béBÉS&nbsp;», «&nbsp;Pavlov, ça bave&nbsp;»)&nbsp;; 580 qui n’étaient qu’une explication sont retirées, et 321 explications reprennent le fait qu’elles portaient. En ligne depuis le 10 octobre.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **Debug › Corpus ne compte plus une question vérifiée sans astuce comme un défaut**. C’est désormais un choix, quand il n’existe pas de vraie astuce&nbsp;; le filtre reste là pour les retrouver.",
       },
     ],
@@ -3474,7 +3497,7 @@ export const CHANGELOG: Release[] = [
         text: "La scène remplace la roulette de la bonne réponse, **et la grille d’après ne rejoue plus les chutes une par une**&nbsp;: le gradin s’ouvre déjà résolu, le cœur qu’on vient de perdre s’y brise, et il salue les survivantes. Entre deux questions, il faut maintenant vingt et une secondes quel que soit le nombre de joueurs&nbsp;: six de plus qu’avant à dix, deux de plus à cinquante.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **chaque réponse de royale garde son trajet** — les cases choisies, leur instant, et ce qui les a choisies (souris, doigt, clavier ou manette). Une colonne de plus dans la base de jeu, à migrer avant de servir.",
       },
     ],
@@ -3525,7 +3548,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 21, chacune avec deux sources.** Six portaient une erreur de fond&nbsp;: le badminton s’y jouait «&nbsp;avec une crosse&nbsp;» et un volant «&nbsp;appelé plumet&nbsp;»&nbsp;; un piège, le «&nbsp;triangle de Fermat&nbsp;», n’existe pas, et un autre, le «&nbsp;triangle de Tartaglia&nbsp;», est le triangle de Pascal sous son nom italien&nbsp;; une astuce traduisait Witcher par «&nbsp;chasseur de sorts&nbsp;». Frank Gehry, mort en décembre 2025, y était encore vivant. Vingt-sept questions écartaient d’elles-mêmes leurs pièges ou soufflaient une réponse&nbsp;: elles sont réécrites. En ligne depuis le 8 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 21 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; dix d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3559,7 +3582,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 19, chacune avec deux sources.** Dix-huit portaient une erreur de fond&nbsp;: Heath Ledger, australien, y était un «&nbsp;acteur américain&nbsp;»&nbsp;; le Greco s’installait à Tolède «&nbsp;vers 1585&nbsp;», huit ans trop tard&nbsp;; et un piège, «&nbsp;La Chasse des rois mages&nbsp;», ne désigne aucune œuvre connue. Le détroit d’Ormuz, presque fermé depuis la guerre de février 2026, n’est plus présenté comme le passage actuel d’un quart du pétrole mondial. Vingt-cinq questions écartaient d’elles-mêmes leurs pièges ou soufflaient une réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 19 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; treize d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3576,7 +3599,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 18, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: les «&nbsp;Pensées&nbsp;» de Marc Aurèle y étaient un «&nbsp;texte fondateur du stoïcisme&nbsp;», école née quatre siècles plus tôt&nbsp;; Emily Dickinson, une «&nbsp;romancière&nbsp;» «&nbsp;recluse toute sa vie&nbsp;»&nbsp;; et un piège, la «&nbsp;révolution de Kronstadt&nbsp;», n’existe pas sous ce nom. Vingt-cinq questions écartaient d’elles-mêmes leurs pièges ou désignaient leur réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 18 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; dix d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3593,7 +3616,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 17, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: Engels y était coauteur du «&nbsp;Capital&nbsp;», que Marx a écrit seul&nbsp;; James Cameron, un «&nbsp;réalisateur américain&nbsp;», quand il est canadien&nbsp;; et un symbole chimique proposé, «&nbsp;Fn&nbsp;», n’existe pas. Une bonne réponse ne tenait pas&nbsp;: les «&nbsp;plus de 4 milliards de dollars&nbsp;» de Genshin Impact, qu’aucune mesure ne confirme. Dix-neuf questions écartaient d’elles-mêmes leurs pièges ou désignaient leur réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 17 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; onze d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3614,7 +3637,7 @@ export const CHANGELOG: Release[] = [
         text: "**Une question n’est plus «&nbsp;vérifiée&nbsp;» sans deux sources distinctes**, Wikipédia ne comptant que pour une, en quelque langue qu’on la lise. Faute d’une seconde, elle part «&nbsp;à trancher&nbsp;», avec la raison. Les huit questions des lots 1 à 15 qui n’en avaient qu’une en ont reçu une seconde, et restent vérifiées.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 16 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; sept d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3631,7 +3654,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 15.** Aucune bonne réponse n’était fausse, mais quinze portaient une erreur de fond&nbsp;: le surf était décrit «&nbsp;tiré par un bateau&nbsp;», ce qui est le wakeboard, proposé en piège&nbsp;; une note faisait partager à Tversky, mort en 1996, le Nobel de Kahneman&nbsp;; et un record d’escalade de vitesse, dit tenu «&nbsp;depuis mai 2025&nbsp;», était tombé le soir même. Vingt-sept questions écartaient d’elles-mêmes leurs pièges ou désignaient leur réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 15 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; six d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3648,7 +3671,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 14.** Aucune bonne réponse n’était fausse, mais quinze portaient une erreur de fond&nbsp;: Shiffrin a battu le record de Stenmark en mars 2023 à Åre, pas en 2025&nbsp;; Kovalevskaïa n’a pas été la première professeure d’Europe, Laura Bassi l’avait précédée à Bologne&nbsp;; et Montaigne ne critique pas le relativisme culturel, il dénonce l’ethnocentrisme. Vingt-cinq questions écartaient d’elles-mêmes leurs pièges ou désignaient leur réponse&nbsp;: elles sont réécrites. En ligne depuis le 7 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 14 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; sept d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3665,7 +3688,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 13.** Aucune bonne réponse n’était fausse, mais dix-huit portaient une erreur de fond&nbsp;: Dada n’a pas été lancé par Duchamp, il naît à Zurich en 1916&nbsp;; L’Aurore était dirigée par Ernest Vaughan, Clemenceau en signait les éditoriaux&nbsp;; et Böhm-Bawerk fut ministre des Finances d’Autriche, pas de tout l’Empire austro-hongrois. Seize énoncés écartaient d’eux-mêmes leurs pièges&nbsp;: ils sont réécrits. En ligne depuis le 7 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 13 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; neuf d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif.",
       },
     ],
@@ -3682,11 +3705,11 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 12.** Aucune bonne réponse n’était fausse, mais quatorze portaient une erreur de fond&nbsp;: Pierre et Marie Curie ont découvert le radium et le polonium, le radium n’ayant été isolé qu’en 1910&nbsp;; Girardelli compte cinq gros globes de cristal, pas six&nbsp;; et aucun texte antique ne dit qu’Hestia ait cédé sa place à Dionysos, l’anecdote vient de Robert Graves. Neuf énoncés écartaient d’eux-mêmes leurs pièges par une nationalité&nbsp;: ils sont réécrits. En ligne depuis le 6 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 12 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **les questions pas sûres dans Debug › Corpus.** Ce que les lots laissent ouvert y porte désormais une marque et son motif&nbsp;: une décision «&nbsp;à trancher&nbsp;» (question refaite, doublon, pièges inventés, choix de forme) ou un fait «&nbsp;daté&nbsp;» qui vieillira (record, palmarès, compte arrêté au jour de la vérification). Un filtre les rassemble, «&nbsp;Après vérification&nbsp;»&nbsp;: 96 questions des lots 1 à 12, pour 44 décisions et 58 faits datés. Les lots suivants y ajouteront les leurs.",
       },
     ],
@@ -3703,7 +3726,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 11.** Neuf portaient une erreur de fond&nbsp;: Budapest est née en 1873 de la fusion de trois villes, Óbuda comprise, pas de deux&nbsp;; d’un seul tenant, la Russie compte dix fuseaux horaires, l’exclave de Kaliningrad ajoutant le onzième&nbsp;; et le jury du prix Femina compte douze femmes, non vingt-deux. Deux questions qu’on réussissait sans rien savoir sont refaites, sur Wittgenstein et sur la loi Smoot-Hawley. En ligne depuis le 6 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 11 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
     ],
@@ -3720,7 +3743,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 10.** Vingt portaient une erreur de fond&nbsp;: les Springboks ne sont pas les premiers à avoir conservé la Coupe du monde de rugby, la Nouvelle-Zélande l’avait fait en 2011 et 2015&nbsp;; le nylon est la première fibre entièrement synthétique, mais la bakélite l’avait précédé comme plastique&nbsp;; et Saint-Marin est un micro-État, pas une «&nbsp;micro-nation&nbsp;». En ligne depuis le 6 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 10 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
     ],
@@ -3737,7 +3760,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 9.** Aucune bonne réponse n’était fausse, mais 17 portaient une erreur de fond&nbsp;: dans le mythe, c’est Pélée qui est mortel, pas Thétis&nbsp;; la Bibliothèque nationale achetait les tirages d’Atget de son vivant, elle n’a rien racheté à sa mort&nbsp;; et l’Ironman n’est pas le plus long des triathlons, l’Ultraman le dépasse. Onze énoncés écartaient d’eux-mêmes leurs pièges, comme un Chomsky «&nbsp;américain&nbsp;» face à trois Européens&nbsp;: ils sont réécrits. En ligne depuis le 6 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 9 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
     ],
@@ -3754,7 +3777,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 8.** Une bonne réponse était fausse&nbsp;: Humphry Davy a isolé le sodium et le potassium tous deux en 1807, pas «&nbsp;en 1807 et 1808&nbsp;». Seize autres portaient une erreur de fond ou un fait périmé&nbsp;: le capitaine des Bleus en 1998 était Didier Deschamps, pas Zinédine Zidane&nbsp;; Périclès n’était pas philosophe&nbsp;; et Van Gogh a vendu de son vivant une poignée d’œuvres, pas un seul tableau. En ligne depuis le 6 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 8 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
     ],
@@ -3771,7 +3794,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 7.** Aucune bonne réponse n’était fausse, mais 17 portaient une erreur de fond&nbsp;: «&nbsp;Les Quatre Cents Coups&nbsp;» n’ont pas ouvert le Festival de Cannes 1959, ils y concouraient&nbsp;; le rachat de Zynga valait 12,7 milliards de dollars à l’annonce, pas à la clôture&nbsp;; et une astuce ne comptait qu’un siècle entre 1789 et 1989. En ligne depuis le 6 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 7 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
     ],
@@ -3788,7 +3811,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 6.** Aucune bonne réponse n’était fausse, mais 17 portaient une erreur de fond&nbsp;: le Brésil ne monte pas jusqu’au tropique du Cancer, il s’arrête vers 5°&nbsp;nord&nbsp;; «&nbsp;Les Parapluies de Cherbourg&nbsp;» ont reçu en 1964 le Grand Prix, nom que portait alors la récompense suprême de Cannes&nbsp;; et «&nbsp;bande-annonce&nbsp;» ne vient pas de la bobine projetée «&nbsp;à la traîne&nbsp;», c’est l’histoire de l’anglais «&nbsp;trailer&nbsp;». En ligne depuis le 6 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 6 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
     ],
@@ -3805,7 +3828,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 5.** Aucune bonne réponse n’était fausse, mais 16 portaient une erreur de fond&nbsp;: une question d’Oscars demandait «&nbsp;quel réalisateur&nbsp;» quand la réponse en nommait deux&nbsp;; l’enquête de Paul Willis sur les «&nbsp;lads&nbsp;» ne s’est pas faite à Birmingham&nbsp;; et une astuce faisait naître la FIFA à Zurich, quand elle a été fondée à Paris. En ligne depuis le 5 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 5 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
     ],
@@ -3822,7 +3845,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 4.** Aucune bonne réponse n’était fausse, mais 16 portaient une erreur de fond&nbsp;: Gustave Eiffel n’a pas conçu sa tour, ce sont deux ingénieurs de son entreprise&nbsp;; le saut célèbre de Nijinski clôt «&nbsp;Le Spectre de la rose&nbsp;», pas «&nbsp;L’Après-midi d’un faune&nbsp;»&nbsp;; et le plus grand archipel du monde est l’archipel malais, que l’Indonésie partage. En ligne depuis le 5 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 4 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
     ],
@@ -3839,7 +3862,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 3**, toujours sur pièces. Aucune bonne réponse n’était fausse, mais 21 portaient une erreur de fond&nbsp;: les «&nbsp;Feuillets d’Hypnos&nbsp;» de René Char datent de 1946 et non de 1948, le Boléro fait revenir deux mélodies et non une seule dix-huit fois, et un piège de la question sur le 500&nbsp;m en patinage nommait un patineur qui n’a jamais existé. En ligne depuis le 5 octobre, comme les lots 1 et 2.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 3 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher.",
       },
     ],
@@ -3852,11 +3875,11 @@ export const CHANGELOG: Release[] = [
     title: "Des questions vérifiées, et retouchées depuis le Debug",
     entries: [
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **une question se retouche dans Debug › Corpus.** Énoncé, propositions et bonne réponse, notes, explication, astuce, niveau et variantes s’y corrigent, pour Pierre comme pour Tony. La question s’écrit dans la base de Hyphe, qui la joue aussi, et chaque retouche se consigne dans la base de jeu&nbsp;: qui, quand, avant, après. Si quelqu’un l’a retouchée entre-temps, l’enregistrement est refusé plutôt que d’écraser son travail.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le niveau et les lots de vérification dans Debug › Corpus.** Chaque fiche dit son niveau — Facile, Moyen ou Difficile —, un filtre retrouve un niveau ou ce qui n’en a pas encore, un autre un lot vérifié entier. Une fiche de signalement mène droit à la retouche de sa question.",
       },
       {
@@ -3868,15 +3891,15 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 2**, de la même façon. Aucune bonne réponse n’était fausse, mais 14 portaient une erreur de fond&nbsp;: Ang Lee n’est pas américain, «&nbsp;l’Enfer du Nord&nbsp;» doit son nom au Nord dévasté de 1919 et non aux pavés, et le record des nominations aux Oscars est à Walt Disney, pas à Meryl Streep. Huit énoncés soufflaient aussi la réponse, comme «&nbsp;l’expression des émotions&nbsp;» pour l’expressionnisme. En ligne depuis le 5 octobre, comme le lot 1.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **les signalements de Hyphe se relisent dans Debug › Signalements.** Une troisième vue, «&nbsp;À relire (Hyphe)&nbsp;», rassemble les questions dont la relecture automatique de Hyphe n’a pas retrouvé la réponse dans la source citée — souvent un synonyme ou un tableau, parfois une vraie erreur. Chacune mène à sa retouche, ou retourne d’un bouton à la file des «&nbsp;à vérifier&nbsp;» quand c’était un faux positif&nbsp;; le geste s’inscrit dans l’historique de la question.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **Debug › Corpus ne montre plus que la culture générale**, la seule que le jeu tire&nbsp;: les fiches de Hyphe gonflaient les compteurs et prêtaient au Corpus des thèmes qu’aucune partie ne joue. Les compteurs disent combien de questions ont un niveau, la liste des thèmes qui doublait les filtres est partie, les chiffres des parties sont rangés dans Système, et deux filtres s’ajoutent&nbsp;: «&nbsp;Avec niveau&nbsp;», et l’origine d’une vérification — un lot vérifié à la main, Wikidata, ou une autre passe.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: dans Debug › Corpus, **l’adresse d’une source ne déborde plus de sa fiche** et l’explication garde ses paragraphes. Les filtres ouvrent une adresse au nom de l’onglet, «&nbsp;corpus&nbsp;», et non plus à l’ancien «&nbsp;questions&nbsp;».",
       },
     ],
@@ -3889,7 +3912,7 @@ export const CHANGELOG: Release[] = [
     title: "Une sauvegarde d’un seul instant",
     entries: [
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **la sauvegarde lit toute la base d’un seul lot.** Elle lisait les tables l’une après l’autre, une quarantaine de requêtes sur quelques secondes&nbsp;: une partie jouée pendant ce temps pouvait s’y retrouver à moitié, des réponses sans leur partie. Tout se lit maintenant dans une seule transaction en lecture — la base à un seul instant, et un aller-retour au lieu d’une quarantaine. Le fichier produit est le même, ligne pour ligne.",
       },
     ],
@@ -3902,7 +3925,7 @@ export const CHANGELOG: Release[] = [
     title: "Un seul salon",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **un seul salon pour le Multijoueur, la Battle Royale et les Playoffs.** Les trois étaient recopiés aux trois quarts — les places, la figure retenue, les bots, le lancement, la sortie —, chaque retouche se faisait trois fois, et une copie oubliée avait fini par mentir, au bouton «&nbsp;Quitter&nbsp;». Il n’y en a plus qu’un, réglé par mode, et la sortie en pleine partie est commune elle aussi. Rien ne change à l’écran.",
       },
     ],
@@ -3923,15 +3946,15 @@ export const CHANGELOG: Release[] = [
         text: "**Statistiques et Mes erreurs changent d’adresse**&nbsp;: `/statistiques` et `/erreurs`, au lieu de vivre sous `/duel`. Un marque-page sur l’ancienne y mène encore.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **«&nbsp;Jouer cette question&nbsp;», dans le mode debug, ouvre une séance d’Entraînement** au lieu d’un duel contre le bot — tenue comme lui hors des statistiques et de la liste des séances (migration 0015, à appliquer en production avant de servir cette version). La partie fabriquée et le simulateur de Playoffs, qui ouvraient des écrans du duel, sont partis avec lui. Le Banc d’essai reste.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **les parcours et les tests du duel et du Banc d’essai sont retirés.** Ceux qui jouaient un duel pour vérifier autre chose — le clavier, la manette, Mes erreurs, les Statistiques, la coupure réseau — jouent une partie de Multijoueur contre un bot. Le Banc d’essai reste sans test ni parcours, et c’est voulu. Le tirage des questions ne relit plus la table des duels à chaque partie.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **la construction retire les types de routes qu’un ancien `next dev` a laissés.** Next 16.3 dit les écarter et les lit quand même&nbsp;: les neuf routes du duel retirées faisaient échouer le hook sur un fichier que personne n’avait touché, chez quiconque avait lancé `next dev` avant de tirer.",
       },
     ],
@@ -3948,11 +3971,11 @@ export const CHANGELOG: Release[] = [
         text: "**En Battle Royale, une réponse arrivée jusqu’à un dixième de seconde après la fin du chrono compte encore.** L’écran suit le chrono du serveur avec le retard du réseau, si bien qu’un clic donné dans les temps pouvait arriver trop tard&nbsp;: refusé, et une vie perdue. La question ne se ferme qu’une fois ce dixième passé, pour qu’une réponse acceptée ne puisse plus coûter de vie. Le temps retenu, lui, ne dépasse jamais le chrono.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Seules les parties de Pierre partent dans les statistiques de Hyphe.** La base de Hyphe est la sienne, et ses tables ne disent pas qui a répondu&nbsp;: les parties de Tony y comptaient comme si Pierre les avait jouées. Les autres comptes n’y envoient plus rien&nbsp;; leurs parties restent entières dans le jeu, Statistiques comprises.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **la version de Node est écrite.** C’est la 24, celle que sert Vercel&nbsp;: `package.json` la déclare, `.nvmrc` la donne aux postes, et les types de Node la décrivent — ils décrivaient la 20. Un test les garde d’accord.",
       },
     ],
@@ -4027,7 +4050,7 @@ export const CHANGELOG: Release[] = [
         text: "**Un invité ne peut plus prendre le prénom d’un compte du jeu, ni imiter un bot.** La grille montrait deux «&nbsp;Pierre&nbsp;» sans moyen de savoir lequel fait le jeu, et «&nbsp;🤖 Bip&nbsp;» passait pour un bot.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Un signalement vient de qui a joué la question.** Il suffisait d’un identifiant de partie au bon format&nbsp;: des signalements fabriqués en nombre auraient fait sortir les vrais de la liste de l’équipe. La question doit maintenant avoir été posée dans une partie de qui signale, et une personne en pose au plus cinquante par jour. Si le serveur refuse, le drapeau «&nbsp;Signalée&nbsp;» retombe au lieu de rester levé.",
       },
       {
@@ -4035,7 +4058,7 @@ export const CHANGELOG: Release[] = [
         text: "**Les comptes de démonstration ont un quota de créations.** Leur mot de passe, confié à qui teste, suffisait à créer en boucle des Battle Royale à quarante-neuf bots — de quoi épuiser la base de jeu en une journée. Une identité d’invité crée maintenant au plus dix parties par heure, et une adresse quarante&nbsp;; au-delà, l’écran le dit. Les comptes nommés n’ont pas de quota.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **les rapports d’erreur d’un navigateur sont limités** à soixante en dix minutes par adresse. Et toutes ces limites cèdent si la base ne répond pas&nbsp;: refuser toutes les connexions parce qu’un compteur est muet fermerait le jeu à tout le monde.",
       },
     ],
@@ -4056,11 +4079,11 @@ export const CHANGELOG: Release[] = [
         text: "**L’écran du Battle Royale se redessine moins.** Ses figures, dessinées deux fois, se recalculaient dix fois par seconde pendant chaque question alors que seul le chrono bougeait&nbsp;: elles ne le font plus qu’à la grille. Et une fois le classement final affiché, l’écran ne se redessine plus du tout&nbsp;: il le faisait dix fois par seconde, sans fin.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "**Tes statistiques partent chez Hyphe en un seul envoi.** L’envoi ouvrait une transaction qui faisait un aller-retour par question et tenait la base de Hyphe verrouillée pendant tout ce temps — à toute la table en même temps, dès la fin d’une partie.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **la migration 0014 ajoute neuf index et la table des tentatives.** Les index servent les requêtes les plus fréquentes — les réponses d’un tour, les dernières parties pour le tirage, le salon ouvert de «&nbsp;Rejoindre&nbsp;» sans code, les duels et les réponses d’une personne —, et un test lit le plan de SQLite pour vérifier qu’ils sont bien pris. La table des tentatives servira à limiter les essais de connexion. **À appliquer en production avant de servir cette version.**",
       },
     ],
@@ -4077,31 +4100,31 @@ export const CHANGELOG: Release[] = [
         text: "**L’Entraînement se charge plus léger.** Ses deux écrans importaient une valeur d’un module qui parle à la base, et le navigateur recevait avec elle toute la couche de base de données — 63&nbsp;Ko de code jamais exécuté, plan des tables compris. Un test suit maintenant les imports de chaque écran et échoue si l’un d’eux tire la base.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le hook refuse de pousser ce qu’il n’a pas vérifié.** Il lit le disque, et ce qui part, ce sont les commits&nbsp;: un fichier oublié dans `git add` laissait passer au vert une poussée qui ne construisait pas chez l’autre. Il refuse maintenant tant que des fichiers vérifiés ne sont pas commités (`PORTE_ARBRE_SALE=1` pour passer outre, et le dire).",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **les parcours du hook passent sous une porte** (`npm run e2e:porte`). Un serveur déjà levé sur le port est refusé au lieu d’être joué — le hook validait sinon la poussée sur le code de quelqu’un d’autre&nbsp;; la construction du hook est reprise au lieu d’être refaite&nbsp;; un `.only` oublié échoue&nbsp;; dix échecs arrêtent tout, et une action sans cible abandonne après 30&nbsp;secondes au lieu d’attendre la limite du parcours.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **la base des parcours repart de zéro à chaque serveur.** Elle cumulait les parties de chaque poussée, et trois parcours passaient sur cet historique plutôt que sur ce qu’ils venaient de jouer — celui de l’Entraînement restait vert même si l’Entraînement n’écrivait plus rien. Il se joue maintenant avec un compte de démonstration neuf, et le premier parcours du Multijoueur rejoint avec le code au lieu de prendre le dernier salon ouvert, qui pouvait être celui de l’autre navigateur.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **la base de Hyphe ne peut plus recevoir les parties par erreur.** Sans base de jeu déclarée, le jeu retombait sur la base de contenu, même distante&nbsp;: il y aurait écrit ses parties, et la migration de jeu y aurait appliqué ses migrations. Ce repli ne vaut plus que pour un fichier local, et lève sinon une erreur qui dit quoi faire. La migration et le semis de la base de contenu refusent eux aussi toute base distante, et la configuration drizzle du contenu ne s’appelle plus du nom que drizzle-kit prend par défaut.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le déploiement n’envoie plus que ce qui sert.** `.vercelignore` est devenu une liste blanche&nbsp;: les copies du dépôt faites par les agents, les captures et les notes de travail partaient chez Vercel à chaque déploiement. La version de la CLI Vercel est épinglée.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le code mort s’en va, et ne revient plus en silence.** Vingt classes et seize animations sans utilisateur dans la feuille de style (380&nbsp;lignes), neuf tables de Hyphe que le jeu ne lit jamais et quatre exports sans appelant. Un test exige désormais un utilisateur pour chaque classe et chaque animation.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **les textes de l’outillage disent la porte qui existe.** Le hook parlait encore d’une intégration continue disparue et de 42&nbsp;parcours, AGENTS.md de 108, le refus d’identité d’un «&nbsp;job deployer&nbsp;». Le nombre de parcours n’est plus écrit nulle part&nbsp;: Playwright l’annonce en partant. Et le schéma ne prête plus à `partie.match_id` une cascade que la base n’a pas&nbsp;: un test lit les vraies clés étrangères.",
       },
     ],
@@ -4154,7 +4177,7 @@ export const CHANGELOG: Release[] = [
         text: "**Créer une partie à plusieurs ou une manche de Playoffs se fait en un seul geste.** La salle et ses joueurs s’écrivaient l’un après l’autre&nbsp;: une coupure entre les deux laissait une salle vide, que «&nbsp;Rejoindre&nbsp;» sans code proposait ensuite, ou une manche sans personne, qui figeait le match pour toute la table. Les deux écritures passent maintenant ensemble, ou pas du tout.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Le vote du projecteur n’accepte plus que ses deux réponses.** Un appel fabriqué pouvait y écrire n’importe quel texte, renvoyé ensuite chez l’adversaire à chaque relevé.",
       },
     ],
@@ -4171,7 +4194,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le bandeau dit quand c\u2019est le serveur qui ne va pas.** «&nbsp;Connexion perdue&nbsp;» s\u2019affichait aussi quand le serveur répondait en erreur, et chacun allait vérifier son réseau pour rien. Le bandeau dit maintenant «&nbsp;Le serveur a un souci — on réessaie…&nbsp;» quand c\u2019est le cas&nbsp;; on réessaie de la même façon.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **les pannes du serveur s\u2019écrivent au journal du jeu, avec leur cause.** Le journal ne gardait que ce que les navigateurs renvoyaient&nbsp;: en production, le message masqué de Next. Chaque erreur attrapée par le serveur y est maintenant écrite, cause la plus profonde en tête, avec la page touchée et le joueur, et la «&nbsp;réf.&nbsp;» de l\u2019écran «&nbsp;Ça a cassé&nbsp;» la retrouve. C\u2019est ce qui a manqué pour la panne de la 0.53.1&nbsp;: sa cause n\u2019était écrite nulle part où l\u2019on regarde. Une même panne ne s\u2019écrit qu\u2019une fois par minute.",
       },
     ],
@@ -4188,19 +4211,19 @@ export const CHANGELOG: Release[] = [
         text: "**Un faux geste ne fait plus quitter un Battle Royale.** Un appui sur B, un stick de manette qui dérive, l’icône du menu ou «&nbsp;Retour au menu&nbsp;» faisaient sortir de la partie sans rien demander et sans prévenir le serveur&nbsp;: on restait en lice à perdre ses vies en silence, et si l’hôte quittait ainsi le salon, tout le monde y attendait un lancement qui ne viendrait plus. Ces gestes demandent maintenant «&nbsp;Quitter la partie&nbsp;?&nbsp;», comme dans les autres modes, et quitter prévient la partie. La confirmation compte les personnes encore debout, pas celles qui regardent depuis la table&nbsp;: à deux debout, elle annonce que partir arrête la partie. Depuis l’écran du Battle Royale, le retour ramène à Jouer, et la signature du coin s’efface pendant la partie, comme dans les autres modes.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Les comptes de démonstration n’écrivent plus dans les statistiques de Hyphe.** Seules les questions de démo étaient écartées&nbsp;: entré par code dans une vraie partie, un compte de démo y envoyait sa séance, et comme ces séances ne portent pas d’auteur, rien ne permettait de l’en retirer ensuite. Une partie jouée avec un compte de démo ne laisse plus rien chez Hyphe.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **une sauvegarde n’en écrase plus une autre.** Le fichier ne portait que le jour&nbsp;: relancer la sauvegarde après une opération ratée remplaçait la seule copie saine. Il porte maintenant la base lue et l’instant à la seconde, refuse de remplacer un fichier existant, et le script annonce LOCALE ou DISTANTE avant de lire. Une sauvegarde a été rejouée dans une base vierge&nbsp;: mêmes lignes, mêmes index, aucune clé étrangère orpheline.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **les secrets de production ne s’exportent plus dans le shell.** `npm run sauvegarde` et `npm run purger` lisent eux-mêmes `.env.secrets.local`. La consigne d’avant les exportait pour toute la session, et une variable du shell l’emportant sur un fichier, la commande «&nbsp;locale&nbsp;» suivante — une migration, `npm run dev` — visait la production. La purge annonce elle aussi la base qu’elle va toucher.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **`npm run deployer` vérifie ce qu’il s’apprête à servir.** Il téléversait le dossier tel quel&nbsp;: une retouche jamais commitée partait en production sans que main la porte, un dossier en retard sur main en retirait ce qu’on n’avait pas tiré, et une tête signée de Tony bloquait la construction en silence, comme le 19 septembre. Il refuse maintenant un dossier qui n’est pas exactement origin/main, dont le commit de tête n’est pas de Pierre, ou dont la base de production n’a pas reçu toutes les migrations — ce qui a manqué à la 0.53.1 —, avant que Vercel ne reçoive quoi que ce soit, et dit quoi faire.",
       },
       {
@@ -4220,7 +4243,7 @@ export const CHANGELOG: Release[] = [
         text: "**Un clic donné dans les temps compte, même dans la dernière demi-seconde.** Le serveur lisait l’heure après avoir relu la partie et la question&nbsp;: sur une instance qui démarrait, ces lectures suffisaient à faire juger en retard un clic arrivé à temps, refusé sans un mot — et en Battle Royale, il coûtait une vie. L’heure retenue est maintenant celle de l’arrivée, et quand le serveur refuse vraiment une réponse, la tuile s’éteint au lieu de rester allumée.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Seules les propositions de la question peuvent s’afficher.** Rien ne vérifiait la réponse envoyée&nbsp;: un texte inventé, envoyé à la main, s’affichait comme une proposition sur les écrans de toute la table — cinquante en Battle Royale. Le serveur n’accepte plus qu’une proposition de la question, ou une réponse libre de deux cents caractères au plus, dans tous les modes.",
       },
       {
@@ -4240,7 +4263,7 @@ export const CHANGELOG: Release[] = [
         text: "**«&nbsp;Réessayer&nbsp;» réessaie vraiment.** Sur l’écran «&nbsp;Ça a cassé&nbsp;», le bouton refaisait l’affichage sans rien redemander au serveur&nbsp;: seul un rechargement de la page tirait d’affaire.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **une règle de style ne peut plus en réécrire une autre en silence.** Trois sélecteurs du Battle Royale étaient écrits deux fois, la seconde l’emportant sans le dire — d’où «&nbsp;C’est fini&nbsp;» —, et des images-clés aussi. Ils sont réunis, et un test relit la feuille de style pour que le cas ne revienne pas.",
       },
     ],
@@ -4342,7 +4365,7 @@ export const CHANGELOG: Release[] = [
         text: "**Un écran «&nbsp;À propos&nbsp;»** au menu&nbsp;: Tricky Quiz est un projet open source, fait pour s\u2019amuser et pour apprendre. Et un bouton **Soutenir le projet**, qui mènera à une page Patreon dès qu\u2019elle existera.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **l\u2019onglet Signalements du mode debug** regroupe les questions signalées — une carte par question, les raisons de chacun, «&nbsp;Marquer traitée&nbsp;», et un lien qui prépare un ticket GitHub sans rien envoyer. Une question traitée puis signalée à nouveau revient dans la liste&nbsp;: la correction n\u2019a pas suffi. **Une table de plus dans la base de jeu, `question_signalement`&nbsp;: à migrer sur la production avant de déployer.**",
       },
       {
@@ -4362,15 +4385,15 @@ export const CHANGELOG: Release[] = [
         text: "**L’écran de fin ne reste plus en chargement sur une connexion lente**, en Duel comme en Multijoueur. Les résultats sont demandés une fois la partie finie — c’est la partie lourde de l’état — et une réponse arrivée plus d’une seconde après sa demande était jetée au tour de sondage suivant, puis redemandée, puis jetée encore&nbsp;: le projecteur, le récapitulatif ou le classement n’arrivaient jamais. Ils arrivent maintenant quand ils arrivent. Et **un duel rouvert sur son récapitulatif** — depuis l’historique, une fois son projecteur fini — ne reste plus figé après une seule erreur passagère&nbsp;: le jeu cessait alors de sonder, et c’est le sondage qui relance une demande échouée. Il attend maintenant les résultats avant de s’arrêter, comme au Multijoueur.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **le parcours «&nbsp;on se trompe aussi sur la question la plus longue&nbsp;» regarde là où l’erreur s’écrit.** Il la cherchait dans «&nbsp;Mes erreurs&nbsp;», qui écarte à dessein, depuis la 0.45.2, une question jouée depuis le debug&nbsp;: il ne passait que si une autre partie avait raté pour de vrai une question longue de même énoncé — joué seul sur une base de parcours neuve, il échouait à coup sûr. Il lit maintenant le verdict de Pierre sur le récapitulatif du duel qu’il vient de jouer, par le raccourci «&nbsp;Aller directement au récapitulatif&nbsp;», qu’aucun parcours n’exerçait. Et il retarde les résultats de trois secondes, comme le parcours à huit du Multijoueur, pour garder le correctif juste au-dessus.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **les gestes «&nbsp;répondre&nbsp;» des parcours ne restent plus suspendus sur l’écran de chargement de fin de duel.** Ils attendaient que la question tourne en relisant le compteur «&nbsp;Question x/y&nbsp;» d’une lecture qui attend l’élément&nbsp;; un tour de sondage tombé pendant ce chargement, où le compteur n’existe plus, attendait jusqu’à l’échéance, et le parcours concluait qu’une question n’avait pas tourné d’un duel fini. Le compteur se lit maintenant sans attendre&nbsp;: ce qui est là, ou rien. Le parcours du récapitulatif direct fait en outre échouer la première demande de résultats, pour garder le correctif du duel rouvert.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **un test des bots rougissait une fois sur trois cents sans défaut dans le jeu.** Il exigeait que deux exemplaires d’un même caractère ne répondent JAMAIS à la même milliseconde&nbsp;; or leurs instants sont tirés au hasard dans une fenêtre d’une seconde et demie, et la coïncidence arrive — mesurée sur vingt mille parties. Il en tolère une, et attrape toujours le câblage cassé, où toutes les paires coïncident.",
       },
       {
@@ -4544,7 +4567,7 @@ export const CHANGELOG: Release[] = [
         text: "**Trois textes du mode ne s'adressaient pas à tout le monde.** Le classement affichait « Éliminé » et « ex aequo, sortis sur la même question », deux participes accordés au masculin&nbsp;; et le vainqueur lisait « Tu finis 1ᵉ sur 50 », qui n'est pas un ordinal français. Le test qui garde l'écriture épicène ne pouvait pas les voir — sa liste ne les nommait pas, et ses motifs, écrits sans le drapeau Unicode, ne trouvaient même pas « Éliminé » entre guillemets. La liste et les motifs sont repris, et le test a été **vu rouge** sur ces trois textes avant qu'ils ne changent.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **la cadence du balayage ne peut plus différer d'un côté à l'autre.** Le serveur date la question suivante et le navigateur joue la grille en recalculant la même formule, terme pour terme&nbsp;; une cadence qui dépend de l'effectif est exactement le cas qu'une docstring du mode redoutait. Plutôt que de la renseigner aux sept endroits qui l'appellent, on a **retiré son paramètre**&nbsp;: la fonction la calcule elle-même, et en passer une autre ne s'écrit plus. Le canari qui épingle le pire délai d'attente a rougi deux fois de suite comme il devait — 173 699 → 165 199 → 166 299 ms — et c'est sa consigne qui a été suivie à chaque fois. Le compte de trafic du mode monte de 3,2 à 4,3 requêtes par seconde à cinquante&nbsp;: c'est de l'arithmétique et non une régression, le même nombre de requêtes tenant dans un cycle plus court.",
       },
       {
@@ -4561,7 +4584,7 @@ export const CHANGELOG: Release[] = [
     title: "Le Battle Royale ne parle plus qu'aux charnières",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le Battle Royale ne parle plus au serveur qu'aux charnières** — une fois par question au lieu d'une fois par seconde. Une seule charge porte tout ce qu'un tour a besoin de montrer, la question suivante comprise&nbsp;: le balayage de la grille se joue donc entièrement dans le navigateur, et la question d'après attend qu'il finisse avant de lancer son chrono — sans quoi elle expirait pendant que les figures tombaient encore, et personne ne la voyait. Le chrono fixe de la livraison précédente en est la clé de voûte&nbsp;: un client ne peut viser l'échéance que parce qu'elle ne bouge plus. Compté à cinquante joueurs, le mode passe de 53 à 3,2 requêtes par seconde et de 10 250 à 175 lignes lues — un compte, pas une mesure&nbsp;: il n'y aura pas de royale à cinquante à observer avant l'écran. Rien n'est encore jouable, et rien à migrer.",
       },
       {
@@ -4569,11 +4592,11 @@ export const CHANGELOG: Release[] = [
         text: "En Battle Royale, **une réponse partie trop tard coûte une vie**, comme un silence. Le serveur refuse ce qui arrive après l'échéance, et dans ce mode le silence comme l'erreur valent une vie&nbsp;: une réponse cliquée juste avant l'heure mais arrivée juste après est donc perdue, et elle coûte. On l'écrit ici plutôt que de laisser le découvrir en pleine partie&nbsp;; l'écran fermera les propositions un souffle avant l'heure, pour que la latence ne prenne la vie de personne.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **trois pièces internes que l'écran du Battle Royale trouvera posées.** L'état d'une partie dit maintenant les vies de chacun et qui est éliminé. Vérifier qu'un joueur est bien de la partie ne lit plus qu'une ligne au lieu de cinquante, sur le chemin le plus chaud du mode — cinquante réponses postées dans la dernière seconde du chrono. Et le repli qui laisse un autre joueur reprendre l'arbitrage passe de quarante-cinq secondes à quatre en royale&nbsp;: aux charnières le meneur est le seul à arbitrer, donc son onglet fermé figeait la salle entière.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **le sondage aux charnières du Battle Royale redemandait bien plus souvent qu'une fois par question.** Un client qui demandait la résolution d'une question pas encore due s'entendait répondre « reviens dans quatre secondes » au lieu de « reviens à ton échéance », et repartait à ce rythme jusqu'à la fin de la question — trois requêtes là où le mode en promet une, et c'est le cas ordinaire&nbsp;: le sondage repart tout de suite à chaque retour d'onglet et de réseau. Le serveur rend désormais la charnière visée tant que la question n'est pas due, et le repli d'arbitrage seulement au-delà. La garde qui borne ce délai côté navigateur raisonnait, elle, depuis les crans proposés aux hôtes — trente secondes — alors qu'une création en accepte soixante&nbsp;: elle rognait dès trente-neuf, et c'est désormais **son test** qui lit cette borne plutôt qu'un nombre recopié — la garde elle-même reste un plafond écrit en dur.",
       },
       {
@@ -4581,23 +4604,23 @@ export const CHANGELOG: Release[] = [
         text: "En Battle Royale, **une réponse ne peut plus arriver avant que la question soit à l'écran.** Le départ d'une question y est daté en avance du balayage de la grille et du temps de lecture — jusqu'à une vingtaine de secondes à cinquante — et l'énoncé suivant voyage déjà avec la résolution du tour précédent&nbsp;: une requête forgée pouvait donc répondre juste, en zéro milliseconde, à une question que personne ne voit encore, et l'enjeu y est une vie. Le mode refuse maintenant tout temps écoulé négatif, sans tolérance&nbsp;: ses propositions ne sont pas encore affichées, il n'y a donc aucun clic à protéger. Ailleurs rien ne bouge — dans le Multijoueur classique comme en duel, un clic pendant le décompte reste une réponse très rapide, parce que les propositions y sont déjà là.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **le dernier balayage d'une royale n'avait pas sa piste.** À cinquante, la grille finale demande douze secondes et demie pour se révéler et n'en recevait qu'une et demie&nbsp;: le projecteur serait parti pendant que les figures tombaient encore, au moment le plus important du mode — la dernière élimination et le vainqueur. La date du projecteur réserve maintenant ce balayage aux deux endroits qui ferment une royale — `arbitrerPartie`, `quitterPartie` —, et le champ qui dit au navigateur depuis quand la grille court la suit — les deux se défont l'un l'autre, et l'un sans l'autre donne l'inverse du résultat voulu. Un troisième endroit écrit ce même champ, `avancerReveal`, qui fait simplement avancer le projecteur d'une diapositive et n'a pas de balayage à réserver. **Un déploiement en pleine partie coûtera un balayage**&nbsp;: une royale qui se termine pendant la bascule a été datée d'un côté et relue de l'autre, et sa grille finale part douze secondes et demie à côté — sautée, ou attendue immobile, selon le sens. Aucun ordre de livraison ne l'évite, et il n'y a rien à migrer.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **l'en-tête de ce journal affirmait le contraire de la règle qu'il applique.** Il disait encore que les refontes internes n'y figurent pas, alors que tout y va désormais, outillage compris — c'est ce journal que deux personnes à deux fuseaux d'écart lisent pour savoir ce que l'autre a fait. Le tri de ce qui ne regarde que le chantier se fera avant la sortie, d'un coup et en connaissance de cause.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **deux entrées de cette même livraison affirmaient plus que ce que le code faisait, et une relecture les a reprises.** L'une disait que `PLAFOND_DE_CHARNIERE_MS` « lit maintenant la borne elle-même » — c'est son **test** qui la lit, la constante reste un nombre écrit en dur. L'autre comptait deux endroits où `revealStartedAt` s'écrit pour une royale, quand il y en a trois&nbsp;: `arbitrerPartie`, `quitterPartie`, et `avancerReveal` qui la réécrit à l'instant présent.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **la docstring de `PLAFOND_DE_CHARNIERE_MS` pouvait devenir fausse en silence.** Elle chiffre le pire cas légitime à la main (173 699&nbsp;ms) alors que son test n'assertait qu'une inégalité, avec plus de soixante secondes de marge&nbsp;: `MAX_TIMER_FACTOR`, `plafondDe(\"royale\")` ou les constantes de frappe pouvaient bouger sans que rien ne rougisse, et la marge élargie de cette tranche rendait cette dérive plus probable, pas moins. Un second test, **canari**, épingle désormais ce même calcul à l'égalité&nbsp;: lui seul rougit si l'une de ces constantes change, et c'est le signal qu'il faut réécrire la phrase à la main plutôt qu'un défaut à corriger dans le code.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **le serveur n'avait plus aucun plafond sur le délai qu'il annonce à un client en avance sur sa charnière.** Le correctif de la veille avait retiré à raison le plafond qui mordait sur la mauvaise branche, mais n'en posait aucun à la bonne place&nbsp;: un `questionStartedAt` absurde — le cas même que la garde du navigateur existe pour attraper — pouvait faire attendre CE client jusqu'à quatre minutes, en silence, sans échec réseau donc sans bandeau hors ligne pour le dire. La borne vit maintenant là où le dégât se produit&nbsp;: le chrono de la question, sa marge, la gigue du demandeur, plus le pire balayage (cinquante joueurs) et la plus longue lecture qu'un énoncé puisse imposer. Et une ligne de plus à la docstring de la charge de résolution&nbsp;: elle ne porte pas le départ du projecteur, et dit désormais comment l'écran de royale devra le recomposer plutôt que de le laisser redécouvrir la formule.",
       },
       {
@@ -4621,15 +4644,15 @@ export const CHANGELOG: Release[] = [
         text: "Outillage&nbsp;: **deux hasards d'un bot devaient devenir les siens, deux autres surtout pas.** Son plan&nbsp;— heure de réponse, verdict, certitude&nbsp;— et la mauvaise réponse qu'il choisit «&nbsp;à soi&nbsp;» se tirent désormais de l'exemplaire et non du caractère&nbsp;: sans ça les sept Bip d'une royale décidaient tous la même chose, et deux qui se trompaient chacun pour son compte cochaient la même proposition. La question-piège et la mauvaise réponse du troupeau, elles, ne portent toujours aucun identifiant de bot&nbsp;— c'est précisément ce qui fait qu'un piège attrape tout le monde d'un coup et que les moutons se retrouvent groupés. Les individualiser «&nbsp;par cohérence&nbsp;» aurait cassé les deux mécaniques&nbsp;; deux tests de longue date les gardent, et on a vérifié qu'ils rougissent bien quand on s'y essaie.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **trois verrous indépendants tenaient le Multijoueur à sept bots**, et il fallait les ouvrir tous les trois&nbsp;— la borne de création, la découpe de la liste des caractères, et le «&nbsp;plus personne à faire entrer&nbsp;» du bouton du salon, qui rendait la main au huitième. Ils dépendent maintenant du mode, comme le plafond de joueurs l'a fait avant eux&nbsp;: quarante-neuf en royale, sept ailleurs. Le nombre d'exemplaires est lui-même borné par les figures disponibles, et non l'inverse&nbsp;— ce qu'on ne saurait pas distinguer dans la grille ne s'assoit pas&nbsp;—, avec un test qui rougit le jour où le plafond d'une royale dépasserait la galerie.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **l'écran du Battle Royale a maintenant ses règles pures, hors React**&nbsp;— le prochain délai de sondage, l'adresse à interroger, l'avancement du balayage, et une ligne de grille commune aux spectateurs comme aux joueurs actifs. Ce dépôt n'a aucun harnais de rendu React&nbsp;: c'est le seul endroit de cet écran où un rouge sera jamais visible, d'où l'extraire avant le composant plutôt qu'après. Le défaut que ce chantier venait attraper&nbsp;: une charge «&nbsp;pas encore arbitré&nbsp;» ne porte aucun `elapsedMs`, et la confondre avec une résolution rend un délai `NaN`, que la garde des charnières convertit en son plafond de secours (8&nbsp;s) sans un mot&nbsp;— rien ne plante, le mode devient juste trois fois plus bavard, à un rythme qui ressemble à un fonctionnement normal. Rien d'encore jouable&nbsp;: le composant suit. Rien à migrer.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le panneau de question partagé (`TourDeQuestion`) sait maintenant taire trois choses que la royale n'a pas**&nbsp;— un total de questions (le tampon rallonge la liste en cours de partie, un «&nbsp;4/50&nbsp;» ferait reculer la barre sous les yeux du joueur), la certitude (la royale n'en mise pas), et donc les deux phrases qui n'existent qu'à cause d'elle&nbsp;— une saignée en points, que la royale n'a pas, et «&nbsp;la question reste ouverte&nbsp;», qu'elle ferme au chrono. Le composant sait aussi fermer les propositions une avance choisie sur l'échéance plutôt qu'à la seule certitude&nbsp;: la marge que `lib/multi/royale.ts` réservait déjà à «&nbsp;l'écran, pas ce fichier&nbsp;» pour qu'une réponse partie à l'heure mais arrivée en retard ne coûte pas une vie. Les trois sont des props optionnelles&nbsp;: les deux écrans qui utilisent déjà ce panneau — duel et Multijoueur classique — ne les passent pas, et rien n'y change. Rien d'encore visible en jouant&nbsp;: aucun écran de royale ne les branche encore. Rien à migrer.",
       },
       {
@@ -4645,7 +4668,7 @@ export const CHANGELOG: Release[] = [
         text: "**En Battle Royale, deux colonnes de figures encadrent la question, et elles racontent le tour.** Vingt-cinq par côté à table pleine, chacune avec ses cœurs&nbsp;: entre deux questions, la grille se révèle une figure à la fois — celles qui perdent une vie tressaillent, celles qui tombent basculent et passent au gris, et personne ne disparaît de l'écran en sortant. Le balayage court sur l'horloge de la partie et non sur un compte de battements&nbsp;: un onglet laissé de côté qui revient retrouve la bonne figure au lieu de rejouer douze secondes en accéléré. Sur un téléphone, les deux colonnes deviennent une bande de cinquante figures au-dessus de la question. Deux choses se disent plutôt que de se découvrir&nbsp;: **entre deux questions, les figures ne bougent plus** — c'est le prix du silence qu'on a acheté au réseau, pas un écran figé&nbsp;; et le compte « en lice » de l'en-tête affiche déjà le chiffre d'après pendant que la grille révèle encore qui vient de tomber. Les colonnes s'écartent toutes les deux du haut de l'écran pour passer sous la barre système&nbsp;: sans ça, les premières figures étaient recouvertes des deux côtés, et le clic partait au bouton d'accueil ou au réglage du volume.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le gain annoncé du transport de la royale est mesuré, et il tient.** Le mode a enfin son parcours de bout en bout — une royale s'ouvre, s'assoit à dix, se lance, élimine et rend son classement&nbsp;; une autre vérifie qu'à zéro vie on reste bel et bien à table à regarder la suite&nbsp;; une troisième compte les requêtes au fil des questions, sur les deux rôles de la table, celui qui arbitre et celui qui ne fait que lire. Le compte annoncé — 3,2 requêtes par seconde à cinquante joueurs, là où le mode en demandait cinquante-trois — n'avait jamais été observé&nbsp;: refait à la main trois fois, jamais joué. Le voici mesuré à deux requêtes par joueur et par question, exactement ce qu'il supposait, soit 3,17 par seconde à cinquante. Un supplément apparaît, d'une requête par personne et par partie, au passage du salon à la première question&nbsp;: la charge du salon arrive une seconde trop tôt pour la charnière visée, et c'est écrit tel quel dans le code. Trois choses restent hors de portée d'un parcours et se regardent donc à l'œil&nbsp;: la synchronie du balayage d'un écran à l'autre, les onze secondes d'écran immobile quand chacun a répondu vite, et l'allure des animations — nos navigateurs de parcours n'ont pas les polices d'emoji et affichent des carrés. Rien à migrer.",
       },
       {
@@ -4653,7 +4676,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le Battle Royale a sa tuile, entre le Multijoueur et l'Entraînement.** Jusqu'ici, seul un lien direct y menait&nbsp;; c'est la première fois qu'on peut le trouver en jouant. Insérée entre les deux tuiles existantes plutôt qu'en tête&nbsp;: `data-gamepad-default` reste sur le Multijoueur, et la manette continue de s'y poser en arrivant sur Jouer plutôt que de glisser sur le mode qui vient de s'ajouter.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **un mode de jeu inconnu ne s'écrit plus du tout en base, et trois lectures cessent d'affirmer sans vérifier.** Le plafond du salon a son repli depuis la ligne ci-dessus, et il couvre tout ce qui se compte&nbsp;; ce qui manquait encore, c'est qu'un mot inventé passé à la création s'inscrivait tel quel dans la colonne du mode et y restait pour la vie de la partie, et que trois lectures le ressortaient par une assertion de type&nbsp;— `(p.modeDeJeu ?? \"classique\") as ModeDePartie` —, laquelle ne regarde pas la valeur. La création replie désormais sur le Multijoueur classique, une fonction de lecture unique remplace les trois assertions, et la liste des modes se tire du tableau des plafonds plutôt que d'une seconde énumération à tenir à jour. Repli et non refus des deux côtés&nbsp;: une partie qui existe se lit, et on ne peut pas refuser son mode à ceux qui y sont déjà assis. Deux notes de chantier&nbsp;: le défaut d'origine était pire que «&nbsp;un salon sans plafond&nbsp;» — l'écriture qui assoit un arrivant partait avec ce plafond vide et la base la refusait, donc personne n'entrait, dès le deuxième joueur&nbsp;; et CINQ tests d'entrée ont été retirés après mesure — les quatre écrits pour ce correctif, que le repli de `plafondDe` rendait verts sans lui, et celui de la tranche précédente, que cette normalisation-ci rendait vert à son tour. Les deux gardes se recouvraient assez pour s'annuler l'une l'autre à ce niveau-là&nbsp;; chacune reste épinglée par son test unitaire, appelé en direct, et vue rouge contre sa propre mutation.",
       },
     ],
@@ -4682,11 +4705,11 @@ export const CHANGELOG: Release[] = [
         text: "**Une royale que termine tôt le départ d'un adversaire ne traîne plus ses questions jamais posées.** Sans ce correctif, le projecteur aurait fait défiler jusqu'à vingt-trois diapositives vides, et le classement aurait compté trente questions pour une partie qui n'en avait joué que sept. Le défaut vivait dans un mécanisme sans écran ni route&nbsp;: rien ne s'en voit encore en jouant, mais c'est bien de jeu qu'il s'agit. Outillage, au passage&nbsp;: une aide de test reculait l'horloge sur le mauvais chrono et rendait trois tests capricieux — cinq échecs sur vingt-cinq exécutions avant, zéro sur cinquante après.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **un test du tampon de royale portait un nom qui ne disait plus ce qu'il vérifiait, et une assertion `>= 3` qui ne pouvait presque jamais rougir.** Le rallongement tombe dès la première charnière (trois questions, marge de cinq) et porte la liste à vingt-trois&nbsp;: l'épuisement du vivier que le titre prétendait garder n'était jamais atteint dans ce test — il l'est, mais ailleurs, dans `royale-tampon.test.ts`. Renommé pour dire ce qu'il vérifie vraiment, et l'assertion épingle désormais vingt-trois, le compte exact d'un lot plein sur le pool de démonstration. Un commentaire de `jeu.ts` et le plan du Battle Royale disaient encore qu'une royale ne s'arrête que sur une élimination&nbsp;: les deux corrigés pour dire aussi la fin par vivier à sec, et pourquoi une question ne se rejoue jamais dans la même partie — la clé unique sur les réponses le rend impossible, pas seulement indésirable.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **une question de royale se ferme désormais à son chrono, jamais avant ni après.** `questionCloseMulti` accorde une grâce de quarante-cinq secondes après l'échéance — faite pour laisser poser une certitude, que la royale ne mise jamais — et ferme plus tôt dès que tout le monde s'est engagé, ce qu'une table de bots fait toujours en écrivant leur certitude au même instant que leur réponse. Sans une règle propre à la royale, une question serait restée ouverte trois quarts de minute après l'heure visée, ou aurait fermé à un instant qu'aucun client ne peut prévoir&nbsp;: dans les deux cas, le futur sondage aux charnières — où le client ne reparle au serveur qu'à l'échéance qu'il vise — retomberait sur un sondage ordinaire. Première d'une dizaine d'étapes vers ce transport&nbsp;; rien d'encore jouable, et rien à migrer.",
       },
     ],
@@ -4699,7 +4722,7 @@ export const CHANGELOG: Release[] = [
     title: "Le moteur sait compter des vies",
     entries: [
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le moteur sait désormais compter des vies et éliminer**, en vue du Battle Royale — une mauvaise réponse ou le silence coûtent une vie, à zéro on est éliminé mais on continue de regarder, et la partie s'arrête au dernier debout. Le plafond de joueurs devient propre au mode, pour que le Multijoueur garde ses huit places pendant que la royale monte à cinquante. Rien n'est encore jouable&nbsp;: l'écran et le transport suivent. Deux colonnes sur `partie` et deux sur `partie_joueur` (migrations 0010 et 0011, purement additives)&nbsp;: à appliquer avant de déployer.",
       },
     ],
@@ -4724,7 +4747,7 @@ export const CHANGELOG: Release[] = [
         text: "**La certitude ferme la question à l'instant du clic.** Le verrou attendait le retour du serveur — deux cents millisecondes pendant lesquelles les propositions d'une question déjà engagée se laissaient recliquer. En recliquer une remontait le panneau de certitude pour le désactiver aussitôt, et il ne se rouvrait plus de la question. Le défaut vivait dans l'écran de jeu partagé&nbsp;: le duel et le Multijoueur l'avaient aussi, mais seuls les Playoffs à plusieurs recliquaient assez vite pour y tomber.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **le parcours de la manette se joue désormais sur le Multijoueur** — menu, configuration, salon, une question et sa certitude — au lieu du duel, qui a quitté le menu. Il garde ce qu'il gardait&nbsp;: que chaque écran pose le curseur quelque part d'utile, ce qui vaut maintenant aussi pour le nouvel axe « Format ».",
       },
     ],
@@ -4741,7 +4764,7 @@ export const CHANGELOG: Release[] = [
         text: "**Plus rien n'arrive en rebondissant, et l'arrivée se choisit dans Options › Affichage.** Le « boing » avait été retiré, mais la chute qui rebondit (titres de l'accueil, cartes de question, propositions, en-têtes de salon) restait. Tout passe maintenant par une seule animation, au choix : posé (par défaut), fondu montant, glissé, zoom doux, coup de tampon, bascule — ou aucune. Un aperçu la rejoue à chaque choix, et elle s'applique dès le chargement de la page.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage : au Banc, **le décompte, la course des temps et la courbe n'annoncent plus de réglage de chute** — ils arrivent avec l'animation choisie dans Options, et le curseur ne bougeait plus rien.",
       },
     ],
@@ -4766,7 +4789,7 @@ export const CHANGELOG: Release[] = [
         text: "**Un sticker survit à ce sur quoi il est collé.** Quand le projecteur se termine, ou qu'une scène du projecteur à plusieurs passe, les stickers encore collés s'en détachent et restent à l'écran, à leur place — même sur l'écran suivant — jusqu'à ce qu'on les décolle. Les autocollants du multijoueur et les macarons du duel se décollent de la même façon.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "**Un vinyle transparent pour les stickers**, au choix dans le Banc (bloc Stickers, « Son vinyle ») et dans l'outil « Les pièces du reveal » : là où le sticker était blanc, on voit ce qu'il y a dessous, et son dos laisse voir l'impression à l'envers quand on le décolle.",
       },
       {
@@ -4795,7 +4818,7 @@ export const CHANGELOG: Release[] = [
         text: "**Entre deux manches de Playoffs, partir par le menu demande de nouveau confirmation** — et le serveur l'apprend. La manche finie se déclarait « plus en cours » alors que le match continuait : on s'en allait sans un mot, et sa place restait réservée aux manches suivantes.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Les statistiques de Hyphe ne comptent plus une partie à chaque fois qu'on la rouvre.** Revoir un duel depuis « Mes parties », ou recharger l'écran de fin, la renvoyait. C'est désormais le serveur qui relit les réponses corrigées et ne range la partie qu'une fois par personne — il écrivait jusqu'ici ce que le navigateur lui affirmait.",
       },
       {
@@ -4811,23 +4834,23 @@ export const CHANGELOG: Release[] = [
         text: "**La confirmation « Quitter la partie ? » dit ce que le départ coûte vraiment** : l'hôte d'un salon apprend qu'il fermera pour tout le monde, le dernier adversaire que la partie s'arrêtera. Et après avoir quitté une manche de Playoffs, « Nouvelle partie » ramène aux Playoffs plutôt qu'à la partie rapide.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Mode debug : les parties fabriquées ne se mêlent plus aux vraies.** « Ouvrir le reveal », « Ouvrir le récapitulatif » et « Jouer cette question » ajoutaient chacun un duel à l'historique, une victoire ou une défaite au bilan, de fausses erreurs à rejouer et des points de calibration. Elles restent listées dans l'onglet Système, et nulle part ailleurs.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Mode debug : le brouilleur réseau atteint enfin une partie.** Il ne valait que pour la page du debug et se retirait en la quittant — il n'avait donc jamais rien brouillé. Il suit maintenant l'onglet de page en page, une bande le signale partout où il agit, et « Rétablir le réseau » le retire sur place.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Mode debug, le reste de la passe** : « erreurs différentes » donne bien deux mauvaises réponses différentes dans une partie fabriquée ; le simulateur de Playoffs s'arrête au verdict comme le serveur et sait montrer un match en cours ; les chiffres « Parties » de l'onglet Corpus ne comptent plus les manches, la démonstration ni les réponses des bots, et ajoutent Playoffs et multijoueur ; les boutons d'écriture des profils du Banc sont grisés en production, avec la raison.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "**Sécurité et robustesse côté serveur** : les réglages de création (chrono, nombre de questions, de manches, de bots) sont bornés quoi qu'on envoie — un chrono à zéro fermait chaque question à l'instant où elle s'ouvrait ; une certitude inconnue est refusée — elle rendait le score NaN ; et la connexion ne renvoie plus vers un autre site quand on lui passe `//adresse` comme page de retour.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage : **migration 0009, purement additive** — une table `stats_envoyees` et une colonne `debug` sur `duel_session`. À appliquer avec `npm run db:migrate` avant de déployer, avec les 0006 à 0008 si ce n'est pas déjà fait. `npm run purger` nettoie aussi les parties à plusieurs et les salons de Playoffs jamais joués, sans jamais toucher un match qui a une manche terminée.",
       },
     ],
@@ -4839,8 +4862,8 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le chemin des migrations est écrit noir sur blanc",
     entries: [
-      { kind: "changement", text: "**Les parcours du duel sortent de la porte.** Ils pesaient 42 % du travail d'une poussée — plus que tout le reste réuni — pour un mode qui sort du menu&nbsp;: on joue à deux dans le Multijoueur, et le duel ne reste joignable que par un lien direct. Ils ne sont pas supprimés&nbsp;: `npm run e2e:duel` les rejoue le jour où il faudra savoir ce que le duel est devenu." },
-      { kind: "changement", text: "**Les usages du dépôt disent maintenant comment on choisit la base qu'on migre.** Ils demandaient de migrer « la base visée » sans dire que ce choix se fait par le fichier d'environnement, et qu'aucun n'est chargé par défaut&nbsp;: avec le mauvais, on migre le fichier local et la commande répond exactement la même phrase que pour la vraie. Le piège a coûté une manœuvre le 22 septembre&nbsp;; il est décrit, avec les deux lignes de commande et l'ordre à tenir quand une poussée touche au schéma." },
+      { kind: "changement", coulisses: true, text: "**Les parcours du duel sortent de la porte.** Ils pesaient 42 % du travail d'une poussée — plus que tout le reste réuni — pour un mode qui sort du menu&nbsp;: on joue à deux dans le Multijoueur, et le duel ne reste joignable que par un lien direct. Ils ne sont pas supprimés&nbsp;: `npm run e2e:duel` les rejoue le jour où il faudra savoir ce que le duel est devenu." },
+      { kind: "changement", coulisses: true, text: "**Les usages du dépôt disent maintenant comment on choisit la base qu'on migre.** Ils demandaient de migrer « la base visée » sans dire que ce choix se fait par le fichier d'environnement, et qu'aucun n'est chargé par défaut&nbsp;: avec le mauvais, on migre le fichier local et la commande répond exactement la même phrase que pour la vraie. Le piège a coûté une manœuvre le 22 septembre&nbsp;; il est décrit, avec les deux lignes de commande et l'ordre à tenir quand une poussée touche au schéma." },
     ],
   },
   {
@@ -4863,7 +4886,7 @@ export const CHANGELOG: Release[] = [
         text: "**Qui quitte une manche n'est pas ré-invité aux suivantes** — le match continue sans lui, comme une partie rapide, mais son départ compte pour de bon plutôt que d'une manche à l'autre.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage : `MultiPlay` gagne les mêmes prises que `DuelPlay` pour s'insérer dans un match (badge, pied de page, abandon, fin de projecteur) — sans rien changer pour une partie rapide. **Deux tables neuves et deux colonnes sur `partie` (migration 0008, purement additive) : à appliquer avec `npm run db:migrate` avant de déployer.**",
       },
     ],
@@ -4899,7 +4922,7 @@ export const CHANGELOG: Release[] = [
     pousseur: "Tony",
     title: "On joue à huit",
     entries: [
-      { kind: "correctif", text: "**La commande qui migre la base dit enfin laquelle elle vise.** Elle ne charge aucun fichier d'environnement&nbsp;: sans en nommer un, elle échouait sur « aucune adresse posée » sans dire où les trouver — et en nommant le mauvais, elle migrait la base locale en répondant « Migrations de jeu appliquées », mot pour mot comme pour la vraie. Elle annonce maintenant LOCALE ou DISTANTE, et son message d'échec donne les deux commandes." },
+      { kind: "correctif", coulisses: true, text: "**La commande qui migre la base dit enfin laquelle elle vise.** Elle ne charge aucun fichier d'environnement&nbsp;: sans en nommer un, elle échouait sur « aucune adresse posée » sans dire où les trouver — et en nommant le mauvais, elle migrait la base locale en répondant « Migrations de jeu appliquées », mot pour mot comme pour la vraie. Elle annonce maintenant LOCALE ou DISTANTE, et son message d'échec donne les deux commandes." },
       { kind: "ajout", text: "**Un nouveau mode, Multijoueur : de deux à huit, les mêmes questions en même temps.** On crée une partie, on partage le code — ou les autres rejoignent le dernier salon ouvert —, chacun choisit sa figure, et l'hôte lance dès qu'il a quelqu'un en face. Les questions se jouent exactement comme en duel : l'énoncé qui s'écrit, la certitude qui engage, la saignée passé le chrono. Un bandeau de figures montre qui réfléchit, qui s'évalue et qui a fini, sans rien dévoiler des réponses." },
       { kind: "ajout", text: "**Un projecteur pensé pour la foule.** Chaque question se rejoue en trois temps : les figures tombent sur la proposition qu'elles ont choisie, puis la bonne s'allume ; une ou deux vedettes ont droit à leur carte et à leur sticker ; enfin le classement se réordonne sous vos yeux. Quand deux bonnes réponses se jouent à moins d'une seconde, une course départage le photo-finish. L'hôte mène, et chacun peut filer au classement de son côté." },
       { kind: "ajout", text: "**Des stickers de groupe** — Envers et contre tous, Le troupeau, Éclair, Hécatombe, Carton plein, Remontada, Nouveau leader, Dégringolade — avec leurs raretés, collés sur la personne, la tuile ou la ligne qu'ils concernent. Un joueur parti n'est jamais montré du doigt." },
@@ -4907,7 +4930,7 @@ export const CHANGELOG: Release[] = [
       { kind: "ajout", text: "**Des bots pour jouer seul, ou compléter la table.** La porte « Avec des bots » installe sept bots, chacun son caractère — Bip, rapide ; Pixel, qui le talonne ; Watt, qui parie toujours à fond ; Boulon et Octet, qui suivent le troupeau ; Circuit, lent mais rarement piégé ; Rouille, qui oublie parfois de répondre. Assez pour que le projecteur ait toujours quelque chose à raconter. Au salon, l'hôte en ajoute ou en retire." },
       { kind: "ajout", text: "**Quitter une partie à plusieurs ne l'arrête pas** : les autres continuent sans attendre, et on figure quand même au classement. Elle ne s'arrête que s'il ne reste qu'une personne." },
       { kind: "changement", text: "**Le point de vitesse garde sa règle à plusieurs** : il départage des bonnes réponses, il ne paie pas la course. Il faut être au moins deux à avoir juste, et il va au plus rapide — personne s'ils sont ex æquo. À égalité de points, le classement départage aux bonnes réponses, puis au temps moyen." },
-      { kind: "changement", text: "Outillage : le panneau de question du duel devient un composant partagé avec le Multijoueur, sans changer de rendu. **Trois tables et deux colonnes nouvelles dans la base de jeu (migrations 0006 et 0007, purement additives) : à appliquer avec `npm run db:migrate` avant de déployer.**" },
+      { kind: "changement", coulisses: true, text: "Outillage : le panneau de question du duel devient un composant partagé avec le Multijoueur, sans changer de rendu. **Trois tables et deux colonnes nouvelles dans la base de jeu (migrations 0006 et 0007, purement additives) : à appliquer avec `npm run db:migrate` avant de déployer.**" },
     ],
   },
   {
@@ -4935,7 +4958,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       { kind: "ajout", text: "**Chaque sticker du projecteur a désormais une rareté, comme une carte à collectionner.** La plupart sortent communs ; de temps en temps un foil, au reflet bleu acier, ou un holographique, rayé de rouge et de bleu ; et de loin en loin — trois fois sur cent — un légendaire doré, avec son halo, ses étoiles et un tintement en plus. Le reflet se balance tout seul, puisque personne ne tient la souris au projecteur. Les deux joueurs voient la même rareté : elle se tire de la question et du titre, pas au hasard de chaque écran." },
       { kind: "changement", text: "**Les stickers passent en vinyle blanc, à contour blanc découpé**, comme de vrais autocollants — c'est sur ce blanc que les reflets se lisent." },
-      { kind: "ajout", text: "**Au Banc, la rareté d'un sticker se force** pour la régler, et le panneau affiche les chances de chacune." },
+      { kind: "ajout", coulisses: true, text: "**Au Banc, la rareté d'un sticker se force** pour la régler, et le panneau affiche les chances de chacune." },
     ],
   },
   {
@@ -4945,7 +4968,7 @@ export const CHANGELOG: Release[] = [
     pousseur: "Tony",
     title: "Treize entrées au choix, et une manette qui tient ses fenêtres",
     entries: [
-      { kind: "ajout", text: "**Au Banc, chaque bloc du projecteur choisit son entrée.** Elle était écrite une fois pour toutes dans son composant — le rideau pour l'énoncé, la chute pour le décompte, rien pour le tableau. Le panneau d'un bloc propose maintenant treize entrées en plus de celle d'origine : rebond, fondu, montée, chute, par la gauche ou la droite, zoom, coup de tampon, tourbillon, bascule, élastique, mise au point et secousse. Elles respectent le placement réglé, et les macarons les ont aussi dans leur liste." },
+      { kind: "ajout", coulisses: true, text: "**Au Banc, chaque bloc du projecteur choisit son entrée.** Elle était écrite une fois pour toutes dans son composant — le rideau pour l'énoncé, la chute pour le décompte, rien pour le tableau. Le panneau d'un bloc propose maintenant treize entrées en plus de celle d'origine : rebond, fondu, montée, chute, par la gauche ou la droite, zoom, coup de tampon, tourbillon, bascule, élastique, mise au point et secousse. Elles respectent le placement réglé, et les macarons les ont aussi dans leur liste." },
       { kind: "correctif", text: "**À la manette, la croix ne sort plus d'une fenêtre ouverte.** Elle cherchait sa cible dans tout l'écran : au bord du menu de pause, elle passait sur les boutons cachés derrière le voile, et A les activait sans qu'on les voie. Le tuto des points, lui, s'ouvrait sans même prendre le curseur." },
       { kind: "correctif", text: "**B referme la fenêtre ouverte au lieu de quitter l'écran.** Dans le menu de pause, il déclenchait le retour de l'écran du dessous ; au salon, il ouvrait « Quitter la partie ? » par-dessus le tuto ; et dans cette confirmation, il la redemandait au lieu de l'annuler. Échap l'annule aussi, désormais, au lieu d'empiler le menu de pause par-dessus." },
       { kind: "correctif", text: "**Au projecteur, A déroule la carte temps par temps, comme l'espace.** Le curseur se pose sur « Question suivante » : A cliquait donc ce bouton, qui coupe tout ce qui reste à voir, et l'hôte sautait chaque carte d'un seul appui." },
@@ -4965,7 +4988,7 @@ export const CHANGELOG: Release[] = [
       { kind: "ajout", text: "**Ce qu'elle apporte, c'est la colonne des mises.** Le récapitulatif d'après-partie liste déjà chaque question avec sa justesse et ses points&nbsp;; la certitude annoncée, elle, n'était nulle part. Dix emojis alignés disent un tempérament d'un coup d'œil — et les macarons cessent de flotter dans le vide&nbsp;: ils s'ancrent sur la ligne qui les a mérités." },
       { kind: "changement", text: "**La feuille écrit APRÈS la question, jamais pendant.** Le regard doit rester au milieu&nbsp;: tant que la question n'est pas réglée, la ligne en cours ne porte que son numéro. Une fois le décompte passé, elle prend sa mise, sa coche ou sa croix, et un lavis vert ou rouge sur toute sa largeur." },
       { kind: "changement", text: "**Le macaron s'adapte désormais à la largeur de la feuille** au lieu de lui passer en travers. Et le cahier ne paraît qu'au-delà de 1440 pixels&nbsp;: en dessous, la marge n'existe plus, et c'est le compte des bonnes réponses au tableau des scores qui porte seul ce qu'un petit écran doit garder." },
-      { kind: "ajout", text: "**Le Banc le règle comme les autres blocs** — largeur, hauteur de ligne, taille des gommettes, texte, et le temps qu'il laisse au décompte avant d'écrire." },
+      { kind: "ajout", coulisses: true, text: "**Le Banc le règle comme les autres blocs** — largeur, hauteur de ligne, taille des gommettes, texte, et le temps qu'il laisse au décompte avant d'écrire." },
     ],
   },
   {
@@ -4985,8 +5008,8 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le piège qui a retenu une livraison en coulisses",
     entries: [
-      { kind: "correctif", text: "**La livraison d'hier a mis une nuit à sortir, pour une raison écrite nulle part.** Vercel juge le dernier commit du dossier d'où part le déploiement : quand c'est celui de l'autre personne, il refuse de construire et ne le dit que sur son tableau de bord. Ailleurs, tout a l'air normal — « Building… » sans fin, une réponse 200, pas une ligne de journal. Le piège est maintenant écrit dans les usages du dépôt, avec ce qu'il faut faire : déployer demande un commit de soi en tête." },
-      { kind: "correctif", text: "**Le verrou des dépendances repart de la bonne version.** Il était resté quatre livraisons en arrière ; npm le resynchronise tout seul, et la correction traînait dans la copie de travail sans jamais partir." },
+      { kind: "correctif", coulisses: true, text: "**La livraison d'hier a mis une nuit à sortir, pour une raison écrite nulle part.** Vercel juge le dernier commit du dossier d'où part le déploiement : quand c'est celui de l'autre personne, il refuse de construire et ne le dit que sur son tableau de bord. Ailleurs, tout a l'air normal — « Building… » sans fin, une réponse 200, pas une ligne de journal. Le piège est maintenant écrit dans les usages du dépôt, avec ce qu'il faut faire : déployer demande un commit de soi en tête." },
+      { kind: "correctif", coulisses: true, text: "**Le verrou des dépendances repart de la bonne version.** Il était resté quatre livraisons en arrière ; npm le resynchronise tout seul, et la correction traînait dans la copie de travail sans jamais partir." },
     ],
   },
   {
@@ -4996,7 +5019,7 @@ export const CHANGELOG: Release[] = [
     pousseur: "Tony",
     title: "Le panneau « Temps » du Banc règle enfin la scène",
     entries: [
-      { kind: "correctif", text: "**Au Banc, le panneau « Temps » ne réglait plus la scène.** L'appel qui construit le scénario d'une carte omettait le réglage affiché, et retombait donc toujours sur celui du jeu, figé — les curseurs bougeaient, la valeur changeait dans l'état, rien n'atteignait le projecteur. Le seul à s'être fait remarquer : « Dernière question ! » gardait sa fenêtre de 2,4 s quel que soit le curseur." },
+      { kind: "correctif", coulisses: true, text: "**Au Banc, le panneau « Temps » ne réglait plus la scène.** L'appel qui construit le scénario d'une carte omettait le réglage affiché, et retombait donc toujours sur celui du jeu, figé — les curseurs bougeaient, la valeur changeait dans l'état, rien n'atteignait le projecteur. Le seul à s'être fait remarquer : « Dernière question ! » gardait sa fenêtre de 2,4 s quel que soit le curseur." },
     ],
   },
   {
@@ -5006,11 +5029,11 @@ export const CHANGELOG: Release[] = [
     pousseur: "Tony",
     title: "Le sticker se décolle proprement, et se pousse vraiment",
     entries: [
-      { kind: "correctif", text: "**Au Banc, régler la place gardée par un sticker en dessous de la durée de son animation ne le faisait plus disparaître en plein fondu.** L'entrée et la sortie d'un sticker sont la même animation, à durée fixe : une fenêtre plus courte démontait la carte à pleine opacité, d'un coup, au lieu de la laisser finir de s'effacer. Elle se décolle maintenant comme au clic, jamais plus tôt que son animation ne l'a jouée." },
+      { kind: "correctif", coulisses: true, text: "**Au Banc, régler la place gardée par un sticker en dessous de la durée de son animation ne le faisait plus disparaître en plein fondu.** L'entrée et la sortie d'un sticker sont la même animation, à durée fixe : une fenêtre plus courte démontait la carte à pleine opacité, d'un coup, au lieu de la laisser finir de s'effacer. Elle se décolle maintenant comme au clic, jamais plus tôt que son animation ne l'a jouée." },
       { kind: "ajout", text: "**Un sticker peut rester affiché indéfiniment, ou s'empiler d'une question à l'autre au lieu d'être remplacé.** Coché, il s'accumule avec les précédents plutôt que de les effacer — de quoi voir grossir la pile au fil du duel." },
       { kind: "ajout", text: "**Tous les blocs de la scène peuvent maintenant s'incliner, pas seulement les macarons.** Un quatrième curseur — l'inclinaison — s'ajoute au décalage et à l'échelle ; le sticker penche même un peu par défaut, comme un autocollant posé à la main." },
       { kind: "changement", text: "**Le sticker a l'allure d'un vrai autocollant.** Une bordure crème en découpe et un coin qui se soulève légèrement, sans toucher aux rayons, au mot ni au bandeau." },
-      { kind: "changement", text: "**Décaler un bloc au Banc le déplace vraiment.** Le curseur allait jusqu'à 100 %, qui ne déplaçait un petit bloc — un sticker, un macaron — que d'à peu près sa propre largeur. Il va maintenant jusqu'à 300 %, largement de quoi traverser l'écran." },
+      { kind: "changement", coulisses: true, text: "**Décaler un bloc au Banc le déplace vraiment.** Le curseur allait jusqu'à 100 %, qui ne déplaçait un petit bloc — un sticker, un macaron — que d'à peu près sa propre largeur. Il va maintenant jusqu'à 300 %, largement de quoi traverser l'écran." },
     ],
   },
   {
@@ -5024,8 +5047,8 @@ export const CHANGELOG: Release[] = [
       { kind: "correctif", text: "**La teinte de l'écran ne vend plus la mèche.** L'ambiance d'une carte vient de son scénario, et son scénario du résultat : on voyait du rouge — un pari qui s'effondre — pendant que l'énoncé s'écrivait encore. Elle n'arrive plus qu'au verdict. C'était la dernière fuite du projecteur ; le nom du temps fort et les macarons obéissaient déjà à la règle." },
       { kind: "ajout", text: "**Se taire a enfin son récit.** Une question que personne n'a tentée prenait trois temps pleins pour une carte vide, alors que c'est devenu le cas le plus coûteux du barème. Elle a le sien, et l'abandon d'un seul aussi : celui qui a joué passe en premier, et le vide d'en face reste à l'écran." },
       { kind: "ajout", text: "**Deux erreurs différentes ne se racontent plus comme une erreur commune.** La même mauvaise réponse des deux côtés est une question piégeuse, dont la chute est partagée ; deux réponses différentes sont deux joueurs perdus chacun de son côté, et le projecteur les déroule l'un après l'autre. Même chose quand rien ne sépare les deux joueurs — même seconde et même mise : tout tombe par paires, et seul le verdict départage." },
-      { kind: "correctif", text: "**Au Banc, passer d'un curseur à la scène n'éteint plus la désignation.** Survoler un bloc allume le réglage qui le pilote, et inversement — sauf que le geste envoie une arrivée ET un départ, que les deux navigateurs n'ordonnent pas pareil : le départ effaçait ce que l'arrivée venait de poser. Un départ ne défait plus que sa propre désignation." },
-      { kind: "changement", text: "**Les temps du projecteur se règlent tous, et non plus deux.** Dix-sept curseurs appartenaient en propre à deux scénarios ; les onze autres n'avaient rien à régler. Un temps nomme désormais ce qu'il pose — une annonce, deux annonces, le verdict — et les quinze récits y puisent. Le Banc en compte sept au lieu de dix-sept." },
+      { kind: "correctif", coulisses: true, text: "**Au Banc, passer d'un curseur à la scène n'éteint plus la désignation.** Survoler un bloc allume le réglage qui le pilote, et inversement — sauf que le geste envoie une arrivée ET un départ, que les deux navigateurs n'ordonnent pas pareil : le départ effaçait ce que l'arrivée venait de poser. Un départ ne défait plus que sa propre désignation." },
+      { kind: "changement", coulisses: true, text: "**Les temps du projecteur se règlent tous, et non plus deux.** Dix-sept curseurs appartenaient en propre à deux scénarios ; les onze autres n'avaient rien à régler. Un temps nomme désormais ce qu'il pose — une annonce, deux annonces, le verdict — et les quinze récits y puisent. Le Banc en compte sept au lieu de dix-sept." },
     ],
   },
   {
@@ -5047,11 +5070,11 @@ export const CHANGELOG: Release[] = [
     pousseur: "Tony",
     title: "Trois curseurs du Banc se mettent enfin à servir",
     entries: [
-      { kind: "correctif", text: "**« Texte des scores » et « texte des colonnes » agissent enfin.** Les deux posaient bien leur valeur sur le bloc, mais ce qu'il y a dedans — le score, le nom du joueur, la mise — portait des tailles absolues, qui n'héritent de rien. On tournait deux curseurs sans que rien ne bouge, ce qui est pire que deux curseurs absents." },
-      { kind: "correctif", text: "**Le décompte se laisse enfin déplacer.** Son animation d'entrée anime la même propriété que le placement et la fige en dernière image : elle lui prenait la main, et ses trois curseurs ne déplaçaient rien. L'animation et le placement composent maintenant sur le même élément, au lieu de se disputer la propriété." },
-      { kind: "ajout", text: "**Un sticker peut rester posé pendant qu'on le règle** : une case le garde à l'écran quelle que soit la frise. Sa fenêtre dure quelques secondes, son animation moins encore — sans ça, il fallait reposer la frise dessus après chaque curseur touché." },
-      { kind: "changement", text: "**Les blocs disent mieux ce qu'ils sont** : les capsules des réponses, le tableau des scores, le décompte des points, le graph. Et le sticker ne promet plus ce qu'il ne tient pas — « la place gardée au sticker » réserve son temps, c'est son animation qui décide de combien de temps on le voit." },
-      { kind: "changement", text: "**Revenir à la liste des blocs se fait par une flèche**, à l'endroit où l'œil la cherche, au lieu d'un « tous les réglages » qui nommait la destination plutôt que le geste. L'onglet « Changements » s'appelle maintenant « Modifications »." },
+      { kind: "correctif", coulisses: true, text: "**« Texte des scores » et « texte des colonnes » agissent enfin.** Les deux posaient bien leur valeur sur le bloc, mais ce qu'il y a dedans — le score, le nom du joueur, la mise — portait des tailles absolues, qui n'héritent de rien. On tournait deux curseurs sans que rien ne bouge, ce qui est pire que deux curseurs absents." },
+      { kind: "correctif", coulisses: true, text: "**Le décompte se laisse enfin déplacer.** Son animation d'entrée anime la même propriété que le placement et la fige en dernière image : elle lui prenait la main, et ses trois curseurs ne déplaçaient rien. L'animation et le placement composent maintenant sur le même élément, au lieu de se disputer la propriété." },
+      { kind: "ajout", coulisses: true, text: "**Un sticker peut rester posé pendant qu'on le règle** : une case le garde à l'écran quelle que soit la frise. Sa fenêtre dure quelques secondes, son animation moins encore — sans ça, il fallait reposer la frise dessus après chaque curseur touché." },
+      { kind: "changement", coulisses: true, text: "**Les blocs disent mieux ce qu'ils sont** : les capsules des réponses, le tableau des scores, le décompte des points, le graph. Et le sticker ne promet plus ce qu'il ne tient pas — « la place gardée au sticker » réserve son temps, c'est son animation qui décide de combien de temps on le voit." },
+      { kind: "changement", coulisses: true, text: "**Revenir à la liste des blocs se fait par une flèche**, à l'endroit où l'œil la cherche, au lieu d'un « tous les réglages » qui nommait la destination plutôt que le geste. L'onglet « Changements » s'appelle maintenant « Modifications »." },
     ],
   },
   {
@@ -5107,7 +5130,7 @@ export const CHANGELOG: Release[] = [
     pousseur: "Tony",
     title: "Le sticker attend qu'on le regarde",
     entries: [
-      { kind: "correctif", text: "**Au Banc d'essai, un sticker d'annonce ne s'efface plus tout seul.** Son animation raconte toute la vie de la carte — elle paraît, tient, puis s'efface — et elle courait sur l'horloge du navigateur : on arrêtait la frise pour régler la carte, et deux secondes et demie plus tard elle avait disparu, frise immobile. Elle est maintenant **posée par la frise** plutôt que déclenchée par elle, comme la course des temps et le décompte : une graduation donne toujours la même image. Rien ne change en partie, où c'est bien l'horloge qui doit commander." },
+      { kind: "correctif", coulisses: true, text: "**Au Banc d'essai, un sticker d'annonce ne s'efface plus tout seul.** Son animation raconte toute la vie de la carte — elle paraît, tient, puis s'efface — et elle courait sur l'horloge du navigateur : on arrêtait la frise pour régler la carte, et deux secondes et demie plus tard elle avait disparu, frise immobile. Elle est maintenant **posée par la frise** plutôt que déclenchée par elle, comme la course des temps et le décompte : une graduation donne toujours la même image. Rien ne change en partie, où c'est bien l'horloge qui doit commander." },
     ],
   },
   {
@@ -5129,7 +5152,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       { kind: "changement", text: "**Une question laissée sans réponse ne vaut plus sa base de 5.** Elle vaut zéro, et la saignée prend par-dessus ce qu'elle trouve. La base récompense d'avoir joué la question : se taire ne la mérite pas — et surtout, elle posait un plancher. Une fois à cinq points, chaque silence reprenait ces cinq points et les rendait aussitôt, donc ne coûtait plus rien : une partie de dix questions dont sept muettes perdait vingt-cinq points à la première et zéro aux six suivantes. Le score descend maintenant jusqu'à zéro, et s'y arrête — il ne devient jamais négatif." },
       { kind: "changement", text: "**Même règle à l'entraînement**, qui partage le barème du duel." },
-      { kind: "correctif", text: "**Les parcours ne dépendent plus de ce qui est branché sur la machine.** Une manette réelle — il y en a deux sur la machine de développement — envoyait « retour » en pleine partie, la fenêtre « Quitter la partie ? » s'ouvrait par-dessus, et le parcours cliquait dans le vide. Une poussée a été refusée pour ça, sur du code parfaitement sain." },
+      { kind: "correctif", coulisses: true, text: "**Les parcours ne dépendent plus de ce qui est branché sur la machine.** Une manette réelle — il y en a deux sur la machine de développement — envoyait « retour » en pleine partie, la fenêtre « Quitter la partie ? » s'ouvrait par-dessus, et le parcours cliquait dans le vide. Une poussée a été refusée pour ça, sur du code parfaitement sain." },
     ],
   },
   {
@@ -5141,8 +5164,8 @@ export const CHANGELOG: Release[] = [
     entries: [
       { kind: "correctif", text: "**Une salle de Playoffs qui n'arrive pas le dit.** La bannière « Connexion perdue » n'était montée que dans un écran sur quatre — ni au chargement, ni au résumé du match, ni sur « Préparation de la manche… », qui est pourtant celui où l'on attend le serveur." },
       { kind: "correctif", text: "**Les Playoffs respectent enfin le réglage des effets sonores.** C'était le seul écran du jeu à l'ignorer : le sticker entre deux manches et le verdict du match se jouaient même effets coupés. Le réglage n'a plus qu'une porte, et un garde empêche le prochain écran de l'oublier." },
-      { kind: "changement", text: "**Lire un match dont on n'est pas demande son droit d'abord**, comme la salle de duel depuis hier : l'état entier — toutes les manches, toutes leurs notes — se calculait avant que le refus ne tombe." },
-      { kind: "changement", text: "**Un parcours joue désormais un BO3 de bout en bout.** Le second mode de jeu n'en avait qu'un, qui ne quittait pas le formulaire de création : rien ne vérifiait en jouant la transition entre deux manches, le bandeau des manches ni le résumé du match." },
+      { kind: "changement", coulisses: true, text: "**Lire un match dont on n'est pas demande son droit d'abord**, comme la salle de duel depuis hier : l'état entier — toutes les manches, toutes leurs notes — se calculait avant que le refus ne tombe." },
+      { kind: "changement", coulisses: true, text: "**Un parcours joue désormais un BO3 de bout en bout.** Le second mode de jeu n'en avait qu'un, qui ne quittait pas le formulaire de création : rien ne vérifiait en jouant la transition entre deux manches, le bandeau des manches ni le résumé du match." },
     ],
   },
   {
@@ -5167,7 +5190,7 @@ export const CHANGELOG: Release[] = [
       { kind: "correctif", text: "**Une réponse perdue en route ne verrouille plus le duel.** Le garde-fou contre les doubles envois ne se relevait qu'en cas de succès : après une coupure, les propositions restaient cliquables et ne faisaient plus rien, pour le reste de la partie. La tuile choisie se retire aussi, plutôt que d'afficher une réponse que le serveur n'a jamais reçue." },
       { kind: "correctif", text: "**Une salle qui n'arrive pas le dit.** La bannière « Connexion perdue » était montée sous l'écran de chargement : ouvrir un duel hors ligne donnait un chargement muet, pour toujours. Et les six gestes de la salle — se mettre en place, choisir sa figure, poser sa certitude, lancer et dérouler le projecteur — nomment ce qu'ils tentaient quand ils échouent." },
       { kind: "correctif", text: "**« Quitter » demande confirmation, et dit ce que ça coûte.** Un clic mettait fin au duel des deux joueurs, sans retour possible. Au passage : le bouton était **recouvert par le panneau des réglages** sur un écran de 1280 — le clic allait au volume." },
-      { kind: "changement", text: "**Lire une salle dont on n'est pas demande son droit d'abord.** L'état entier se calculait avant que le refus ne tombe." },
+      { kind: "changement", coulisses: true, text: "**Lire une salle dont on n'est pas demande son droit d'abord.** L'état entier se calculait avant que le refus ne tombe." },
     ],
   },
   {
@@ -5177,7 +5200,7 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Les macarons n'ont plus qu'une porte",
     entries: [
-      { kind: "changement", text: "**Au Banc, un macaron se règle d'un seul endroit.** Il en avait deux qui se masquaient l'un l'autre : le cliquer sur la scène ouvrait son emoji, son côté et son déclencheur — sans sa taille ni son balancement ; le choisir dans la liste des blocs ouvrait sa taille — sans son emoji. Le panneau du bloc porte maintenant les deux, ce que les macarons ont en commun puis celui qu'on désigne, et l'onglet « Macarons » disparaît : c'est un bloc de la scène comme les neuf autres." },
+      { kind: "changement", coulisses: true, text: "**Au Banc, un macaron se règle d'un seul endroit.** Il en avait deux qui se masquaient l'un l'autre : le cliquer sur la scène ouvrait son emoji, son côté et son déclencheur — sans sa taille ni son balancement ; le choisir dans la liste des blocs ouvrait sa taille — sans son emoji. Le panneau du bloc porte maintenant les deux, ce que les macarons ont en commun puis celui qu'on désigne, et l'onglet « Macarons » disparaît : c'est un bloc de la scène comme les neuf autres." },
     ],
   },
   {
@@ -5189,8 +5212,8 @@ export const CHANGELOG: Release[] = [
     entries: [
       { kind: "correctif", text: "**Le projecteur annonçait un score que la partie ne comptait pas.** Le tableau, la courbe et la liste du récapitulatif additionnaient les points bruts de chaque question — sans la saignée, qui se prélève sur le score et non sur la question. Un duel pouvait s'afficher 62 à 44 au projecteur, puis 41 à 44 au récapitulatif : **le dernier sticker couronnait qui avait perdu**. Un seul cumul désormais, celui du barème." },
       { kind: "correctif", text: "**Un sticker décollé emportait un autre sticker, plus tard dans la partie.** Le projecteur retenait le titre de la carte, or les titres se répètent — « Personne », « Pari perdu », « Photo-finish ». Dans un duel de dix questions, cliquer une carte en supprimait une autre **neuf fois sur dix**. Une carte appartient maintenant à sa question." },
-      { kind: "changement", text: "**Au Banc, la course des temps et le décompte se parcourent enfin.** Ils s'animaient depuis leur apparition : tirer le curseur dessus ne montrait que la fin, soit 36 % de la durée d'une question — précisément les deux blocs dont le Banc règle le rythme. Et le décompte y affiche ses termes, qu'il laissait vides." },
-      { kind: "correctif", text: "**Les macarons se désignent sur la scène du Banc**, comme les neuf autres blocs ; et le sticker ne s'y entoure plus en triple." },
+      { kind: "changement", coulisses: true, text: "**Au Banc, la course des temps et le décompte se parcourent enfin.** Ils s'animaient depuis leur apparition : tirer le curseur dessus ne montrait que la fin, soit 36 % de la durée d'une question — précisément les deux blocs dont le Banc règle le rythme. Et le décompte y affiche ses termes, qu'il laissait vides." },
+      { kind: "correctif", coulisses: true, text: "**Les macarons se désignent sur la scène du Banc**, comme les neuf autres blocs ; et le sticker ne s'y entoure plus en triple." },
     ],
   },
   {
@@ -5203,7 +5226,7 @@ export const CHANGELOG: Release[] = [
       { kind: "changement", text: "**Une question laissée sans réponse décompte, elle n'efface plus.** Le score accumulé repartait de la base : à cent points, se taire en coûtait quatre-vingt-quinze quand se tromper n'en coûtait que cinq. Le temps prend maintenant ce qu'il a eu le temps de manger — la saignée de la grâce entière, plafonnée par ce qu'on possède. Un petit score y passe toujours en entier ; un gros n'y laisse que quarante-cinq points. Même règle à l'entraînement." },
       { kind: "correctif", text: "**Le bot était puni d'avoir répondu.** Il écrit sa réponse et sa certitude d'un seul geste, mais ne datait pas son engagement : l'arbitre le rattrapait comme un joueur resté muet et l'estampillait quarante-cinq secondes plus tard. Il y perdait la saignée à chaque question — cinq bonnes réponses lui valaient quinze points au lieu de soixante-cinq —, ne pouvait plus jamais gagner le point de vitesse, et le projecteur annonçait « Répondu en 83 s » sur une question de 38." },
       { kind: "correctif", text: "**Cinq parties de démonstration vidaient la mémoire des questions déjà posées.** Elles tirent dans leur propre lot, mais occupaient les cinq places de la fenêtre : le duel suivant pouvait reprendre les questions du précédent." },
-      { kind: "changement", text: "**Une manche de Playoffs terminée n'est plus renotée chaque seconde.** La salle rechargeait les réponses de toutes les manches jouées à chaque relevé — cent quarante réponses par seconde et par joueur en fin de match — pour un verdict qui ne changera plus." },
+      { kind: "changement", coulisses: true, text: "**Une manche de Playoffs terminée n'est plus renotée chaque seconde.** La salle rechargeait les réponses de toutes les manches jouées à chaque relevé — cent quarante réponses par seconde et par joueur en fin de match — pour un verdict qui ne changera plus." },
     ],
   },
   {
@@ -5213,8 +5236,8 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le duel se range par métier",
     entries: [
-      { kind: "changement", text: "**Le moteur du duel tenait dans un fichier de mille lignes et trente exports** — la création, le salon, les réponses, le projecteur, l'arbitre et la lecture — qu'on ouvrait pour en changer un seul. Il est découpé par métier, et l'ancien nom reste comme façade : rien à retoucher ailleurs." },
-      { kind: "changement", text: "**La musique quitte la salle de duel.** Sept états, quatre effets et deux lecteurs vivaient au milieu d'un composant qui gère déjà le sondage, le chrono, les réponses et quatre écrans. Le mélange de Fisher-Yates, lui, était écrit trois fois." },
+      { kind: "changement", coulisses: true, text: "**Le moteur du duel tenait dans un fichier de mille lignes et trente exports** — la création, le salon, les réponses, le projecteur, l'arbitre et la lecture — qu'on ouvrait pour en changer un seul. Il est découpé par métier, et l'ancien nom reste comme façade : rien à retoucher ailleurs." },
+      { kind: "changement", coulisses: true, text: "**La musique quitte la salle de duel.** Sept états, quatre effets et deux lecteurs vivaient au milieu d'un composant qui gère déjà le sondage, le chrono, les réponses et quatre écrans. Le mélange de Fisher-Yates, lui, était écrit trois fois." },
     ],
   },
   {
@@ -5224,8 +5247,8 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Regarder un match ne le pousse plus",
     entries: [
-      { kind: "changement", text: "**Lire l'état d'un match ne le fait plus avancer.** La création de la manche suivante se déclenchait au milieu d'une fonction que la salle interroge chaque seconde : l'arbitrage était multiplié par le nombre de lecteurs, et on ne pouvait pas observer un match sans le pousser. Le duel avait défait ce nœud ; les Playoffs suivent." },
-      { kind: "changement", text: "**Les quatre portes d'entrée — avec code et sans, duel et Playoffs — partagent enfin leur règle.** Elles étaient écrites deux fois à la table près, et avaient divergé : c'est exactement là que la garde manquante s'était glissée." },
+      { kind: "changement", coulisses: true, text: "**Lire l'état d'un match ne le fait plus avancer.** La création de la manche suivante se déclenchait au milieu d'une fonction que la salle interroge chaque seconde : l'arbitrage était multiplié par le nombre de lecteurs, et on ne pouvait pas observer un match sans le pousser. Le duel avait défait ce nœud ; les Playoffs suivent." },
+      { kind: "changement", coulisses: true, text: "**Les quatre portes d'entrée — avec code et sans, duel et Playoffs — partagent enfin leur règle.** Elles étaient écrites deux fois à la table près, et avaient divergé : c'est exactement là que la garde manquante s'était glissée." },
     ],
   },
   {
@@ -5238,7 +5261,7 @@ export const CHANGELOG: Release[] = [
       { kind: "correctif", text: "**L'hôte qui tapait son propre code devenait son propre invité.** Un seul compte des deux côtés, une seule ligne de réponse par question, et un duel qui ne se jouait plus. Le raccourci sans code s'en gardait déjà ; celui avec, non." },
       { kind: "correctif", text: "**Un duel ou des Playoffs terminés ne s'abandonnent plus.** Le projecteur et le récapitulatif se lisent dessus : les faire passer en « abandonné » les rendait inaccessibles, aux deux joueurs et sans retour." },
       { kind: "correctif", text: "**Un code ne fait plus entrer dans une salle morte** — abandonnée ou déjà jouée. Celui qui est déjà dans la partie, lui, y revient toujours." },
-      { kind: "changement", text: "**Le projecteur ne renvoie plus le détail de fin de partie à chaque seconde.** Il pèse 91 % de l'état et ne change plus une fois la partie finie : c'était près de deux mégaoctets d'octets identiques par joueur et par projecteur. La salle le réclame une fois et le garde." },
+      { kind: "changement", coulisses: true, text: "**Le projecteur ne renvoie plus le détail de fin de partie à chaque seconde.** Il pèse 91 % de l'état et ne change plus une fois la partie finie : c'était près de deux mégaoctets d'octets identiques par joueur et par projecteur. La salle le réclame une fois et le garde." },
       { kind: "changement", text: "**Duel, Playoffs et Entraînement rangent leurs écrans de la même façon** : les réglages d'abord, le bouton qui lance en bas. On ne cherche plus le geste final d'un écran à l'autre." },
       { kind: "changement", text: "**Le programme des Playoffs se choisit en boutons**, comme tous les autres réglages. Une flèche cachait à l'autre mode qu'il existait — le texte dessous devait le dire à sa place." },
     ],
@@ -5250,9 +5273,9 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le Banc dit ce qu'on a changé",
     entries: [
-      { kind: "ajout", text: "**Un onglet « Changements ».** Une soirée de réglage, c'est quatre-vingts curseurs qu'on peut tourner et une dizaine qu'on a tournés : au bout d'une heure la question n'est plus « où est le réglage » mais « qu'est-ce que j'ai touché ». La liste le dit, avec l'avant et l'après — et permet de remettre UNE valeur sans défaire les autres." },
-      { kind: "ajout", text: "**Un onglet « Blocs ».** Les dix blocs de la scène, listés : on atteint enfin ceux qui n'y sont pas en ce moment — la course des temps, la courbe, un sticker. Il remplace « Placement », qui alignait trente curseurs sans dire à quoi ils appartenaient." },
-      { kind: "correctif", text: "**L'énoncé ne s'écrit plus tout seul au Banc.** La machine à écrire comble l'attente entre deux nouvelles du serveur en avançant sur sa propre horloge — ce qu'il faut en partie. Ici on se plaçait au début du reveal, on regardait ailleurs, et six secondes plus tard il était écrit en entier sans que la frise ait bougé." },
+      { kind: "ajout", coulisses: true, text: "**Un onglet « Changements ».** Une soirée de réglage, c'est quatre-vingts curseurs qu'on peut tourner et une dizaine qu'on a tournés : au bout d'une heure la question n'est plus « où est le réglage » mais « qu'est-ce que j'ai touché ». La liste le dit, avec l'avant et l'après — et permet de remettre UNE valeur sans défaire les autres." },
+      { kind: "ajout", coulisses: true, text: "**Un onglet « Blocs ».** Les dix blocs de la scène, listés : on atteint enfin ceux qui n'y sont pas en ce moment — la course des temps, la courbe, un sticker. Il remplace « Placement », qui alignait trente curseurs sans dire à quoi ils appartenaient." },
+      { kind: "correctif", coulisses: true, text: "**L'énoncé ne s'écrit plus tout seul au Banc.** La machine à écrire comble l'attente entre deux nouvelles du serveur en avançant sur sa propre horloge — ce qu'il faut en partie. Ici on se plaçait au début du reveal, on regardait ailleurs, et six secondes plus tard il était écrit en entier sans que la frise ait bougé." },
     ],
   },
   {
@@ -5262,11 +5285,11 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Debug en quatre portes, et trois curseurs qui servent enfin",
     entries: [
-      { kind: "correctif", text: "**Trois curseurs du Banc ne changeaient rien à ce qu'on regardait.** La fenêtre d'un sticker et les deux temps de la frappe étaient lus sur le profil livré, hors du composant : on les tournait, le profil changeait, la scène restait la même. Trois curseurs pour rien, c'est-à-dire pire que trois curseurs absents." },
-      { kind: "correctif", text: "**Le Banc dessinait deux couches de macarons** — celle du brouillon dans le cadre, et celle du profil livré par-dessus toute la page." },
-      { kind: "ajout", text: "**Quatre temps du reveal entrent dans le profil** : le décalage entre les deux additions, le pas de l'addition, la durée de la course des temps et son plancher. Ils vivaient en dur dans trois composants — le Banc existe pour régler le rythme du reveal, et ceux-là demandaient encore d'éditer le code." },
-      { kind: "changement", text: "**Debug passe de neuf onglets à quatre** : Régler, Éprouver, Corpus, Système. Trois se recouvraient — « Projecteur » et « Récapitulatif » étaient le même formulaire au bouton près, « Corpus » et « Questions » deux vues du même sujet. Les quatre outils d'épreuve se choisissent dedans, un à la fois, et toutes les anciennes adresses continuent de mener où elles menaient." },
-      { kind: "correctif", text: "**Le debug ne paie plus les huit comptages du corpus sur tous ses onglets**, Banc compris — c'est-à-dire là où ils ne servaient à rien." },
+      { kind: "correctif", coulisses: true, text: "**Trois curseurs du Banc ne changeaient rien à ce qu'on regardait.** La fenêtre d'un sticker et les deux temps de la frappe étaient lus sur le profil livré, hors du composant : on les tournait, le profil changeait, la scène restait la même. Trois curseurs pour rien, c'est-à-dire pire que trois curseurs absents." },
+      { kind: "correctif", coulisses: true, text: "**Le Banc dessinait deux couches de macarons** — celle du brouillon dans le cadre, et celle du profil livré par-dessus toute la page." },
+      { kind: "ajout", coulisses: true, text: "**Quatre temps du reveal entrent dans le profil** : le décalage entre les deux additions, le pas de l'addition, la durée de la course des temps et son plancher. Ils vivaient en dur dans trois composants — le Banc existe pour régler le rythme du reveal, et ceux-là demandaient encore d'éditer le code." },
+      { kind: "changement", coulisses: true, text: "**Debug passe de neuf onglets à quatre** : Régler, Éprouver, Corpus, Système. Trois se recouvraient — « Projecteur » et « Récapitulatif » étaient le même formulaire au bouton près, « Corpus » et « Questions » deux vues du même sujet. Les quatre outils d'épreuve se choisissent dedans, un à la fois, et toutes les anciennes adresses continuent de mener où elles menaient." },
+      { kind: "correctif", coulisses: true, text: "**Le debug ne paie plus les huit comptages du corpus sur tous ses onglets**, Banc compris — c'est-à-dire là où ils ne servaient à rien." },
     ],
   },
   {
@@ -5276,8 +5299,8 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Ce qui est vert part en ligne",
     entries: [
-      { kind: "changement", text: "**Le déploiement suit la poussée**, dès que les vérifications sont vertes. Le geste reste séparé — une poussée refusée ne déploie rien — mais il n'attend plus qu'on le demande." },
-      { kind: "correctif", text: "**La commande de déploiement marchait sur un outil absent** : elle appelait `vercel` en supposant qu'il soit installé sur le poste. Elle le télécharge maintenant à la version épinglée, comme le faisait l'ancienne intégration continue." },
+      { kind: "changement", coulisses: true, text: "**Le déploiement suit la poussée**, dès que les vérifications sont vertes. Le geste reste séparé — une poussée refusée ne déploie rien — mais il n'attend plus qu'on le demande." },
+      { kind: "correctif", coulisses: true, text: "**La commande de déploiement marchait sur un outil absent** : elle appelait `vercel` en supposant qu'il soit installé sur le poste. Elle le télécharge maintenant à la version épinglée, comme le faisait l'ancienne intégration continue." },
     ],
   },
   {
@@ -5287,9 +5310,9 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le décompte et les stickers se règlent aussi",
     entries: [
-      { kind: "ajout", text: "**Le décompte est un bloc comme les autres** : il se clique sur la scène, porte son placement, et les temps qui font courir l'addition le désignent enfin — ils montraient le tableau, qui ne fait que suivre." },
+      { kind: "ajout", coulisses: true, text: "**Le décompte est un bloc comme les autres** : il se clique sur la scène, porte son placement, et les temps qui font courir l'addition le désignent enfin — ils montraient le tableau, qui ne fait que suivre." },
       { kind: "correctif", text: "**Le décompte prend les couleurs du profil.** Ses deux teintes étaient écrites en dur : on réglait « ta couleur », toute la scène suivait, et l'addition restait bleue." },
-      { kind: "ajout", text: "**Les stickers ont leur onglet**, comme les macarons. On ne pouvait les régler qu'en cliquant l'un d'eux sur la scène — encore fallait-il qu'il y en ait un à l'écran, or « Dernière question ! » ne paraît que sur la dernière question et pendant deux secondes." },
+      { kind: "ajout", coulisses: true, text: "**Les stickers ont leur onglet**, comme les macarons. On ne pouvait les régler qu'en cliquant l'un d'eux sur la scène — encore fallait-il qu'il y en ait un à l'écran, or « Dernière question ! » ne paraît que sur la dernière question et pendant deux secondes." },
     ],
   },
   {
@@ -5301,7 +5324,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       { kind: "changement", text: "**Le corps du texte prend la police embarquée.** Il suivait celle que le système du joueur voulait bien fournir — Arial sous Windows, Helvetica sous macOS, autre chose ailleurs — soit trois métriques pour une mise en page réglée au pixel. Geist était déjà téléchargée et servie à chaque page sans que rien ne l'emploie." },
       { kind: "correctif", text: "**Le décompte ne passait plus sous la ligne de flottaison sur une question interminable**, là où la police de secours était plus large que prévu. Quatorze pixels, soit une ligne de texte." },
-      { kind: "changement", text: "**Tout se vérifie avant la poussée**, sur le poste : identité des commits, lint, tests, construction et les 42 parcours sur deux moteurs. L'intégration continue est retirée — elle coûtait vingt-quatre minutes de machine par poussée et son quota a lâché ce soir, laissant la production une version en arrière sans rien dire. Déployer devient un second geste, demandé." },
+      { kind: "changement", coulisses: true, text: "**Tout se vérifie avant la poussée**, sur le poste : identité des commits, lint, tests, construction et les 42 parcours sur deux moteurs. L'intégration continue est retirée — elle coûtait vingt-quatre minutes de machine par poussée et son quota a lâché ce soir, laissant la production une version en arrière sans rien dire. Déployer devient un second geste, demandé." },
     ],
   },
   {
@@ -5311,13 +5334,13 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "La scène suit la frise, dans les deux sens",
     entries: [
-      { kind: "correctif", text: "**L'énoncé se remet à s'écrire quand on remonte la frise.** Il s'écrivait une fois puis restait écrit : sa machine à écrire tenait sa propre horloge et s'arrêtait à la fin de la frappe. Revenir au début du reveal montrait donc la question entière." },
-      { kind: "correctif", text: "**Un sticker ne disparaît plus pour de bon au Banc d'essai.** Le clic qui ouvre ses réglages le décollait aussi — on perdait ce qu'on venait de désigner, sans retour possible. Sous horloge imposée, c'est la frise qui décide seule de ce qui est à l'écran." },
-      { kind: "correctif", text: "**Un bloc déplacé n'est plus coupé par la colonne de lecture.** Le rognage vivait sur elle : pousser un bloc vers les marges — là où vivent les macarons — le tronquait net. Il est passé au bord de l'écran, qui est la seule limite vraie." },
-      { kind: "correctif", text: "**Cliquer un macaron montre enfin ses réglages.** Le panneau d'un bloc couvrait les onglets, et masquait celui qu'on venait justement d'ouvrir." },
-      { kind: "changement", text: "**L'espace lit et met en pause**, comme partout ailleurs. Le temps suivant passe à la flèche droite — et la flèche gauche, qui manquait, revient au temps d'avant." },
-      { kind: "ajout", text: "**Les macarons ont leur catégorie**, comme les autres blocs : elle pousse la couche entière, là où leur onglet en place un seul. Essayer une bande plus haute ne demande plus de reprendre huit positions à la main." },
-      { kind: "ajout", text: "**Une palette d'emojis pour les macarons** : vingt-quatre à essayer d'un clic, sans ouvrir le sélecteur du système. Le champ reste libre." },
+      { kind: "correctif", coulisses: true, text: "**L'énoncé se remet à s'écrire quand on remonte la frise.** Il s'écrivait une fois puis restait écrit : sa machine à écrire tenait sa propre horloge et s'arrêtait à la fin de la frappe. Revenir au début du reveal montrait donc la question entière." },
+      { kind: "correctif", coulisses: true, text: "**Un sticker ne disparaît plus pour de bon au Banc d'essai.** Le clic qui ouvre ses réglages le décollait aussi — on perdait ce qu'on venait de désigner, sans retour possible. Sous horloge imposée, c'est la frise qui décide seule de ce qui est à l'écran." },
+      { kind: "correctif", coulisses: true, text: "**Un bloc déplacé n'est plus coupé par la colonne de lecture.** Le rognage vivait sur elle : pousser un bloc vers les marges — là où vivent les macarons — le tronquait net. Il est passé au bord de l'écran, qui est la seule limite vraie." },
+      { kind: "correctif", coulisses: true, text: "**Cliquer un macaron montre enfin ses réglages.** Le panneau d'un bloc couvrait les onglets, et masquait celui qu'on venait justement d'ouvrir." },
+      { kind: "changement", coulisses: true, text: "**L'espace lit et met en pause**, comme partout ailleurs. Le temps suivant passe à la flèche droite — et la flèche gauche, qui manquait, revient au temps d'avant." },
+      { kind: "ajout", coulisses: true, text: "**Les macarons ont leur catégorie**, comme les autres blocs : elle pousse la couche entière, là où leur onglet en place un seul. Essayer une bande plus haute ne demande plus de reprendre huit positions à la main." },
+      { kind: "ajout", coulisses: true, text: "**Une palette d'emojis pour les macarons** : vingt-quatre à essayer d'un clic, sans ouvrir le sélecteur du système. Le champ reste libre." },
     ],
   },
   {
@@ -5339,8 +5362,8 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le dépôt vérifie qui signe ses commits",
     entries: [
-      { kind: "correctif", text: "**Huit commits portaient une adresse qu'aucun compte GitHub ne connaît**, et Vercel refusait de les construire — sans que rien ne le dise ici : la CI restait verte et le déploiement attendait dans le vide. Le hook d'avant poussée le vérifie maintenant en premier." },
-      { kind: "correctif", text: "**L'étape de déploiement rend la main au bout de quinze minutes.** Un déploiement refusé n'échoue pas, il n'est jamais construit : le job attendait jusqu'à la limite de six heures, et ça ressemblait à de la lenteur." },
+      { kind: "correctif", coulisses: true, text: "**Huit commits portaient une adresse qu'aucun compte GitHub ne connaît**, et Vercel refusait de les construire — sans que rien ne le dise ici : la CI restait verte et le déploiement attendait dans le vide. Le hook d'avant poussée le vérifie maintenant en premier." },
+      { kind: "correctif", coulisses: true, text: "**L'étape de déploiement rend la main au bout de quinze minutes.** Un déploiement refusé n'échoue pas, il n'est jamais construit : le job attendait jusqu'à la limite de six heures, et ça ressemblait à de la lenteur." },
     ],
   },
   {
@@ -5350,7 +5373,7 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Les parcours du Banc retrouvent leur champ",
     entries: [
-      { kind: "correctif", text: "**Quatre parcours du Banc visaient deux éléments à la fois** depuis que la roue chromatique a son bouton : lui et le champ portent tous deux le nom du réglage, ce qu'un lecteur d'écran demande. Les parcours visent maintenant le rôle, et non le seul nom." },
+      { kind: "correctif", coulisses: true, text: "**Quatre parcours du Banc visaient deux éléments à la fois** depuis que la roue chromatique a son bouton : lui et le champ portent tous deux le nom du réglage, ce qu'un lecteur d'écran demande. Les parcours visent maintenant le rôle, et non le seul nom." },
     ],
   },
   {
@@ -5360,12 +5383,12 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Passe de revue sur le Banc",
     entries: [
-      { kind: "correctif", text: "**Les curseurs de temps ont les gestes des autres** : double-clic pour revenir au défaut, double-clic sur la valeur pour la taper. Ils avaient leur propre curseur, resté en arrière — et ce sont ceux qu'on tourne le plus." },
-      { kind: "correctif", text: "**Espace sur la bande de boucle ne fait plus deux choses** : il marquait le passage ET avançait d'un temps. Les raccourcis du Banc se taisent aussi tant qu'une fenêtre est ouverte." },
-      { kind: "correctif", text: "**Dupliquer deux fois le même macaron donnait deux fois le même identifiant.** Rien ne le disait, et les dégâts arrivaient ailleurs : le halo désignait les deux quand on en survolait un." },
-      { kind: "correctif", text: "**Un macaron ne peut plus perdre son identifiant.** Vidé, il disparaissait au rechargement suivant — le champ le dit maintenant, et rend le nom d'avant." },
-      { kind: "changement", text: "**La marque de boucle s'oublie en changeant de question**, où le même intervalle ne désignait plus rien. L'interrupteur reste mis, et la lecture boucle alors sur la scène entière." },
-      { kind: "changement", text: "**Le délai d'entrée d'un macaron est un curseur comme les autres**, et les bornes de chaque réglage sont écrites une seule fois : deux panneaux proposaient le même curseur avec les siennes." },
+      { kind: "correctif", coulisses: true, text: "**Les curseurs de temps ont les gestes des autres** : double-clic pour revenir au défaut, double-clic sur la valeur pour la taper. Ils avaient leur propre curseur, resté en arrière — et ce sont ceux qu'on tourne le plus." },
+      { kind: "correctif", coulisses: true, text: "**Espace sur la bande de boucle ne fait plus deux choses** : il marquait le passage ET avançait d'un temps. Les raccourcis du Banc se taisent aussi tant qu'une fenêtre est ouverte." },
+      { kind: "correctif", coulisses: true, text: "**Dupliquer deux fois le même macaron donnait deux fois le même identifiant.** Rien ne le disait, et les dégâts arrivaient ailleurs : le halo désignait les deux quand on en survolait un." },
+      { kind: "correctif", coulisses: true, text: "**Un macaron ne peut plus perdre son identifiant.** Vidé, il disparaissait au rechargement suivant — le champ le dit maintenant, et rend le nom d'avant." },
+      { kind: "changement", coulisses: true, text: "**La marque de boucle s'oublie en changeant de question**, où le même intervalle ne désignait plus rien. L'interrupteur reste mis, et la lecture boucle alors sur la scène entière." },
+      { kind: "changement", coulisses: true, text: "**Le délai d'entrée d'un macaron est un curseur comme les autres**, et les bornes de chaque réglage sont écrites une seule fois : deux panneaux proposaient le même curseur avec les siennes." },
     ],
   },
   {
@@ -5375,9 +5398,9 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Un réglage, un nom",
     entries: [
-      { kind: "changement", text: "**Chaque réglage du Banc porte un seul nom.** La même fenêtre s'appelait « un sticker à l'écran » dans l'onglet des temps et « le sticker reste à l'écran » en cliquant le bloc ; l'arrondi était « des blocs » d'un côté et « de la carte » de l'autre. À deux, sur un vocal, ça coûtait dix minutes à chercher ce que l'autre venait de nommer." },
-      { kind: "correctif", text: "**Trois animations étaient mal décrites.** « Le claquement » annonçait un verdict au milieu des colonnes alors qu'il n'entre jamais dans le projecteur ; « le balancement » ne disait pas qu'il appartient aux macarons. On tournait le curseur en cherchant l'effet ailleurs." },
-      { kind: "changement", text: "**Les temps des deux scénarios particuliers se distinguent enfin.** Trois curseurs s'appelaient « le décompte » et deux « le verdict » : ils portent maintenant le nom de leur scénario, et chacun dit ce qu'il déplace." },
+      { kind: "changement", coulisses: true, text: "**Chaque réglage du Banc porte un seul nom.** La même fenêtre s'appelait « un sticker à l'écran » dans l'onglet des temps et « le sticker reste à l'écran » en cliquant le bloc ; l'arrondi était « des blocs » d'un côté et « de la carte » de l'autre. À deux, sur un vocal, ça coûtait dix minutes à chercher ce que l'autre venait de nommer." },
+      { kind: "correctif", coulisses: true, text: "**Trois animations étaient mal décrites.** « Le claquement » annonçait un verdict au milieu des colonnes alors qu'il n'entre jamais dans le projecteur ; « le balancement » ne disait pas qu'il appartient aux macarons. On tournait le curseur en cherchant l'effet ailleurs." },
+      { kind: "changement", coulisses: true, text: "**Les temps des deux scénarios particuliers se distinguent enfin.** Trois curseurs s'appelaient « le décompte » et deux « le verdict » : ils portent maintenant le nom de leur scénario, et chacun dit ce qu'il déplace." },
     ],
   },
   {
@@ -5387,8 +5410,8 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Deux blocs de plus se laissent cliquer",
     entries: [
-      { kind: "ajout", text: "**La carte de la bonne réponse et la capsule s'ouvrent au clic** dans le Banc, comme les autres blocs. La première n'était atteignable par aucun chemin : sa pulsation — le point d'interrogation qui attend — se réglait sans qu'on sache à quoi elle appartenait." },
-      { kind: "changement", text: "**Les teintes du verdict appartiennent à la capsule**, qui est ce qu'elles peignent, et non plus aux colonnes. On clique ce qu'on veut changer." },
+      { kind: "ajout", coulisses: true, text: "**La carte de la bonne réponse et la capsule s'ouvrent au clic** dans le Banc, comme les autres blocs. La première n'était atteignable par aucun chemin : sa pulsation — le point d'interrogation qui attend — se réglait sans qu'on sache à quoi elle appartenait." },
+      { kind: "changement", coulisses: true, text: "**Les teintes du verdict appartiennent à la capsule**, qui est ce qu'elles peignent, et non plus aux colonnes. On clique ce qu'on veut changer." },
     ],
   },
   {
@@ -5398,8 +5421,8 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le Banc rejoue un passage en boucle",
     entries: [
-      { kind: "ajout", text: "**Une boucle sur la frise du Banc.** Juger une animation de trois cents millisecondes en relançant la scène depuis le début, c'est attendre douze secondes pour en regarder une demie — et décider sur un souvenir. Un clic sous la piste boucle le temps qu'on désigne, un glisser trace un passage libre, et le curseur qu'on tourne pendant ce temps-là se juge tout de suite." },
-      { kind: "ajout", text: "**Un interrupteur de boucle** (touche L) : la marque reste posée pendant qu'on revoit la scène entière, au lieu d'être à refaire." },
+      { kind: "ajout", coulisses: true, text: "**Une boucle sur la frise du Banc.** Juger une animation de trois cents millisecondes en relançant la scène depuis le début, c'est attendre douze secondes pour en regarder une demie — et décider sur un souvenir. Un clic sous la piste boucle le temps qu'on désigne, un glisser trace un passage libre, et le curseur qu'on tourne pendant ce temps-là se juge tout de suite." },
+      { kind: "ajout", coulisses: true, text: "**Un interrupteur de boucle** (touche L) : la marque reste posée pendant qu'on revoit la scène entière, au lieu d'être à refaire." },
     ],
   },
   {
@@ -5409,9 +5432,9 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le Banc rejoue la partie qu'on lui pose",
     entries: [
-      { kind: "ajout", text: "**Une partie sur mesure dans le Banc d'essai.** Les cas écrits d'avance couvrent les situations remarquables, et c'est leur limite : le réglage qui coince est souvent celui d'une situation qu'aucun cas ne décrit. Le tableau du projecteur s'ouvre en fenêtre, on pose qui a répondu quoi et à quelle seconde, et la scène le rejoue aussitôt." },
+      { kind: "ajout", coulisses: true, text: "**Une partie sur mesure dans le Banc d'essai.** Les cas écrits d'avance couvrent les situations remarquables, et c'est leur limite : le réglage qui coince est souvent celui d'une situation qu'aucun cas ne décrit. Le tableau du projecteur s'ouvre en fenêtre, on pose qui a répondu quoi et à quelle seconde, et la scène le rejoue aussitôt." },
       { kind: "changement", text: "**Le niveau de confiance se choisit d'un clic**, dans le Banc comme dans le projecteur : les cinq niveaux sont à l'écran au lieu d'être cachés dans une liste déroulante qu'il fallait ouvrir, lire, viser." },
-      { kind: "correctif", text: "**Le format d'une partie montre toujours sa longueur.** Les cas du Banc font quatre questions, que les formats proposés ignoraient : le réglage restait éteint, comme s'il ne savait pas ce qu'il affichait." },
+      { kind: "correctif", coulisses: true, text: "**Le format d'une partie montre toujours sa longueur.** Les cas du Banc font quatre questions, que les formats proposés ignoraient : le réglage restait éteint, comme s'il ne savait pas ce qu'il affichait." },
     ],
   },
   {
@@ -5421,9 +5444,9 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Une roue chromatique dans le Banc",
     entries: [
-      { kind: "ajout", text: "**Les couleurs se choisissent à la roue.** On les écrivait à la main, ce qui revenait à deviner : la roue montre la teinte, ce qui lui fait face, ses voisines et sa triade, et un clic suffit. Les jetons du jeu restent proposés — ce sont eux qui suivent le thème clair ou sombre." },
-      { kind: "ajout", text: "**Le Banc dit si une couleur se voit.** Son contraste sur le fond, aux seuils des WCAG, et son écart avec les autres couleurs du même bloc. Il prévient aussi quand deux couleurs ne se distinguent que par la teinte : c'est le cas qu'une personne sur douze ne voit pas." },
-      { kind: "ajout", text: "**Une pipette prend une couleur n'importe où à l'écran** — sur Chrome et Edge, seuls navigateurs à la proposer ; ailleurs le Banc le dit plutôt que d'afficher un bouton mort." },
+      { kind: "ajout", coulisses: true, text: "**Les couleurs se choisissent à la roue.** On les écrivait à la main, ce qui revenait à deviner : la roue montre la teinte, ce qui lui fait face, ses voisines et sa triade, et un clic suffit. Les jetons du jeu restent proposés — ce sont eux qui suivent le thème clair ou sombre." },
+      { kind: "ajout", coulisses: true, text: "**Le Banc dit si une couleur se voit.** Son contraste sur le fond, aux seuils des WCAG, et son écart avec les autres couleurs du même bloc. Il prévient aussi quand deux couleurs ne se distinguent que par la teinte : c'est le cas qu'une personne sur douze ne voit pas." },
+      { kind: "ajout", coulisses: true, text: "**Une pipette prend une couleur n'importe où à l'écran** — sur Chrome et Edge, seuls navigateurs à la proposer ; ailleurs le Banc le dit plutôt que d'afficher un bouton mort." },
     ],
   },
   {
@@ -5434,7 +5457,7 @@ export const CHANGELOG: Release[] = [
     title: "Les cartons deviennent des stickers",
     entries: [
       { kind: "changement", text: "**Le « carton » s'appelle maintenant le « sticker »**, partout : dans le Banc d'essai, dans le projecteur et jusque dans le code. C'est le nom qu'on emploie en parlant du jeu, et l'interface disait l'autre — on cherchait « les stickers » dans une liste qui annonçait « les cartons »." },
-      { kind: "correctif", text: "**Un brouillon du Banc écrit avant ce changement se relit sans rien perdre.** Le réglage vit dans le navigateur : renommer le bloc aurait fait retomber ses valeurs au défaut en silence, ce qui est la pire façon de renommer quelque chose." },
+      { kind: "correctif", coulisses: true, text: "**Un brouillon du Banc écrit avant ce changement se relit sans rien perdre.** Le réglage vit dans le navigateur : renommer le bloc aurait fait retomber ses valeurs au défaut en silence, ce qui est la pire façon de renommer quelque chose." },
     ],
   },
   {
@@ -5444,9 +5467,9 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Le Banc se règle au doigt et au clavier",
     entries: [
-      { kind: "ajout", text: "**Un double-clic sur un curseur le remet à son défaut.** Un curseur se pousse et ne se repousse jamais tout à fait là où il était : on tâtonne, on s'éloigne, et il n'y avait plus de chemin de retour. La teinte du rail dit maintenant s'il est au défaut ou non." },
-      { kind: "ajout", text: "**Un double-clic sur la valeur l'ouvre à la frappe.** Viser 2400 ms au pixel près sur une piste de quatre secondes demandait une adresse que personne n'a — et c'est le seul moyen de retomber exactement sur la valeur de la veille. Entrée valide, Échap annule." },
-      { kind: "changement", text: "**Le journal consigne désormais l'outillage aussi**, et non plus seulement ce qui se voit en jouant : à deux fuseaux d'écart, c'est ici qu'on lit ce que l'autre a fait. Le tri se fera avant la sortie du jeu." },
+      { kind: "ajout", coulisses: true, text: "**Un double-clic sur un curseur le remet à son défaut.** Un curseur se pousse et ne se repousse jamais tout à fait là où il était : on tâtonne, on s'éloigne, et il n'y avait plus de chemin de retour. La teinte du rail dit maintenant s'il est au défaut ou non." },
+      { kind: "ajout", coulisses: true, text: "**Un double-clic sur la valeur l'ouvre à la frappe.** Viser 2400 ms au pixel près sur une piste de quatre secondes demandait une adresse que personne n'a — et c'est le seul moyen de retomber exactement sur la valeur de la veille. Entrée valide, Échap annule." },
+      { kind: "changement", coulisses: true, text: "**Le journal consigne désormais l'outillage aussi**, et non plus seulement ce qui se voit en jouant : à deux fuseaux d'écart, c'est ici qu'on lit ce que l'autre a fait. Le tri se fera avant la sortie du jeu." },
     ],
   },
   {
@@ -5584,7 +5607,7 @@ export const CHANGELOG: Release[] = [
     entries: [
       { kind: "ajout", text: "**Chaque livraison dit son heure et son lieu** — celle-ci est partie à 02 h 28, ailleurs ; celle d'en dessous à 00 h 20, ailleurs. Les deux qui poussent ne sont pas dans le même fuseau : une heure sans son lieu ne dit pas si c'était une pause déjeuner ou une nuit blanche." },
       { kind: "changement", text: "**Les livraisons les plus anciennes n'affichent pas d'heure**, et c'est voulu : elles ont été écrites en lot, après coup. Leur inventer une heure ferait dire au journal quelque chose qui n'est pas arrivé." },
-      { kind: "changement", text: "**Deux livraisons peuvent désormais partager une journée.** Le journal n'en acceptait qu'une par jour — une règle que personne n'avait décidée, et qui ne tenait plus à deux : quand l'un pousse le soir ailleurs, il est déjà le lendemain chez l'autre." },
+      { kind: "changement", coulisses: true, text: "**Deux livraisons peuvent désormais partager une journée.** Le journal n'en acceptait qu'une par jour — une règle que personne n'avait décidée, et qui ne tenait plus à deux : quand l'un pousse le soir ailleurs, il est déjà le lendemain chez l'autre." },
     ],
   },
   {
@@ -5672,7 +5695,7 @@ export const CHANGELOG: Release[] = [
       { kind: "ajout", text: "**La calibration matière par matière** : on peut être juste en moyenne et s'avancer bien trop sur un seul sujet, ce que la calibration globale ne montre pas." },
       { kind: "changement", text: "Cette page se parcourt du regard : **une puce par changement**, et l'essentiel de chaque paragraphe en gras. Les entrées disent le pourquoi, ce qui est bien le but — mais l'œil qui survole n'avait rien pour accrocher." },
       { kind: "correctif", text: "**L'écran Options ne se recharge plus de travers** quand tes réglages diffèrent des valeurs par défaut. Le volume s'affichait en toutes lettres, lu de l'appareil au premier rendu que le serveur, lui, ne pouvait pas connaître : le jeu se reconstruisait entièrement à l'arrivée sur cet écran." },
-      { kind: "changement", text: "**Le serveur travaille moins pendant une partie** : l'arbitrage ne tourne plus que sur le sondage de l'hôte — l'invité reprend la main si la question reste ouverte au-delà de la grâce — et les questions ne sont plus relues à chaque seconde." },
+      { kind: "changement", coulisses: true, text: "**Le serveur travaille moins pendant une partie** : l'arbitrage ne tourne plus que sur le sondage de l'hôte — l'invité reprend la main si la question reste ouverte au-delà de la grâce — et les questions ne sont plus relues à chaque seconde." },
     ],
   },
   {
@@ -5690,8 +5713,8 @@ export const CHANGELOG: Release[] = [
       { kind: "correctif", text: "Les réglages à flèches — nombre de questions, chrono, thèmes — **se manœuvrent au clavier**. Ils étaient sélectionnables et muets : leurs deux flèches sont hors de l'ordre de tabulation, si bien qu'on ne pouvait rien régler sans souris." },
       { kind: "correctif", text: "La fenêtre de pause **garde la tabulation à l'intérieur**, et rend le curseur là où il était en se refermant. Elle le laissait filer derrière elle, sur des boutons qu'on ne voit pas." },
       { kind: "correctif", text: "**Échap referme un seul cran à la fois** : le menu des matières ouvert se referme sans ouvrir la pause par-dessus, et rend le curseur à son bouton." },
-      { kind: "ajout", text: "Le mode debug **garde les erreurs rencontrées et les montre dans son onglet Système** : où, quoi, chez qui et quand. Elles ne partaient que dans le journal de l'hébergeur, qu'il fallait penser à aller consulter." },
-      { kind: "ajout", text: "Le mode debug sait aussi **brouiller le réseau** — retarder, perdre ou couper les appels au serveur — pour regarder le jeu s'en sortir sans avoir à débrancher quoi que ce soit." },
+      { kind: "ajout", coulisses: true, text: "Le mode debug **garde les erreurs rencontrées et les montre dans son onglet Système** : où, quoi, chez qui et quand. Elles ne partaient que dans le journal de l'hébergeur, qu'il fallait penser à aller consulter." },
+      { kind: "ajout", coulisses: true, text: "Le mode debug sait aussi **brouiller le réseau** — retarder, perdre ou couper les appels au serveur — pour regarder le jeu s'en sortir sans avoir à débrancher quoi que ce soit." },
       { kind: "ajout", text: "Quand la connexion lâche, **le jeu le dit au lieu de se figer** : une bande apparaît en haut, le sondage ralentit sans renoncer, et tout repart de soi-même dès la première réponse du serveur. Il retente aussi tout de suite quand le navigateur signale le retour du réseau, ou quand tu reviens sur l'onglet." },
       { kind: "ajout", text: "**Une erreur ne laisse plus une page nue** : un écran en français, un bouton pour réessayer sur place, un autre pour rentrer au menu, et une référence à citer. Les adresses inconnues ont enfin leur 404 à eux." },
       { kind: "correctif", text: "Les questions et les réponses interminables **ne cassent plus la mise en page**. Le corps du texte suit sa longueur — une définition de deux cents caractères ne s'affiche plus au corps d'une réponse d'un mot — et rien n'est tronqué : une réponse coupée ne se vérifie plus, et c'est ce qu'on vient lire." },
@@ -5734,7 +5757,7 @@ export const CHANGELOG: Release[] = [
       { kind: "changement", text: "**L'énoncé s'écrit d'abord, seul à l'écran**, comme au projecteur. Les propositions n'arrivent qu'ensuite — et le chrono ne part qu'avec elles. Lire la question coûtait jusqu'ici du temps de réponse, si bien que le plus rapide était souvent celui qui lisait en diagonale plutôt que celui qui savait." },
       { kind: "ajout", text: "Le projecteur **détaille les points terme à terme** : la base, la bonne réponse, ce que l'annonce ajoute ou retire, le point de vitesse, la série, le temps perdu. Un « +11 » sans son détail se croit sans se vérifier." },
       { kind: "ajout", text: "Quand les deux ont juste, **le projecteur s'arrête sur la frise des temps** : les deux marqueurs courent jusqu'à leur réponse, et l'écart désigne qui prend le point de vitesse. C'est le seul cas où le chrono décide de quelque chose, et il se jouait jusqu'ici hors champ." },
-      { kind: "ajout", text: "Le mode debug **fabrique une partie entière** — réglée à la main ou tirée au sort — et ouvre son projecteur. Regarder un enchaînement complet demandait de jouer cinq questions à chaque essai." },
+      { kind: "ajout", coulisses: true, text: "Le mode debug **fabrique une partie entière** — réglée à la main ou tirée au sort — et ouvre son projecteur. Regarder un enchaînement complet demandait de jouer cinq questions à chaque essai." },
       { kind: "changement", text: "Le chrono ne s'arrête plus à la réponse : **il court jusqu'à ce que tu engages ta certitude**. Passé le temps imparti, l'hésitation se paie — l'écran chiffre ce qu'elle coûte pendant qu'elle court. La barre gèle une fois l'annonce posée." },
       { kind: "changement", text: "Le projecteur **ne bouge plus tant que les deux joueurs ne l'ont pas demandé**, pour la question suivante comme pour le récapitulatif. Une seule pression le faisait avancer, et coupait la parole à celui qui lisait encore son décompte. On voit ce que l'autre a demandé, et on le lui accorde d'un bouton." },
       { kind: "ajout", text: "**La barre espace et la croix de la manette** font avancer le projecteur, sans avoir à viser un bouton." },
@@ -5752,13 +5775,13 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Un mode debug, et des versions qui tiennent la distance",
     entries: [
-      { kind: "ajout", text: "**Un mode debug, réservé aux comptes nommés** : l'état du corpus en chiffres, les cartons du projecteur rejouables un à un selon qui a juste et ce qu'il avait annoncé, les animations relançables, le diagnostic manette et un accès direct aux derniers duels. Rien n'y est simulé — ce sont les composants du jeu, montés à la demande." },
-      { kind: "ajout", text: "**Le mode debug se fouille** : une recherche dans le corpus par thème, par état de vérification, ou par texte de l'énoncé et de la réponse. Chaque question s'ouvre sur tout ce qu'elle porte — la bonne réponse, les notes par proposition, l'explication et l'astuce, ou son absence." },
-      { kind: "ajout", text: "Depuis la fiche d'une question du mode debug, **un bouton la joue seule contre le bot** : c'est le seul moyen de voir une question précise rendue en jeu — sa longueur dans la carte, ses propositions dans la grille, son explication au projecteur — sans attendre qu'elle tombe au tirage." },
-      { kind: "ajout", text: "**Un simulateur de Playoffs** dans le mode debug : on décide l'issue de chaque manche et le vrai résumé de fin de match se recompose. Vérifier une ligne de verdict demandait jusqu'ici de jouer trois manches entières." },
-      { kind: "correctif", text: "Dans le mode debug, le carton du projecteur **ne couvre plus les commandes**. Il se pose en plein écran comme en partie, et dès qu'on faisait défiler la page il venait avaler les clics." },
-      { kind: "ajout", text: "**Un barème manipulable** dans le mode debug : on règle le temps de réponse, le chrono, la série et la certitude, et l'on voit ce que la réponse rapporte, décomposé. C'est la vraie fonction du jeu qui calcule." },
-      { kind: "changement", text: "Le mode debug **se range en onglets** — corpus, questions, projecteur, barème, système — et chaque onglet vit dans l'adresse : une vue se partage d'un lien et survit à un rechargement." },
+      { kind: "ajout", coulisses: true, text: "**Un mode debug, réservé aux comptes nommés** : l'état du corpus en chiffres, les cartons du projecteur rejouables un à un selon qui a juste et ce qu'il avait annoncé, les animations relançables, le diagnostic manette et un accès direct aux derniers duels. Rien n'y est simulé — ce sont les composants du jeu, montés à la demande." },
+      { kind: "ajout", coulisses: true, text: "**Le mode debug se fouille** : une recherche dans le corpus par thème, par état de vérification, ou par texte de l'énoncé et de la réponse. Chaque question s'ouvre sur tout ce qu'elle porte — la bonne réponse, les notes par proposition, l'explication et l'astuce, ou son absence." },
+      { kind: "ajout", coulisses: true, text: "Depuis la fiche d'une question du mode debug, **un bouton la joue seule contre le bot** : c'est le seul moyen de voir une question précise rendue en jeu — sa longueur dans la carte, ses propositions dans la grille, son explication au projecteur — sans attendre qu'elle tombe au tirage." },
+      { kind: "ajout", coulisses: true, text: "**Un simulateur de Playoffs** dans le mode debug : on décide l'issue de chaque manche et le vrai résumé de fin de match se recompose. Vérifier une ligne de verdict demandait jusqu'ici de jouer trois manches entières." },
+      { kind: "correctif", coulisses: true, text: "Dans le mode debug, le carton du projecteur **ne couvre plus les commandes**. Il se pose en plein écran comme en partie, et dès qu'on faisait défiler la page il venait avaler les clics." },
+      { kind: "ajout", coulisses: true, text: "**Un barème manipulable** dans le mode debug : on règle le temps de réponse, le chrono, la série et la certitude, et l'on voit ce que la réponse rapporte, décomposé. C'est la vraie fonction du jeu qui calcule." },
+      { kind: "changement", coulisses: true, text: "Le mode debug **se range en onglets** — corpus, questions, projecteur, barème, système — et chaque onglet vit dans l'adresse : une vue se partage d'un lien et survit à un rechargement." },
       { kind: "changement", text: "**Les versions prennent un troisième nombre**. Le dernier avance pour une journée de corrections ou de confort, le deuxième pour un écran ou une mécanique, et le premier passera à 1 quand tous les modes de jeu seront jouables. De quoi avancer sans s'approcher de la v1 par accumulation." },
     ],
   },
@@ -5781,7 +5804,7 @@ export const CHANGELOG: Release[] = [
     pousseur: "Pierre",
     title: "Onze parcours joués à chaque changement",
     entries: [
-      { kind: "ajout", text: "**Neuf parcours joués automatiquement à chaque changement du code** : un duel complet contre le bot, le chrono qui referme une question, la navigation à la manette, la barre du haut écran par écran. Ils vérifient qu'on peut encore jouer — ce qu'aucune autre vérification ne dit." },
+      { kind: "ajout", coulisses: true, text: "**Neuf parcours joués automatiquement à chaque changement du code** : un duel complet contre le bot, le chrono qui referme une question, la navigation à la manette, la barre du haut écran par écran. Ils vérifient qu'on peut encore jouer — ce qu'aucune autre vérification ne dit." },
     ],
   },
   {
@@ -5815,7 +5838,7 @@ export const CHANGELOG: Release[] = [
       { kind: "ajout", text: "Les 237 questions déjà vérifiées **ont reçu leur moyen mnémotechnique** : une étymologie, un motif de chiffres, un élément de drapeau, une élimination. C'est ce que « Mes erreurs » met en avant, au-dessus de l'explication." },
       { kind: "ajout", text: "« Mes erreurs » : **toutes les questions ratées**, avec ce qui manquait au moment de répondre — la bonne réponse, pourquoi la proposition choisie était fausse, et surtout l'astuce pour la retenir. Trois filtres : toutes, à revoir, répétées. Une question rattrapée depuis reste au journal, en retrait." },
       { kind: "changement", text: "**Les Playoffs s'arrêtent au BO7**. Les formats plus longs promettaient ce qu'un thème ne peut pas tenir : un BO21 de vingt questions en demande 420, et les mêmes questions revenaient dans le même match." },
-      { kind: "correctif", text: "Le moyen mnémotechnique et les notes par proposition **ne sont plus envoyés au navigateur pendant la partie**. Une astuce pour retenir une réponse la nomme, et une note qui dit pourquoi une proposition est fausse désigne les autres." },
+      { kind: "correctif", coulisses: true, text: "Le moyen mnémotechnique et les notes par proposition **ne sont plus envoyés au navigateur pendant la partie**. Une astuce pour retenir une réponse la nomme, et une note qui dit pourquoi une proposition est fausse désigne les autres." },
       { kind: "correctif", text: "Le rectangle clair au milieu de l'écran du projecteur **a disparu pour de bon**. Il ne venait pas de la couleur d'ambiance mais de la colonne elle-même, que Firefox composait à part et recouvrait d'un voile gris." },
       { kind: "correctif", text: "Au projecteur, la teinte que prend l'écran selon le moment du duel — le pari perdu, le coup de chance — **couvre toute la scène**. Elle était peinte sur la colonne de texte : sur un écran large, elle dessinait un rectangle plus clair au milieu, aux bords nets, au lieu de colorer la partie." },
       { kind: "correctif", text: "Le menu, le salon et le projecteur réservaient en haut la hauteur de la barre de réglages audio, retirée depuis. **La bande morte qu'elle laissait** en bas de page a disparu." },
@@ -5858,7 +5881,7 @@ export const CHANGELOG: Release[] = [
       { kind: "changement", text: "Les écrans de configuration n'affichent plus **que les cinq dernières parties**. L'historique complet vit dans les statistiques." },
       { kind: "correctif", text: "L'historique des duels **ne compte plus les manches de Playoffs comme des duels** à part entière." },
       { kind: "changement", text: "**Le mode « Texte libre » est retiré** : aucune question de culture générale n'y était rattachée, et le choisir échouait à tous les coups." },
-      { kind: "correctif", text: "La bonne réponse **ne transite plus par le navigateur pendant la partie**. Elle n'arrive qu'au projecteur, quand elle ne décide plus de rien." },
+      { kind: "correctif", coulisses: true, text: "La bonne réponse **ne transite plus par le navigateur pendant la partie**. Elle n'arrive qu'au projecteur, quand elle ne décide plus de rien." },
     ],
   },
   {

@@ -13,6 +13,7 @@ import { DECORS, FONDS, TOUCHES } from "@/lib/apparence";
 import { SAIGNEES } from "@/lib/animations";
 import { ARRIVEES } from "@/lib/arrivee";
 import { CHANGELOG } from "@/lib/changelog";
+import { JOURNAL_DES_JOUEURS } from "@/lib/changelog-filtre";
 import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import { en as traductionEn } from "@/lib/i18n/en";
 import type { Langue } from "@/lib/i18n/langues";
@@ -87,14 +88,14 @@ describe("l'écran Options", () => {
 
 describe("le cadre du journal", () => {
   it("se lit en anglais, les entrées restant en français", () => {
-    const en = rendre("en", createElement(JournalFiltrable, { journal: CHANGELOG.slice(0, 2) }));
-    assert.match(en, /Sort by person/);
+    const en = rendre("en", createElement(JournalFiltrable, { journal: JOURNAL_DES_JOUEURS.slice(0, 2) }));
     assert.match(en, /Sort by kind/);
     assert.doesNotMatch(en, /Trier par/);
-    const fr = rendre("fr", createElement(JournalFiltrable, { journal: CHANGELOG.slice(0, 2) }));
-    assert.match(fr, /Trier par personne/);
-    assert.match(fr, /depuis (ailleurs|ailleurs)/);
-    assert.match(en, /from (ailleurs|ailleurs)/);
+    const fr = rendre("fr", createElement(JournalFiltrable, { journal: JOURNAL_DES_JOUEURS.slice(0, 2) }));
+    assert.match(fr, /Trier par nature/);
+    // Qui a livré, d'où et à quelle heure ne regardent que le chantier
+    // (Pierre, 10 décembre 2026) : ni pastille ni mention.
+    for (const page of [fr, en]) assert.doesNotMatch(page, /Tony|Pierre|ailleurs|ailleurs|ailleurs| h \d\d/);
   });
 
   it("marque en français le titre et les entrées, pour la voix des lecteurs d'écran", () => {

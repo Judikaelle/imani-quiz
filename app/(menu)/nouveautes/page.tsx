@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { JournalFiltrable } from "@/components/menu/journal-filtrable";
-import { CHANGELOG, VERSION } from "@/lib/changelog";
+import { VERSION } from "@/lib/changelog";
+import { JOURNAL_DES_JOUEURS } from "@/lib/changelog-filtre";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { alternatesDe } from "@/lib/seo/public";
 import { navTransition } from "@/lib/nav/transition";
@@ -40,7 +41,7 @@ export default async function NouveautesPage() {
           </p>
         </div>
 
-        <JournalFiltrable journal={CHANGELOG} />
+        <JournalFiltrable journal={JOURNAL_DES_JOUEURS} />
       </div>
     </ViewTransition>
   );

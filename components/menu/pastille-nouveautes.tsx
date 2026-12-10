@@ -1,6 +1,6 @@
 "use client";
 
-import { VERSION } from "@/lib/changelog";
+import { DERNIERE_NOUVEAUTE } from "@/lib/changelog-filtre";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { journalDejaVu } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
@@ -24,8 +24,8 @@ export function PastilleNouveautes() {
   // `useReglage` et non un état : le rendu serveur ne voit pas le stockage de
   // l'appareil, et le premier rendu du navigateur ne doit pas le contredire.
   const t = useT();
-  const vu = useReglage(journalDejaVu, VERSION);
-  if (vu === VERSION) return null;
+  const vu = useReglage(journalDejaVu, DERNIERE_NOUVEAUTE);
+  if (vu === DERNIERE_NOUVEAUTE) return null;
 
   return (
     <span

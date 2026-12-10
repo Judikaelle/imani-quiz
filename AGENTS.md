@@ -34,15 +34,15 @@ dernier chiffre pour une journée de corrections, le deuxième pour un écran ou
 une mécanique. Reporter la même version dans `package.json`.
 
 **Tout y figure, outillage compris** — un garde du hook d'avant poussée, un
-script de déploiement, une requête allégée. Ce n'était pas le cas : les refontes internes en
-étaient exclues, au motif qu'elles comptent pour le projet et rien pour la
-partie en cours. C'est vrai pour un joueur ; ça ne l'est pas pour nous deux,
-qui travaillons à deux fuseaux d'écart et qui lisons ce journal pour savoir ce
-que l'autre a fait.
+script de déploiement, une requête allégée —, parce que nous le lisons à deux,
+à deux fuseaux d'écart, pour savoir ce que l'autre a fait.
 
-Le tri se fera **avant la sortie** : ce qui ne regarde que le chantier
-disparaîtra alors du journal, d'un coup et en connaissance de cause. D'ici là,
-mieux vaut y mettre trop que d'avoir à reconstituer une semaine de mémoire.
+**Mais les joueurs n'en voient que ce qui les regarde** (décision de Pierre,
+10 décembre 2026). Une entrée qui ne parle que du chantier — outillage, tests,
+parcours, mode debug, base, déploiement, refonte invisible — porte
+`coulisses: true` : elle reste dans le fichier, l'écran Nouveautés la tait, et
+une livraison qui n'a que des coulisses n'y paraît pas. L'écran ne dit plus
+non plus qui a livré, ni d'où, ni à quelle heure.
 
 ## Les migrations sont manuelles
 
