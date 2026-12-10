@@ -150,6 +150,17 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.99.3",
+    date: "2026-12-10",
+    heure: "19:40",
+    pousseur: "Tony",
+    title: "Plus de nom de studio dans le coin",
+    entries: [
+      { kind: "correctif", text: "**« La singerie grecque » ne s'affiche plus en bas à droite.** Le coin ne garde que le numéro de version, sur les mêmes écrans qu'avant." },
+      { kind: "changement", coulisses: true, text: "**Outillage**&nbsp;: la branche `tony/sans-singerie` (écrite le 9 décembre en 0.96.1) est fusionnée et renumérotée 0.99.3." },
+    ],
+  },
+  {
     version: "0.99.2",
     date: "2026-12-10",
     heure: "19:13",
@@ -5646,7 +5657,7 @@ export const CHANGELOG: Release[] = [
     title: "La signature du studio",
     entries: [
       { kind: "correctif", text: "**La connexion accepte son identifiant écrit avec une majuscule.** « Tony » se voyait répondre « Identifiant ou mot de passe incorrect » — un message qui envoie chercher l'erreur du mauvais côté. Les espaces d'un copier-coller passent aussi. La partie reste enregistrée sous l'identifiant du compte, pas sous ce qui a été tapé." },
-      { kind: "ajout", text: "**« La singerie grecque » et le numéro de version s'affichent discrètement dans un coin**, sur tous les écrans sauf pendant une partie — au milieu d'un duel, personne n'a besoin de cette distraction." },
+      { kind: "ajout", text: "**Le numéro de version s'affiche discrètement dans un coin**, sur tous les écrans sauf pendant une partie — au milieu d'un duel, personne n'a besoin de cette distraction." },
       { kind: "ajout", text: "**Chaque version du journal dit qui l'a livrée**, Tony ou Pierre. Le dépôt se pousse à deux, directement : savoir qui a mis une version en ligne, c'est savoir à qui poser une question dessus." },
     ],
   },

@@ -238,8 +238,7 @@ export const en: Traduction = {
     connexion: "Connection lost — retrying…",
   },
   signature: {
-    studio: "La singerie grecque",
-    version: (v: string) => `· v${v}`,
+    version: (v: string) => `v${v}`,
   },
   erreur: {
     surtitre: "Oops",
