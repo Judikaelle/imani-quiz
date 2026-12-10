@@ -104,16 +104,10 @@ export const pages = {
   nouveautes: {
     titre: "Nouveautés",
     version: (v: string) => `Version ${v} — la v1 sera là quand tous les modes de jeu le seront.`,
-    parPersonne: "Trier par personne",
     parNature: "Trier par nature",
     toutAfficher: "Tout afficher",
-    rienNeCorrespond: "Rien ne correspond à ce croisement — par exemple une nature qui ne figure pas chez la personne choisie.",
+    rienNeCorrespond: "Rien ne correspond à ce tri.",
     /** La nature d'un changement (lib/changelog.ts, KIND_LABEL). */
     natures: { ajout: "Nouveau", correctif: "Corrigé", changement: "Modifié" },
-    /** D'où pousse chaque personne, qui donne son fuseau à l'heure (lib/changelog.ts, LIEUX). */
-    lieux: { Tony: "Rennes", Pierre: "la Géorgie" },
-    /** « 19:54 » s'écrit « 19 h 54 ». */
-    heure: (hhmm: string) => `à ${hhmm.replace(":", " h ")}`,
-    parQui: (qui: string, lieu: string) => `par ${qui}, depuis ${lieu}`,
   },
 };

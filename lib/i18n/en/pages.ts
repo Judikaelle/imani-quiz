@@ -103,13 +103,9 @@ export const pages: NonNullable<Traduction["pages"]> = {
   nouveautes: {
     titre: "What's new",
     version: (v: string) => `Version ${v} — v1 will be here once every game mode is.`,
-    parPersonne: "Sort by person",
     parNature: "Sort by kind",
     toutAfficher: "Show all",
-    rienNeCorrespond: "Nothing matches this combination — for example a kind that doesn't appear for the chosen person.",
+    rienNeCorrespond: "Nothing matches this filter.",
     natures: { ajout: "New", correctif: "Fixed", changement: "Changed" },
-    lieux: { Tony: "Rennes", Pierre: "Georgia" },
-    heure: (hhmm: string) => `at ${hhmm}`,
-    parQui: (qui: string, lieu: string) => `by ${qui}, from ${lieu}`,
   },
 };

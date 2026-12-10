@@ -2,32 +2,17 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
-import {
-  type ChangeKind,
-  groupByKind,
-  KIND_TONE,
-  type Pousseur,
-  type Release,
-  VERSION,
-} from "@/lib/changelog";
-import { comptesDuJournal, filtrerJournal } from "@/lib/changelog-filtre";
+import { type ChangeKind, groupByKind, KIND_TONE, type Release } from "@/lib/changelog";
+import { comptesDuJournal, DERNIERE_NOUVEAUTE, filtrerJournal } from "@/lib/changelog-filtre";
 import { texteDuJournal } from "@/lib/changelog-texte";
 import { LOCALE_INTL, type Langue } from "@/lib/i18n/langues";
 import { marquerJournalVu } from "@/lib/settings";
 
-const POUSSEURS: Pousseur[] = ["Tony", "Pierre"];
 const NATURES: ChangeKind[] = ["ajout", "changement", "correctif"];
 
 // Le cadre suit la langue de l'interface ; les entrées du journal restent en français.
 const dateLongue = (iso: string, langue: Langue) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString(LOCALE_INTL[langue], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
-/*
- * L'heure s'écrit par le dictionnaire (`pages.nouveautes.heure`), pas par
- * `toLocaleTimeString` : l'heure du journal est déjà celle du fuseau de qui a
- * poussé, et la remettre dans un fuseau la décalerait — un joueur en Géorgie
- * lirait 23 h 54 pour une poussée faite à 19 h 54 à Rennes.
- */
 
 /** Bascule un élément d'un ensemble, sans le modifier en place. */
 function bascule<T>(ensemble: ReadonlySet<T>, valeur: T): Set<T> {
@@ -55,14 +40,12 @@ type EtatDePastille = "neutre" | "choisie" | "ecartee";
 
 function Pastille({
   libelle,
-  detail,
   compte,
   ton,
   etat,
   onBascule,
 }: {
   libelle: string;
-  detail?: string;
   compte: number;
   ton: string;
   etat: EtatDePastille;
@@ -86,7 +69,6 @@ function Pastille({
       style={style}
     >
       <span className="font-black">{libelle}</span>
-      {detail && <span className="font-semibold opacity-70">{detail}</span>}
       <span className="font-mono text-[calc(0.65rem*var(--echelle-texte,1))] tabular-nums opacity-70">{compte}</span>
     </button>
   );
@@ -95,9 +77,10 @@ function Pastille({
 /**
  * Le journal, avec de quoi le trier.
  *
- * Vingt livraisons et soixante entrées : « qu'est-ce que Pierre a corrigé
- * cette semaine » demandait de tout relire. Deux rangées de pastilles, l'une
- * sur qui a livré, l'autre sur la nature du changement.
+ * Vingt livraisons et soixante entrées : « qu'est-ce qui a été corrigé »
+ * demandait de tout relire. Une rangée de pastilles sur la nature du
+ * changement. Le journal reçu est déjà celui des joueurs
+ * (`JOURNAL_DES_JOUEURS`) : ni coulisses, ni qui a livré, ni d'où.
  *
  * Composant de navigateur et non d'adresse, contrairement aux onglets du mode
  * debug : on trie en lisant, on revient en arrière trois fois de suite, et
@@ -108,46 +91,26 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
   const t = useT().pages.nouveautes;
   const langue = useLangue();
   const version = useT().menu.version;
-  // On part de RIEN DE CHOISI, et tout est affiché : cliquer resserre. C'est
-  // le geste attendu d'un filtre — pour ne voir que les livraisons de Pierre,
-  // on clique « Pierre », pas « Tony » pour l'éteindre.
-  const [pousseurs, setPousseurs] = useState<ReadonlySet<Pousseur>>(() => new Set());
+  // On part de RIEN DE CHOISI, et tout est affiché : cliquer resserre.
   const [natures, setNatures] = useState<ReadonlySet<ChangeKind>>(() => new Set());
 
   // Ouvrir l'écran vaut lecture : la pastille du menu s'éteint. Dans un effet
   // et non au rendu — c'est une écriture dans un système extérieur, pas un
   // état de React.
-  useEffect(() => marquerJournalVu(VERSION), []);
+  useEffect(() => marquerJournalVu(DERNIERE_NOUVEAUTE), []);
 
   const comptes = useMemo(() => comptesDuJournal(journal), [journal]);
-  const visible = useMemo(() => filtrerJournal(journal, { pousseurs, natures }), [journal, pousseurs, natures]);
-  const trie = pousseurs.size > 0 || natures.size > 0;
+  const visible = useMemo(() => filtrerJournal(journal, { natures }), [journal, natures]);
+  const trie = natures.size > 0;
 
   const etat = <T,>(choisis: ReadonlySet<T>, valeur: T): EtatDePastille =>
     choisis.size === 0 ? "neutre" : choisis.has(valeur) ? "choisie" : "ecartee";
 
-  const toutAfficher = () => {
-    setPousseurs(new Set());
-    setNatures(new Set());
-  };
+  const toutAfficher = () => setNatures(new Set());
 
   return (
     <>
       <div className="mb-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div role="group" aria-label={t.parPersonne} className="flex flex-wrap items-center gap-2">
-          {POUSSEURS.map((p) => (
-            <Pastille
-              key={p}
-              libelle={p}
-              detail={t.lieux[p]}
-              compte={comptes.parPousseur[p]}
-              ton="var(--candy-gold)"
-              etat={etat(pousseurs, p)}
-              onBascule={() => setPousseurs((s) => bascule(s, p))}
-            />
-          ))}
-        </div>
-
         <div role="group" aria-label={t.parNature} className="flex flex-wrap items-center gap-2">
           {NATURES.map((k) => (
             <Pastille
@@ -180,9 +143,8 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
         <div className="flex flex-col gap-6">
           {visible.map((release) => (
             // La clé est la VERSION et non la date : deux livraisons peuvent
-            // partager un jour — à deux fuseaux d'écart, un soir de Rennes est
-            // déjà le lendemain en Géorgie — et deux clés identiques feraient
-            // rendre n'importe quoi.
+            // partager un jour, et deux clés identiques feraient rendre
+            // n'importe quoi.
             <section key={release.version} className="candy-card p-7">
               <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span
@@ -195,20 +157,11 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
                 <h2 lang="fr" className="text-xl font-black">
                   {release.title}
                 </h2>
-                <time
-                  dateTime={release.heure ? `${release.date}T${release.heure}` : release.date}
-                  className="text-xs text-muted-foreground"
-                >
+                {/* La date seule : l'heure et qui a livré, d'où, ne
+                    regardent que le chantier (Pierre, 10 décembre 2026). */}
+                <time dateTime={release.date} className="text-xs text-muted-foreground">
                   {dateLongue(release.date, langue)}
-                  {release.heure && ` ${t.heure(release.heure)}`}
                 </time>
-                {/* Qui l'a poussée, et d'où. Le journal évite d'avoir à ouvrir
-                    git pour savoir à qui poser une question sur une version —
-                    et le lieu donne son fuseau à l'heure, sans quoi « 00 h 15 »
-                    ne dit pas s'il s'agit d'une nuit blanche. */}
-                <span className="text-xs text-muted-foreground">
-                  {t.parQui(release.pousseur, t.lieux[release.pousseur])}
-                </span>
               </div>
 
               {/* Groupé par nature : le neuf, puis le modifié, puis le
