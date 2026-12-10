@@ -1,11 +1,12 @@
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { isDemoUsername } from "@/lib/auth/demo";
 import { getDb } from "@/lib/db/client";
-import { document, partie, questionTraduction, quizQuestion } from "@/lib/db/schema";
+import { document, partie, partieJoueur, questionTraduction, quizQuestion, soloSession } from "@/lib/db/schema";
 import { DEMO_QUESTIONS, isDemoQuestionId, pickDemoQuestionIds, questionDeDemo } from "@/lib/duel/demo-questions";
 import { getDuelDb } from "@/lib/duel/db";
 import { mettreEnCache, questionsEnCache } from "@/lib/duel/cache-questions";
 import type { Langue } from "@/lib/i18n/langues";
+import { estBot } from "@/lib/multi/bots";
 import { collectQuestionIdsWithTypes, matchesTheme, shuffled, type QuestionDuTirage, type SessionQuestion } from "@/lib/quiz/queries";
 
 /**
@@ -13,10 +14,12 @@ import { collectQuestionIdsWithTypes, matchesTheme, shuffled, type QuestionDuTir
  * de jeu, qui est le moment où une répétition se remarque — « on a eu la même
  * question dans les deux ».
  *
- * La fenêtre est **commune, pas personnelle** : ce sont les cinq dernières
- * parties du serveur, toutes personnes confondues, manches de Playoffs
- * comprises. À deux, c'est ce qu'on veut — on ne retombe pas sur la question
- * que l'autre vient d'avoir. À cent, il faudra la rendre personnelle.
+ * La fenêtre est **personnelle** depuis le 10 décembre 2026 : ce sont les
+ * cinq dernières parties ET séances d'Entraînement de qui va jouer, manches de
+ * Playoffs comprises. Elle était commune au serveur — les cinq dernières
+ * parties de tout le monde —, ce qui allait à deux ; avec le jeu sans compte,
+ * deux inconnus se privaient l'un l'autre de questions, et un joueur revoyait
+ * celles de sa propre séance d'hier dès que d'autres avaient joué entre-temps.
  */
 const DUEL_NO_REPEAT_SESSIONS = 5;
 
@@ -45,6 +48,44 @@ async function corpusPourLeTirage(mode: "qcm" | "libre", theme: string | null, l
 }
 
 /**
+ * Les questions des cinq dernières parties et séances de `joueurs`, la plus
+ * récente d'abord — la fenêtre de non-répétition.
+ *
+ * Les bots n'y entrent pas : `bot:bip` est assis à toutes les tables, et ses
+ * parties récentes seraient celles de tout le monde. Les parties jouées sur
+ * le lot de démonstration (lib/duel/demo-questions.ts) non plus : elles
+ * n'excluent jamais rien, mais occupaient des places de la fenêtre et la
+ * vidaient.
+ */
+async function partiesRecentesDe(joueurs: readonly string[]): Promise<string[][]> {
+  const humains = [...new Set(joueurs)].filter((u) => !estBot(u));
+  if (humains.length === 0) return [];
+  const db = getDuelDb();
+  // shortcut: partie_joueur n'a pas d'index sur username, la sous-requête le parcourt ; en ajouter un (migration additive) quand la table dépassera la centaine de milliers de lignes.
+  const [parties, seances] = await Promise.all([
+    db
+      .select({ questionIds: partie.questionIds, createdAt: partie.createdAt })
+      .from(partie)
+      .where(inArray(partie.id, db.select({ id: partieJoueur.partieId }).from(partieJoueur).where(inArray(partieJoueur.username, humains))))
+      .orderBy(desc(partie.createdAt))
+      .limit(DUEL_NO_REPEAT_LOOKBACK)
+      .all(),
+    db
+      .select({ questionIds: soloSession.questionIds, createdAt: soloSession.createdAt })
+      .from(soloSession)
+      .where(inArray(soloSession.username, humains))
+      .orderBy(desc(soloSession.createdAt))
+      .limit(DUEL_NO_REPEAT_LOOKBACK)
+      .all(),
+  ]);
+  return [...parties, ...seances]
+    .filter((r) => !r.questionIds.some(isDemoQuestionId))
+    .sort((x, y) => y.createdAt.getTime() - x.createdAt.getTime())
+    .slice(0, DUEL_NO_REPEAT_SESSIONS)
+    .map((r) => r.questionIds);
+}
+
+/**
  * Picks the questions for a new duel, avoiding those the last few duels
  * already used.
  *
@@ -67,10 +108,9 @@ async function corpusPourLeTirage(mode: "qcm" | "libre", theme: string | null, l
  * - `exclure`, strict : les questions des manches précédentes du même
  *   Playoffs. Une question revue d'une manche à l'autre saute aux yeux ; elle
  *   n'est reprise que si le thème n'a vraiment plus de quoi remplir la manche.
- * - la fenêtre des dernières parties, qui se resserre plutôt que de rendre
- *   une manche incomplète. Elle regardait les duels ET les parties à
- *   plusieurs ; depuis le retrait du duel (4 octobre 2026), plus aucun ne
- *   s'écrit, et elle ne lit plus que les parties.
+ * - la fenêtre des dernières parties et séances de `joueurs` (voir
+ *   partiesRecentesDe), qui se resserre plutôt que de rendre une manche
+ *   incomplète. Sans joueur nommé, elle est vide.
  */
 export async function pickDuelQuestions(
   count: number,
@@ -78,31 +118,19 @@ export async function pickDuelQuestions(
   theme: string | null,
   exclure: string[] = [],
   langue: Langue = "fr",
+  joueurs: readonly string[] = [],
 ): Promise<string[]> {
   // Deux bases : le pool de questions appartient au contenu, la fenêtre de
-  // non-répétition regarde les parties récentes.
-  const db = getDuelDb();
+  // non-répétition (partiesRecentesDe) regarde les parties récentes.
   const tout = await corpusPourLeTirage(mode, theme, langue);
   const exclues = new Set(exclure);
   const horsMatch = tout.filter((q) => !exclues.has(q.id));
   const pool = horsMatch.length >= count ? horsMatch : tout;
 
-  // Les parties jouées sur le lot de démonstration (lib/duel/demo-questions.ts)
-  // n'excluent jamais rien — mais elles occupaient les cinq places de la
-  // fenêtre, et cinq d'affilée la vidaient entièrement : le tirage suivant
-  // reprenait les questions de la partie d'avant. Ce sont leurs QUESTIONS qui
-  // les écartent, et non leur hôte : un invité joue le corpus depuis le
-  // 9 décembre 2026, et ses parties comptent comme les autres.
-  const parties = await db
-    .select({ questionIds: partie.questionIds, hostUsername: partie.hostUsername, createdAt: partie.createdAt })
-    .from(partie)
-    .orderBy(desc(partie.createdAt))
-    .limit(DUEL_NO_REPEAT_LOOKBACK)
-    .all();
-  const recent = parties.filter((r) => !r.questionIds.some(isDemoQuestionId)).slice(0, DUEL_NO_REPEAT_SESSIONS);
+  const recent = await partiesRecentesDe(joueurs);
 
   for (let keep = recent.length; keep > 0; keep--) {
-    const used = new Set(recent.slice(0, keep).flatMap((r) => r.questionIds));
+    const used = new Set(recent.slice(0, keep).flat());
     const fresh = pool.filter((q) => !used.has(q.id));
     if (fresh.length >= count) {
       return shuffled(fresh)
@@ -135,8 +163,9 @@ export async function tirerPourLaPartie(
   theme: string | null,
   exclure: string[] = [],
   langue: Langue = "fr",
+  autresJoueurs: readonly string[] = [],
 ): Promise<{ questionIds: string[]; theme: string | null }> {
-  const questionIds = await pickDuelQuestions(count, mode, theme, exclure, langue);
+  const questionIds = await pickDuelQuestions(count, mode, theme, exclure, langue, [hote, ...autresJoueurs]);
   if (questionIds.length > 0 || mode !== "qcm" || !isDemoUsername(hote)) return { questionIds, theme };
   return { questionIds: pickDemoQuestionIds(count), theme: null };
 }

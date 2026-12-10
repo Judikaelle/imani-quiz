@@ -414,7 +414,9 @@ export async function modifierReglagesPartie(partieId: string, username: string,
   const theme = reglages.theme === undefined ? p.theme : themeRecevable(reglages.theme);
   const count = royale ? p.questionIds.length : borner(reglages.count ?? p.questionIds.length, BORNES.questions);
   if (count !== p.questionIds.length || theme !== p.theme) {
-    const tirage = await tirerPourLaPartie(p.hostUsername, count, p.mode, theme, [], langueDeLaPartie(p));
+    // Qui est déjà assis compte dans la fenêtre de non-répétition, pas l'hôte seul.
+    const assis = await db.select({ username: partieJoueur.username }).from(partieJoueur).where(eq(partieJoueur.partieId, p.id)).all();
+    const tirage = await tirerPourLaPartie(p.hostUsername, count, p.mode, theme, [], langueDeLaPartie(p), assis.map((j) => j.username));
     if (tirage.questionIds.length === 0) throw new Error("Aucune question disponible pour ce réglage.");
     maj.questionIds = tirage.questionIds;
     maj.theme = tirage.theme;
