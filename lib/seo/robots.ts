@@ -5,8 +5,8 @@ import { ADRESSE_DU_SITE } from "@/lib/seo/public";
  * Les robots des IA, nommés un à un et tous admis (décision de Pierre du
  * 8 décembre 2026) : ceux qui cherchent pour répondre à une question, et ceux
  * qui entraînent les modèles — c'est par eux qu'une IA connaît le jeu sans
- * aller le chercher. Le corpus reste derrière la connexion : ils ne lisent
- * que les pages publiques.
+ * aller le chercher. Ils ne lisent que les pages publiques — dont, depuis le
+ * 10 décembre 2026, les questions qui ont un dessin (lib/seo/questions.ts).
  *
  * Un robot nommé ne lit plus la règle `*` : chaque groupe porte donc ses
  * propres interdits.

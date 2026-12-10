@@ -43,6 +43,7 @@ export default async function AccueilPublic() {
     mainEntity: a.faq.map(({ q, r }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })),
   };
   const liens = [
+    { href: adresseEn("/questions", langue), label: t.questionsPubliques.titre },
     { href: adresseEn("/a-propos", langue), label: t.nav.titres.aPropos },
     { href: adresseEn("/accessibilite", langue), label: t.nav.titres.accessibilite },
     { href: adresseEn("/nouveautes", langue), label: t.nav.titres.nouveautes },

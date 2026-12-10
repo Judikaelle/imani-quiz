@@ -38,6 +38,7 @@ export function texteLlms(): string {
     page(adresseEn("/accessibilite", "en"), d.nav.titres.accessibilite, d.meta.pages.accessibilite),
     page(adresseEn("/a-propos", "en"), d.nav.titres.aPropos, d.meta.pages.aPropos),
     page(adresseEn("/nouveautes", "en"), d.nav.titres.nouveautes, d.meta.pages.nouveautes),
+    page(adresseEn("/questions", "en"), d.questionsPubliques.titre, d.questionsPubliques.description),
     "",
     `Current version: ${CHANGELOG[0].version} (${CHANGELOG[0].date}). Play at ${ADRESSE_DU_SITE}.`,
     "",
