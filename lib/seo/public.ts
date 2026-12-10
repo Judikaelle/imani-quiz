@@ -5,8 +5,9 @@ import type { Langue } from "@/lib/i18n/langues";
  * Ce qu'on montre sans compte, et dans quelle langue.
  *
  * Jusqu'au 8 décembre 2026, tout renvoyait à la connexion : un moteur de
- * recherche ou une IA ne lisait que l'écran de connexion. Quatre pages sont
- * désormais publiques — l'accueil, À propos, Accessibilité, Nouveautés —, et
+ * recherche ou une IA ne lisait que l'écran de connexion. Cinq pages sont
+ * désormais publiques — l'accueil, À propos, Accessibilité, Nouveautés, et
+ * depuis le 10 décembre les questions (une page chacune) —, et
  * chacune a deux adresses : sans préfixe en français, sous `/en` en anglais.
  *
  * La langue suit l'ADRESSE pour qui n'a pas de session, et non le navigateur :
@@ -23,7 +24,7 @@ import type { Langue } from "@/lib/i18n/langues";
 export const ADRESSE_DU_SITE = "https://imaniquiz.co";
 
 /** Les pages que tout le monde peut lire, sans préfixe de langue. */
-export const PAGES_PUBLIQUES = ["/", "/a-propos", "/accessibilite", "/nouveautes"] as const;
+export const PAGES_PUBLIQUES = ["/", "/a-propos", "/accessibilite", "/nouveautes", "/questions"] as const;
 
 /** L'en-tête que le proxy pose pour imposer la langue d'une page publique. */
 export const ENTETE_LANGUE = "x-tq-langue";
@@ -37,7 +38,8 @@ export type Aiguillage =
   | { type: "rediriger"; vers: string }
   | { type: "connexion"; suite: string };
 
-const estPublique = (chemin: string) => (PAGES_PUBLIQUES as readonly string[]).includes(chemin);
+/** Les pages listées, et chaque question publique sous `/questions/` (lib/seo/questions.ts). */
+const estPublique = (chemin: string) => (PAGES_PUBLIQUES as readonly string[]).includes(chemin) || /^\/questions\/[^/]+$/.test(chemin);
 
 /** L'adresse d'une page publique dans une langue. */
 export function adresseEn(chemin: string, langue: Langue): string {

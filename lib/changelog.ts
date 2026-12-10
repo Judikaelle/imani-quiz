@@ -150,6 +150,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.99.4",
+    date: "2026-12-10",
+    heure: "20:30",
+    pousseur: "Pierre",
+    title: "Les questions ont leur page",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Les questions qui ont un dessin ont chacune leur page**, lisible sans compte, en français et en anglais&nbsp;: l'énoncé et ses quatre propositions, puis la réponse à ouvrir — expliquée, avec ce qui cloche dans chaque mauvaise proposition, l'astuce, le dessin et ses sources. Toutes sont réunies sur la page «&nbsp;Questions du jeu&nbsp;», reliée à l'accueil.",
+      },
+      {
+        kind: "changement", coulisses: true,
+        text: "**Référencement**&nbsp;: les pages des questions entrent dans le plan du site (`sitemap.xml`) et dans `llms.txt`, avec leurs données structurées (`Quiz`). Seules sortent les questions vérifiées, et en anglais les traduites — voir lib/seo/questions.ts.",
+      },
+    ],
+  },
+  {
     version: "0.99.3",
     date: "2026-12-10",
     heure: "19:40",

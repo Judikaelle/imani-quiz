@@ -81,6 +81,25 @@ export const fr = {
       { q: "D'où viennent les questions ?", r: "Elles sont écrites et vérifiées une à une, et chacune s'explique après la réponse, avec une astuce pour la retenir." },
     ],
   },
+  /** Les pages publiques des questions (lib/seo/questions.ts) : lues sans compte, et par les moteurs. */
+  questionsPubliques: {
+    titre: "Questions du jeu",
+    description: "Des questions de culture générale d'Imani Quiz, vérifiées et expliquées : chacune avec sa réponse, une astuce pour la retenir, ses sources et un dessin.",
+    intro: "Quelques-unes des questions du jeu — celles qui ont un dessin. Essaie d'y répondre, puis ouvre la réponse : elle s'explique, avec une astuce pour la retenir et ses sources.",
+    compte: (n: number) => `${n} questions`,
+    voirLaReponse: "Voir la réponse",
+    bonneReponse: "La bonne réponse",
+    pourquoiPas: "Pourquoi pas les autres",
+    astuce: "Pour retenir",
+    sources: "Sources :",
+    dessin: (reponse: string) => `Dessin animé qui illustre la réponse : ${reponse}`,
+    jouerTitre: "D'autres questions comme celle-ci, à plusieurs ou en solo",
+    jouerTexte: "Un pseudo suffit pour jouer, sans compte, dans le navigateur.",
+    jouer: "Jouer",
+    toutes: "Toutes les questions",
+    autreLangue: "English version",
+    descriptionDeLaPage: (question: string) => `${question} La réponse expliquée, avec une astuce pour la retenir et ses sources.`,
+  },
   connexion: {
     accroche:
       "Même question, deux écrans. Mise sur ta certitude, garde ta série en vie, et découvre les points au projecteur.",

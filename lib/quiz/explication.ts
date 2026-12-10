@@ -98,6 +98,22 @@ export function explicationSourcee(
 }
 
 /**
+ * L'explication et TOUTES ses sources — les pages publiques des questions
+ * (lib/seo/questions.ts) les montrent chacune, là où le jeu n'en offre qu'une.
+ */
+export function detacherLesSources(texte: string | null | undefined): { texte: string; sources: SourceCitee[] } {
+  if (!texte) return { texte: "", sources: [] };
+  const urls = [...new Set((texte.match(ADRESSE) ?? []).map((u) => u.replace(/[).,;:»\]]+$/, "")))];
+  return {
+    texte: sansLaSource(texte),
+    sources: urls.flatMap((url) => {
+      const libelle = libelleDuSite(url);
+      return libelle ? [{ url, libelle }] : [];
+    }),
+  };
+}
+
+/**
  * Ce qui, devant un point, n'achève pas la phrase : une initiale (« J. R. R.
  * Tolkien ») ou une abréviation courante (« av. », « env. »). « J.-C. » n'en
  * est pas : une date s'y achève presque toujours, et la phrase avec elle.
