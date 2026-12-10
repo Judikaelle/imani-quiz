@@ -180,7 +180,7 @@ export const CHANGELOG: Release[] = [
       {
         kind: "changement",
         coulisses: true,
-        text: "**Outillage**&nbsp;: 291 entrées passées en coulisses (`coulisses: true`) — gardées dans `lib/changelog.ts` pour nous deux, tues à l’écran. Les branches de Tony du 9 décembre sont fusionnées et renumérotées en 0.98.0 (le salon) et 0.99.0 (l’Arène).",
+        text: "**Outillage**&nbsp;: 308 entrées passées en coulisses (291, puis les 17 qui commençaient encore par «&nbsp;Outillage&nbsp;») (`coulisses: true`) — gardées dans `lib/changelog.ts` pour nous deux, tues à l’écran. Les branches de Tony du 9 décembre sont fusionnées et renumérotées en 0.98.0 (le salon) et 0.99.0 (l’Arène).",
       },
     ],
   },
@@ -3170,7 +3170,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 33, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: Maria Callas y était «&nbsp;grecque d’origine américaine&nbsp;», quand elle est née à New York de parents grecs&nbsp;; Guillermo del Toro y était américain, quand il est mexicain&nbsp;; le Nouveau réalisme y comptait César et Niki de Saint Phalle parmi les signataires de 1960, quand ni l’un ni l’autre n’a signé&nbsp;; Nanook y chassait à l’arc, quand le film le montre au harpon. Quatre autres laissaient deux bonnes réponses ou dataient&nbsp;: un piège des reptiles désignait le même groupe, le Caucase sépare lui aussi l’Europe de l’Asie, et le pentathlon moderne a perdu l’équitation en 2025. Vingt-neuf énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Les grands-parents maternels d’Al PACINO venaient de CORLEONE&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 33 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; quatre y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Deux questions déjà vérifiées ne soufflent plus de réponse&nbsp;: celle sur Mario (lot 8) ne nomme plus Donkey Kong, celle sur Blizzard (lot 12) ne cite plus StarCraft.",
       },
     ],
@@ -3187,7 +3187,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 32, chacune avec deux sources.** Vingt et une portaient une erreur de fond&nbsp;: Elinor Ostrom y était la «&nbsp;seule&nbsp;» femme Nobel d’économie, quand Esther Duflo et Claudia Goldin l’ont suivie&nbsp;; Freud y était psychiatre, quand il était neurologue&nbsp;; la Coupe du monde de Fortnite y distribuait 100 millions de dollars, quand elle en distribuait 30&nbsp;; le Nobel de chimie y couronnait la structure de l’ADN, qui relève de celui de médecine&nbsp;; et neuf astuces apprenaient faux, de l’«&nbsp;Eurêka&nbsp;» d’Archimède à la «&nbsp;fin du monde&nbsp;» de Doom. Trois questions changent de sujet&nbsp;: la théorie atomique de Dalton devient la loi des proportions multiples, Titanic devient Jurassic Park, le prix Nobel devient l’Académie qui le décerne. Vingt-neuf énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Deux au CUBE font 8&nbsp;: autant que les sommets d’un CUBE&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 32 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; seize y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question vérifiée sur Mircea Eliade (lot 10) ne cite plus «&nbsp;Le Sacré et le Profane&nbsp;», réponse d’une question du lot.",
       },
     ],
@@ -3204,7 +3204,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 31, chacune avec deux sources.** Dix portaient une erreur de fond&nbsp;: Grothendieck y naissait apatride, quand il l’est devenu en 1940&nbsp;; Serre y recevait la première médaille Fields, quand il en est le plus jeune lauréat&nbsp;; Simone Biles y était la gymnaste la plus décorée de l’histoire olympique, quand Larissa Latynina compte dix-huit médailles&nbsp;; le blé y avait un génome de 32 milliards de paires de bases, quand c’est celui de l’axolotl&nbsp;; un piège citait «&nbsp;Ragazzi de vie&nbsp;», un titre qui n’existe pas. Deux questions en double changent de sujet&nbsp;: la fusion nucléaire devient le fer, l’anomie de Durkheim le suicide altruiste. Le Real Madrid reste à quinze Coupes d’Europe&nbsp;: le PSG a gagné les finales 2025 et 2026. Vingt-six énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Un XV de rugby aligne 15 joueurs&nbsp;: un par Coupe d’Europe du Real Madrid&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 31 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question sur André Breton, désormais tirée de «&nbsp;Nadja&nbsp;», ne nomme plus le surréalisme&nbsp;: une question du lot 27 perd ainsi sa marque.",
       },
     ],
@@ -3221,7 +3221,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 30, chacune avec deux sources.** Onze portaient une erreur de fond&nbsp;: la loi de Raoult y datait de 1882, quand elle date de 1887&nbsp;; Michel-Ange y peignait la Sixtine allongé sur un échafaudage, quand il travaillait debout, la tête renversée&nbsp;; le traité de Tordesillas y était arbitré par le pape, quand les deux couronnes l’ont négocié seules&nbsp;; les insectes y faisaient plus des trois quarts des espèces animales, quand ils en font deux tiers. Une question en double change de sujet&nbsp;: la mole devient la candela. Vingt-cinq énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Thorgal, le héros de BD, s’appelle ÆGIRsson&nbsp;: le fils d’Ægir, le géant de la mer&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 30 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; quatre y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question vérifiée sur Enkidu (lot 9) ne nomme plus Gilgamesh, réponse d’une question du lot.",
       },
     ],
@@ -3238,7 +3238,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 29, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: le Vatican y faisait 0,49&nbsp;km², quand il en fait 0,44&nbsp;; l’Eurêka d’Archimède y saluait la poussée qui porte son nom, quand il saluait la couronne de Hiéron&nbsp;; le premier transistor y était «&nbsp;bipolaire&nbsp;», quand il était à contact ponctuel&nbsp;; Golding y recevait le Nobel pour Sa Majesté des Mouches, quand le prix couronne l’ensemble de ses romans. Deux questions en double changent de sujet&nbsp;: Louis XVI devient Marie-Antoinette, l’acide du vinaigre la fermentation acétique. Trente-deux énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;Dans la Théorie générale, le multiplicateur se note k&nbsp;: un K comme KAHN&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 29 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; cinq y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. La question vérifiée sur Thétis (lot 9) ne nomme plus Achille, réponse d’une question du lot.",
       },
     ],
@@ -3255,7 +3255,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 28, chacune avec deux sources.** Quatorze portaient une erreur de fond&nbsp;: Crozier y fondait la sociologie des organisations en 1977, quatorze ans trop tard&nbsp;; Jonathan Milan y était le premier sous les quatre minutes en poursuite, quand il est le quatrième&nbsp;; L’Oiseau dans l’espace de Brâncuși y comptait vingt-huit versions, quand il en a seize&nbsp;; l’énoncé sur Ceva donnait deux fois sa réponse. Un record est tombé&nbsp;: depuis sa ressortie, Avengers: Endgame a repris à Avatar la tête du box-office mondial, début octobre 2026. Vingt-six énoncés sont réécrits. Les astuces restent des crochets&nbsp;: «&nbsp;WEDNESday, le jour d’Odin, précède THURSday, celui de Thor&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 28 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; six y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Deux questions en double changent de sujet (le mouvement contraire, Niko Tinbergen), et deux questions déjà vérifiées ne soufflent plus de réponse&nbsp;: celles sur Hel (lot 8) et sur David (lot 6) ne nomment plus Angrboda ni le Serment des Horaces.",
       },
     ],
@@ -3272,7 +3272,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 27, chacune avec deux sources.** Douze portaient une erreur de fond&nbsp;: Epic Games y serait né «&nbsp;Epic MegaGames&nbsp;», quand Tim Sweeney publiait d’abord sous le nom de Potomac Computer Systems&nbsp;; Ganna y prenait le record de l’heure à Campenaerts, quand il le prit à Dan Bigham&nbsp;; l’abeille y pollinisait seule un tiers des cultures&nbsp;; Marco Bellocchio y était dit mort, quand il est vivant. Deux faits avaient vieilli&nbsp;: Klose n’a plus le record de buts en Coupe du monde depuis le Mondial 2026, et Tokyo n’est plus la plus grande agglomération du monde. Trente-deux énoncés sont réécrits, dont celui qui donnait sa réponse («&nbsp;de mai 1968&nbsp;» pour Mai 68). Les astuces restent des crochets&nbsp;: «&nbsp;il y a de l’EAU dans ThorEAU&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 27 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; sept y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Une question déjà vérifiée ne souffle plus de réponse&nbsp;: celle sur le Nobel des Joliot-Curie ne donne plus l’année (lot 2). La question sur la sublimation, en double, demande désormais la condensation solide.",
       },
     ],
@@ -3289,7 +3289,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 26, chacune avec deux sources.** Douze portaient une erreur de fond&nbsp;: John Glenn y revérifiait les calculs de Katherine Johnson, quand c’est lui qui exigea qu’elle refasse ceux de l’ordinateur&nbsp;; Anselme y était archevêque de Cantorbéry en écrivant le Proslogion, quinze ans trop tôt&nbsp;; Hermès y portait un casque, quand c’est un chapeau&nbsp;; un match de tennis s’y jouait «&nbsp;en cinq sets gagnants&nbsp;». Deux faits avaient vieilli&nbsp;: selon l’ONU, la plus grande agglomération du monde est désormais Jakarta, et la Nouvelle-Zélande ne compte plus que quatre moutons par habitant. Vingt-trois énoncés sont réécrits, dont celui qui donnait sa réponse («&nbsp;la loi des 10&nbsp;%&nbsp;»). Les astuces restent des crochets&nbsp;: «&nbsp;Duel de STONE aux Oscars 2024&nbsp;», sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 26 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; huit y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Deux questions déjà vérifiées ne soufflent plus de réponse&nbsp;: celle sur Balor ne nomme plus Lug (lot 6), celle sur les ventes de Terraria plus son studio.",
       },
     ],
@@ -3323,7 +3323,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 24, chacune avec deux sources.** Huit portaient une erreur de fond&nbsp;: Jørn Utzon n’aurait pas été invité à l’inauguration de son Opéra de Sydney, quand les archives gardent l’invitation et son refus&nbsp;; la grippe espagnole aurait «&nbsp;suivi&nbsp;» la Grande Guerre, quand elle frappe dès 1918&nbsp;; le rocher de Sisyphe redescendait une fois au sommet, quand il retombe juste avant&nbsp;; un studio proposé pour Metroid Dread n’existait pas. Vingt-huit énoncés sont réécrits&nbsp;: certains contenaient leur propre réponse (l’esprit de sel, les quatre carrés de Lagrange), d’autres écartaient leurs pièges ou soufflaient la réponse d’une autre question. Les astuces suivent la règle du 10 octobre&nbsp;: un crochet pour s’en souvenir (MAIman a tiré le premier laser en MAI), sinon rien.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 24 dans Debug › Corpus**, où son filtre retrouve les 50 questions&nbsp;; cinq y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Le doute du lot 19 sur Schumacher et Hamilton est levé&nbsp;: la question sur Hamilton ne nomme plus Schumacher.",
       },
     ],
@@ -3532,7 +3532,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 23, chacune avec deux sources.** Dix-neuf portaient une erreur de fond&nbsp;: les arthropodes y formaient un «&nbsp;règne&nbsp;» du vivant, quand ils sont un embranchement du règne animal&nbsp;; les plaquettes y étaient des cellules, quand ce sont des fragments de cellules&nbsp;; Nadar y «&nbsp;prêtait&nbsp;» aux impressionnistes l’atelier qu’ils lui ont loué&nbsp;; le Mont-Saint-Michel y redevenait une île à chaque marée haute, quand seules les grandes marées l’encerclent. Trente-quatre énoncés sont réécrits, parce qu’ils écartaient d’eux-mêmes leurs pièges ou soufflaient une réponse. En ligne depuis le 8 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 23 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; cinq d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Deux doutes anciens s’allègent&nbsp;: la question sur Vernon Smith ne nomme plus Daniel Kahneman (lot 18), ni celle d’Orgueil et Préjugés Jane Austen (lot 15).",
       },
     ],
@@ -3549,7 +3549,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 22, chacune avec deux sources.** Quinze portaient une erreur de fond&nbsp;: le baseball y était surnommé «&nbsp;roi des sports&nbsp;», quand le surnom attesté est «&nbsp;passe-temps national&nbsp;»&nbsp;; les cinquante Danaïdes y avaient toutes tué leur mari, alors qu’Hypermnestre épargna le sien&nbsp;; le théorème de Stone-Weierstrass y était faux, faute d’une hypothèse&nbsp;; Keira Knightley y devenait la doublure de Natalie Portman, dont elle jouait le leurre. Trente-cinq énoncés sont réécrits, parce qu’ils écartaient d’eux-mêmes leurs pièges, soufflaient une réponse ou se prêtaient à deux lectures&nbsp;; celui du Styx porte désormais sur le serment des dieux, la barque de Charon passant l’Achéron chez la plupart des auteurs grecs. En ligne depuis le 8 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 22 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; onze d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Les doutes qu’ouvrait le Nobel de littérature 2026, allé à Anne Carson, sont relus&nbsp;: celui de Mahfouz est levé, ceux de Patrick White et de Houellebecq sont mis à jour, et celui de God of War (lot 19) tombe avec la question du studio, reformulée.",
       },
     ],
@@ -3583,7 +3583,7 @@ export const CHANGELOG: Release[] = [
         text: "**50 autres questions vérifiées, le lot 20, chacune avec deux sources.** Dix portaient une erreur de fond&nbsp;: Berne y était la «&nbsp;capitale officielle&nbsp;» de la Suisse, qui n’en désigne aucune&nbsp;; Truffaut aurait sacrifié «&nbsp;tous les films de la Nouvelle Vague&nbsp;» pour «&nbsp;Les Enfants du paradis&nbsp;», quand il parlait des siens&nbsp;; Kipchoge n’aurait «&nbsp;jamais détenu&nbsp;» le record du monde du marathon, qu’il a battu deux fois. Deux faits avaient vieilli&nbsp;: Sébastien Ogier a rejoint Loeb à neuf titres en 2025, et la collision d’Andromède avec la Voie lactée n’est plus attendue dans 4,5 milliards d’années. Vingt-six questions écartaient d’elles-mêmes leurs pièges ou soufflaient une réponse&nbsp;: elles sont réécrites. En ligne depuis le 8 octobre, comme les lots précédents.",
       },
       {
-        kind: "ajout",
+        kind: "ajout", coulisses: true,
         text: "Outillage&nbsp;: **le lot 20 dans Debug › Corpus**, où son filtre retrouve les 50 questions, à relire et à retoucher&nbsp;; sept d’entre elles y portent la marque «&nbsp;pas sûre&nbsp;», avec leur motif. Celle de la question sur Sonic, au lot 19, est levée&nbsp;: la question sur Sega ne le nomme plus.",
       },
     ],
@@ -4523,7 +4523,7 @@ export const CHANGELOG: Release[] = [
         text: "**On traversait un écran « Chargement » juste avant le couronnement.** Une partie finie dont le classement n\u2019est pas encore arrivé passe par un temps d\u2019attente&nbsp;; on y voyait la roue générique du cadriciel, la même qu\u2019au chargement d\u2019une page, au moment le plus important du mode. L\u2019attente n\u2019a pas changé de durée — ce qu\u2019elle montre, si. **Et la place laissée vide par une figure qui vient de tomber se voit enfin**&nbsp;: elle était écrite dans la feuille de style, commentée, et branchée nulle part.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **un seul ressort pour tout le mode.** Les durées et les courbes du Battle Royale étaient éparpillées&nbsp;; elles sont désormais nommées au même endroit, et tout ce qui arrive, rebondit ou se pose passe par un vrai ressort — raideur 170, amortissement 16, masse 1,3 — résolu une fois et figé en courbe. Il dépasse de 13 % puis revient&nbsp;: c\u2019est ce dépassement qu\u2019on reconnaît d\u2019un écran à l\u2019autre. Les courbes de Bézier ne servent plus qu\u2019aux fondus et aux chutes.",
       },
       {
@@ -4589,7 +4589,7 @@ export const CHANGELOG: Release[] = [
         text: "Outillage&nbsp;: **la cadence du balayage ne peut plus différer d'un côté à l'autre.** Le serveur date la question suivante et le navigateur joue la grille en recalculant la même formule, terme pour terme&nbsp;; une cadence qui dépend de l'effectif est exactement le cas qu'une docstring du mode redoutait. Plutôt que de la renseigner aux sept endroits qui l'appellent, on a **retiré son paramètre**&nbsp;: la fonction la calcule elle-même, et en passer une autre ne s'écrit plus. Le canari qui épingle le pire délai d'attente a rougi deux fois de suite comme il devait — 173 699 → 165 199 → 166 299 ms — et c'est sa consigne qui a été suivie à chaque fois. Le compte de trafic du mode monte de 3,2 à 4,3 requêtes par seconde à cinquante&nbsp;: c'est de l'arithmétique et non une régression, le même nombre de requêtes tenant dans un cycle plus court.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **le Battle Royale prenait le rouge du « faux » comme couleur d'identité**, jusqu'à peindre « Lancer la royale » exactement comme le bouton « Quitter » posé juste à côté. Le mode prend l'or — la couleur du dernier debout, que la couronne du salon portait déjà — et le rouge est rendu au dégât.",
       },
     ],
@@ -4658,7 +4658,7 @@ export const CHANGELOG: Release[] = [
         text: "En Battle Royale, **une table de cinquante se réunit sans réunir cinquante personnes**&nbsp;: quarante-neuf bots, soit sept exemplaires de chacun des sept caractères. Un exemplaire est un joueur entier&nbsp;— son nom («&nbsp;🤖&nbsp;Bip&nbsp;2&nbsp;»), sa figure, et son plan à lui&nbsp;: deux Bip d'une même partie ne répondent plus à la même milliseconde, avec le même verdict et la même certitude. Personne n'y porte la figure d'un autre, et c'est à cela que servaient les cinquante figures de cette même livraison. Le Multijoueur classique et les Playoffs restent à sept bots, un par caractère, avec exactement les mêmes noms et les mêmes figures qu'avant. Rien n'est encore jouable&nbsp;— le mode ne s'ouvre depuis aucun écran, et c'est la pièce qui manque pour que les parcours puissent enfin éprouver une royale&nbsp;— et rien à migrer&nbsp;: ces noms tiennent dans la colonne qui les portait déjà, et le premier exemplaire continue de s'appeler `bot:bip`.",
       },
       {
-        kind: "correctif",
+        kind: "correctif", coulisses: true,
         text: "Outillage&nbsp;: **deux hasards d'un bot devaient devenir les siens, deux autres surtout pas.** Son plan&nbsp;— heure de réponse, verdict, certitude&nbsp;— et la mauvaise réponse qu'il choisit «&nbsp;à soi&nbsp;» se tirent désormais de l'exemplaire et non du caractère&nbsp;: sans ça les sept Bip d'une royale décidaient tous la même chose, et deux qui se trompaient chacun pour son compte cochaient la même proposition. La question-piège et la mauvaise réponse du troupeau, elles, ne portent toujours aucun identifiant de bot&nbsp;— c'est précisément ce qui fait qu'un piège attrape tout le monde d'un coup et que les moutons se retrouvent groupés. Les individualiser «&nbsp;par cohérence&nbsp;» aurait cassé les deux mécaniques&nbsp;; deux tests de longue date les gardent, et on a vérifié qu'ils rougissent bien quand on s'y essaie.",
       },
       {
@@ -4715,7 +4715,7 @@ export const CHANGELOG: Release[] = [
         text: "**Playoffs à plusieurs&nbsp;: plus de « Manche suivante » sur un match déjà joué.** Entre la fin d'une manche et la seconde où le match s'en aperçoit, le classement proposait de lancer la suivante alors que le match était décidé&nbsp;: le bouton se grisait trois secondes et rien n'arrivait — et passer par le menu principal à cet instant quittait la partie sans demander confirmation. Le pied du classement lisait un état venu d'un autre relevé que celui qui l'avait fait apparaître&nbsp;; il attend maintenant que le match ait compté la manche avant de proposer quoi que ce soit.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage&nbsp;: **une partie de Battle Royale ne s'arrête plus au bout de sa liste de questions**. Elle se rallonge d'elle-même par lots de vingt, sans jamais reposer une question déjà posée, et ne se termine plus que sur le dernier debout — ou faute de vivier, ce qui reste un résultat et non une panne. Une royale n'est donc plus bornée à trente questions. Au passage, le corpus n'est plus relu en entier à chaque tirage&nbsp;: il est gardé une minute en mémoire, sans quoi cinquante tirages simultanés liraient cent soixante-quinze mille lignes en un instant. Rien n'est encore jouable&nbsp;: le transport puis l'écran suivent. Rien à migrer, cette étape ne touche pas au schéma.",
       },
       {
@@ -4815,7 +4815,7 @@ export const CHANGELOG: Release[] = [
         text: "**Le « boing » laisse sa place au « posé »** : les titres et les boutons arrivent un peu grands et penchés, puis se plaquent à leur place, comme un sticker pressé du pouce — sans rebond. Au Banc, l'entrée « rebond » et l'animation de macaron du même nom sont remplacées ; un profil qui les utilisait reçoit le posé.",
       },
       {
-        kind: "changement",
+        kind: "changement", coulisses: true,
         text: "Outillage : **le profil servi aux joueurs coche « reste indéfiniment » et « s'empile »** — c'est la règle du jeu. Les deux cases et la durée du sticker restent au Banc pour essayer autre chose. La mécanique du décollement vit dans `components/stickers/pelable.tsx`, la planche des stickers détachés dans `lib/stickers/planche.ts`.",
       },
     ],
