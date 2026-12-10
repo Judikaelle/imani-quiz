@@ -185,8 +185,8 @@ describe("les dates", () => {
   it("deux livraisons du même jour disent toutes deux leur heure", () => {
     // L'heure est facultative en général — les plus anciennes n'en ont pas.
     // Mais le jour où deux livraisons le partagent, elle devient le seul
-    // moyen de les distinguer à l'écran : sans elle, deux cartes affichent
-    // la même chose et on ne sait plus laquelle on lit.
+    // moyen de les distinguer pour nous deux. L'écran des joueurs ne l'affiche
+    // plus depuis le 10 décembre 2026 ; le fichier la garde.
     const parJour = new Map<string, typeof CHANGELOG>();
     for (const r of CHANGELOG) parJour.set(r.date, [...(parJour.get(r.date) ?? []), r]);
     for (const [jour, livraisons] of parJour) {

@@ -367,7 +367,16 @@ async function creerMancheDuMatch(
   );
   // Un invité devant un corpus vide tire dans le lot de démonstration, sans
   // matière — voir tirerPourLaPartie.
-  const tirage = await tirerPourLaPartie(match.hostUsername, match.roundQuestions, match.mode, theme, dejaPosees, langueDeLaPartie(match));
+  // La fenêtre de non-répétition est celle de toute la table, et non de l'hôte seul.
+  const tirage = await tirerPourLaPartie(
+    match.hostUsername,
+    match.roundQuestions,
+    match.mode,
+    theme,
+    dejaPosees,
+    langueDeLaPartie(match),
+    roster.map((j) => j.username),
+  );
   const questionIds = tirage.questionIds;
   if (questionIds.length === 0) throw new Error(`Aucune question disponible pour le thème de la manche ${round}.`);
 

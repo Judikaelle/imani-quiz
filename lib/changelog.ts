@@ -150,8 +150,26 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.99.2",
+    date: "2026-12-10",
+    heure: "19:13",
+    pousseur: "Pierre",
+    title: "Tes questions, pas celles des autres",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le jeu évite les questions que TU viens de voir**, et non plus celles de tout le monde&nbsp;: il retient tes cinq dernières parties et séances d’Entraînement, de toute la table pour une manche de Playoffs. Avant, une séance d’Entraînement ne comptait pas, et les parties des autres te privaient de questions que tu n’avais jamais eues.",
+      },
+      {
+        kind: "correctif",
+        text: "**L’onglet du navigateur a son icône partout**&nbsp;: `/favicon.ico` existe, et `www.imaniquiz.co` mène à imaniquiz.co.",
+      },
+    ],
+  },
+  {
     version: "0.99.1",
     date: "2026-12-10",
+    heure: "18:40",
     pousseur: "Pierre",
     title: "Des nouveautés pour les joueurs",
     entries: [
