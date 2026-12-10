@@ -7,6 +7,7 @@ import { Autocollant, Figure, signe } from "@/components/multi/reveal-pieces";
 import { playerName } from "@/lib/duel/display";
 import type { Course } from "@/lib/multi/course-au-classement";
 import { emphaseDe, emphaseDuReclassement } from "@/lib/multi/emphase-du-classement";
+import { COURBE_QUI_DESCEND, COURBE_QUI_MONTE, GRAND_RECLASSEMENT_MS, mouvementsDuReclassement, nouveauMeneur } from "@/lib/multi/grand-reclassement";
 import type { LigneDeRecap } from "@/lib/multi/etat";
 import { type mouvementsDe, VEDETTE_EN_PLACE_MS, type Vedette } from "@/lib/multi/reveal";
 import type { Trappes } from "@/lib/multi/trappes";
@@ -41,6 +42,7 @@ export function ClassementEnDirect({
   vedettes,
   colonnes = 1,
   epure = false,
+  remplir = false,
 }: {
   /** Pour nommer l'autocollant de rang — voir Autocollant. */
   questionId: string;
@@ -77,6 +79,14 @@ export function ClassementEnDirect({
    * d'écran : l'addition reste, hors de la vue.
    */
   epure?: boolean;
+  /**
+   * REMPLIR (l'Arène, Tony, 9 décembre 2026 : « rends sa taille dynamique ») :
+   * le classement prend toute la hauteur de sa colonne et ses lignes se la
+   * partagent — grandes à deux, serrées à huit, jamais plus de 6,2 rem —, leur
+   * texte et leur figure à l'échelle de la ligne. Centré dans la hauteur
+   * quand il n'en a pas besoin de toute.
+   */
+  remplir?: boolean;
 }) {
   const tr = useT().multi.classement;
   const apres = elapsed >= reclassement;
@@ -88,6 +98,16 @@ export function ClassementEnDirect({
   const ECART = 0.75;
   /** La place d'un rang : sa colonne, puis sa rangée dans la colonne. */
   const place = (k: number) => {
+    if (remplir)
+      // Mesuré par le conteneur (l'`ol`, `container-type: size`) : `--pas` se calcule dans la ligne.
+      return {
+        ["--pas" as string]: `min(100cqh / ${rangees}, 6.2rem)`,
+        top: `calc((100cqh - ${rangees} * var(--pas)) / 2 + ${k} * var(--pas))`,
+        left: 0,
+        width: "100%",
+        height: "calc(var(--pas) - 0.55rem)",
+        fontSize: "clamp(0.85rem, calc(var(--pas) * 0.21), 1.2rem)",
+      };
     const col = Math.floor(k / rangees);
     return {
       top: `${(k % rangees) * pas}rem`,
@@ -100,6 +120,16 @@ export function ClassementEnDirect({
   const plancher = bas - Math.max(3, (haut - bas) * 0.35);
   const part = (x: number) => Math.min(1, Math.max(0, (x - plancher) / Math.max(1, haut - plancher))) * 100;
   const moi = mouvements.lignes.find((l) => l.username === username);
+  // LE GRAND RECLASSEMENT (épuré, l'Arène — lib/multi/grand-reclassement.ts) : pendant le calcul
+  // des points, l'ordre d'avant ne bouge pas ; à la fin, chaque ligne voyage vers sa place.
+  const stable = (cle: (l: (typeof mouvements.lignes)[number]) => number) =>
+    [...mouvements.lignes].sort((a, b) => cle(a) - cle(b) || joueurs.indexOf(a.username) - joueurs.indexOf(b.username)).map((l) => l.username);
+  const ordreAvant = stable((l) => (mouvements.premiere ? 0 : l.rangAvant));
+  const ordreApres = stable((l) => l.rangApres);
+  const voyages = epure ? new Map(mouvementsDuReclassement(ordreAvant, ordreApres).map((m) => [m.username, m])) : null;
+  const d = elapsed - reclassement;
+  const meneur = epure ? nouveauMeneur(ordreAvant, ordreApres) : null;
+  const enGrand = epure && d >= 0 && d < GRAND_RECLASSEMENT_MS;
   // Le ✓ ou le ✗ de chacun, quand sa tuile se décide ; un silence, au verdict.
   const marque = (u: string): { texte: string; couleur: string } | null => {
     const r = ligne.reponses[u];
@@ -110,7 +140,7 @@ export function ClassementEnDirect({
   };
 
   return (
-    <section aria-label={tr.titre} className="flex min-w-0 flex-col" data-classement-en-direct="">
+    <section aria-label={tr.titre} className={`flex min-w-0 flex-col ${remplir ? "h-full" : ""}`} data-classement-en-direct="">
       {epure ? (
         <h2 className="sr-only">{tr.titre}</h2>
       ) : (
@@ -120,18 +150,33 @@ export function ClassementEnDirect({
         </>
       )}
       <ol
-        className="relative rounded-3xl transition-shadow"
+        className={`relative rounded-3xl transition-shadow ${remplir ? "min-h-0 flex-1 [container-type:size]" : ""}`}
         aria-label={tr.provisoire}
         style={{
-          height: `${rangees * pas}rem`,
+          height: remplir ? undefined : `${rangees * pas}rem`,
           boxShadow: c.lent ? "0 0 0 4px var(--candy-gold), 0 0 34px color-mix(in srgb, var(--candy-gold) 45%, transparent)" : undefined,
         }}
       >
         {mouvements.lignes.map((l) => {
           const u = l.username;
           const bouge = l.rangAvant - l.rangApres;
+          const voyage = voyages?.get(u) ?? null;
+          // Arrivée à sa nouvelle place : son rang bascule à ce moment-là.
+          const arrivee = voyage ? voyage.depart + voyage.duree : 0;
+          const posee = voyage ? d >= arrivee : apres;
           // Avant la première question, il n'y avait pas de rang : on attend la fin de la course.
-          const rang = apres ? l.rangApres : mouvements.premiere && !c.finie ? "–" : c.rangs.get(u);
+          const rang = epure
+            ? posee
+              ? l.rangApres
+              : mouvements.premiere
+                ? "–"
+                : l.rangAvant
+            : apres
+              ? l.rangApres
+              : mouvements.premiere && !c.finie
+                ? "–"
+                : c.rangs.get(u);
+          const indice = voyage ? (d >= 0 ? voyage.vers : voyage.de) : c.ordre.indexOf(u);
           const piece = c.vague ? pieceDe(c.vague, u, ligne) : c.finie ? { texte: signe(l.apres - l.avant), fond: fondDuTotal(l.apres - l.avant) } : null;
           const depart = c.vague && c.vague.delta[u] ? c.vague.depart[u] : null;
           const m = marque(u);
@@ -140,9 +185,10 @@ export function ClassementEnDirect({
           const sticker = !epure && mouvements.sticker?.username === u && elapsed >= stickerDuTableau ? mouvements.sticker : null;
           // L'emphase (lib/multi/emphase-du-classement.ts) : l'or de la tête, le vert de qui double, le rouge de
           // qui est doublé, le blanc d'une égalité — puis, au reclassement, les grands bonds.
-          const em = t >= 0 && !partis.includes(u) ? emphaseDe(course, t, u) : null;
+          // Épuré : pas de lueur en cours de route — tout se joue au grand reclassement.
+          const em = !epure && t >= 0 && !partis.includes(u) ? emphaseDe(course, t, u) : null;
           // À la première question, il n'y avait pas de rang d'avant : pas de bond à fêter.
-          const bond = emphaseDuReclassement(mouvements.premiere ? 0 : bouge, elapsed - reclassement);
+          const bond = emphaseDuReclassement(mouvements.premiere || epure ? 0 : bouge, elapsed - reclassement);
           const vert = Math.max(em?.monte ?? 0, bond.monte);
           const rouge = Math.max(em?.recule ?? 0, bond.recule);
           const lumiere = lumiereDeLigne(em?.tete ?? 0, vert, rouge, em?.egal ?? 0);
@@ -150,14 +196,35 @@ export function ClassementEnDirect({
             <li
               key={u}
               data-ligne={u}
-              className="multi-ligne candy-card absolute isolate grid grid-cols-[1.4rem_2rem_minmax(0,1fr)_auto_2.6rem] items-center gap-2 px-3"
+              className={`multi-ligne candy-card absolute isolate grid items-center ${
+                remplir ? "grid-cols-[1.5em_2.4em_minmax(0,1fr)_auto_2.9em] gap-[0.55em] px-[0.8em]" : "grid-cols-[1.4rem_2rem_minmax(0,1fr)_auto_2.6rem] gap-2 px-3"
+              } ${
+                enGrand && voyage
+                  ? `reclasse-leve ${voyage.courbe === "monte" ? "reclasse-monte" : voyage.courbe === "descend" ? "reclasse-recule" : ""} ${meneur === u ? "reclasse-meneur" : ""}`
+                  : ""
+              }`}
               style={{
-                ...place(c.ordre.indexOf(u)),
-                height: `${pas - 0.45}rem`,
+                ...place(indice),
+                ...(epure
+                  ? {
+                      transition:
+                        d >= 0 && voyage && voyage.duree > 0
+                          ? `top ${voyage.duree}ms ${voyage.courbe === "monte" ? COURBE_QUI_MONTE : COURBE_QUI_DESCEND} ${voyage.depart}ms, background-color 0.4s`
+                          : "background-color 0.4s",
+                      ["--reclasse-arrivee" as string]: `${arrivee}ms`,
+                      ["--reclasse-depart" as string]: `${voyage?.depart ?? 0}ms`,
+                      ["--reclasse-duree" as string]: `${arrivee + 420}ms`,
+                    }
+                  : {}),
+                ...(remplir ? {} : { height: `${pas - 0.45}rem` }),
                 borderColor: u === username ? "var(--candy-gold)" : undefined,
                 boxShadow: lumiere ?? undefined,
                 transform: em?.secousse ? `translateX(${em.secousse.toFixed(1)}px)` : undefined,
-                zIndex: lumiere ? 2 : undefined,
+                // Qui monte passe devant qui descend, au grand reclassement. Ce choix était écrit
+                // dans le bloc épuré, puis écrasé ici par `lumiere ? 2 : undefined` : toutes les
+                // lignes se croisaient au même étage, et celle qui montait passait sous les autres
+                // (9 décembre 2026).
+                zIndex: epure && enGrand ? (voyage?.courbe === "monte" ? 4 : voyage?.courbe === "descend" ? 2 : 3) : lumiere ? 2 : undefined,
                 opacity: partis.includes(u) ? 0.55 : undefined,
                 background:
                   em && em.tete > 0.02
@@ -169,16 +236,33 @@ export function ClassementEnDirect({
                       : undefined,
               }}
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 -z-10 rounded-[inherit]"
-                style={{
-                  width: `${part(c.scores[u])}%`,
-                  background: u === username ? "color-mix(in srgb, var(--candy-gold) 24%, transparent)" : "color-mix(in srgb, var(--foreground) 9%, transparent)",
-                }}
-              />
-              {em?.reflet != null && (
-                <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+              {enGrand && meneur === u && <span aria-hidden="true" className="reclasse-eclat" />}
+              {/* Les calques de fond — la barre du score, les points qui arrivent, le reflet — dans un
+                  cadre qui épouse l'arrondi de la ligne. Posés à même la ligne, le morceau qui arrive
+                  était un rectangle à angles droits en travers d'elle, et la barre s'arrondissait aux
+                  deux bouts au milieu (Tony, 2 décembre 2026). Les barres finissent en arrondi. */}
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+                <span
+                  className="absolute inset-y-0 left-0 rounded-r-full"
+                  style={{
+                    width: `${part(c.scores[u])}%`,
+                    background: u === username ? "color-mix(in srgb, var(--candy-gold) 24%, transparent)" : "color-mix(in srgb, var(--foreground) 9%, transparent)",
+                  }}
+                />
+                {depart !== null && (
+                  <span
+                    className="absolute inset-y-0 rounded-r-full"
+                    style={{
+                      left: `${Math.min(part(depart), part(c.scores[u]))}%`,
+                      width: `${Math.abs(part(c.scores[u]) - part(depart))}%`,
+                      background:
+                        c.scores[u] >= depart
+                          ? "color-mix(in srgb, var(--foreground) 22%, transparent)"
+                          : "repeating-linear-gradient(135deg, color-mix(in srgb, var(--candy-lose) 70%, transparent) 0 5px, color-mix(in srgb, var(--candy-lose) 30%, transparent) 5px 10px)",
+                    }}
+                  />
+                )}
+                {em?.reflet != null && (
                   <span
                     className="absolute inset-y-0 w-2/5"
                     style={{
@@ -187,24 +271,12 @@ export function ClassementEnDirect({
                       background: "linear-gradient(90deg, transparent, color-mix(in srgb, white 70%, transparent), transparent)",
                     }}
                   />
+                )}
+              </span>
+              <span className={`relative font-mono font-black text-muted-foreground ${remplir ? "text-[0.95em]" : "text-sm"}`}>
+                <span key={String(rang)} className={epure && posee && enGrand ? "reclasse-rang" : undefined}>
+                  {rang}
                 </span>
-              )}
-              {depart !== null && (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 -z-10"
-                  style={{
-                    left: `${Math.min(part(depart), part(c.scores[u]))}%`,
-                    width: `${Math.abs(part(c.scores[u]) - part(depart))}%`,
-                    background:
-                      c.scores[u] >= depart
-                        ? "color-mix(in srgb, var(--foreground) 22%, transparent)"
-                        : "repeating-linear-gradient(135deg, color-mix(in srgb, var(--candy-lose) 70%, transparent) 0 5px, color-mix(in srgb, var(--candy-lose) 30%, transparent) 5px 10px)",
-                  }}
-                />
-              )}
-              <span className="relative font-mono text-sm font-black text-muted-foreground">
-                {rang}
                 {apres && bouge !== 0 && !epure && (
                   <span className="absolute -top-2.5 left-0 text-[calc(0.6rem*var(--echelle-texte,1))]" style={{ color: bouge > 0 ? "var(--candy-win-texte)" : "var(--candy-lose-texte)" }}>
                     {bouge > 0 ? `▲${bouge}` : `▼${-bouge}`}
@@ -212,12 +284,14 @@ export function ClassementEnDirect({
                 )}
               </span>
               <span className="relative">
-                <Figure avatar={avatarDe(u)} joueur={u} taille="size-8 text-base" />
+                <Figure avatar={avatarDe(u)} joueur={u} taille={remplir ? "size-[2.4em] text-[1.2em]" : "size-8 text-base"} />
               </span>
               <span className="relative flex min-w-0 items-center gap-1.5 font-black">
-                <span className="min-w-0 truncate text-sm">{playerName(u)}</span>
-                {c.rangs.get(u) === 1 && !(mouvements.premiere && !c.finie) && (
-                  <span className="inline-block shrink-0 text-xs" style={em && em.couronne > 1 ? { transform: `scale(${em.couronne.toFixed(2)}) rotate(${((em.couronne - 1) * -25).toFixed(0)}deg)` } : undefined}>
+                <span className={`min-w-0 truncate ${remplir ? "text-[1em]" : "text-sm"}`}>{playerName(u)}</span>
+                {(epure ? (posee ? l.rangApres === 1 : !mouvements.premiere && l.rangAvant === 1) : c.rangs.get(u) === 1 && !(mouvements.premiere && !c.finie)) && (
+                  <span
+                    className={`inline-block shrink-0 text-xs ${enGrand && meneur === u ? "reclasse-couronne" : ""}`}
+                    style={em && em.couronne > 1 ? { transform: `scale(${em.couronne.toFixed(2)}) rotate(${((em.couronne - 1) * -25).toFixed(0)}deg)` } : undefined}>
                     👑
                   </span>
                 )}
@@ -230,7 +304,7 @@ export function ClassementEnDirect({
               <span className="relative">
                 <Piece piece={piece} />
               </span>
-              <span className="relative text-right font-mono text-lg font-black">{c.arrondis[u]}</span>
+              <span className={`relative text-right font-mono font-black ${remplir ? "text-[1.4em]" : "text-lg"}`}>{c.arrondis[u]}</span>
               {/* Les autocollants se posent sur la ligne, penchés, sans lui
                   prendre de place : la colonne est étroite. */}
               {vedette && (

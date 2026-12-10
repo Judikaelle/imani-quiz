@@ -10,6 +10,11 @@ import { APRES_LA_LIGNE_MS, auCentieme, type Bataille, verdictDe } from "@/lib/m
 import {
   arcDe,
   arcDuMetalA,
+  auraA,
+  bulleDeConfianceA,
+  type PreludeDeConfiance,
+  PRELUDE_DE_CONFIANCE_MS,
+  quandSaConfianceSeRevele,
   CONFETTIS,
   confettiA,
   ondeA,
@@ -28,12 +33,12 @@ import {
   podiumA,
   placeDeLEtiquette,
   placeDuDrapeau,
+  texteDeLaTuile,
   pointDeLAnneau,
   poseA,
   projecteurA,
   regardA,
   secousseA,
-  suspenseDe,
   surLArc,
   tuileA,
   verdictDeLaPlaque,
@@ -79,6 +84,15 @@ function cheminDeGradin(n: number, decalage: number): string {
   return `M${g.x},${g.y} A${R},${R * a.etire} 0 0 0 ${d.x},${d.y}`;
 }
 
+/** Les grains d'or qui montent dans l'aura : leur place et leur décalage, les mêmes pour tous. */
+const GRAINS_DE_L_AURA = [
+  { x: "34%", retard: "0s" },
+  { x: "58%", retard: "0.7s" },
+  { x: "44%", retard: "1.4s" },
+  { x: "66%", retard: "2.1s" },
+  { x: "28%", retard: "1s" },
+];
+
 /** Les étincelles autour de la bonne tuile : leur place autour d'elle, leur taille, leur décalage. */
 const ETINCELLES = Array.from({ length: 12 }, (_, k) => ({
   angle: (k / 12) * Math.PI * 2 + 0.3,
@@ -113,6 +127,7 @@ export function SceneArene({
   username,
   avatarDe,
   course = null,
+  prelude = null,
 }: {
   ligne: LigneDeRecap;
   /** L'histoire de la question : ses vedettes ne se collent plus dans l'Arène (1er décembre 2026). */
@@ -129,6 +144,8 @@ export function SceneArene({
    * comment on fête ses médailles. Son Éclair ne s'y colle plus (1er décembre 2026).
    */
   course?: { bataille: Bataille; debut: number; eclair: Vedette | null; fete: Fete } | null;
+  /** Les confiances révélées d'abord (lib/multi/arene.ts, `preludeDeConfiance`), et quand ce prélude commence. */
+  prelude?: { p: PreludeDeConfiance; debut: number } | null;
 }) {
   const tr = useT();
   const tm = tr.multi;
@@ -157,8 +174,8 @@ export function SceneArene({
   // 2026 : « enlève les stickers pour le moment, on verra si on les retravaille ») :
   // vedettes, troupeau, Éclair, affiches des situations et leur pluie d'emoji.
   // `situationDe` reste dans lib/multi/arene.ts, testée, pour le jour où ils reviennent.
-  // Le suspense, avant le verdict, reste : il ne cache rien.
-  const suspense = suspenseDe(plan, elapsed, m);
+  // Le suspense d'avant le verdict (« La table est coupée en deux ! ») est retiré aussi,
+  // le 2 décembre : « on s'en fout de ça ». `suspenseDe` reste, testé.
   const horlogeIci = horlogeDeLaCourse(plan);
   const jouee = C !== null && elapsed >= C.debut + C.b.decision + APRES_LA_LIGNE_MS;
   const racine = useRef<HTMLDivElement>(null);
@@ -171,7 +188,7 @@ export function SceneArene({
   useEffect(() => {
     const el = racine.current;
     if (!el) return;
-    const peintre = peintreDe(el, plan, langue);
+    const peintre = peintreDe(el, plan, langue, prelude);
     if (mouvementReduit()) {
       // Sous mouvement réduit, pas d'interpolation : la salle suit le battement de l'horloge.
       let dernier = -1;
@@ -190,7 +207,7 @@ export function SceneArene({
     };
     image = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(image);
-  }, [plan, langue]);
+  }, [plan, langue, prelude]);
 
   return (
     <div
@@ -261,46 +278,51 @@ export function SceneArene({
             />
           ))}
 
+        {/* Mon halo, SOUS les tuiles et les figures : posé dans ma figure, il peignait par-dessus
+            les voisines et le texte de la tuile où je me tenais (Tony, 9 décembre 2026). */}
+        {plan.figures.some((f) => f.username === username) && <span className="arene-halo" data-arene-halo-moi={username} aria-hidden="true" />}
+
         {plan.tuiles.map((t) => {
           const etat = etatDeLaTuile(trappes, t.texte, t.juste, elapsed);
+          const texte = texteDeLaTuile(t.texte);
           return (
             <div
               key={t.texte}
               data-tuile={t.texte}
               data-verdict={etat}
               data-arene-tuile={t.texte}
-              className={`arene-tuile ${etat === "juste" ? "arene-tuile--juste" : ""}`}
-              style={{ width: U(t.base.w), height: U(t.base.h) }}
+              className={`arene-tuile ${etat === "juste" ? "arene-tuile--juste" : ""} ${texte.lignes === 2 ? "arene-tuile--deux-lignes" : ""}`}
+              style={{ width: U(t.base.w), height: U(t.base.h), ["--echelle-du-texte" as string]: texte.echelle }}
             >
               {/* Le plancher de la trappe de la Royale : le fond sombre, deux vantaux, « Clac ! ». */}
               <div className="trappe-plancher arene-plancher" aria-hidden="true">
                 <div className="trappe-trou" />
                 <div className="trappe-vantail trappe-vantail--g" />
                 <div className="trappe-vantail trappe-vantail--d" />
-                <span className="trappe-clac candy-title">{m.clac}</span>
               </div>
               {t.juste && (
                 <span className="arene-reflet-cadre" aria-hidden="true">
                   <span className="arene-reflet" data-arene-reflet="" />
                 </span>
               )}
-              <span className="arene-tuile__texte" title={t.texte}>
+              <span className="arene-tuile__texte">
                 {t.texte}
               </span>
-              <BulleSi trappes={trappes} tuile={t.texte} elapsed={elapsed} />
             </div>
           );
         })}
 
-        {/* La poussière de grains que soulève chaque tuile en se posant, à l'entrée de la question. */}
+        {/* « Si c'est ça… » : hors de la tuile, là où l'étiquette se pose — au-dessus de la rangée du haut,
+            sous celle du bas —, et par-dessus tout. Dans la tuile, elle passait sous les figures et
+            derrière la tuile d'en dessous (Tony, 2 décembre 2026). */}
         {plan.tuiles.map((t) => (
           <span
             key={t.texte}
-            className="arene-poussiere"
-            data-arene-poussiere={t.texte}
-            style={{ left: U(t.base.x), top: U(t.base.y + t.base.h / 2), width: U(t.base.w * 1.1), height: U(60) }}
-            aria-hidden="true"
-          />
+            className="arene-si"
+            style={{ left: U(placeDeLEtiquette(plan, t.texte).x), top: U(placeDeLEtiquette(plan, t.texte).y) }}
+          >
+            <BulleSi trappes={trappes} tuile={t.texte} elapsed={elapsed} />
+          </span>
         ))}
 
         {/* « Bonne réponse », qui claque au-dessus de la tuile, et ses étincelles. */}
@@ -374,8 +396,15 @@ export function SceneArene({
                 data-arene-figure={f.username}
                 data-joueur={f.username}
               >
-                {moi && <span className="arene-halo" aria-hidden="true" />}
-                {f.juste && <span className="arene-halo-juste" data-arene-halo-juste="" aria-hidden="true" />}
+                {f.juste && (
+                  <span className="arene-aura" data-arene-halo-juste="" aria-hidden="true">
+                    <span className="arene-aura__rayons" />
+                    <span className="arene-aura__coeur" />
+                    {GRAINS_DE_L_AURA.map((g, k) => (
+                      <span key={k} className="arene-aura__grain" style={{ ["--x" as string]: g.x, ["--retard" as string]: g.retard }} />
+                    ))}
+                  </span>
+                )}
                 <FigureDeLArene avatar={avatarDe(f.username)} joueur={f.username} />
                 <span className="arene-zz" data-arene-zz="" aria-hidden="true">
                   {m.zz}
@@ -391,7 +420,15 @@ export function SceneArene({
                   {moi && m.toi}
                   {f.parti && m.aQuitte}
                 </span>
-                {r && <span title={libelleDe(r.confidence, tr.commun.certitudes, tm.reveal.sansCertitude)}>{emojiDe(r.confidence)}</span>}
+                {r && (
+                  <span
+                    title={libelleDe(r.confidence, tr.commun.certitudes, tm.reveal.sansCertitude)}
+                    // Pendant le prélude, la confiance reste cachée jusqu'à ce que sa bulle la révèle.
+                    style={prelude && elapsed < prelude.debut + (quandSaConfianceSeRevele(prelude.p, f.username) ?? 0) ? { opacity: 0 } : undefined}
+                  >
+                    {emojiDe(r.confidence)}
+                  </span>
+                )}
               </div>
             </Fragment>
           );
@@ -428,12 +465,17 @@ export function SceneArene({
           </>
         )}
 
-        {/* Le suspense, avant le verdict : seulement ce que tout le monde voit. */}
-        {suspense && (
-          <p className="arene-suspense" style={{ left: U(LARGEUR / 2), top: U(430) }}>
-            {suspense.texte}
-          </p>
-        )}
+        {/* La confiance d'abord : une bulle par figure, au-dessus de sa tête, révélée à son tour. */}
+        {prelude &&
+          plan.figures.map((f) => {
+            const c = ligne.reponses[f.username]?.confidence;
+            if (!c) return null;
+            return (
+              <span key={f.username} className="arene-confiance" data-arene-confiance={f.username} aria-hidden="true">
+                {emojiDe(c)}
+              </span>
+            );
+          })}
 
         <svg className="arene-calque arene-calque--eclats" viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} aria-hidden="true">
           {plan.figures.map((f) => (
@@ -455,7 +497,12 @@ export function SceneArene({
  * puis seuls changent leurs styles. Pur côté calcul — tout vient de
  * lib/multi/arene.ts.
  */
-function peintreDe(racine: HTMLElement, plan: PlanDArene, langue: Langue): (t: number) => void {
+function peintreDe(
+  racine: HTMLElement,
+  plan: PlanDArene,
+  langue: Langue,
+  prelude: { p: PreludeDeConfiance; debut: number } | null,
+): (t: number) => void {
   const un = (sel: string) => racine.querySelector<HTMLElement>(sel);
   const tous = (sel: string) => Array.from(racine.querySelectorAll<HTMLElement>(sel));
   const monde = un("[data-arene-monde]");
@@ -473,15 +520,17 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene, langue: Langue): (t: n
   const tuiles = new Map(
     tous("[data-arene-tuile]").map((e) => [
       e.dataset.areneTuile!,
-      { e, reflet: e.querySelector<HTMLElement>("[data-arene-reflet]"), poussiere: un(`[data-arene-poussiere="${CSS.escape(e.dataset.areneTuile!)}"]`) },
+      { e, reflet: e.querySelector<HTMLElement>("[data-arene-reflet]") },
     ]),
   );
   const voileDeLumiere = un("[data-arene-lumiere-voile]");
   const rayons = tous("[data-arene-rayons]");
   const etiquettes = tous("[data-arene-etiquette]");
   const etincelles = tous("[data-arene-etincelle]");
-  const halos = tous("[data-arene-halo-juste]");
   const ondes = tous("[data-arene-onde]");
+  const confiances = tous("[data-arene-confiance]");
+  // Les tuiles attendent la fin du prélude pour paraître.
+  const entreeDesTuiles = prelude ? prelude.debut + PRELUDE_DE_CONFIANCE_MS : 0;
   const confettis = tous("[data-arene-confetti]");
   // Le voile est troué sur la première bonne tuile : son centre, en pour cent de la salle.
   const bonne = plan.tuiles.find((x) => x.juste);
@@ -500,7 +549,9 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene, langue: Langue): (t: n
       f,
       figure,
       zz: figure?.querySelector<HTMLElement>("[data-arene-zz]") ?? null,
+      aura: figure?.querySelector<HTMLElement>("[data-arene-halo-juste]") ?? null,
       ombre: un(sel("data-arene-ombre")),
+      halo: un(sel("data-arene-halo-moi")),
       chaise: un(sel("data-arene-chaise")),
       grains: tous(sel("data-arene-grain")),
       eclats: Array.from(racine.querySelector(sel("data-arene-eclat"))?.querySelectorAll("circle") ?? []),
@@ -533,6 +584,18 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene, langue: Langue): (t: n
       e.style.opacity = (brille * (L.rayons > 0 ? 1 : 0)).toFixed(3);
       e.style.transform = `translate(-50%, -50%) scale(${(0.3 + brille).toFixed(3)}) rotate(${(p * 180).toFixed(0)}deg)`;
     });
+    // Les bulles de confiance, au-dessus des figures assises.
+    for (const e of confiances) {
+      const f = plan.figures.find((x) => x.username === e.dataset.areneConfiance);
+      const b = prelude && f ? bulleDeConfianceA(prelude.p, f.username, t - prelude.debut) : null;
+      if (!b || !f) {
+        e.style.opacity = "0";
+        continue;
+      }
+      placer(e, f.siege.x, f.siege.y - 108, `scale(${b.s.toFixed(3)})`);
+      e.style.opacity = b.a.toFixed(3);
+      e.classList.toggle("arene-confiance--vedette", b.vedette);
+    }
     const onde = ondeA(plan, t);
     for (const o of ondes) {
       o.style.opacity = onde ? (onde.a * 0.9).toFixed(3) : "0";
@@ -548,10 +611,6 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene, langue: Langue): (t: n
       placer(e, tu.base.x + c.dx, tu.base.y + c.dy, `rotate(${c.rot.toFixed(0)}deg) scaleY(${Math.cos(c.rot / 90).toFixed(2)})`);
       e.style.opacity = c.a.toFixed(3);
     });
-    for (const h of halos) {
-      h.style.opacity = L.halo.toFixed(3);
-      h.style.transform = `scale(${(0.7 + 0.3 * L.halo).toFixed(3)})`;
-    }
 
     // La course : la piste se dessine, l'horloge court, les temps se rangent à mesure des arrivées.
     const course = courseA(plan, t);
@@ -601,14 +660,10 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene, langue: Langue): (t: n
       const x = tuiles.get(tu.texte);
       if (!x) return;
       const st = tuileA(plan, tu.texte, t);
-      // L'entrée : la tuile sort de la question, tombe à sa place et s'écrase en touchant.
-      const en = entreeDeTuileA(k, t);
+      // L'entrée : la tuile paraît et monte doucement à sa place.
+      const en = entreeDeTuileA(k, t - entreeDesTuiles);
       const pop = tu.juste ? L.pop : 0;
-      placer(x.e, st.x, st.y + en.dy, `rotate(${st.rot.toFixed(2)}deg) scale(${(en.sx * (1 + pop)).toFixed(3)}, ${(en.sy * (1 + pop)).toFixed(3)})`);
-      if (x.poussiere) {
-        x.poussiere.style.opacity = en.poussiere === null ? "0" : (1 - en.poussiere).toFixed(3);
-        x.poussiere.style.transform = `translate(-50%, -50%) scale(${(0.6 + 0.7 * (1 - (1 - (en.poussiere ?? 0)) ** 3)).toFixed(3)})`;
-      }
+      placer(x.e, st.x, st.y + en.dy, `rotate(${st.rot.toFixed(2)}deg) scale(${(en.s * (1 + pop)).toFixed(3)})`);
       if (x.reflet) {
         x.reflet.style.opacity = L.balaie === null ? "0" : "1";
         x.reflet.style.transform = `translateX(${((L.balaie ?? -1) * 140).toFixed(1)}%) skewX(-20deg)`;
@@ -636,6 +691,15 @@ function peintreDe(racine: HTMLElement, plan: PlanDArene, langue: Langue): (t: n
         p.figure.style.setProperty("--regard-y", `${(r.y * 2).toFixed(1)}px`);
       }
       if (p.zz) p.zz.style.opacity = pose.dort ? String(0.5 + 0.5 * Math.sin(t / 300)) : "0";
+      if (p.aura) {
+        const a = auraA(plan, f, t);
+        p.aura.style.opacity = a.toFixed(3);
+        p.aura.style.transform = `scale(${(0.6 + 0.4 * a).toFixed(3)})`;
+      }
+      if (p.halo) {
+        placer(p.halo, pose.x, pose.y, `scale(${pose.s.toFixed(3)})`);
+        p.halo.style.opacity = String(f.parti ? Math.min(pose.a, 0.55) : pose.a);
+      }
       if (p.ombre) {
         if (pose.ombre) {
           placer(p.ombre, pose.ombre.x, pose.ombre.y, `scale(${pose.ombre.s.toFixed(3)})`);

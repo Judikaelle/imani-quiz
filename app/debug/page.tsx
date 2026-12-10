@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { AstucesDeLot } from "@/components/debug/astuces-de-lot";
+import { BancDeLArene } from "@/components/debug/banc-de-l-arene";
 import { JournalErreurs } from "@/components/debug/journal-erreurs";
 import { ReseauPanel } from "@/components/debug/reseau-panel";
 import { ProgressionDuCorpus } from "@/components/debug/progression-du-corpus";
@@ -255,6 +256,14 @@ export default async function DebugPage({
 
           {onglet === "outils" && (
             <div className="flex flex-col gap-8">
+              {/* Le vrai projecteur du Multijoueur sur une partie fabriquée,
+                  à régler et rembobiner (2 décembre 2026). Il vivait dans
+                  « Éprouver », retiré le 4 décembre. */}
+              <section>
+                <h2 className="mb-3 text-xl font-black">Le reveal de l&apos;Arène</h2>
+                <BancDeLArene moi={username ?? "toi"} />
+              </section>
+
               {/* Le brouilleur : on a écrit un sondage qui ralentit et une
                   bande qui prévient sans jamais pouvoir les regarder
                   autrement qu'en coupant vraiment le Wi-Fi. */}
