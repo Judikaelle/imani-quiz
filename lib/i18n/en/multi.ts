@@ -185,7 +185,8 @@ export const multi: NonNullable<Traduction["multi"]> = {
     },
   },
   tuto: {
-    ouvrir: "How scoring works",
+    ouvrir: "Discover the game",
+    bulle: "First game? I'll explain the game and how scoring works in a minute.",
     precedent: "‹ Previous",
     reprendre: "▶ Resume",
     pause: "⏸ Pause",

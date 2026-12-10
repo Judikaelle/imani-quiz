@@ -218,8 +218,9 @@ test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Op
   // Le salon du Multijoueur.
   await page.goto("/multi");
   await expect(page.getByRole("heading", { name: /Lobby/ })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("Two to eight players, the same questions at the same time.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "How scoring works" })).toBeVisible();
+  // Lue par les lecteurs d’écran seulement, depuis la piste A du salon.
+  await expect(page.getByText("Two to eight players, the same questions at the same time.")).toBeAttached();
+  await expect(page.getByRole("button", { name: /Discover the game/ })).toBeVisible();
   // La première visite ouvre seule le tuto des points : son récit parle anglais, lui aussi.
   const tuto = page.getByRole("dialog");
   await expect(tuto).toBeVisible({ timeout: 10_000 });
