@@ -22,7 +22,7 @@ import { LANGUES, NOMS_DES_LANGUES } from "@/lib/i18n/langues";
  * Habillé comme ses voisins (volume, plein écran) : c'est la barre qui fournit
  * les classes du bouton.
  */
-export function MenuDesLangues({ className }: { className: string }) {
+export function MenuDesLangues({ className, versLeHaut = false }: { className: string; versLeHaut?: boolean }) {
   const t = useT();
   const langue = useLangue();
   const choisir = useChoisirLaLangue();
@@ -74,7 +74,12 @@ export function MenuDesLangues({ className }: { className: string }) {
         <Drapeau className="h-4 w-6 rounded-[3px] border border-black/25" />
       </button>
       {ouvert && (
-        <div ref={fenetre} aria-modal="true" className="absolute right-0 top-full z-10 mt-2">
+        <div
+          ref={fenetre}
+          aria-modal="true"
+          // En bas de l'écran, le menu monte et s'aligne sur le bord gauche.
+          className={versLeHaut ? "absolute bottom-full left-0 z-10 mb-2" : "absolute right-0 top-full z-10 mt-2"}
+        >
           <div
             id={idMenu}
             role="menu"

@@ -33,7 +33,7 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
   await a.getByRole("button", { name: "Aller au menu principal" }).click();
   await expect(a.getByText(/Le salon fermera/)).toBeVisible();
   await a.getByRole("button", { name: "Continuer à jouer" }).click();
-  const code = (await a.locator(".duel-wobble").textContent())?.trim() ?? "";
+  const code = (await a.locator("[data-code-du-salon]").textContent())?.trim() ?? "";
   expect(code).toMatch(/^[A-Z0-9]{5}$/);
 
   // Avec le code, comme la troisième. Sans code, Tony prenait « le dernier
@@ -159,7 +159,7 @@ test("des bots à la création n'empêchent pas quelqu'un de rejoindre ensuite",
   // Des bots à table, mais toujours au salon — et de la place pour quatre de plus.
   await expect(hote.getByText("4/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
-  const code = (await hote.locator(".duel-wobble").textContent())?.trim() ?? "";
+  const code = (await hote.locator("[data-code-du-salon]").textContent())?.trim() ?? "";
   await rejoindreAuCode(invite, code);
   await expect(invite.getByRole("heading", { name: /Salon/ })).toBeVisible({ timeout: 30_000 });
   await expect(hote.getByText("5/8 joueurs")).toBeVisible({ timeout: 20_000 });
@@ -414,14 +414,14 @@ test("le format se change au salon : la partie rapide devient des Playoffs", asy
   await expect(page).toHaveURL(/\/multi\/[0-9a-f-]{36}$/);
   await cran(page, "Bots à la table", "1").click();
   await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
-  const codeRapide = (await page.locator(".duel-wobble").textContent())?.trim();
+  const codeRapide = (await page.locator("[data-code-du-salon]").textContent())?.trim();
 
   await cran(page, "Format", "BO3").click();
   await expect(page).toHaveURL(/\/multi\/match\/[^/]+$/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { name: "Salon des Playoffs" })).toBeVisible({ timeout: 30_000 });
   // Le bot a suivi ; le code, lui, a changé avec la table.
   await expect(page.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator(".duel-wobble")).not.toHaveText(codeRapide ?? "");
+  await expect(page.locator("[data-code-du-salon]")).not.toHaveText(codeRapide ?? "");
   await cran(page, "Questions par manche", "3").click();
   await expect(page.getByRole("button", { name: "Lancer les Playoffs" })).toBeEnabled();
 });
@@ -434,7 +434,7 @@ test("le tuto des points passe au-dessus de la barre système", async ({ page })
   await seConnecter(page);
   await ouvrirUnSalon(page);
 
-  await page.getByRole("button", { name: /Comment on marque des points/ }).click();
+  await page.getByRole("button", { name: /Découvrir le jeu/ }).click();
   await expect(page.getByRole("dialog", { name: /Le principe/ })).toBeVisible();
   const sousLeVoile = await page.evaluate(() => {
     const menu = document.querySelector('[aria-label="Aller au menu principal"]');
@@ -460,7 +460,7 @@ test("une bulle du tuto ne cache pas les termes de l'addition", async ({ page })
   test.setTimeout(200_000);
   await seConnecter(page);
   await ouvrirUnSalon(page);
-  await page.getByRole("button", { name: /Comment on marque des points/ }).click();
+  await page.getByRole("button", { name: /Découvrir le jeu/ }).click();
   const tuto = page.getByRole("dialog");
   // Jusqu'à la dernière scène : la suite du principe n'arrive qu'à sa fin (un peu plus
   // d'une minute) ; ensuite, chaque scène a son bouton d'emblée.

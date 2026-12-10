@@ -6,7 +6,6 @@ import { AtelierDeFigure } from "@/components/figure/atelier";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { garderMaFigure } from "@/components/figure/ma-figure";
 import { MenuDePlace } from "@/components/multi/menu-de-place";
-import { Affiche, Tuile } from "@/components/quiz/affiche";
 import { CodeCard } from "@/components/quiz/duel-menu";
 import { Crans } from "@/components/quiz/crans";
 import type { useEffetsDuJeu } from "@/components/quiz/duel-sounds";
@@ -180,51 +179,47 @@ export function SalonDePartie({
     choisirFigure(texte);
     return garderMaFigure(texte);
   };
-  // Le format, le plus long des réglages, prend une colonne un peu plus large
-  // — ses crans passaient sur deux lignes, comme à la configuration.
   // Les bots d'une place libre passent par la tuile des bots : le même
   // réglage, retenu pour le prochain salon comme s'il venait d'elle.
   const reglerLesBots = hote ? tuiles.find((t) => t.cle === "bots")?.regler : undefined;
-  const grille =
-    tuiles.length >= 4 ? "grid-cols-2 lg:grid-cols-[minmax(0,1.15fr)_repeat(3,minmax(0,1fr))]" : "grid-cols-1 sm:grid-cols-3";
 
+  /*
+   * LA PISTE A, choisie par Tony le 9 décembre 2026 (« Le salon, repensé ») :
+   * le salon était « très chargé et pas très clair ». Neuf cadres d'un même
+   * poids — l'affiche, quatre tuiles, les matières, la table —, chaque
+   * réglage écrit trois fois (en gros, sur son cran, dans sa légende), et le
+   * code en très grand qui disputait la vedette au titre.
+   *
+   * Désormais, de haut en bas : le titre et le code en petit billet ; LA
+   * TABLE, qui domine ; les réglages sur une seule ligne de crans, la
+   * valeur écrite une fois ; enfin ta figure qui propose le tuto, et le
+   * départ. Les légendes des tuiles passent dans leur infobulle.
+   */
   return (
     <div
       className={
         tablee
           ? // À cinquante, la tablée peut dépasser l'écran : pas de centrage
             // vertical, qui la ferait déborder par le haut.
-            "relative z-10 mx-auto flex w-full max-w-5xl flex-col gap-3 px-6 pb-16 pt-16 sm:px-10"
-          : "relative z-10 mx-auto flex min-h-dvh w-full max-w-5xl flex-col justify-center gap-3 px-6 pb-6 pt-16 sm:px-10"
+            "relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-7 px-6 pb-16 pt-16 sm:px-10"
+          : "relative z-10 mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center gap-7 px-6 pb-6 pt-16 sm:px-10"
       }
     >
-      <Affiche surtitre={surtitre} titre={titre} accroche={accroche} teinte={teinte} compacte>
-        <CodeCard code={code} />
-      </Affiche>
+      <header className="ui-arrivee flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        {/* Un seul titre pour l'écran, mode et variante ensemble, comme
+            l'affiche le faisait. L'accroche reste aux lecteurs d'écran. */}
+        <h1 className="flex flex-col gap-1">
+          <span className="text-sm font-black uppercase tracking-[0.18em] text-muted-foreground">{surtitre}</span>
+          <span className="candy-title text-6xl leading-[0.85]" style={{ color: teinte }}>
+            {titre}
+          </span>
+          <span className="sr-only">{accroche}</span>
+        </h1>
+        <CodeCard code={code} billet />
+      </header>
 
-      {!hote && (
-        <p className="text-xs font-bold text-muted-foreground">
-          {m.reglePar(playerName(hostUsername))}
-        </p>
-      )}
-      <div className={`grid gap-3 ${grille}`}>
-        {tuiles.map((t) => (
-          <TuileReglable key={t.cle} tuile={t} hote={hote} />
-        ))}
-        {matieres && (
-          <Tuile nom={m.matieres} large>
-            {hote && matieres.editeur ? matieres.editeur : <p className="font-black">{matieres.resume}</p>}
-          </Tuile>
-        )}
-      </div>
-      {erreur && (
-        <p role="alert" className="text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
-          {erreur}
-        </p>
-      )}
-
-      <section aria-label={m.aTable} className="flex flex-col gap-2">
-        <h2 className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
+      <section aria-label={m.aTable} className="candy-card flex flex-col gap-4 p-5 sm:p-6">
+        <h2 className="text-sm font-black text-muted-foreground">
           {m.aTableCompte(joueurs.length, plafond)}
         </h2>
         {tablee ? (
@@ -253,9 +248,36 @@ export function SalonDePartie({
         )}
       </section>
 
-      {/* Le tuto à côté du départ, et non dessous : une rangée de moins, et
-          tout tient dans l'écran. */}
-      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-center">
+      <div className="flex flex-col gap-2">
+        {!hote && (
+          <p className="text-xs font-bold text-muted-foreground">
+            {m.reglePar(playerName(hostUsername))}
+          </p>
+        )}
+        <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+          {tuiles.map((t) => (
+            <TuileReglable key={t.cle} tuile={t} hote={hote} />
+          ))}
+          {matieres && (
+            <div className="flex min-w-64 flex-1 flex-col gap-1.5">
+              <h3 className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
+                {m.matieres}
+              </h3>
+              {hote && matieres.editeur ? matieres.editeur : <p className="font-black">{matieres.resume}</p>}
+            </div>
+          )}
+        </div>
+        {erreur && (
+          <p role="alert" className="text-xs font-black" style={{ color: "var(--candy-lose-texte)" }}>
+            {erreur}
+          </p>
+        )}
+      </div>
+
+      {/* Le tuto à côté du départ : ta figure le propose, dans sa bulle, et
+          le départ ferme la lecture, en bas à droite. */}
+      <div className="flex flex-wrap items-stretch justify-center gap-x-5 gap-y-3 text-center">
+        {tuto && <TutoDesPoints figure={figure} nom={username} enBulle />}
         {hote ? (
           <button
             type="button"
@@ -271,12 +293,11 @@ export function SalonDePartie({
             {assez ? lancement.libelle : m.attente}
           </button>
         ) : (
-          <p className="duel-pulse text-lg font-black">
+          <p className="duel-pulse self-center text-lg font-black">
             {m.lance(playerName(hostUsername), lancement.quoi)}
           </p>
         )}
 
-        {tuto && <TutoDesPoints figure={figure} nom={username} />}
         {regle && <p className="w-full text-xs text-muted-foreground">{regle}</p>}
       </div>
 
@@ -323,9 +344,15 @@ function TuileReglable({ tuile: t, hote }: { tuile: TuileDuSalon; hote: boolean 
         : (t.libelle ?? ((v: string | number) => String(v)));
   const montree = choix && choix.avant === t.valeur ? choix.valeur : t.valeur;
   const options = cransAvec(t.options, t.valeur);
+  // En ligne, et non plus en tuile : le nom au-dessus, les crans dessous, la
+  // valeur écrite une seule fois — sur le cran allumé, ou, pour un invité
+  // qui n'a pas de crans, en clair. La légende passe dans l'infobulle.
   return (
-    <Tuile nom={nom} valeur={libelle(montree)} note={note}>
-      {hote && (
+    <div className="flex flex-col gap-1.5" title={note}>
+      <h3 className="text-[calc(0.65rem*var(--echelle-texte,1))] font-black uppercase tracking-[0.16em] text-muted-foreground">
+        {nom}
+      </h3>
+      {hote ? (
         <Crans
           value={montree}
           options={options}
@@ -339,8 +366,10 @@ function TuileReglable({ tuile: t, hote }: { tuile: TuileDuSalon; hote: boolean 
               .finally(() => window.setTimeout(() => setChoix(null), 3000));
           }}
         />
+      ) : (
+        <p className="rounded-2xl border-[3px] border-foreground/15 bg-card px-4 py-2 text-lg font-black">{libelle(montree)}</p>
       )}
-    </Tuile>
+    </div>
   );
 }
 
@@ -383,8 +412,8 @@ function Places({
   if (menu && restantes === 0) setMenu(null);
   const libre = (
     <>
-      <span className="grid size-10 place-items-center font-black text-muted-foreground candy-title text-3xl" aria-hidden="true">
-        ?
+      <span className="grid size-16 place-items-center text-5xl font-light leading-none text-muted-foreground" aria-hidden="true">
+        +
       </span>
       <span className="w-full truncate text-sm font-black" style={{ color: "var(--muted-foreground)" }}>
         {m.libre}
@@ -396,12 +425,12 @@ function Places({
       {places.map((j, i) => (
         <li
           key={j?.username ?? `libre-${i}`}
-          className={`ui-arrivee relative flex flex-col items-center gap-1 rounded-3xl border-[3px] text-center ${j ? "px-2 py-3" : ""}`}
+          className={`ui-arrivee relative flex flex-col items-center gap-1 rounded-3xl border-[3px] text-center ${j ? "px-2 py-3" : "border-dashed"}`}
           style={{
             animationDelay: `${i * 50}ms`,
             borderColor: j ? (j.username === username ? "var(--candy-gold)" : teinte) : menu?.place === i ? teinte : "var(--border)",
-            background: j ? `color-mix(in srgb, ${teinte} 12%, var(--card))` : "color-mix(in srgb, var(--card) 45%, transparent)",
-            boxShadow: "0 6px 0 var(--candy-shadow)",
+            background: j ? `color-mix(in srgb, ${teinte} 12%, var(--card))` : "transparent",
+            boxShadow: j ? "0 6px 0 var(--candy-shadow)" : undefined,
           }}
         >
           {/* Sur toute la case, qui s'étire à la hauteur de la plus haute de
@@ -420,7 +449,7 @@ function Places({
               {libre}
             </button>
           )}
-          {j && <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-10" label vivante />}
+          {j && <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-16" label vivante />}
           {j && <span className="w-full truncate text-sm font-black">{playerName(j.username)}</span>}
           {j && estBot(j.username) && (
             <span className="w-full truncate text-xs leading-tight text-muted-foreground">{roleDe(m, j.username)}</span>
