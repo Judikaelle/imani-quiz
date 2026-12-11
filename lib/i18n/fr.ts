@@ -473,6 +473,15 @@ export const fr = {
     envoyer: "Envoyer",
     envoi: "Envoi…",
     plusTard: "Plus tard",
+    /** Un signalement à la fois : « 1 sur 3 » au-dessus de la question. */
+    position: (i: number, n: number) => `${i} sur ${n}`,
+    envoye: "Signalement envoyé !",
+    envoyeDetail: "Merci : on relira cette question.",
+    auSuivant: (n: number) => `Au suivant… il en reste ${n}.`,
+    dernier: "C'était le dernier. Merci pour ton aide !",
+    continuer: "Continuer",
+    /** Au suivant sans rien envoyer : une raison est exigée, on ne doit pas rester bloqué sur une question. */
+    passer: "Passer ›",
   },
   /** Les panneaux du bilan des statistiques (components/quiz/bilan-panels.tsx). */
   bilan: {

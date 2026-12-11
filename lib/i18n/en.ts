@@ -468,6 +468,13 @@ export const en: Traduction = {
     envoyer: "Send",
     envoi: "Sending…",
     plusTard: "Later",
+    position: (i: number, n: number) => `${i} of ${n}`,
+    envoye: "Report sent!",
+    envoyeDetail: "Thanks: we'll review this question.",
+    auSuivant: (n: number) => `On to the next… ${n} left.`,
+    dernier: "That was the last one. Thanks for your help!",
+    continuer: "Continue",
+    passer: "Skip ›",
   },
   bilan: {
     toutesMatieres: "All subjects",
