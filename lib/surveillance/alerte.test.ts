@@ -40,3 +40,11 @@ describe("l'alerte d'une panne", () => {
     assert.ok(c.length <= 1_900, "Discord refuse au-delà de 2 000 caractères");
   });
 });
+
+describe("l'alerte d'un retour ou d'un signalement", () => {
+  it("dit le genre, ce qui reste à traiter, l'extrait et l'onglet", async () => {
+    const { contenuDuNouveau } = await import("./alerte");
+    const s = contenuDuNouveau("signalement", 4, "La date   est fausse :\n1789, pas 1788.");
+    assert.equal(s, "🚩 **Question signalée** — 4 à traiter\n> La date est fausse : 1789, pas 1788.\nDebug › Signalements.");
+  });
+});

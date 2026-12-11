@@ -159,6 +159,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.0.1",
+    date: "2026-12-11",
+    heure: "18:30",
+    pousseur: "Pierre",
+    title: "Un mois pour revenir",
+    titleEn: "A month to come back",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Sans compte, ta progression tient un mois**&nbsp;: ton album et tes statistiques restent à toi un mois après ta dernière visite, au lieu d'une semaine après ton arrivée. Joue une fois par mois, et tu ne les perds jamais.",
+        en: "**Without an account, your progress lasts a month**: your album and stats stay yours for a month after your last visit, instead of a week after you arrived. Play once a month and you'll never lose them.",
+      },
+      {
+        kind: "changement",
+        text: "**Les pseudos injurieux sont refusés**, en français comme en anglais, même écrits en l3tt3s ou espacés.",
+        en: "**Offensive nicknames are refused**, in French and English, even written in l33t or spaced out.",
+      },
+      {
+        kind: "correctif",
+        text: "**«&nbsp;Un retour ?&nbsp;» se décale**&nbsp;: il recouvrait le choix de la langue, en bas à gauche. Il est maintenant juste à côté.",
+        en: "**“Feedback?” moves over**: it covered the language picker, bottom left. It now sits right next to it.",
+      },
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Alertes**&nbsp;: un retour ou un signalement arrivé sonne sur le salon Discord des pannes (`ALERTE_DISCORD_WEBHOOK`), une fois par heure et par genre au plus, avec le nombre à traiter et le texte — jamais le pseudo (lib/surveillance/alerte.ts). Les pseudos passent par `obscenity` et une liste française (lib/auth/grossierete.ts).",
+      },
+    ],
+  },
+  {
     version: "1.0.0",
     date: "2026-12-11",
     heure: "16:30",

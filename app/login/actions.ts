@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { verifierConnexion, verifierInvite } from "@/lib/auth/connexion";
 import { DEMO_LOGIN_USERNAME, makeDemoIdentity } from "@/lib/auth/demo";
 import { cheminDeRetour } from "@/lib/auth/retour";
-import { createSessionToken, dureeDeSessionMs, SESSION_COOKIE_NAME } from "@/lib/auth/session";
+import { cookieDeSession, createSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth/session";
 import { adresseDe } from "@/lib/securite/limites";
 
 export async function login(username: string, password: string, next: string, displayName?: string) {
@@ -38,14 +38,7 @@ export async function entrerSansCompte(pseudo: string, next: string) {
 
 async function ouvrirLaSession(sessionUsername: string, next: string) {
   const jar = await cookies();
-  jar.set(SESSION_COOKIE_NAME, createSessionToken(sessionUsername), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    // Le cookie vit ce que vit la session : une semaine pour un invité.
-    maxAge: Math.floor(dureeDeSessionMs(sessionUsername) / 1000),
-  });
+  jar.set(SESSION_COOKIE_NAME, createSessionToken(sessionUsername), cookieDeSession(sessionUsername));
 
   redirect(cheminDeRetour(next));
 }

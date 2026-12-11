@@ -77,11 +77,30 @@ export function verifyPassword(password: string, stored: string): boolean {
 export const SESSION_COOKIE_NAME = "session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 90; // 90 days — 2 known people, not worth re-logging-in often
 /**
- * Une semaine pour une identité de démonstration : elle naît à la connexion
- * et ne sert qu'à essayer le jeu. Quatre-vingt-dix jours, c'était un cookie
- * qui survivait trois mois à un mot de passe changé.
+ * Un mois pour un invité, prolongé à chaque visite (sessionAProlonger) : son
+ * album et ses statistiques tiennent à ce cookie, et qui joue chaque semaine
+ * ne doit jamais les perdre (décision de Pierre, 11 décembre 2026). C'était
+ * une semaine fixe quand l'invité entrait par le mot de passe partagé
+ * « demo » ; depuis l'entrée par pseudo, il n'y a plus de mot de passe à
+ * changer sous un cookie qui survivrait.
  */
-const SESSION_DEMO_TTL_MS = 1000 * 60 * 60 * 24 * 7;
+const SESSION_DEMO_TTL_MS = 1000 * 60 * 60 * 24 * 30;
+
+/** Une session d'invité entamée depuis plus d'un jour repart pour un mois — une fois par jour au plus, pas à chaque requête. */
+export function sessionAProlonger(session: { username: string; exp: number }, maintenant = Date.now()): boolean {
+  return isDemoUsername(session.username) && session.exp - maintenant < SESSION_DEMO_TTL_MS - 24 * 3600_000;
+}
+
+/** Le cookie d'une session : il vit ce que vit la session. */
+export function cookieDeSession(username: string) {
+  return {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: Math.floor(dureeDeSessionMs(username) / 1000),
+  };
+}
 
 /** Combien de temps vit une session ouverte sous ce nom — le cookie suit. */
 export function dureeDeSessionMs(username: string): number {

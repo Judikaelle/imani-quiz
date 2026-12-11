@@ -3,6 +3,7 @@ import { demoDisplayName, isDemoUsername, pseudoAffiche } from "@/lib/auth/demo"
 import { retourJoueur } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { estLangue } from "@/lib/i18n/langues";
+import { alerterNouveau } from "@/lib/surveillance/alerte";
 import { LONGUEUR_MAX_DU_RETOUR, sentLeRobot, type Envoi } from "@/lib/retours/regles";
 import { reserverUnEssai, RETOURS_PAR_ADRESSE } from "@/lib/securite/limites";
 
@@ -49,6 +50,7 @@ export async function envoyerRetour(entree: {
     .insert(retourJoueur)
     .values({ pseudo, username: entree.username, message, page, langue: estLangue(entree.langue) ? entree.langue : null, version: entree.version })
     .run();
+  await alerterNouveau("retour", compterRetoursATraiter, message);
   return { ok: true };
 }
 

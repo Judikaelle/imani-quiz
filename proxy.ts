@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
+import { cookieDeSession, createSessionToken, SESSION_COOKIE_NAME, sessionAProlonger, verifySessionToken } from "@/lib/auth/session";
 import { aiguiller, ENTETE_LANGUE, sorteDHote } from "@/lib/seo/public";
 
 // Next.js 16 renamed middleware.ts to proxy.ts (see node_modules/next/dist/docs
@@ -9,6 +9,10 @@ import { aiguiller, ENTETE_LANGUE, sorteDHote } from "@/lib/seo/public";
 // is what lets verifySessionToken use node:crypto directly.
 export function proxy(request: NextRequest) {
   const reponse = aiguillage(request);
+  const session = verifySessionToken(request.cookies.get(SESSION_COOKIE_NAME)?.value);
+  if (session && sessionAProlonger(session)) {
+    reponse.cookies.set(SESSION_COOKIE_NAME, createSessionToken(session.username), cookieDeSession(session.username));
+  }
   // tricky-quiz.vercel.app sert le même site qu'imaniquiz.co : seul le second
   // doit être indexé (les déploiements de prévisualisation le sont déjà par Vercel).
   if (request.nextUrl.hostname.endsWith(".vercel.app")) reponse.headers.set("X-Robots-Tag", "noindex");

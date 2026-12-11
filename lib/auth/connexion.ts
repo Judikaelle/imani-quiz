@@ -1,4 +1,5 @@
-import { DEMO_LOGIN_USERNAME, prenomDeDemoRefuse } from "@/lib/auth/demo";
+import { DEMO_LOGIN_USERNAME, prenomDeDemoRefuse, pseudoAffiche } from "@/lib/auth/demo";
+import { estGrossier } from "@/lib/auth/grossierete";
 import { type AuthUser, findUser, getAuthUsers, verifyPassword } from "@/lib/auth/session";
 import { getDuelDb } from "@/lib/duel/db";
 import { CONNEXIONS_PAR_ADRESSE, reserverSousToutes } from "@/lib/securite/limites";
@@ -21,6 +22,7 @@ export type ErreurDeConnexion =
   | "pseudo-manquant"
   | "pseudo-imite-un-bot"
   | "pseudo-d-un-compte"
+  | "pseudo-grossier"
   | "invites-fermes";
 
 /**
@@ -63,6 +65,8 @@ export async function verifierConnexion(
 
 function pseudoDInviteRefuse(prenom: string): ErreurDeConnexion | null {
   if (!prenom.trim()) return "pseudo-manquant";
+  // Ici et non dans lib/auth/demo.ts, que le formulaire de connexion importe : la liste resterait hors du navigateur.
+  if (estGrossier(pseudoAffiche(prenom))) return "pseudo-grossier";
   return prenomDeDemoRefuse(
     prenom.trim(),
     getAuthUsers().map((u) => u.username),

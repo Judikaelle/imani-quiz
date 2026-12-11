@@ -1,3 +1,4 @@
+import { alerterNouveau } from "@/lib/surveillance/alerte";
 import { reserverUnEssai, SIGNALEMENTS_PAR_ADRESSE } from "@/lib/securite/limites";
 import { and, count, desc, eq, gt, isNotNull, isNull } from "drizzle-orm";
 import { questionSignalement, soloSession } from "@/lib/db/schema";
@@ -135,11 +136,14 @@ export async function expliquerSignalements(
 ): Promise<void> {
   if (!estIdentifiant(partieId) || !Array.isArray(raisons)) return;
   const db = getDuelDb();
+  let premiere: string | null = null;
   for (const r of raisons.slice(0, 100)) {
     if (!r || typeof r !== "object" || !estIdentifiant((r as { questionId?: unknown }).questionId)) continue;
+    const raison = normaliserRaison((r as { raison?: unknown }).raison);
+    premiere ??= raison;
     await db
       .update(questionSignalement)
-      .set({ raison: normaliserRaison((r as { raison?: unknown }).raison) })
+      .set({ raison })
       .where(
         and(
           eq(questionSignalement.username, username),
@@ -149,6 +153,8 @@ export async function expliquerSignalements(
       )
       .run();
   }
+  // Un signalement ne compte qu'avec sa raison : c'est elle qui sonne.
+  if (premiere) await alerterNouveau("signalement", compterQuestionsATraiter, premiere);
 }
 
 export interface QuestionSignalee {

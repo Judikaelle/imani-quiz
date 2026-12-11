@@ -154,6 +154,7 @@ export const fr = {
       "pseudo-manquant": "Choisis un pseudo à afficher.",
       "pseudo-imite-un-bot": "Ce pseudo imite un bot — choisis-en un autre.",
       "pseudo-d-un-compte": "Ce pseudo est celui d'un compte du jeu — choisis-en un autre.",
+      "pseudo-grossier": "Ce pseudo ne passe pas — choisis-en un autre.",
       "invites-fermes": "Le jeu sans compte est fermé pour l'instant.",
     },
   },

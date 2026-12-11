@@ -45,6 +45,30 @@ describe("les retours des joueurs", () => {
     assert.equal((await listerRetours(false)).length, avant);
   });
 
+  it("sonnent sur Discord quand le webhook est posé, sans le pseudo, et pas pour un robot", async () => {
+    const envois: string[] = [];
+    const fetchAvant = globalThis.fetch;
+    process.env.ALERTE_DISCORD_WEBHOOK = "https://discord.example/webhook";
+    globalThis.fetch = (async (_url: unknown, init?: { body?: string }) => {
+      envois.push(JSON.parse(init?.body ?? "{}").content);
+      return new Response(null, { status: 204 });
+    }) as typeof fetch;
+    try {
+      await envoyerRetour({ ...base, garde: { piege: "x", ecouleMs: 20_000 } });
+      assert.equal(envois.length, 0, "un robot a sonné");
+      await envoyerRetour({ ...base, message: "La musique ne se coupe pas." });
+      assert.equal(envois.length, 1, "le retour n'a pas sonné");
+      assert.match(envois[0], /Nouveau retour\*\* — 1 à traiter/);
+      assert.match(envois[0], /La musique ne se coupe pas/);
+      assert.doesNotMatch(envois[0], /Camille/);
+      await envoyerRetour({ ...base, message: "Un deuxième dans l'heure." });
+      assert.equal(envois.length, 1, "deux alertes dans l'heure");
+    } finally {
+      globalThis.fetch = fetchAvant;
+      delete process.env.ALERTE_DISCORD_WEBHOOK;
+    }
+  });
+
   it("se limitent par adresse", async () => {
     const resultats = [];
     for (let i = 0; i < 11; i++) resultats.push((await envoyerRetour({ ...base, adresse: "203.0.113.9" })).ok);

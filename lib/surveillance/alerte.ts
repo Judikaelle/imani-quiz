@@ -46,6 +46,28 @@ export async function alerterDiscord(erreur: ErreurAEnregistrer, cle: string, ve
   await envoyerSurDiscord(webhook, contenuDeLAlerte(erreur, version));
 }
 
+/**
+ * Un retour ou un signalement arrivé sonne aussi, sur le même salon
+ * (décision de Pierre, 11 décembre 2026) : au plus une fois par heure et par
+ * genre — le compte « à traiter » dit ce qui est arrivé entre-temps. Le
+ * message cite le texte, jamais qui l'a écrit.
+ */
+export type Nouveau = "retour" | "signalement";
+
+export function contenuDuNouveau(genre: Nouveau, aTraiter: number, extrait: string): string {
+  const [titre, onglet] = genre === "retour" ? ["📬 **Nouveau retour**", "Retours"] : ["🚩 **Question signalée**", "Signalements"];
+  const cite = extrait.replace(/\s+/g, " ").trim().slice(0, 300);
+  return [`${titre} — ${aTraiter} à traiter`, cite && `> ${cite}`, `Debug › ${onglet}.`].filter(Boolean).join("\n");
+}
+
+/** Ne compte ce qui reste à traiter que si l'alerte part. Ne lève jamais. */
+export async function alerterNouveau(genre: Nouveau, compter: () => Promise<number>, extrait: string): Promise<void> {
+  const webhook = process.env.ALERTE_DISCORD_WEBHOOK;
+  if (!webhook || !doitAlerter(`nouveau:${genre}`, Date.now())) return;
+  const aTraiter = await compter().catch(() => 0);
+  await envoyerSurDiscord(webhook, contenuDuNouveau(genre, aTraiter, extrait));
+}
+
 /** L'envoi brut, partagé avec le bouton « Tester l'alerte » du debug. Rend vrai si Discord a accepté. */
 export async function envoyerSurDiscord(webhook: string, contenu: string): Promise<boolean> {
   try {

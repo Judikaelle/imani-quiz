@@ -159,6 +159,7 @@ export const en: Traduction = {
       "pseudo-manquant": "Pick a nickname to display.",
       "pseudo-imite-un-bot": "This nickname looks like a bot — pick another one.",
       "pseudo-d-un-compte": "This nickname belongs to a game account — pick another one.",
+      "pseudo-grossier": "This nickname isn't allowed — pick another one.",
       "invites-fermes": "Playing without an account is closed for now.",
     },
   },

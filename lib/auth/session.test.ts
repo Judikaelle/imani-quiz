@@ -86,12 +86,17 @@ describe("une session", () => {
     assert.equal(verifySessionToken(invite), null, "retirer « demo » ne coupait pas les invités déjà entrés");
   });
 
-  it("d'invité dure une semaine, pas trois mois", async () => {
-    const { createSessionToken, verifySessionToken } = await import("./session");
+  it("d'invité dure un mois, prolongé une fois par jour au plus", async () => {
+    const { createSessionToken, verifySessionToken, sessionAProlonger } = await import("./session");
     roster([{ username: "pierre" }, { username: "demo" }]);
     const avant = Date.now();
-    const exp = verifySessionToken(createSessionToken("demo:Lea|aaa111"))!.exp;
-    assert.ok(exp - avant <= 7 * 24 * 3600_000 + 1_000, "une session d'invité vit plus d'une semaine");
+    const invite = verifySessionToken(createSessionToken("demo:Lea|aaa111"))!;
+    const jour = 24 * 3600_000;
+    assert.ok(invite.exp - avant > 29 * jour, "une session d'invité vit moins d'un mois");
+    assert.ok(invite.exp - avant <= 30 * jour + 1_000, "une session d'invité vit plus d'un mois");
+    assert.equal(sessionAProlonger(invite, avant), false, "prolongée à chaque requête");
+    assert.equal(sessionAProlonger(invite, avant + 2 * jour), true, "pas prolongée au retour deux jours après");
+    assert.equal(sessionAProlonger(verifySessionToken(createSessionToken("pierre"))!, avant + 60 * jour), false);
     assert.ok(verifySessionToken(createSessionToken("pierre"))!.exp - avant > 80 * 24 * 3600_000);
   });
 
