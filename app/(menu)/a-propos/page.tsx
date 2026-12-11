@@ -29,7 +29,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AProposPage() {
-  const t = (await traductions()).pages.aPropos;
+  const traduit = await traductions();
+  const t = traduit.pages.aPropos;
+  const titres = traduit.nav.titres;
   return (
     <ViewTransition {...navTransition}>
       <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
@@ -106,6 +108,9 @@ export default async function AProposPage() {
           <span>{t.version(VERSION)}</span>
           <Link href="/nouveautes" transitionTypes={[NAV_FORWARD]} className="underline">
             {t.ceQuiAChange}
+          </Link>
+          <Link href="/mentions-legales" transitionTypes={[NAV_FORWARD]} className="underline">
+            {titres.mentionsLegales}
           </Link>
         </p>
         {/* La licence des emojis demande de citer leur auteur (CC BY 4.0). */}

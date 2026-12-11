@@ -47,6 +47,7 @@ export default async function AccueilPublic() {
     { href: adresseEn("/a-propos", langue), label: t.nav.titres.aPropos },
     { href: adresseEn("/accessibilite", langue), label: t.nav.titres.accessibilite },
     { href: adresseEn("/nouveautes", langue), label: t.nav.titres.nouveautes },
+    { href: adresseEn("/mentions-legales", langue), label: t.nav.titres.mentionsLegales },
   ];
 
   return (

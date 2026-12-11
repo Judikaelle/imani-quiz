@@ -56,6 +56,7 @@ export const en: Traduction = {
       accessibilite:
         "What Imani Quiz does to be playable by as many people as possible: text up to 200%, low-vision fonts, no time limit, keyboard and gamepad.",
       nouveautes: "Imani Quiz's changelog: every release, and what it adds, changes and fixes.",
+      mentionsLegales: "Who publishes and hosts Imani Quiz, what the game keeps about players, for how long, and how to have it deleted.",
     },
   },
   accueil: {
@@ -218,6 +219,7 @@ export const en: Traduction = {
       nouveautes: "What's new",
       aPropos: "About",
       accessibilite: "Accessibility",
+      mentionsLegales: "Legal notice",
       connexion: "Log in",
       salonMatchMulti: "Multiplayer Playoffs lobby",
       salleMulti: "Multiplayer game",

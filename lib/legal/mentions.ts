@@ -1,0 +1,153 @@
+import type { Langue } from "@/lib/i18n/langues";
+
+/**
+ * Les mentions légales et la confidentialité, sur une page
+ * (/mentions-legales) — rédigées le 11 décembre 2026 avec Pierre.
+ *
+ * L'éditeur est un particulier : la loi (LCEN, art. 6, III, 2) le dispense de
+ * publier son nom, à condition que l'hébergeur le connaisse. Les durées sont
+ * celles que tient chaque nuit lib/db/conservation.ts.
+ *
+ * N'Y ÉCRIRE QUE CE QUI EST VRAI. Un outil de mesure d'audience, une
+ * publicité, un cookie tiers ou une nouvelle donnée gardée demandent de
+ * réécrire cette page avant d'être livrés.
+ */
+export const CONTACT = "imaniquiz@protonmail.com";
+
+export interface Section {
+  titre: string;
+  paragraphes: string[];
+}
+
+export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJour: string; sections: Section[] }> = {
+  fr: {
+    titre: "Mentions légales",
+    accroche: "Qui édite Imani Quiz, qui l'héberge, et ce que le jeu garde de toi.",
+    misAJour: "Mis à jour le 11 décembre 2026.",
+    sections: [
+      {
+        titre: "Édition",
+        paragraphes: [
+          "Imani Quiz est édité à titre non professionnel par un particulier, qui a choisi, comme la loi le permet (article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004), de ne pas publier son identité : l'hébergeur la connaît.",
+          `Contact : ${CONTACT}.`,
+        ],
+      },
+      {
+        titre: "Hébergement",
+        paragraphes: [
+          "Le site est hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis — vercel.com. Il est servi depuis Dublin (Irlande).",
+          "Les données du jeu sont stockées par Turso (ChiselStrike, Inc.), États-Unis — turso.tech.",
+        ],
+      },
+      {
+        titre: "Ce que le jeu garde",
+        paragraphes: [
+          "Le pseudo que tu choisis, et ce que tu fais en jouant : tes réponses, tes scores, ton album, ta figure, tes statistiques.",
+          "Les retours que tu envoies avec « Un retour ? » et les questions que tu signales, avec leur raison.",
+          "Ton adresse IP, seulement pour limiter les envois répétés (retours, signalements, connexions).",
+          "Les erreurs du serveur, avec la page touchée et le pseudo de qui jouait, pour réparer.",
+          "Rien d'autre : pas de nom, pas de courriel, pas de genre, pas de date de naissance.",
+        ],
+      },
+      {
+        titre: "Pourquoi",
+        paragraphes: [
+          "Pour faire marcher le jeu, te rendre ta progression, corriger les questions et le protéger des abus. C'est l'intérêt légitime de l'éditeur (article 6.1.f du RGPD). Rien n'est vendu, rien ne sert à la publicité, rien n'est partagé.",
+        ],
+      },
+      {
+        titre: "Combien de temps",
+        paragraphes: [
+          "Ta session : un mois après ta dernière visite.",
+          "Tes parties : anonymisées un an après ta dernière activité. Ton pseudo devient « Anonyme » partout ; les scores restent, pour ne pas fausser les parties des autres.",
+          "Les retours et les signalements : effacés un an après avoir été traités.",
+          "Les adresses IP : effacées au bout de 24 heures.",
+        ],
+      },
+      {
+        titre: "Cookies",
+        paragraphes: [
+          "Deux cookies, tous deux nécessaires : celui de ta session, pour jouer, et celui de la langue que tu as choisie (un an). Tes autres réglages (son, affichage) restent dans ton navigateur. Pas de mesure d'audience, pas de publicité, pas de cookie tiers — donc pas de bandeau.",
+        ],
+      },
+      {
+        titre: "Tes droits",
+        paragraphes: [
+          `Tu peux demander à voir, corriger ou effacer tes données, ou t'opposer à leur usage, en écrivant à ${CONTACT}. Comme le jeu ne connaît que ton pseudo, donne-le, avec à peu près quand tu as joué.`,
+          "Si la réponse ne te convient pas, tu peux saisir la CNIL (cnil.fr).",
+        ],
+      },
+      {
+        titre: "Liens et emprunts",
+        paragraphes: [
+          "Les liens vers GitHub et Ko-fi mènent à des sites qui ont leurs propres règles. Les emojis viennent de Firefox OS Emoji (© Mozilla, CC BY 4.0), la police Luciole de Laurent Bourcellier et Jonathan Perez (CC BY 4.0).",
+        ],
+      },
+    ],
+  },
+  en: {
+    titre: "Legal notice",
+    accroche: "Who publishes Imani Quiz, who hosts it, and what the game keeps about you.",
+    misAJour: "Updated December 11, 2026.",
+    sections: [
+      {
+        titre: "Publisher",
+        paragraphes: [
+          "Imani Quiz is published on a non-professional basis by a private individual who, as French law allows (article 6, III, 2 of law no. 2004-575 of June 21, 2004), chose not to publish their identity: the host knows it.",
+          `Contact: ${CONTACT}.`,
+        ],
+      },
+      {
+        titre: "Hosting",
+        paragraphes: [
+          "The site is hosted by Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA — vercel.com. It is served from Dublin (Ireland).",
+          "Game data is stored by Turso (ChiselStrike, Inc.), USA — turso.tech.",
+        ],
+      },
+      {
+        titre: "What the game keeps",
+        paragraphes: [
+          "The nickname you pick, and what you do while playing: your answers, scores, album, figure and stats.",
+          "The feedback you send with “Feedback?” and the questions you report, with their reason.",
+          "Your IP address, only to limit repeated sending (feedback, reports, logins).",
+          "Server errors, with the page affected and the nickname of whoever was playing, so we can fix them.",
+          "Nothing else: no name, no email, no gender, no date of birth.",
+        ],
+      },
+      {
+        titre: "Why",
+        paragraphes: [
+          "To run the game, give you back your progress, fix questions and protect the game from abuse. This is the publisher's legitimate interest (GDPR article 6.1.f). Nothing is sold, used for advertising, or shared.",
+        ],
+      },
+      {
+        titre: "How long",
+        paragraphes: [
+          "Your session: one month after your last visit.",
+          "Your games: anonymized one year after your last activity. Your nickname becomes “Anonyme” everywhere; scores stay, so other players' games aren't distorted.",
+          "Feedback and reports: deleted one year after being handled.",
+          "IP addresses: deleted after 24 hours.",
+        ],
+      },
+      {
+        titre: "Cookies",
+        paragraphes: [
+          "Two cookies, both necessary: your session, to play, and the language you picked (one year). Your other settings (sound, display) stay in your browser. No analytics, no ads, no third-party cookies — so no banner.",
+        ],
+      },
+      {
+        titre: "Your rights",
+        paragraphes: [
+          `You can ask to see, correct or delete your data, or object to its use, by writing to ${CONTACT}. Since the game only knows your nickname, include it, with roughly when you played.`,
+          "If you're not satisfied with the answer, you can contact the CNIL, the French data protection authority (cnil.fr).",
+        ],
+      },
+      {
+        titre: "Links and credits",
+        paragraphes: [
+          "The links to GitHub and Ko-fi lead to sites with their own rules. Emojis come from Firefox OS Emoji (© Mozilla, CC BY 4.0); the Luciole font is by Laurent Bourcellier and Jonathan Perez (CC BY 4.0).",
+        ],
+      },
+    ],
+  },
+};

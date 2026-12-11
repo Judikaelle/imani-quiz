@@ -70,6 +70,20 @@ describe("les relevés des parties", () => {
   });
 });
 
+describe("la route de conservation", () => {
+  it("passe hors du proxy, et ne s'ouvre qu'au jeton du cron", async () => {
+    assert.equal(motif.test("/api/conservation"), false, "/api/conservation passe par le proxy");
+    const { GET } = await import("@/app/api/conservation/route");
+    const avant = process.env.CRON_SECRET;
+    delete process.env.CRON_SECRET;
+    assert.equal((await GET(new Request("http://x/api/conservation", { headers: { authorization: "Bearer undefined" } }))).status, 401);
+    process.env.CRON_SECRET = "s3cret";
+    assert.equal((await GET(new Request("http://x/api/conservation", { headers: { authorization: "Bearer faux" } }))).status, 401);
+    if (avant === undefined) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = avant;
+  });
+});
+
 describe("la route de santé", () => {
   it("se laisse interroger sans session, et elle seule", () => {
     assert.equal(motif.test("/api/sante"), false, "/api/sante passe par le proxy");

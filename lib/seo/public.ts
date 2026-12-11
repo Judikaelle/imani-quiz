@@ -24,7 +24,7 @@ import type { Langue } from "@/lib/i18n/langues";
 export const ADRESSE_DU_SITE = "https://imaniquiz.co";
 
 /** Les pages que tout le monde peut lire, sans préfixe de langue. */
-export const PAGES_PUBLIQUES = ["/", "/a-propos", "/accessibilite", "/nouveautes", "/questions"] as const;
+export const PAGES_PUBLIQUES = ["/", "/a-propos", "/accessibilite", "/nouveautes", "/questions", "/mentions-legales"] as const;
 
 /** L'en-tête que le proxy pose pour imposer la langue d'une page publique. */
 export const ENTETE_LANGUE = "x-tq-langue";

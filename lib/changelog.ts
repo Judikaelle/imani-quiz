@@ -159,6 +159,35 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.1.0",
+    date: "2026-12-11",
+    heure: "20:30",
+    pousseur: "Pierre",
+    title: "Ce que le jeu garde de toi",
+    titleEn: "What the game keeps about you",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Mentions légales**&nbsp;: une page dit qui édite et héberge le jeu, ce qu'il garde de toi, combien de temps, et comment le faire effacer. Elle est au pied de l'accueil et de «&nbsp;À propos&nbsp;».",
+        en: "**Legal notice**: a page tells you who publishes and hosts the game, what it keeps about you, for how long, and how to have it deleted. It's linked at the bottom of the home page and “About”.",
+      },
+      {
+        kind: "changement",
+        text: "**Un an sans jouer, et ton pseudo s'efface**&nbsp;: tes parties restent, au nom de «&nbsp;Anonyme&nbsp;», pour ne pas fausser celles des autres.",
+        en: "**A year without playing, and your nickname is erased**: your games stay, under the name “Anonyme”, so other players' games aren't distorted.",
+      },
+      {
+        kind: "ajout",
+        text: "**Soutenir le jeu sur Ko-fi**&nbsp;: le bouton de «&nbsp;À propos&nbsp;» mène désormais à ko-fi.com/imaniquiz.",
+        en: "**Support the game on Ko-fi**: the button in “About” now leads to ko-fi.com/imaniquiz.",
+      },
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Conservation**&nbsp;: un cron Vercel (vercel.json, 4 h UTC) appelle /api/conservation, ouverte au seul `CRON_SECRET`. Il efface les adresses des limites après 24 h, les retours et signalements traités depuis un an, et anonymise les invités sans activité depuis un an — «&nbsp;demo:Pseudo|suffixe&nbsp;» devient «&nbsp;demo:Anonyme|suffixe&nbsp;» dans les vingt colonnes d'identité (lib/db/conservation.ts, gardé par un test qui recompte les colonnes du schéma).",
+      },
+    ],
+  },
+  {
     version: "1.0.1",
     date: "2026-12-11",
     heure: "18:30",

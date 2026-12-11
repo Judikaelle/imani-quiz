@@ -44,6 +44,7 @@ export const fr = {
       accessibilite:
         "Ce qu'Imani Quiz fait pour être jouable par le plus grand nombre : texte jusqu'à 200 %, polices pour la basse vision, jeu sans limite de temps, clavier et manette.",
       nouveautes: "Le journal des nouveautés d'Imani Quiz : chaque livraison, ce qu'elle ajoute, change et corrige.",
+      mentionsLegales: "Qui édite et héberge Imani Quiz, ce que le jeu garde de qui joue, combien de temps, et comment le faire effacer.",
     },
   },
   /** L'accueil public, ce que voit qui arrive sans compte — et ce que lisent les moteurs de recherche. */
@@ -212,6 +213,7 @@ export const fr = {
       nouveautes: "Nouveautés",
       aPropos: "À propos",
       accessibilite: "Accessibilité",
+      mentionsLegales: "Mentions légales",
       debug: "Debug",
       connexion: "Connexion",
       salonMatchMulti: "Salon des Playoffs à plusieurs",
