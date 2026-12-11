@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { adresseEn, aiguiller, alternatesDe } from "@/lib/seo/public";
+import { adresseEn, aiguiller, alternatesDe, estHoteDAdministration } from "@/lib/seo/public";
 
 describe("ce qu'on montre sans compte", () => {
   it("rend l'accueil public sur /, en français, et sur /en, en anglais", () => {
@@ -16,7 +16,7 @@ describe("ce qu'on montre sans compte", () => {
   });
 
   it("garde tout le reste derrière la connexion, préfixe ou non", () => {
-    for (const chemin of ["/jouer", "/solo", "/historique", "/options", "/debug", "/multi/ABCDE", "/en/jouer", "/english"]) {
+    for (const chemin of ["/jouer", "/solo", "/historique", "/options", "/multi/ABCDE", "/en/jouer", "/english"]) {
       const a = aiguiller(chemin, false);
       assert.equal(a.type, "connexion", chemin);
     }
@@ -42,5 +42,28 @@ describe("ce qu'on montre sans compte", () => {
       canonical: "/en/a-propos",
       languages: { fr: "/a-propos", en: "/en/a-propos", "x-default": "/a-propos" },
     });
+  });
+
+  it("ne connaît le mode debug que sur l'adresse d'administration", () => {
+    assert.deepEqual(aiguiller("/debug", true), { type: "introuvable" });
+    assert.deepEqual(aiguiller("/en/debug", false), { type: "introuvable" });
+    assert.deepEqual(aiguiller("/debug", true, "administration"), { type: "suite" });
+  });
+
+  it("demande une session pour tout, pages publiques comprises, sur l'adresse d'administration", () => {
+    assert.deepEqual(aiguiller("/", false, "administration"), { type: "connexion", suite: "/" });
+    assert.deepEqual(aiguiller("/questions", false, "administration"), { type: "connexion", suite: "/questions" });
+    assert.deepEqual(aiguiller("/debug", false, "administration"), { type: "connexion", suite: "/debug" });
+    // En local, le debug s'ouvre, mais l'accueil reste public : les parcours le visitent sans session.
+    assert.deepEqual(aiguiller("/debug", true, "local"), { type: "suite" });
+    assert.deepEqual(aiguiller("/", false, "local"), { type: "reecrire", vers: "/accueil", langue: "fr" });
+  });
+
+  it("reconnaît l'adresse d'administration, et le local", () => {
+    assert.ok(estHoteDAdministration("tricky-quiz-judikaelles-projects.vercel.app"));
+    assert.ok(estHoteDAdministration("localhost:3210"));
+    assert.ok(!estHoteDAdministration("imaniquiz.co"));
+    assert.ok(!estHoteDAdministration("tricky-quiz.vercel.app"));
+    assert.ok(!estHoteDAdministration(null));
   });
 });

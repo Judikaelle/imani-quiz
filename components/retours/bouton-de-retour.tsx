@@ -1,0 +1,81 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useCallback, useState } from "react";
+import { envoyerRetourAction } from "@/app/retours/actions";
+import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
+import { Modale } from "@/components/ui/modale";
+import { LONGUEUR_MAX_DU_RETOUR } from "@/lib/retours/regles";
+import { isInGame } from "@/lib/nav/routes";
+
+/**
+ * « Un retour ? » : un bouton discret en bas à gauche, sur tous les écrans
+ * hors partie — comme la signature en bas à droite (components/ui/signature.tsx).
+ * Au milieu d'une question, il serait une distraction et une cible de trop.
+ *
+ * Sans session, on demande un pseudo pour signer ; avec, c'est le sien.
+ */
+export function BoutonDeRetour({ signe }: { signe: boolean }) {
+  const pathname = usePathname();
+  const t = useT().retours;
+  const langue = useLangue();
+  const [ouverte, setOuverte] = useState(false);
+  const [etat, setEtat] = useState<"saisie" | "envoi" | "merci">("saisie");
+  const [erreur, setErreur] = useState<string | null>(null);
+  const fermer = useCallback(() => {
+    setOuverte(false);
+    if (etat === "merci") setEtat("saisie");
+    setErreur(null);
+  }, [etat]);
+
+  if (isInGame(pathname)) return null;
+
+  async function envoyer(form: FormData) {
+    setEtat("envoi");
+    setErreur(null);
+    try {
+      const r = await envoyerRetourAction(form.get("message"), pathname, form.get("pseudo"), langue);
+      if (r.ok) return setEtat("merci");
+      setErreur(t.erreurs[r.erreur]);
+    } catch {
+      setErreur(t.erreurs.reseau);
+    }
+    setEtat("saisie");
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOuverte(true)}
+        className="candy-btn fixed bottom-3 left-4 z-40 px-3 py-1.5 text-xs"
+        style={{ background: "var(--card)", borderColor: "var(--border)" }}
+      >
+        💬 {t.bouton}
+      </button>
+      <Modale titre={t.titre} ouverte={ouverte} onFermer={fermer}>
+        {etat === "merci" ? (
+          <p role="status" className="text-lg font-bold">{t.merci}</p>
+        ) : (
+          <form action={envoyer} className="flex flex-col gap-4">
+            <p className="text-muted-foreground">{t.intro}</p>
+            {!signe && (
+              <label className="flex flex-col gap-1 font-bold">
+                {t.pseudo}
+                <input name="pseudo" required maxLength={24} autoComplete="nickname" className="rounded-xl border-2 border-border bg-background px-3 py-2 font-normal" />
+              </label>
+            )}
+            <label className="flex flex-col gap-1 font-bold">
+              {t.message}
+              <textarea name="message" required minLength={3} maxLength={LONGUEUR_MAX_DU_RETOUR} rows={6} className="rounded-xl border-2 border-border bg-background px-3 py-2 font-normal" />
+            </label>
+            {erreur && <p role="alert" className="font-bold" style={{ color: "var(--candy-lose-texte)" }}>{erreur}</p>}
+            <button type="submit" disabled={etat === "envoi"} className="candy-btn w-fit px-6 py-2" style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}>
+              {etat === "envoi" ? t.envoi : t.envoyer}
+            </button>
+          </form>
+        )}
+      </Modale>
+    </>
+  );
+}

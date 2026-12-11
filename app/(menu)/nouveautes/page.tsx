@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { JournalFiltrable } from "@/components/menu/journal-filtrable";
 import { VERSION } from "@/lib/changelog";
-import { JOURNAL_DES_JOUEURS } from "@/lib/changelog-filtre";
+import { JOURNAL_PAR_LANGUE } from "@/lib/changelog-filtre";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { alternatesDe } from "@/lib/seo/public";
 import { navTransition } from "@/lib/nav/transition";
@@ -25,7 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * état.
  */
 export default async function NouveautesPage() {
-  const t = (await traductions()).pages.nouveautes;
+  const [dico, langue] = await Promise.all([traductions(), langueDeLaRequete()]);
+  const t = dico.pages.nouveautes;
   return (
     <ViewTransition {...navTransition}>
       <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
@@ -41,7 +42,7 @@ export default async function NouveautesPage() {
           </p>
         </div>
 
-        <JournalFiltrable journal={JOURNAL_DES_JOUEURS} />
+        <JournalFiltrable journal={JOURNAL_PAR_LANGUE[langue]} />
       </div>
     </ViewTransition>
   );

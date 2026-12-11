@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { estHoteDAdministration } from "@/lib/seo/public";
 import { ViewTransition } from "react";
 import { type EntreeMenu, ListeDuMenu } from "@/components/menu/liste-du-menu";
 import { getSessionUsername } from "@/lib/auth/session";
@@ -63,8 +65,8 @@ const entreeDebug = (t: Dictionnaire): EntreeMenu => ({
 });
 
 export default async function MainMenuPage() {
-  const username = await getSessionUsername();
-  const t = await traductions();
+  const [username, t, entetes] = await Promise.all([getSessionUsername(), traductions(), headers()]);
+  const debug = peutDebugger(username) && estHoteDAdministration(entetes.get("host"));
   if (!username) return null; // proxy.ts already guarantees a session for every route
 
   return (
@@ -81,7 +83,7 @@ export default async function MainMenuPage() {
           </div>
 
           <ListeDuMenu
-            entrees={[...entrees(t), ...(peutDebugger(username) ? [entreeDebug(t)] : [])]}
+            entrees={[...entrees(t), ...(debug ? [entreeDebug(t)] : [])]}
             etiquette={t.menu.etiquette}
           />
 

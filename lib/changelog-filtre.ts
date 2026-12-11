@@ -1,3 +1,4 @@
+import type { Langue } from "@/lib/i18n/langues";
 import { CHANGELOG, type ChangeKind, type Release } from "@/lib/changelog";
 
 /**
@@ -42,13 +43,21 @@ export function filtrerJournal(journal: readonly Release[], filtre: FiltreJourna
  * Décision de Pierre, 10 décembre 2026 : l'écran Nouveautés ne parle qu'aux
  * joueurs. Le fichier garde tout — c'est notre journal de chantier à deux.
  */
-export function journalDesJoueurs(journal: readonly Release[]): Release[] {
+export function journalDesJoueurs(journal: readonly Release[], langue: Langue = "fr"): Release[] {
   return journal
-    .map((r) => ({ ...r, entries: r.entries.filter((e) => !e.coulisses) }))
+    .map((r) => ({
+      ...r,
+      // En anglais, le texte anglais ; le français ne reste qu'à défaut, et le test l'interdit.
+      title: langue === "en" ? (r.titleEn ?? r.title) : r.title,
+      entries: r.entries.filter((e) => !e.coulisses).map((e) => (langue === "en" ? { ...e, text: e.en ?? e.text } : e)),
+    }))
     .filter((r) => r.entries.length > 0);
 }
 
 export const JOURNAL_DES_JOUEURS = journalDesJoueurs(CHANGELOG);
+
+/** Le journal des joueurs, dans chaque langue de l'interface. */
+export const JOURNAL_PAR_LANGUE: Record<Langue, Release[]> = { fr: JOURNAL_DES_JOUEURS, en: journalDesJoueurs(CHANGELOG, "en") };
 
 /**
  * La dernière version qui a quelque chose à dire aux joueurs. La pastille du

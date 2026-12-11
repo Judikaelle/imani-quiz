@@ -109,6 +109,23 @@ export const en: Traduction = {
     autreLangue: "Version française",
     descriptionDeLaPage: (question: string) => `${question} The answer explained, with a tip to remember it and its sources.`,
   },
+  retours: {
+    bouton: "Feedback?",
+    titre: "Tell us about the game",
+    intro: "A bug, an idea, a badly worded question, something you love: it all helps. We read every message.",
+    message: "Your message",
+    pseudo: "Your nickname",
+    envoyer: "Send",
+    envoi: "Sending…",
+    merci: "Thank you! Your message got through.",
+    erreurs: {
+      vide: "Write a few words first.",
+      "trop-long": "That's a bit long: 2,000 characters at most.",
+      pseudo: "A nickname is needed to sign it.",
+      "trop-de-retours": "You've already sent a lot of messages today: try again tomorrow.",
+      reseau: "Sending didn't work. Try again in a moment.",
+    },
+  },
   connexion: {
     accroche:
       "Same question, two screens. Bet on your confidence, keep your streak alive, and watch the points get revealed in the spotlight.",
@@ -433,7 +450,8 @@ export const en: Traduction = {
     merci: "Thanks! The team has it.",
     invite: "Tell us what's wrong: we review every reported question.",
     inviteLongue:
-      "Tell us what's wrong: we review every reported question. Leaving it empty is fine — we'll at least know which one got in the way.",
+      "Tell us what's wrong: we review every reported question. Without a reason, the report isn't sent.",
+    encore: (n: number) => (n > 1 ? `${n} more characters for this report to go through.` : "1 more character for this report to go through."),
     motifsAria: "Reasons",
     motifs: {
       fausse: "The answer is wrong",
