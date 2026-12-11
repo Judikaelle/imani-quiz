@@ -100,6 +100,24 @@ export const fr = {
     autreLangue: "English version",
     descriptionDeLaPage: (question: string) => `${question} La réponse expliquée, avec une astuce pour la retenir et ses sources.`,
   },
+  /** Le bouton « Un retour ? », sur tous les écrans hors partie (components/retours/bouton-de-retour.tsx). */
+  retours: {
+    bouton: "Un retour ?",
+    titre: "Ton avis sur le jeu",
+    intro: "Un bug, une idée, une question mal posée, ce qui te plaît : tout nous aide. On lit chaque message.",
+    message: "Ton message",
+    pseudo: "Ton pseudo",
+    envoyer: "Envoyer",
+    envoi: "Envoi…",
+    merci: "Merci ! Ton message est bien arrivé.",
+    erreurs: {
+      vide: "Écris quelques mots d'abord.",
+      "trop-long": "C'est un peu long : 2 000 caractères au plus.",
+      pseudo: "Il faut un pseudo pour signer.",
+      "trop-de-retours": "Tu as déjà envoyé beaucoup de messages aujourd'hui : réessaie demain.",
+      reseau: "L'envoi n'a pas marché. Réessaie dans un instant.",
+    },
+  },
   connexion: {
     accroche:
       "Même question, deux écrans. Mise sur ta certitude, garde ta série en vie, et découvre les points au projecteur.",
@@ -435,7 +453,9 @@ export const fr = {
     merci: "Merci ! C'est transmis à l'équipe.",
     invite: "Dis-nous ce qui ne va pas : on relit chaque question signalée.",
     inviteLongue:
-      "Dis-nous ce qui ne va pas : on relit chaque question signalée. Laisser vide reste permis — on saura au moins laquelle a gêné.",
+      "Dis-nous ce qui ne va pas : on relit chaque question signalée. Sans raison, le signalement n'est pas transmis.",
+    /** Sous un champ trop court (RAISON_MIN, lib/signalements/regles.ts). */
+    encore: (n: number) => (n > 1 ? `Encore ${n} caractères pour que ce signalement parte.` : "Encore 1 caractère pour que ce signalement parte."),
     motifsAria: "Motifs",
     /** Les motifs en un clic, par code (lib/signalements/regles.ts) ; le texte choisi entre dans la raison. */
     motifs: {

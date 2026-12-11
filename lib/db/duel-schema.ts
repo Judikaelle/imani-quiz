@@ -28,6 +28,7 @@ export {
   partieMatchJoueur,
   partieReponse,
   questionRetouche,
+  retourJoueur,
   questionSignalement,
   soloAnswer,
   soloSession,

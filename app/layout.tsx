@@ -1,3 +1,5 @@
+import { BoutonDeRetour } from "@/components/retours/bouton-de-retour";
+import { getSessionUsername } from "@/lib/auth/session";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Atkinson_Hyperlegible, Geist, Geist_Mono, Modak } from "next/font/google";
@@ -96,7 +98,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const langue = await langueDeLaRequete();
+  const [langue, username] = await Promise.all([langueDeLaRequete(), getSessionUsername()]);
   return (
     // `suppressHydrationWarning` : le script ci-dessous pose l'attribut de
     // l'animation d'arrivée avant l'hydratation, que le serveur ne connaît pas.
@@ -126,6 +128,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <GamepadNavigator />
         <SystemBar />
         <Signature />
+        <BoutonDeRetour signe={!!username} />
         <PauseMenu />
         {/* Le drapeau d'une question se lève depuis n'importe quel écran de
             jeu : l'annonce est montée ici, une fois, et survit au bouton qui

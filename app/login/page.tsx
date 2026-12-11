@@ -2,7 +2,9 @@ import { ViewTransition } from "react";
 import { EntreeSansCompte } from "@/components/auth/entree-sans-compte";
 import { LoginForm } from "@/components/auth/login-form";
 import { DuelStage } from "@/components/quiz/duel-stage";
+import { headers } from "next/headers";
 import { traductions } from "@/lib/i18n/serveur";
+import { estHoteDAdministration } from "@/lib/seo/public";
 import { navTransition } from "@/lib/nav/transition";
 
 /**
@@ -14,7 +16,9 @@ import { navTransition } from "@/lib/nav/transition";
  */
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;
-  const t = await traductions();
+  const [t, entetes] = await Promise.all([traductions(), headers()]);
+  // Les comptes ne servent qu'à l'administration : les joueurs entrent par un pseudo (lib/seo/public.ts).
+  const avecCompte = estHoteDAdministration(entetes.get("host"));
   const pitch = [t.connexion.atouts.certitude, t.connexion.atouts.series, t.connexion.atouts.playoffs];
   return (
     <>
@@ -44,11 +48,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               <h2 id="sans-compte" className="candy-title mb-5 text-3xl">{t.connexion.sansCompte.titre}</h2>
               <EntreeSansCompte next={next ?? "/"} />
             </section>
-            <section aria-labelledby="avec-compte" className="candy-card p-8">
-              <p className="mb-1 text-sm font-bold text-muted-foreground">{t.connexion.sansCompte.ouCompte}</p>
-              <h2 id="avec-compte" className="candy-title mb-5 text-2xl">{t.connexion.titre}</h2>
-              <LoginForm next={next ?? "/"} />
-            </section>
+            {avecCompte && (
+              <section aria-labelledby="avec-compte" className="candy-card p-8">
+                <p className="mb-1 text-sm font-bold text-muted-foreground">{t.connexion.sansCompte.ouCompte}</p>
+                <h2 id="avec-compte" className="candy-title mb-5 text-2xl">{t.connexion.titre}</h2>
+                <LoginForm next={next ?? "/"} />
+              </section>
+            )}
           </div>
         </div>
       </ViewTransition>

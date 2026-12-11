@@ -25,7 +25,8 @@ describe("ce que lisent les robots", () => {
       assert.ok(!CHEMINS_PRIVES.some((p) => page === p || page.startsWith(p.endsWith("/") ? p : `${p}/`)), page);
     }
     for (const prive of CHEMINS_PRIVES.filter((p) => !p.startsWith("/api") && p !== "/login" && p !== "/accueil")) {
-      assert.equal(aiguiller(prive, false).type, "connexion", prive);
+      // /debug n'existe pas hors de l'adresse d'administration : 404 plutôt que connexion.
+      assert.equal(aiguiller(prive, false).type, prive === "/debug" ? "introuvable" : "connexion", prive);
     }
   });
 

@@ -4,8 +4,11 @@
  * Le parcours est en deux temps, et c'est voulu : pendant la partie, un seul
  * geste, qui ne demande rien — on a une question à jouer, pas un formulaire à
  * remplir. La raison s'écrit à la fin, sur l'écran de fin, quand plus rien ne
- * presse. Un signalement laissé sans raison reste un signalement : on sait
- * au moins QUELLE question a gêné.
+ * presse.
+ *
+ * Et elle est exigée (décision de Pierre, 11 décembre 2026) : un signalement
+ * sans raison d'au moins RAISON_MIN caractères n'arrive pas à l'équipe — le
+ * drapeau levé en partie n'est qu'un brouillon tant qu'on n'a pas dit pourquoi.
  */
 
 /** Le duel en était, jusqu'à son retrait le 4 octobre 2026 : ses signalements restent en base. */
@@ -18,6 +21,9 @@ export const estModeDeSignalement = (v: unknown): v is ModeDeSignalement =>
 /** Assez pour trois phrases et une source ; au-delà, c'est un courrier. */
 export const RAISON_MAX = 500;
 
+/** Le moins qu'on accepte pour dire pourquoi : un motif en un clic suffit, « nul » non. */
+export const RAISON_MIN = 10;
+
 /**
  * Le plafond d'une journée, par personne. Une soirée de parties en produit
  * quelques-uns ; au-delà, ce n'est plus un signalement, c'est un script.
@@ -29,14 +35,14 @@ const IDENTIFIANT_MAX = 128;
 export const estIdentifiant = (v: unknown): v is string => typeof v === "string" && v.length > 0 && v.length <= IDENTIFIANT_MAX;
 
 /**
- * La raison telle qu'on la garde : sans blancs autour, bornée, et vide
- * ramenée à rien — une raison effacée redevient « pas encore dite », pas une
- * chaîne vide qu'on prendrait pour une réponse.
+ * La raison telle qu'on la garde : sans blancs autour, bornée — et trop
+ * courte ramenée à rien : elle redevient « pas encore dite », pas une
+ * chaîne qu'on prendrait pour une réponse.
  */
 export function normaliserRaison(brute: unknown): string | null {
   if (typeof brute !== "string") return null;
   const propre = brute.replace(/\s+/g, " ").trim().slice(0, RAISON_MAX);
-  return propre === "" ? null : propre;
+  return propre.length < RAISON_MIN ? null : propre;
 }
 
 /**

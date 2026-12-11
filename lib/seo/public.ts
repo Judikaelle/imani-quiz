@@ -32,7 +32,31 @@ export const ENTETE_LANGUE = "x-tq-langue";
 /** La page qui rend l'accueil public, derrière l'adresse `/`. */
 export const PAGE_D_ACCUEIL = "/accueil";
 
+/**
+ * Le panneau d'administration et la préproduction (décision de Pierre du
+ * 11 décembre 2026) : le même déploiement, servi sous une adresse où tout
+ * demande une session — pas de page publique — et où seul s'ouvre le mode
+ * debug. Ailleurs, /debug n'existe pas, et la connexion par compte non plus :
+ * les joueurs n'ont qu'un pseudo. En local (développement, parcours), on est
+ * chez soi : tout s'ouvre.
+ */
+export const HOTE_D_ADMINISTRATION = "tricky-quiz-judikaelles-projects.vercel.app";
+
+/** Les trois sortes d'hôte : le site des joueurs, l'administration, et le local, où le debug s'ouvre mais les pages publiques restent publiques (parcours). */
+export type SorteDHote = "public" | "administration" | "local";
+
+export function sorteDHote(hote: string | null | undefined): SorteDHote {
+  const nom = (hote ?? "").replace(/:\d+$/, "").toLowerCase();
+  if (nom === HOTE_D_ADMINISTRATION) return "administration";
+  if (nom === "localhost" || nom === "127.0.0.1" || nom === "[::1]") return "local";
+  return "public";
+}
+
+/** Le mode debug et la connexion par compte n'existent qu'ici. */
+export const estHoteDAdministration = (hote: string | null | undefined) => sorteDHote(hote) !== "public";
+
 export type Aiguillage =
+  | { type: "introuvable" }
   | { type: "suite"; langue?: Langue }
   | { type: "reecrire"; vers: string; langue: Langue }
   | { type: "rediriger"; vers: string }
@@ -47,10 +71,13 @@ export function adresseEn(chemin: string, langue: Langue): string {
   return chemin === "/" ? "/en" : `/en${chemin}`;
 }
 
-/** Où va une requête, selon son chemin et la présence d'une session. `/login` est traité avant. */
-export function aiguiller(chemin: string, session: boolean): Aiguillage {
+/** Où va une requête, selon son chemin, la présence d'une session et l'hôte. `/login` est traité avant. */
+export function aiguiller(chemin: string, session: boolean, hote: SorteDHote = "public"): Aiguillage {
   const anglais = chemin === "/en" || chemin.startsWith("/en/");
   const base = anglais ? chemin.slice(3) || "/" : chemin;
+
+  if (hote === "public" && (base === "/debug" || base.startsWith("/debug/"))) return { type: "introuvable" };
+  if (hote === "administration" && !session) return { type: "connexion", suite: base };
 
   // L'accueil public n'a qu'une adresse, `/` : la page qui le rend ne se visite pas.
   if (base === PAGE_D_ACCUEIL) return { type: "rediriger", vers: adresseEn("/", anglais ? "en" : "fr") };

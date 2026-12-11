@@ -19,6 +19,8 @@ export const ONGLETS = [
   { id: "corpus", label: "Corpus" },
   /** Les questions que les joueurs ont signalées — la liste que l'équipe relit. */
   { id: "signalements", label: "Signalements" },
+  /** Ce que les joueurs écrivent depuis le bouton « Un retour ? » (lib/retours/retours.ts). */
+  { id: "retours", label: "Retours" },
   /** Les lots d'astuces écrits hors du jeu, relus avant d'être appliqués (lib/corpus/application.ts). */
   { id: "astuces", label: "Astuces" },
   /** Toutes les questions qui ont un dessin, chacune avec le sien qui se joue (lib/debug/revue-des-dessins.ts). */

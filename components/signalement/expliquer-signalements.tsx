@@ -6,7 +6,7 @@ import { expliquerSignalementsAction } from "@/app/signalements/actions";
 import { useMesSignalements } from "@/components/signalement/use-mes-signalements";
 import { Modale } from "@/components/ui/modale";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
-import { avecMotif, MOTIFS, RAISON_MAX } from "@/lib/signalements/regles";
+import { avecMotif, MOTIFS, RAISON_MAX, RAISON_MIN } from "@/lib/signalements/regles";
 
 /**
  * L'écran de fin demande pourquoi — dans une fenêtre, par-dessus.
@@ -54,6 +54,8 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
     setRaisons((prec) => ({ ...prec, [questionId]: texte.slice(0, RAISON_MAX) }));
     if (etat === "envoye") setEtat("libre");
   };
+
+  const manque = (texte: string) => Math.max(0, RAISON_MIN - texte.replace(/\s+/g, " ").trim().length);
 
   const envoyer = () => {
     setEtat("envoi");
@@ -123,6 +125,7 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
                     placeholder={t.pourquoi}
                     className="w-full resize-y rounded-2xl border-[3px] border-border bg-card px-4 py-2.5 text-sm outline-none focus:border-foreground/35"
                   />
+                  {manque(texte) > 0 && <p className="text-xs font-bold text-muted-foreground">{t.encore(manque(texte))}</p>}
                 </li>
               );
             })}
@@ -132,7 +135,8 @@ export function ExpliquerSignalements({ partieId }: { partieId: string }) {
             <button
               type="button"
               onClick={envoyer}
-              disabled={etat === "envoi"}
+              // Rien ne part tant qu'aucune raison n'est assez longue : le serveur les ignorerait.
+              disabled={etat === "envoi" || liste.every((s) => manque(raisons[s.questionId] ?? s.raison ?? "") > 0)}
               className="candy-btn px-6 py-2.5 text-sm text-[var(--candy-ink)] disabled:opacity-60"
               style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}
             >

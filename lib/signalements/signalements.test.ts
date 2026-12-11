@@ -9,7 +9,7 @@ import { creerSeance } from "@/lib/solo/queries";
 import { useTestDb } from "@/lib/test-support/db";
 import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import { fr } from "@/lib/i18n/fr";
-import { avecMotif, lienDeTicket, MOTIFS, normaliserRaison, RAISON_MAX, SIGNALEMENTS_PAR_JOUR } from "./regles";
+import { avecMotif, lienDeTicket, MOTIFS, normaliserRaison, RAISON_MAX, RAISON_MIN, SIGNALEMENTS_PAR_JOUR } from "./regles";
 
 /**
  * Signaler une question : un geste pendant la partie, une raison à la fin, et
@@ -49,6 +49,9 @@ describe("la raison", () => {
   it("se garde sans blancs superflus, bornée, et vide ramenée à rien", () => {
     assert.equal(normaliserRaison("  la   réponse\nest fausse  "), "la réponse est fausse");
     assert.equal(normaliserRaison("   "), null);
+    // Une raison trop courte n'en est pas une (décision de Pierre, 11 décembre 2026).
+    assert.equal(normaliserRaison("nul"), null);
+    assert.equal(normaliserRaison("x".repeat(RAISON_MIN)), "x".repeat(RAISON_MIN));
     assert.equal(normaliserRaison(42), null);
     assert.equal(normaliserRaison("x".repeat(RAISON_MAX + 50))?.length, RAISON_MAX);
   });
@@ -185,7 +188,8 @@ describe("un signalement", () => {
 
 describe("la liste de l'équipe", () => {
   it("regroupe par question, et la range traitée quand on le dit — jusqu'au prochain signalement", async () => {
-    const { signalerQuestion, listerQuestionsSignalees, marquerQuestionTraitee, compterQuestionsATraiter } = await import("./queries");
+    const { signalerQuestion, expliquerSignalements, listerQuestionsSignalees, marquerQuestionTraitee, compterQuestionsATraiter } = await import("./queries");
+    const raison = (qui: string) => expliquerSignalements(qui, id, [{ questionId: visee, raison: "La réponse est fausse, c'est Ottawa." }]);
     // Une table vide d'abord : le pool de démonstration est petit, et la
     // question visée a pu être signalée par un test d'avant — le compte du
     // regroupement dépendait alors du tirage.
@@ -194,6 +198,11 @@ describe("la liste de l'équipe", () => {
     const visee = q[1];
     await signalerQuestion(MOI, visee, "royale", id);
     await signalerQuestion(AUTRE, visee, "royale", id);
+    // Sans raison, rien n'arrive à l'équipe.
+    assert.ok(!(await listerQuestionsSignalees({ traitees: false })).some((x) => x.questionId === visee));
+    assert.equal(await compterQuestionsATraiter(), 0);
+    await raison(MOI);
+    await raison(AUTRE);
 
     const signalee = (await listerQuestionsSignalees({ traitees: false })).find((x) => x.questionId === visee);
     assert.equal(signalee?.signalements.length, 2);
@@ -206,6 +215,7 @@ describe("la liste de l'équipe", () => {
     // Un nouveau signalement après correction la rouvre : la correction n'a pas suffi.
     await rejoindrePartie(code, TIERS);
     assert.equal(await signalerQuestion(TIERS, visee, "royale", id), true);
+    await raison(TIERS);
     assert.ok((await listerQuestionsSignalees({ traitees: false })).some((x) => x.questionId === visee));
   });
 });

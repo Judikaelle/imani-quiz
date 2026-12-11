@@ -39,6 +39,8 @@ export const CREATIONS_PAR_IDENTITE: Limite = { max: 10, fenetreMs: 60 * 60_000 
  */
 export const SIGNALEMENTS_PAR_ADRESSE: Limite = { max: 100, fenetreMs: 24 * 3600_000 };
 /** Les rapports d'erreur d'un navigateur. */
+/** Les retours des joueurs : de quoi tout dire, pas de quoi noyer la liste. */
+export const RETOURS_PAR_ADRESSE: Limite = { max: 10, fenetreMs: 24 * 3600_000 };
 export const ERREURS_PAR_ADRESSE: Limite = { max: 60, fenetreMs: 10 * 60_000 };
 
 /**

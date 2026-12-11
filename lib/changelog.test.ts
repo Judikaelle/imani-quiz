@@ -197,3 +197,21 @@ describe("les dates", () => {
     }
   });
 });
+
+describe("le journal en anglais", () => {
+  // L'écran Nouveautés parle la langue de la partie (décision de Pierre, 11 décembre 2026) :
+  // une entrée que les joueurs lisent sans son anglais s'afficherait en français sous une interface anglaise.
+  it("traduit chaque entrée que les joueurs lisent, et le titre de sa livraison", () => {
+    for (const r of CHANGELOG) {
+      const visibles = r.entries.filter((e) => !e.coulisses);
+      if (visibles.length === 0) continue;
+      assert.ok(r.titleEn?.trim(), `${r.version} : titre anglais manquant (titleEn)`);
+      for (const e of visibles) {
+        const en = e.en ?? "";
+        assert.ok(en.trim(), `${r.version} : entrée sans anglais (en) — « ${e.text.slice(0, 60)} »`);
+        if (e.text.includes("**")) assert.ok(en.includes("**"), `${r.version} : l'anglais garde le gras du français`);
+        assert.doesNotMatch(en, /&nbsp;|[«»]/, `${r.version} : typographie française restée dans l'anglais`);
+      }
+    }
+  });
+});

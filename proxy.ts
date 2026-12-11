@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
-import { aiguiller, ENTETE_LANGUE } from "@/lib/seo/public";
+import { aiguiller, ENTETE_LANGUE, sorteDHote } from "@/lib/seo/public";
 
 // Next.js 16 renamed middleware.ts to proxy.ts (see node_modules/next/dist/docs
 // .../file-conventions/proxy.md) — same mechanism, new name/export. Defaults
@@ -30,7 +30,9 @@ function aiguillage(request: NextRequest): NextResponse {
   // l'en-tête est effacé à chaque requête, et reposé ici seulement.
   const entetes = new Headers(request.headers);
   entetes.delete(ENTETE_LANGUE);
-  const a = aiguiller(pathname, !!session);
+  const a = aiguiller(pathname, !!session, sorteDHote(request.nextUrl.hostname));
+  // Une adresse qu'aucune page ne porte : Next répond par sa page 404.
+  if (a.type === "introuvable") return NextResponse.rewrite(new URL("/_introuvable", request.url));
   if (a.type === "connexion") {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("next", a.suite);

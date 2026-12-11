@@ -1,5 +1,5 @@
 import { reserverUnEssai, SIGNALEMENTS_PAR_ADRESSE } from "@/lib/securite/limites";
-import { and, count, desc, eq, gt, isNull } from "drizzle-orm";
+import { and, count, desc, eq, gt, isNotNull, isNull } from "drizzle-orm";
 import { questionSignalement, soloSession } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
@@ -169,7 +169,8 @@ export interface QuestionSignalee {
  * correction la rouvre, et c'est ce qu'on veut — la correction n'a pas suffi.
  */
 export async function listerQuestionsSignalees(options: { traitees: boolean }, limite = 60): Promise<QuestionSignalee[]> {
-  const lignes = await getDuelDb().select().from(questionSignalement).orderBy(desc(questionSignalement.id)).limit(2_000).all();
+  // Sans raison, ce n'est pas un signalement transmis : rien à lire pour l'équipe (lib/signalements/regles.ts).
+  const lignes = await getDuelDb().select().from(questionSignalement).where(isNotNull(questionSignalement.raison)).orderBy(desc(questionSignalement.id)).limit(2_000).all();
   const parQuestion = new Map<string, typeof lignes>();
   for (const l of lignes) parQuestion.set(l.questionId, [...(parQuestion.get(l.questionId) ?? []), l]);
 
@@ -193,7 +194,7 @@ export async function compterQuestionsATraiter(): Promise<number> {
   const lignes = await getDuelDb()
     .selectDistinct({ questionId: questionSignalement.questionId })
     .from(questionSignalement)
-    .where(isNull(questionSignalement.traiteLe))
+    .where(and(isNull(questionSignalement.traiteLe), isNotNull(questionSignalement.raison)))
     .all();
   return lignes.length;
 }

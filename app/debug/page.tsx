@@ -1,3 +1,5 @@
+import { Retours } from "@/components/debug/retours";
+import { compterRetoursATraiter, listerRetours } from "@/lib/retours/retours";
 import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -167,6 +169,9 @@ export default async function DebugPage({
     compterQuestionsATraiter(),
   ]);
 
+  const vueRetours = params.vue === "traites" ? "traites" : "a-traiter";
+  const [retours, retoursATraiter] = await Promise.all([onglet === "retours" ? listerRetours(vueRetours === "traites") : [], compterRetoursATraiter()]);
+
   return (
     <>
       <DuelStage />
@@ -195,6 +200,11 @@ export default async function DebugPage({
                 }
               >
                 {o.label}
+                {o.id === "retours" && retoursATraiter > 0 && (
+                  <span className="ml-2 rounded-full px-1.5 text-xs text-[var(--candy-ink)]" style={{ background: "var(--candy-gold)" }} aria-label={`${retoursATraiter} à traiter`}>
+                    {retoursATraiter}
+                  </span>
+                )}
                 {o.id === "signalements" && aTraiter > 0 && (
                   <span
                     className="ml-2 rounded-full px-1.5 text-xs text-[var(--candy-ink)]"
@@ -287,6 +297,8 @@ export default async function DebugPage({
               <AutocollantAEprouver />
             </div>
           )}
+
+          {onglet === "retours" && <Retours retours={retours} vue={vueRetours} />}
 
           {onglet === "signalements" && (
             <Signalements

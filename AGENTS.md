@@ -44,6 +44,11 @@ parcours, mode debug, base, déploiement, refonte invisible — porte
 une livraison qui n'a que des coulisses n'y paraît pas. L'écran ne dit plus
 non plus qui a livré, ni d'où, ni à quelle heure.
 
+**Et ce que les joueurs lisent s'écrit aussi en anglais** (décision de Pierre,
+11 décembre 2026) : chaque livraison qui a une entrée visible porte son
+`titleEn`, et chaque entrée visible son `en` — l'écran Nouveautés parle la
+langue de la partie. `lib/changelog.test.ts` refuse une entrée sans anglais.
+
 ## Les migrations sont manuelles
 
 **Rien ne migre au déploiement.** Modifier [`lib/db/schema.ts`](lib/db/schema.ts),
@@ -386,6 +391,19 @@ construire un commit dont l'auteur n'est pas membre de l'équipe, et l'offre
 gratuite n'admet personne d'autre — voir « Qui peut déclencher un déploiement »
 dans le README. Une poussée de l'autre personne attend donc que Pierre
 déploie, et rien ne le signale : ça se dit.
+
+## L'administration a son adresse
+
+**Le mode debug ne s'ouvre que sur
+`tricky-quiz-judikaelles-projects.vercel.app`** (et en local) — décision de
+Pierre du 11 décembre 2026. Sur cette adresse, toute page demande une
+session, et l'écran de connexion propose les comptes ; partout ailleurs —
+imaniquiz.co, tricky-quiz.vercel.app — `/debug` répond 404 et les joueurs
+n'entrent que par un pseudo. Voir `sorteDHote` dans
+[`lib/seo/public.ts`](lib/seo/public.ts).
+
+C'est le même déploiement et les mêmes bases que la production : ce n'est pas
+encore une préproduction où l'on pourrait casser sans conséquence.
 
 ## Quand la production casse
 

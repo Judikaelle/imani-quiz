@@ -871,6 +871,35 @@ export const questionSignalement = sqliteTable(
 );
 
 /**
+ * Les retours des joueurs : ce qu'on écrit depuis le bouton « Un retour ? »,
+ * sur n'importe quel écran hors partie (components/retours/bouton-de-retour.tsx).
+ *
+ * Signés du pseudo — celui de la session, ou celui qu'on tape sans en avoir —,
+ * jamais d'une adresse électronique : il n'y a pas de compte (décision de
+ * Pierre, 11 décembre 2026). Lus dans Debug › Retours.
+ */
+export const retourJoueur = sqliteTable(
+  "retour_joueur",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    /** Le pseudo affiché. */
+    pseudo: text("pseudo").notNull(),
+    /** L'identité de session, s'il y en avait une ; nulle pour un visiteur. */
+    username: text("username"),
+    message: text("message").notNull(),
+    /** L'écran d'où il a été écrit. */
+    page: text("page"),
+    langue: text("langue"),
+    version: text("version"),
+    traiteLe: integer("traite_le", { mode: "timestamp" }),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [index("retour_joueur_recent").on(t.createdAt)],
+);
+
+/**
  * Les tentatives qu'on limite : connexions ratées, créations de salons,
  * rapports d'erreur.
  *
