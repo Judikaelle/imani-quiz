@@ -368,17 +368,19 @@ export function useGamepadNavigation(onStatusChange?: (active: boolean) => void)
     }
 
     /**
-     * LE CLAVIER, LÀ OÙ L'ÉCRAN LE DEMANDE (`data-clavier-fleches`) : les
-     * flèches comme la croix, Retour comme B, et Entrée qui pose le curseur
-     * quand rien ne l'a (lib/gamepad/clavier.ts). La royale se joue ainsi sans
-     * souris (Pierre, 27 octobre 2026).
+     * LE CLAVIER, PARTOUT DANS LE JEU : les flèches comme la croix, Retour
+     * comme B, et Entrée qui pose le curseur quand rien ne l'a
+     * (lib/gamepad/clavier.ts). La royale seule s'y jouait (27 octobre 2026) ;
+     * le reste du jeu depuis le 11 décembre 2026, à la demande de Pierre — les
+     * menus, le Multijoueur et l'Entraînement n'avaient que la tabulation.
      *
-     * Sur demande, et non partout : ailleurs les flèches font défiler la page,
-     * et les crans des pages de création les prennent pour eux.
+     * Sauf sur une page qu'on lit (`data-clavier-lecture` : l'accueil public,
+     * les questions, les mentions…) : les flèches y font défiler, comme
+     * partout sur le Web. Les crans gardent les leurs (`groupe`).
      */
     function auClavier(e: KeyboardEvent) {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
-      if (!document.querySelector("[data-clavier-fleches]")) return;
+      if (document.querySelector("[data-clavier-lecture]")) return;
       const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       const action = actionDuClavier(e.key, {
         saisie:

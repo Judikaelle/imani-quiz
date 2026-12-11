@@ -159,6 +159,50 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.2.0",
+    date: "2026-12-11",
+    heure: "23:00",
+    pousseur: "Pierre",
+    title: "Les flèches partout, et un accueil qu'on essaie",
+    titleEn: "Arrow keys everywhere, and a home page you can try",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L'accueil se laisse essayer**&nbsp;: une vraie question à côté du titre, tu choisis ta réponse, tu mises ta certitude, et tu vois ce qu'elle rapporte ou coûte — avant même de donner un pseudo. Les questions fréquentes se replient.",
+        en: "**The home page lets you try it**: a real question next to the title — pick your answer, bet your confidence, and see what it earns or costs, before you even pick a nickname. The FAQ now folds away.",
+      },
+      {
+        kind: "changement",
+        text: "**Les flèches du clavier marchent dans tout le jeu**&nbsp;: elles passent d'un bouton à l'autre comme la croix de la manette — menus, Multijoueur, Entraînement, Options —, et non plus seulement en Battle Royale. Sur les pages qu'on lit, elles font toujours défiler.",
+        en: "**Arrow keys work across the whole game**: they move from one button to the next like the controller's D-pad — menus, Multiplayer, Practice, Options — not just in Battle Royale. On pages you read, they still scroll.",
+      },
+      {
+        kind: "changement",
+        text: "**En Multijoueur, la question se joue au milieu de l'écran**&nbsp;: le compteur, les joueurs, le temps, l'énoncé, les propositions et la confiance descendent ensemble au centre, au lieu de laisser tout le bas vide. «&nbsp;Signaler&nbsp;» passe dans le coin bas droit.",
+        en: "**In Multiplayer, the question sits in the middle of the screen**: the counter, players, timer, question, answers and confidence move down together to the centre instead of leaving the bottom empty. “Report” moves to the bottom-right corner.",
+      },
+      {
+        kind: "changement",
+        text: "**La fenêtre des signalements les prend un par un**&nbsp;: «&nbsp;Envoyer&nbsp;» part pour la question qu'on a sous les yeux, un écran le confirme, puis le suivant arrive tout seul — et après le dernier, la fenêtre se ferme. «&nbsp;Passer&nbsp;›&nbsp;» mène au suivant sans rien envoyer.",
+        en: "**The reports window takes them one at a time**: “Send” goes for the question in front of you, a screen confirms it, then the next one comes on its own — and after the last, the window closes. “Skip ›” moves on without sending.",
+      },
+      {
+        kind: "correctif",
+        text: "**Les emojis s'affichent sur les pages publiques**&nbsp;: sans être connecté, ils devenaient des carrés vides — la police qui les dessine était renvoyée vers la connexion.",
+        en: "**Emojis show up on public pages**: when signed out, they turned into empty boxes — the font that draws them was being redirected to the login page.",
+      },
+      {
+        kind: "correctif",
+        text: "**La durée d'une session d'invité**&nbsp;: l'accueil disait encore une semaine, alors que c'est un mois depuis la 1.0.1.",
+        en: "**Guest session length**: the home page still said a week, though it has been a month since 1.0.1.",
+      },
+      {
+        kind: "changement", coulisses: true,
+        text: "**Clavier**&nbsp;: le garde `data-clavier-fleches` (royale seule) devient `data-clavier-lecture`, posé sur les pages qu'on lit ; parcours dans e2e/clavier.spec.ts, vu rouge sans le changement. Les crédits des emojis passent d'À propos aux mentions légales. Fusion de tony/question-centree et tony/signalement-envoyé (leurs livraisons 0.99.5 et 1.0.1 se rangent ici).",
+      },
+    ],
+  },
+  {
     version: "1.1.0",
     date: "2026-12-11",
     heure: "20:30",

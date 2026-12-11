@@ -35,15 +35,6 @@ export const pages = {
     version: (v: string) => `Version ${v}`,
     ceQuiAChange: "Ce qui a changé",
     lireLeCode: "Voir le code sur GitHub",
-    /** La licence des emojis demande de citer leur auteur. */
-    emojis: {
-      intro: "Emojis :",
-      auteur: "Firefox OS Emoji",
-      droits: ", © Mozilla,",
-      licence: "CC BY 4.0",
-      /** La page de la licence, dans la langue de la page. */
-      lienDeLicence: "https://creativecommons.org/licenses/by/4.0/deed.fr",
-    },
   },
   accessibilite: {
     titre: "Accessibilité",

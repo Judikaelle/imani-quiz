@@ -474,10 +474,8 @@ export function RoyalePlay({
     : "";
 
 
-  // `data-clavier-fleches` : la royale se joue au clavier — flèches, Entrée,
-  // Retour (lib/gamepad/clavier.ts, Pierre, 27 octobre 2026).
   const enveloppe = (couches: Couche[]) => (
-    <div className="relative z-10" data-clavier-fleches="">
+    <div className="relative z-10">
       <MusiqueDuDuel auMenu={ecran.quoi === "salon"} />
       <BandeauHorsLigne visible={horsLigne} panneServeur={panneServeur} />
       <p role="status" aria-live="polite" className="sr-only">

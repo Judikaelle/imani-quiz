@@ -94,3 +94,20 @@ test("une partie se règle et se lance sans jamais toucher la souris", async ({ 
   await page.keyboard.press("Enter");
   await expect(page.getByRole("progressbar", { name: "Temps restant" })).toBeVisible({ timeout: 40_000 });
 });
+
+test("les flèches parcourent le menu, et laissent défiler les pages qu'on lit", async ({ page }) => {
+  // Elles ne déplaçaient le curseur qu'en Battle Royale : ailleurs, seule la
+  // tabulation menait d'un bouton à l'autre (Pierre, 11 décembre 2026).
+  await seConnecter(page, "Pierre", "pierre");
+  await page.goto("/");
+  const focus = () => page.evaluate(() => (document.activeElement as HTMLElement | null)?.innerText?.trim() ?? "");
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(focus).not.toBe("");
+  const premier = await focus();
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(focus).not.toBe(premier);
+
+  await page.goto("/mentions-legales");
+  await page.keyboard.press("ArrowDown");
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+});

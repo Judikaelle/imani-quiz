@@ -34,7 +34,7 @@ export default async function AProposPage() {
   const titres = traduit.nav.titres;
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10" data-clavier-lecture="">
         <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
             {t.titre}
@@ -112,18 +112,6 @@ export default async function AProposPage() {
           <Link href="/mentions-legales" transitionTypes={[NAV_FORWARD]} className="underline">
             {titres.mentionsLegales}
           </Link>
-        </p>
-        {/* La licence des emojis demande de citer leur auteur (CC BY 4.0). */}
-        <p className="mt-2 text-xs text-muted-foreground">
-          {t.emojis.intro}{" "}
-          <a href="https://github.com/mozilla/fxemoji" target="_blank" rel="noopener noreferrer" className="underline">
-            {t.emojis.auteur}
-          </a>
-          {t.emojis.droits}{" "}
-          <a href={t.emojis.lienDeLicence} target="_blank" rel="noopener noreferrer" className="underline">
-            {t.emojis.licence}
-          </a>
-          .
         </p>
       </div>
     </ViewTransition>

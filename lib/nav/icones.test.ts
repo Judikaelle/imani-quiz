@@ -29,6 +29,11 @@ describe("le garde d'authentification", () => {
     }
   });
 
+  it("laisse passer la police des emojis, que lisent aussi les pages publiques", () => {
+    // Redirigée vers /login, elle manquait à qui n'a pas de session : des carrés vides à la place de 🎮 et 💬 sur l'accueil.
+    assert.equal(motif.test("/fonts/firefox-emoji.woff2"), false);
+  });
+
   it("laisse passer ce que Next sert pour lui-même", () => {
     for (const chemin of ["/_next/static/chunk.js", "/_next/image"]) {
       assert.equal(motif.test(chemin), false, `${chemin} ne doit pas être gardé`);

@@ -36,13 +36,6 @@ export const pages: NonNullable<Traduction["pages"]> = {
     version: (v: string) => `Version ${v}`,
     ceQuiAChange: "What's changed",
     lireLeCode: "See the code on GitHub",
-    emojis: {
-      intro: "Emojis:",
-      auteur: "Firefox OS Emoji",
-      droits: ", © Mozilla,",
-      licence: "CC BY 4.0",
-      lienDeLicence: "https://creativecommons.org/licenses/by/4.0/deed.en",
-    },
   },
   accessibilite: {
     titre: "Accessibility",

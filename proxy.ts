@@ -75,9 +75,12 @@ export const config = {
     // Et /api/conservation, que le cron de Vercel appelle sans session : elle
     // ne s'ouvre qu'à son jeton (CRON_SECRET).
     //
+    // Et la police des emojis (public/fonts) : les pages publiques la lisent
+    // aussi, et la redirection la remplaçait par des carrés vides.
+    //
     // Et ce que lisent les robots et les aperçus de liens — robots.txt,
     // sitemap.xml, llms.txt, le manifeste, l'image d'aperçu : derrière la connexion,
     // ils recevaient la page de connexion (audit du 8 décembre 2026).
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|llms.txt|manifest.webmanifest|opengraph-image|api/parcours/copie|api/multi/|api/royale/|api/sante|api/conservation).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|llms.txt|manifest.webmanifest|opengraph-image|api/parcours/copie|api/multi/|api/royale/|api/sante|api/conservation|fonts/).*)",
   ],
 };

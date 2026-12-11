@@ -76,7 +76,7 @@ export default async function PageDeQuestion({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <DuelStage />
-      <article className="relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 pb-12 pt-24 sm:px-10">
+      <article className="relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 pb-12 pt-24 sm:px-10" data-clavier-lecture="">
         <a href={adresseEn(CHEMIN_DES_QUESTIONS, langue)} className="w-fit text-sm font-bold text-muted-foreground underline">
           ← {p.toutes}
         </a>

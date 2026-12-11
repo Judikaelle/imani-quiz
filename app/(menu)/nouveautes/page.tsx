@@ -29,7 +29,7 @@ export default async function NouveautesPage() {
   const t = dico.pages.nouveautes;
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10">
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10" data-clavier-lecture="">
         <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
             {t.titre}

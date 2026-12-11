@@ -1,9 +1,8 @@
 import type { Direction } from "./lecture";
 
 /**
- * Ce que fait une touche du clavier, sur un écran qui se joue au clavier
- * (`data-clavier-fleches`) — la royale, depuis le 27 octobre 2026, à la
- * demande de Pierre.
+ * Ce que fait une touche du clavier dans le jeu — partout depuis le
+ * 11 décembre 2026, sauf sur les pages qu'on lit (`data-clavier-lecture`).
  *
  * Les flèches font ce que fait la croix de la manette : elles déplacent le
  * curseur d'un bouton à son voisin dans la direction pressée. Retour fait ce

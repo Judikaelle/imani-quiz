@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Essai } from "@/components/accueil/essai";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { plafondDe } from "@/lib/multi/regles";
@@ -13,6 +14,13 @@ import { adresseEn, ADRESSE_DU_SITE, alternatesDe } from "@/lib/seo/public";
  * elle-même ne se visite pas. Il vit hors du groupe (menu), donc sans la
  * musique du menu — on ne fait pas jouer un morceau à qui découvre le jeu.
  */
+/** L'icône et la teinte de chaque mode, celles du menu (components/menu/liste-du-menu.tsx), dans l'ordre de `accueil.modes`. */
+const MODES = [
+  { icone: "🎉", teinte: "var(--candy-p2)" },
+  { icone: "👑", teinte: "var(--candy-lose)" },
+  { icone: "🎯", teinte: "var(--candy-win)" },
+] as const;
+
 export async function generateMetadata(): Promise<Metadata> {
   const [t, langue] = await Promise.all([traductions(), langueDeLaRequete()]);
   return { title: { absolute: t.meta.titreComplet }, alternates: alternatesDe("/", langue) };
@@ -56,13 +64,15 @@ export default async function AccueilPublic() {
         <script key={donnees["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees).replace(/</g, "\\u003c") }} />
       ))}
       <DuelStage />
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col gap-14 px-6 pb-12 pt-24 sm:px-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pb-32 pt-24 sm:px-10" data-clavier-lecture="">
+        {/* L'essai à côté du titre : on comprend la mise en la jouant, pas en la lisant. */}
+        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
         <header className="ui-arrivee flex flex-col gap-6">
           <h1 className="candy-title text-6xl leading-[0.9] sm:text-7xl" style={{ color: "var(--candy-gold)" }}>
             {t.meta.titre}
           </h1>
           <p className="text-2xl font-black">{a.sousTitre}</p>
-          <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">{a.intro}</p>
+          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">{a.intro}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link href="/login" className="candy-btn px-8 py-4 text-xl" style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" }}>
               🎮 {a.jouer}
@@ -74,12 +84,17 @@ export default async function AccueilPublic() {
             </a>
           </div>
         </header>
+        <Essai />
+        </div>
 
         <section aria-labelledby="modes" className="flex flex-col gap-5">
           <h2 id="modes" className="candy-title text-3xl">{a.modesTitre}</h2>
           <ul className="grid gap-4 md:grid-cols-3">
-            {a.modes.map((m) => (
-              <li key={m.nom} className="candy-card flex flex-col gap-2 p-6">
+            {a.modes.map((m, i) => (
+              <li key={m.nom} className="candy-card flex flex-col gap-2 border-t-[6px] p-6" style={{ borderTopColor: MODES[i].teinte }}>
+                <span className="text-4xl leading-none" aria-hidden="true">
+                  {MODES[i].icone}
+                </span>
                 <h3 className="text-xl font-black">{m.nom}</h3>
                 <p className="leading-relaxed text-muted-foreground">{m.texte}</p>
               </li>
@@ -89,26 +104,37 @@ export default async function AccueilPublic() {
 
         <section aria-labelledby="atouts" className="flex flex-col gap-5">
           <h2 id="atouts" className="candy-title text-3xl">{a.atoutsTitre}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2">
             {a.atouts.map((x) => (
-              <li key={x} className="candy-panel px-5 py-3 leading-relaxed">{x}</li>
+              <li key={x} className="flex gap-3 leading-relaxed">
+                <span aria-hidden="true" className="font-black" style={{ color: "var(--candy-gold)" }}>
+                  ✦
+                </span>
+                {x}
+              </li>
             ))}
           </ul>
         </section>
 
         <section aria-labelledby="faq" className="flex flex-col gap-5">
           <h2 id="faq" className="candy-title text-3xl">{a.faqTitre}</h2>
-          <dl className="flex flex-col gap-4">
+          {/* Repliées : sept réponses ouvertes faisaient un mur. Le texte reste dans la page, pour les moteurs. */}
+          <div className="flex flex-col gap-3">
             {a.faq.map(({ q, r }) => (
-              <div key={q} className="candy-card flex flex-col gap-2 p-6">
-                <dt className="text-lg font-black">{q}</dt>
-                <dd className="leading-relaxed text-muted-foreground">{r}</dd>
-              </div>
+              <details key={q} className="candy-panel group px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-black">
+                  {q}
+                  <span aria-hidden="true" className="transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{r}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </section>
 
-        <nav aria-label={a.plus} className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-muted-foreground">
+        <nav aria-label={a.plus} className="flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-6 text-sm font-bold text-muted-foreground">
           {liens.map((l) => (
             <a key={l.href} href={l.href} className="underline">{l.label}</a>
           ))}

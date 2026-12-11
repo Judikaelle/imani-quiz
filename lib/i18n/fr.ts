@@ -54,6 +54,22 @@ export const fr = {
       "Même question, même instant, pour toute la table. Choisis ta réponse, dis à quel point tu y crois : une bonne réponse assumée rapporte gros, une erreur assumée coûte cher. Les séries et la vitesse font le reste.",
     jouer: "Jouer",
     autreLangue: "English version",
+    /** L'essai de l'accueil (components/accueil/essai.tsx) : une vraie question, pour sentir la mise avant de jouer. */
+    essai: {
+      titre: "Essaie, là, tout de suite",
+      question: "Combien de cœurs a une pieuvre ?",
+      choix: ["Deux", "Trois", "Huit", "Un seul"],
+      bonne: 1,
+      miser: "Et tu y crois à quel point ?",
+      juste: "Bonne réponse !",
+      rate: "Raté, c'était « Trois ».",
+      rapporte: (points: string) => `Ta certitude te rapporte ${points}.`,
+      coute: (points: string) => `Ta certitude te coûte ${points}.`,
+      neutre: "Ta certitude ne change rien.",
+      pourquoi: "Deux cœurs pompent le sang vers les branchies, le troisième vers le reste du corps.",
+      points: (n: number) => `${n > 0 ? "+" : "−"}${Math.abs(n)} point${Math.abs(n) > 1 ? "s" : ""}`,
+      rejouer: "Recommencer",
+    },
     modesTitre: "Trois façons de jouer",
     modes: [
       { nom: "Multijoueur", texte: "De 2 à 8 autour d'une table, avec un code à partager : partie rapide, ou Playoffs en BO3, BO5 ou BO7." },
@@ -76,7 +92,7 @@ export const fr = {
       { q: "Qu'est-ce qu'Imani Quiz ?", r: "Un jeu de quiz de culture générale à plusieurs, en temps réel, qui se joue dans le navigateur. À chaque question, on choisit sa réponse et son niveau de certitude : plus la certitude est haute, plus on gagne — ou on perd." },
       { q: "Peut-on jouer à plusieurs en ligne ?", r: "Oui. Le Multijoueur réunit de 2 à 8 joueurs autour d'une table, avec un code à partager, en partie rapide ou en Playoffs. La Battle Royale accueille jusqu'à 50 joueurs. Des bots peuvent compléter la table." },
       { q: "Peut-on jouer seul ?", r: "Oui, avec l'Entraînement : en solo, au rythme de son choix, même sans limite de temps, pour revoir les questions manquées." },
-      { q: "Faut-il un compte ?", r: "Non. Un pseudo suffit pour jouer en invité, seul ou à plusieurs, sur les mêmes questions que tout le monde. La session d'invité dure une semaine." },
+      { q: "Faut-il un compte ?", r: "Non. Un pseudo suffit pour jouer en invité, seul ou à plusieurs, sur les mêmes questions que tout le monde. La session d'invité dure un mois après la dernière visite." },
       { q: "Faut-il installer quelque chose ?", r: "Non. Imani Quiz se joue dans le navigateur, sur ordinateur comme sur téléphone, à la souris, au clavier ou à la manette." },
       { q: "Dans quelles langues ?", r: "En français et en anglais : l'interface comme les questions." },
       { q: "D'où viennent les questions ?", r: "Elles sont écrites et vérifiées une à une, et chacune s'explique après la réponse, avec une astuce pour la retenir." },
@@ -136,7 +152,7 @@ export const fr = {
     /** Jouer sans compte : un pseudo, une session d'invité (lib/auth/connexion.ts, verifierInvite). */
     sansCompte: {
       titre: "Jouer sans compte",
-      texte: "Un pseudo suffit. La session d'invité dure une semaine sur cet appareil.",
+      texte: "Un pseudo suffit. La session d'invité dure un mois après ta dernière visite, sur cet appareil.",
       jouer: "Jouer",
       enCours: "C'est parti…",
       ouCompte: "J'ai un compte",

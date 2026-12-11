@@ -80,7 +80,7 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
       {
         titre: "Liens et emprunts",
         paragraphes: [
-          "Les liens vers GitHub et Ko-fi mènent à des sites qui ont leurs propres règles. Les emojis viennent de Firefox OS Emoji (© Mozilla, CC BY 4.0), la police Luciole de Laurent Bourcellier et Jonathan Perez (CC BY 4.0).",
+          "Les liens vers GitHub et Ko-fi mènent à des sites qui ont leurs propres règles. Les emojis viennent de Firefox OS Emoji (© Mozilla, github.com/mozilla/fxemoji), la police Luciole de Laurent Bourcellier et Jonathan Perez : tous deux sous licence CC BY 4.0 (creativecommons.org/licenses/by/4.0).",
         ],
       },
     ],
@@ -145,7 +145,7 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
       {
         titre: "Links and credits",
         paragraphes: [
-          "The links to GitHub and Ko-fi lead to sites with their own rules. Emojis come from Firefox OS Emoji (© Mozilla, CC BY 4.0); the Luciole font is by Laurent Bourcellier and Jonathan Perez (CC BY 4.0).",
+          "The links to GitHub and Ko-fi lead to sites with their own rules. Emojis come from Firefox OS Emoji (© Mozilla, github.com/mozilla/fxemoji); the Luciole font is by Laurent Bourcellier and Jonathan Perez: both under the CC BY 4.0 licence (creativecommons.org/licenses/by/4.0).",
         ],
       },
     ],

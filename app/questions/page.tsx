@@ -19,7 +19,7 @@ export default async function QuestionsDuJeu() {
   return (
     <>
       <DuelStage />
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 pb-12 pt-24 sm:px-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 pb-12 pt-24 sm:px-10" data-clavier-lecture="">
         <header className="flex flex-col gap-4">
           <a href={adresseEn("/", langue)} className="w-fit text-sm font-bold text-muted-foreground underline">← {t.meta.titre}</a>
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>{p.titre}</h1>

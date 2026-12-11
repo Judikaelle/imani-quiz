@@ -15,7 +15,7 @@ export default async function MentionsLegalesPage() {
   const m = MENTIONS[await langueDeLaRequete()];
   return (
     <ViewTransition {...navTransition}>
-      <div className="relative z-10 mx-auto w-full max-w-3xl px-10 py-10">
+      <div className="relative z-10 mx-auto w-full max-w-3xl px-10 py-10" data-clavier-lecture="">
         <div className="mb-8 flex flex-col gap-2">
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
             {m.titre}
