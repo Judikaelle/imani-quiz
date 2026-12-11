@@ -35,7 +35,7 @@ export const pages: NonNullable<Traduction["pages"]> = {
     },
     version: (v: string) => `Version ${v}`,
     ceQuiAChange: "What's changed",
-    lireLeCode: "Read the code",
+    lireLeCode: "See the code on GitHub",
     emojis: {
       intro: "Emojis:",
       auteur: "Firefox OS Emoji",

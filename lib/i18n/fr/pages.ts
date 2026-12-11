@@ -34,7 +34,7 @@ export const pages = {
     },
     version: (v: string) => `Version ${v}`,
     ceQuiAChange: "Ce qui a changé",
-    lireLeCode: "Lire le code",
+    lireLeCode: "Voir le code sur GitHub",
     /** La licence des emojis demande de citer leur auteur. */
     emojis: {
       intro: "Emojis :",
