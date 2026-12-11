@@ -622,3 +622,26 @@ test("à deux, le projecteur se joue dans l'Arène", async ({ page }) => {
   await expect(page.locator("[data-ligne-finale]")).toHaveCount(2, { timeout: 20_000 });
   await expect(page.locator('[data-ligne-finale="pierre"]')).toBeVisible();
 });
+
+/**
+ * « Signaler » dans le coin bas droit de l'ÉCRAN (Tony, 11 décembre 2026).
+ *
+ * Un `fixed` posé dans le bloc de la question se plaçait au coin du bloc —
+ * un ancêtre animé porte un `transform`, et devient le repère des `fixed`
+ * qu'il contient : mesuré à 344 px du bord droit. Il est donc rendu dans
+ * `body`, et ce parcours le vérifie là où ça se voit : à l'écran.
+ */
+test("le drapeau « Signaler » se pose dans le coin bas droit de l'écran", async ({ page }) => {
+  test.setTimeout(120_000);
+  await seConnecter(page, "Pierre", "pierre");
+  await partieContreUnBot(page);
+  await expect(page.getByTestId("proposition").first()).toBeEnabled({ timeout: 40_000 });
+  const coin = page.locator("[data-signaler-du-coin]");
+  await expect(coin).toBeVisible();
+  const ecart = await coin.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { droite: innerWidth - r.right, bas: innerHeight - r.bottom };
+  });
+  expect(ecart.droite, "le drapeau n'est pas collé au bord droit de l'écran").toBeLessThanOrEqual(24);
+  expect(ecart.bas, "le drapeau n'est pas collé au bas de l'écran").toBeLessThanOrEqual(24);
+});

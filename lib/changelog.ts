@@ -150,6 +150,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "0.99.5",
+    date: "2026-12-11",
+    heure: "13:21",
+    pousseur: "Tony",
+    title: "La question au centre",
+    entries: [
+      {
+        kind: "changement",
+        text: "**En Multijoueur, la question se joue au milieu de l'écran**&nbsp;: le compteur, les joueurs, le temps, l'énoncé, les propositions et la confiance descendent ensemble au centre, au lieu de laisser tout le bas vide. Rien ne bouge pendant la question — la confiance s'ajoute dessous quand on a répondu.",
+      },
+      {
+        kind: "changement",
+        text: "**«&nbsp;Signaler&nbsp;» passe dans le coin bas droit**, avec les autres boutons hors de la partie. Quand une manette est branchée, il se pose au-dessus de sa légende.",
+      },
+    ],
+  },
+  {
     version: "0.99.4",
     date: "2026-12-10",
     heure: "20:30",
