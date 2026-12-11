@@ -159,6 +159,21 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.0.1",
+    date: "2026-12-11",
+    heure: "17:01",
+    pousseur: "Tony",
+    title: "Signalement envoyé",
+    titleEn: "Report sent",
+    entries: [
+      {
+        kind: "changement",
+        text: "**La fenêtre des signalements les prend un par un**&nbsp;: «&nbsp;Envoyer&nbsp;» part pour la question qu'on a sous les yeux, un écran le confirme («&nbsp;Signalement envoyé&nbsp;!&nbsp;»), puis le suivant arrive tout seul — et après le dernier, la fenêtre se ferme. «&nbsp;Passer&nbsp;›&nbsp;» mène au suivant sans rien envoyer. Elle restait ouverte, les champs remplis, avec un merci discret à côté du bouton.",
+        en: "**The reports window takes them one at a time**: “Send” goes for the question in front of you, a screen confirms it (“Report sent!”), then the next one comes on its own — and after the last, the window closes. “Skip ›” moves on without sending. It used to stay open, fields still filled, with a quiet thank-you next to the button.",
+      },
+    ],
+  },
+  {
     version: "1.0.0",
     date: "2026-12-11",
     heure: "16:30",

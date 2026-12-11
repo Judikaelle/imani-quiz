@@ -54,4 +54,16 @@ test("un drapeau levé s'annonce, et la fin demande pourquoi", async ({ page }) 
   await expect(fenetre).toBeHidden({ timeout: 10_000 });
   await page.locator("[data-ouvrir-signalements]").click();
   await expect(page.getByRole("dialog")).toBeVisible({ timeout: 10_000 });
+
+  // 5. « Envoyer » le confirme sur un écran à part, puis, faute d'autre
+  //    signalement, la fenêtre se referme d'elle-même : elle restait ouverte,
+  //    les champs remplis, avec un « Merci » glissé à côté du bouton.
+  //    Une raison est exigée : un motif en un clic suffit.
+  await page.getByRole("dialog").getByRole("button", { name: "La réponse est fausse" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Envoyer" }).click();
+  const validation = page.locator("[data-signalement-envoye]");
+  await expect(validation).toBeVisible({ timeout: 10_000 });
+  await expect(validation).toContainText("Signalement envoyé");
+  await expect(validation).toContainText("C'était le dernier");
+  await expect(page.getByRole("dialog")).toBeHidden({ timeout: 10_000 });
 });
