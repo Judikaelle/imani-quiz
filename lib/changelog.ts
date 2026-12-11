@@ -170,6 +170,11 @@ export const CHANGELOG: Release[] = [
         en: "**A “Feedback?” button at the bottom left**, on every screen outside a game: a bug, an idea, a badly worded question, something you love — we read every message. It's signed with your nickname.",
       },
       {
+        kind: "ajout",
+        text: "**À propos mène au code du jeu**, sur GitHub, depuis la carte du code ouvert.",
+        en: "**About now links to the game's code** on GitHub, from the open-source card.",
+      },
+      {
         kind: "changement",
         text: "**Les Nouveautés se lisent en anglais** quand le jeu est en anglais, depuis la toute première version.",
         en: "**What's new is now in English** when the game is, all the way back to the very first version.",

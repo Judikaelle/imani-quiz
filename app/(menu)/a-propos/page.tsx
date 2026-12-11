@@ -50,6 +50,17 @@ export default async function AProposPage() {
                 {t.raisons[r.id].titre}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">{t.raisons[r.id].texte}</p>
+              {r.id === "ouvert" && LIEN_DU_CODE && (
+                <a
+                  href={LIEN_DU_CODE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="candy-btn mt-auto self-start px-5 py-2 text-sm"
+                  style={{ background: "var(--card)", borderColor: "var(--border)" }}
+                >
+                  {t.lireLeCode}
+                </a>
+              )}
             </section>
           ))}
         </div>
@@ -96,11 +107,6 @@ export default async function AProposPage() {
           <Link href="/nouveautes" transitionTypes={[NAV_FORWARD]} className="underline">
             {t.ceQuiAChange}
           </Link>
-          {LIEN_DU_CODE && (
-            <a href={LIEN_DU_CODE} target="_blank" rel="noopener noreferrer" className="underline">
-              {t.lireLeCode}
-            </a>
-          )}
         </p>
         {/* La licence des emojis demande de citer leur auteur (CC BY 4.0). */}
         <p className="mt-2 text-xs text-muted-foreground">
