@@ -2,7 +2,8 @@
 
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { finDuChrono, teinteDuChrono } from "@/lib/apparence";
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { type DuelSound } from "@/components/quiz/duel-sounds";
 import { MachineAEcrire } from "@/components/quiz/reveal/machine-a-ecrire";
 import { BoutonSignaler } from "@/components/signalement/bouton-signaler";
@@ -71,6 +72,7 @@ export function TourDeQuestion({
   signalement,
   surOrdreDesChoix,
   sansAnnonce = false,
+  centre = false,
 }: {
   question: PlayableQuestion | null;
   mode: "qcm" | "libre";
@@ -157,6 +159,13 @@ export function TourDeQuestion({
    * sa place (30 octobre 2026). La royale garde sa ligne.
    */
   sansAnnonce?: boolean;
+  /**
+   * Le bloc de jeu au milieu de l'écran, et le drapeau « Signaler » dans le
+   * coin bas droit (Tony, 11 décembre 2026 : tout le bas de l'écran restait
+   * vide). Le Multijoueur seulement : la royale aligne la question sur ses
+   * colonnes de figures.
+   */
+  centre?: boolean;
 }) {
   const t = useT();
   const answeringRef = useRef(false);
@@ -364,8 +373,19 @@ export function TourDeQuestion({
        * l'œil part chercher la question là où elle était à la manche
        * précédente, et elle avait bougé — la hauteur du bloc change avec la
        * longueur de l'énoncé et le nombre de propositions.
+       *
+       * `centre` (Multijoueur, 11 décembre 2026) ne revient PAS sur cette
+       * leçon : le bloc reste ancré par le haut, rien ne le recentre quand
+       * l'énoncé s'allonge ou que la certitude paraît. Seul l'ancrage
+       * descend, de la moitié de ce qui reste une fois ôtés 34 rem — la
+       * hauteur d'un bloc complet (en-tête, barre, énoncé de deux lignes,
+       * quatre propositions, certitude, attente), mesurée à 1600 × 900. Un
+       * bloc complet tombe ainsi au milieu, et sur un écran bas on retrouve
+       * la marge d'avant.
        */
-      className="mx-auto w-full max-w-5xl px-10 pb-12 pt-[max(5vh,4.5rem)]"
+      className={`mx-auto w-full max-w-5xl px-10 pb-12 ${
+        centre ? "pt-[max(4.5rem,calc((100dvh_-_34rem)/2))]" : "pt-[max(5vh,4.5rem)]"
+      }`}
     >
       {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
           changement d'écran mais sur un départ annoncé. */}
@@ -425,7 +445,18 @@ export function TourDeQuestion({
               {/* Le drapeau, un clic et rien à écrire : la raison se donne à la
                   fin de la partie, quand plus rien ne presse. */}
               {signalement && question && (
-                <BoutonSignaler questionId={question.id} mode={signalement.mode} partieId={signalement.partieId} />
+                centre ? (
+                  /* Dans le coin bas droit, avec les autres gestes hors de la
+                     partie (accueil, réglages, langue) : collé au compteur, il
+                     était dans la zone où l'on répond. La légende de la
+                     manette occupe ce coin quand une manette est active — le
+                     drapeau monte alors au-dessus d'elle. */
+                  <DansLeCoin>
+                    <BoutonSignaler questionId={question.id} mode={signalement.mode} partieId={signalement.partieId} />
+                  </DansLeCoin>
+                ) : (
+                  <BoutonSignaler questionId={question.id} mode={signalement.mode} partieId={signalement.partieId} />
+                )
               )}
             </span>
             {/* Ni score, ni juste ou faux : tout est gardé pour la fin. On
@@ -675,5 +706,32 @@ export function TourDeQuestion({
         </div>
       )}
     </div>
+  );
+}
+
+const rienAEcouter = () => () => {};
+
+/**
+ * Un drapeau dans le coin bas droit de l'ÉCRAN, rendu dans `body`.
+ *
+ * Un simple `fixed` ne suffisait pas : la question arrive dans un bloc animé
+ * (`duel-rise`, `ui-arrivee`), et un ancêtre qui porte un `transform` devient
+ * le repère des `fixed` qu'il contient. Mesuré le 11 décembre 2026 : le
+ * drapeau se posait à 344 px du bord droit, au coin du bloc et non de l'écran.
+ *
+ * Rendu seulement côté client (`useSyncExternalStore`, faux au serveur) :
+ * `document` n'existe pas au rendu serveur.
+ *
+ * La légende de la manette occupe ce coin quand une manette est active
+ * (gamepad-navigator.tsx) : le drapeau monte alors au-dessus d'elle.
+ */
+function DansLeCoin({ children }: { children: ReactNode }) {
+  const client = useSyncExternalStore(rienAEcouter, () => true, () => false);
+  if (!client) return null;
+  return createPortal(
+    <div data-signaler-du-coin="" className="fixed right-4 bottom-4 z-40 [html[data-gamepad=on]_&]:bottom-16">
+      {children}
+    </div>,
+    document.body,
   );
 }

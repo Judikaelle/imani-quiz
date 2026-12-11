@@ -340,6 +340,7 @@ export function MultiPlay({
       }
       statut={<BandeauDesJoueurs joueurs={etat.joueurs} username={username} />}
       sansAnnonce
+      centre
       // Le projecteur rejouera la question dans l'ordre où je l'ai vue
       // (lib/multi/ordre-des-tuiles.ts).
       surOrdreDesChoix={(questionId, ordre) => noterOrdreVu(partieId, questionId, ordre)}
