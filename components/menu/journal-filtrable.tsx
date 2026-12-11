@@ -153,8 +153,8 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
                 >
                   {version(release.version)}
                 </span>
-                {/* Le journal reste en français : lu avec la voix française. */}
-                <h2 lang="fr" className="text-xl font-black">
+                {/* Le journal arrive dans la langue de la page (JOURNAL_PAR_LANGUE) : il en hérite la voix. */}
+                <h2 className="text-xl font-black">
                   {release.title}
                 </h2>
                 {/* La date seule : l'heure et qui a livré, d'où, ne
@@ -183,7 +183,7 @@ export function JournalFiltrable({ journal }: { journal: Release[] }) {
                         elle, trois paragraphes de six lignes se lisaient comme
                         un seul bloc : on voyait où le groupe commençait, pas
                         où chaque changement finissait. */}
-                    <ul lang="fr" className="flex min-w-0 flex-col gap-3">
+                    <ul className="flex min-w-0 flex-col gap-3">
                       {groupe.entries.map((entry) => (
                         <li key={entry.text} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
                           <span

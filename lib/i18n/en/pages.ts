@@ -102,7 +102,7 @@ export const pages: NonNullable<Traduction["pages"]> = {
   },
   nouveautes: {
     titre: "What's new",
-    version: (v: string) => `Version ${v} — v1 will be here once every game mode is.`,
+    version: (v: string) => `Version ${v}`,
     parNature: "Sort by kind",
     toutAfficher: "Show all",
     rienNeCorrespond: "Nothing matches this filter.",

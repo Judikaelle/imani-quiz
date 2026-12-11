@@ -103,16 +103,17 @@ describe("les versions", () => {
     }
   });
 
-  it("la v1 n'est pas encore annoncée", () => {
-    // Elle est le repère : tous les modes de jeu jouables. L'atteindre par
-    // accident, au fil des correctifs, viderait le repère de son sens.
+  it("le premier nombre ne bouge que par décision", () => {
+    // 1 depuis l'ouverture au public (décision de Pierre, 11 décembre 2026).
+    // La v2 se décidera aussi : l'atteindre au fil des livraisons viderait le repère.
     const [majeure] = VERSION.split(".");
-    assert.equal(majeure, "0", "la v1 se décide, elle ne s'atteint pas par incréments");
-    // Et le pas reste petit : d'un jour à l'autre, jamais plus d'un cran du
-    // deuxième nombre. C'est ce qui évite d'arriver à la v1 par accumulation.
+    assert.equal(majeure, "1", "la v2 se décide, elle ne s'atteint pas par incréments");
+    // Et le pas reste petit : d'une livraison à l'autre d'une même majeure,
+    // jamais plus de trois crans du deuxième nombre.
     for (let i = 1; i < CHANGELOG.length; i++) {
-      const [, recent] = CHANGELOG[i - 1].version.split(".").map(Number);
-      const [, ancien] = CHANGELOG[i].version.split(".").map(Number);
+      const [majR, recent] = CHANGELOG[i - 1].version.split(".").map(Number);
+      const [majA, ancien] = CHANGELOG[i].version.split(".").map(Number);
+      if (majR !== majA) continue;
       assert.ok(recent - ancien <= 3, `${CHANGELOG[i].version} → ${CHANGELOG[i - 1].version} : saut trop large`);
     }
   });

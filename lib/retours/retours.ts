@@ -3,7 +3,7 @@ import { demoDisplayName, isDemoUsername, pseudoAffiche } from "@/lib/auth/demo"
 import { retourJoueur } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { estLangue } from "@/lib/i18n/langues";
-import { LONGUEUR_MAX_DU_RETOUR, type Envoi } from "@/lib/retours/regles";
+import { LONGUEUR_MAX_DU_RETOUR, sentLeRobot, type Envoi } from "@/lib/retours/regles";
 import { reserverUnEssai, RETOURS_PAR_ADRESSE } from "@/lib/securite/limites";
 
 /**
@@ -31,12 +31,15 @@ export async function envoyerRetour(entree: {
   version: string;
   /** adresseDe : null en local, où rien ne se compte. */
   adresse: string | null;
+  /** Le champ piège et le temps passé, envoyés par le formulaire (sentLeRobot). */
+  garde: unknown;
 }): Promise<Envoi> {
   const message = typeof entree.message === "string" ? entree.message.trim() : "";
   if (message.length < 3) return { ok: false, erreur: "vide" };
   if (message.length > LONGUEUR_MAX_DU_RETOUR) return { ok: false, erreur: "trop-long" };
   const pseudo = pseudoDuRetour(entree.username, entree.pseudo);
   if (!pseudo) return { ok: false, erreur: "pseudo" };
+  if (sentLeRobot(entree.garde)) return { ok: true };
   const db = getDuelDb();
   if (entree.adresse && !(await reserverUnEssai(db, `retour:ip:${entree.adresse}`, RETOURS_PAR_ADRESSE)).accepte) {
     return { ok: false, erreur: "trop-de-retours" };

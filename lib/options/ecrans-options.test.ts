@@ -12,8 +12,7 @@ import { SectionClavier, SectionManette } from "@/components/quiz/options/sectio
 import { DECORS, FONDS, TOUCHES } from "@/lib/apparence";
 import { SAIGNEES } from "@/lib/animations";
 import { ARRIVEES } from "@/lib/arrivee";
-import { CHANGELOG } from "@/lib/changelog";
-import { JOURNAL_DES_JOUEURS } from "@/lib/changelog-filtre";
+import { JOURNAL_DES_JOUEURS, JOURNAL_PAR_LANGUE } from "@/lib/changelog-filtre";
 import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import { en as traductionEn } from "@/lib/i18n/en";
 import type { Langue } from "@/lib/i18n/langues";
@@ -98,10 +97,10 @@ describe("le cadre du journal", () => {
     for (const page of [fr, en]) assert.doesNotMatch(page, /Tony|Pierre|Rennes|Géorgie|Georgia| h \d\d/);
   });
 
-  it("marque en français le titre et les entrées, pour la voix des lecteurs d'écran", () => {
-    const en = rendre("en", createElement(JournalFiltrable, { journal: CHANGELOG.slice(0, 1) }));
-    const titre = CHANGELOG[0].title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    assert.match(en, new RegExp(`<h2[^>]*lang="fr"[^>]*>${titre}</h2>`));
-    assert.match(en, /<ul lang="fr"[^>]*>/);
+  it("parle anglais en anglais, sans plus marquer le journal comme français", () => {
+    // Depuis le 11 décembre 2026, le journal a son anglais (JOURNAL_PAR_LANGUE) : la voix suit la page.
+    const en = rendre("en", createElement(JournalFiltrable, { journal: JOURNAL_PAR_LANGUE.en.slice(0, 1) }));
+    assert.ok(en.includes(JOURNAL_PAR_LANGUE.en[0].title.replaceAll("'", "&#x27;")), "le titre anglais est rendu");
+    assert.doesNotMatch(en, /lang="fr"/);
   });
 });

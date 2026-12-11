@@ -9,7 +9,8 @@ import { LONGUEUR_MAX_DU_RETOUR } from "@/lib/retours/regles";
 import { isInGame } from "@/lib/nav/routes";
 
 /**
- * « Un retour ? » : un bouton discret en bas à gauche, sur tous les écrans
+ * « Un retour ? » : un bouton discret en bas à gauche, à droite du choix de
+ * la langue (components/ui/system-bar.tsx), sur tous les écrans
  * hors partie — comme la signature en bas à droite (components/ui/signature.tsx).
  * Au milieu d'une question, il serait une distraction et une cible de trop.
  *
@@ -22,6 +23,8 @@ export function BoutonDeRetour({ signe }: { signe: boolean }) {
   const [ouverte, setOuverte] = useState(false);
   const [etat, setEtat] = useState<"saisie" | "envoi" | "merci">("saisie");
   const [erreur, setErreur] = useState<string | null>(null);
+  // L'instant où la fenêtre s'est ouverte : un robot remplit et envoie dans la même seconde (lib/retours/regles.ts).
+  const [ouverteA, setOuverteA] = useState(0);
   const fermer = useCallback(() => {
     setOuverte(false);
     if (etat === "merci") setEtat("saisie");
@@ -34,7 +37,10 @@ export function BoutonDeRetour({ signe }: { signe: boolean }) {
     setEtat("envoi");
     setErreur(null);
     try {
-      const r = await envoyerRetourAction(form.get("message"), pathname, form.get("pseudo"), langue);
+      const r = await envoyerRetourAction(form.get("message"), pathname, form.get("pseudo"), langue, {
+        piege: form.get("site"),
+        ecouleMs: Date.now() - ouverteA,
+      });
       if (r.ok) return setEtat("merci");
       setErreur(t.erreurs[r.erreur]);
     } catch {
@@ -47,8 +53,11 @@ export function BoutonDeRetour({ signe }: { signe: boolean }) {
     <>
       <button
         type="button"
-        onClick={() => setOuverte(true)}
-        className="candy-btn fixed bottom-3 left-4 z-40 px-3 py-1.5 text-xs"
+        onClick={() => {
+          setOuverte(true);
+          setOuverteA(Date.now());
+        }}
+        className="candy-btn fixed bottom-4 left-16 z-40 flex h-10 items-center px-3 text-xs"
         style={{ background: "var(--card)", borderColor: "var(--border)" }}
       >
         💬 {t.bouton}
@@ -59,6 +68,8 @@ export function BoutonDeRetour({ signe }: { signe: boolean }) {
         ) : (
           <form action={envoyer} className="flex flex-col gap-4">
             <p className="text-muted-foreground">{t.intro}</p>
+            {/* Le piège : invisible pour les gens et les lecteurs d'écran, rempli par les robots qui remplissent tout. */}
+            <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
             {!signe && (
               <label className="flex flex-col gap-1 font-bold">
                 {t.pseudo}

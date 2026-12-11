@@ -8,7 +8,8 @@ let cleanup: () => void;
 before(async () => ({ cleanup } = await useTestDb()));
 after(() => cleanup());
 
-const base = { username: null, pseudo: "Camille", message: "Le bouton Jouer est trop petit sur téléphone.", page: "/jouer", langue: "fr", version: "0.99.5", adresse: null };
+const humain = { piege: "", ecouleMs: 20_000 };
+const base = { username: null, pseudo: "Camille", message: "Le bouton Jouer est trop petit sur téléphone.", page: "/jouer", langue: "fr", version: "0.99.5", adresse: null, garde: humain };
 
 describe("les retours des joueurs", () => {
   it("se signent du pseudo de la session, jamais de l'identité d'invité ni du pseudo tapé", () => {
@@ -34,6 +35,14 @@ describe("les retours des joueurs", () => {
     await marquerRetour(r.id, true);
     assert.equal(await compterRetoursATraiter(), 0);
     assert.equal((await listerRetours(true))[0].id, r.id);
+  });
+
+  it("répondent « ok » aux robots sans rien écrire : champ piège rempli, ou envoi trop rapide", async () => {
+    const avant = (await listerRetours(false)).length;
+    for (const garde of [{ piege: "http://spam.example", ecouleMs: 20_000 }, { piege: "", ecouleMs: 400 }, undefined]) {
+      assert.deepEqual(await envoyerRetour({ ...base, garde }), { ok: true });
+    }
+    assert.equal((await listerRetours(false)).length, avant);
   });
 
   it("se limitent par adresse", async () => {

@@ -10,9 +10,9 @@ import { envoyerRetour, marquerRetour } from "@/lib/retours/retours";
 import { adresseDe } from "@/lib/securite/limites";
 
 /** Un retour, depuis n'importe quel écran : la session signe si elle existe (lib/retours/retours.ts). */
-export async function envoyerRetourAction(message: unknown, page: unknown, pseudo: unknown, langue: unknown): Promise<Envoi> {
+export async function envoyerRetourAction(message: unknown, page: unknown, pseudo: unknown, langue: unknown, garde: unknown): Promise<Envoi> {
   const [username, entetes] = await Promise.all([getSessionUsername(), headers()]);
-  return envoyerRetour({ username, pseudo, message, page, langue, version: VERSION, adresse: adresseDe(entetes) });
+  return envoyerRetour({ username, pseudo, message, page, langue, version: VERSION, adresse: adresseDe(entetes), garde });
 }
 
 export async function marquerRetourAction(id: unknown, traite: boolean): Promise<void> {

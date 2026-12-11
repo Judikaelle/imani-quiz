@@ -65,11 +65,13 @@ export const LIEUX: Record<Pousseur, string> = {
 
 export interface Release {
   /**
-   * Où l'on en est de la route vers la v1.
+   * Où en est le jeu.
    *
    * Ce n'est pas un versionnage sémantique : rien ici n'est une interface que
-   * d'autres consomment. Le chiffre dit une distance — la v1 est atteinte
-   * quand tous les modes de jeu prévus sont jouables.
+   * d'autres consomment. La v1 est l'ouverture au public — décidée par Pierre
+   * le 11 décembre 2026 : accueil public, jeu sans compte, anglais, pages de
+   * questions, retours des joueurs. Le premier nombre ne bouge plus que par
+   * décision, jamais par accumulation.
    *
    * Trois nombres, et c'est le troisième qui fait le gros du travail :
    *
@@ -77,11 +79,10 @@ export interface Release {
    *   d'outillage — rien de neuf à jouer ;
    * - **le deuxième** pour un écran, une mécanique, un changement dans la
    *   façon de jouer ;
-   * - **le premier** passera à 1 le jour où tous les modes seront jouables.
+   * - **le premier** par décision seulement — 1 depuis l'ouverture au public.
    *
    * Il tient au volume de jeu gagné, jamais au volume de code : une journée
-   * entière de correctifs ne vaut qu'un cran du dernier nombre. C'est ce qui
-   * évite d'arriver à la v1 par accumulation, alors qu'elle se décide.
+   * entière de correctifs ne vaut qu'un cran du dernier nombre.
    */
   version: string;
   /**
@@ -158,8 +159,32 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.0.0",
+    date: "2026-12-11",
+    heure: "16:30",
+    pousseur: "Pierre",
+    title: "Imani Quiz s'ouvre à tout le monde",
+    titleEn: "Imani Quiz opens to everyone",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Voici la version 1.0**&nbsp;: le jeu s'ouvre à tout le monde. Un pseudo suffit pour jouer, seul ou à plusieurs, en français ou en anglais, sur des milliers de questions vérifiées et expliquées. Merci à celles et ceux qui ont joué les 0.x avec nous — continuez à nous dire ce qui va et ce qui coince, avec «&nbsp;Un retour ?&nbsp;».",
+        en: "**Here's version 1.0**: the game opens to everyone. A nickname is all you need to play, solo or with others, in French or English, across thousands of fact-checked, explained questions. Thank you to everyone who played the 0.x versions with us — keep telling us what works and what doesn't, with “Feedback?”.",
+      },
+      {
+        kind: "changement", coulisses: true,
+        text: "**Retours**&nbsp;: «&nbsp;Un retour ?&nbsp;» passe à droite du choix de la langue, qu'il recouvrait, et se garde des robots sans captcha — un champ piège invisible et un délai de trois secondes (lib/retours/regles.ts).",
+      },
+      {
+        kind: "changement", coulisses: true,
+        text: "**Version**&nbsp;: la v1 est l'ouverture au public, décidée par Pierre le 11 décembre 2026 (et non plus « tous les modes jouables »). lib/changelog.test.ts tient désormais la majeure à 1 : la v2 se décidera aussi.",
+      },
+    ],
+  },
+  {
     version: "0.99.5",
     date: "2026-12-11",
+    heure: "15:56",
     pousseur: "Pierre",
     title: "Dis-nous tout",
     titleEn: "Tell us everything",
