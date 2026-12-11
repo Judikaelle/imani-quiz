@@ -103,7 +103,7 @@ export const pages = {
   },
   nouveautes: {
     titre: "Nouveautés",
-    version: (v: string) => `Version ${v} — la v1 sera là quand tous les modes de jeu le seront.`,
+    version: (v: string) => `Version ${v}`,
     parNature: "Trier par nature",
     toutAfficher: "Tout afficher",
     rienNeCorrespond: "Rien ne correspond à ce tri.",

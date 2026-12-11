@@ -34,9 +34,6 @@ export default async function NouveautesPage() {
           <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
             {t.titre}
           </h1>
-          {/* La v1 est le repère : elle sera atteinte quand tous les modes de
-              jeu prévus seront jouables. Le dire évite de lire « v0.30 » comme
-              un jeu inachevé plutôt que comme un jeu en route. */}
           <p className="text-sm text-muted-foreground">
             {t.version(VERSION)}
           </p>
