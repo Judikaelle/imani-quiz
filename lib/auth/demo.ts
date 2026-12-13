@@ -23,6 +23,15 @@ export function isDemoUsername(username: string | null | undefined): boolean {
   return !!username && username.startsWith(DEMO_USERNAME_PREFIX);
 }
 
+/**
+ * L'Historique — parties, statistiques, erreurs, album — est masqué aux
+ * invités tant qu'il n'y a pas de comptes (Pierre, 13 décembre 2026) : une
+ * session d'invité se perd avec son cookie, et son historique avec elle.
+ */
+export function aUnHistorique(username: string | null | undefined): boolean {
+  return !!username && !isDemoUsername(username);
+}
+
 function randomSuffix(): string {
   const bytes = new Uint8Array(3);
   crypto.getRandomValues(bytes);

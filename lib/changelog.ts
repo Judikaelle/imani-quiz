@@ -162,8 +162,24 @@ export const CHANGELOG: Release[] = [
     version: "1.2.1",
     date: "2026-12-13",
     pousseur: "Pierre",
-    title: "Une préproduction",
+    title: "Des options qui tiennent en place, et des retours d'une phrase",
+    titleEn: "Settings that stay put, and feedback of at least a sentence",
     entries: [
+      {
+        kind: "correctif",
+        text: "La fenêtre des **Options** garde sa taille d'un onglet à l'autre : elle prenait la hauteur de la rubrique ouverte, et sautait à chaque clic. C'est son contenu qui défile.",
+        en: "The **Settings** window keeps its size from one tab to the next: it took the height of the open section, and jumped with every click. Its content scrolls instead.",
+      },
+      {
+        kind: "changement",
+        text: "Un retour demande désormais **une phrase au moins**, vingt caractères : le formulaire dit combien il en manque, et le bouton attend.",
+        en: "Feedback now asks for **at least a sentence**, twenty characters: the form says how many are missing, and the button waits.",
+      },
+      {
+        kind: "changement",
+        text: "Sans compte, **l'Historique est masqué** — parties, statistiques, erreurs à revoir et album : une session d'invité se perd avec son navigateur, et tout ce qu'elle gardait avec elle. Il reviendra avec les comptes.",
+        en: "Without an account, **History is hidden** — games, stats, mistakes to review and album: a guest session is lost with its browser, and everything it kept along with it. It will come back with accounts.",
+      },
       {
         kind: "ajout", coulisses: true,
         text: "**Préproduction**&nbsp;: `npm run deployer:preprod` déploie en Preview et pose l'alias imani-quiz-preprod.vercel.app, gardé comme l'administration (lib/seo/public.ts). Elle lit les variables « Preview » de Vercel : des copies des deux bases, un AUTH_SECRET à elle, ni purge ni alertes. Voir AGENTS.md, « L'administration a son adresse ».",

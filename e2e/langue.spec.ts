@@ -86,9 +86,10 @@ test("la connexion et le menu se lisent en anglais", async ({ browser }, info) =
   await page.getByRole("button", { name: "Log in" }).click();
   await page.waitForURL("/", { timeout: 30_000 });
   const menu = page.getByRole("navigation", { name: "Main menu" });
-  for (const nom of ["Play", "History", "Options", "What's new", "About"]) {
+  for (const nom of ["Play", "Options", "What's new", "About"]) {
     await expect(menu.getByRole("link", { name: new RegExp(nom) })).toBeVisible();
   }
+  await expect(menu.getByRole("link", { name: /History/ })).toHaveCount(0);
   await expect(page.getByText("Welcome, Testeuse")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Imani Quiz" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Mute" })).toBeVisible();
@@ -120,8 +121,8 @@ test("la connexion et le menu se lisent en anglais", async ({ browser }, info) =
 
 /**
  * Le tour des écrans en anglais : Entraînement de la configuration au bilan,
- * salon du Multijoueur et tuto des points, Options (Audio), Historique et
- * Statistiques. Une seule séance d'Entraînement pour tout ça.
+ * salon du Multijoueur et tuto des points, Options (Audio), et l'Historique
+ * masqué aux invités. Une seule séance d'Entraînement pour tout ça.
  *
  * La séance s'ouvre dans la langue de l'interface : les questions viennent de
  * leur traduction (lib/corpus/traductions.ts), et tout ce qui les entoure se
@@ -131,7 +132,7 @@ test("la connexion et le menu se lisent en anglais", async ({ browser }, info) =
  * regardent à l'œil : un débordement ou du français resté ne se lit pas dans
  * le DOM.
  */
-test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Options, Historique", async ({ browser }, info) => {
+test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Options — sans Historique pour un invité", async ({ browser }, info) => {
   test.setTimeout(330_000);
   const contexte = await browser.newContext({ locale: "en-US" });
   const page = await contexte.newPage();
@@ -208,7 +209,8 @@ test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Op
   await expect(page.getByRole("heading", { name: "Question by question" })).toBeVisible();
   await expect(page.getByText("best streak")).toBeVisible();
   await expect(page.getByRole("link", { name: "Another session" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Review my mistakes" })).toBeVisible();
+  // Un invité n'a pas d'Historique : le bilan ne l'y envoie pas.
+  await expect(page.getByRole("link", { name: "Review my mistakes" })).toHaveCount(0);
   await capture("solo-bilan");
 
   // Et la liste de l'écran d'accueil de l'Entraînement parle anglais, elle aussi.
@@ -245,14 +247,14 @@ test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Op
   await expect(page.getByText("Music", { exact: true }).first()).toBeVisible();
   await capture("options-audio");
 
-  // L'Historique, puis les Statistiques.
-  await page.goto("/historique");
-  await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
-  await expect(page.getByText("Everything you've played, and what it says about you.")).toBeVisible();
-  await capture("historique");
-  await page.goto("/historique/statistiques");
-  await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Stats/ })).toBeVisible();
-  await capture("statistiques");
+  // L'Historique est masqué aux invités tant qu'il n'y a pas de comptes
+  // (Pierre, 13 décembre 2026) : ni entrée au menu, ni onglet par l'adresse.
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Options" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "History" })).toHaveCount(0);
+  for (const onglet of ["/historique", "/historique/statistiques", "/historique/album"]) {
+    await page.goto(onglet);
+    await expect(page).toHaveURL(/\/$/);
+  }
   await contexte.close();
 });

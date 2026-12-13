@@ -1,4 +1,7 @@
+import { redirect } from "next/navigation";
 import { type ReactNode, Suspense, ViewTransition } from "react";
+import { aUnHistorique } from "@/lib/auth/demo";
+import { getSessionUsername } from "@/lib/auth/session";
 import { OngletsDeLHistorique } from "@/components/historique/onglets";
 import { PastilleARevoir } from "@/components/historique/pastille-a-revoir";
 import { traductions } from "@/lib/i18n/serveur";
@@ -14,6 +17,8 @@ import { navTransition } from "@/lib/nav/transition";
  * Dans le groupe du menu, la musique du menu continue d'y jouer.
  */
 export default async function HistoriqueLayout({ children }: { children: ReactNode }) {
+  // Masqué aux invités, onglets compris : voir aUnHistorique.
+  if (!aUnHistorique(await getSessionUsername())) redirect("/");
   const t = (await traductions()).collection.historique;
   return (
     <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-10 pt-20 sm:px-10">

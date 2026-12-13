@@ -32,7 +32,7 @@ const FAMILLES = [
   { cle: "sues", teinte: "var(--candy-p1)" },
 ] as const satisfies readonly { cle: keyof Retenues & keyof Dictionnaire["solo"]["retenu"]["familles"]; teinte: string }[];
 
-export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
+export function CeQueTuRetiens({ retenues, lienVersLesErreurs }: { retenues: Retenues; lienVersLesErreurs: boolean }) {
   const t = useT().solo.retenu;
   const { vues, revues, acquises, resistent } = retenues;
 
@@ -92,7 +92,7 @@ export function CeQueTuRetiens({ retenues }: { retenues: Retenues }) {
         )}
       </p>
 
-      {resistent > 0 && (
+      {resistent > 0 && lienVersLesErreurs && (
         <Link
           href="/historique/questions?filtre=ratees"
           transitionTypes={[NAV_FORWARD]}

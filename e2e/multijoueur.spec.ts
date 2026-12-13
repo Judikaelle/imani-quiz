@@ -127,7 +127,7 @@ test("trois joueurs, un départ en route, le projecteur, et un classement pour t
 
   await a.getByRole("button", { name: "Aller au menu principal" }).click();
   await expect(a).toHaveURL(/\/$/, { timeout: 20_000 });
-  await expect(a.getByRole("link", { name: "Historique" })).toBeVisible();
+  await expect(a.getByRole("link", { name: "Options" })).toBeVisible();
 
   await Promise.all(contextes.map((ctx) => ctx.close()));
 });

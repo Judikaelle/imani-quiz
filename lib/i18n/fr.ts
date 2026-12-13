@@ -124,11 +124,12 @@ export const fr = {
     intro: "Un bug, une idée, une question mal posée, ce qui te plaît : tout nous aide. On lit chaque message.",
     message: "Ton message",
     pseudo: "Ton pseudo",
+    encore: (n: number) => `Encore ${n} caractère${n > 1 ? "s" : ""} pour pouvoir envoyer.`,
     envoyer: "Envoyer",
     envoi: "Envoi…",
     merci: "Merci ! Ton message est bien arrivé.",
     erreurs: {
-      vide: "Écris quelques mots d'abord.",
+      vide: "Écris au moins une phrase : 20 caractères.",
       "trop-long": "C'est un peu long : 2 000 caractères au plus.",
       pseudo: "Il faut un pseudo pour signer.",
       "trop-de-retours": "Tu as déjà envoyé beaucoup de messages aujourd'hui : réessaie demain.",

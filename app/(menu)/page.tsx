@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { estHoteDAdministration } from "@/lib/seo/public";
 import { ViewTransition } from "react";
 import { type EntreeMenu, ListeDuMenu } from "@/components/menu/liste-du-menu";
+import { aUnHistorique } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { playerName } from "@/lib/duel/display";
 import { PastilleNouveautes } from "@/components/menu/pastille-nouveautes";
@@ -83,7 +84,7 @@ export default async function MainMenuPage() {
           </div>
 
           <ListeDuMenu
-            entrees={[...entrees(t), ...(debug ? [entreeDebug(t)] : [])]}
+            entrees={[...entrees(t).filter((e) => e.href !== "/historique" || aUnHistorique(username)), ...(debug ? [entreeDebug(t)] : [])]}
             etiquette={t.menu.etiquette}
           />
 

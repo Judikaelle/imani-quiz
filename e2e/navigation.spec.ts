@@ -93,6 +93,24 @@ test("la roue crantée ouvre les options, que la croix ou un clic à côté refe
   await expect(options).toBeVisible();
 });
 
+/**
+ * La fenêtre des options garde sa taille d'un onglet à l'autre : elle prenait
+ * la hauteur de la rubrique ouverte, et sautait à chaque clic (Pierre, le
+ * 13 décembre 2026). C'est son contenu qui défile.
+ */
+test("la fenêtre des options ne change pas de taille d'un onglet à l'autre", async ({ page }) => {
+  await seConnecter(page);
+  await page.getByRole("button", { name: "Ouvrir les options" }).click();
+  const fenetre = page.locator("[data-fenetre-options]");
+  await expect(fenetre).toBeVisible();
+  const hauteurs: number[] = [];
+  for (const rubrique of ["Audio", "Apparence", "Accessibilité"]) {
+    await fenetre.getByRole("group").getByRole("button", { name: rubrique }).click();
+    hauteurs.push(Math.round((await fenetre.boundingBox())!.height));
+  }
+  expect(new Set(hauteurs).size, `hauteurs : ${hauteurs.join(", ")}`).toBe(1);
+});
+
 test("on joue sans compte, avec un pseudo seul", async ({ page }) => {
   // Ce que trouve qui arrive de l'accueil public : pas d'inscription, un
   // pseudo suffit (9 décembre 2026). Une session d'invité, donc sans debug.

@@ -1,4 +1,5 @@
 import { DateLocale } from "@/components/ui/date-locale";
+import { aUnHistorique } from "@/lib/auth/demo";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { DuelStage } from "@/components/quiz/duel-stage";
@@ -58,7 +59,7 @@ export default async function SoloConfigPage() {
             répond à « où j'en suis », la seconde à « qu'est-ce que j'ai
             fait ». On vient ici pour la première. */}
         <div className="grid items-start gap-6 lg:grid-cols-2">
-          <CeQueTuRetiens retenues={retenues} />
+          <CeQueTuRetiens retenues={retenues} lienVersLesErreurs={aUnHistorique(username)} />
 
           <div className="candy-card p-5">
             <h2 className="mb-3 font-black">{t.solo.seances.titre}</h2>

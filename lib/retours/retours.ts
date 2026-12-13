@@ -4,7 +4,7 @@ import { retourJoueur } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { estLangue } from "@/lib/i18n/langues";
 import { alerterNouveau } from "@/lib/surveillance/alerte";
-import { LONGUEUR_MAX_DU_RETOUR, sentLeRobot, type Envoi } from "@/lib/retours/regles";
+import { LONGUEUR_MAX_DU_RETOUR, manqueAuRetour, sentLeRobot, type Envoi } from "@/lib/retours/regles";
 import { reserverUnEssai, RETOURS_PAR_ADRESSE } from "@/lib/securite/limites";
 
 /**
@@ -36,7 +36,7 @@ export async function envoyerRetour(entree: {
   garde: unknown;
 }): Promise<Envoi> {
   const message = typeof entree.message === "string" ? entree.message.trim() : "";
-  if (message.length < 3) return { ok: false, erreur: "vide" };
+  if (manqueAuRetour(message) > 0) return { ok: false, erreur: "vide" };
   if (message.length > LONGUEUR_MAX_DU_RETOUR) return { ok: false, erreur: "trop-long" };
   const pseudo = pseudoDuRetour(entree.username, entree.pseudo);
   if (!pseudo) return { ok: false, erreur: "pseudo" };

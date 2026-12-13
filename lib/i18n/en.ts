@@ -131,11 +131,12 @@ export const en: Traduction = {
     intro: "A bug, an idea, a badly worded question, something you love: it all helps. We read every message.",
     message: "Your message",
     pseudo: "Your nickname",
+    encore: (n: number) => `${n} more character${n > 1 ? "s" : ""} before you can send.`,
     envoyer: "Send",
     envoi: "Sending…",
     merci: "Thank you! Your message got through.",
     erreurs: {
-      vide: "Write a few words first.",
+      vide: "Write at least a sentence: 20 characters.",
       "trop-long": "That's a bit long: 2,000 characters at most.",
       pseudo: "A nickname is needed to sign it.",
       "trop-de-retours": "You've already sent a lot of messages today: try again tomorrow.",

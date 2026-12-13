@@ -1,5 +1,6 @@
 "use client";
 
+import { aUnHistorique } from "@/lib/auth/demo";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -427,7 +428,7 @@ function Classement({
         </p>
       )}
       {badge && <div className="mb-8 flex justify-center">{badge}</div>}
-      <BandeauDeLAlbum partieId={partieId} />
+      <BandeauDeLAlbum partieId={partieId} lienVersLAlbum={aUnHistorique(username)} />
 
       <div className="mb-10 flex items-end justify-center gap-3">
         {PODIUM.map(({ place, hauteur, teinte }) => {

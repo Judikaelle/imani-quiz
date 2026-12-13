@@ -1,4 +1,5 @@
 import { nomDeMatiere } from "@/lib/i18n/matieres";
+import { aUnHistorique } from "@/lib/auth/demo";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
@@ -124,9 +125,11 @@ export default async function RecapPage({ params }: { params: Promise<{ id: stri
             >
               {b.autreSeance}
             </Link>
-            <Link href="/historique/questions?filtre=ratees" transitionTypes={[NAV_FORWARD]} className="candy-btn bg-card px-5 py-2.5 text-sm">
-              {b.revoirErreurs}
-            </Link>
+            {aUnHistorique(username) && (
+              <Link href="/historique/questions?filtre=ratees" transitionTypes={[NAV_FORWARD]} className="candy-btn bg-card px-5 py-2.5 text-sm">
+                {b.revoirErreurs}
+              </Link>
+            )}
           </div>
         </div>
       </ViewTransition>

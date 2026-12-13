@@ -180,7 +180,7 @@ export function PauseMenu() {
       }}
     >
       {vue === "options" ? (
-        <div ref={boite} data-fenetre-options="" className="candy-card flex max-h-full w-full max-w-4xl flex-col overflow-y-auto p-6 sm:p-8">
+        <div ref={boite} data-fenetre-options="" className="candy-card flex h-full max-h-[52rem] w-full max-w-4xl flex-col overflow-y-auto p-6 sm:p-8">
           <div className="mb-6 flex flex-wrap items-center gap-4">
             <p id="titre-pause" className="candy-title mr-auto text-4xl" style={{ color: "var(--candy-gold)" }}>
               {t.pause.options}

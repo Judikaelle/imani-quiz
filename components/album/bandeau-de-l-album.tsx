@@ -18,7 +18,7 @@ import type { Rarete } from "@/lib/reveal/rarete";
  * partie : l'album se recalcule de toutes les parties (lib/album/lire.ts), et
  * le classement n'a pas à l'attendre. Rien reçu, rien d'affiché.
  */
-export function BandeauDeLAlbum({ partieId }: { partieId: string }) {
+export function BandeauDeLAlbum({ partieId, lienVersLAlbum }: { partieId: string; lienVersLAlbum: boolean }) {
   const t = useT();
   const b = t.collection.album.bandeau;
   const [gains, setGains] = useState<{ titre: string; rarete: Rarete; nouveau: boolean }[] | null>(null);
@@ -76,14 +76,14 @@ export function BandeauDeLAlbum({ partieId }: { partieId: string }) {
           </li>
         ))}
       </ul>
-      <Link
+      {lienVersLAlbum && <Link
         href="/historique/album"
         transitionTypes={[NAV_FORWARD]}
         className="candy-btn px-4 py-2 text-sm"
         style={{ background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)", color: "#06232c" }}
       >
         {b.voir}
-      </Link>
+      </Link>}
     </section>
   );
 }

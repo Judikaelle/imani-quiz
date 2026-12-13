@@ -21,6 +21,8 @@ describe("les retours des joueurs", () => {
 
   it("refusent un message vide, trop long, ou sans pseudo", async () => {
     assert.deepEqual(await envoyerRetour({ ...base, message: "  " }), { ok: false, erreur: "vide" });
+    // Une phrase au moins : « c'est nul » ne dit rien qu'on puisse corriger.
+    assert.deepEqual(await envoyerRetour({ ...base, message: "  c'est    nul   " }), { ok: false, erreur: "vide" });
     assert.deepEqual(await envoyerRetour({ ...base, message: "x".repeat(2_001) }), { ok: false, erreur: "trop-long" });
     assert.deepEqual(await envoyerRetour({ ...base, pseudo: "" }), { ok: false, erreur: "pseudo" });
   });

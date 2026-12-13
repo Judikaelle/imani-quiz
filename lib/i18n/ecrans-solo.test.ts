@@ -52,14 +52,21 @@ describe("les pièces de l'Entraînement", () => {
 
   it("« Ce que tu retiens » se lit en anglais, singulier et pluriel compris", () => {
     const retenues = { vues: 4, revues: 1, acquises: 1, resistent: 2, sues: 1 };
-    const en = rendre("en", createElement(CeQueTuRetiens, { retenues }));
+    const en = rendre("en", createElement(CeQueTuRetiens, { retenues, lienVersLesErreurs: true }));
     assert.match(en, /What you retain/);
     assert.match(en, /Out of 4 questions met/);
     assert.match(en, /1 question has come back at least twice/);
     assert.match(en, /Retry the 2 that resist/);
     assert.doesNotMatch(en, /Ce que tu retiens|retombée|Reprendre/);
-    const un = rendre("en", createElement(CeQueTuRetiens, { retenues: { ...retenues, vues: 1 } }));
+    const un = rendre("en", createElement(CeQueTuRetiens, { retenues: { ...retenues, vues: 1 }, lienVersLesErreurs: true }));
     assert.match(un, /Out of 1 question met/);
-    assert.match(rendre("fr", createElement(CeQueTuRetiens, { retenues })), /Sur 4 questions rencontrées/);
+    assert.match(rendre("fr", createElement(CeQueTuRetiens, { retenues, lienVersLesErreurs: true })), /Sur 4 questions rencontrées/);
+  });
+
+  it("« Ce que tu retiens » ne mène pas un invité vers l'Historique, qui lui est masqué", () => {
+    const retenues = { vues: 4, revues: 1, acquises: 1, resistent: 2, sues: 1 };
+    const invite = rendre("en", createElement(CeQueTuRetiens, { retenues, lienVersLesErreurs: false }));
+    assert.match(invite, /What you retain/);
+    assert.doesNotMatch(invite, /historique|Retry the 2/);
   });
 });
