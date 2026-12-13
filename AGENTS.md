@@ -174,9 +174,20 @@ passe au vert, puis `vercel deploy` attend un déploiement qui ne démarrera
 jamais. On croit à une lenteur, et on ne l'apprend qu'en ouvrant le tableau de
 bord de Vercel.
 
-C'est arrivé le 14 septembre 2026 : huit commits écrits avec
-`pierre@ailleurs.test` — une adresse que le compte GitHub ne porte pas —
-là où le dépôt est configuré avec `42570219+Judikaelle@users.noreply.github.com`.
+C'est arrivé le 14 septembre 2026 : huit commits écrits avec une adresse
+voisine, d'un caractère près, de celle du dépôt — une adresse que le compte
+GitHub ne porte pas.
+
+**Le dépôt est public, et on y signe avec les adresses masquées de GitHub**
+(13 décembre 2026) : `Pierre` et `Tony` pour les noms, et pour les adresses
+celles que donne la liste de
+[`lib/depot/identite.ts`](lib/depot/identite.ts) —
+`…+Judikaelle@users.noreply.github.com` et
+`…+BiasedMonkey@users.noreply.github.com`. L'historique a été réécrit pour
+qu'aucune adresse personnelle n'y reste ; une adresse personnelle est
+désormais refusée par le hook, même juste. Un clone d'avant la réécriture
+ne se tire plus : on le reclone, puis on règle `git config user.name` et
+`git config user.email` une fois dans le nouveau.
 
 Le hook `pre-push` le vérifie désormais avant le lint, à partir de
 [`lib/depot/identite.ts`](lib/depot/identite.ts). Ajouter une adresse à cette
@@ -192,7 +203,7 @@ commits sont bons.
 C'est arrivé le 19 septembre 2026, et ça a coûté une heure. Le refus dit
 seulement, **et seulement sur le tableau de bord** :
 
-> Deployment Blocked — the commit email `280018317+BiasedMonkey@users.noreply.github.com` could not be
+> Deployment Blocked — the commit email `<l'adresse de Tony>` could not be
 > matched to a GitHub account.
 
 Partout ailleurs, rien. `vercel deploy` affiche « Building… » sans fin, l'API

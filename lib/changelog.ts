@@ -159,8 +159,22 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.2.2",
+    date: "2026-12-13",
+    heure: "17:25",
+    pousseur: "Pierre",
+    title: "Un dépôt qu'on peut lire",
+    entries: [
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Le code passe sous licence MIT**, avant d'ouvrir le dépôt au public. Les commits se signent désormais avec les adresses masquées de GitHub, sous les noms « Pierre » et « Tony » : lib/depot/identite.ts refuse toute autre adresse, et l'historique est réécrit pour qu'aucune adresse personnelle n'y reste. Un clone d'avant la réécriture se reclone — voir AGENTS.md, « L'identité qui signe un commit ».",
+      },
+    ],
+  },
+  {
     version: "1.2.1",
     date: "2026-12-13",
+    heure: "17:00",
     pousseur: "Pierre",
     title: "Des options qui tiennent en place, et des retours d'une phrase",
     titleEn: "Settings that stay put, and feedback of at least a sentence",

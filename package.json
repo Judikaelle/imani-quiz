@@ -1,7 +1,8 @@
 {
   "name": "tricky-quiz",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
+  "license": "MIT",
   "engines": {
     "node": "24.x"
   },

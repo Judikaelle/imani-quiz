@@ -53,11 +53,11 @@ describe("ce que `npm run deployer` vérifie avant de téléverser", () => {
     // est pourtant bien celle du dépôt — c'est le compte qui n'en admet qu'une.
     const refus = refusDuDeploiement({ ...PRET, auteurDeTete: "280018317+BiasedMonkey@users.noreply.github.com" });
     assert.equal(refus.length, 1);
-    assert.match(refus[0], /280018317+BiasedMonkey@users.noreply.github.com/);
+    assert.match(refus[0], /biasedmonkey@users\.noreply\.github\.com/i);
   });
 
   it("lit l'adresse comme git la rend : casse et espaces n'y changent rien", () => {
-    assert.deepEqual(refusDuDeploiement({ ...PRET, auteurDeTete: "  42570219+Judikaelle@users.noreply.github.com \n" }), []);
+    assert.deepEqual(refusDuDeploiement({ ...PRET, auteurDeTete: "  42570219+JUDIKAELLE@Users.Noreply.GitHub.com \n" }), []);
   });
 
   it("dit tout ce qui ne va pas d'un coup, plutôt qu'un refus à la fois", () => {

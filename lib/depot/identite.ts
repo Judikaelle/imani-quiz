@@ -8,10 +8,13 @@
  * déploiement qui ne démarrera jamais, et le job reste en cours pendant des
  * heures. On croit à une lenteur.
  *
- * C'est arrivé : huit commits ont été écrits avec `pierre@ailleurs.test`,
- * une adresse que le compte GitHub ne porte pas, alors que le dépôt est
- * configuré avec `42570219+Judikaelle@users.noreply.github.com`. Rien ne l'a dit avant le
- * tableau de bord de Vercel.
+ * C'est arrivé : huit commits ont été écrits avec une adresse voisine, d'un
+ * caractère près, de celle du dépôt — une adresse que le compte GitHub ne
+ * porte pas. Rien ne l'a dit avant le tableau de bord de Vercel.
+ *
+ * Depuis que le dépôt est public (13 décembre 2026), ce sont les adresses
+ * masquées de GitHub : aucune adresse personnelle n'y signe plus rien, et
+ * l'historique a été réécrit pour qu'aucune n'y reste.
  *
  * D'où cette liste, et le garde qui la lit avant chaque poussée. Ajouter une
  * adresse ici est un geste délibéré : il faut qu'elle soit d'abord déclarée
