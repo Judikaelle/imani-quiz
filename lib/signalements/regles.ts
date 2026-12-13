@@ -79,7 +79,7 @@ export function avecMotif(raison: string, motif: string): string {
  * est exactement le public du mode debug. Les questions, elles, se corrigent
  * dans Hyphe ; le ticket sert à ne pas perdre le fil.
  */
-export const DEPOT_DES_TICKETS = "https://github.com/Judikaelle/tricky-quiz";
+export const DEPOT_DES_TICKETS = "https://github.com/Judikaelle/imani-quiz";
 
 /**
  * Un ticket GitHub pré-rempli, sans jeton ni appel serveur.

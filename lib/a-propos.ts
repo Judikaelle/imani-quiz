@@ -14,7 +14,7 @@
  */
 
 /** L'adresse du code. shortcut: dépôt encore privé (404 pour le public), le rendre public sur GitHub. */
-export const LIEN_DU_CODE: string | null = "https://github.com/Judikaelle/tricky-quiz";
+export const LIEN_DU_CODE: string | null = "https://github.com/Judikaelle/imani-quiz";
 
 /** La page de soutien. */
 export const LIEN_DE_SOUTIEN: string | null = "https://ko-fi.com/imaniquiz";

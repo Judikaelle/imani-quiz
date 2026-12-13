@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CHANGELOG, groupByKind, KIND_LABEL, KIND_TONE, LIEUX, VERSION } from "./changelog";
+import { CHANGELOG, groupByKind, KIND_LABEL, KIND_TONE, VERSION } from "./changelog";
 
 describe("le journal des nouveautés", () => {
   it("n'est pas vide", () => {
@@ -39,8 +39,8 @@ describe("le journal des nouveautés", () => {
     // Load-bearing : la version est la CLÉ DE RENDU de l'écran Nouveautés.
     // C'était la date, et c'est ce qui interdisait deux livraisons le même
     // jour — une contrainte que rien n'avait décidée, et que deux personnes à
-    // deux fuseaux d'écart finissaient par heurter : un soir ailleurs est
-    // déjà le lendemain en ailleurs.
+    // deux fuseaux d'écart finissaient par heurter : le soir de l'un est
+    // déjà le lendemain de l'autre.
     const versions = CHANGELOG.map((r) => r.version);
     assert.equal(new Set(versions).size, versions.length, "deux livraisons portent le même numéro");
   });
@@ -64,14 +64,6 @@ describe("le journal des nouveautés", () => {
     for (const r of CHANGELOG) {
       if (r.heure === undefined) continue;
       assert.match(r.heure, /^([01]\d|2[0-3]):[0-5]\d$/, `${r.version} : heure « ${r.heure} » mal formée`);
-    }
-  });
-
-  it("chaque pousseur a un lieu, et le lieu donne son fuseau à l'heure", () => {
-    // Une heure sans lieu ne dit rien : ailleurs et ailleurs sont à deux
-    // heures d'écart, et « 00 h 15 » ne raconte pas la même soirée.
-    for (const r of CHANGELOG) {
-      assert.ok(LIEUX[r.pousseur], `${r.version} : ${r.pousseur} n'a pas de lieu`);
     }
   });
 

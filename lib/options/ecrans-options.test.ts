@@ -94,7 +94,7 @@ describe("le cadre du journal", () => {
     assert.match(fr, /Trier par nature/);
     // Qui a livré, d'où et à quelle heure ne regardent que le chantier
     // (Pierre, 10 décembre 2026) : ni pastille ni mention.
-    for (const page of [fr, en]) assert.doesNotMatch(page, /Tony|Pierre|ailleurs|ailleurs|ailleurs| h \d\d/);
+    for (const page of [fr, en]) assert.doesNotMatch(page, /Tony|Pierre| h \d\d/);
   });
 
   it("parle anglais en anglais, sans plus marquer le journal comme français", () => {

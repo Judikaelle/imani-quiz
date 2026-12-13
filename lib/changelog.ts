@@ -46,23 +46,6 @@ export interface ChangeEntry {
  */
 export type Pousseur = "Tony" | "Pierre";
 
-/**
- * D'où chacun pousse.
- *
- * Ce n'est pas de la coquetterie : les deux ne sont pas dans le même fuseau —
- * ailleurs est à UTC+2, ailleurs à UTC+4, et git le confirme dans le décalage
- * de chaque commit. Une heure sans son lieu ne dit donc rien. « 00 h 15 »
- * depuis ailleurs est une nuit de travail ; la même heure lue ailleurs
- * serait 22 h 15, et l'histoire n'est pas la même.
- *
- * Attaché à la personne et non à la livraison : c'est un fait stable, et une
- * ligne à changer le jour où l'un déménage.
- */
-export const LIEUX: Record<Pousseur, string> = {
-  Tony: "ailleurs",
-  Pierre: "ailleurs",
-};
-
 export interface Release {
   /**
    * Où en est le jeu.
@@ -100,14 +83,14 @@ export interface Release {
    * La règle inverse a tenu trois semaines sans avoir été décidée : elle est
    * arrivée avec le premier journal, rangée parmi les contrôles de forme, et
    * ne coûtait rien tant qu'une personne poussait seule. À deux, elle casse —
-   * le jour n'est pas le même de part et d'autre. Un soir ailleurs est déjà
-   * le lendemain en ailleurs, et le journal forçait pourtant les deux
+   * le jour n'est pas le même de part et d'autre. Le soir de l'un est déjà
+   * le lendemain de l'autre, et le journal forçait pourtant les deux
    * livraisons dans la même case.
    */
   date: string;
   /**
    * L'heure de la poussée, « HH:MM », dans le fuseau de qui l'a poussée —
-   * donc à lire avec {@link LIEUX}.
+   * les deux ne sont pas dans le même.
    *
    * FACULTATIVE, ET C'EST LE POINT. Six des premières livraisons ont été
    * écrites en lot plus tard (voir le commit « Rend au journal les dates de
@@ -158,6 +141,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
+  {
+    version: "1.2.3",
+    date: "2026-12-13",
+    heure: "18:14",
+    pousseur: "Pierre",
+    title: "Le dépôt s'appelle Imani Quiz",
+    entries: [
+      {
+        kind: "changement", coulisses: true,
+        text: "**Le dépôt GitHub devient `Judikaelle/imani-quiz`.** Les liens du jeu (« le code » dans À propos, les tickets des signalements) pointent vers le nouveau nom ; l'ancien redirige. Chaque clone met son adresse à jour : `git remote set-url origin https://github.com/Judikaelle/imani-quiz.git`.",
+      },
+      {
+        kind: "changement", coulisses: true,
+        text: "**Le journal ne dit plus d'où chacun pousse**, avant que le dépôt ne devienne public : la table des lieux est retirée, et l'historique réécrit pour qu'aucune ville n'y reste. L'heure d'une livraison reste celle du fuseau de qui l'a poussée.",
+      },
+    ],
+  },
   {
     version: "1.2.2",
     date: "2026-12-13",
@@ -5866,9 +5866,9 @@ export const CHANGELOG: Release[] = [
     pousseur: "Tony",
     title: "D'où et à quelle heure", titleEn: "Where from, and what time",
     entries: [
-      { kind: "ajout", text: "**Chaque livraison dit son heure et son lieu** — celle-ci est partie à 02 h 28, ailleurs ; celle d'en dessous à 00 h 20, ailleurs. Les deux qui poussent ne sont pas dans le même fuseau : une heure sans son lieu ne dit pas si c'était une pause déjeuner ou une nuit blanche.", en: "**Each release shows its time and place** — this one went out at 02:28, from ailleurs; the one below at 00:20, from ailleurs. The two people pushing aren't in the same time zone: a time without its place doesn't tell you whether it was a lunch break or an all-nighter." },
+      { kind: "ajout", text: "**Chaque livraison dit son heure et son lieu** — celle-ci est partie à 02 h 28 ; celle d'en dessous à 00 h 20, deux fuseaux plus loin. Les deux qui poussent ne sont pas dans le même fuseau : une heure sans son lieu ne dit pas si c'était une pause déjeuner ou une nuit blanche.", en: "**Each release shows its time and place** — this one went out at 02:28; the one below at 00:20, two time zones away. The two people pushing aren't in the same time zone: a time without its place doesn't tell you whether it was a lunch break or an all-nighter." },
       { kind: "changement", text: "**Les livraisons les plus anciennes n'affichent pas d'heure**, et c'est voulu : elles ont été écrites en lot, après coup. Leur inventer une heure ferait dire au journal quelque chose qui n'est pas arrivé.", en: "**The oldest releases show no time**, and that's on purpose: they were written in a batch, after the fact. Making up a time for them would have the changelog say something that never happened." },
-      { kind: "changement", coulisses: true, text: "**Deux livraisons peuvent désormais partager une journée.** Le journal n'en acceptait qu'une par jour — une règle que personne n'avait décidée, et qui ne tenait plus à deux : quand l'un pousse le soir ailleurs, il est déjà le lendemain chez l'autre." },
+      { kind: "changement", coulisses: true, text: "**Deux livraisons peuvent désormais partager une journée.** Le journal n'en acceptait qu'une par jour — une règle que personne n'avait décidée, et qui ne tenait plus à deux : quand l'un pousse le soir, c'est déjà le lendemain chez l'autre." },
     ],
   },
   {
