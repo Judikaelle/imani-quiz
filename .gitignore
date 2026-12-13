@@ -59,3 +59,13 @@ next-env.d.ts
 
 # Les exports du corpus : des sorties qu'on partage, pas des sources.
 /exports
+
+# Retirés du dépôt avant de le rendre public (13 décembre 2026) : idées,
+# notes de conception, questions proposées et maquettes restent sur le disque
+# de qui les a, hors de git.
+/Dessins et graphismes/
+/IDEES-QUIZZ.MD
+/docs/superpowers/
+/docs/corpus/propositions/
+/nil.png
+/nil.svg

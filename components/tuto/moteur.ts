@@ -14,7 +14,7 @@ import type { BaremeDuTuto } from "@/lib/tuto/parcours";
  * par bonds dans la scène, désigne ce qu'il choisit d'un grain lancé en arc,
  * et explique tout en bulles de BD.
  *
- * Repris de la maquette *Le Tuto des points* (Dessins et graphismes/
+ * Repris de la maquette *Le Tuto des points* (hors du dépôt,
  * tuto-sources/), où chaque règle a été jugée par Tony :
  *
  * - le guide ne se pose JAMAIS sur ce qu'il montre (`libre`) : posé dessus,

@@ -2,8 +2,8 @@
  * Ce qui part d'une sauvegarde de Hyphe vers la base de questions de Tricky
  * Quiz.
  *
- * La conception est dans docs/superpowers/specs/2026-11-20-transfert-du-
- * corpus-design.md. Les questions de culture générale passent à Tricky Quiz,
+ * La conception est dans la note « Le transfert du corpus », hors du dépôt.
+ * Les questions de culture générale passent à Tricky Quiz,
  * qui en devient le seul propriétaire ; Hyphe garde ses propres données. Ce
  * module ne fait que choisir — il ne lit ni n'écrit aucune base.
  *

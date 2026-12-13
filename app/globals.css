@@ -5680,7 +5680,7 @@ html[data-gamepad="on"] [data-touche="clavier"] {
    Le tuto animé des points — components/quiz/tuto-des-points.tsx,
    components/tuto/moteur.ts et scenes.ts
    ---------------------------------------------------------------------------
-   Repris de la maquette *Le Tuto des points* (Dessins et graphismes/
+   Repris de la maquette *Le Tuto des points* (hors du dépôt,
    tuto-sources/). Tout porte le préfixe `tt-` : la scène est du DOM écrit à la
    main, et ses noms (bulle, tuile, carte, score…) croisaient ceux du jeu. Les
    couleurs sont celles du jeu, donc celles de l'écran Apparence. */

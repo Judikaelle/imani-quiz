@@ -146,8 +146,9 @@ fin. Mieux vaut une session neuve par lot qu'un lot de plus dans la même.
 Les 117 dessins déjà dans le jeu (17 de démo, et 100 dans
 `lib/dessins/lots/`, faits par Tony et Claude le 27 octobre 2026) ont fixé
 une méthode. La référence complète, avec toutes les fonctions du pinceau, est
-`Dessins et graphismes/le-truc-qui-reste-sources/GUIDE.md` (en anglais : il a
-été écrit pour le modèle local de Tony). Ce qui suit en est l'essentiel.
+le guide des maquettes de Tony, `le-truc-qui-reste-sources/GUIDE.md`, gardé
+hors du dépôt (en anglais : il a été écrit pour son modèle local). Ce qui suit
+en est l'essentiel.
 
 ### Ce que montre un dessin
 

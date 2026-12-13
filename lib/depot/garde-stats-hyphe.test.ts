@@ -10,7 +10,7 @@ import { describe, it } from "node:test";
  * les tables du quiz de Hyphe, par la base de contenu partagée
  * (lib/stats/envoi.ts, retiré). Les questions passent à Tricky Quiz, dans une
  * base de questions à lui que Hyphe lit seulement
- * (docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md) : à la
+ * (la note « Le transfert du corpus », hors du dépôt) : à la
  * bascule, ces écritures seraient parties dans cette base-là, que Hyphe ne
  * lit que pour les questions. Coupé avant la bascule, décidé par Pierre le
  * 20 novembre 2026.

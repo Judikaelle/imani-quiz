@@ -1,8 +1,7 @@
 /**
  * Remplit la base de questions de Tricky Quiz depuis une sauvegarde de Hyphe.
  *
- * Le pourquoi : docs/superpowers/specs/2026-11-20-transfert-du-corpus-
- * design.md. Ce qui part : lib/corpus/import.ts. Ce script ne fait que lire
+ * Le pourquoi : la note « Le transfert du corpus », hors du dépôt. Ce qui part : lib/corpus/import.ts. Ce script ne fait que lire
  * la sauvegarde, écrire dans la base nommée par TURSO_DATABASE_URL, puis
  * vérifier ce qu'il a écrit. Il ne touche jamais à la base de Hyphe : il n'en
  * lit qu'une sauvegarde, un dossier de JSON.

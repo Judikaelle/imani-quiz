@@ -75,7 +75,7 @@ export function exigerUneBaseLocale(url: string | undefined, quoi: string): stri
  *
  * Les questions de culture générale sont passées de Hyphe à Tricky Quiz, dans
  * une base à lui (décision de Pierre des 20 et 21 novembre 2026, bascule du
- * 23 novembre, docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md).
+ * 23 novembre, la note « Le transfert du corpus », hors du dépôt).
  * Sa migration doit être permise ; celle de la base de Hyphe, toujours refusée.
  * Le script est le même, et seul le fichier d'environnement dit laquelle il
  * vise : la liste est le seul moyen de les distinguer qui ne dépende pas

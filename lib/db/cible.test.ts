@@ -47,7 +47,7 @@ describe("une opération réservée au local", () => {
 
 describe("la migration de la base de questions", () => {
   // Les questions de culture générale passent à Tricky Quiz, dans une base à
-  // lui (docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md).
+  // lui (la note « Le transfert du corpus », hors du dépôt).
   // Sa migration doit être permise — et celle de la base de Hyphe, toujours
   // refusée : c'est le même script, et seul le fichier d'environnement dit
   // laquelle il vise.

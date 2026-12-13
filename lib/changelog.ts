@@ -142,6 +142,19 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.2.4",
+    date: "2026-12-13",
+    heure: "18:44",
+    pousseur: "Pierre",
+    title: "Un dépôt sans les brouillons",
+    entries: [
+      {
+        kind: "changement", coulisses: true,
+        text: "**Les idées, notes de conception, questions proposées et maquettes quittent le dépôt**, avant qu'il ne devienne public : `IDEES-QUIZZ.MD`, `docs/superpowers/`, `docs/corpus/propositions/`, `Dessins et graphismes/`. Ils restent sur le disque de qui les a — `.gitignore` les tient à l'écart — et l'historique est réécrit pour qu'ils n'y soient plus. L'audit SEO et les registres de sources restent.",
+      },
+    ],
+  },
+  {
     version: "1.2.3",
     date: "2026-12-13",
     heure: "18:14",

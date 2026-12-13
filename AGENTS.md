@@ -94,8 +94,8 @@ toute opération risquée — il sauvegarde les deux bases).
 **Deux bases à Tricky Quiz, migrées toutes deux à la main, et une à Hyphe
 qu'on ne touche plus.** Depuis le 23 novembre 2026, les questions de culture
 générale vivent dans **la base de questions** (`tricky-quiz-questions`,
-`TURSO_DATABASE_URL`), qui appartient à Tricky Quiz — voir
-[`docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md`](docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md).
+`TURSO_DATABASE_URL`), qui appartient à Tricky Quiz — voir la note de
+conception du 20 novembre 2026, « Le transfert du corpus », gardée hors du dépôt.
 Avant, elles se lisaient dans la base de Hyphe, l'application sœur, et
 Tricky Quiz y écrivait ses retouches. **Rien ne lit ni n'écrit plus dans la
 base de Hyphe depuis ce dépôt** ; [`lib/db/cible.ts`](lib/db/cible.ts) ne

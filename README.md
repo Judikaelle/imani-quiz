@@ -15,9 +15,6 @@ Extrait de **Hyphe**, une application sœur. Les questions de culture générale
 y sont nées ; depuis le 23 novembre 2026, elles appartiennent à Tricky Quiz,
 dans une base à lui (voir [Trois bases](#trois-bases-un-propriétaire-chacune)).
 
-Le contenu de [`IDEES-QUIZZ.MD`](IDEES-QUIZZ.MD) est la feuille de route de la
-phase gameplay — rien de tout cela n'est implémenté.
-
 ## Stack
 
 | | |
@@ -327,8 +324,8 @@ s'appliquent **à la main** avant de déployer (voir AGENTS.md) :
 Les questions sont dans une base à part, et non dans la base de jeu, parce
 qu'un jeton Turso vaut pour une base entière : un jeton de lecture donné à
 Hyphe sur la base de jeu lui ouvrirait aussi les comptes des joueurs. Le
-pourquoi et la bascule :
-[`docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md`](docs/superpowers/specs/2026-11-20-transfert-du-corpus-design.md).
+pourquoi et la bascule sont dans la note de conception du 20 novembre 2026,
+« Le transfert du corpus », gardée hors du dépôt.
 
 **Aucune jointure ne traverse deux bases**, et aucune clé étrangère : deux
 connexions suffisent — voir `getDb()` et `getDuelDb()` dans
