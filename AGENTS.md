@@ -402,8 +402,24 @@ imaniquiz.co, tricky-quiz.vercel.app — `/debug` répond 404 et les joueurs
 n'entrent que par un pseudo. Voir `sorteDHote` dans
 [`lib/seo/public.ts`](lib/seo/public.ts).
 
-C'est le même déploiement et les mêmes bases que la production : ce n'est pas
-encore une préproduction où l'on pourrait casser sans conséquence.
+C'est le même déploiement et les mêmes bases que la production : on n'y
+casse rien sans conséquence. Pour ça, il y a la préproduction.
+
+**La préproduction est `imani-quiz-preprod.vercel.app`** (13 décembre 2026) :
+un déploiement Preview, gardé comme l'administration, qui lit les variables
+« Preview » de Vercel — des copies des deux bases (`tricky-quiz-questions-preprod`,
+`tricky-quiz-duel-preprod`), un `AUTH_SECRET` à elle, ni purge ni alertes.
+
+```bash
+npm run deployer:preprod   # déploie le dossier tel qu'il est, et pose l'alias
+```
+
+Elle ne vérifie rien avant de partir — c'est son rôle d'essayer. Une
+migration s'y essaie d'abord, avec un fichier d'environnement qui porte les
+adresses et jetons des copies (à garder hors de git, comme les autres) :
+`npx tsx --env-file=.env.preprod.local lib/db/migrate-duel.ts`. Les copies ne
+se resynchronisent pas seules : pour repartir de la production, les recréer
+(`turso db destroy`, puis `turso db create … --from-db …`).
 
 ## Quand la production casse
 

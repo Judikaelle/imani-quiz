@@ -1,6 +1,6 @@
 {
   "name": "tricky-quiz",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "engines": {
     "node": "24.x"
@@ -20,6 +20,7 @@
     "jeu": "tsx scripts/verifier-jeu.ts",
     "predeployer": "tsx --env-file=.env.secrets.local scripts/verifier-deploiement.ts",
     "deployer": "npx --yes vercel@59.26.0 deploy --prod --yes",
+    "deployer:preprod": "url=$(npx --yes vercel@59.26.0 deploy --yes | node -pe 'JSON.parse(require(\"fs\").readFileSync(0, \"utf8\")).deployment.url') && npx --yes vercel@59.26.0 alias set \"$url\" imani-quiz-preprod.vercel.app",
     "sauvegarde": "tsx --env-file=.env.secrets.local scripts/sauvegarde.ts",
     "purger": "tsx --env-file=.env.secrets.local scripts/purger.ts",
     "e2e:vider": "tsx scripts/vider-e2e.ts",

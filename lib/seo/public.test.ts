@@ -44,6 +44,13 @@ describe("ce qu'on montre sans compte", () => {
     });
   });
 
+  it("garde la préprod comme l'administration, et elle seule de plus", async () => {
+    const { sorteDHote } = await import("./public");
+    assert.equal(sorteDHote("imani-quiz-preprod.vercel.app"), "administration");
+    assert.equal(sorteDHote("tricky-quiz-judikaelles-projects.vercel.app"), "administration");
+    for (const h of ["imaniquiz.co", "tricky-quiz.vercel.app", "imani-quiz-preprod.vercel.app.evil.com"]) assert.equal(sorteDHote(h), "public", h);
+  });
+
   it("ne connaît le mode debug que sur l'adresse d'administration", () => {
     assert.deepEqual(aiguiller("/debug", true), { type: "introuvable" });
     assert.deepEqual(aiguiller("/en/debug", false), { type: "introuvable" });

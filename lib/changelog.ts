@@ -159,6 +159,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.2.1",
+    date: "2026-12-13",
+    pousseur: "Pierre",
+    title: "Une préproduction",
+    entries: [
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Préproduction**&nbsp;: `npm run deployer:preprod` déploie en Preview et pose l'alias imani-quiz-preprod.vercel.app, gardé comme l'administration (lib/seo/public.ts). Elle lit les variables « Preview » de Vercel : des copies des deux bases, un AUTH_SECRET à elle, ni purge ni alertes. Voir AGENTS.md, « L'administration a son adresse ».",
+      },
+    ],
+  },
+  {
     version: "1.2.0",
     date: "2026-12-11",
     heure: "23:00",

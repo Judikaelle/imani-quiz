@@ -41,13 +41,15 @@ export const PAGE_D_ACCUEIL = "/accueil";
  * chez soi : tout s'ouvre.
  */
 export const HOTE_D_ADMINISTRATION = "tricky-quiz-judikaelles-projects.vercel.app";
+/** La préproduction (`npm run deployer:preprod`) : un déploiement Preview, branché sur des copies des deux bases, gardé comme l'administration. */
+export const HOTE_DE_PREPROD = "imani-quiz-preprod.vercel.app";
 
 /** Les trois sortes d'hôte : le site des joueurs, l'administration, et le local, où le debug s'ouvre mais les pages publiques restent publiques (parcours). */
 export type SorteDHote = "public" | "administration" | "local";
 
 export function sorteDHote(hote: string | null | undefined): SorteDHote {
   const nom = (hote ?? "").replace(/:\d+$/, "").toLowerCase();
-  if (nom === HOTE_D_ADMINISTRATION) return "administration";
+  if (nom === HOTE_D_ADMINISTRATION || nom === HOTE_DE_PREPROD) return "administration";
   if (nom === "localhost" || nom === "127.0.0.1" || nom === "[::1]") return "local";
   return "public";
 }
