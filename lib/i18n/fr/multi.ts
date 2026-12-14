@@ -238,7 +238,7 @@ export const multi = {
   },
   tuto: {
     ouvrir: "Découvrir le jeu",
-    /** Ce que dit ta figure, au salon, à côté du bouton. */
+    /** Ce que dit le guide, au salon, à côté du bouton. */
     bulle: "Première partie ? Je t'explique le jeu et le calcul des points en une minute.",
     precedent: "‹ Précédent",
     reprendre: "▶ Reprendre",

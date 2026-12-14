@@ -274,10 +274,10 @@ export function SalonDePartie({
         )}
       </div>
 
-      {/* Le tuto à côté du départ : ta figure le propose, dans sa bulle, et
+      {/* Le tuto à côté du départ : le guide le propose, dans sa bulle, et
           le départ ferme la lecture, en bas à droite. */}
       <div className="flex flex-wrap items-stretch justify-center gap-x-5 gap-y-3 text-center">
-        {tuto && <TutoDesPoints figure={figure} nom={username} enBulle />}
+        {tuto && <TutoDesPoints enBulle />}
         {hote ? (
           <button
             type="button"
