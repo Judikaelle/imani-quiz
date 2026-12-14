@@ -44,12 +44,18 @@ export const HOTE_D_ADMINISTRATION = "tricky-quiz-judikaelles-projects.vercel.ap
 /** La préproduction (`npm run deployer:preprod`) : un déploiement Preview, branché sur des copies des deux bases, gardé comme l'administration. */
 export const HOTE_DE_PREPROD = "imani-quiz-preprod.vercel.app";
 
-/** Les trois sortes d'hôte : le site des joueurs, l'administration, et le local, où le debug s'ouvre mais les pages publiques restent publiques (parcours). */
-export type SorteDHote = "public" | "administration" | "local";
+/**
+ * Les sortes d'hôte : le site des joueurs ; l'administration, qui n'est QUE le
+ * panneau (décision de Pierre, 14 décembre 2026) ; la préproduction, gardée
+ * comme elle mais où l'on joue, puisqu'on y essaie le jeu ; et le local, où
+ * le debug s'ouvre mais les pages publiques restent publiques (parcours).
+ */
+export type SorteDHote = "public" | "administration" | "preprod" | "local";
 
 export function sorteDHote(hote: string | null | undefined): SorteDHote {
   const nom = (hote ?? "").replace(/:\d+$/, "").toLowerCase();
-  if (nom === HOTE_D_ADMINISTRATION || nom === HOTE_DE_PREPROD) return "administration";
+  if (nom === HOTE_D_ADMINISTRATION) return "administration";
+  if (nom === HOTE_DE_PREPROD) return "preprod";
   if (nom === "localhost" || nom === "127.0.0.1" || nom === "[::1]") return "local";
   return "public";
 }
@@ -73,13 +79,20 @@ export function adresseEn(chemin: string, langue: Langue): string {
   return chemin === "/" ? "/en" : `/en${chemin}`;
 }
 
+/** Ce que l'adresse d'administration sert : le panneau, et les écrans de partie qu'il ouvre. */
+const estDuPanneau = (chemin: string) => chemin === "/debug" || /^\/(debug|solo|multi|royale)\/./.test(chemin);
+
 /** Où va une requête, selon son chemin, la présence d'une session et l'hôte. `/login` est traité avant. */
 export function aiguiller(chemin: string, session: boolean, hote: SorteDHote = "public"): Aiguillage {
   const anglais = chemin === "/en" || chemin.startsWith("/en/");
   const base = anglais ? chemin.slice(3) || "/" : chemin;
 
   if (hote === "public" && (base === "/debug" || base.startsWith("/debug/"))) return { type: "introuvable" };
-  if (hote === "administration" && !session) return { type: "connexion", suite: base };
+  if ((hote === "administration" || hote === "preprod") && !session) return { type: "connexion", suite: base };
+  // L'administration n'est que le panneau : le menu, l'accueil et les pages du
+  // jeu y mènent au tableau de bord. Restent les écrans d'une partie, que les
+  // outils du debug ouvrent (partie fabriquée, séance d'essai).
+  if (hote === "administration" && !estDuPanneau(base)) return { type: "rediriger", vers: "/debug" };
 
   // L'accueil public n'a qu'une adresse, `/` : la page qui le rend ne se visite pas.
   if (base === PAGE_D_ACCUEIL) return { type: "rediriger", vers: adresseEn("/", anglais ? "en" : "fr") };

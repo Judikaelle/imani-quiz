@@ -142,6 +142,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.1",
+    date: "2026-12-15",
+    pousseur: "Pierre",
+    title: "L'administration n'est plus que le panneau",
+    entries: [
+      {
+        kind: "changement", coulisses: true,
+        text: "**L'adresse d'administration n'est plus que le panneau** (décision de Pierre) : l'accueil, le menu, Jouer, l'Historique, les Options et les pages du jeu y mènent au tableau de bord. Restent les écrans de partie qu'ouvrent les outils du debug. La préproduction devient une sorte d'hôte à elle (`preprod`) : gardée comme l'administration, mais on y joue. Dans le panneau, « Retour au jeu » devient « Ouvrir le jeu », vers imaniquiz.co.",
+      },
+    ],
+  },
+  {
     version: "1.5.0",
     date: "2026-12-14",
     heure: "23:45",

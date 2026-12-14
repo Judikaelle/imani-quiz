@@ -46,7 +46,7 @@ describe("ce qu'on montre sans compte", () => {
 
   it("garde la préprod comme l'administration, et elle seule de plus", async () => {
     const { sorteDHote } = await import("./public");
-    assert.equal(sorteDHote("imani-quiz-preprod.vercel.app"), "administration");
+    assert.equal(sorteDHote("imani-quiz-preprod.vercel.app"), "preprod");
     assert.equal(sorteDHote("tricky-quiz-judikaelles-projects.vercel.app"), "administration");
     for (const h of ["imaniquiz.co", "tricky-quiz.vercel.app", "imani-quiz-preprod.vercel.app.evil.com"]) assert.equal(sorteDHote(h), "public", h);
   });
@@ -61,6 +61,18 @@ describe("ce qu'on montre sans compte", () => {
     assert.deepEqual(aiguiller("/", false, "administration"), { type: "connexion", suite: "/" });
     assert.deepEqual(aiguiller("/questions", false, "administration"), { type: "connexion", suite: "/questions" });
     assert.deepEqual(aiguiller("/debug", false, "administration"), { type: "connexion", suite: "/debug" });
+    assert.deepEqual(aiguiller("/", false, "preprod"), { type: "connexion", suite: "/" });
+  });
+
+  it("l'administration n'est que le panneau : le jeu y mène au tableau de bord", () => {
+    for (const chemin of ["/", "/jouer", "/historique", "/options", "/nouveautes", "/multi", "/solo", "/en", "/en/jouer", "/questions/abuja", "/rejoindre/ABCD", "/debugx"]) {
+      assert.deepEqual(aiguiller(chemin, true, "administration"), { type: "rediriger", vers: "/debug" }, chemin);
+    }
+    for (const chemin of ["/debug", "/solo/abc", "/solo/abc/recap", "/multi/abc", "/multi/match/abc", "/royale/abc"]) {
+      assert.deepEqual(aiguiller(chemin, true, "administration"), { type: "suite" }, chemin);
+    }
+    // La préproduction, elle, se joue.
+    assert.deepEqual(aiguiller("/jouer", true, "preprod"), { type: "suite" });
     // En local, le debug s'ouvre, mais l'accueil reste public : les parcours le visitent sans session.
     assert.deepEqual(aiguiller("/debug", true, "local"), { type: "suite" });
     assert.deepEqual(aiguiller("/", false, "local"), { type: "reecrire", vers: "/accueil", langue: "fr" });

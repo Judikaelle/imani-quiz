@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { lienDOnglet, lienDuContenu } from "@/lib/debug/onglets";
 import { playerName } from "@/lib/duel/display";
-import { HOTE_D_ADMINISTRATION, HOTE_DE_PREPROD } from "@/lib/seo/public";
+import { ADRESSE_DU_SITE, HOTE_D_ADMINISTRATION, HOTE_DE_PREPROD } from "@/lib/seo/public";
 
 /**
  * Le cadre de l'administration (/debug) : une barre latérale fixe — la
@@ -159,8 +159,9 @@ export function Coque({
             {nom.charAt(0).toUpperCase()}
           </i>
           {nom}
-          <Link href="/" className="ml-auto text-xs text-(--pale) hover:text-(--texte)">
-            Retour au jeu
+          {/* L'administration ne sert pas le jeu : on l'ouvre sur son adresse publique. */}
+          <Link href={ici === "production" ? ADRESSE_DU_SITE : "/"} className="ml-auto text-xs text-(--pale) hover:text-(--texte)">
+            {ici === "production" ? "Ouvrir le jeu" : "Retour au jeu"}
           </Link>
         </div>
       </aside>
