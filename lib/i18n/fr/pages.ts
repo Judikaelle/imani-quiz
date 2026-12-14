@@ -100,5 +100,6 @@ export const pages = {
     rienNeCorrespond: "Rien ne correspond à ce tri.",
     /** La nature d'un changement (lib/changelog.ts, KIND_LABEL). */
     natures: { ajout: "Nouveau", correctif: "Corrigé", changement: "Modifié" },
+    sortes: { nouveau: "Nouveau", ameliore: "Amélioré", corrige: "Corrigé" },
   },
 };

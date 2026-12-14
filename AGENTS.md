@@ -46,8 +46,17 @@ non plus qui a livré, ni d'où, ni à quelle heure.
 
 **Et ce que les joueurs lisent s'écrit aussi en anglais** (décision de Pierre,
 11 décembre 2026) : chaque livraison qui a une entrée visible porte son
-`titleEn`, et chaque entrée visible son `en` — l'écran Nouveautés parle la
-langue de la partie. `lib/changelog.test.ts` refuse une entrée sans anglais.
+`titleEn`, et chaque entrée visible son `en`. `lib/changelog.test.ts` refuse
+une entrée sans anglais.
+
+**L'écran Nouveautés ne lit plus le journal** (décision de Pierre,
+14 décembre 2026). Les joueurs lisent [`lib/nouveautes.ts`](lib/nouveautes.ts) :
+par jour, sans numéro de version, une phrase courte par changement, en
+français et en anglais, écrite pour qui joue — pas un résumé du journal. Une
+livraison qui a des entrées visibles demande donc aussi sa ligne là, à sa
+date ; `lib/nouveautes.test.ts` refuse un jour oublié. Le journal complet —
+versions, heures, coulisses — se lit dans l'onglet Journal du mode debug, et
+le numéro de version ne s'affiche plus que sur l'administration et en local.
 
 ## Les migrations sont manuelles
 
@@ -434,7 +443,7 @@ se resynchronisent pas seules : pour repartir de la production, les recréer
 
 ## Quand la production casse
 
-**La cause est dans l'onglet Système du mode debug.** Chaque erreur que le
+**La cause est dans l'onglet Erreurs du mode debug.** Chaque erreur que le
 serveur attrape — page, route, action — y est écrite par
 [`instrumentation.ts`](instrumentation.ts), avec sa cause la plus profonde en
 tête, la page touchée et le joueur. L'écran « Ça a cassé » affiche une

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DessinQuiSeJoue } from "@/components/debug/dessin-qui-se-joue";
 import type { FicheDeDessin, RevueDesDessins as Revue } from "@/lib/debug/revue-des-dessins";
+import { lienDuContenu } from "@/lib/debug/onglets";
 
 /**
  * Debug › Dessins : chaque question dessinée, son dessin qui se joue à côté
@@ -28,7 +29,7 @@ function Fiche({ fiche, n }: { fiche: FicheDeDessin; n: number }) {
           {fiche.id && (
             <>
               {" · "}
-              <Link href={`/debug?onglet=corpus&q=${encodeURIComponent(fiche.id)}`} className="underline">
+              <Link href={lienDuContenu("corpus", { q: fiche.id })} className="underline">
                 {fiche.id}
               </Link>
             </>

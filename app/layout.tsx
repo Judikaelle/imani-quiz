@@ -21,7 +21,9 @@ import { Signature } from "@/components/ui/signature";
 import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { LANGUES, type Langue } from "@/lib/i18n/langues";
-import { ADRESSE_DU_SITE } from "@/lib/seo/public";
+import { ADRESSE_DU_SITE, estHoteDAdministration } from "@/lib/seo/public";
+import { VERSION } from "@/lib/changelog";
+import { headers } from "next/headers";
 import { SystemBar } from "@/components/ui/system-bar";
 import "./globals.css";
 
@@ -98,7 +100,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [langue, username] = await Promise.all([langueDeLaRequete(), getSessionUsername()]);
+  const [langue, username, entetes] = await Promise.all([langueDeLaRequete(), getSessionUsername(), headers()]);
   return (
     // `suppressHydrationWarning` : le script ci-dessous pose l'attribut de
     // l'animation d'arrivée avant l'hydratation, que le serveur ne connaît pas.
@@ -127,7 +129,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <AppliqueApparence />
         <GamepadNavigator />
         <SystemBar />
-        <Signature />
+        <Signature version={estHoteDAdministration(entetes.get("host")) ? VERSION : null} />
         <BoutonDeRetour signe={!!username} />
         <PauseMenu />
         {/* Le drapeau d'une question se lève depuis n'importe quel écran de

@@ -132,14 +132,16 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
   await page.locator('a[href="/debug"]').click();
   await expect(page.getByRole("heading", { level: 1, name: "Debug" })).toBeVisible();
-  // L'onglet d'accueil est la Surveillance depuis le 4 décembre 2026.
-  await expect(page.locator("[data-surveillance]")).toBeVisible();
+  // L'onglet d'accueil est le Tableau de bord depuis le 14 décembre 2026
+  // (la Surveillance l'était depuis le 4).
+  await expect(page.locator("[data-tableau-de-bord]")).toBeVisible();
 
   const sections = page.getByRole("navigation", { name: "Sections du debug" });
 
   // Les onglets vivent dans l'adresse : une vue se partage d'un lien.
-  await sections.getByRole("link", { name: "Corpus" }).click();
-  await expect(page).toHaveURL(/onglet=corpus/);
+  // Le corpus est la vue par défaut du Contenu, avec les astuces et les dessins.
+  await sections.getByRole("link", { name: "Contenu" }).click();
+  await expect(page).toHaveURL(/onglet=contenu/);
   await expect(page.getByRole("heading", { name: "Corpus" })).toBeVisible();
   // Les chiffres des parties ont quitté le Corpus pour Système le 5 octobre
   // 2026 : la page ne garde que le corpus et sa fouille.
@@ -169,7 +171,7 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
 
   // Une question se joue depuis sa fiche : le seul chemin pour la voir rendue
   // en jeu sans attendre qu'elle tombe au tirage.
-  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Corpus" }).click();
+  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Contenu" }).click();
   const fiche = page.locator("details").first();
   await fiche.click();
   await fiche.getByRole("button", { name: "Jouer cette question" }).click();
@@ -198,7 +200,7 @@ test("une question se retouche depuis le corpus, et seul ce qui change s'écrit"
   test.setTimeout(90_000);
   const id = testInfo.project.name === "firefox" ? "cg-sciences-q3" : "cg-histoire-q3";
   await seConnecter(page, "Pierre", "pierre");
-  await aller(page, `/debug?onglet=corpus&q=${id}`);
+  await aller(page, `/debug?onglet=contenu&q=${id}`);
 
   const fiche = page.locator("details").first();
   await expect(fiche).toContainText("question 4", { timeout: 20_000 });

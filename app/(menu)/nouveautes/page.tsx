@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
-import { JournalFiltrable } from "@/components/menu/journal-filtrable";
-import { VERSION } from "@/lib/changelog";
-import { JOURNAL_PAR_LANGUE } from "@/lib/changelog-filtre";
+import { NouveautesDesJoueurs } from "@/components/menu/nouveautes-des-joueurs";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { alternatesDe } from "@/lib/seo/public";
 import { navTransition } from "@/lib/nav/transition";
@@ -14,32 +12,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Ce qui a changé dans le jeu, lisible depuis le menu.
- *
- * Le journal vient du code (lib/changelog.ts) et part donc avec le
- * déploiement : ce qu'on lit ici correspond toujours à ce qu'on a sous les
- * doigts, ce qu'un journal en base ne garantirait pas.
- *
- * Le tri vit dans un composant de navigateur (JournalFiltrable), pas ici : la
- * page reste rendue sur le serveur, et seules les pastilles ont besoin d'un
- * état.
+ * Ce qui a changé dans le jeu, pour qui joue : par jour, sans version
+ * (lib/nouveautes.ts). Le journal complet se lit dans l'onglet Journal du
+ * mode debug.
  */
 export default async function NouveautesPage() {
-  const [dico, langue] = await Promise.all([traductions(), langueDeLaRequete()]);
-  const t = dico.pages.nouveautes;
+  const t = (await traductions()).pages.nouveautes;
   return (
     <ViewTransition {...navTransition}>
       <div className="relative z-10 mx-auto w-full max-w-4xl px-10 py-10" data-clavier-lecture="">
-        <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <h1 className="candy-title text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
-            {t.titre}
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            {t.version(VERSION)}
-          </p>
-        </div>
+        <h1 className="candy-title mb-6 text-5xl sm:text-6xl" style={{ color: "var(--candy-gold)" }}>
+          {t.titre}
+        </h1>
 
-        <JournalFiltrable journal={JOURNAL_PAR_LANGUE[langue]} />
+        <NouveautesDesJoueurs />
       </div>
     </ViewTransition>
   );

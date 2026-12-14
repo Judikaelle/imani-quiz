@@ -6,7 +6,6 @@ import { aUnHistorique } from "@/lib/auth/demo";
 import { getSessionUsername } from "@/lib/auth/session";
 import { playerName } from "@/lib/duel/display";
 import { PastilleNouveautes } from "@/components/menu/pastille-nouveautes";
-import { VERSION } from "@/lib/changelog";
 import { peutDebugger } from "@/lib/debug/acces";
 import { traductions } from "@/lib/i18n/serveur";
 import type { Dictionnaire } from "@/lib/i18n/fr";
@@ -52,7 +51,7 @@ const entrees = (t: Dictionnaire): EntreeMenu[] => [
   // partie.
   { href: "/historique", icon: "📜", label: t.menu.entrees.historique, background: "var(--card)", border: "var(--border)" },
   { href: "/options", icon: "🔧", label: t.menu.entrees.options, background: "var(--card)", border: "var(--border)" },
-  { href: "/nouveautes", icon: "✨", label: t.menu.entrees.nouveautes, aside: t.menu.version(VERSION), background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
+  { href: "/nouveautes", icon: "✨", label: t.menu.entrees.nouveautes, background: "var(--card)", border: "var(--border)", marque: <PastilleNouveautes /> },
   { href: "/a-propos", icon: "💬", label: t.menu.entrees.aPropos, background: "var(--card)", border: "var(--border)" },
 ];
 

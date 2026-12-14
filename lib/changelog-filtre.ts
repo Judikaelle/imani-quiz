@@ -1,5 +1,4 @@
-import type { Langue } from "@/lib/i18n/langues";
-import { CHANGELOG, type ChangeKind, type Release } from "@/lib/changelog";
+import type { ChangeKind, Release } from "@/lib/changelog";
 
 /**
  * Trier ce qu'on lit dans le journal.
@@ -35,36 +34,6 @@ export function filtrerJournal(journal: readonly Release[], filtre: FiltreJourna
     .map((r) => ({ ...r, entries: r.entries.filter((e) => retient(filtre.natures, e.kind)) }))
     .filter((r) => r.entries.length > 0);
 }
-
-/**
- * Le journal tel que les joueurs le lisent : sans les entrées de coulisses,
- * et sans les livraisons qui n'en avaient pas d'autres.
- *
- * Décision de Pierre, 10 décembre 2026 : l'écran Nouveautés ne parle qu'aux
- * joueurs. Le fichier garde tout — c'est notre journal de chantier à deux.
- */
-export function journalDesJoueurs(journal: readonly Release[], langue: Langue = "fr"): Release[] {
-  return journal
-    .map((r) => ({
-      ...r,
-      // En anglais, le texte anglais ; le français ne reste qu'à défaut, et le test l'interdit.
-      title: langue === "en" ? (r.titleEn ?? r.title) : r.title,
-      entries: r.entries.filter((e) => !e.coulisses).map((e) => (langue === "en" ? { ...e, text: e.en ?? e.text } : e)),
-    }))
-    .filter((r) => r.entries.length > 0);
-}
-
-export const JOURNAL_DES_JOUEURS = journalDesJoueurs(CHANGELOG);
-
-/** Le journal des joueurs, dans chaque langue de l'interface. */
-export const JOURNAL_PAR_LANGUE: Record<Langue, Release[]> = { fr: JOURNAL_DES_JOUEURS, en: journalDesJoueurs(CHANGELOG, "en") };
-
-/**
- * La dernière version qui a quelque chose à dire aux joueurs. La pastille du
- * menu s'allume sur elle, et non sur `VERSION` : une livraison toute en
- * coulisses l'aurait allumée sur un écran qui n'a rien de neuf.
- */
-export const DERNIERE_NOUVEAUTE = JOURNAL_DES_JOUEURS[0]?.version ?? CHANGELOG[0].version;
 
 /**
  * Combien d'entrées de chaque nature.

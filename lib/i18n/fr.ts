@@ -43,7 +43,7 @@ export const fr = {
       aPropos: "Qui fait Imani Quiz, comment le jeu est né, et comment le soutenir.",
       accessibilite:
         "Ce qu'Imani Quiz fait pour être jouable par le plus grand nombre : texte jusqu'à 200 %, polices pour la basse vision, jeu sans limite de temps, clavier et manette.",
-      nouveautes: "Le journal des nouveautés d'Imani Quiz : chaque livraison, ce qu'elle ajoute, change et corrige.",
+      nouveautes: "Ce qui change dans Imani Quiz, jour après jour : les nouveautés, les améliorations et les corrections.",
       mentionsLegales: "Qui édite et héberge Imani Quiz, ce que le jeu garde de qui joue, combien de temps, et comment le faire effacer.",
     },
   },

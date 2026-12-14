@@ -1,0 +1,123 @@
+/**
+ * Les Nouveautés que lisent les joueurs : ce qui a changé, jour par jour, en
+ * une phrase et dans leurs mots — ni version, ni chantier.
+ *
+ * Écrites à part du journal (lib/changelog.ts), qui reste le nôtre : détaillé,
+ * versionné, coulisses comprises, lu dans l'onglet Journal du mode debug. Le
+ * journal disait tout ; un joueur n'y cherche que ce qui change sous ses
+ * doigts (décision de Pierre, 14 décembre 2026). La liste part de l'ouverture
+ * au public, le 11 décembre 2026 : avant, il n'y avait pas de joueurs.
+ *
+ * Une livraison qui a des entrées visibles a son jour ici —
+ * lib/nouveautes.test.ts le vérifie, faute de quoi on l'oublierait.
+ */
+
+export type SorteDeNouveaute = "nouveau" | "ameliore" | "corrige";
+
+export interface Nouveaute {
+  sorte: SorteDeNouveaute;
+  fr: string;
+  en: string;
+}
+
+export interface JourDeNouveautes {
+  /** AAAA-MM-JJ, le plus récent en tête. */
+  date: string;
+  nouveautes: Nouveaute[];
+}
+
+export const ICONE_DE_SORTE: Record<SorteDeNouveaute, string> = { nouveau: "✨", ameliore: "🎨", corrige: "🔧" };
+
+/** Avant, le journal ne parlait qu'à nous : il n'y avait pas de joueurs. */
+export const OUVERTURE_AU_PUBLIC = "2026-12-11";
+
+export const NOUVEAUTES: JourDeNouveautes[] = [
+  {
+    date: "2026-12-14",
+    nouveautes: [
+      {
+        sorte: "ameliore",
+        fr: "Les Nouveautés se lisent jour par jour, en une phrase par changement.",
+        en: "What's new now reads day by day, one sentence per change.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "Dans le Récap de fin de partie, les emotes font du bruit, comme au Battle Royale.",
+        en: "In the end-of-game Recap, emotes now make a sound, just like in Battle Royale.",
+      },
+    ],
+  },
+  {
+    date: "2026-12-13",
+    nouveautes: [
+      {
+        sorte: "corrige",
+        fr: "La fenêtre des Options garde sa taille quand on passe d'un onglet à l'autre.",
+        en: "The Options window keeps its size when you switch tabs.",
+      },
+      {
+        sorte: "ameliore",
+        fr: "Un retour demande au moins une phrase : le formulaire dit combien de caractères il manque.",
+        en: "Feedback needs at least one sentence: the form tells you how many characters are missing.",
+      },
+      {
+        sorte: "ameliore",
+        fr: "Sans compte, l'Historique est caché pour l'instant : il reviendra avec les comptes.",
+        en: "Without an account, History is hidden for now: it will come back with accounts.",
+      },
+    ],
+  },
+  {
+    date: "2026-12-11",
+    nouveautes: [
+      {
+        sorte: "nouveau",
+        fr: "Imani Quiz s'ouvre à tout le monde ! Un pseudo suffit pour jouer, seul ou à plusieurs, en français ou en anglais.",
+        en: "Imani Quiz opens to everyone! A nickname is all you need to play, solo or with friends, in French or English.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "Essaie une question directement sur l'accueil, avant même de choisir un pseudo.",
+        en: "Try a question right on the home page, before you even pick a nickname.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "Un bouton « Un retour ? » en bas à gauche : un bug, une idée, on lit tout.",
+        en: "A “Feedback?” button at the bottom left: a bug, an idea, we read everything.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "Une page Mentions légales dit ce que le jeu garde de toi, et comment le faire effacer.",
+        en: "A Legal notice page says what the game keeps about you, and how to have it erased.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "Tu peux soutenir le jeu sur Ko-fi, depuis « À propos ».",
+        en: "You can support the game on Ko-fi, from “About”.",
+      },
+      {
+        sorte: "ameliore",
+        fr: "Les flèches du clavier marchent dans tout le jeu, comme la manette.",
+        en: "Arrow keys work everywhere in the game, just like a controller.",
+      },
+      {
+        sorte: "ameliore",
+        fr: "En Multijoueur, la question se joue au milieu de l'écran.",
+        en: "In Multiplayer, the question now sits in the middle of the screen.",
+      },
+      {
+        sorte: "ameliore",
+        fr: "Sans compte, ta progression tient un mois après ta dernière visite.",
+        en: "Without an account, your progress lasts a month after your last visit.",
+      },
+      {
+        sorte: "corrige",
+        fr: "Les emojis s'affichent bien sur les pages publiques.",
+        en: "Emojis now show up properly on public pages.",
+      },
+    ],
+  },
+];
+
+/** Ce que la pastille du menu compare à ce qu'on a déjà lu. */
+export const DERNIERES_NOUVEAUTES = NOUVEAUTES[0].date;

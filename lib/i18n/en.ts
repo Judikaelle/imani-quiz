@@ -55,7 +55,7 @@ export const en: Traduction = {
       aPropos: "Who makes Imani Quiz, how the game came about, and how to support it.",
       accessibilite:
         "What Imani Quiz does to be playable by as many people as possible: text up to 200%, low-vision fonts, no time limit, keyboard and gamepad.",
-      nouveautes: "Imani Quiz's changelog: every release, and what it adds, changes and fixes.",
+      nouveautes: "What's changing in Imani Quiz, day by day: what's new, what's better and what's fixed.",
       mentionsLegales: "Who publishes and hosts Imani Quiz, what the game keeps about players, for how long, and how to have it deleted.",
     },
   },

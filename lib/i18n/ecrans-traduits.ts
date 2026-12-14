@@ -51,7 +51,7 @@ export const ECRANS_TRADUITS: readonly string[] = [
   "components/i18n/drapeaux.tsx",
   "components/i18n/fournisseur-de-langue.tsx",
   "components/i18n/menu-des-langues.tsx",
-  "components/menu/journal-filtrable.tsx",
+  "components/menu/nouveautes-des-joueurs.tsx",
   "components/menu/liste-du-menu.tsx",
   "components/menu/pastille-nouveautes.tsx",
   "components/menu/rejoindre-une-table.tsx",

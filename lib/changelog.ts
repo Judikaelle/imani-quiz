@@ -15,7 +15,7 @@
  *
  * Le tri est fait depuis le 10 décembre 2026 (décision de Pierre) : ce qui
  * ne regarde que le chantier porte `coulisses: true`, reste ici, et l'écran
- * Nouveautés le tait (`JOURNAL_DES_JOUEURS`, lib/changelog-filtre.ts).
+ * Nouveautés le tait — il lit lib/nouveautes.ts depuis le 14 décembre 2026.
  */
 export type ChangeKind = "ajout" | "correctif" | "changement";
 
@@ -141,6 +141,29 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
+  {
+    version: "1.3.0",
+    date: "2026-12-14",
+    heure: "22:30",
+    pousseur: "Pierre",
+    title: "Des Nouveautés pour qui joue, et un panneau d'administration rangé",
+    titleEn: "What's new, written for players",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les Nouveautés se lisent jour par jour**, une phrase par changement, sans numéro de version. Le numéro ne s'affiche plus non plus dans le menu ni dans le coin de l'écran.",
+        en: "**What's new now reads day by day**, one sentence per change, with no version number. The number no longer shows in the menu or in the corner of the screen either.",
+      },
+      {
+        kind: "changement", coulisses: true,
+        text: "**L'écran Nouveautés lit `lib/nouveautes.ts`**, écrit pour les joueurs à partir de l'ouverture du 11 décembre ; `lib/nouveautes.test.ts` refuse une livraison visible sans sa ligne du jour. `JournalFiltrable` et le journal des joueurs de `lib/changelog-filtre.ts` sont retirés. La version ne s'affiche plus que sur l'administration et en local (`Signature`).",
+      },
+      {
+        kind: "changement", coulisses: true,
+        text: "**Le mode debug se range en sept onglets** : Tableau de bord (version servie et préprod, santé des bases, « À traiter », fréquentation sur 7 et 30 jours, consommation, purge, alertes), Boîte de réception (signalements et retours ensemble), Erreurs, Joueurs (salons ouverts, pseudos récents, dernières parties), Contenu (Corpus, Astuces, Dessins), Journal (le journal complet, coulisses comprises) et Outils. Les anciennes adresses mènent au bon onglet, et les alertes Discord pointent les nouveaux.",
+      },
+    ],
+  },
   {
     version: "1.2.6",
     date: "2026-12-14",

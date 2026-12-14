@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { leverSignalementAction } from "@/app/debug/actions";
 import { marquerTraiteeAction } from "@/app/signalements/actions";
+import { lienDuContenu } from "@/lib/debug/onglets";
 import type { QuestionTrouvee } from "@/lib/debug/questions";
 import { playerName } from "@/lib/duel/display";
 import type { QuestionSignalee } from "@/lib/signalements/queries";
@@ -13,67 +14,25 @@ import { lienDeTicket } from "@/lib/signalements/regles";
 const MODES: Record<string, string> = { duel: "Duel", multi: "Multijoueur", royale: "Battle Royale", solo: "Entraînement" };
 
 /**
- * Les questions signalées par les joueurs, une carte par question.
+ * Les questions signalées par les joueurs, une carte par question — dans
+ * Debug › Boîte de réception (components/debug/boite-de-reception.tsx).
  *
- * On lit, on corrige — dans Debug › Corpus, où mène « Retoucher », ou dans
- * Hyphe — puis on range la question dans « Traitées ». Le ticket GitHub est un lien
+ * On lit, on corrige — dans Debug › Contenu, où mène « Retoucher » — puis on
+ * range la question dans « Traités ». Le ticket GitHub est un lien
  * pré-rempli, pour ce qui demande d'en parler avant de corriger : rien ne part
  * sans un clic sur la page de GitHub.
  */
-export function Signalements({
-  questions,
-  vue,
-  aRelire,
-  compteARelire,
-  page,
-}: {
-  questions: QuestionSignalee[];
-  vue: "a-traiter" | "traitees" | "a-relire";
-  /** Les pages se comptent côté serveur : le module qui sait les compter parle à la base. */
-  aRelire: { questions: QuestionTrouvee[]; total: number; pages: number } | null;
-  compteARelire: number;
-  page: number;
-}) {
-  return (
-    <div className="flex flex-col gap-5">
-      <nav aria-label="Vue des signalements" className="flex flex-wrap gap-2">
-        {(
-          [
-            ["a-traiter", "À traiter"],
-            ["traitees", "Traitées"],
-            ["a-relire", `À relire · ${compteARelire}`],
-          ] as const
-        ).map(([id, label]) => (
-          <Link
-            key={id}
-            href={`/debug?onglet=signalements${id === "a-traiter" ? "" : `&vue=${id}`}`}
-            aria-current={vue === id ? "page" : undefined}
-            className="rounded-lg border-2 px-3 py-1.5 text-xs font-black"
-            style={
-              vue === id
-                ? { background: "var(--accent)", borderColor: "var(--candy-magic)", color: "var(--foreground)" }
-                : { background: "var(--card)", borderColor: "var(--border)", color: "var(--muted-foreground)" }
-            }
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
-
-      {vue === "a-relire" ? (
-        <ARelire questions={aRelire?.questions ?? []} total={aRelire?.total ?? 0} pages={aRelire?.pages ?? 1} page={page} />
-      ) : questions.length === 0 ? (
-        <p className="text-sm text-muted-foreground">
-          {vue === "a-traiter" ? "Rien à traiter : aucun signalement de joueur en attente." : "Aucune question traitée pour l'instant."}
-        </p>
-      ) : (
-        <ul className="flex flex-col gap-3">
-          {questions.map((q) => (
-            <CarteDeQuestion key={q.questionId} q={q} />
-          ))}
-        </ul>
-      )}
-    </div>
+export function Signalements({ questions, traitees }: { questions: QuestionSignalee[]; traitees: boolean }) {
+  return questions.length === 0 ? (
+    <p className="text-sm text-muted-foreground">
+      {traitees ? "Aucune question traitée pour l'instant." : "Rien à traiter : aucun signalement de joueur en attente."}
+    </p>
+  ) : (
+    <ul className="flex flex-col gap-3">
+      {questions.map((q) => (
+        <CarteDeQuestion key={q.questionId} q={q} />
+      ))}
+    </ul>
   );
 }
 
@@ -118,7 +77,7 @@ function CarteDeQuestion({ q }: { q: QuestionSignalee }) {
         >
           {enCours ? "…" : q.traitee ? "Rouvrir" : "Marquer traitée"}
         </button>
-        <Link href={`/debug?onglet=corpus&q=${encodeURIComponent(q.questionId)}`} className="text-xs font-bold underline">
+        <Link href={lienDuContenu("corpus", { q: q.questionId })} className="text-xs font-bold underline">
           Retoucher
         </Link>
         <a
@@ -144,8 +103,8 @@ function CarteDeQuestion({ q }: { q: QuestionSignalee }) {
  * les traiter. Ici, chacune se retouche, ou se rend à la file des « à
  * vérifier » quand le signalement était un faux positif — un lot la reprendra.
  */
-function ARelire({ questions, total, pages, page }: { questions: QuestionTrouvee[]; total: number; pages: number; page: number }) {
-  const lien = (p: number) => `/debug?onglet=signalements&vue=a-relire${p > 1 ? `&page=${p}` : ""}`;
+export function ARelire({ questions, total, pages, page }: { questions: QuestionTrouvee[]; total: number; pages: number; page: number }) {
+  const lien = (p: number) => `/debug?onglet=boite&vue=a-relire${p > 1 ? `&page=${p}` : ""}`;
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">
@@ -200,7 +159,7 @@ function CarteARelire({ q }: { q: QuestionTrouvee }) {
       </p>
       {constat && <p className="text-xs text-muted-foreground">{constat}</p>}
       <div className="flex flex-wrap items-center gap-3">
-        <Link href={`/debug?onglet=corpus&q=${encodeURIComponent(q.id)}`} className="text-xs font-bold underline">
+        <Link href={lienDuContenu("corpus", { q: q.id })} className="text-xs font-bold underline">
           Retoucher
         </Link>
         <button

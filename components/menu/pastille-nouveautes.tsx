@@ -1,6 +1,6 @@
 "use client";
 
-import { DERNIERE_NOUVEAUTE } from "@/lib/changelog-filtre";
+import { DERNIERES_NOUVEAUTES } from "@/lib/nouveautes";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { journalDejaVu } from "@/lib/settings";
 import { useReglage } from "@/lib/use-reglage";
@@ -13,9 +13,9 @@ import { useReglage } from "@/lib/use-reglage";
  * arrivé, puisque le numéro de version affiché à côté de l'entrée ne se
  * remarque pas.
  *
- * ON GARDE LA VERSION LUE, PAS UN OUI/NON. Un booléen resterait à « vu » à la
- * livraison suivante, et la pastille ne reviendrait jamais. La version change
- * à chaque fois : la comparaison suffit, et elle se remet toute seule.
+ * ON GARDE LA DATE LUE, PAS UN OUI/NON. Un booléen resterait à « vu » au
+ * jour de nouveautés suivant, et la pastille ne reviendrait jamais. La date
+ * change à chaque fois : la comparaison suffit (lib/nouveautes.ts).
  *
  * Discret à dessein — un point qui cligne une fois toutes les trois secondes,
  * pas un badge rouge. Le journal est une invitation, pas une alerte.
@@ -24,8 +24,8 @@ export function PastilleNouveautes() {
   // `useReglage` et non un état : le rendu serveur ne voit pas le stockage de
   // l'appareil, et le premier rendu du navigateur ne doit pas le contredire.
   const t = useT();
-  const vu = useReglage(journalDejaVu, DERNIERE_NOUVEAUTE);
-  if (vu === DERNIERE_NOUVEAUTE) return null;
+  const vu = useReglage(journalDejaVu, DERNIERES_NOUVEAUTES);
+  if (vu === DERNIERES_NOUVEAUTES) return null;
 
   return (
     <span

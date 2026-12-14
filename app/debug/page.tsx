@@ -1,4 +1,3 @@
-import { Retours } from "@/components/debug/retours";
 import { compterRetoursATraiter, listerRetours } from "@/lib/retours/retours";
 import { enTexte } from "@/lib/apparence";
 import Link from "next/link";
@@ -12,19 +11,23 @@ import { ProgressionDuCorpus } from "@/components/debug/progression-du-corpus";
 import { QuestionsTable } from "@/components/debug/questions-table";
 import { RevueDesDessins } from "@/components/debug/revue-des-dessins";
 import { AutocollantAEprouver } from "@/components/debug/autocollant-a-eprouver";
-import { Signalements } from "@/components/debug/signalements";
-import { SurveillancePanel } from "@/components/debug/surveillance";
-import { chargerLaSurveillance } from "@/lib/surveillance/donnees";
+import { BoiteDeReception, type VueDeLaBoite } from "@/components/debug/boite-de-reception";
+import { JoueursPanel } from "@/components/debug/joueurs";
+import { JournalDuChantier } from "@/components/debug/journal-du-chantier";
+import { TableauDeBord } from "@/components/debug/surveillance";
+import { chargerLaSurveillance, horaireDuCron, versionDistante } from "@/lib/surveillance/donnees";
+import { chargerLesJoueurs } from "@/lib/debug/joueurs";
+import vercel from "@/vercel.json";
 import { headers } from "next/headers";
 import { GamepadDiagnostic } from "@/components/quiz/gamepad-diagnostic";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { getSessionUsername } from "@/lib/auth/session";
-import { VERSION } from "@/lib/changelog";
+import { CHANGELOG, VERSION } from "@/lib/changelog";
 import { chargerLaRelecture } from "@/lib/corpus/relecture";
 import { DESSIN_DU_CORPUS } from "@/lib/dessins/corpus";
 import { compterErreurs, listerErreurs } from "@/lib/erreurs/journal";
 import { peutDebugger } from "@/lib/debug/acces";
-import { ONGLETS, lienDOnglet, ongletDemande } from "@/lib/debug/onglets";
+import { ONGLETS, SECTIONS_DU_CONTENU, lienDOnglet, lienDuContenu, ongletDemande, sectionDuContenu } from "@/lib/debug/onglets";
 import { filtreDeDouteDemande, questionsEnDoute } from "@/lib/debug/doutes";
 import { lotDemande } from "@/lib/debug/lots";
 import {
@@ -88,6 +91,7 @@ export default async function DebugPage({
     reste?: string;
     page?: string;
     vue?: string;
+    section?: string;
   }>;
 }) {
   const username = await getSessionUsername();
@@ -95,6 +99,8 @@ export default async function DebugPage({
 
   const params = await searchParams;
   const onglet = ongletDemande(params.onglet);
+  // Le Contenu a trois vues ; un ancien « ?onglet=astuces » ouvre la sienne.
+  const section = onglet === "contenu" ? sectionDuContenu(params.onglet, params.section) : null;
   const statut = (STATUTS.includes(params.statut as Statut) ? params.statut : "toutes") as Statut;
   const theme = params.theme || null;
   const texte = params.q?.trim() || null;
@@ -115,8 +121,8 @@ export default async function DebugPage({
    * partaient sur tous les onglets, Banc compris, c'est-à-dire sur celui où
    * l'on passe ses soirées et où ils ne servent à rien.
    */
-  const corpusOuvert = onglet === "corpus";
-  const surveillanceOuverte = onglet === "surveillance";
+  const corpusOuvert = section === "corpus";
+  const tableauOuvert = onglet === "tableau";
   // La progression d'abord : c'est elle qui sait ce qui reste, que la fouille liste.
   const avancee = corpusOuvert ? await chargerLaProgression() : null;
   const [corpus, tousLesThemes, trouvees] = await Promise.all([
@@ -140,37 +146,42 @@ export default async function DebugPage({
   // jeu, vingt identifiants au plus.
   const retouches = trouvees ? await dernieresRetouches(trouvees.questions.map((q) => q.id)) : new Map();
   const [erreurs, compteErreurs] = await Promise.all([
-    surveillanceOuverte ? listerErreurs(40) : [],
-    surveillanceOuverte ? compterErreurs() : { total: 0, derniere: null },
+    onglet === "erreurs" ? listerErreurs(40) : [],
+    onglet === "erreurs" ? compterErreurs() : { total: 0, derniere: null },
   ]);
 
-  // Debug › Astuces : un lot, une vue, une page — et le bilan de chaque lot.
-  const relecture = onglet === "astuces" ? await chargerLaRelecture(params.lot, params.vue, page) : null;
+  // Debug › Contenu › Astuces : un lot, une vue, une page — et le bilan de chaque lot.
+  const relecture = section === "astuces" ? await chargerLaRelecture(params.lot, params.vue, page) : null;
 
-  // Debug › Surveillance : la santé des bases, la fréquentation, les erreurs, l'estimation des appels.
-  const surveillance = surveillanceOuverte ? await chargerLaSurveillance() : null;
+  // Debug › Tableau de bord : la santé des bases, la fréquentation, les erreurs,
+  // l'estimation des appels — et la version de la préproduction, qui attend
+  // au plus deux secondes et demie, en même temps que le reste.
+  const [surveillance, preprod] = tableauOuvert
+    ? await Promise.all([chargerLaSurveillance(), versionDistante("https://imani-quiz-preprod.vercel.app/api/sante")])
+    : [null, null];
   const hote = (await headers()).get("host") ?? "tricky-quiz.vercel.app";
   const urlDeSante = `${hote.startsWith("localhost") || hote.startsWith("127.") ? "http" : "https"}://${hote}/api/sante`;
 
-  // Debug › Dessins : une requête, toutes les questions dessinées d'un coup.
-  const revue = onglet === "dessins" ? await chargerLaRevueDesDessins() : null;
+  // Debug › Contenu › Dessins : une requête, toutes les questions dessinées d'un coup.
+  const revue = section === "dessins" ? await chargerLaRevueDesDessins() : null;
 
-  const vueSignalements = params.vue === "traitees" ? "traitees" : params.vue === "a-relire" ? "a-relire" : "a-traiter";
-  const signalementsOuverts = onglet === "signalements";
-  const [signalees, aRelire, compteARelire, aTraiter] = await Promise.all([
-    signalementsOuverts && vueSignalements !== "a-relire"
-      ? listerQuestionsSignalees({ traitees: vueSignalements === "traitees" })
-      : [],
+  // Debug › Joueurs : quatre lectures bornées, seulement ici.
+  const joueurs = onglet === "joueurs" ? await chargerLesJoueurs() : null;
+
+  // « traitees » était la vue des signalements, « traites » celle des retours : les deux mènent aux traités.
+  const vueBoite: VueDeLaBoite = params.vue === "traites" || params.vue === "traitees" ? "traites" : params.vue === "a-relire" ? "a-relire" : "a-traiter";
+  const boiteOuverte = onglet === "boite";
+  const [signalees, retours, aRelire, compteARelire, aTraiter, retoursATraiter] = await Promise.all([
+    boiteOuverte && vueBoite !== "a-relire" ? listerQuestionsSignalees({ traitees: vueBoite === "traites" }) : [],
+    boiteOuverte && vueBoite !== "a-relire" ? listerRetours(vueBoite === "traites") : [],
     // Les « à relire » de Hyphe : sa relecture automatique, pas des joueurs.
-    signalementsOuverts && vueSignalements === "a-relire" ? chercherQuestions("signalees", null, null, page) : null,
-    signalementsOuverts ? compterARelire() : 0,
-    // Le compte, lui, part sur tous les onglets : c'est la pastille qui dit
-    // qu'il y a quelque chose à lire, sans avoir à venir voir.
+    boiteOuverte && vueBoite === "a-relire" ? chercherQuestions("signalees", null, null, page) : null,
+    boiteOuverte ? compterARelire() : 0,
+    // Les comptes, eux, partent sur tous les onglets : ce sont les pastilles
+    // qui disent qu'il y a quelque chose à lire, sans avoir à venir voir.
     compterQuestionsATraiter(),
+    compterRetoursATraiter(),
   ]);
-
-  const vueRetours = params.vue === "traites" ? "traites" : "a-traiter";
-  const [retours, retoursATraiter] = await Promise.all([onglet === "retours" ? listerRetours(vueRetours === "traites") : [], compterRetoursATraiter()]);
 
   return (
     <>
@@ -200,16 +211,16 @@ export default async function DebugPage({
                 }
               >
                 {o.label}
-                {o.id === "retours" && retoursATraiter > 0 && (
-                  <span className="ml-2 rounded-full px-1.5 text-xs text-[var(--candy-ink)]" style={{ background: "var(--candy-gold)" }} aria-label={`${retoursATraiter} à traiter`}>
+                {o.id === "boite" && retoursATraiter > 0 && (
+                  <span className="ml-2 rounded-full px-1.5 text-xs text-[var(--candy-ink)]" style={{ background: "var(--candy-gold)" }} aria-label={`${retoursATraiter} retours à traiter`}>
                     {retoursATraiter}
                   </span>
                 )}
-                {o.id === "signalements" && aTraiter > 0 && (
+                {o.id === "boite" && aTraiter > 0 && (
                   <span
                     className="ml-2 rounded-full px-1.5 text-xs text-[var(--candy-ink)]"
                     style={{ background: "var(--candy-lose)" }}
-                    aria-label={`${aTraiter} à traiter`}
+                    aria-label={`${aTraiter} signalements à traiter`}
                   >
                     {aTraiter}
                   </span>
@@ -218,7 +229,27 @@ export default async function DebugPage({
             ))}
           </nav>
 
-          {onglet === "corpus" && corpus && (
+          {section && (
+            <nav aria-label="Vues du contenu" className="mb-6 flex flex-wrap gap-2">
+              {SECTIONS_DU_CONTENU.map((x) => (
+                <Link
+                  key={x.id}
+                  href={lienDuContenu(x.id)}
+                  aria-current={section === x.id ? "page" : undefined}
+                  className="rounded-lg border-2 px-3 py-1.5 text-xs font-black"
+                  style={
+                    section === x.id
+                      ? { background: "var(--accent)", borderColor: "var(--candy-magic)", color: "var(--foreground)" }
+                      : { background: "var(--card)", borderColor: "var(--border)", color: "var(--muted-foreground)" }
+                  }
+                >
+                  {x.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+
+          {corpus && (
             <div className="flex flex-col gap-8">
               <section>
                 <h2 className="mb-3 text-xl font-black">Corpus</h2>
@@ -298,27 +329,48 @@ export default async function DebugPage({
             </div>
           )}
 
-          {onglet === "retours" && <Retours retours={retours} vue={vueRetours} />}
-
-          {onglet === "signalements" && (
-            <Signalements
-              questions={signalees}
-              vue={vueSignalements}
+          {onglet === "boite" && (
+            <BoiteDeReception
+              vue={vueBoite}
+              signalements={signalees}
+              retours={retours}
+              aTraiter={{ signalements: aTraiter, retours: retoursATraiter }}
               aRelire={aRelire && { ...aRelire, pages: nombreDePages(aRelire.total) }}
               compteARelire={compteARelire}
               page={page}
             />
           )}
 
+          {onglet === "erreurs" && (
+            <section>
+              <h2 className="mb-1 text-xl font-black">Erreurs remontées</h2>
+              <p className="mb-3 text-xs text-muted-foreground">
+                L&apos;écran « Ça a cassé » affiche une « réf. » : c&apos;est l&apos;empreinte de la ligne correspondante, dans son détail.
+              </p>
+              <JournalErreurs erreurs={erreurs} total={compteErreurs.total} />
+            </section>
+          )}
+
+          {joueurs && <JoueursPanel {...joueurs} />}
+
+          {onglet === "journal" && <JournalDuChantier journal={CHANGELOG} />}
+
           {surveillance && (
             <div className="flex flex-col gap-8">
-              <SurveillancePanel donnees={surveillance} url={urlDeSante} aTraiter={aTraiter} />
-              {/* Le détail des erreurs, sous leurs graphiques : il vivait dans
-                  Système, fondu ici le 4 décembre 2026. */}
-              <section>
-                <h2 className="mb-3 text-xl font-black">Erreurs remontées</h2>
-                <JournalErreurs erreurs={erreurs} total={compteErreurs.total} />
-              </section>
+              <TableauDeBord
+                donnees={surveillance}
+                url={urlDeSante}
+                aTraiter={{ signalements: aTraiter, retours: retoursATraiter }}
+                preprod={preprod}
+                livraison={{
+                  date: CHANGELOG[0].date,
+                  heure: CHANGELOG[0].heure,
+                  pousseur: CHANGELOG[0].pousseur,
+                  // Posé par Vercel quand ses variables système sont exposées ; absent en local.
+                  commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
+                }}
+                purge={{ horaire: horaireDuCron(vercel.crons.find((c) => c.path === "/api/conservation")?.schedule ?? "?"), branchee: Boolean(process.env.CRON_SECRET) }}
+              />
               <p className="text-xs text-muted-foreground">
                 Version {VERSION} · compte {playerName(username!)}
               </p>

@@ -1,12 +1,11 @@
 /**
  * Les sections du mode debug, et les adresses qui y menaient avant.
  *
- * Le 4 décembre 2026, Pierre a fait le tri : « Éprouver » est parti (les
- * pièces du reveal du duel et le barème ne servaient plus), et « Système »
- * s'est fondu dans « Surveillance », qui s'ouvre en arrivant — la première
- * question en ouvrant le debug est « est-ce que tout va bien ? ». Ce qui
- * restait de Système et sert encore — le brouilleur de réseau, le diagnostic
- * de manette — est rangé dans « Outils », avec un autocollant à décoller.
+ * Le 14 décembre 2026, Pierre a réordonné le debug en sept onglets : un
+ * tableau de bord où l'on arrive (« est-ce que tout va bien, et qu'est-ce qui
+ * m'attend ? »), une boîte de réception qui réunit signalements et retours,
+ * les erreurs du serveur à part, les joueurs, le contenu (corpus, astuces,
+ * dessins), le journal complet, et les outils.
  *
  * Les anciens identifiants continuent de mener quelque part. Ils vivaient dans
  * l'adresse — c'était le but : une vue du debug se partage d'un lien et se
@@ -14,38 +13,57 @@
  * s'est donnés entre nous.
  */
 export const ONGLETS = [
-  /** Le site tient-il, qui joue, ce qui casse, ce que ça coûte — et le journal des erreurs (lib/surveillance/donnees.ts). */
-  { id: "surveillance", label: "Surveillance" },
-  { id: "corpus", label: "Corpus" },
-  /** Les questions que les joueurs ont signalées — la liste que l'équipe relit. */
-  { id: "signalements", label: "Signalements" },
-  /** Ce que les joueurs écrivent depuis le bouton « Un retour ? » (lib/retours/retours.ts). */
-  { id: "retours", label: "Retours" },
-  /** Les lots d'astuces écrits hors du jeu, relus avant d'être appliqués (lib/corpus/application.ts). */
-  { id: "astuces", label: "Astuces" },
-  /** Toutes les questions qui ont un dessin, chacune avec le sien qui se joue (lib/debug/revue-des-dessins.ts). */
-  { id: "dessins", label: "Dessins" },
-  /** Le brouilleur de réseau, le diagnostic de manette, un autocollant à décoller. */
-  { id: "outils", label: "Outils" },
+  /** Le site tient-il, ce qui attend, qui joue, ce que ça coûte (lib/surveillance/donnees.ts). */
+  { id: "tableau", label: "🏠 Tableau de bord" },
+  /** Les questions signalées et les retours des joueurs, à traiter d'abord. */
+  { id: "boite", label: "📥 Boîte de réception" },
+  /** Le journal des erreurs, avec la « réf. » qu'affiche l'écran « Ça a cassé ». */
+  { id: "erreurs", label: "🚨 Erreurs" },
+  /** Les dernières parties, les salons ouverts, les pseudos des invités (lib/debug/joueurs.ts). */
+  { id: "joueurs", label: "👥 Joueurs" },
+  /** Le corpus, les lots d'astuces et les dessins — voir SECTIONS_DU_CONTENU. */
+  { id: "contenu", label: "📚 Contenu" },
+  /** Le journal des livraisons en entier, coulisses comprises. */
+  { id: "journal", label: "📜 Journal" },
+  /** Le reveal de l'Arène, le brouilleur de réseau, le diagnostic de manette, un autocollant. */
+  { id: "outils", label: "🔧 Outils" },
 ] as const;
 
 export type Onglet = (typeof ONGLETS)[number]["id"];
 
 /** Celui sur lequel on arrive. */
-export const ONGLET_PAR_DEFAUT: Onglet = "surveillance";
+export const ONGLET_PAR_DEFAUT: Onglet = "tableau";
+
+export const SECTIONS_DU_CONTENU = [
+  { id: "corpus", label: "Corpus" },
+  /** Les lots d'astuces écrits hors du jeu, relus avant d'être appliqués (lib/corpus/application.ts). */
+  { id: "astuces", label: "Astuces" },
+  /** Toutes les questions qui ont un dessin, chacune avec le sien qui se joue (lib/debug/revue-des-dessins.ts). */
+  { id: "dessins", label: "Dessins" },
+] as const;
+
+export type SectionDuContenu = (typeof SECTIONS_DU_CONTENU)[number]["id"];
+
+const estSection = (s: string | undefined): s is SectionDuContenu => SECTIONS_DU_CONTENU.some((x) => x.id === s);
 
 /** Les noms d'avant, et où chacun a été rangé. */
 const ANCIENS: Record<string, Onglet> = {
-  systeme: "surveillance",
-  eprouver: "surveillance",
-  banc: "surveillance",
-  regler: "surveillance",
-  questions: "corpus",
-  projecteur: "surveillance",
-  recap: "surveillance",
-  animations: "surveillance",
-  playoffs: "surveillance",
-  bareme: "surveillance",
+  surveillance: "tableau",
+  systeme: "tableau",
+  eprouver: "tableau",
+  banc: "tableau",
+  regler: "tableau",
+  projecteur: "tableau",
+  recap: "tableau",
+  animations: "tableau",
+  playoffs: "tableau",
+  bareme: "tableau",
+  signalements: "boite",
+  retours: "boite",
+  questions: "contenu",
+  corpus: "contenu",
+  astuces: "contenu",
+  dessins: "contenu",
 };
 
 /**
@@ -60,7 +78,22 @@ export function ongletDemande(param: string | undefined): Onglet {
   return ANCIENS[param] ?? ONGLET_PAR_DEFAUT;
 }
 
+/**
+ * La vue du Contenu : celle que nomme `section`, ou celle de l'ancien onglet
+ * (`?onglet=astuces` était une section à lui), ou le corpus.
+ */
+export function sectionDuContenu(onglet: string | undefined, section: string | undefined): SectionDuContenu {
+  if (estSection(onglet)) return onglet;
+  return estSection(section) ? section : "corpus";
+}
+
 /** L'adresse d'une section. L'accueil est à la racine : c'est la porte d'entrée. */
 export function lienDOnglet(id: Onglet): string {
   return `/debug${id === ONGLET_PAR_DEFAUT ? "" : `?onglet=${id}`}`;
+}
+
+/** L'adresse d'une vue du Contenu, avec ses propres paramètres. Le corpus est la vue par défaut. */
+export function lienDuContenu(section: SectionDuContenu, params: Record<string, string> = {}): string {
+  const p = new URLSearchParams({ onglet: "contenu", ...(section === "corpus" ? {} : { section }), ...params });
+  return `/debug?${p.toString()}`;
 }

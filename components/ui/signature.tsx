@@ -2,11 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
-import { VERSION } from "@/lib/changelog";
 import { isInGame } from "@/lib/nav/routes";
 
 /**
- * La version qui tourne, discrète, dans un coin.
+ * La version qui tourne, discrète, dans un coin — pour nous seulement : le
+ * layout ne la passe que sur l'administration et en local. Les joueurs ne
+ * voient pas de numéro de version (Pierre, 14 décembre 2026).
  *
  * Posée sur tous les écrans sauf ceux d'une partie — salle de duel, Playoffs, séance d'entraînement.
  * `isInGame` (lib/nav/routes.ts) porte déjà cette distinction : c'est le même
@@ -22,15 +23,15 @@ import { isInGame } from "@/lib/nav/routes";
  * son et plein écran à droite), et le bas gauche par l'indicateur de `next dev`
  * et le débogueur de chrono. Ce coin-là reste libre.
  */
-export function Signature() {
+export function Signature({ version }: { version: string | null }) {
   const pathname = usePathname();
   const t = useT();
-  if (isInGame(pathname)) return null;
+  if (!version || isInGame(pathname)) return null;
 
   return (
     <div className="pointer-events-none fixed bottom-3 right-4 z-40 select-none">
       <p className="text-[calc(0.65rem*var(--echelle-texte,1))] font-semibold tracking-wide text-muted-foreground/70">
-        <span aria-hidden="true" className="opacity-70">{t.signature.version(VERSION)}</span>
+        <span aria-hidden="true" className="opacity-70">{t.signature.version(version)}</span>
       </p>
     </div>
   );

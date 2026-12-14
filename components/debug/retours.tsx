@@ -1,20 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useTransition } from "react";
 import { marquerRetourAction } from "@/app/retours/actions";
 import type { Retour } from "@/lib/retours/retours";
 
-/** Debug › Retours : ce que les joueurs écrivent depuis « Un retour ? » (lib/retours/retours.ts). */
+/** Debug › Boîte de réception : ce que les joueurs écrivent depuis « Un retour ? » (lib/retours/retours.ts). */
 export function Retours({ retours, vue }: { retours: Retour[]; vue: "a-traiter" | "traites" }) {
   const [enCours, lancer] = useTransition();
   return (
     <div className="flex flex-col gap-4">
-      <nav aria-label="Vue des retours" className="flex gap-4 text-sm font-bold">
-        <Link href="/debug?onglet=retours" aria-current={vue === "a-traiter" ? "page" : undefined} className="underline aria-[current=page]:no-underline">À traiter</Link>
-        <Link href="/debug?onglet=retours&vue=traites" aria-current={vue === "traites" ? "page" : undefined} className="underline aria-[current=page]:no-underline">Traités</Link>
-      </nav>
-      {retours.length === 0 && <p className="text-muted-foreground">Rien ici.</p>}
+      {retours.length === 0 && <p className="text-sm text-muted-foreground">{vue === "a-traiter" ? "Rien à traiter : aucun retour en attente." : "Aucun retour traité pour l'instant."}</p>}
       <ul className="flex flex-col gap-3">
         {retours.map((r) => (
           <li key={r.id} className="candy-card flex flex-col gap-2 p-5">

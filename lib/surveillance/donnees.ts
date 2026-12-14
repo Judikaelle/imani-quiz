@@ -73,9 +73,22 @@ export interface Consommation {
   quota: number;
 }
 
+/** Ce qu'une période a vu : personnes distinctes, identités d'invités, parties et séances. */
+export interface Periode {
+  jours: number;
+  joueurs: number;
+  /** Identités d'invités distinctes : une par connexion, donc pas des personnes. */
+  invites: number;
+  classique: number;
+  royale: number;
+  seances: number;
+}
+
 export interface Surveillance {
   sante: Sante;
   frequentation: JourDeFrequentation[];
+  /** Sur 7 et sur 30 jours. */
+  periodes: Periode[];
   erreurs: JourDErreurs[];
   consommation: Consommation;
   /** Le webhook Discord est-il posé ? Jamais sa valeur. */
@@ -98,7 +111,10 @@ export async function chargerLaSurveillance(maintenant = new Date()): Promise<Su
   const debutDuMois = Math.floor(Date.UTC(maintenant.getUTCFullYear(), maintenant.getUTCMonth(), 1) / 1000);
   const humain = (col: string) => `${col} not like 'bot:%'`;
 
-  const [sante, parties, seances, joueursParJour, erreurs, partiesDuMois, seancesDuMois] = await Promise.all([
+  const d7 = Math.floor(maintenant.getTime() / 1000) - 7 * 86_400;
+  const d30 = Math.floor(maintenant.getTime() / 1000) - 30 * 86_400;
+
+  const [sante, parties, seances, joueursParJour, erreurs, partiesDuMois, seancesDuMois, joueursSur, partiesSur, seancesSur] = await Promise.all([
     santeDesBases(),
     db.all(sql.raw(`select date(created_at,'unixepoch') jour, mode_de_jeu mode, count(*) n from partie where created_at >= ${depuis} and status in ('playing','finished','abandoned') group by 1,2`)) as Promise<Ligne[]>,
     db.all(sql.raw(`select date(created_at,'unixepoch') jour, count(*) n from solo_session where created_at >= ${depuis} and debug = 0 group by 1`)) as Promise<Ligne[]>,
@@ -127,6 +143,28 @@ export async function chargerLaSurveillance(maintenant = new Date()): Promise<Su
       ),
     ) as Promise<Ligne[]>,
     db.all(sql.raw(`select json_array_length(question_ids) questions from solo_session where created_at >= ${debutDuMois} and debug = 0`)) as Promise<Ligne[]>,
+    db.get(
+      sql.raw(
+        `select count(distinct case when t >= ${d7} then username end) j7, count(distinct username) j30,
+                count(distinct case when t >= ${d7} and username like 'demo:%' then username end) i7,
+                count(distinct case when username like 'demo:%' then username end) i30
+           from (
+             select p.created_at t, j.username from partie p join partie_joueur j on j.partie_id = p.id
+               where p.created_at >= ${d30} and ${humain("j.username")}
+             union all
+             select created_at t, username from solo_session where created_at >= ${d30} and debug = 0
+           )`,
+      ),
+    ) as Promise<Ligne | undefined>,
+    db.all(
+      sql.raw(
+        `select mode_de_jeu mode, sum(created_at >= ${d7}) n7, count(*) n30 from partie
+           where created_at >= ${d30} and status in ('playing','finished','abandoned') group by 1`,
+      ),
+    ) as Promise<Ligne[]>,
+    db.get(sql.raw(`select sum(created_at >= ${d7}) n7, count(*) n30 from solo_session where created_at >= ${d30} and debug = 0`)) as Promise<
+      Ligne | undefined
+    >,
   ]);
 
   const frequentation = joursRecents(JOURS, maintenant).map((jour) => ({
@@ -155,11 +193,48 @@ export async function chargerLaSurveillance(maintenant = new Date()): Promise<Su
     ) + seancesDuMois.reduce((s, l) => s + appelsDUneSeance(nombre(l.questions)), 0);
   const joursDansLeMois = new Date(Date.UTC(maintenant.getUTCFullYear(), maintenant.getUTCMonth() + 1, 0)).getUTCDate();
 
+  const periodes = ([7, 30] as const).map((jours) => {
+    const n = `n${jours}`;
+    return {
+      jours,
+      joueurs: nombre(joueursSur?.[`j${jours}`]),
+      invites: nombre(joueursSur?.[`i${jours}`]),
+      classique: partiesSur.filter((l) => l.mode !== "royale").reduce((t, l) => t + nombre(l[n]), 0),
+      royale: nombre(partiesSur.find((l) => l.mode === "royale")?.[n]),
+      seances: nombre(seancesSur?.[n]),
+    };
+  });
+
   return {
     sante,
     frequentation,
+    periodes,
     erreurs: parJour,
     consommation: { duMois, projection: projectionDuMois(duMois, maintenant.getUTCDate(), joursDansLeMois), quota: QUOTA_GRATUIT.appels },
     alertesBranchees: Boolean(process.env.ALERTE_DISCORD_WEBHOOK),
   };
+}
+
+/**
+ * La version que sert une autre copie du site — la préproduction —, lue sur
+ * son /api/sante, qui est publique. Nulle si elle ne répond pas à temps : le
+ * tableau de bord ne doit pas attendre une copie endormie.
+ */
+export async function versionDistante(url: string, delaiMs = 2_500): Promise<string | null> {
+  try {
+    const reponse = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(delaiMs) });
+    // 503 quand une de ses bases se tait : la version y est quand même.
+    const { version } = (await reponse.json()) as { version?: unknown };
+    return typeof version === "string" ? version : null;
+  } catch {
+    return null;
+  }
+}
+
+/** « 0 4 * * * » → « chaque jour à 4 h UTC » ; tout autre rythme s'affiche tel quel. */
+export function horaireDuCron(cron: string): string {
+  const quotidien = /^(\d{1,2}) (\d{1,2}) \* \* \*$/.exec(cron.trim());
+  if (!quotidien) return `${cron} (UTC)`;
+  const [, minute, heure] = quotidien;
+  return `chaque jour à ${Number(heure)} h${minute === "0" ? "" : ` ${minute.padStart(2, "0")}`} UTC`;
 }

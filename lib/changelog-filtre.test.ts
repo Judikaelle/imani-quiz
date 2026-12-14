@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CHANGELOG, type ChangeKind, type Pousseur, type Release } from "./changelog";
-import { comptesDuJournal, DERNIERE_NOUVEAUTE, filtrerJournal, JOURNAL_DES_JOUEURS, journalDesJoueurs } from "./changelog-filtre";
+import { comptesDuJournal, filtrerJournal } from "./changelog-filtre";
 
 
 const livraison = (version: string, pousseur: Pousseur, natures: ChangeKind[]): Release => ({
@@ -49,35 +49,6 @@ describe("filtrerJournal — sans choix", () => {
     const rien = filtrerJournal(JOURNAL, { natures: new Set() });
     assert.deepEqual(rien.map((x) => x.version), JOURNAL.map((x) => x.version));
     assert.deepEqual(rien.map((x) => x.entries.length), JOURNAL.map((x) => x.entries.length));
-  });
-});
-
-describe("journalDesJoueurs — l'écran Nouveautés ne parle qu'aux joueurs", () => {
-  const AVEC_COULISSES: Release[] = [
-    { ...livraison("0.1.05", "Pierre", []), entries: [{ kind: "changement", text: "Le hook vérifie une étape de plus", coulisses: true }] },
-    {
-      ...livraison("0.1.04", "Tony", []),
-      entries: [
-        { kind: "ajout", text: "Un nouvel écran pour jouer" },
-        { kind: "correctif", text: "Un onglet du mode debug réparé", coulisses: true },
-      ],
-    },
-  ];
-
-  it("retire les entrées de coulisses, et la livraison qui n'avait qu'elles", () => {
-    const r = journalDesJoueurs(AVEC_COULISSES);
-    assert.deepEqual(r.map((x) => x.version), ["0.1.04"]);
-    assert.deepEqual(r[0].entries.map((e) => e.text), ["Un nouvel écran pour jouer"]);
-  });
-
-  it("le vrai journal des joueurs ne montre aucune coulisse, et en cache bien", () => {
-    assert.ok(JOURNAL_DES_JOUEURS.every((r) => r.entries.length > 0 && r.entries.every((e) => !e.coulisses)));
-    const cachees = CHANGELOG.reduce((n, r) => n + r.entries.filter((e) => e.coulisses).length, 0);
-    assert.ok(cachees > 100, `seulement ${cachees} entrées en coulisses`);
-  });
-
-  it("la pastille du menu s'allume sur la dernière version qui a quelque chose à dire", () => {
-    assert.equal(DERNIERE_NOUVEAUTE, JOURNAL_DES_JOUEURS[0].version);
   });
 });
 

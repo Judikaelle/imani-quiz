@@ -71,7 +71,7 @@ export function ProgressionDuCorpus({ progression, reste }: { progression: Progr
                     {faites} / {total} · {pourcent(faites, total)} %
                     {restantes.length > 0 && (
                       <Link
-                        href={reste === e ? "/debug?onglet=corpus" : `/debug?onglet=corpus&reste=${e}`}
+                        href={reste === e ? "/debug?onglet=contenu" : `/debug?onglet=contenu&reste=${e}`}
                         aria-current={reste === e ? "true" : undefined}
                         className={`ml-3 font-bold underline ${reste === e ? "text-[var(--candy-gold)]" : "text-[var(--candy-magic)]"}`}
                       >

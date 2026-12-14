@@ -25,7 +25,7 @@ const encre = (page: Page, i: number) =>
 test("Debug › Dessins joue les dessins à l'écran, et eux seuls", async ({ page }) => {
   test.setTimeout(90_000);
   await seConnecter(page, "Pierre", "pierre");
-  await aller(page, "/debug?onglet=dessins");
+  await aller(page, "/debug?onglet=contenu&section=dessins");
 
   const toiles = page.locator("canvas[data-dessin-qui-se-joue]");
   await expect(page.getByText(/questions avec un dessin/)).toBeVisible({ timeout: 30_000 });

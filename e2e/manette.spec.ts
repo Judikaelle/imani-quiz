@@ -257,26 +257,27 @@ test("au salon, B referme le tuto puis annule l'abandon", async ({ page }) => {
 /**
  * Une longue page se lit à la croix.
  *
- * La croix ne savait que sauter d'un bouton à l'autre : sur les Nouveautés,
- * passé les filtres du haut il n'y en a plus, et soixante appuis vers le bas
- * laissaient le curseur sur le même filtre — trente mille pixels de journal
- * inatteignables à la manette.
+ * La croix ne savait que sauter d'un bouton à l'autre : sur les Nouveautés
+ * d'alors, passé les filtres du haut il n'y en avait plus, et soixante appuis
+ * vers le bas laissaient le curseur sur le même filtre — trente mille pixels
+ * de journal inatteignables à la manette. Les Nouveautés sont courtes depuis
+ * le 14 décembre 2026 : les mentions légales, sans un bouton, tiennent le rôle.
  */
 test("la croix fait défiler une longue page qui n'a plus de bouton plus bas", async ({ page }) => {
   await poserUneManette(page);
   await seConnecter(page);
-  await page.goto("/nouveautes");
+  await page.goto("/mentions-legales");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 30_000 });
   await presser(page, START);
   await page.keyboard.press("Escape");
 
   const defilement = () => page.evaluate(() => document.scrollingElement?.scrollTop ?? 0);
   for (let i = 0; i < 12; i++) await presser(page, BAS);
-  await expect.poll(defilement, { message: "la page n'a pas défilé" }).toBeGreaterThan(1500);
+  await expect.poll(defilement, { message: "la page n'a pas défilé" }).toBeGreaterThan(800);
 
   const bas = await defilement();
-  for (let i = 0; i < 4; i++) await presser(page, HAUT);
-  await expect.poll(defilement, { message: "la page ne remonte pas" }).toBeLessThan(bas - 500);
+  for (let i = 0; i < 2; i++) await presser(page, HAUT);
+  await expect.poll(defilement, { message: "la page ne remonte pas" }).toBeLessThan(bas - 300);
   // Et pas d'un coup jusqu'en haut : on remonte en lisant.
   expect(await defilement()).toBeGreaterThan(0);
 });

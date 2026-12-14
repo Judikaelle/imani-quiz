@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { trancherAstuceAction } from "@/app/debug/actions";
+import { lienDuContenu } from "@/lib/debug/onglets";
 import { DateLocale } from "@/components/ui/date-locale";
 import { corpsDe, type Decision, DECISION_LABELS, propositionDe, type Vue } from "@/lib/corpus/application";
 import { type AstuceRendue, type AvisVerifie, LONGUEUR_MAX_ASTUCE, LONGUEUR_MAX_INFORMATION } from "@/lib/corpus/lots";
@@ -44,7 +45,7 @@ export interface EntreeAffichee {
 const VUES_LABELS: Record<Vue, string> = { "a-trancher": "À trancher", tranchees: "Tranchées", toutes: "Tout le lot" };
 
 const lien = (lot: number, vue: Vue, page = 1) =>
-  `/debug?onglet=astuces&lot=${lot}${vue === "a-trancher" ? "" : `&vue=${vue}`}${page > 1 ? `&page=${page}` : ""}`;
+  `/debug?onglet=contenu&section=astuces&lot=${lot}${vue === "a-trancher" ? "" : `&vue=${vue}`}${page > 1 ? `&page=${page}` : ""}`;
 
 const pastille = (actif: boolean) =>
   actif
@@ -334,8 +335,8 @@ function CarteDAstuce({ lot, e }: { lot: number; e: EntreeAffichee }) {
         <p className="text-xs text-muted-foreground">
           Appliquée le <DateLocale ms={sort!.appliqueeLeMs!} options={{ dateStyle: "short" }} /> : elle se retouche
           maintenant dans{" "}
-          <Link href={`/debug?onglet=corpus&q=${encodeURIComponent(r.id)}`} className="underline">
-            Debug › Corpus
+          <Link href={lienDuContenu("corpus", { q: r.id })} className="underline">
+            Debug › Contenu
           </Link>
           .
         </p>

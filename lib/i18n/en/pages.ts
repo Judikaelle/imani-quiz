@@ -100,5 +100,6 @@ export const pages: NonNullable<Traduction["pages"]> = {
     toutAfficher: "Show all",
     rienNeCorrespond: "Nothing matches this filter.",
     natures: { ajout: "New", correctif: "Fixed", changement: "Changed" },
+    sortes: { nouveau: "New", ameliore: "Improved", corrige: "Fixed" },
   },
 };

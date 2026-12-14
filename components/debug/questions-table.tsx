@@ -15,6 +15,7 @@ import {
   questionsEnDoute,
 } from "@/lib/debug/doutes";
 import { LOTS } from "@/lib/debug/lots";
+import { lienDuContenu } from "@/lib/debug/onglets";
 import { type Etape, ETAPE_LABELS } from "@/lib/debug/progression";
 import {
   FILTRES_DE_NIVEAU,
@@ -73,9 +74,9 @@ function origineDe(q: QuestionTrouvee): string | null {
 }
 
 function lien(base: Record<string, string | undefined>, sauf?: string) {
-  // Le nom de l'onglet, et non l'ancien « questions » : il y mène encore,
+  // Le nom de l'onglet, et non l'ancien « corpus » : il y mène encore,
   // mais une adresse partagée depuis un filtre doit dire où elle ouvre.
-  const p = new URLSearchParams({ onglet: "corpus" });
+  const p = new URLSearchParams({ onglet: "contenu" });
   for (const [k, v] of Object.entries(base)) if (v && k !== sauf) p.set(k, v);
   return `/debug?${p.toString()}`;
 }
@@ -149,7 +150,7 @@ export function QuestionsTable({
   return (
     <div className="flex flex-col gap-5">
       <form action="/debug" className="flex flex-wrap items-center gap-2">
-        <input type="hidden" name="onglet" value="corpus" />
+        <input type="hidden" name="onglet" value="contenu" />
         {filtres.statut && <input type="hidden" name="statut" value={filtres.statut} />}
         {filtres.theme && <input type="hidden" name="theme" value={filtres.theme} />}
         {filtres.niveau && <input type="hidden" name="niveau" value={filtres.niveau} />}
@@ -176,8 +177,8 @@ export function QuestionsTable({
 
       <div className="flex flex-wrap gap-2">
         {/* « Signalées » n'est plus ici : ce sont les « à relire » de la
-            relecture automatique de Hyphe, qui se lisent dans l'onglet
-            Signalements, à côté de ceux des joueurs. */}
+            relecture automatique de Hyphe, qui se lisent dans la Boîte
+            de réception, à côté des signalements des joueurs. */}
         {STATUTS.filter((s) => s !== "signalees").map((s) => (
           <Link
             key={s}
@@ -257,7 +258,7 @@ export function QuestionsTable({
         </Link>
         {/* Les mêmes, et celles qui n'ont pas encore leur question en base,
             sur une seule page où chaque dessin se joue seul. */}
-        <Link href="/debug?onglet=dessins" className="ml-2 text-xs font-bold underline" style={{ color: "var(--candy-magic)" }}>
+        <Link href={lienDuContenu("dessins")} className="ml-2 text-xs font-bold underline" style={{ color: "var(--candy-magic)" }}>
           tous en revue, dessins joués ›
         </Link>
       </div>

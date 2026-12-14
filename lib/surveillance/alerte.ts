@@ -34,7 +34,7 @@ export function contenuDeLAlerte(erreur: ErreurAEnregistrer, version: string): s
     `**Où :** ${erreur.ou.slice(0, 200)}`,
     `**Quoi :** ${erreur.message.slice(0, 1_200)}`,
     erreur.digest ? `**Réf. :** ${erreur.digest.slice(0, 60)}` : null,
-    "Le détail est dans Debug › Système.",
+    "Le détail est dans Debug › Erreurs.",
   ];
   return lignes.filter(Boolean).join("\n").slice(0, 1_900);
 }
@@ -55,9 +55,9 @@ export async function alerterDiscord(erreur: ErreurAEnregistrer, cle: string, ve
 export type Nouveau = "retour" | "signalement";
 
 export function contenuDuNouveau(genre: Nouveau, aTraiter: number, extrait: string): string {
-  const [titre, onglet] = genre === "retour" ? ["📬 **Nouveau retour**", "Retours"] : ["🚩 **Question signalée**", "Signalements"];
+  const titre = genre === "retour" ? "📬 **Nouveau retour**" : "🚩 **Question signalée**";
   const cite = extrait.replace(/\s+/g, " ").trim().slice(0, 300);
-  return [`${titre} — ${aTraiter} à traiter`, cite && `> ${cite}`, `Debug › ${onglet}.`].filter(Boolean).join("\n");
+  return [`${titre} — ${aTraiter} à traiter`, cite && `> ${cite}`, "Debug › Boîte de réception."].filter(Boolean).join("\n");
 }
 
 /** Ne compte ce qui reste à traiter que si l'alerte part. Ne lève jamais. */

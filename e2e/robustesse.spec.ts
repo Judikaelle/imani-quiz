@@ -105,9 +105,8 @@ test("une erreur remontée se retrouve dans le mode debug", async ({ page }) => 
     });
   }, marque);
 
-  // Le journal vit sous la Surveillance depuis le 4 décembre 2026, qui
-  // s'ouvre en arrivant sur le debug.
-  await page.goto("/debug");
+  // Le journal a son onglet, Erreurs, depuis le 14 décembre 2026.
+  await page.goto("/debug?onglet=erreurs");
   await expect(page.getByRole("heading", { name: "Erreurs remontées" })).toBeVisible();
   await expect(page.getByText(marque)).toBeVisible({ timeout: 20_000 });
 

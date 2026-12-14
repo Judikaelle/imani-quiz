@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { VERSION } from "@/lib/changelog";
+import { lienDOnglet } from "@/lib/debug/onglets";
 import type { JourDErreurs, JourDeFrequentation, SanteDUneBase, Surveillance } from "@/lib/surveillance/donnees";
 import { BoutonTesterLAlerte } from "./bouton-tester-l-alerte";
 
 /**
- * Debug › Surveillance : le site tient-il, qui joue, ce qui casse, ce que ça
- * coûte. Tout vient de nos propres tables (lib/surveillance/donnees.ts) — et
- * l'estimation des appels, de la cadence de chaque mode (estimation.ts).
+ * Debug › Tableau de bord : le site tient-il, ce qui attend, qui joue, ce qui
+ * casse, ce que ça coûte. Tout vient de nos propres tables
+ * (lib/surveillance/donnees.ts) — et l'estimation des appels, de la cadence
+ * de chaque mode (estimation.ts).
  *
  * Un écran du debug : il reste en français, comme les autres.
  */
@@ -133,44 +135,101 @@ function Jauge({ valeur, projection, quota }: { valeur: number; projection: numb
   );
 }
 
-export function SurveillancePanel({ donnees, url, aTraiter }: { donnees: Surveillance; url: string; aTraiter: number }) {
-  const { sante, frequentation, erreurs, consommation, alertesBranchees } = donnees;
+/** Une ligne de « À traiter » : le compte, et le lien vers l'onglet qui le traite. */
+function ATraiter({ n, quoi, href, ton }: { n: number; quoi: string; href: string; ton: string }) {
+  return (
+    <Carte titre={quoi} ton={n > 0 ? ton : undefined}>
+      <p className="flex items-center gap-2 text-2xl font-black tabular-nums">
+        <Voyant ok={n === 0} attente={n > 0 && ton !== "var(--candy-lose)"} />
+        {n}
+      </p>
+      <Link href={href} className="text-xs font-bold text-[var(--candy-magic)] underline">
+        ouvrir ›
+      </Link>
+    </Carte>
+  );
+}
+
+export function TableauDeBord({
+  donnees,
+  url,
+  aTraiter,
+  preprod,
+  livraison,
+  purge,
+}: {
+  donnees: Surveillance;
+  url: string;
+  aTraiter: { signalements: number; retours: number };
+  /** La version servie en préproduction, ou null si elle n'a pas répondu. */
+  preprod: string | null;
+  /** La livraison servie, d'après le journal — et le commit, si Vercel l'expose. */
+  livraison: { date: string; heure?: string; pousseur: string; commit: string | null };
+  purge: { horaire: string; branchee: boolean };
+}) {
+  const { sante, frequentation, periodes, erreurs, consommation, alertesBranchees } = donnees;
   const jours = frequentation.map((f) => f.jour);
   const somme = (cle: keyof Omit<JourDeFrequentation, "jour">) => frequentation.reduce((s, f) => s + f[cle], 0);
   const sommeErreurs = (cle: keyof Omit<JourDErreurs, "jour">) => erreurs.reduce((s, e) => s + e[cle], 0);
   const pannesDuJour = erreurs.at(-1)?.serveur ?? 0;
+  const dateDeLivraison = new Date(`${livraison.date}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
 
   return (
-    <div data-surveillance="" className="flex flex-col gap-8">
+    <div data-tableau-de-bord="" className="flex flex-col gap-8">
       <section>
         <h2 className="mb-1 flex items-center gap-3 text-xl font-black">
           <Voyant ok={sante.ok} />
           {sante.ok ? "Tout répond" : "Quelque chose ne répond plus"}
         </h2>
         <p className="mb-3 text-xs text-muted-foreground">Relevé à l’ouverture de cette page. Le même que lit le service de surveillance externe.</p>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Carte titre="Version servie">
             <p className="text-2xl font-black tabular-nums">{VERSION}</p>
-            <p className="text-xs text-muted-foreground">région {sante.region}</p>
+            <p className="text-xs text-muted-foreground">
+              livrée le {dateDeLivraison}
+              {livraison.heure && ` à ${livraison.heure}`} par {livraison.pousseur} · région {sante.region}
+              {livraison.commit && (
+                <>
+                  {" "}
+                  · <code>{livraison.commit}</code>
+                </>
+              )}
+            </p>
+          </Carte>
+          <Carte titre="Préproduction" ton={preprod ? undefined : "var(--candy-gold)"}>
+            <p className="text-2xl font-black tabular-nums">{preprod ?? "injoignable"}</p>
+            <p className="text-xs text-muted-foreground">
+              {preprod === null ? "pas de réponse de son /api/sante" : preprod === VERSION ? "la même que la production" : "diffère de la production"}
+            </p>
           </Carte>
           <Base nom="Base de jeu" base={sante.jeu} />
           <Base nom="Base de questions" base={sante.questions} />
-          <Carte titre="Signalements" ton={aTraiter > 0 ? "var(--candy-gold)" : undefined}>
-            <p className="flex items-center gap-2 text-2xl font-black tabular-nums">
-              <Voyant ok={aTraiter === 0} attente={aTraiter > 0} />
-              {aTraiter}
-            </p>
-            <Link href="/debug?onglet=signalements" className="text-xs font-bold text-[var(--candy-magic)] underline">
-              à traiter · ouvrir la liste ›
-            </Link>
-          </Carte>
-          <Carte titre="Pannes du serveur" ton={pannesDuJour > 0 ? "var(--candy-lose)" : undefined}>
-            <p className="flex items-center gap-2 text-2xl font-black tabular-nums">
-              <Voyant ok={pannesDuJour === 0} />
-              {pannesDuJour}
-            </p>
-            <p className="text-xs text-muted-foreground">aujourd’hui · {sommeErreurs("serveur")} sur 14 jours</p>
-          </Carte>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-xl font-black">À traiter</h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+          <ATraiter n={aTraiter.signalements} quoi="Signalements" href={lienDOnglet("boite")} ton="var(--candy-gold)" />
+          <ATraiter n={aTraiter.retours} quoi="Retours" href={lienDOnglet("boite")} ton="var(--candy-gold)" />
+          <ATraiter n={pannesDuJour} quoi="Pannes du serveur aujourd’hui" href={lienDOnglet("erreurs")} ton="var(--candy-lose)" />
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-xl font-black">Fréquentation</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          {periodes.map((p) => (
+            <Carte key={p.jours} titre={`${p.jours} derniers jours`}>
+              <p className="text-2xl font-black tabular-nums">{nb(p.joueurs, "personne")}</p>
+              <p className="text-xs text-muted-foreground">
+                dont {nb(p.invites, "identité")} sans compte — une par connexion, pas une par personne
+              </p>
+              <p className="text-xs tabular-nums text-muted-foreground">
+                {nb(p.classique, "partie")} de Multijoueur · {nb(p.royale, "Battle Royale", "Battle Royale")} · {nb(p.seances, "séance")} d’Entraînement
+              </p>
+            </Carte>
+          ))}
         </div>
       </section>
 
@@ -197,7 +256,11 @@ export function SurveillancePanel({ donnees, url, aTraiter }: { donnees: Surveil
       <section>
         <h2 className="mb-1 text-xl font-black">Ce qui casse</h2>
         <p className="mb-3 text-xs text-muted-foreground">
-          Les erreurs du journal, par jour et par origine. Le détail de chacune est plus bas, dans « Erreurs remontées ».
+          Les erreurs du journal, par jour et par origine. Le détail de chacune est dans l’onglet{" "}
+          <Link href={lienDOnglet("erreurs")} className="font-bold underline">
+            Erreurs
+          </Link>
+          .
         </p>
         <div className="candy-panel grid items-center gap-6 px-5 py-4 lg:grid-cols-2">
           {sommeErreurs("serveur") + sommeErreurs("navigateur") === 0 ? (
@@ -233,6 +296,21 @@ export function SurveillancePanel({ donnees, url, aTraiter }: { donnees: Surveil
         </p>
         <div className="candy-panel px-5 py-4">
           <Jauge valeur={consommation.duMois} projection={consommation.projection} quota={consommation.quota} />
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-1 text-xl font-black">Purge des données</h2>
+        <div className="candy-panel px-5 py-4">
+          <p className="mb-1 flex items-center gap-2 font-black">
+            <Voyant ok={purge.branchee} attente={!purge.branchee} />
+            {purge.horaire}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Le cron de Vercel appelle <code>/api/conservation</code> (lib/db/conservation.ts) :{" "}
+            {purge.branchee ? "la variable CRON_SECRET est posée." : "sans la variable CRON_SECRET, la route refuse tout et rien ne se purge."} Ses
+            passages ne sont gardés nulle part ici : la date du dernier se lit dans l’onglet Cron Jobs de Vercel.
+          </p>
         </div>
       </section>
 

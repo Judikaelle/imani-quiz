@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { type ComponentProps, createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { FournisseurDeLangue } from "@/components/i18n/fournisseur-de-langue";
-import { JournalFiltrable } from "@/components/menu/journal-filtrable";
+import { NouveautesDesJoueurs } from "@/components/menu/nouveautes-des-joueurs";
 import { ChoixDeLArrivee } from "@/components/quiz/choix-de-l-arrivee";
 import { SectionAnimations } from "@/components/quiz/options/animations";
 import { SectionApparence } from "@/components/quiz/options/apparence";
@@ -12,7 +12,7 @@ import { SectionClavier, SectionManette } from "@/components/quiz/options/sectio
 import { DECORS, FONDS, TOUCHES } from "@/lib/apparence";
 import { SAIGNEES } from "@/lib/animations";
 import { ARRIVEES } from "@/lib/arrivee";
-import { JOURNAL_DES_JOUEURS, JOURNAL_PAR_LANGUE } from "@/lib/changelog-filtre";
+import { NOUVEAUTES } from "@/lib/nouveautes";
 import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import { en as traductionEn } from "@/lib/i18n/en";
 import type { Langue } from "@/lib/i18n/langues";
@@ -85,22 +85,14 @@ describe("l'écran Options", () => {
   });
 });
 
-describe("le cadre du journal", () => {
-  it("se lit en anglais, les entrées restant en français", () => {
-    const en = rendre("en", createElement(JournalFiltrable, { journal: JOURNAL_DES_JOUEURS.slice(0, 2) }));
-    assert.match(en, /Sort by kind/);
-    assert.doesNotMatch(en, /Trier par/);
-    const fr = rendre("fr", createElement(JournalFiltrable, { journal: JOURNAL_DES_JOUEURS.slice(0, 2) }));
-    assert.match(fr, /Trier par nature/);
-    // Qui a livré, d'où et à quelle heure ne regardent que le chantier
-    // (Pierre, 10 décembre 2026) : ni pastille ni mention.
-    for (const page of [fr, en]) assert.doesNotMatch(page, /Tony|Pierre| h \d\d/);
-  });
-
-  it("parle anglais en anglais, sans plus marquer le journal comme français", () => {
-    // Depuis le 11 décembre 2026, le journal a son anglais (JOURNAL_PAR_LANGUE) : la voix suit la page.
-    const en = rendre("en", createElement(JournalFiltrable, { journal: JOURNAL_PAR_LANGUE.en.slice(0, 1) }));
-    assert.ok(en.includes(JOURNAL_PAR_LANGUE.en[0].title.replaceAll("'", "&#x27;")), "le titre anglais est rendu");
+describe("les Nouveautés des joueurs", () => {
+  it("parlent la langue de la page, sans version ni chantier", () => {
+    const en = rendre("en", createElement(NouveautesDesJoueurs));
+    const fr = rendre("fr", createElement(NouveautesDesJoueurs));
+    assert.ok(en.includes(NOUVEAUTES[0].nouveautes[0].en.replaceAll("'", "&#x27;")), "la ligne anglaise est rendue");
+    assert.ok(fr.includes(NOUVEAUTES[0].nouveautes[0].fr.replaceAll("'", "&#x27;")), "la ligne française est rendue");
     assert.doesNotMatch(en, /lang="fr"/);
+    // Ni version, ni qui a livré, ni l'heure : ça ne regarde que le chantier (Pierre, 10 et 14 décembre 2026).
+    for (const page of [fr, en]) assert.doesNotMatch(page, /Tony|Pierre| h \d\d|v?\d+\.\d+\.\d+/);
   });
 });
