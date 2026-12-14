@@ -142,8 +142,28 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.2",
+    date: "2026-12-15",
+    heure: "01:45",
+    pousseur: "Tony",
+    title: "Un guide unique pour expliquer le jeu",
+    titleEn: "One guide to explain the game",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Un même guide explique le jeu à tout le monde** : au salon, la bulle « Découvrir le jeu » et le tuto ne montrent plus ta figure, mais la sienne — une goutte dorée en haut-de-forme. Sa bulle prend les couleurs du salon au lieu d'un aplat blanc.",
+        en: "**One guide now explains the game to everyone**: in the lobby, the \"Discover the game\" bubble and the tutorial no longer show your figure but the guide's own — a golden drop in a top hat. Its bubble takes the lobby's colours instead of a flat white.",
+      },
+      {
+        kind: "changement", coulisses: true,
+        text: "**`lib/tuto/guide.ts`** porte `GUIDE_DU_TUTO` et `NOM_DU_GUIDE` ; `TutoDesPoints` ne reçoit plus `figure` ni `nom`, et la fenêtre ne garde plus la figure de l'ouverture (elle ne change plus).",
+      },
+    ],
+  },
+  {
     version: "1.5.1",
     date: "2026-12-15",
+    heure: "00:38",
     pousseur: "Pierre",
     title: "L'administration n'est plus que le panneau",
     entries: [

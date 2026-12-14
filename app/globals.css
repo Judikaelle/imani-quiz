@@ -7274,25 +7274,41 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 
 /*
  * La bulle du tuto, au salon (components/quiz/tuto-des-points.tsx, `enBulle`) :
- * ta figure propose d'expliquer le jeu. Une bulle de BD claire, cernée
- * d'encre, dont la pointe vise la figure à sa gauche.
+ * le guide propose d'expliquer le jeu. Une bulle de BD dont la pointe vise la
+ * figure à sa gauche.
+ *
+ * TEINTÉE DE LA CARTE, ET NON BLANCHE (14 décembre 2026) : le blanc fixe
+ * tranchait sur le violet du salon, seul aplat clair de l'écran (Tony). Fond
+ * et texte suivent donc le thème — carte un peu violacée, texte du thème —,
+ * et le liseré violet la détache de la carte qui la porte, comme le doré
+ * détache le bouton.
  */
 .tuto-en-bulle__bulle {
-  /* Fixes, et non tirées du thème : en clair, `--foreground` est sombre, et
-     la bulle aurait viré au noir sur noir. */
-  background: #fff7fb;
-  color: #2b0f52;
-  border-color: #2b0f52;
+  background: color-mix(in srgb, var(--candy-magic) 16%, var(--card));
+  color: var(--foreground);
+  border-color: color-mix(in srgb, var(--candy-magic) 70%, var(--card));
 }
-.tuto-en-bulle__bulle::before {
+.tuto-en-bulle__bulle::before,
+.tuto-en-bulle__bulle::after {
   content: "";
   position: absolute;
-  left: -0.8rem;
   top: 50%;
+}
+/* La pointe : le liseré d'abord, puis le fond par-dessus, décalé de
+   l'épaisseur du trait — la pointe est cernée comme la bulle. */
+.tuto-en-bulle__bulle::before {
+  left: -0.85rem;
   margin-top: -0.55rem;
   border-top: 0.55rem solid transparent;
   border-bottom: 0.55rem solid transparent;
-  border-right: 0.8rem solid #2b0f52;
+  border-right: 0.8rem solid color-mix(in srgb, var(--candy-magic) 70%, var(--card));
+}
+.tuto-en-bulle__bulle::after {
+  left: -0.47rem;
+  margin-top: -0.4rem;
+  border-top: 0.4rem solid transparent;
+  border-bottom: 0.4rem solid transparent;
+  border-right: 0.6rem solid color-mix(in srgb, var(--candy-magic) 16%, var(--card));
 }
 
 /* ---------------------------------------------------------------------------

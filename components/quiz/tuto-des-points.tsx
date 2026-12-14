@@ -9,7 +9,7 @@ import { FigureSvg } from "@/components/figure/figure";
 import { creerMoteur, ARRET, type Moteur } from "@/components/tuto/moteur";
 import { SCENES } from "@/components/tuto/scenes";
 import { DUEL_POINTS_BASE } from "@/lib/duel/scoring";
-import type { Figure } from "@/lib/figure/figure";
+import { GUIDE_DU_TUTO, NOM_DU_GUIDE } from "@/lib/tuto/guide";
 import {
   CLE_TUTO_VU,
   SCENE_D_OUVERTURE,
@@ -30,7 +30,8 @@ import {
  * l'écran où se règle la partie depuis le 30 octobre 2026.
  *
  * Il remplace le tuto en trois pages (le barème, la certitude, le temps) par
- * la maquette animée du 23 novembre 2026 : ton avatar te guide, en bulles.
+ * la maquette animée du 23 novembre 2026 : un guide t'explique, en bulles —
+ * le même pour tout le monde depuis le 14 décembre 2026 (lib/tuto/guide.ts).
  * Un seul chemin, sans onglets (lib/tuto/parcours.ts) : **le principe**,
  * qui s'ouvre seul à la première visite et ne propose qu'à la fin de
  * **comprendre les points**, puis **les bonus**. La fenêtre prend tout
@@ -43,14 +44,10 @@ import {
 const ATTENTE_AVANT_OUVERTURE_MS = 700;
 
 export function TutoDesPoints({
-  figure,
-  nom,
   enBulle = false,
 }: {
-  figure: Figure;
-  nom: string;
   /**
-   * Ta figure qui propose le tuto dans une bulle, le bouton à côté — le
+   * Le guide (lib/tuto/guide.ts) qui propose le tuto dans une bulle, le bouton à côté — le
    * salon, depuis la piste A du 9 décembre 2026. Tony ne voulait pas d'un
    * barème mis en avant, seulement d'une porte vers l'explication.
    */
@@ -94,7 +91,7 @@ export function TutoDesPoints({
     <>
       {enBulle ? (
         <div className="tuto-en-bulle candy-card flex min-w-0 flex-1 items-center gap-4 px-5 py-3">
-          <FigureSvg figure={figure} className="size-16 shrink-0" vivante />
+          <FigureSvg figure={GUIDE_DU_TUTO} className="size-16 shrink-0" vivante />
           <p className="tuto-en-bulle__bulle relative min-w-0 flex-1 rounded-2xl border-[3px] px-4 py-2 text-sm font-bold leading-snug">
             {m.bulle}
           </p>
@@ -126,8 +123,6 @@ export function TutoDesPoints({
         createPortal(
           <FenetreDuTuto
             depart={ouvert}
-            figure={figure}
-            nom={nom}
             onFermer={() => setOuvert(null)}
           />,
           document.body,
@@ -146,7 +141,7 @@ export function TutoDesPoints({
 const LARGEUR_DE_SCENE = 1100;
 const LARGEUR_ETROITE = 480;
 
-function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; figure: Figure; nom: string; onFermer: () => void }) {
+function FenetreDuTuto({ depart, onFermer }: { depart: IdDeScene; onFermer: () => void }) {
   const t = useT();
   const m = t.multi.tuto;
   const certitudes = t.commun.certitudes;
@@ -160,9 +155,6 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
   const moteur = useRef<Moteur | null>(null);
   /** L'échelle de la scène, lue par le moteur à chaque mesure. */
   const echelle = useRef(1);
-  // La figure de l'ouverture, gardée : le salon la recalcule à chaque sondage,
-  // et une figure « neuve » referait le moteur — la scène en cours repartait de zéro.
-  const [guide] = useState(() => ({ figure, nom }));
 
   const [courante, setCourante] = useState<IdDeScene>(depart);
   /** Relancer la même scène (« Rejouer ») : un compteur, puisque la scène ne change pas. */
@@ -219,8 +211,8 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
     const m = creerMoteur({
       scene: scene.current,
       lu: lu.current,
-      figure: guide.figure,
-      nom: guide.nom,
+      figure: GUIDE_DU_TUTO,
+      nom: NOM_DU_GUIDE,
       bareme: { ...bareme, niveaux: bareme.niveaux.map((n) => ({ ...n, label: certitudes[n.value as keyof typeof certitudes] ?? n.label })) },
       textes: histoire,
       echelle: () => echelle.current,
@@ -233,7 +225,7 @@ function FenetreDuTuto({ depart, figure, nom, onFermer }: { depart: IdDeScene; f
       m.detruire();
       moteur.current = null;
     };
-  }, [guide, histoire, certitudes]);
+  }, [histoire, certitudes]);
 
   // Chaque scène, jouée de bout en bout ; une autre l'interrompt.
   useEffect(() => {
