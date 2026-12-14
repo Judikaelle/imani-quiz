@@ -8,7 +8,7 @@ import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { setPauseOuverte, useChronoArretable, usePartieEnCours, useSalon } from "@/lib/nav/partie";
 import { autreFenetreOuverte } from "@/lib/a11y/fenetres";
 import { echapPourLaPause, legendeDePause } from "@/lib/nav/pause";
-import { demandeConfirmation } from "@/lib/nav/routes";
+import { demandeConfirmation, estAdministration } from "@/lib/nav/routes";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { IconClose } from "@/components/ui/icons";
 
@@ -116,7 +116,9 @@ export function PauseMenu() {
   // L'écran de jeu l'apprend : l'Entraînement arrête son chrono tant que le
   // menu couvre la question. Les options ouvertes par la roue crantée
   // comptent aussi — c'est la même fenêtre, par-dessus la même question.
-  const affiche = ouvert && !pathname.startsWith("/login");
+  // Ni sur la connexion, ni dans l'administration, qui n'a pas d'options de jeu à régler.
+  const horsDuJeu = pathname.startsWith("/login") || estAdministration(pathname);
+  const affiche = ouvert && !horsDuJeu;
   useEffect(() => {
     setPauseOuverte(affiche);
     return () => setPauseOuverte(false);
@@ -153,7 +155,7 @@ export function PauseMenu() {
 
   // Rien sur l'écran de connexion : ses deux liens y mèneraient vers des
   // pages qu'on n'a pas encore le droit de voir.
-  if (!ouvert || pathname.startsWith("/login")) return null;
+  if (!affiche) return null;
 
   const auMenu = pathname === "/";
 

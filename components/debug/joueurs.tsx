@@ -1,94 +1,119 @@
 import { DateLocale } from "@/components/ui/date-locale";
+import { estDouteux } from "@/lib/auth/grossierete";
 import type { Joueurs } from "@/lib/debug/joueurs";
 import { playerName } from "@/lib/duel/display";
+import { Bloc, EnTete } from "./coque";
+import { EffacerUnPseudo } from "./effacer-un-pseudo";
 
 /**
- * Debug › Joueurs : qui joue en ce moment, et sous quel pseudo
- * (lib/debug/joueurs.ts). Lecture seule.
+ * Debug › Joueurs et parties : les salons ouverts, les pseudos des invités —
+ * qu'on efface d'ici s'ils ne vont pas —, et les dernières parties
+ * (lib/debug/joueurs.ts). Lecture seule, sauf l'effacement.
  */
 
 const STATUTS: Record<string, string> = { playing: "en cours", finished: "finie", abandoned: "abandonnée" };
 const quand = { dateStyle: "short", timeStyle: "short" } as const;
 const noms = (joueurs: string[]) => joueurs.map(playerName).join(", ") || "—";
+const TH = "px-[18px] pt-2.5 pb-1.5 text-left text-[12.5px] font-medium text-(--pale)";
+const TD = "border-t border-(--trait) px-[18px] py-[9px] align-baseline";
 
 export function JoueursPanel({ parties, salons, pseudos }: Joueurs) {
   return (
-    <div data-joueurs="" className="flex flex-col gap-8">
-      <section>
-        <h2 className="mb-1 text-xl font-black">Salons ouverts</h2>
-        <p className="mb-3 text-xs text-muted-foreground">Ceux qui attendent leur lancement depuis moins d’une heure — « Rejoindre » ne propose pas les autres.</p>
-        {salons.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucun salon ouvert.</p>
-        ) : (
-          <ul className="flex flex-col gap-1.5">
-            {salons.map((s) => (
-              <li key={`${s.mode}-${s.code}`} className="candy-panel flex flex-wrap items-baseline gap-x-3 px-4 py-2.5 text-sm">
-                <span className="font-black">{s.mode}</span>
-                <code className="text-xs">{s.code}</code>
-                <span className="min-w-0 flex-1">{noms(s.joueurs)}</span>
-                <span className="text-xs text-muted-foreground">
-                  <DateLocale ms={s.creeLe.getTime()} options={quand} />
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+    <div data-joueurs="" className="flex flex-col gap-3.5">
+      <EnTete titre="Joueurs et parties">Qui joue, sous quel pseudo, et les dernières parties. Les bots sont à la table ; ils ne comptent nulle part ailleurs.</EnTete>
 
-      <section>
-        <h2 className="mb-1 text-xl font-black">Pseudos sans compte</h2>
-        <p className="mb-3 text-xs text-muted-foreground">
-          Les {pseudos.length} plus récents sur 30 jours, parties et séances confondues, salons compris : pour repérer un pseudo injurieux.
-        </p>
-        {pseudos.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucun pseudo sans compte sur 30 jours.</p>
-        ) : (
-          <ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
-            {pseudos.map((p) => (
-              <li key={p.pseudo} className="candy-panel flex items-baseline gap-2 px-4 py-2 text-sm">
-                <span className="min-w-0 flex-1 truncate font-bold">{p.pseudo}</span>
-                <span className="text-xs text-muted-foreground">
-                  vu le <DateLocale ms={p.premiereFois.getTime()} options={quand} />
-                  {p.identites > 1 && ` · ${p.identites} connexions`}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section>
-        <h2 className="mb-1 text-xl font-black">Dernières parties</h2>
-        <p className="mb-3 text-xs text-muted-foreground">Multijoueur, Battle Royale et Entraînement, les {parties.length} plus récentes. Les séances ouvertes depuis le debug n’y sont pas.</p>
-        {parties.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucune partie.</p>
-        ) : (
-          <table className="w-full text-left text-sm">
-            <thead className="text-xs text-muted-foreground">
-              <tr>
-                <th className="py-1 pr-3">Quand</th>
-                <th className="py-1 pr-3">Mode</th>
-                <th className="py-1 pr-3">État</th>
-                <th className="py-1 pr-3">Abandons</th>
-                <th className="py-1">À la table</th>
-              </tr>
-            </thead>
-            <tbody>
-              {parties.map((p) => (
-                <tr key={p.id} className="border-t-2 border-border align-baseline">
-                  <td className="py-1.5 pr-3 whitespace-nowrap text-xs text-muted-foreground">
-                    <DateLocale ms={p.creeLe.getTime()} options={quand} />
-                  </td>
-                  <td className="py-1.5 pr-3 font-bold whitespace-nowrap">{p.mode}</td>
-                  <td className="py-1.5 pr-3 whitespace-nowrap">{STATUTS[p.statut] ?? p.statut}</td>
-                  <td className="py-1.5 pr-3 tabular-nums">{p.abandons || ""}</td>
-                  <td className="py-1.5">{noms(p.joueurs)}</td>
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-3.5 max-[1100px]:grid-cols-1">
+        <Bloc titre="Salons ouverts" nb={salons.length}>
+          <p className="border-b border-(--trait) px-[18px] py-2.5 text-[12.5px] text-(--pale)">
+            Ceux qui attendent leur lancement depuis moins d’une heure — « Rejoindre » ne propose pas les autres.
+          </p>
+          {salons.length === 0 ? (
+            <p className="px-[18px] py-4 text-(--doux)">Aucun salon ouvert.</p>
+          ) : (
+            <table className="w-full border-collapse">
+              <thead>
+                <tr>
+                  <th className={TH}>Mode</th>
+                  <th className={TH}>Code</th>
+                  <th className={TH}>À la table</th>
+                  <th className={`${TH} text-right`}>Ouvert</th>
                 </tr>
+              </thead>
+              <tbody>
+                {salons.map((s) => (
+                  <tr key={`${s.mode}-${s.code}`}>
+                    <td className={`${TD} whitespace-nowrap`}>{s.mode}</td>
+                    <td className={`${TD} font-mono text-[12.5px]`}>{s.code}</td>
+                    <td className={TD}>{noms(s.joueurs)}</td>
+                    <td className={`${TD} text-right whitespace-nowrap text-(--doux)`}>
+                      <DateLocale ms={s.creeLe.getTime()} options={quand} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </Bloc>
+
+        <Bloc titre="Pseudos sans compte" nb="30 jours">
+          <p className="border-b border-(--trait) px-[18px] py-2.5 text-[12.5px] text-(--pale)">
+            Les {pseudos.length} plus récents, parties et séances confondues, salons compris. En or, ceux qu’un filtre plus large signale : à
+            relire, souvent à tort.
+          </p>
+          {pseudos.length === 0 ? (
+            <p className="px-[18px] py-4 text-(--doux)">Aucun pseudo sans compte sur 30 jours.</p>
+          ) : (
+            <ul>
+              {pseudos.map((p) => (
+                <li key={p.pseudo} className="flex items-center gap-2.5 border-t border-(--trait) px-[18px] py-2 first:border-t-0">
+                  <span className={`min-w-0 flex-1 truncate ${estDouteux(p.pseudo) ? "font-semibold text-(--or)" : ""}`}>{p.pseudo}</span>
+                  <span className="text-xs whitespace-nowrap text-(--pale)">
+                    vu le <DateLocale ms={p.premiereFois.getTime()} options={quand} />
+                    {p.identites > 1 && ` · ${p.identites} connexions`}
+                  </span>
+                  <EffacerUnPseudo pseudo={p.pseudo} />
+                </li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+          )}
+        </Bloc>
+      </div>
+
+      <Bloc titre="Dernières parties" nb={parties.length}>
+        <p className="border-b border-(--trait) px-[18px] py-2.5 text-[12.5px] text-(--pale)">
+          Multijoueur, Battle Royale et Entraînement. Les séances ouvertes depuis le debug n’y sont pas.
+        </p>
+        {parties.length === 0 ? (
+          <p className="px-[18px] py-4 text-(--doux)">Aucune partie.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr>
+                  <th className={TH}>Quand</th>
+                  <th className={TH}>Mode</th>
+                  <th className={TH}>État</th>
+                  <th className={TH}>Abandons</th>
+                  <th className={TH}>À la table</th>
+                </tr>
+              </thead>
+              <tbody>
+                {parties.map((p) => (
+                  <tr key={p.id}>
+                    <td className={`${TD} whitespace-nowrap text-(--doux)`}>
+                      <DateLocale ms={p.creeLe.getTime()} options={quand} />
+                    </td>
+                    <td className={`${TD} whitespace-nowrap`}>{p.mode}</td>
+                    <td className={`${TD} whitespace-nowrap text-(--doux)`}>{STATUTS[p.statut] ?? p.statut}</td>
+                    <td className={`${TD} tabular-nums`}>{p.abandons || ""}</td>
+                    <td className={TD}>{noms(p.joueurs)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
-      </section>
+      </Bloc>
     </div>
   );
 }

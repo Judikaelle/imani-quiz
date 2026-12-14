@@ -125,22 +125,26 @@ test("le mode debug est fermé au compte de démonstration", async ({ page }) =>
   await seConnecter(page);
   await expect(page.locator('a[href="/debug"]')).toHaveCount(0);
   await aller(page, "/debug");
-  await expect(page.getByRole("heading", { name: "Debug" })).toHaveCount(0);
+  // Le 404 du jeu, et non l'administration et son menu.
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Sections du debug" })).toHaveCount(0);
 });
 
 test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
   await page.locator('a[href="/debug"]').click();
-  await expect(page.getByRole("heading", { level: 1, name: "Debug" })).toBeVisible();
   // L'onglet d'accueil est le Tableau de bord depuis le 14 décembre 2026
-  // (la Surveillance l'était depuis le 4).
+  // (la Surveillance l'était depuis le 4), dans le cadre de l'administration :
+  // sa barre latérale, et rien des coins du jeu.
   await expect(page.locator("[data-tableau-de-bord]")).toBeVisible();
-
   const sections = page.getByRole("navigation", { name: "Sections du debug" });
+  await expect(sections).toBeVisible();
+  await expect(page.getByRole("button", { name: /Un retour/ })).toHaveCount(0);
 
   // Les onglets vivent dans l'adresse : une vue se partage d'un lien.
-  // Le corpus est la vue par défaut du Contenu, avec les astuces et les dessins.
-  await sections.getByRole("link", { name: "Contenu" }).click();
+  // Le corpus est la vue par défaut du Contenu — « Questions » dans le menu ;
+  // les astuces et les dessins ont leur entrée.
+  await sections.getByRole("link", { name: "Questions" }).click();
   await expect(page).toHaveURL(/onglet=contenu/);
   await expect(page.getByRole("heading", { name: "Corpus" })).toBeVisible();
   // Les chiffres des parties ont quitté le Corpus pour Système le 5 octobre
@@ -171,7 +175,7 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
 
   // Une question se joue depuis sa fiche : le seul chemin pour la voir rendue
   // en jeu sans attendre qu'elle tombe au tirage.
-  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Contenu" }).click();
+  await page.getByRole("navigation", { name: "Sections du debug" }).getByRole("link", { name: "Questions" }).click();
   const fiche = page.locator("details").first();
   await fiche.click();
   await fiche.getByRole("button", { name: "Jouer cette question" }).click();

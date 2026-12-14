@@ -43,7 +43,7 @@ export function ProgressionDuCorpus({ progression, reste }: { progression: Progr
   const { questions, completes, etapes } = progression;
   return (
     <section data-progression-du-corpus="">
-      <h2 className="mb-1 text-xl font-black">La progression</h2>
+      <h2 className="mb-1 text-[15px] font-semibold">La progression</h2>
       <p className="mb-3 text-xs text-muted-foreground">
         Les questions de culture générale, étape par étape. « Reste » ouvre la liste de ce qui manque, ci-dessous.
       </p>

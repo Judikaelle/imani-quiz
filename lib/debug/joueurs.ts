@@ -42,6 +42,8 @@ export interface PseudoDInvite {
   premiereFois: Date;
   /** Combien d'identités (de connexions) l'ont porté. */
   identites: number;
+  /** Parties et séances jouées sous ce pseudo dans la fenêtre lue — un salon qui attend compte. */
+  parties: number;
 }
 
 type Ligne = Record<string, unknown>;
@@ -56,25 +58,44 @@ const mode = (m: unknown): ModeAffiche => (m === "royale" ? "Battle Royale" : "M
  * chaque connexion, donc un même pseudo revient sous plusieurs identités. On
  * les regroupe sous le pseudo affiché — c'est lui qu'on relit.
  */
-export function pseudosDInvites(lignes: readonly { username: string; vu: Date }[], limite = LIMITE): PseudoDInvite[] {
+export function pseudosDInvites(lignes: readonly { username: string; vu: Date; parties?: number }[], limite = LIMITE): PseudoDInvite[] {
   const parPseudo = new Map<string, PseudoDInvite>();
-  for (const { username, vu } of lignes) {
+  for (const { username, vu, parties = 0 } of lignes) {
     if (!isDemoUsername(username)) continue;
     const pseudo = demoDisplayName(username) ?? "";
     const deja = parPseudo.get(pseudo);
-    if (!deja) parPseudo.set(pseudo, { pseudo, premiereFois: vu, identites: 1 });
+    if (!deja) parPseudo.set(pseudo, { pseudo, premiereFois: vu, identites: 1, parties });
     else {
       deja.identites++;
+      deja.parties += parties;
       if (vu < deja.premiereFois) deja.premiereFois = vu;
     }
   }
   return [...parPseudo.values()].sort((a, b) => b.premiereFois.getTime() - a.premiereFois.getTime()).slice(0, limite);
 }
 
+/**
+ * Les pseudos d'invités vus depuis `fenetreS` secondes : 30 jours dans
+ * l'onglet Joueurs, 24 heures sur le tableau de bord.
+ */
+export async function lirePseudos(fenetreS: number, maintenant = new Date(), limite = LIMITE): Promise<PseudoDInvite[]> {
+  const depuis = Math.floor(maintenant.getTime() / 1000) - fenetreS;
+  const invites = (await getDuelDb().all(
+    sql`select username, min(t) vu, count(*) n from (
+          select j.username, p.created_at t from partie p join partie_joueur j on j.partie_id = p.id
+            where p.created_at >= ${depuis} and j.username like 'demo:%'
+          union all
+          select username, created_at t from solo_session where created_at >= ${depuis} and username like 'demo:%'
+        ) group by username order by vu desc limit 500`,
+  )) as Ligne[];
+  return pseudosDInvites(invites.map((l) => ({ username: String(l.username), vu: date(l.vu), parties: Number(l.n) })), limite);
+}
+
 export async function chargerLesJoueurs(maintenant = new Date()) {
   const db = getDuelDb();
   const s = Math.floor(maintenant.getTime() / 1000);
-  const [parties, seances, salons, matchs, invites] = (await Promise.all([
+  const [[parties, seances, salons, matchs], pseudos] = await Promise.all([
+    Promise.all([
     db.all(
       sql`select p.id, p.mode_de_jeu mode, p.status statut, p.created_at t,
                  (select group_concat(username, char(10)) from partie_joueur j where j.partie_id = p.id) joueurs,
@@ -94,15 +115,9 @@ export async function chargerLesJoueurs(maintenant = new Date()) {
             from partie_match m where m.status = 'waiting' and m.created_at > ${s - AGE_MAX_D_UN_SALON_S}
             order by m.created_at desc limit ${LIMITE}`,
     ),
-    db.all(
-      sql`select username, min(t) vu from (
-            select j.username, p.created_at t from partie p join partie_joueur j on j.partie_id = p.id
-              where p.created_at >= ${s - FENETRE_DES_PSEUDOS_S} and j.username like 'demo:%'
-            union all
-            select username, created_at t from solo_session where created_at >= ${s - FENETRE_DES_PSEUDOS_S} and username like 'demo:%'
-          ) group by username order by vu desc limit 500`,
-    ),
-  ])) as Ligne[][];
+    ]) as Promise<Ligne[][]>,
+    lirePseudos(FENETRE_DES_PSEUDOS_S, maintenant),
+  ]);
 
   const recentes: PartieRecente[] = [
     ...parties.map((p) => ({
@@ -133,7 +148,7 @@ export async function chargerLesJoueurs(maintenant = new Date()) {
   return {
     parties: recentes,
     salons: ouverts,
-    pseudos: pseudosDInvites(invites.map((l) => ({ username: String(l.username), vu: date(l.vu) }))),
+    pseudos,
   };
 }
 

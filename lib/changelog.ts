@@ -142,6 +142,23 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.0",
+    date: "2026-12-14",
+    heure: "23:45",
+    pousseur: "Pierre",
+    title: "Un vrai tableau de bord pour l'administration",
+    entries: [
+      {
+        kind: "changement", coulisses: true,
+        text: "**Le mode debug devient un tableau de bord** (maquette validée par Pierre) : menu latéral groupé avec ses compteurs, bascule Production/Préprod, et plus rien de l'habillage du jeu sur `/debug`. L'accueil dit l'état en une phrase (« Tout répond. 5 choses attendent. »), puis les versions, quatre chiffres sur 7 jours avec leur tendance, la file à traiter mêlée et ses gestes, les parties par jour sur 30 jours, les salons en direct, les nouveaux pseudos et le système. Les autres vues prennent le même cadre.",
+      },
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Effacer un pseudo** depuis le tableau de bord ou Joueurs et parties, après confirmation : l'identité devient « Anonyme » par le même chemin que la purge d'un an (`anonymiser`, lib/db/conservation.ts). Un pseudo qui passe le filtre de justesse ressort en or (`estDouteux`), sans être refusé. « En jeu en ce moment » compte qui a joué dans les cinq dernières minutes (lib/debug/direct.ts).",
+      },
+    ],
+  },
+  {
     version: "1.4.1",
     date: "2026-12-14",
     heure: "23:10",

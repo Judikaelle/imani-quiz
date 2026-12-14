@@ -3,7 +3,7 @@ import { after, before, describe, it } from "node:test";
 import { useTestDb } from "@/lib/test-support/db";
 import { creerPartie, lancerPartie, reglerLesBots } from "@/lib/multi/salle";
 import { creerSeance } from "@/lib/solo/queries";
-import { chargerLesJoueurs, pseudosDInvites } from "./joueurs";
+import { chargerLesJoueurs, lirePseudos, pseudosDInvites } from "./joueurs";
 
 const j = (jour: number) => new Date(Date.UTC(2026, 11, jour));
 
@@ -58,5 +58,9 @@ describe("l'onglet Joueurs", () => {
     assert.deepEqual(salons[0].joueurs, ["demo:Sam|jou003"]);
     // Un salon qui attend montre déjà son pseudo aux autres : il compte.
     assert.deepEqual(pseudos.map((p) => p.pseudo).sort(), ["Lea", "Noe", "Sam"]);
+    assert.deepEqual(pseudos.map((p) => p.parties), [1, 1, 1]);
+    // Le tableau de bord ne lit que les dernières 24 heures.
+    assert.equal((await lirePseudos(86_400, new Date(Date.now() + 2 * 86_400_000))).length, 0);
+    assert.equal((await lirePseudos(86_400)).length, 3);
   });
 });

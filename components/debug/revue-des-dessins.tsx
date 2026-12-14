@@ -82,7 +82,7 @@ function Groupe({ titre, explication, fiches }: { titre: string; explication: st
   if (!fiches.length) return null;
   return (
     <section>
-      <h2 className="mb-1 text-xl font-black">
+      <h2 className="mb-1 text-[15px] font-semibold">
         {titre} <span className="text-muted-foreground tabular-nums">· {fiches.length}</span>
       </h2>
       <p className="mb-3 text-xs text-muted-foreground">{explication}</p>

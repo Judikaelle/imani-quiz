@@ -13,7 +13,7 @@ import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 import { readMaster, useMasterVolume, writeMaster } from "@/lib/audio";
 import { registerAdjustable } from "@/lib/gamepad/adjustable-registry";
 import { useConsequenceDuDepart, usePartieEnCours } from "@/lib/nav/partie";
-import { abandonTargetOf, boutonsDeNavigation, demandeConfirmation, parentOf } from "@/lib/nav/routes";
+import { abandonTargetOf, boutonsDeNavigation, demandeConfirmation, estAdministration, parentOf } from "@/lib/nav/routes";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { toggleFullscreen, useIsFullscreen } from "@/lib/fullscreen";
 
@@ -180,6 +180,9 @@ export function SystemBar() {
       window.removeEventListener("resize", plusTard);
     };
   }, [avecMenu, avecRetour]);
+
+  // L'administration a sa barre latérale : ni coins, ni langue.
+  if (estAdministration(pathname)) return null;
 
   return (
     <>

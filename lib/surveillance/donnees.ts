@@ -1,14 +1,13 @@
 import { sql } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { getDuelDb } from "@/lib/duel/db";
-import { PREFIXE_SERVEUR } from "@/lib/erreurs/journal";
 import { appelsDUnePartie, appelsDUneSeance, projectionDuMois, QUOTA_GRATUIT } from "./estimation";
 
 /**
  * Ce que montre Debug › Surveillance, et ce que répond /api/sante.
  *
  * Tout vient de nos propres tables : la fréquentation des parties et des
- * séances, le journal des erreurs, et un aller-retour vers chaque base. Rien
+ * séances, et un aller-retour vers chaque base. Rien
  * n'est envoyé à un service de mesure d'audience — donc aucun bandeau de
  * cookies à prévoir.
  */
@@ -59,18 +58,14 @@ export interface JourDeFrequentation {
   seances: number;
 }
 
-export interface JourDErreurs {
-  jour: string;
-  serveur: number;
-  navigateur: number;
-}
-
 export interface Consommation {
   /** Appels estimés depuis le premier du mois. */
   duMois: number;
   /** Au rythme des jours écoulés. */
   projection: number;
   quota: number;
+  /** Le cumul du mois au soir de chacun des sept derniers jours (moins en début de mois), aujourd'hui en dernier. */
+  cumul: number[];
 }
 
 /** Ce qu'une période a vu : personnes distinctes, identités d'invités, parties et séances. */
@@ -89,13 +84,14 @@ export interface Surveillance {
   frequentation: JourDeFrequentation[];
   /** Sur 7 et sur 30 jours. */
   periodes: Periode[];
-  erreurs: JourDErreurs[];
+  /** Les personnes distinctes de la semaine d'avant (il y a 14 à 7 jours), pour comparer. */
+  joueursSemaineDAvant: number;
   consommation: Consommation;
   /** Le webhook Discord est-il posé ? Jamais sa valeur. */
   alertesBranchees: boolean;
 }
 
-const JOURS = 14;
+const JOURS = 30;
 
 /** Les jours, du plus ancien à aujourd'hui, même vides — un trou se voit mieux qu'une barre absente. */
 function joursRecents(n: number, maintenant: Date): string[] {
@@ -112,9 +108,10 @@ export async function chargerLaSurveillance(maintenant = new Date()): Promise<Su
   const humain = (col: string) => `${col} not like 'bot:%'`;
 
   const d7 = Math.floor(maintenant.getTime() / 1000) - 7 * 86_400;
+  const d14 = Math.floor(maintenant.getTime() / 1000) - 14 * 86_400;
   const d30 = Math.floor(maintenant.getTime() / 1000) - 30 * 86_400;
 
-  const [sante, parties, seances, joueursParJour, erreurs, partiesDuMois, seancesDuMois, joueursSur, partiesSur, seancesSur] = await Promise.all([
+  const [sante, parties, seances, joueursParJour, partiesDuMois, seancesDuMois, joueursSur, partiesSur, seancesSur] = await Promise.all([
     santeDesBases(),
     db.all(sql.raw(`select date(created_at,'unixepoch') jour, mode_de_jeu mode, count(*) n from partie where created_at >= ${depuis} and status in ('playing','finished','abandoned') group by 1,2`)) as Promise<Ligne[]>,
     db.all(sql.raw(`select date(created_at,'unixepoch') jour, count(*) n from solo_session where created_at >= ${depuis} and debug = 0 group by 1`)) as Promise<Ligne[]>,
@@ -130,22 +127,18 @@ export async function chargerLaSurveillance(maintenant = new Date()): Promise<Su
     ) as Promise<Ligne[]>,
     db.all(
       sql.raw(
-        `select date(created_at,'unixepoch') jour, sum(case when ou like '${PREFIXE_SERVEUR}%' then 1 else 0 end) serveur,
-                sum(case when ou like '${PREFIXE_SERVEUR}%' then 0 else 1 end) navigateur
-           from app_error where created_at >= ${depuis} group by 1`,
-      ),
-    ) as Promise<Ligne[]>,
-    db.all(
-      sql.raw(
-        `select p.mode_de_jeu mode, json_array_length(p.question_ids) questions, p.timer_seconds chrono,
+        `select date(p.created_at,'unixepoch') jour, p.mode_de_jeu mode, json_array_length(p.question_ids) questions, p.timer_seconds chrono,
                 (select count(*) from partie_joueur j where j.partie_id = p.id and ${humain("j.username")}) humains
            from partie p where p.created_at >= ${debutDuMois} and p.status in ('playing','finished','abandoned')`,
       ),
     ) as Promise<Ligne[]>,
-    db.all(sql.raw(`select json_array_length(question_ids) questions from solo_session where created_at >= ${debutDuMois} and debug = 0`)) as Promise<Ligne[]>,
+    db.all(
+      sql.raw(`select date(created_at,'unixepoch') jour, json_array_length(question_ids) questions from solo_session where created_at >= ${debutDuMois} and debug = 0`),
+    ) as Promise<Ligne[]>,
     db.get(
       sql.raw(
         `select count(distinct case when t >= ${d7} then username end) j7, count(distinct username) j30,
+                count(distinct case when t >= ${d14} and t < ${d7} then username end) jp7,
                 count(distinct case when t >= ${d7} and username like 'demo:%' then username end) i7,
                 count(distinct case when username like 'demo:%' then username end) i30
            from (
@@ -174,23 +167,23 @@ export async function chargerLaSurveillance(maintenant = new Date()): Promise<Su
     royale: nombre(parties.find((l) => l.jour === jour && l.mode === "royale")?.n),
     seances: nombre(seances.find((l) => l.jour === jour)?.n),
   }));
-  const parJour = joursRecents(JOURS, maintenant).map((jour) => {
-    const l = erreurs.find((e) => e.jour === jour);
-    return { jour, serveur: nombre(l?.serveur), navigateur: nombre(l?.navigateur) };
-  });
-
-  const duMois =
-    partiesDuMois.reduce(
-      (s, p) =>
-        s +
-        appelsDUnePartie({
-          mode: p.mode === "royale" ? "royale" : "classique",
-          humains: nombre(p.humains),
-          questions: nombre(p.questions),
-          chronoSecondes: nombre(p.chrono) || 15,
-        }),
-      0,
-    ) + seancesDuMois.reduce((s, l) => s + appelsDUneSeance(nombre(l.questions)), 0);
+  const appels = [
+    ...partiesDuMois.map((p) => ({
+      jour: String(p.jour),
+      n: appelsDUnePartie({
+        mode: p.mode === "royale" ? "royale" : "classique",
+        humains: nombre(p.humains),
+        questions: nombre(p.questions),
+        chronoSecondes: nombre(p.chrono) || 15,
+      }),
+    })),
+    ...seancesDuMois.map((l) => ({ jour: String(l.jour), n: appelsDUneSeance(nombre(l.questions)) })),
+  ];
+  const duMois = appels.reduce((s, a) => s + a.n, 0);
+  const premierDuMois = new Date(debutDuMois * 1000).toISOString().slice(0, 10);
+  const cumul = joursRecents(7, maintenant)
+    .filter((jour) => jour >= premierDuMois)
+    .map((jour) => appels.reduce((s, a) => s + (a.jour <= jour ? a.n : 0), 0));
   const joursDansLeMois = new Date(Date.UTC(maintenant.getUTCFullYear(), maintenant.getUTCMonth() + 1, 0)).getUTCDate();
 
   const periodes = ([7, 30] as const).map((jours) => {
@@ -209,8 +202,8 @@ export async function chargerLaSurveillance(maintenant = new Date()): Promise<Su
     sante,
     frequentation,
     periodes,
-    erreurs: parJour,
-    consommation: { duMois, projection: projectionDuMois(duMois, maintenant.getUTCDate(), joursDansLeMois), quota: QUOTA_GRATUIT.appels },
+    joueursSemaineDAvant: nombre(joueursSur?.jp7),
+    consommation: { duMois, projection: projectionDuMois(duMois, maintenant.getUTCDate(), joursDansLeMois), quota: QUOTA_GRATUIT.appels, cumul },
     alertesBranchees: Boolean(process.env.ALERTE_DISCORD_WEBHOOK),
   };
 }

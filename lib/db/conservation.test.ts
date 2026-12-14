@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieReponse, retourJoueur, tentative } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
-import { appliquerLaConservation, COLONNES_D_IDENTITE } from "./conservation";
+import { appliquerLaConservation, COLONNES_D_IDENTITE, effacerLePseudo } from "./conservation";
 
 let db: DrizzleDb;
 let cleanup: () => void;
@@ -49,6 +49,23 @@ describe("la conservation des données", () => {
     const retours = await db.select().from(retourJoueur).all();
     assert.deepEqual(retours.map((r) => [r.pseudo, r.message]), [["Anonyme", "Bravo"], ["Ancien", "Pas traité"]]);
     assert.deepEqual((await db.select().from(tentative).all()).map((t) => t.cle), ["retour:ip:5.6.7.8"]);
+  });
+
+  it("efface un pseudo choisi dans Debug, sous chacune de ses identités, et lui seul", async () => {
+    await partieJouee("demo:Pr0ut_Man|eff001", il_y_a(1));
+    await partieJouee("demo:Pr0ut_Man|eff002", il_y_a(2));
+    // « _ » est un joker de like : Pr0utXMan n'a rien à voir.
+    await partieJouee("demo:Pr0utXMan|eff003", il_y_a(1));
+    await partieJouee("demo:Pr0ut_Manon|eff004", il_y_a(1));
+    await db.insert(retourJoueur).values({ pseudo: "Pr0ut_Man", username: "demo:Pr0ut_Man|eff001", message: "Coucou", createdAt: il_y_a(1) }).run();
+
+    assert.equal(await effacerLePseudo(createClient({ url: process.env.TURSO_DUEL_DATABASE_URL! }), "Pr0ut_Man"), 2);
+
+    const joueurs = (await db.select().from(partieJoueur).all()).map((j) => j.username).filter((u) => u.endsWith("eff001") || u.includes("|eff00"));
+    assert.deepEqual(joueurs.sort(), ["demo:Anonyme|eff001", "demo:Anonyme|eff002", "demo:Pr0utXMan|eff003", "demo:Pr0ut_Manon|eff004"]);
+    assert.equal((await db.select().from(partieReponse).where(eq(partieReponse.username, "demo:Anonyme|eff002")).all()).length, 1);
+    const retour = (await db.select().from(retourJoueur).all()).find((r) => r.message === "Coucou")!;
+    assert.deepEqual([retour.pseudo, retour.username], ["Anonyme", "demo:Anonyme|eff001"]);
   });
 
   it("connaît chaque colonne d'identité de la base de jeu", () => {

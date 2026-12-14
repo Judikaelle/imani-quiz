@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { useTestDb } from "@/lib/test-support/db";
-import { enregistrerErreur } from "@/lib/erreurs/journal";
 import { creerPartie, lancerPartie, reglerLesBots } from "@/lib/multi/salle";
 import { creerSeance } from "@/lib/solo/queries";
 import { createServer } from "node:http";
@@ -18,24 +17,23 @@ before(async () => {
 after(() => cleanup());
 
 describe("la surveillance", () => {
-  it("compte les humains du jour sans les bots, les parties et les séances, et les erreurs par origine", async () => {
+  it("compte les humains du jour sans les bots, les parties et les séances", async () => {
     const hote = "demo:Lea|sur001";
     const { id } = await creerPartie(hote, { count: 5 });
     await reglerLesBots(id, hote, 3);
     await lancerPartie(id, hote);
     await creerSeance("demo:Noe|sur002", { count: 5, theme: null });
-    await enregistrerErreur({ username: "x", ou: "serveur · GET /", message: "panne" });
-    await enregistrerErreur({ username: "x", ou: "salle de duel", message: "rapport" });
 
     const s = await chargerLaSurveillance();
-    assert.equal(s.frequentation.length, 14);
+    assert.equal(s.frequentation.length, 30);
     const aujourdhui = s.frequentation.at(-1)!;
     assert.equal(aujourdhui.humains, 2, JSON.stringify(aujourdhui));
     assert.equal(aujourdhui.classique, 1);
     assert.equal(aujourdhui.seances, 1);
-    const err = s.erreurs.at(-1)!;
-    assert.deepEqual([err.serveur, err.navigateur], [1, 1]);
     assert.ok(s.consommation.duMois > 0);
+    // Le cumul du mois finit aujourd'hui, sur le total.
+    assert.equal(s.consommation.cumul.at(-1), s.consommation.duMois);
+    assert.ok(s.consommation.cumul.length >= 1 && s.consommation.cumul.length <= 7);
     // Les mêmes, sur 7 et 30 jours : deux personnes sans compte, une partie, une séance — et pas de royale.
     assert.deepEqual(
       s.periodes.map((p) => [p.jours, p.joueurs, p.invites, p.classique, p.royale, p.seances]),
@@ -61,12 +59,13 @@ describe("la surveillance", () => {
     assert.doesNotMatch(JSON.stringify(s), /secret/);
   });
 
-  it("sépare les 7 derniers jours des 30", async () => {
+  it("sépare les 7 derniers jours des 30, et compte la semaine d'avant", async () => {
     // Une séance de Tony, compte nommé, il y a dix jours : hors de la semaine, dans le mois.
     await getDuelDb().run(
       sql`insert into solo_session (id, username, question_ids, created_at) values ('sur-tony', 'tony', '["x"]', unixepoch() - 10 * 86400)`,
     );
     const s = await chargerLaSurveillance();
+    assert.equal(s.joueursSemaineDAvant, 1);
     assert.deepEqual(
       s.periodes.map((p) => [p.jours, p.joueurs, p.invites, p.seances]),
       [

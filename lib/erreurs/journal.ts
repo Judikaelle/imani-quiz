@@ -1,4 +1,4 @@
-import { and, desc, like, lte, notLike, sql } from "drizzle-orm";
+import { and, desc, gte, like, lte, notLike, sql } from "drizzle-orm";
 import { appError } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 
@@ -99,6 +99,25 @@ export async function compterErreurs(): Promise<{ total: number; derniere: Date 
     };
   } catch {
     return { total: 0, derniere: null };
+  }
+}
+
+/**
+ * Les pannes du serveur des dernières 24 heures, et la plus récente — la
+ * pastille du menu de Debug et le bloc Système du tableau de bord. Le journal
+ * tient en {@link ERREURS_GARDEES} lignes : la lecture reste petite.
+ */
+export async function pannesDuServeur(maintenant = new Date()): Promise<{ n: number; derniere: ErreurJournalisee | null }> {
+  try {
+    const depuis = new Date(maintenant.getTime() - 86_400_000);
+    const ou = and(like(appError.ou, `${PREFIXE_SERVEUR}%`), gte(appError.createdAt, depuis));
+    const [compte, derniere] = await Promise.all([
+      getDuelDb().select({ n: sql<number>`count(*)` }).from(appError).where(ou).get(),
+      getDuelDb().select().from(appError).where(ou).orderBy(desc(appError.id)).limit(1).get(),
+    ]);
+    return { n: compte?.n ?? 0, derniere: derniere ?? null };
+  } catch {
+    return { n: 0, derniere: null };
   }
 }
 

@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
-import { isInGame } from "@/lib/nav/routes";
+import { estAdministration, isInGame } from "@/lib/nav/routes";
 
 /**
  * La version qui tourne, discrète, dans un coin — pour nous seulement : le
@@ -26,7 +26,8 @@ import { isInGame } from "@/lib/nav/routes";
 export function Signature({ version }: { version: string | null }) {
   const pathname = usePathname();
   const t = useT();
-  if (!version || isInGame(pathname)) return null;
+  // L'administration dit sa version elle-même, dans son tableau de bord.
+  if (!version || isInGame(pathname) || estAdministration(pathname)) return null;
 
   return (
     <div className="pointer-events-none fixed bottom-3 right-4 z-40 select-none">

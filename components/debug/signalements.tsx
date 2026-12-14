@@ -1,100 +1,16 @@
 "use client";
 
-import { DateLocale } from "@/components/ui/date-locale";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { leverSignalementAction } from "@/app/debug/actions";
-import { marquerTraiteeAction } from "@/app/signalements/actions";
 import { lienDuContenu } from "@/lib/debug/onglets";
 import type { QuestionTrouvee } from "@/lib/debug/questions";
-import { playerName } from "@/lib/duel/display";
-import type { QuestionSignalee } from "@/lib/signalements/queries";
-import { lienDeTicket } from "@/lib/signalements/regles";
-
-const MODES: Record<string, string> = { duel: "Duel", multi: "Multijoueur", royale: "Battle Royale", solo: "Entraînement" };
+import { Bloc, PETIT_BOUTON } from "./coque";
 
 /**
- * Les questions signalées par les joueurs, une carte par question — dans
- * Debug › Boîte de réception (components/debug/boite-de-reception.tsx).
- *
- * On lit, on corrige — dans Debug › Contenu, où mène « Retoucher » — puis on
- * range la question dans « Traités ». Le ticket GitHub est un lien
- * pré-rempli, pour ce qui demande d'en parler avant de corriger : rien ne part
- * sans un clic sur la page de GitHub.
- */
-export function Signalements({ questions, traitees }: { questions: QuestionSignalee[]; traitees: boolean }) {
-  return questions.length === 0 ? (
-    <p className="text-sm text-muted-foreground">
-      {traitees ? "Aucune question traitée pour l'instant." : "Rien à traiter : aucun signalement de joueur en attente."}
-    </p>
-  ) : (
-    <ul className="flex flex-col gap-3">
-      {questions.map((q) => (
-        <CarteDeQuestion key={q.questionId} q={q} />
-      ))}
-    </ul>
-  );
-}
-
-function CarteDeQuestion({ q }: { q: QuestionSignalee }) {
-  const [enCours, demarrer] = useTransition();
-  return (
-    <li className="candy-card flex flex-col gap-3 p-5" data-question-signalee={q.questionId}>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="rounded-full px-2 py-0.5 text-xs font-black text-[var(--candy-ink)]" style={{ background: "var(--candy-lose)" }}>
-          {q.signalements.length} signalement{q.signalements.length > 1 ? "s" : ""}
-        </span>
-        <p className="min-w-0 flex-1 font-bold">{q.enonce}</p>
-      </div>
-      <p className="text-sm">
-        Réponse attendue&nbsp;: <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>{q.reponse}</span>
-        <span className="ml-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">{q.questionId}</span>
-      </p>
-
-      <ul className="flex flex-col gap-1.5 border-t-2 border-border pt-3">
-        {q.signalements.map((s) => (
-          <li key={s.id} className="text-sm">
-            <span className="font-bold">{playerName(s.username)}</span>
-            <span className="ml-2 text-xs text-muted-foreground">
-              {MODES[s.mode] ?? s.mode} · <DateLocale ms={s.createdAt.getTime()} options={{ dateStyle: "short", timeStyle: "medium" }} />
-            </span>
-            <p className={s.raison ? "" : "italic text-muted-foreground"}>{s.raison ?? "Sans raison donnée."}</p>
-          </li>
-        ))}
-      </ul>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          disabled={enCours}
-          onClick={() => demarrer(async () => void (await marquerTraiteeAction(q.questionId, !q.traitee)))}
-          className="candy-btn px-4 py-2 text-xs text-[var(--candy-ink)] disabled:opacity-60"
-          style={
-            q.traitee
-              ? { background: "var(--card)", borderColor: "var(--border)", color: "var(--foreground)" }
-              : { background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }
-          }
-        >
-          {enCours ? "…" : q.traitee ? "Rouvrir" : "Marquer traitée"}
-        </button>
-        <Link href={lienDuContenu("corpus", { q: q.questionId })} className="text-xs font-bold underline">
-          Retoucher
-        </Link>
-        <a
-          href={lienDeTicket({ enonce: q.enonce, reponse: q.reponse, questionId: q.questionId, raisons: q.signalements.map((s) => s.raison) })}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs underline"
-        >
-          Ouvrir un ticket GitHub
-        </a>
-      </div>
-    </li>
-  );
-}
-
-/**
- * Les questions que la relecture automatique de Hyphe a signalées « à relire ».
+ * Les questions que la relecture automatique de Hyphe a signalées « à relire »
+ * — dans Debug › À traiter (components/debug/boite-de-reception.tsx). Les
+ * signalements des joueurs, eux, sont dans la file (file-a-traiter.tsx).
  *
  * Ce ne sont pas des signalements de joueurs. Hyphe a confronté chaque réponse
  * à l'article qu'elle cite, et marque celles dont les mots ne s'y retrouvent
@@ -106,60 +22,63 @@ function CarteDeQuestion({ q }: { q: QuestionSignalee }) {
 export function ARelire({ questions, total, pages, page }: { questions: QuestionTrouvee[]; total: number; pages: number; page: number }) {
   const lien = (p: number) => `/debug?onglet=boite&vue=a-relire${p > 1 ? `&page=${p}` : ""}`;
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-sm text-muted-foreground">
-        La relecture automatique de Hyphe n&apos;a pas retrouvé leur réponse dans l&apos;article qu&apos;elles citent. Souvent un
-        synonyme ou un tableau ; parfois une vraie erreur.
-        {total > 0 && ` ${total} question${total > 1 ? "s" : ""}${pages > 1 ? `, page ${page} sur ${pages}` : ""}.`}
+    <Bloc titre="À relire" nb={total > 0 ? `${total} question${total > 1 ? "s" : ""}${pages > 1 ? `, page ${page} sur ${pages}` : ""}` : undefined}>
+      <p className="border-b border-(--trait) px-[18px] py-3 text-[13px] text-(--doux)">
+        La relecture automatique de Hyphe n&apos;a pas retrouvé leur réponse dans l&apos;article qu&apos;elles citent. Souvent un synonyme ou un
+        tableau ; parfois une vraie erreur.
       </p>
       {questions.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Rien à relire : aucune question signalée par Hyphe.</p>
+        <p className="px-[18px] py-6 text-(--doux)">Rien à relire : aucune question signalée par Hyphe.</p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul>
           {questions.map((q) => (
-            <CarteARelire key={q.id} q={q} />
+            <LigneARelire key={q.id} q={q} />
           ))}
         </ul>
       )}
       {pages > 1 && (
-        <div className="flex items-center gap-3 text-xs">
+        <div className="flex items-center gap-3 border-t border-(--trait) px-[18px] py-3 text-[13px]">
           {page > 1 && (
-            <Link href={lien(page - 1)} className="underline">
+            <Link href={lien(page - 1)} className="text-(--violet) hover:underline">
               ‹ précédente
             </Link>
           )}
           {page < pages && (
-            <Link href={lien(page + 1)} className="underline">
+            <Link href={lien(page + 1)} className="text-(--violet) hover:underline">
               suivante ›
             </Link>
           )}
         </div>
       )}
-    </div>
+    </Bloc>
   );
 }
 
-function CarteARelire({ q }: { q: QuestionTrouvee }) {
+function LigneARelire({ q }: { q: QuestionTrouvee }) {
   const [enCours, demarrer] = useTransition();
   const [erreurs, setErreurs] = useState<string[]>([]);
   // La note dit ce que la relecture n'a pas trouvé, puis une marche à suivre
   // générale, la même partout : on n'en garde que le constat.
   const constat = q.factCheckNote?.split(" Trois causes possibles")[0] ?? null;
   return (
-    <li className="candy-card flex flex-col gap-3 p-5" data-question-a-relire={q.id}>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="rounded-full px-2 py-0.5 text-xs font-black text-white" style={{ background: "var(--candy-gold)" }}>
-          à relire
-        </span>
-        <p className="min-w-0 flex-1 font-bold">{q.question}</p>
+    <li
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-(--trait) px-[18px] py-[13px] last:border-b-0 max-[560px]:grid-cols-1"
+      data-question-a-relire={q.id}
+    >
+      <div className="min-w-0">
+        <b className="font-semibold">« {q.question} »</b>
+        <p className="mt-1 text-[12.5px] text-(--pale)">
+          Réponse attendue : <span className="text-(--vert)">{q.answer}</span> · <span className="font-mono">{q.id}</span>
+        </p>
+        {constat && <p className="mt-1 text-[13px] text-(--doux)">{constat}</p>}
+        {erreurs.length > 0 && (
+          <p role="alert" className="mt-1 text-[13px] text-(--rouge)">
+            {erreurs.join(" ")}
+          </p>
+        )}
       </div>
-      <p className="text-sm">
-        Réponse attendue&nbsp;: <span className="font-black" style={{ color: "var(--candy-win-texte)" }}>{q.answer}</span>
-        <span className="ml-3 font-mono text-[calc(0.7rem*var(--echelle-texte,1))] text-muted-foreground">{q.id}</span>
-      </p>
-      {constat && <p className="text-xs text-muted-foreground">{constat}</p>}
-      <div className="flex flex-wrap items-center gap-3">
-        <Link href={lienDuContenu("corpus", { q: q.id })} className="text-xs font-bold underline">
+      <div className="flex flex-wrap gap-1.5">
+        <Link href={lienDuContenu("corpus", { q: q.id })} className={PETIT_BOUTON}>
           Retoucher
         </Link>
         <button
@@ -171,17 +90,11 @@ function CarteARelire({ q }: { q: QuestionTrouvee }) {
               setErreurs(r.ok ? [] : r.erreurs);
             })
           }
-          className="candy-btn px-4 py-2 text-xs disabled:opacity-60"
-          style={{ background: "var(--card)", borderColor: "var(--border)", color: "var(--foreground)" }}
+          className={PETIT_BOUTON}
         >
           {enCours ? "…" : "Faux positif : rendre à la file"}
         </button>
       </div>
-      {erreurs.length > 0 && (
-        <p role="alert" className="text-xs font-bold" style={{ color: "var(--candy-lose-texte)" }}>
-          {erreurs.join(" ")}
-        </p>
-      )}
     </li>
   );
 }

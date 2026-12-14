@@ -11,6 +11,8 @@ import { lireSaisie, type ResultatRetouche } from "@/lib/debug/retouche-regles";
 import { viderErreurs } from "@/lib/erreurs/journal";
 import { VERSION } from "@/lib/changelog";
 import { envoyerSurDiscord } from "@/lib/surveillance/alerte";
+import { effacerLePseudo } from "@/lib/db/conservation";
+import { getDuelDb } from "@/lib/duel/db";
 import { creerSeanceSurQuestions } from "@/lib/solo/queries";
 import { langueDeLaRequete } from "@/lib/i18n/serveur";
 
@@ -117,4 +119,20 @@ export async function testerLAlerteAction(): Promise<boolean> {
   const webhook = process.env.ALERTE_DISCORD_WEBHOOK;
   if (!webhook) return false;
   return envoyerSurDiscord(webhook, `✅ **Imani Quiz ${VERSION}** — essai de l'alerte depuis Debug › Surveillance. Les pannes du serveur arriveront ici.`);
+}
+
+/**
+ * Efface un pseudo d'invité — injurieux, ou à la demande de la personne :
+ * chacune de ses identités devient « Anonyme », comme le fait la purge d'un
+ * an (lib/db/conservation.ts). Même garde que le reste du mode debug ; la
+ * confirmation est à l'écran, avant l'appel.
+ */
+export async function effacerUnPseudoAction(pseudo: unknown): Promise<{ ok: true; identites: number } | { ok: false }> {
+  const username = await getSessionUsername();
+  if (!peutDebugger(username)) throw new Error("Réservé au mode debug.");
+  // Un pseudo s'écrit entre « demo: » et « | » : il ne peut pas en contenir.
+  if (typeof pseudo !== "string" || !pseudo.trim() || pseudo.length > 80 || pseudo.includes("|")) return { ok: false };
+  const identites = await effacerLePseudo(getDuelDb().$client, pseudo);
+  revalidatePath("/debug");
+  return { ok: true, identites };
 }

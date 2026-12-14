@@ -74,15 +74,15 @@ export function JournalDuChantier({ journal }: { journal: Release[] }) {
       ) : (
         <div className="flex flex-col gap-5">
           {(tout ? visible : visible.slice(0, 30)).map((release) => (
-            <section key={release.version} className="candy-card p-6">
+            <section key={release.version} className="candy-card p-5">
               <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span
-                  className="rounded-full border-[3px] px-3 py-0.5 text-xs font-black tabular-nums"
+                  className="rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums"
                   style={{ borderColor: "var(--candy-gold)", color: "var(--candy-gold)" }}
                 >
                   {release.version}
                 </span>
-                <h2 className="text-lg font-black">{release.title}</h2>
+                <h2 className="text-[15px] font-semibold">{release.title}</h2>
                 <span className="text-xs text-muted-foreground">
                   <time dateTime={release.date}>{dateLongue(release.date)}</time>
                   {release.heure && ` à ${release.heure}`} · {release.pousseur}

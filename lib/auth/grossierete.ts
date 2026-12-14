@@ -26,18 +26,37 @@ const FRANCAIS = [
   "negre", "youpin", "bicot", "|nazi", "hitler", "pedophile", "violeur", "|viol|",
 ];
 
-const jeu = new DataSet<{ originalWord?: string; mot?: string }>().addAll(englishDataset);
 // Les transformations d'obscenity ramènent « nn » à « n » avant de comparer (sauf b, e, g, l, o, s) : le motif aussi.
 const commeLeVoitLeDetecteur = (mot: string) => mot.replace(/([^beglos])\1+/g, "$1");
-for (const mot of FRANCAIS) {
-  jeu.addPhrase((p) => p.setMetadata({ mot }).addPattern(parseRawPattern(commeLeVoitLeDetecteur(mot))));
+
+function detecteurDe(mots: readonly string[]) {
+  const jeu = new DataSet<{ originalWord?: string; mot?: string }>().addAll(englishDataset);
+  for (const mot of mots) {
+    jeu.addPhrase((p) => p.setMetadata({ mot }).addPattern(parseRawPattern(commeLeVoitLeDetecteur(mot))));
+  }
+  return new RegExpMatcher({ ...jeu.build(), ...englishRecommendedTransformers });
 }
 
-const detecteur = new RegExpMatcher({ ...jeu.build(), ...englishRecommendedTransformers });
+const detecteur = detecteurDe(FRANCAIS);
+/** Les mêmes mots sans leurs bornes — « Conan » y tombe. Construit au premier usage : la connexion n'en a pas besoin. */
+let detecteurAmple: RegExpMatcher | null = null;
+
+const aplatir = (pseudo: string) => pseudo.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export function estGrossier(pseudo: string): boolean {
-  const aplati = pseudo.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const aplati = aplatir(pseudo);
   // « s a l o p e », « s.a.l.o.p.e » : des lettres seules qu'un séparateur écarte.
   const recolle = /^(\S[\s._-]+)+\S$/u.test(aplati) ? aplati.replace(/[\s._-]+/g, "") : aplati;
   return detecteur.hasMatch(aplati) || detecteur.hasMatch(recolle);
+}
+
+/**
+ * Un pseudo à relire dans Debug : refusé aujourd'hui (il a pu naître avant le
+ * filtre), ou qui contient un mot de la liste sans ses bornes. Beaucoup de
+ * fausses alertes — « Constance » — et c'est voulu : ça signale, ça ne refuse
+ * jamais.
+ */
+export function estDouteux(pseudo: string): boolean {
+  detecteurAmple ??= detecteurDe(FRANCAIS.map((mot) => mot.replaceAll("|", "")));
+  return estGrossier(pseudo) || detecteurAmple.hasMatch(aplatir(pseudo));
 }

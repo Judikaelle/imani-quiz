@@ -6,7 +6,7 @@ import { envoyerRetourAction } from "@/app/retours/actions";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { Modale } from "@/components/ui/modale";
 import { LONGUEUR_MAX_DU_RETOUR, manqueAuRetour } from "@/lib/retours/regles";
-import { isInGame } from "@/lib/nav/routes";
+import { estAdministration, isInGame } from "@/lib/nav/routes";
 
 /**
  * « Un retour ? » : un bouton discret en bas à gauche, à droite du choix de
@@ -33,7 +33,7 @@ export function BoutonDeRetour({ signe }: { signe: boolean }) {
     setErreur(null);
   }, [etat]);
 
-  if (isInGame(pathname)) return null;
+  if (isInGame(pathname) || estAdministration(pathname)) return null;
 
   async function envoyer(form: FormData) {
     setEtat("envoi");

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { PeauDAutocollant } from "@/components/multi/reveal-pieces";
 import { Pelable } from "@/components/stickers/pelable";
 import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
+import { Bloc, PETIT_BOUTON } from "./coque";
 
 /**
  * Debug › Outils : un vrai autocollant, décollable, hors de toute partie.
@@ -17,19 +18,17 @@ export function AutocollantAEprouver() {
   const vinyle = REGLAGE_ACTIF.stickers.vinyle;
   const a = { titre: "Envers et contre tous", sous: "La seule bonne réponse", rarete: "holo" as const };
   return (
-    <section>
-      <h2 className="mb-1 text-xl font-black">Autocollant</h2>
-      <p className="mb-3 text-xs text-muted-foreground">Le décoller à la souris, au doigt ou d&apos;un clic, comme en partie.</p>
-      <div className="candy-card flex flex-wrap items-center gap-6 p-5">
+    <Bloc titre="Autocollant" nb="le décoller à la souris, au doigt ou d'un clic, comme en partie">
+      <div className="flex flex-wrap items-center gap-6 p-5">
         {/* Droit, sans inclinaison : les parcours visent ses coins, et une
             carte penchée laisse sa boîte déborder hors du vinyle. */}
         <Pelable key={prise} libelle={a.titre} dos={vinyle === "transparent" ? "envers" : "papier"} marge={4.8} data-bloc="stickers">
           <PeauDAutocollant a={a} />
         </Pelable>
-        <button type="button" onClick={() => setPrise((p) => p + 1)} className="candy-btn px-4 py-2 text-sm" style={{ background: "var(--card)" }}>
+        <button type="button" onClick={() => setPrise((p) => p + 1)} className={PETIT_BOUTON}>
           Recoller
         </button>
       </div>
-    </section>
+    </Bloc>
   );
 }

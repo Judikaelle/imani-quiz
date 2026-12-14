@@ -78,6 +78,13 @@ export const estSalleRoyale = (pathname: string) => /^\/royale\/[^/]+$/.test(pat
 export const estSeanceSolo = (pathname: string) => /^\/solo\/[^/]+$/.test(pathname);
 
 /**
+ * Le panneau d'administration, /debug : il a sa propre coque
+ * (components/debug/coque.tsx), et rien du jeu ne s'y pose — ni barre
+ * système, ni langue, ni « Un retour ? », ni signature, ni menu de pause.
+ */
+export const estAdministration = (pathname: string) => pathname === "/debug" || pathname.startsWith("/debug/");
+
+/**
  * Le parent d'un chemin, ou null si l'on est déjà à la racine.
  *
  * Les identifiants de partie sont reconnus par leur forme plutôt qu'énumérés.

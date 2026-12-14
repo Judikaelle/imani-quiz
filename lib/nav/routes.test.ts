@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { dictionnaire } from "@/lib/i18n/dictionnaire";
 import { fr } from "@/lib/i18n/fr";
-import { abandonTargetOf, boutonsDeNavigation, demandeConfirmation, depuisLHistorique, isInGame, parentOf, titleOf } from "./routes";
+import { abandonTargetOf, boutonsDeNavigation, demandeConfirmation, depuisLHistorique, estAdministration, isInGame, parentOf, titleOf } from "./routes";
 
 test("parentOf : le menu et la connexion n'ont pas de parent", () => {
   assert.equal(parentOf("/"), null);
@@ -40,6 +40,14 @@ test("isInGame : seules les salles comptent comme une partie en cours", () => {
   assert.equal(isInGame("/historique/statistiques"), false);
   assert.equal(isInGame("/historique/questions"), false);
   assert.equal(isInGame("/"), false);
+});
+
+test("estAdministration : /debug et lui seul", () => {
+  assert.equal(estAdministration("/debug"), true);
+  assert.equal(estAdministration("/debug/quelque-chose"), true);
+  assert.equal(estAdministration("/debugger"), false);
+  assert.equal(estAdministration("/"), false);
+  assert.equal(estAdministration("/multi/AB12CD"), false);
 });
 
 test("titleOf : chaque écran a un nom à annoncer", () => {

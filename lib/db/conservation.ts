@@ -59,6 +59,8 @@ const ACTIVITE: readonly (readonly [string, string, string])[] = [
 ];
 
 const EST_INVITE = (col: string) => `${col} like 'demo:%' and ${col} not like '${ANONYME}%'`;
+/** Chaque identité d'invité encore nommée, où qu'elle soit écrite. */
+const TOUS_LES_INVITES = COLONNES_D_IDENTITE.map(([t, c]) => `select ${c} as u from ${t} where ${EST_INVITE(c)}`).join(" union ");
 
 export interface Bilan {
   adresses: number;
@@ -70,9 +72,8 @@ export interface Bilan {
 export async function appliquerLaConservation(db: Client, maintenantMs = Date.now()): Promise<Bilan> {
   const ilYAUnAn = Math.floor(maintenantMs / 1000) - UN_AN_S;
 
-  const tous = COLONNES_D_IDENTITE.map(([t, c]) => `select ${c} as u from ${t} where ${EST_INVITE(c)}`).join(" union ");
   const actifs = ACTIVITE.map(([t, c, quand]) => `select ${c} from ${t} where ${quand} >= ${ilYAUnAn}`).join(" union ");
-  const invites = (await db.execute(`select u from (${tous}) where u not in (${actifs})`)).rows.map((r) => String(r.u));
+  const invites = (await db.execute(`select u from (${TOUS_LES_INVITES}) where u not in (${actifs})`)).rows.map((r) => String(r.u));
 
   const [adresses, retours, signalements] = await db.batch(
     [
@@ -83,19 +84,7 @@ export async function appliquerLaConservation(db: Client, maintenantMs = Date.no
     "write",
   );
 
-  if (invites.length > 0) {
-    const liste = JSON.stringify(invites);
-    await db.batch(
-      [
-        { sql: "update retour_joueur set pseudo = 'Anonyme' where username in (select value from json_each(?))", args: [liste] },
-        ...COLONNES_D_IDENTITE.map(([t, c]) => ({
-          sql: `update ${t} set ${c} = '${ANONYME}' || substr(${c}, instr(${c}, '|') + 1) where ${c} in (select value from json_each(?))`,
-          args: [liste],
-        })),
-      ],
-      "write",
-    );
-  }
+  await anonymiser(db, invites);
 
   return {
     adresses: adresses.rowsAffected,
@@ -103,4 +92,42 @@ export async function appliquerLaConservation(db: Client, maintenantMs = Date.no
     signalements: signalements.rowsAffected,
     invites: invites.length,
   };
+}
+
+/**
+ * « demo:Pseudo|a1b2c3 » devient « demo:Anonyme|a1b2c3 » partout, et le
+ * pseudo signé d'un retour devient « Anonyme ». Le geste de la purge d'un an,
+ * et celui de Debug qui efface un pseudo — le même, pour que les deux ne
+ * divergent pas.
+ */
+export async function anonymiser(db: Client, invites: readonly string[]): Promise<void> {
+  if (invites.length === 0) return;
+  const liste = JSON.stringify(invites);
+  await db.batch(
+    [
+      { sql: "update retour_joueur set pseudo = 'Anonyme' where username in (select value from json_each(?))", args: [liste] },
+      ...COLONNES_D_IDENTITE.map(([t, c]) => ({
+        sql: `update ${t} set ${c} = '${ANONYME}' || substr(${c}, instr(${c}, '|') + 1) where ${c} in (select value from json_each(?))`,
+        args: [liste],
+      })),
+    ],
+    "write",
+  );
+}
+
+/**
+ * Efface un pseudo d'invité choisi dans Debug — injurieux, ou demandé par la
+ * personne : chacune des identités qui l'ont porté (une par connexion) est
+ * anonymisée comme le fait la purge d'un an. Rend combien il y en avait.
+ *
+ * Le cookie de qui joue encore sous ce pseudo, lui, reste valable : ses
+ * prochaines parties le réécriront. Rien ne révoque une session d'invité.
+ */
+export async function effacerLePseudo(db: Client, pseudo: string): Promise<number> {
+  const prefixe = `demo:${pseudo}|`;
+  // substr plutôt que like : un « _ » ou un « % » du pseudo n'y est pas un joker.
+  const rangees = await db.execute({ sql: `select u from (${TOUS_LES_INVITES}) where substr(u, 1, length(?)) = ?`, args: [prefixe, prefixe] });
+  const invites = rangees.rows.map((r) => String(r.u));
+  await anonymiser(db, invites);
+  return invites.length;
 }

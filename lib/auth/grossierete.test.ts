@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { estGrossier } from "./grossierete";
+import { estDouteux, estGrossier } from "./grossierete";
 
 describe("les pseudos injurieux", () => {
   it("sont refusés, en français comme en anglais, même déguisés", () => {
@@ -13,6 +13,11 @@ describe("les pseudos injurieux", () => {
     for (const p of ["Léa", "Conan", "Constance", "Scunthorpe", "Cassandra", "Bassiste", "Nicolas", "Putéolan", "Pierre", "Tony", "Chat", "Négroni"]) {
       assert.equal(estGrossier(p), false, p);
     }
+  });
+
+  it("se relisent dans Debug, même passés : le filtre ample signale ce que le strict laisse", () => {
+    for (const p of ["Conan", "Constance", "Connard", "Pr0utMerdeux"]) assert.ok(estDouteux(p), p);
+    for (const p of ["Léa", "Pierre", "Tony", "Chat", "Nicolas"]) assert.equal(estDouteux(p), false, p);
   });
 
   it("refusent l'entrée sans compte", async () => {

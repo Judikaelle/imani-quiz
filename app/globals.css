@@ -7294,3 +7294,92 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   border-bottom: 0.55rem solid transparent;
   border-right: 0.8rem solid #2b0f52;
 }
+
+/* ---------------------------------------------------------------------------
+   LE PANNEAU D'ADMINISTRATION — /debug (components/debug/coque.tsx).
+   ---------------------------------------------------------------------------
+   Pas l'habit du jeu : des plans à plat, des traits d'un pixel, des titres en
+   phrase, des chiffres alignés. Les couleurs sont fixes — l'apparence choisie
+   dans Options n'a rien à faire ici — et la maquette validée par Pierre le
+   14 décembre 2026 les nomme ainsi. Les widgets du jeu montés dans ce cadre
+   (le corpus, le Banc de l'Arène…) lisent `--card`, `--border` : ils sont
+   redirigés vers les mêmes plans, et leurs cartes et gélules aplaties.
+   --------------------------------------------------------------------------- */
+.admin {
+  --nuit: #130b22;
+  --plan: #1b1130;
+  --plan-2: #22163b;
+  --trait: #33244f;
+  --texte: #efe9fa;
+  --doux: #a495c2;
+  --pale: #6f6390;
+  --violet: #a46bff;
+  --or: #ffc63d;
+  --cyan: #1fb8de;
+  --rose: #ff5fa8;
+  --vert: #2ecc7e;
+  --rouge: #ff5a63;
+  --background: var(--nuit);
+  --foreground: var(--texte);
+  --muted-foreground: var(--doux);
+  --border: var(--trait);
+  --card: var(--plan);
+  --accent: var(--plan-2);
+  background: var(--nuit);
+  color: var(--texte);
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: "tnum" 1;
+}
+
+.admin :focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.admin .candy-card,
+.admin .candy-panel {
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  box-shadow: none;
+  background: var(--plan);
+}
+
+.admin .candy-btn {
+  border-width: 1px;
+  border-radius: 8px;
+  box-shadow: none;
+  font-weight: 500;
+}
+
+.admin .candy-btn:hover:not(:disabled),
+.admin .candy-btn:active:not(:disabled),
+.admin .candy-btn:disabled {
+  transform: none;
+  box-shadow: none;
+}
+
+.admin .font-black {
+  font-weight: 600;
+}
+
+@keyframes admin-pouls {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.admin-pouls::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vert);
+  animation: admin-pouls 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-pouls::before {
+    animation: none;
+  }
+}
