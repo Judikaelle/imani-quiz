@@ -9,7 +9,9 @@ import {
   type ReglagesDeLaPartie,
   SITUATIONS_FABRIQUEES,
   type SituationFabriquee,
+  TABLES_DE_CONFIANCE,
 } from "@/lib/debug/partie-fabriquee";
+import type { MomentDeLaConfiance } from "@/lib/multi/arene";
 import { CONFIDENCE_OPTIONS, type Confidence } from "@/lib/quiz/confidence";
 
 /**
@@ -31,7 +33,11 @@ import { CONFIDENCE_OPTIONS, type Confidence } from "@/lib/quiz/confidence";
 const A_VERIFIER = [
   "Le reveal va moins vite (tempo 1,4), du vol des figures au classement",
   "La question paraît simplement, en fondu",
-  "Confiance d’abord (« toujours », mises 🎲😕 des autres) : les bulles pop une à une, la 🎯 en dernier, cerclée d’or ; puis la question, puis les propositions",
+  "Les situations de confiance (« Situation de confiance ») : chacune révèle les confiances à son moment — avant la question, juste avant le verdict, en chute, ou au sort de chacun",
+  "Aucune confiance ne se voit sur les plaques avant son moment",
+  "À son sort, chaque bulle revient — sans points dedans",
+  "Les étiquettes « Si c’est ça… » sont à la même distance de leur tuile, dessus comme dessous",
+  "La vedette : bulle dorée, plus grosse, sous le projecteur, et l’accroche en deux temps (« Léa ne doute pas. » … « Les autres, si. »)",
   "Les tuiles paraissent et montent doucement à leur place — ni chute, ni écrasement, ni poussière",
   "Plus de « Clac ! » quand une trappe s'ouvre, et la jointure des battants est à peine visible",
   "Plus de noir : voile violet léger, tuiles tombées pâles, salle claire",
@@ -45,7 +51,7 @@ const A_VERIFIER = [
   "Au verdict : une onde dorée, puis des confettis qui retombent",
   "Aucun chevauchement relevé pendant toute la question",
 ];
-const CLE_DES_VERIFS = "debug-arene-verifs-2";
+const CLE_DES_VERIFS = "debug-arene-verifs-3";
 
 /** Les paires d'éléments qui ne doivent pas se recouvrir — les mêmes que la sonde du 1er décembre. */
 const GROUPES: Record<string, string> = {
@@ -75,7 +81,7 @@ export function BancDeLArene({ moi }: { moi: string }) {
   // Outils et la barre des onglets du debug, et prenait leurs clics (trois
   // parcours refusés à la poussée du 9 décembre 2026). Le plein écran se coche.
   const [pleinEcran, setPleinEcran] = useState(false);
-  const [prelude, setPrelude] = useState<boolean | null>(null);
+  const [moment, setMoment] = useState<MomentDeLaConfiance | null>(null);
   const [panneau, setPanneau] = useState(true);
   const [voirChevauchements, setVoirChevauchements] = useState(true);
   const [chevauchements, setChevauchements] = useState<string[]>([]);
@@ -196,14 +202,15 @@ export function BancDeLArene({ moi }: { moi: string }) {
       <div ref={scene} className="relative min-w-0 flex-1 overflow-hidden" style={{ transform: "translate(0)" }}>
         <RevealMulti
           key={prise}
-          partieId="debug-arene"
+          // Le tirage change aussi la partie : la formule de l'accroche en dépend (`tourDeLAccroche`).
+          partieId={`debug-arene-${reglages.graine}`}
           etat={partie.etat}
           recap={partie.recap}
           classement={partie.classement}
           username={moi}
           playFx={playFx}
           horlogeImposee={t}
-          preludeImpose={prelude}
+          momentImpose={moment}
           // À la fin de la question, le projecteur demande la suite : ici, on s'arrête.
           onAvancer={() => setEnLecture(false)}
           onVoirClassement={() => {}}
@@ -319,22 +326,44 @@ export function BancDeLArene({ moi }: { moi: string }) {
                     </button>
                   ))}
                 </div>
+                <div className="flex flex-col gap-1" data-banc-tables-de-confiance="">
+                  <span className="text-xs">Situation de confiance (la table entière, écrite d’avance)</span>
+                  <div className="flex flex-wrap gap-1">
+                    <button type="button" className={bouton} style={choisi(reglages.tableDeConfiance === null)} onClick={() => regler({ tableDeConfiance: null })}>
+                      aucune
+                    </button>
+                    {TABLES_DE_CONFIANCE.map((x) => (
+                      <button
+                        key={x.id}
+                        type="button"
+                        className={bouton}
+                        style={choisi(reglages.tableDeConfiance === x.id)}
+                        title={`La confiance se révèle ${x.moment}`}
+                        onClick={() => regler({ tableDeConfiance: x.id, joueurs: x.places.length })}
+                      >
+                        {x.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className="w-20 text-xs">Confiance d’abord</span>
+                  <span className="w-20 text-xs">Moment</span>
                   {(
                     [
                       [null, "selon la table"],
-                      [true, "toujours"],
-                      [false, "jamais"],
+                      ["avant", "avant"],
+                      ["avant-le-verdict", "juste avant le verdict"],
+                      ["chute", "en chute"],
+                      ["au-sort", "au sort"],
                     ] as const
                   ).map(([v, label]) => (
                     <button
                       key={label}
                       type="button"
                       className={bouton}
-                      style={choisi(prelude === v)}
+                      style={choisi(moment === v)}
                       onClick={() => {
-                        setPrelude(v);
+                        setMoment(v);
                         regler({});
                       }}
                     >
@@ -347,7 +376,7 @@ export function BancDeLArene({ moi }: { moi: string }) {
                   Dernière question (annonce + récap de fin)
                 </label>
                 <button type="button" className={`${bouton} self-start`} style={choisi(false)} onClick={() => regler({ graine: reglages.graine + 1 })}>
-                  🎲 Autre tirage des autres
+                  🎲 Autre tirage (et autre accroche)
                 </button>
               </fieldset>
 

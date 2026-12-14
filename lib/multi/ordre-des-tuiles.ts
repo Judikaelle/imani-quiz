@@ -41,7 +41,7 @@ export function lireOrdresVus(partieId: string): Record<string, string[]> {
 }
 
 /** Une graine tirée du texte : FNV-1a, sur 32 bits. */
-function graineDe(texte: string): number {
+export function graineDe(texte: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < texte.length; i++) {
     h ^= texte.charCodeAt(i);

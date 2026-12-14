@@ -47,7 +47,75 @@ export interface ReglagesDeLaPartie {
    * (🎲, 😕) — pour qu'une seule personne détonne avec 🎯 (la confiance d'abord).
    */
   misesDesAutres: "hasard" | "basses";
+  /**
+   * Une table écrite d'avance pour la question montrée — chaque réponse et
+   * chaque confiance, moi compris —, celle des situations de la maquette « La
+   * confiance au reveal » (14 décembre 2026). Elle passe avant la situation,
+   * ma réponse, les mises des autres et le nombre de joueurs. Null : la table
+   * se tire comme avant.
+   */
+  tableDeConfiance: IdDeTable | null;
 }
+
+/** Une place à la table : la bonne réponse, ou la fausse n° 0, 1, 2 ; et la confiance. */
+type Place = { r: "bonne" | 0 | 1 | 2; c: Confidence };
+
+export type IdDeTable = "ego" | "seul-sur" | "coup-de-bol" | "hecatombe" | "carton-timide" | "troupeau-sur" | "tout-perdu" | "banale";
+
+/**
+ * Les situations de la maquette, chacune avec le moment où sa confiance se
+ * révèle (lib/multi/arene.ts, `revelationDeConfiance`). Moi d'abord.
+ */
+export const TABLES_DE_CONFIANCE: { id: IdDeTable; label: string; moment: string; places: Place[] }[] = [
+  {
+    id: "ego",
+    label: "L'ego puni",
+    moment: "avant",
+    places: [{ r: 0, c: "certain" }, { r: "bonne", c: "unsure" }, { r: 1, c: "low" }, { r: "bonne", c: "low" }, { r: 2, c: "unsure" }],
+  },
+  {
+    id: "seul-sur",
+    label: "Une voix sûre contre la table",
+    moment: "avant",
+    places: [{ r: 0, c: "unsure" }, { r: "bonne", c: "certain" }, { r: 0, c: "low" }, { r: 1, c: "unsure" }, { r: 0, c: "low" }, { r: 2, c: "unsure" }],
+  },
+  {
+    id: "hecatombe",
+    label: "L'hécatombe des yeux fermés",
+    moment: "juste avant le verdict",
+    places: [{ r: 0, c: "certain" }, { r: 1, c: "certain" }, { r: 0, c: "high" }, { r: 2, c: "certain" }, { r: 1, c: "high" }, { r: 0, c: "certain" }],
+  },
+  {
+    id: "troupeau-sur",
+    label: "Le troupeau qui y croit",
+    moment: "juste avant le verdict",
+    places: [{ r: 0, c: "high" }, { r: 0, c: "certain" }, { r: 0, c: "high" }, { r: 0, c: "certain" }, { r: "bonne", c: "medium" }],
+  },
+  {
+    id: "coup-de-bol",
+    label: "Le coup de bol",
+    moment: "en chute",
+    places: [{ r: 0, c: "high" }, { r: 0, c: "medium" }, { r: "bonne", c: "low" }, { r: 1, c: "medium" }, { r: 2, c: "high" }],
+  },
+  {
+    id: "carton-timide",
+    label: "Le carton timide",
+    moment: "en chute",
+    places: [{ r: "bonne", c: "unsure" }, { r: "bonne", c: "low" }, { r: "bonne", c: "unsure" }, { r: "bonne", c: "low" }, { r: "bonne", c: "unsure" }],
+  },
+  {
+    id: "tout-perdu",
+    label: "Tout misé, tout perdu",
+    moment: "en chute",
+    places: [{ r: "bonne", c: "medium" }, { r: "bonne", c: "high" }, { r: "bonne", c: "unsure" }, { r: "bonne", c: "high" }, { r: 2, c: "certain" }],
+  },
+  {
+    id: "banale",
+    label: "Une table sans histoire",
+    moment: "au sort de chacun",
+    places: [{ r: "bonne", c: "high" }, { r: 0, c: "medium" }, { r: "bonne", c: "medium" }, { r: 1, c: "unsure" }, { r: "bonne", c: "certain" }],
+  },
+];
 
 export const REGLAGES_PAR_DEFAUT: ReglagesDeLaPartie = {
   joueurs: 6,
@@ -58,6 +126,7 @@ export const REGLAGES_PAR_DEFAUT: ReglagesDeLaPartie = {
   finale: false,
   graine: 1,
   misesDesAutres: "hasard",
+  tableDeConfiance: null,
 };
 
 /** Les autres de la table, dans l'ordre où ils s'assoient. */
@@ -134,7 +203,8 @@ export function partieFabriquee(
   r: ReglagesDeLaPartie,
   moi: string,
 ): { etat: EtatDePartie; recap: LigneDeRecap[]; classement: LigneDeClassement[] } {
-  const nAutres = Math.max(1, Math.min(7, r.joueurs - 1));
+  const table = TABLES_DE_CONFIANCE.find((x) => x.id === r.tableDeConfiance) ?? null;
+  const nAutres = table ? table.places.length - 1 : Math.max(1, Math.min(7, r.joueurs - 1));
   const usernames = [moi, ...AUTRES.slice(0, nAutres)];
   const total = r.finale ? r.index + 1 : r.index + 2;
   const questions = Array.from({ length: total }, (_, k) => questionDe(k));
@@ -147,7 +217,13 @@ export function partieFabriquee(
       const autre = j - 1;
       let juste: boolean;
       let mise: Confidence;
-      if (j === 0 && montree) {
+      let choix: string | null = null;
+      if (table && montree) {
+        const place = table.places[j];
+        juste = place.r === "bonne";
+        mise = place.c;
+        choix = place.r === "bonne" ? q.answer : q.choices!.filter((c) => c !== q.answer)[place.r];
+      } else if (j === 0 && montree) {
         if (r.moi === "silence") return;
         juste = r.moi === "juste";
         mise = r.maMise;
@@ -170,7 +246,7 @@ export function partieFabriquee(
         username: u,
         questionId: q.id,
         correct: juste,
-        choice: juste ? q.answer : mauvaiseReponse(q, montree ? r.situation : "partage", autre + k),
+        choice: choix ?? (juste ? q.answer : mauvaiseReponse(q, montree ? r.situation : "partage", autre + k)),
         confidence: mise,
         answeredAtMs: ms,
         stakedAtMs: ms + 400,

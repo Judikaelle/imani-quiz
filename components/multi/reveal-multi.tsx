@@ -17,7 +17,22 @@ import { mancheDe, type SonDuRecap, sonsDe, sonsDesEmotes, tempsDe } from "@/lib
 import { sonnerEmote } from "@/lib/figure/sons-d-emotes";
 import { SceneColonnes, SceneFace, SceneUrnes } from "@/components/multi/reveal-petites-tables";
 import { SceneArene } from "@/components/multi/arene";
-import { ALLURE_DE_LA_COURSE, DUREE_DU_VOL_MS, feteDe, histoireSansAutocollants, horlogeDeLArene, numeroDeLaCourse, PRELUDE_DE_CONFIANCE_MS, preludeDeConfiance } from "@/lib/multi/arene";
+import {
+  ALLURE_DE_LA_COURSE,
+  CHUTE_APRES_LE_VERDICT_MS,
+  DUREE_DE_LA_CHUTE_MS,
+  DUREE_DU_VOL_MS,
+  dureeAvantLeVerdict,
+  feteDe,
+  histoireSansAutocollants,
+  horlogeDeLArene,
+  type MomentDeLaConfiance,
+  numeroDeLaCourse,
+  PRELUDE_DE_CONFIANCE_MS,
+  quandSaConfianceSeRevele,
+  revelationDeConfiance,
+  tourDeLAccroche,
+} from "@/lib/multi/arene";
 import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
 import { SceneBataille } from "@/components/multi/bataille-au-temps";
 import { RecapGrosPlan } from "@/components/multi/recap-gros-plan";
@@ -57,7 +72,7 @@ export function RevealMulti({
   onAvancer,
   onVoirClassement,
   horlogeImposee = null,
-  preludeImpose = null,
+  momentImpose = null,
 }: {
   /** Pour retrouver l'ordre où ce joueur a vu les propositions. */
   partieId: string;
@@ -77,8 +92,8 @@ export function RevealMulti({
    * une partie fabriquée (components/debug/banc-de-l-arene.tsx).
    */
   horlogeImposee?: number | null;
-  /** Le debug force (vrai) ou interdit (faux) la révélation des confiances d'abord ; null : la table en décide. */
-  preludeImpose?: boolean | null;
+  /** Le debug impose le moment où les confiances se révèlent ; null : la table en décide. */
+  momentImpose?: MomentDeLaConfiance | null;
 }) {
   const tr = useT();
   const m = tr.multi.reveal;
@@ -161,17 +176,26 @@ export function RevealMulti({
     const T = tempsDe(M);
     return { M, T, sons: sonsDe(M, T), emotes: sonsDesEmotes(M, T) };
   }, [finale, classement, joueurs, recap, recapMots]);
-  // LA CONFIANCE D'ABORD, dans l'Arène, quand quelqu'un détonne (lib/multi/arene.ts) :
-  // les confiances se révèlent avant la question, et tout le reste part d'autant plus tard.
-  const prelude = useMemo(
-    () => (ligne && format === "arene" ? preludeDeConfiance(ligne, joueurs, preludeImpose) : null),
-    [ligne, format, joueurs, preludeImpose],
+  // LES MOMENTS DE LA CONFIANCE, dans l'Arène (lib/multi/arene.ts) : selon la table, les
+  // confiances se révèlent avant la question, juste avant le verdict, en chute après lui,
+  // ou au sort de chacun. Les deux premiers et le dernier allongent la question.
+  const revelation = useMemo(
+    () => (ligne && format === "arene" ? revelationDeConfiance(ligne, joueurs, momentImpose) : null),
+    [ligne, format, joueurs, momentImpose],
   );
-  const decalage = prelude ? PRELUDE_DE_CONFIANCE_MS : 0;
-  // Il commence quand la question commencerait : après l'annonce, à la finale.
+  const decalage = revelation?.moment === "avant" ? PRELUDE_DE_CONFIANCE_MS : 0;
+  // Le prélude commence quand la question commencerait : après l'annonce, à la finale.
   const debutDuPrelude = debutDesTuiles(finale) - DEBUT_DES_TUILES_MS;
+  // Les figures posées sur leurs tuiles : la première trappe attend, et la confiance « juste avant » s'y glisse.
+  const finDeLaPose = debutDesTuiles(finale) + decalage + joueurs.length * CHUTE_PAR_FIGURE_MS + (format === "arene" ? DUREE_DU_VOL_MS : 0);
+  const pauseAvantLeVerdict = revelation ? dureeAvantLeVerdict(revelation) : 0;
   // Tenu par sa valeur : un nouvel objet à chaque battement relancerait le peintre de la salle.
-  const preludeDeLaScene = useMemo(() => (prelude ? { p: prelude, debut: debutDuPrelude } : null), [prelude, debutDuPrelude]);
+  // La formule de l'accroche tourne pendant la partie : une autre à chaque fois que la même histoire revient.
+  const tour = useMemo(
+    () => (revelation ? tourDeLAccroche(revelation.histoire, recap.slice(0, index), joueurs, partieId) : 0),
+    [revelation, recap, index, joueurs, partieId],
+  );
+  const confianceDeLaScene = useMemo(() => (revelation ? { r: revelation, debutDuPrelude, tour } : null), [revelation, debutDuPrelude, tour]);
   // Les trappes et le face-à-face : quand chaque tuile tombe, puis la bonne
   // (lib/multi/trappes.ts). Le verdict de la frise vient d'elles.
   const trappes = useMemo(() => {
@@ -184,15 +208,18 @@ export function RevealMulti({
       series: seriesAvant(recap, index, joueurs),
       // Dans l'Arène, les figures volent jusqu'à leur tuile : la première
       // trappe attend qu'elles s'y soient posées (lib/multi/arene.ts).
-      finChute: debutDesTuiles(finale) + decalage + joueurs.length * CHUTE_PAR_FIGURE_MS + (format === "arene" ? DUREE_DU_VOL_MS : 0),
+      finChute: finDeLaPose + pauseAvantLeVerdict,
       finale,
       moi: username,
       mots: tr.multi.si,
     });
-  }, [ligne, avant, joueurs, recap, index, finale, username, format, tr.multi.si, decalage]);
+  }, [ligne, avant, joueurs, recap, index, finale, username, tr.multi.si, finDeLaPose, pauseAvantLeVerdict]);
   const frise = useMemo(
-    () => (histoire ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale, grosPlan?.T.fin, decalage) : null),
-    [histoire, joueurs.length, format, course, trappes, finale, grosPlan, decalage],
+    () =>
+      histoire
+        ? friseDe(histoire, joueurs.length, format, course?.duree, trappes?.verdict, finale, grosPlan?.T.fin, decalage, revelation?.moment === "chute" ? DUREE_DE_LA_CHUTE_MS : 0)
+        : null,
+    [histoire, joueurs.length, format, course, trappes, finale, grosPlan, decalage, revelation],
   );
   // Les sons de la course : un dépassement sur plusieurs à la fois suffit.
   const sonsDeLaCourse = useMemo(() => {
@@ -226,6 +253,16 @@ export function RevealMulti({
   useEffect(() => {
     if (!frise || !histoire || !mouvements) return;
     top("tuiles", frise.tuiles, "boing", 0.6);
+    // Les confiances qui se révèlent : un petit claquement chacune, et la vedette qui tombe comme un couperet.
+    if (revelation && revelation.moment !== "au-sort") {
+      const debut = revelation.moment === "avant" ? debutDuPrelude : revelation.moment === "avant-le-verdict" ? finDeLaPose : frise.verdict + CHUTE_APRES_LE_VERDICT_MS;
+      if (revelation.moment === "chute") top("confiance-chute", debut + 450, "stinger");
+      else
+        revelation.ordre.forEach((u) => {
+          const k = quandSaConfianceSeRevele(revelation, u);
+          if (k !== null) top(`confiance-${u}`, debut + k, u === revelation.vedette ? "stinger" : "pick2", u === revelation.vedette ? 1 : 0.45);
+        });
+    }
     // Chaque trappe, et le choc d'un 🎯 qui y tombe ; le face-à-face.
     trappes?.chutes.forEach((c, k) => {
       top(`trappe-${k}`, c.t, "next", 0.7);
@@ -336,7 +373,7 @@ export function RevealMulti({
     <div className={`candy-card relative flex shrink-0 items-center gap-4 px-8 ${enArene ? "mb-4 justify-center py-4 text-center" : "mb-6 py-6"}`}>
       <p className={`min-w-0 flex-1 break-words font-extrabold leading-snug ${enArene ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}>
         {enArene ? (
-          <EnonceRevele key={ligne.question.id} texte={ligne.question.question} elapsed={elapsed} debut={prelude ? debutDuPrelude + decalage : 0} />
+          <EnonceRevele key={ligne.question.id} texte={ligne.question.question} elapsed={elapsed} debut={decalage ? debutDuPrelude + decalage : 0} />
         ) : (
           ligne.question.question
         )}
@@ -424,7 +461,7 @@ export function RevealMulti({
         <SceneArene
           {...petiteTable}
           course={bataille && course.bataille ? { bataille, debut: frise.vagues + course.bataille.debut, eclair, fete } : null}
-          prelude={preludeDeLaScene}
+          confiance={confianceDeLaScene}
         />
       )}
       {gauche === "colonnes" && <SceneColonnes {...petiteTable} tempsLisible={tempsLisible} />}
@@ -556,7 +593,7 @@ export function RevealMulti({
  * simple ») : l'énoncé paraît en fondu en montant à peine. Une animation CSS,
  * calée sur l'horloge au montage : un écran qui arrive en cours de question le
  * trouve déjà là. `debut` : quand il paraît — plus tard quand les confiances se
- * révèlent d'abord (`preludeDeConfiance`, lib/multi/arene.ts).
+ * révèlent d'abord (`revelationDeConfiance`, lib/multi/arene.ts).
  */
 function EnonceRevele({ texte, elapsed, debut }: { texte: string; elapsed: number; debut: number }) {
   const [depart] = useState(elapsed);

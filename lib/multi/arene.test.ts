@@ -1,4 +1,6 @@
 import { dictionnaire } from "@/lib/i18n/dictionnaire";
+import { en as en_ } from "@/lib/i18n/en";
+import { fr } from "@/lib/i18n/fr";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
@@ -9,7 +11,19 @@ import {
   MEDAILLE_A_LA_HANCHE,
   bulleDeConfianceA,
   PRELUDE_DE_CONFIANCE_MS,
-  preludeDeConfiance,
+  accrocheA,
+  DUREE_DE_LA_CHUTE_MS,
+  dureeAvantLeVerdict,
+  projecteurDeConfianceA,
+  quandSaConfianceEstConnue,
+  quiDetonne,
+  tourDeLAccroche,
+  LARGEUR_D_UNE_BULLE,
+  placesDesBulles,
+  OMBRE_DE_LA_TUILE,
+  revelationDeConfiance,
+  type RevelationDeConfiance,
+  type TempsDeLaConfiance,
   quandSaConfianceSeRevele,
   auraA,
   placeDeLEtiquette,
@@ -724,6 +738,17 @@ describe("le reveal de l'Arène, revu le 1er décembre 2026", () => {
     }
   });
 
+  it("les étiquettes du dessus et du dessous sont à la même distance de leur tuile", () => {
+    const p = plan(["Canberra", "Sydney", "Melbourne", "Perth"]);
+    const ecarts = p.tuiles.map((t) => {
+      const e = placeDeLEtiquette(p, t.texte);
+      // Du bord VISIBLE de la tuile : dessous, son ombre pleine la prolonge.
+      return e.y < t.base.y ? t.base.y - t.base.h / 2 - e.y : e.y - (t.base.y + t.base.h / 2 + OMBRE_DE_LA_TUILE);
+    });
+    assert.ok(ecarts.length >= 4);
+    for (const e of ecarts) assert.equal(e, ecarts[0]);
+  });
+
   it("le drapeau du temps se plante à côté de sa coureuse, pas sur sa tête", () => {
     const p = plan(["Canberra", "Sydney", "Canberra", "Sydney", "Canberra", "Melbourne", "Canberra", "Sydney"], BONNE, [], "q-arene", true, "cou");
     const C = p.course!;
@@ -788,43 +813,208 @@ describe("le reveal de l'Arène, revu le 1er décembre 2026", () => {
 
 });
 
-describe("la confiance d'abord", () => {
-  const q = question(["Canberra", "Sydney", "Perth", "Sydney"], BONNE, ["certain", "low", "unsure", "low"]);
-  const joueurs = NOMS.slice(0, 4);
-
-  it("forcée, elle révèle les confiances de la plus basse à la plus haute, la plus haute en dernier", () => {
-    const p = preludeDeConfiance(q, joueurs, true)!;
-    assert.deepEqual(p.ordre, ["pierre", "sami", "lea", "tony"]);
-    const quand = p.ordre.map((u) => quandSaConfianceSeRevele(p, u)!);
-    for (let k = 1; k < quand.length; k++) assert.ok(quand[k] > quand[k - 1], `${p.ordre[k]} après ${p.ordre[k - 1]}`);
-    assert.ok(quand[3] - quand[2] > quand[2] - quand[1], "un temps de suspense avant la dernière");
+describe("les moments de la confiance", () => {
+  const S = "Sydney";
+  const M = "Melbourne";
+  const P = "Perth";
+  const moment = (choix: (string | null)[], mises: Confidence[]) => revelationDeConfiance(question(choix, BONNE, mises), NOMS.slice(0, choix.length));
+  const temps = (r: RevelationDeConfiance, debut: number, sorts: Record<string, number | null>): TempsDeLaConfiance => ({
+    r,
+    debut,
+    sort: (u) => sorts[u] ?? null,
   });
 
-  it("interdite, ou sans assez de réponses, elle n'a pas lieu", () => {
-    assert.equal(preludeDeConfiance(q, joueurs, false), null);
-    assert.equal(preludeDeConfiance(question(["Canberra"], BONNE, ["certain"]), NOMS.slice(0, 1), true), null);
+  it("une seule personne sûre d'elle face à une table qui doute : avant la question, elle en dernier", () => {
+    const r = moment([S, BONNE, M, BONNE, P], ["certain", "unsure", "low", "low", "unsure"]);
+    assert.equal(r.moment, "avant");
+    assert.equal(r.histoire, "seul-sur");
+    assert.equal(r.vedette, "tony");
+    assert.equal(r.ordre[r.ordre.length - 1], "tony");
+    const quand = r.ordre.map((u) => quandSaConfianceSeRevele(r, u)!);
+    for (let k = 1; k < quand.length; k++) assert.ok(quand[k] > quand[k - 1], `${r.ordre[k]} après ${r.ordre[k - 1]}`);
+    assert.ok(quand[4] - quand[3] > quand[3] - quand[2], "un temps de suspense avant la vedette");
   });
 
-  it("chaque bulle paraît à son tour, claque plus fort pour la dernière, et tout est effacé quand la question paraît", () => {
-    const p = preludeDeConfiance(q, joueurs, true)!;
-    for (const u of p.ordre) {
-      const t = quandSaConfianceSeRevele(p, u)!;
-      assert.equal(bulleDeConfianceA(p, u, t - 1), null, `${u} : pas avant son tour`);
-      assert.ok(bulleDeConfianceA(p, u, t + 600)!.a === 1, `${u} : là après son tour`);
-      assert.equal(bulleDeConfianceA(p, u, PRELUDE_DE_CONFIANCE_MS), null, `${u} : effacée à la fin du prélude`);
+  it("l'inverse aussi : une seule personne qui doute face à une table sûre d'elle", () => {
+    const r = moment([S, BONNE, M, BONNE], ["high", "certain", "low", "high"]);
+    assert.equal(r.moment, "avant");
+    assert.equal(r.histoire, "seul-a-douter");
+    assert.equal(r.vedette, "lea");
+  });
+
+  it("à deux, personne ne détonne", () => {
+    assert.equal(quiDetonne({ tony: "certain", pierre: "low" }), null);
+    assert.equal(moment([S, BONNE], ["certain", "low"]).moment, "au-sort");
+  });
+
+  it("presque toute la table sûre d'elle, sur des tuiles différentes : juste avant le verdict", () => {
+    const r = moment([S, M, S, P, M, S], ["certain", "certain", "high", "certain", "high", "certain"]);
+    assert.equal(r.moment, "avant-le-verdict");
+    assert.equal(r.histoire, "tous-surs");
+    assert.equal(r.vedette, null);
+  });
+
+  it("un troupeau sûr de lui sur une seule tuile : juste avant le verdict — sans lire qui a bon", () => {
+    const faux = moment([S, S, S, S, BONNE], ["high", "certain", "high", "certain", "medium"]);
+    assert.equal(faux.moment, "avant-le-verdict");
+    assert.equal(faux.histoire, "troupeau-sur");
+    // Le même troupeau sur la bonne réponse se révèle au même moment : rien ne s'y devine.
+    const juste = moment([BONNE, BONNE, BONNE, BONNE, S], ["high", "certain", "high", "certain", "medium"]);
+    assert.equal(juste.moment, "avant-le-verdict");
+  });
+
+  it("la seule bonne réponse, au hasard : en chute, sur elle", () => {
+    const r = moment([S, S, BONNE, M, P], ["high", "medium", "low", "medium", "high"]);
+    assert.equal(r.moment, "chute");
+    assert.equal(r.histoire, "coup-de-bol");
+    assert.equal(r.vedette, "lea");
+  });
+
+  it("tout le monde a bon sans y croire : en chute, toute la table", () => {
+    const r = moment([BONNE, BONNE, BONNE, BONNE], ["unsure", "low", "unsure", "low"]);
+    assert.equal(r.moment, "chute");
+    assert.equal(r.histoire, "carton-timide");
+    assert.equal(r.vedette, null);
+  });
+
+  it("la table a trouvé, une personne s'est trompée les yeux fermés : en chute, sur elle", () => {
+    const r = moment([BONNE, BONNE, BONNE, BONNE, P], ["medium", "high", "unsure", "high", "certain"]);
+    assert.equal(r.moment, "chute");
+    assert.equal(r.histoire, "tout-perdu");
+    assert.equal(r.vedette, "ines");
+  });
+
+  it("une table sans histoire : au sort de chacun", () => {
+    const r = moment([BONNE, S, BONNE, M, BONNE], ["high", "medium", "medium", "unsure", "certain"]);
+    assert.equal(r.moment, "au-sort");
+    assert.equal(r.histoire, null);
+  });
+
+  it("le debug impose un moment", () => {
+    const q = question([BONNE, S, BONNE, M], BONNE, ["high", "medium", "medium", "unsure"]);
+    const j = NOMS.slice(0, 4);
+    assert.equal(revelationDeConfiance(q, j, "avant").moment, "avant");
+    assert.equal(revelationDeConfiance(q, j, "avant").vedette, "tony", "la plus haute confiance, faute de mieux");
+    assert.equal(revelationDeConfiance(q, j, "chute").moment, "chute");
+    const bol = question([S, S, BONNE, M], BONNE, ["high", "medium", "low", "medium"]);
+    assert.equal(revelationDeConfiance(bol, j, "au-sort").moment, "au-sort", "« au sort » coupe la chute");
+  });
+
+  it("avant son moment, aucune confiance ne se voit ; après, toutes", () => {
+    const r = moment([S, BONNE, M, BONNE, P], ["certain", "unsure", "low", "low", "unsure"]);
+    const c = temps(r, 1_000, { tony: 9_000, pierre: 9_000, lea: 8_000, sami: 9_000, ines: 8_500 });
+    for (const u of r.ordre) {
+      const quand = quandSaConfianceEstConnue(c, u)!;
+      assert.ok(quand >= c.debut && quand < c.debut + PRELUDE_DE_CONFIANCE_MS, `${u} : pendant le prélude`);
     }
-    const derniere = p.ordre[3];
-    const t = quandSaConfianceSeRevele(p, derniere)! + 600;
-    assert.ok(bulleDeConfianceA(p, derniere, t)!.s > bulleDeConfianceA(p, p.ordre[0], t)!.s, "la dernière est plus grande");
-    assert.ok(quandSaConfianceSeRevele(p, derniere)! + 600 < PRELUDE_DE_CONFIANCE_MS, "on a le temps de la voir");
+    // Au sort de chacun, elle se voit à son sort — pas avant.
+    const banal = moment([BONNE, S, BONNE, M, BONNE], ["high", "medium", "medium", "unsure", "certain"]);
+    const cb = temps(banal, 0, { tony: 9_000, pierre: 7_000, lea: 9_000, sami: 7_500, ines: 9_000 });
+    assert.equal(quandSaConfianceEstConnue(cb, "pierre"), 7_000);
+    assert.equal(bulleDeConfianceA(cb, "pierre", 6_999), null);
+    assert.ok(bulleDeConfianceA(cb, "pierre", 7_600)!.effet, "elle dit ce que la confiance a fait");
+    // Un silence ne se révèle jamais.
+    assert.equal(quandSaConfianceEstConnue(temps(banal, 0, {}), "tony"), null);
   });
 
-  it("la frise part d'autant plus tard : figures, verdict, course et fin", () => {
+  it("en chute, la vedette se révèle à la chute — et pas à son sort", () => {
+    const r = moment([S, S, BONNE, M, P], ["high", "medium", "low", "medium", "high"]);
+    const c = temps(r, 12_000, { tony: 9_000, pierre: 9_000, lea: 11_000, sami: 9_500, ines: 10_000 });
+    assert.equal(quandSaConfianceEstConnue(c, "lea"), 12_000);
+    assert.equal(bulleDeConfianceA(c, "lea", 11_200), null, "rien à son sort");
+    const b = bulleDeConfianceA(c, "lea", 12_600)!;
+    assert.ok(b.vedette && b.effet);
+    // Les autres, à leur sort, comme d'habitude.
+    assert.equal(quandSaConfianceEstConnue(c, "tony"), 9_000);
+  });
+
+  it("la vedette claque plus fort, sous le projecteur, et l'accroche vient en deux temps", () => {
+    const r = moment([S, BONNE, M, BONNE, P], ["certain", "unsure", "low", "low", "unsure"]);
+    const c = temps(r, 0, { tony: 9_000, pierre: 9_000, lea: 8_000, sami: 9_000, ines: 8_500 });
+    const t = quandSaConfianceSeRevele(r, "tony")! + 600;
+    assert.ok(bulleDeConfianceA(c, "tony", t)!.s > bulleDeConfianceA(c, "lea", t)!.s, "la vedette est plus grande");
+    assert.equal(bulleDeConfianceA(c, "tony", t)!.effet, false, "avant la question, rien ne dit encore ce qu'elle rapporte");
+    assert.ok(projecteurDeConfianceA(c, t) > 0.9);
+    assert.equal(projecteurDeConfianceA(c, PRELUDE_DE_CONFIANCE_MS + 10), 0, "éteint quand la question paraît");
+    assert.equal(accrocheA(c, 400)!.suite, false);
+    assert.equal(accrocheA(c, 1_200)!.suite, true);
+    assert.equal(accrocheA(c, PRELUDE_DE_CONFIANCE_MS), null);
+    assert.equal(accrocheA(temps(moment([BONNE, S, BONNE], ["high", "medium", "medium"]), 0, {}), 500), null, "sans histoire, pas d'accroche");
+  });
+
+  it("juste avant le verdict, le temps suit la table, et rien d'autre ne s'allonge", () => {
+    const quatre = moment([S, S, S, S, BONNE], ["high", "certain", "high", "certain", "medium"]);
+    const six = moment([S, M, S, P, M, S], ["certain", "certain", "high", "certain", "high", "certain"]);
+    assert.ok(dureeAvantLeVerdict(six) > dureeAvantLeVerdict(quatre));
+    assert.equal(dureeAvantLeVerdict(moment([BONNE, S, BONNE], ["high", "medium", "medium"])), 0);
+    const c = temps(six, 5_000, Object.fromEntries(NOMS.slice(0, 6).map((u) => [u, 20_000])));
+    for (const u of six.ordre) assert.equal(bulleDeConfianceA(c, u, 5_000 + dureeAvantLeVerdict(six)), null, `${u} : effacée avant le verdict`);
+  });
+
+  it("la frise part d'autant plus tard avec le prélude, et s'allonge après le verdict avec la chute", () => {
     const h = histoireSansAutocollants({ vedettes: [], surEnonce: null, troupeau: null });
     const sans = friseDe(h, 4, "arene", 3_000, 9_000);
     const avec = friseDe(h, 4, "arene", 3_000, 9_000 + PRELUDE_DE_CONFIANCE_MS, false, undefined, PRELUDE_DE_CONFIANCE_MS);
     assert.equal(avec.tuiles - sans.tuiles, PRELUDE_DE_CONFIANCE_MS);
     assert.equal(avec.fin - sans.fin, PRELUDE_DE_CONFIANCE_MS);
+    const chute = friseDe(h, 4, "arene", 3_000, 9_000, false, undefined, 0, DUREE_DE_LA_CHUTE_MS);
+    assert.equal(chute.verdict, sans.verdict, "le verdict ne bouge pas");
+    assert.equal(chute.tableau - sans.tableau, DUREE_DE_LA_CHUTE_MS);
+    assert.equal(chute.fin - sans.fin, DUREE_DE_LA_CHUTE_MS);
+  });
+
+  it("les bulles d'une tuile chargée se rangent côte à côte, sans se toucher ; une bulle seule ne bouge pas", () => {
+    const serrees = [
+      { x: 700, y: 200, s: 1 },
+      { x: 730, y: 205, s: 1 },
+      { x: 760, y: 200, s: 1 },
+    ];
+    const p = placesDesBulles([...serrees, { x: 1300, y: 600, s: 1 }]);
+    const xs = p.slice(0, 3).map((q) => q.x).sort((a, b) => a - b);
+    for (let k = 1; k < 3; k++) assert.ok(xs[k] - xs[k - 1] >= LARGEUR_D_UNE_BULLE - 0.01, "côte à côte");
+    assert.ok(Math.abs((xs[0] + xs[2]) / 2 - 730) < 1, "centrées sur le groupe");
+    assert.ok(p.slice(0, 3).every((q) => q.y === 200), "à la même hauteur");
+    assert.deepEqual(p[3], { x: 1300, y: 600 });
+  });
+
+  it("une bulle de la rangée du dessous, à la même abscisse, ne coupe pas le groupe du dessus", () => {
+    // L'hécatombe au banc : Jade, Tony, Sami sur Sydney ; Ines juste dessous, sur Perth.
+    const p = placesDesBulles([
+      { x: 884, y: 300, s: 1 },
+      { x: 920, y: 310, s: 1 },
+      { x: 926, y: 440, s: 1 },
+      { x: 960, y: 300, s: 1 },
+    ]);
+    const dessus = [p[0], p[1], p[3]].map((q) => q.x).sort((a, b) => a - b);
+    for (let k = 1; k < 3; k++) assert.ok(dessus[k] - dessus[k - 1] >= LARGEUR_D_UNE_BULLE - 0.01, "côte à côte");
+    assert.deepEqual(p[2], { x: 926, y: 440 }, "celle du dessous reste à sa place");
+  });
+
+  it("l'accroche tourne : chaque formule passe avant qu'une revienne, la même sur tous les écrans", () => {
+    const joueurs = NOMS.slice(0, 5);
+    const bol = question([S, S, BONNE, M, P], BONNE, ["high", "medium", "low", "medium", "high"]);
+    const banale = question([BONNE, S, BONNE, M, BONNE], BONNE, ["high", "medium", "medium", "unsure", "certain"]);
+    const n = fr.multi.arene.accroche.coupDeBol.length;
+    const vus = new Set<number>();
+    for (let k = 0; k < n; k++) {
+      // Des questions sans histoire entre deux coups de bol ne font pas tourner la formule.
+      const precedentes = Array.from({ length: k }, () => [bol, banale]).flat();
+      const tour = tourDeLAccroche("coup-de-bol", precedentes, joueurs, "partie-1");
+      assert.equal(tour, tourDeLAccroche("coup-de-bol", precedentes, joueurs, "partie-1"), "le même partout");
+      vus.add(tour % n);
+    }
+    assert.equal(vus.size, n, "toutes les formules passent");
+    const departs = new Set(["a", "b", "c", "d", "e", "f"].map((g) => tourDeLAccroche("coup-de-bol", [], joueurs, g) % n));
+    assert.ok(departs.size > 1, "deux parties ne partent pas toutes de la même");
+  });
+
+  it("chaque situation a plusieurs formules, autant en anglais qu'en français, toutes remplies", () => {
+    for (const [cle, liste] of Object.entries(fr.multi.arene.accroche)) {
+      const en = en_.multi!.arene!.accroche![cle as keyof typeof fr.multi.arene.accroche]!;
+      assert.ok(liste.length >= 4, `${cle} : de la variété`);
+      assert.equal(en.length, liste.length, `${cle} : autant en anglais`);
+      for (const f of [...liste, ...en]) for (const l of f!("Léa")) assert.ok(l.trim(), `${cle} : une ligne vide`);
+    }
   });
 
   it("à la finale, l'annonce ne s'allonge pas : le prélude vient après elle", () => {

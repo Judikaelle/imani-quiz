@@ -3,6 +3,9 @@ import type { IdDeScene } from "@/lib/tuto/parcours";
 import { pluriel } from "../pluriel";
 import { histoireDuTuto } from "./histoire-du-tuto";
 
+/** Les formules d'une accroche : la grande phrase et sa chute, à partir du prénom de la vedette. */
+const formules = (...f: ((nom: string) => [string, string])[]) => f;
+
 export const multi = {
   bataille: {
     titre: "Bataille au temps",
@@ -47,6 +50,60 @@ export const multi = {
     troupeauDetail: (n: number, tuile: string) => `${n} sur « ${tuile} », et c'est faux`,
     isolee: "Une voix contre toutes ?",
     camps: "La table coupée en deux ?",
+    /**
+     * Les accroches des moments de la confiance (lib/multi/arene.ts, `revelationDeConfiance`) :
+     * la grande phrase, puis la chute. Plusieurs formules par situation, qui tournent pendant
+     * la partie (`tourDeLAccroche`) — Tony, 14 décembre 2026 : « de la diversité et du
+     * changement ». Le prénom en sujet et des verbes : jamais d'accord, ni rien de sexiste.
+     */
+    accroche: {
+      seulSur: formules(
+        (nom) => [`${nom} ne doute pas.`, "Les autres, si."],
+        (nom) => [`${nom} ne doute de rien.`, "Les autres, de tout."],
+        (nom) => [`${nom} en mettrait sa main au feu.`, "Les autres gardent leurs gants."],
+        (nom) => [`${nom} : 🎯`, "Le reste de la table : 🤷"],
+        (nom) => [`${nom} y va tout schuss.`, "Les autres tâtent la neige."],
+      ),
+      seulADouter: formules(
+        (nom) => [`${nom} n'y croit pas.`, "Les autres, à fond."],
+        (nom) => ["Toute la table fonce.", `${nom} regarde les freins.`],
+        (nom) => ["La table a signé les yeux fermés.", `${nom} lit les petites lignes.`],
+        (nom) => ["Ça crie victoire partout…", `…sauf chez ${nom}.`],
+      ),
+      tousSurs: formules(
+        () => ["Tout le monde est sûr.", "De choses différentes."],
+        () => ["Que des yeux fermés.", "Il va y avoir de la casse."],
+        () => ["Que des certitudes.", "Aucune ne se ressemble."],
+        () => ["Ça va faire mal.", "Reste à savoir à qui."],
+      ),
+      troupeauSur: formules(
+        () => ["Le troupeau y croit.", "Dur comme fer."],
+        () => ["Bêêê-ton armé.", "Le troupeau ne bougera pas."],
+        () => ["Le troupeau a parlé.", "D'une seule voix."],
+        () => ["Tout le monde suit le mouvement.", "Reste à savoir lequel."],
+      ),
+      coupDeBol: formules(
+        (nom) => [`${nom} avait bon…`, "…au hasard."],
+        (nom) => [`Le dé de ${nom}…`, "…en savait plus que toute la table."],
+        (nom) => [`${nom} avait raison.`, "Sans le savoir."],
+        () => ["Talent ?", "Non. Dé. 🎲"],
+        (nom) => [`La bonne étoile de ${nom}…`, "…a encore frappé."],
+      ),
+      cartonTimide: formules(
+        () => ["Carton plein…", "…et personne n'y croyait."],
+        () => ["100 % de bonnes réponses.", "0 % de confiance."],
+        () => ["Une table de génies…", "…qui s'ignorent."],
+        () => ["Tout le monde avait bon.", "Personne n'osait le dire."],
+        () => ["Syndrome de l'imposture…", "…niveau table entière."],
+      ),
+      toutPerdu: formules(
+        (nom) => [`${nom} était à côté…`, "…les yeux fermés."],
+        (nom) => [`${nom} y croyait dur comme fer.`, "Le fer a plié."],
+        (nom) => [`${nom} a tout misé.`, "Sur la mauvaise case."],
+        (nom) => [`Les yeux fermés, ${nom}…`, "…a raté la marche."],
+        (nom) => [`Confiance de ${nom} : 🎯`, "Résultat : 🕳️"],
+      ),
+    },
   },
   course: {
     vagues: {

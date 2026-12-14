@@ -36,6 +36,21 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
     date: "2026-12-14",
     nouveautes: [
       {
+        sorte: "nouveau",
+        fr: "Dans l'Arène, la confiance de chacun se dévoile au moment où elle est drôle : avant la question, juste avant le verdict, ou après.",
+        en: "In the Arena, everyone's confidence is revealed when it's funny: before the question, just before the verdict, or after.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "Trente-deux petites phrases commentent ces moments, et changent d'une question à l'autre.",
+        en: "Thirty-two little lines comment on those moments, and change from one question to the next.",
+      },
+      {
+        sorte: "corrige",
+        fr: "Au classement, les points perdus suivent l'arrondi de la barre.",
+        en: "In the standings, lost points now follow the rounded end of the bar.",
+      },
+      {
         sorte: "ameliore",
         fr: "Les Nouveautés se lisent jour par jour, en une phrase par changement.",
         en: "What's new now reads day by day, one sentence per change.",

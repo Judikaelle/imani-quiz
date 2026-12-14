@@ -3,6 +3,9 @@ import { pluriel } from "../pluriel";
 import type { Traduction } from "../types";
 import { histoireDuTuto } from "./histoire-du-tuto";
 
+/** Les formules d'une accroche : la grande phrase et sa chute, à partir du prénom de la vedette. */
+const formules = (...f: ((nom: string) => [string, string])[]) => f;
+
 
 /** 1st, 2nd, 3rd, 4th… */
 function ordinalAnglais(n: number): string {
@@ -54,6 +57,54 @@ export const multi: NonNullable<Traduction["multi"]> = {
     troupeauDetail: (n: number, tuile: string) => `${n} on "${tuile}", and it's wrong`,
     isolee: "One voice against all?",
     camps: "A table split in two?",
+    accroche: {
+      seulSur: formules(
+        (nom) => [`${nom} has no doubt.`, "Everyone else does."],
+        (nom) => [`${nom} doubts nothing.`, "Everyone else, everything."],
+        (nom) => [`${nom} would swear on it.`, "Everyone else keeps quiet."],
+        (nom) => [`${nom}: 🎯`, "The rest of the table: 🤷"],
+        (nom) => [`${nom} goes full speed.`, "Everyone else tests the ice."],
+      ),
+      seulADouter: formules(
+        (nom) => [`${nom} isn't buying it.`, "Everyone else is all in."],
+        (nom) => ["The whole table charges ahead.", `${nom} checks the brakes.`],
+        (nom) => ["The table signed with eyes closed.", `${nom} reads the fine print.`],
+        (nom) => ["Victory cries all around…", `…except from ${nom}.`],
+      ),
+      tousSurs: formules(
+        () => ["Everyone is sure.", "Of different things."],
+        () => ["Eyes closed, all of them.", "Something is going to break."],
+        () => ["Nothing but certainties.", "No two alike."],
+        () => ["This is going to hurt.", "The question is who."],
+      ),
+      troupeauSur: formules(
+        () => ["The herd believes it.", "Rock solid."],
+        () => ["Baaa-rely budging.", "The herd won't move."],
+        () => ["The herd has spoken.", "With one voice."],
+        () => ["Everyone follows the crowd.", "Now which crowd?"],
+      ),
+      coupDeBol: formules(
+        (nom) => [`${nom} got it right…`, "…by pure chance."],
+        (nom) => [`${nom}'s dice…`, "…knew more than the whole table."],
+        (nom) => [`${nom} was right.`, "Without knowing it."],
+        () => ["Talent?", "No. Dice. 🎲"],
+        (nom) => [`${nom}'s lucky star…`, "…strikes again."],
+      ),
+      cartonTimide: formules(
+        () => ["Full house…", "…and nobody believed it."],
+        () => ["100% right answers.", "0% confidence."],
+        () => ["A table of geniuses…", "…who don't know it."],
+        () => ["Everyone got it right.", "Nobody dared to say so."],
+        () => ["Impostor syndrome…", "…for the whole table."],
+      ),
+      toutPerdu: formules(
+        (nom) => [`${nom} got it wrong…`, "…with eyes closed."],
+        (nom) => [`${nom} was dead sure.`, "Dead wrong."],
+        (nom) => [`${nom} bet everything.`, "On the wrong tile."],
+        (nom) => [`Eyes closed, ${nom}…`, "…missed the step."],
+        (nom) => [`${nom}'s confidence: 🎯`, "Result: 🕳️"],
+      ),
+    },
   },
   course: {
     vagues: {

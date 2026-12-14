@@ -337,11 +337,17 @@ export function friseDe(
    * figures, trappes, verdict, course — part d'autant plus tard.
    */
   prelude = 0,
+  /**
+   * Le temps pris APRÈS le verdict par la confiance révélée en chute, dans
+   * l'Arène (`revelationDeConfiance`, lib/multi/arene.ts) : le tableau et la
+   * course attendent qu'on en ait ri.
+   */
+  apresLeVerdict = 0,
 ): Frise {
   const tuiles = debutDesTuiles(finale) + prelude;
   const verdict = verdictDesTrappes ?? tuiles + nombreDeJoueurs * CHUTE_PAR_FIGURE_MS + 700;
   const n = histoire.vedettes.length;
-  let t = verdict + 1_600;
+  let t = verdict + 1_600 + apresLeVerdict;
   let vedettes: number | null = null;
   let enPlace: number | null = null;
   if (format === "foule") {

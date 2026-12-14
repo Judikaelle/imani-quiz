@@ -2,6 +2,7 @@ import { type Bataille, horlogeDe } from "@/lib/multi/bataille-au-temps";
 import type { Histoire, QuestionAuProjecteur } from "@/lib/multi/reveal";
 import { CHUTE_DE_LA_MISE, SAUT_DE_LA_MISE, type Trappes, tuileAllumee } from "@/lib/multi/trappes";
 import type { Confidence } from "@/lib/quiz/confidence";
+import { graineDe } from "@/lib/multi/ordre-des-tuiles";
 import { playerName } from "@/lib/duel/display";
 import { fr } from "@/lib/i18n/fr";
 
@@ -1036,8 +1037,19 @@ export function placeDuDrapeau(plan: PlanDArene, f: FigureDArene): Point {
 export function placeDeLEtiquette(plan: PlanDArene, texte: string): Point {
   const b = plan.tuiles.find((x) => x.texte === texte)!.base;
   const surmontee = plan.tuiles.some((x) => x.texte !== texte && Math.abs(x.base.x - b.x) < b.w && x.base.y < b.y);
-  return surmontee ? { x: b.x, y: b.y + b.h / 2 + 26 } : { x: b.x, y: b.y - b.h / 2 - 52 };
+  return surmontee ? { x: b.x, y: b.y + b.h / 2 + OMBRE_DE_LA_TUILE + ECART_DE_L_ETIQUETTE } : { x: b.x, y: b.y - b.h / 2 - ECART_DE_L_ETIQUETTE };
 }
+
+/**
+ * Du bord de la tuile au milieu de son étiquette, au-dessus comme en dessous :
+ * elles étaient à 52 au-dessus et à 26 en dessous, et deux « Si c'est ça… »
+ * d'une même salle flottaient à des distances différentes (Tony, 14 décembre
+ * 2026). 40 tient l'étiquette du dessus loin des têtes des figures posées.
+ */
+export const ECART_DE_L_ETIQUETTE = 40;
+
+/** L'ombre pleine sous une tuile (`.arene-tuile`, 0,38 cqw) : à l'œil, la tuile finit sous elle. */
+export const OMBRE_DE_LA_TUILE = 6;
 
 /**
  * Le podium, en haut du bol, À LA PLACE des tuiles : elles s'effacent tant
@@ -1233,11 +1245,52 @@ export function auraA(plan: PlanDArene, f: FigureDArene, t: number): number {
 }
 
 /* ---------------------------------------------------------------------------
-   LA CONFIANCE D'ABORD (Tony, 2 décembre 2026 : « quand c'est marrant —
-   une seule personne ultra confiante et les autres qui ne savent pas —,
+   LES MOMENTS DE LA CONFIANCE (Tony, 2 décembre 2026 : « quand c'est marrant
+   — une seule personne ultra confiante et les autres qui ne savent pas —,
    révèle le niveau de confiance d'abord, ensuite la question, ensuite la
-   réponse »)
+   réponse » ; puis le 14 décembre 2026 : « l'emphase sur le niveau de
+   confiance est un truc important du reveal », sur la maquette « La
+   confiance au reveal »).
+
+   La confiance se révèle là où est la blague :
+   - AVANT la question, quand une personne détonne : on installe l'attente,
+     le verdict la paie (l'ego puni, seul·e contre tous) ;
+   - JUSTE AVANT LE VERDICT, quand la table entière est sûre d'elle — de
+     choses différentes, ou en troupeau : ça ne peut pas bien finir ;
+   - EN CHUTE, après le verdict, quand c'est la confiance elle-même qui fait
+     rire : la seule bonne réponse était au hasard, tout le monde avait bon
+     sans y croire, une personne s'est trompée les yeux fermés ;
+   - sinon AU SORT de chacun : sa confiance paraît quand sa tuile se joue.
+
+   Dans tous les cas, elle reste cachée jusqu'à son moment — y compris sur la
+   plaque. Sinon, une plaque vide trahirait un moment à venir.
+
+   RIEN NE S'Y DEVINE : « avant » ne lit que les mises, « juste avant » que
+   les mises et les tuiles (ce que la salle voit déjà) ; seule la chute lit
+   qui a bon, et elle se joue après le verdict.
    --------------------------------------------------------------------------- */
+
+export type MomentDeLaConfiance = "avant" | "avant-le-verdict" | "chute" | "au-sort";
+
+/** Ce que la table raconte, pour l'accroche qui s'affiche en grand. Null : pas d'accroche. */
+export type HistoireDeConfiance =
+  | "seul-sur"
+  | "seul-a-douter"
+  | "tous-surs"
+  | "troupeau-sur"
+  | "coup-de-bol"
+  | "carton-timide"
+  | "tout-perdu"
+  | null;
+
+export interface RevelationDeConfiance {
+  moment: MomentDeLaConfiance;
+  histoire: HistoireDeConfiance;
+  /** Qui se révèle, dans l'ordre : de la confiance la plus basse à la plus haute, la vedette en dernier. */
+  ordre: string[];
+  /** Celle ou celui qu'on est venu voir : révélé·e en dernier, plus grand, sous le projecteur. */
+  vedette: string | null;
+}
 
 /** Ce que dure la révélation des confiances, avant que la question ne paraisse. */
 export const PRELUDE_DE_CONFIANCE_MS = 3_400;
@@ -1248,75 +1301,274 @@ const PAS_DES_CONFIANCES_MS = 230;
 /** La vedette attend un temps de plus : c'est elle qu'on est venu voir. */
 const SUSPENSE_AVANT_LA_VEDETTE_MS = 550;
 const POP_D_UNE_CONFIANCE_MS = 280;
+/** Après la dernière bulle, le temps de lire la table avant que les trappes ne s'ouvrent. */
+const LECTURE_AVANT_LE_VERDICT_MS = 1_500;
+/** La chute commence quand la lumière du verdict s'est posée. */
+export const CHUTE_APRES_LE_VERDICT_MS = 1_000;
+/** Ce que la chute ajoute à la question : la bulle, l'accroche, et le temps d'en rire. */
+export const DUREE_DE_LA_CHUTE_MS = 2_800;
+/** Au sort de chacun : la bulle reste le temps de lire ce que la confiance a coûté ou rapporté. */
+const BULLE_AU_SORT_MS = 1_900;
 
 const RANG_DE_LA_MISE: Record<Confidence, number> = { low: 0, unsure: 1, medium: 2, high: 3, certain: 4 };
-
-export interface PreludeDeConfiance {
-  /** Qui se révèle, dans l'ordre : les autres d'abord, la vedette en dernier. */
-  ordre: string[];
-  /** Celle ou celui dont la confiance détonne — révélé·e en dernier, plus grand. Null : personne ne détonne. */
-  vedette: string | null;
-}
+const sur = (c: Confidence) => RANG_DE_LA_MISE[c] >= 3;
+const doute = (c: Confidence) => RANG_DE_LA_MISE[c] <= 1;
 
 /**
- * Qui détonne à cette table : la personne dont on révèlera la confiance en
+ * Qui détonne à cette table — la personne dont on révèlera la confiance en
  * dernier, et pour qui toute la question commence par les confiances. Null :
- * la question se joue comme d'habitude.
+ * personne ne détonne.
  *
  * `mises` : la confiance de chaque joueur qui a répondu (les silences n'y
- * sont pas).
+ * sont pas). Règle de la maquette « La confiance au reveal » (14 décembre
+ * 2026) : à trois au moins, une seule personne sûre d'elle (😎, 🎯) face à une
+ * table qui doute (🎲, 😕) — ou l'inverse, une seule qui doute face à une
+ * table sûre d'elle.
  */
 export function quiDetonne(mises: Record<string, Confidence>): string | null {
-  // TODO(human)
+  const qui = Object.keys(mises);
+  if (qui.length < 3) return null;
+  const surs = qui.filter((u) => sur(mises[u]));
+  const doutes = qui.filter((u) => doute(mises[u]));
+  if (surs.length === 1 && doutes.length === qui.length - 1) return surs[0];
+  if (doutes.length === 1 && surs.length === qui.length - 1) return doutes[0];
   return null;
 }
 
 /**
- * La révélation des confiances de cette question, si elle a lieu (`quiDetonne`
- * a trouvé quelqu'un, ou le debug la force) : les autres dans l'ordre de leur
- * confiance, de la plus basse à la plus haute, et la vedette en dernier.
+ * Le moment de la confiance à cette question, et qui se révèle dans quel
+ * ordre. `forcer` : le banc du debug impose un moment ; null, la table décide.
  */
-export function preludeDeConfiance(
+export function revelationDeConfiance(
   ligne: Pick<QuestionAuProjecteur, "reponses">,
   joueurs: string[],
-  forcer: boolean | null = null,
-): PreludeDeConfiance | null {
+  forcer: MomentDeLaConfiance | null = null,
+): RevelationDeConfiance {
   const mises: Record<string, Confidence> = {};
+  const tuile: Record<string, string> = {};
+  const juste: Record<string, boolean> = {};
   for (const u of joueurs) {
-    const c = ligne.reponses[u]?.confidence;
-    if (c) mises[u] = c;
+    const r = ligne.reponses[u];
+    if (r?.confidence && r.choice) {
+      mises[u] = r.confidence;
+      tuile[u] = r.choice;
+      juste[u] = r.correct;
+    }
   }
-  const repondants = Object.keys(mises);
-  if (forcer === false || repondants.length < 2) return null;
-  const vedette = quiDetonne(mises);
-  if (!vedette && !forcer) return null;
-  const parConfiance = [...repondants].sort((a, b) => RANG_DE_LA_MISE[mises[a]] - RANG_DE_LA_MISE[mises[b]] || joueurs.indexOf(a) - joueurs.indexOf(b));
-  const derniere = vedette ?? parConfiance[parConfiance.length - 1];
-  return { ordre: [...parConfiance.filter((u) => u !== derniere), derniere], vedette: vedette ?? null };
+  const qui = Object.keys(mises);
+  const n = qui.length;
+  const parConfiance = [...qui].sort((a, b) => RANG_DE_LA_MISE[mises[a]] - RANG_DE_LA_MISE[mises[b]] || joueurs.indexOf(a) - joueurs.indexOf(b));
+  const fait = (moment: MomentDeLaConfiance, histoire: HistoireDeConfiance, vedette: string | null): RevelationDeConfiance => ({
+    moment,
+    histoire,
+    ordre: vedette ? [...parConfiance.filter((u) => u !== vedette), vedette] : parConfiance,
+    vedette,
+  });
+  if (n < 2 && forcer === null) return fait("au-sort", null, null);
+
+  // 1. Avant la question : une personne détonne.
+  const detonne = quiDetonne(mises);
+  if (forcer === "avant" || (forcer === null && detonne))
+    return fait("avant", detonne ? (sur(mises[detonne]) ? "seul-sur" : "seul-a-douter") : null, detonne ?? parConfiance[n - 1] ?? null);
+
+  // 2. Juste avant le verdict : presque toute la table est sûre d'elle, sur
+  //    des tuiles différentes ; ou un troupeau sûr de lui se forme sur une tuile.
+  const surs = qui.filter((u) => sur(mises[u]));
+  const tuilesSures = new Set(surs.map((u) => tuile[u]));
+  const parTuile = new Map<string, string[]>();
+  for (const u of surs) parTuile.set(tuile[u], [...(parTuile.get(tuile[u]) ?? []), u]);
+  const troupeau = Math.max(0, ...[...parTuile.values()].map((x) => x.length));
+  const tousSurs = n >= 3 && surs.length >= Math.ceil((2 * n) / 3) && tuilesSures.size >= 2;
+  const troupeauSur = n >= 4 && troupeau >= 3 && new Set(qui.map((u) => tuile[u])).size >= 2;
+  if (forcer === "avant-le-verdict" || (forcer === null && (tousSurs || troupeauSur)))
+    return fait("avant-le-verdict", tousSurs ? "tous-surs" : troupeauSur ? "troupeau-sur" : null, null);
+
+  // 3. En chute, après le verdict : c'est la confiance elle-même qui fait rire.
+  const justes = qui.filter((u) => juste[u]);
+  const yeuxFermesFaux = qui.filter((u) => !juste[u] && mises[u] === "certain");
+  if (n >= 3 && justes.length === 1 && doute(mises[justes[0]]) && forcer !== "au-sort") return fait("chute", "coup-de-bol", justes[0]);
+  if (n >= 3 && justes.length === n && qui.every((u) => doute(mises[u])) && forcer !== "au-sort") return fait("chute", "carton-timide", null);
+  if (n >= 3 && yeuxFermesFaux.length === 1 && justes.length >= n - justes.length && forcer !== "au-sort")
+    return fait("chute", "tout-perdu", yeuxFermesFaux[0]);
+  if (forcer === "chute") return fait("chute", null, parConfiance[n - 1] ?? null);
+
+  return fait("au-sort", null, null);
 }
 
-/** Quand la confiance de `u` se révèle, depuis le début du prélude ; null s'il n'y figure pas. */
-export function quandSaConfianceSeRevele(p: PreludeDeConfiance, u: string): number | null {
-  const k = p.ordre.indexOf(u);
+/** Ce que le moment ajoute AVANT le verdict, quand il s'y joue (les tuiles posées, les trappes encore fermées). */
+export function dureeAvantLeVerdict(r: RevelationDeConfiance): number {
+  if (r.moment !== "avant-le-verdict") return 0;
+  return PREMIERE_CONFIANCE_MS + Math.max(0, r.ordre.length - 1) * PAS_DES_CONFIANCES_MS + POP_D_UNE_CONFIANCE_MS + LECTURE_AVANT_LE_VERDICT_MS;
+}
+
+/** Quand la confiance de `u` se révèle, depuis le début de son moment ; null s'il n'y figure pas. */
+export function quandSaConfianceSeRevele(r: Pick<RevelationDeConfiance, "ordre" | "vedette">, u: string): number | null {
+  const k = r.ordre.indexOf(u);
   if (k < 0) return null;
   const t = PREMIERE_CONFIANCE_MS + k * PAS_DES_CONFIANCES_MS;
-  return k === p.ordre.length - 1 ? t + SUSPENSE_AVANT_LA_VEDETTE_MS : t;
+  return r.vedette && k === r.ordre.length - 1 ? t + SUSPENSE_AVANT_LA_VEDETTE_MS : t;
+}
+
+/** Une bulle qui claque en arrivant (plus fort pour la vedette) et s'efface avant `fin`. */
+function bulle(debut: number, fin: number, t: number, vedette: boolean): { s: number; a: number; vedette: boolean } | null {
+  if (t < debut || t >= fin) return null;
+  const d = t - debut;
+  const pop = d < POP_D_UNE_CONFIANCE_MS ? 1.5 - 0.5 * doux(d / POP_D_UNE_CONFIANCE_MS) : 1 + 0.05 * Math.exp(-(d - POP_D_UNE_CONFIANCE_MS) / 90) * Math.cos((d - POP_D_UNE_CONFIANCE_MS) / 40);
+  const a = Math.min(1, d / 90) * (1 - prog(t, fin - 400, 400));
+  return { s: pop * (vedette ? 1.45 : 1), a, vedette };
+}
+
+/** Les instants du moment de la confiance dans la question, posés par le projecteur. */
+export interface TempsDeLaConfiance {
+  r: RevelationDeConfiance;
+  /** Quand le moment commence : le début du prélude, la pose des figures, ou la chute. */
+  debut: number;
+  /** Quand le sort de chacun se joue à l'écran (la plaque juste ou fausse) : null pour un silence. */
+  sort: (u: string) => number | null;
+}
+
+/** La fin du moment : la bulle s'efface avant que la suite ne commence. */
+function finDuMoment(c: TempsDeLaConfiance): number {
+  switch (c.r.moment) {
+    case "avant":
+      return c.debut + PRELUDE_DE_CONFIANCE_MS;
+    case "avant-le-verdict":
+      return c.debut + dureeAvantLeVerdict(c.r);
+    case "chute":
+      return c.debut + DUREE_DE_LA_CHUTE_MS;
+    case "au-sort":
+      return c.debut;
+  }
+}
+
+/** Ce que la chute montre : la vedette, ou toute la table quand personne n'en est une (le carton timide). */
+const enChute = (c: TempsDeLaConfiance, u: string) => c.r.moment === "chute" && (c.r.vedette === null || c.r.vedette === u);
+
+/**
+ * Quand la confiance de `u` devient visible — sur la plaque, ensuite, pour
+ * de bon. Null : elle ne se montre pas (un silence).
+ */
+export function quandSaConfianceEstConnue(c: TempsDeLaConfiance, u: string): number | null {
+  const sort = c.sort(u);
+  if (sort === null) return null;
+  if (enChute(c, u)) return c.debut + (c.r.vedette ? 0 : PREMIERE_CONFIANCE_MS);
+  if (c.r.moment === "avant" || c.r.moment === "avant-le-verdict") {
+    const k = quandSaConfianceSeRevele(c.r, u);
+    if (k !== null) return c.debut + k;
+  }
+  return sort;
 }
 
 /**
- * La bulle de confiance de `u` au-dessus de sa figure, `t` millisecondes après
- * le début du prélude : son échelle (elle claque en arrivant, plus fort pour
- * la vedette) et sa présence (elle s'efface à la fin du prélude). Null avant
- * qu'elle ne paraisse, et après.
+ * La bulle de confiance de `u` à l'instant t : son échelle, sa présence, si
+ * c'est la vedette, et si elle dit déjà ce que la confiance a rapporté ou
+ * coûté (une fois son sort joué). Deux temps : sa révélation, à son moment,
+ * puis au sort — sauf quand le sort EST la révélation (au sort, en chute).
  */
-export function bulleDeConfianceA(p: PreludeDeConfiance, u: string, t: number): { s: number; a: number; vedette: boolean } | null {
-  const debut = quandSaConfianceSeRevele(p, u);
-  if (debut === null || t < debut || t >= PRELUDE_DE_CONFIANCE_MS) return null;
-  const vedette = u === (p.vedette ?? p.ordre[p.ordre.length - 1]);
+export function bulleDeConfianceA(
+  c: TempsDeLaConfiance,
+  u: string,
+  t: number,
+): { s: number; a: number; vedette: boolean; effet: boolean } | null {
+  const sort = c.sort(u);
+  if (sort === null) return null;
+  const vedette = c.r.vedette === u;
+  if (enChute(c, u)) {
+    const b = bulle(quandSaConfianceEstConnue(c, u)!, finDuMoment(c), t, vedette);
+    return b && { ...b, effet: true };
+  }
+  if (c.r.moment === "avant" || c.r.moment === "avant-le-verdict") {
+    const k = quandSaConfianceSeRevele(c.r, u);
+    const b = k === null ? null : bulle(c.debut + k, finDuMoment(c), t, vedette);
+    if (b) return { ...b, effet: false };
+  }
+  // Au sort : la bulle reparaît avec ce que la confiance a fait. La chute de quelqu'un d'autre n'y change rien.
+  const b = bulle(sort, sort + BULLE_AU_SORT_MS, t, false);
+  return b && { ...b, effet: true };
+}
+
+/** L'accroche du moment, en grand : sa présence et son échelle, et si sa seconde ligne est venue. Null hors de son temps. */
+export function accrocheA(c: TempsDeLaConfiance, t: number): { a: number; s: number; suite: boolean } | null {
+  if (!c.r.histoire) return null;
+  const debut = c.debut + (c.r.moment === "chute" ? 450 : 150);
+  const fin = finDuMoment(c) - 150;
+  if (t < debut || t >= fin) return null;
   const d = t - debut;
-  const pop = d < POP_D_UNE_CONFIANCE_MS ? 1.5 - 0.5 * doux(d / POP_D_UNE_CONFIANCE_MS) : 1 + 0.05 * Math.exp(-(d - POP_D_UNE_CONFIANCE_MS) / 90) * Math.cos((d - POP_D_UNE_CONFIANCE_MS) / 40);
-  const a = Math.min(1, d / 90) * (1 - prog(t, PRELUDE_DE_CONFIANCE_MS - 400, 400));
-  return { s: pop * (vedette ? 1.45 : 1), a, vedette };
+  const s = d < 300 ? 1.6 - 0.6 * doux(d / 300) : 1 + 0.04 * Math.exp(-(d - 300) / 110) * Math.cos((d - 300) / 45);
+  return { a: Math.min(1, d / 120) * (1 - prog(t, fin - 300, 300)), s, suite: d >= 900 };
+}
+
+/** Le projecteur sur la vedette, pendant son moment : de 0 à 1. */
+export function projecteurDeConfianceA(c: TempsDeLaConfiance, t: number): number {
+  const v = c.r.vedette;
+  if (!v || c.r.moment === "au-sort") return 0;
+  const quand = quandSaConfianceEstConnue(c, v);
+  if (quand === null) return 0;
+  return doux(prog(t, quand - 450, 400)) * (1 - prog(t, finDuMoment(c) - 450, 400));
+}
+
+/**
+ * Quelle formule de l'accroche dire, parmi celles de sa situation (lib/i18n,
+ * `arene.accroche`) : un tour qui avance d'un cran à chaque question de la
+ * partie qui a déjà raconté la même histoire. Toutes les formules passent donc
+ * avant qu'une revienne, et deux parties ne partent pas de la même (la graine
+ * vient de la partie). Le même nombre sur tous les écrans : le projecteur est
+ * commun. Le prendre modulo le nombre de formules.
+ */
+export function tourDeLAccroche(
+  histoire: HistoireDeConfiance,
+  precedentes: QuestionAuProjecteur[],
+  joueurs: string[],
+  graine: string,
+): number {
+  if (!histoire) return 0;
+  const deja = precedentes.filter((l) => revelationDeConfiance(l, joueurs).histoire === histoire).length;
+  return (graineDe(`${graine}:${histoire}`) % 997) + deja;
+}
+
+/** Largeur d'une bulle de confiance, en unités de la salle, à l'échelle 1. */
+export const LARGEUR_D_UNE_BULLE = 82;
+
+/**
+ * Où poser les bulles de confiance sans qu'elles se cachent : sur une tuile
+ * chargée, trois figures se serrent, et leurs bulles s'empilaient (Tony, au
+ * banc, 14 décembre 2026). Les bulles voisines — trop proches en largeur, à
+ * peu près à la même hauteur — se rangent côte à côte, au-dessus du groupe,
+ * centrées sur lui. Rend une place par bulle, dans l'ordre reçu.
+ */
+export function placesDesBulles(bulles: { x: number; y: number; s: number }[]): { x: number; y: number }[] {
+  const HAUTEUR_D_UNE_BULLE = 70;
+  // Chaque bulle commence seule ; deux groupes dont des bulles se recouvrent — une fois étalés —
+  // n'en font plus qu'un. En deux dimensions : une bulle de la rangée du dessous, à la même
+  // abscisse, ne coupe pas le groupe du dessus (elle le coupait, rangée par abscisse seule).
+  let groupes = bulles.map((_, i) => [i]);
+  const etale = (g: number[]) => {
+    const tries = [...g].sort((i, j) => bulles[i].x - bulles[j].x);
+    const pas = LARGEUR_D_UNE_BULLE * Math.max(...g.map((i) => bulles[i].s));
+    const milieu = g.reduce((m, i) => m + bulles[i].x, 0) / g.length;
+    const haut = Math.min(...g.map((i) => bulles[i].y));
+    const places = new Map<number, { x: number; y: number }>();
+    tries.forEach((i, k) => places.set(i, { x: milieu + (k - (g.length - 1) / 2) * pas, y: g.length > 1 ? haut : bulles[i].y }));
+    return places;
+  };
+  for (let fusion = true; fusion; ) {
+    fusion = false;
+    const places = groupes.map(etale);
+    cherche: for (let a = 0; a < groupes.length; a++)
+      for (let b = a + 1; b < groupes.length; b++)
+        for (const [i, p] of places[a])
+          for (const [j, q] of places[b]) {
+            const pas = LARGEUR_D_UNE_BULLE * Math.max(bulles[i].s, bulles[j].s);
+            if (Math.abs(p.x - q.x) < pas && Math.abs(p.y - q.y) < HAUTEUR_D_UNE_BULLE) {
+              groupes = [...groupes.filter((_, k) => k !== a && k !== b), [...groupes[a], ...groupes[b]]];
+              fusion = true;
+              break cherche;
+            }
+          }
+  }
+  const resultat: { x: number; y: number }[] = [];
+  for (const g of groupes) for (const [i, p] of etale(g)) resultat[i] = p;
+  return resultat;
 }
 
 /* ---------------------------------------------------------------------------

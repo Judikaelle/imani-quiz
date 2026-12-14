@@ -142,6 +142,40 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.4.0",
+    date: "2026-12-14",
+    heure: "22:40",
+    pousseur: "Tony",
+    title: "La confiance au bon moment",
+    titleEn: "Confidence at the right moment",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Dans l'Arène, la confiance de chacun se révèle au moment où elle est drôle.** Une seule personne sûre d'elle face à une table qui doute — ou l'inverse : les confiances passent avant la question, de la plus basse à la plus haute, la sienne en dernier, sous un projecteur (« Lea ne doute pas. » … « Les autres, si. »). Toute une table sûre d'elle sur des réponses différentes, ou un troupeau qui y croit : on retourne les confiances juste avant le verdict. La seule bonne réponse donnée au hasard, un carton plein où personne n'y croyait, une erreur les yeux fermés quand la table avait trouvé : la confiance tombe après le verdict. Sinon, chacune paraît à son sort.",
+        en: "**In the Arena, everyone's confidence is revealed when it's funny.** One person sure of themselves at a table full of doubt, or the reverse: confidences come before the question, lowest to highest, theirs last, under a spotlight (\"Lea has no doubt.\" … \"Everyone else does.\"). A whole table sure of different answers, or a confident herd: confidences flip just before the verdict. The only right answer given by pure chance, a full house nobody believed in, a wrong answer with eyes closed while the table got it: the confidence drops after the verdict. Otherwise, each one shows with its fate.",
+      },
+      {
+        kind: "changement",
+        text: "**La confiance ne se voit plus sur les plaques avant son moment**, et sa bulle, plus grosse, revient au moment où se joue le sort de chacun. **Les étiquettes « Si c'est ça… » sont à la même distance de leur tuile**, au-dessus comme en dessous.",
+        en: "**Confidence no longer shows on name plates before its moment**, and its bigger bubble comes back when each player's fate plays out. **The \"If it's that…\" tags sit at the same distance from their tile**, above or below.",
+      },
+      {
+        kind: "ajout",
+        text: "**Trente-deux accroches, qui tournent** : chaque situation en a quatre ou cinq (« Le dé de Sami… » … « …en savait plus que toute la table. », « 100 % de bonnes réponses. » … « 0 % de confiance. »), et la partie les fait défiler sans en redire une avant d'avoir dit les autres.",
+        en: "**Thirty-two taglines, in rotation**: each situation has four or five (\"Sami's dice…\" … \"…knew more than the whole table.\", \"100% right answers.\" … \"0% confidence.\"), and a game goes through them all before repeating one.",
+      },
+      {
+        kind: "correctif",
+        text: "**Au classement, les points perdus épousent le bout arrondi de la barre** : leur bord droit laissait deux coins vides contre l'arrondi.",
+        en: "**In the standings, lost points now hug the rounded end of the bar**: their straight edge left two empty corners against the curve.",
+      },
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Au Banc de l'Arène, huit tables de confiance toutes prêtes** (l'ego puni, le coup de bol, l'hécatombe des yeux fermés…) et le moment de la confiance à imposer.",
+      },
+    ],
+  },
+  {
     version: "1.3.0",
     date: "2026-12-14",
     heure: "22:30",

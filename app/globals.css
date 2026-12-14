@@ -5054,31 +5054,81 @@ html[data-gamepad="on"] [data-touche="clavier"] {
     animation: none;
   }
 }
-/* LA CONFIANCE D'ABORD (2 décembre 2026) : l'emoji de la confiance de chacun,
-   dans une bulle au-dessus de sa figure ; celle de qui détonne, plus grande et
-   cerclée d'or. Le peintre pose opacité, place et échelle (`bulleDeConfianceA`). */
+/* LES MOMENTS DE LA CONFIANCE (2 décembre 2026, puis 14 décembre 2026 : « l'emphase
+   sur le niveau de confiance est un truc important ») : l'emoji de la confiance de
+   chacun, dans une bulle au-dessus de sa figure, qui revient à son sort — sans
+   points dedans (Tony, 14 décembre 2026) ; celle de la vedette, plus grande et cerclée d'or, sous un
+   projecteur. Le peintre pose opacité, place et échelle (`bulleDeConfianceA`). */
 .arene-confiance {
   z-index: 132;
-  display: grid;
-  place-items: center;
-  width: 4.4cqw;
-  height: 4.4cqw;
-  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15cqw;
+  padding: 0.45cqw 0.6cqw 0.35cqw;
+  border-radius: 1.6cqw;
   background: #fffdf5;
-  border: 0.2cqw solid var(--candy-ink);
-  box-shadow: 0 0.3cqw 0 var(--candy-ink);
-  font-family: "Firefox Emoji", system-ui, sans-serif;
-  font-size: 2.5cqw;
+  border: 0.25cqw solid var(--candy-ink);
+  box-shadow: 0 0.35cqw 0 var(--candy-ink);
   line-height: 1;
   opacity: 0;
   pointer-events: none;
 }
+.arene-monde > .arene-confiance {
+  transform-origin: 50% 100%;
+}
+.arene-confiance__emoji {
+  font-family: "Firefox Emoji", system-ui, sans-serif;
+  font-size: 3.4cqw;
+}
 .arene-confiance--vedette {
   border-color: var(--candy-gold);
+  background: color-mix(in srgb, var(--candy-gold) 35%, #fffdf5);
   box-shadow:
-    0 0.3cqw 0 var(--candy-ink),
+    0 0.35cqw 0 var(--candy-ink),
     0 0 0 0.35cqw color-mix(in srgb, var(--candy-gold) 55%, transparent),
     0 0 2.4cqw 0.6cqw color-mix(in srgb, var(--candy-gold) 60%, transparent);
+}
+/* Le projecteur sur la vedette : la salle s'assombrit, sauf autour d'elle. */
+.arene-monde > .arene-projecteur-confiance {
+  z-index: 120;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 70%), transparent 0 7cqw, color-mix(in srgb, var(--candy-ink) 78%, transparent) 15cqw);
+  opacity: 0;
+  pointer-events: none;
+}
+/* L'accroche, en grand : « Léa ne doute pas. » puis « Les autres, si. » */
+.arene-monde > .arene-accroche {
+  z-index: 140;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Firefox Emoji", var(--font-display), system-ui, sans-serif;
+  color: var(--candy-gold);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.arene-accroche b {
+  font-weight: 400;
+  font-size: 5cqw;
+  line-height: 1;
+  text-shadow: 0 0.45cqw 0 var(--candy-ink), 0 0 2.5cqw rgb(0 0 0 / 0.5);
+}
+.arene-accroche small {
+  margin-top: 0.5cqw;
+  font-size: 2.6cqw;
+  color: #fff;
+  text-shadow: 0 0.3cqw 0 var(--candy-ink);
+  transition: opacity 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arene-accroche small {
+    transition: none;
+  }
 }
 /* L'AURA DE QUI A BON (Tony, 2 décembre 2026 : « une vraie aura, couleur or,
    jolie, en mode grand sachant » — l'anneau d'avant n'en était pas une). Un

@@ -11,10 +11,17 @@ import {
   arcDe,
   arcDuMetalA,
   auraA,
+  accrocheA,
   bulleDeConfianceA,
-  type PreludeDeConfiance,
+  CHUTE_APRES_LE_VERDICT_MS,
+  placesDesBulles,
+  type HistoireDeConfiance,
   PRELUDE_DE_CONFIANCE_MS,
-  quandSaConfianceSeRevele,
+  projecteurDeConfianceA,
+  quandSaConfianceEstConnue,
+  RETOMBEE_MS,
+  type RevelationDeConfiance,
+  type TempsDeLaConfiance,
   CONFETTIS,
   confettiA,
   ondeA,
@@ -127,7 +134,7 @@ export function SceneArene({
   username,
   avatarDe,
   course = null,
-  prelude = null,
+  confiance = null,
 }: {
   ligne: LigneDeRecap;
   /** L'histoire de la question : ses vedettes ne se collent plus dans l'Arène (1er décembre 2026). */
@@ -144,8 +151,11 @@ export function SceneArene({
    * comment on fête ses médailles. Son Éclair ne s'y colle plus (1er décembre 2026).
    */
   course?: { bataille: Bataille; debut: number; eclair: Vedette | null; fete: Fete } | null;
-  /** Les confiances révélées d'abord (lib/multi/arene.ts, `preludeDeConfiance`), et quand ce prélude commence. */
-  prelude?: { p: PreludeDeConfiance; debut: number } | null;
+  /**
+   * Le moment où les confiances se révèlent (lib/multi/arene.ts, `revelationDeConfiance`),
+   * et quand commencerait le prélude s'il a lieu.
+   */
+  confiance?: { r: RevelationDeConfiance; debutDuPrelude: number; tour: number } | null;
 }) {
   const tr = useT();
   const tm = tr.multi;
@@ -170,6 +180,27 @@ export function SceneArene({
     [ligne, tuiles, joueurs, partis, trappes, frise.tuiles, bataille, debutDeLaCourse, fete],
   );
   const C = plan.course;
+  // Les instants de la confiance, calés sur la salle : la pose des figures, le verdict, le sort de chacun.
+  const tc = useMemo<TempsDeLaConfiance | null>(() => {
+    if (!confiance) return null;
+    const { r } = confiance;
+    const debut =
+      r.moment === "avant"
+        ? confiance.debutDuPrelude
+        : r.moment === "avant-le-verdict"
+          ? plan.finPose
+          : r.moment === "chute"
+            ? plan.verdict + CHUTE_APRES_LE_VERDICT_MS
+            : 0;
+    const sort = (u: string) => {
+      const f = plan.figures.find((x) => x.username === u);
+      if (!f?.choix) return null;
+      // Comme la plaque (`verdictDeLaPlaque`) : la bonne tuile au verdict, une mauvaise quand on en retombe.
+      return f.juste ? plan.verdict : f.retombe !== null ? f.retombe + RETOMBEE_MS : plan.verdict;
+    };
+    return { r, debut, sort };
+  }, [confiance, plan]);
+  const accroche = tc && confiance ? texteDeLAccroche(tc.r.histoire, tc.r.vedette, confiance.tour, m) : null;
   // LES AUTOCOLLANTS ET LES AFFICHES SONT RETIRÉS DE L'ARÈNE (Tony, 1er décembre
   // 2026 : « enlève les stickers pour le moment, on verra si on les retravaille ») :
   // vedettes, troupeau, Éclair, affiches des situations et leur pluie d'emoji.
@@ -188,7 +219,7 @@ export function SceneArene({
   useEffect(() => {
     const el = racine.current;
     if (!el) return;
-    const peintre = peintreDe(el, plan, langue, prelude);
+    const peintre = peintreDe(el, plan, langue, tc);
     if (mouvementReduit()) {
       // Sous mouvement réduit, pas d'interpolation : la salle suit le battement de l'horloge.
       let dernier = -1;
@@ -207,7 +238,7 @@ export function SceneArene({
     };
     image = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(image);
-  }, [plan, langue, prelude]);
+  }, [plan, langue, tc]);
 
   return (
     <div
@@ -423,8 +454,8 @@ export function SceneArene({
                 {r && (
                   <span
                     title={libelleDe(r.confidence, tr.commun.certitudes, tm.reveal.sansCertitude)}
-                    // Pendant le prélude, la confiance reste cachée jusqu'à ce que sa bulle la révèle.
-                    style={prelude && elapsed < prelude.debut + (quandSaConfianceSeRevele(prelude.p, f.username) ?? 0) ? { opacity: 0 } : undefined}
+                    // La confiance reste cachée jusqu'à son moment (lib/multi/arene.ts, `quandSaConfianceEstConnue`).
+                    style={tc && elapsed < (quandSaConfianceEstConnue(tc, f.username) ?? Infinity) ? { opacity: 0 } : undefined}
                   >
                     {emojiDe(r.confidence)}
                   </span>
@@ -465,17 +496,28 @@ export function SceneArene({
           </>
         )}
 
-        {/* La confiance d'abord : une bulle par figure, au-dessus de sa tête, révélée à son tour. */}
-        {prelude &&
+        {/* La confiance : une bulle par figure, au-dessus de sa tête, révélée à son moment, et qui
+            revient à son sort ; sans points dedans (Tony, 14 décembre 2026). Le projecteur sur la vedette, l'accroche en grand. */}
+        {tc && <span className="arene-projecteur-confiance" data-arene-projecteur-confiance="" aria-hidden="true" />}
+        {tc &&
           plan.figures.map((f) => {
-            const c = ligne.reponses[f.username]?.confidence;
-            if (!c) return null;
+            const r = ligne.reponses[f.username];
+            if (!r?.confidence || !f.choix) return null;
             return (
               <span key={f.username} className="arene-confiance" data-arene-confiance={f.username} aria-hidden="true">
-                {emojiDe(c)}
+                <span className="arene-confiance__emoji">{emojiDe(r.confidence)}</span>
               </span>
             );
           })}
+        {accroche && (
+          <div className="arene-accroche" data-arene-accroche="" aria-hidden="true">
+            <b>{accroche[0]}</b>
+            <small data-arene-accroche-suite="">{accroche[1]}</small>
+          </div>
+        )}
+        <p className="sr-only" aria-live="polite">
+          {accroche && tc && elapsed >= tc.debut ? accroche.join(" ") : ""}
+        </p>
 
         <svg className="arene-calque arene-calque--eclats" viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} aria-hidden="true">
           {plan.figures.map((f) => (
@@ -501,7 +543,7 @@ function peintreDe(
   racine: HTMLElement,
   plan: PlanDArene,
   langue: Langue,
-  prelude: { p: PreludeDeConfiance; debut: number } | null,
+  tc: TempsDeLaConfiance | null,
 ): (t: number) => void {
   const un = (sel: string) => racine.querySelector<HTMLElement>(sel);
   const tous = (sel: string) => Array.from(racine.querySelectorAll<HTMLElement>(sel));
@@ -528,9 +570,15 @@ function peintreDe(
   const etiquettes = tous("[data-arene-etiquette]");
   const etincelles = tous("[data-arene-etincelle]");
   const ondes = tous("[data-arene-onde]");
-  const confiances = tous("[data-arene-confiance]");
+  const confiances = tous("[data-arene-confiance]").map((e) => ({
+    e,
+    f: plan.figures.find((x) => x.username === e.dataset.areneConfiance)!,
+  }));
+  const projecteurDeConfiance = un("[data-arene-projecteur-confiance]");
+  const accroche = un("[data-arene-accroche]");
+  const suiteDeLAccroche = un("[data-arene-accroche-suite]");
   // Les tuiles attendent la fin du prélude pour paraître.
-  const entreeDesTuiles = prelude ? prelude.debut + PRELUDE_DE_CONFIANCE_MS : 0;
+  const entreeDesTuiles = tc?.r.moment === "avant" ? tc.debut + PRELUDE_DE_CONFIANCE_MS : 0;
   const confettis = tous("[data-arene-confetti]");
   // Le voile est troué sur la première bonne tuile : son centre, en pour cent de la salle.
   const bonne = plan.tuiles.find((x) => x.juste);
@@ -584,17 +632,41 @@ function peintreDe(
       e.style.opacity = (brille * (L.rayons > 0 ? 1 : 0)).toFixed(3);
       e.style.transform = `translate(-50%, -50%) scale(${(0.3 + brille).toFixed(3)}) rotate(${(p * 180).toFixed(0)}deg)`;
     });
-    // Les bulles de confiance, au-dessus des figures assises.
-    for (const e of confiances) {
-      const f = plan.figures.find((x) => x.username === e.dataset.areneConfiance);
-      const b = prelude && f ? bulleDeConfianceA(prelude.p, f.username, t - prelude.debut) : null;
-      if (!b || !f) {
-        e.style.opacity = "0";
+    // Les bulles de confiance, au-dessus des figures, où qu'elles soient : au siège, sur leur tuile.
+    // Les voisines se rangent côte à côte (`placesDesBulles`) : sur une tuile chargée, elles s'empilaient.
+    let vedette: { x: number; y: number } | null = null;
+    const montrees: { c: (typeof confiances)[number]; b: NonNullable<ReturnType<typeof bulleDeConfianceA>>; x: number; y: number; s: number }[] = [];
+    for (const c of confiances) {
+      const b = tc ? bulleDeConfianceA(tc, c.f.username, t) : null;
+      if (!b) {
+        c.e.style.opacity = "0";
         continue;
       }
-      placer(e, f.siege.x, f.siege.y - 108, `scale(${b.s.toFixed(3)})`);
-      e.style.opacity = b.a.toFixed(3);
-      e.classList.toggle("arene-confiance--vedette", b.vedette);
+      const pose = poseA(plan, c.f, t);
+      montrees.push({ c, b, x: pose.x, y: pose.y - 74 * pose.s, s: b.s });
+      if (b.vedette) vedette = { x: pose.x, y: pose.y };
+    }
+    const places = placesDesBulles(montrees);
+    montrees.forEach(({ c, b }, k) => {
+      placer(c.e, places[k].x, places[k].y, `translate(0, -50%) scale(${b.s.toFixed(3)})`);
+      c.e.style.opacity = b.a.toFixed(3);
+      c.e.classList.toggle("arene-confiance--vedette", b.vedette);
+    });
+    if (projecteurDeConfiance && tc) {
+      const a = projecteurDeConfianceA(tc, t);
+      projecteurDeConfiance.style.opacity = a.toFixed(3);
+      if (vedette) {
+        projecteurDeConfiance.style.setProperty("--x", `${((vedette.x / LARGEUR) * 100).toFixed(2)}%`);
+        projecteurDeConfiance.style.setProperty("--y", `${((vedette.y / HAUTEUR) * 100).toFixed(2)}%`);
+      }
+    }
+    if (accroche && tc) {
+      const a = accrocheA(tc, t);
+      accroche.style.opacity = a ? a.a.toFixed(3) : "0";
+      // Au prélude, la salle est vide : l'accroche au milieu. Ensuite, sous les tuiles, au creux du bol.
+      accroche.style.top = tc.r.moment === "avant" ? "42%" : "64%";
+      accroche.style.transform = `translate(-50%, -50%) rotate(-3deg) scale(${(a?.s ?? 1).toFixed(3)})`;
+      if (suiteDeLAccroche) suiteDeLAccroche.style.opacity = a?.suite ? "1" : "0";
     }
     const onde = ondeA(plan, t);
     for (const o of ondes) {
@@ -761,4 +833,28 @@ function peintreDe(
       } else projecteur.setAttribute("opacity", "0");
     }
   };
+}
+
+/**
+ * L'accroche du moment : la formule du tour parmi celles de son histoire, par le prénom de la
+ * vedette — jamais d'accord. Null : la table ne raconte rien.
+ */
+function texteDeLAccroche(
+  histoire: HistoireDeConfiance,
+  vedette: string | null,
+  tour: number,
+  m: ReturnType<typeof useT>["multi"]["arene"],
+): [string, string] | null {
+  if (!histoire) return null;
+  const cle = {
+    "seul-sur": "seulSur",
+    "seul-a-douter": "seulADouter",
+    "tous-surs": "tousSurs",
+    "troupeau-sur": "troupeauSur",
+    "coup-de-bol": "coupDeBol",
+    "carton-timide": "cartonTimide",
+    "tout-perdu": "toutPerdu",
+  } as const satisfies Record<NonNullable<HistoireDeConfiance>, keyof typeof m.accroche>;
+  const liste = m.accroche[cle[histoire]];
+  return liste[tour % liste.length](vedette ? playerName(vedette) : "");
 }

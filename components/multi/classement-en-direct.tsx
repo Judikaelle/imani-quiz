@@ -241,7 +241,7 @@ export function ClassementEnDirect({
                   cadre qui épouse l'arrondi de la ligne. Posés à même la ligne, le morceau qui arrive
                   était un rectangle à angles droits en travers d'elle, et la barre s'arrondissait aux
                   deux bouts au milieu (Tony, 2 décembre 2026). Les barres finissent en arrondi. */}
-              <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] [container-type:size]">
                 <span
                   className="absolute inset-y-0 left-0 rounded-r-full"
                   style={{
@@ -249,16 +249,30 @@ export function ClassementEnDirect({
                     background: u === username ? "color-mix(in srgb, var(--candy-gold) 24%, transparent)" : "color-mix(in srgb, var(--foreground) 9%, transparent)",
                   }}
                 />
-                {depart !== null && (
+                {depart !== null && c.scores[u] >= depart && (
                   <span
                     className="absolute inset-y-0 rounded-r-full"
                     style={{
-                      left: `${Math.min(part(depart), part(c.scores[u]))}%`,
-                      width: `${Math.abs(part(c.scores[u]) - part(depart))}%`,
+                      left: `${part(depart)}%`,
+                      width: `${part(c.scores[u]) - part(depart)}%`,
+                      background: "color-mix(in srgb, var(--foreground) 22%, transparent)",
+                    }}
+                  />
+                )}
+                {/* Les points perdus, au-delà de la barre. Ils partent un demi-cercle plus tôt et leur
+                    bord gauche est creusé du même demi-cercle (le rayon est la moitié de la hauteur de
+                    la ligne, 50cqh) : ils épousent le bout arrondi de la barre. Leur bord droit était
+                    droit, collé à cet arrondi, et laissait deux coins vides (Tony, 14 décembre 2026). */}
+                {depart !== null && c.scores[u] < depart && (
+                  <span
+                    className="absolute inset-y-0 rounded-r-full"
+                    data-classement-perte=""
+                    style={{
+                      left: `calc(${part(c.scores[u])}% - 50cqh)`,
+                      width: `calc(${part(depart) - part(c.scores[u])}% + 50cqh)`,
                       background:
-                        c.scores[u] >= depart
-                          ? "color-mix(in srgb, var(--foreground) 22%, transparent)"
-                          : "repeating-linear-gradient(135deg, color-mix(in srgb, var(--candy-lose) 70%, transparent) 0 5px, color-mix(in srgb, var(--candy-lose) 30%, transparent) 5px 10px)",
+                        "repeating-linear-gradient(135deg, color-mix(in srgb, var(--candy-lose) 70%, transparent) 0 5px, color-mix(in srgb, var(--candy-lose) 30%, transparent) 5px 10px)",
+                      mask: "radial-gradient(circle at 0 50%, transparent 50cqh, #000 calc(50cqh + 0.5px))",
                     }}
                   />
                 )}
