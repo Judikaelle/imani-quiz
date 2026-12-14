@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
+import { texteDuJournal } from "@/lib/changelog-texte";
 import { LOCALE_INTL } from "@/lib/i18n/langues";
 import { DERNIERES_NOUVEAUTES, ICONE_DE_SORTE, NOUVEAUTES } from "@/lib/nouveautes";
 import { marquerJournalVu } from "@/lib/settings";
@@ -31,7 +32,7 @@ export function NouveautesDesJoueurs() {
                 <span role="img" aria-label={t.sortes[n.sorte]} className="shrink-0">
                   {ICONE_DE_SORTE[n.sorte]}
                 </span>
-                <span className="min-w-0">{n[langue]}</span>
+                <span className="min-w-0">{texteDuJournal(n[langue])}</span>
               </li>
             ))}
           </ul>

@@ -142,6 +142,21 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.4.1",
+    date: "2026-12-14",
+    heure: "23:10",
+    pousseur: "Pierre",
+    title: "Des Nouveautés qui se parcourent",
+    titleEn: "What's new, easy to skim",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les mots importants des Nouveautés sont en gras** : on voit d'un coup d'œil ce qui a changé.",
+        en: "**The key words in What's new are in bold**: you can see at a glance what changed.",
+      },
+    ],
+  },
+  {
     version: "1.4.0",
     date: "2026-12-14",
     heure: "22:40",

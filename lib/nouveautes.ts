@@ -1,6 +1,7 @@
 /**
  * Les Nouveautés que lisent les joueurs : ce qui a changé, jour par jour, en
- * une phrase et dans leurs mots — ni version, ni chantier.
+ * une phrase et dans leurs mots — ni version, ni chantier. `**…**` met en
+ * gras ce qu'on doit voir en parcourant (lib/changelog-texte.tsx).
  *
  * Écrites à part du journal (lib/changelog.ts), qui reste le nôtre : détaillé,
  * versionné, coulisses comprises, lu dans l'onglet Journal du mode debug. Le
@@ -37,28 +38,28 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
     nouveautes: [
       {
         sorte: "nouveau",
-        fr: "Dans l'Arène, la confiance de chacun se dévoile au moment où elle est drôle : avant la question, juste avant le verdict, ou après.",
-        en: "In the Arena, everyone's confidence is revealed when it's funny: before the question, just before the verdict, or after.",
+        fr: "Dans l'Arène, la **confiance** de chacun se dévoile **au moment où elle est drôle** : avant la question, juste avant le verdict, ou après.",
+        en: "In the Arena, everyone's **confidence** is revealed **when it's funny**: before the question, just before the verdict, or after.",
       },
       {
         sorte: "nouveau",
-        fr: "Trente-deux petites phrases commentent ces moments, et changent d'une question à l'autre.",
-        en: "Thirty-two little lines comment on those moments, and change from one question to the next.",
+        fr: "**Trente-deux petites phrases** commentent ces moments, et changent d'une question à l'autre.",
+        en: "**Thirty-two little lines** comment on those moments, and change from one question to the next.",
       },
       {
         sorte: "corrige",
-        fr: "Au classement, les points perdus suivent l'arrondi de la barre.",
-        en: "In the standings, lost points now follow the rounded end of the bar.",
+        fr: "Au **classement**, les points perdus suivent l'arrondi de la barre.",
+        en: "In the **standings**, lost points now follow the rounded end of the bar.",
       },
       {
         sorte: "ameliore",
-        fr: "Les Nouveautés se lisent jour par jour, en une phrase par changement.",
-        en: "What's new now reads day by day, one sentence per change.",
+        fr: "Les **Nouveautés** se lisent **jour par jour**, en une phrase par changement.",
+        en: "**What's new** now reads **day by day**, one sentence per change.",
       },
       {
         sorte: "nouveau",
-        fr: "Dans le Récap de fin de partie, les emotes font du bruit, comme au Battle Royale.",
-        en: "In the end-of-game Recap, emotes now make a sound, just like in Battle Royale.",
+        fr: "Dans le Récap de fin de partie, les **emotes font du bruit**, comme au Battle Royale.",
+        en: "In the end-of-game Recap, **emotes now make a sound**, just like in Battle Royale.",
       },
     ],
   },
@@ -67,18 +68,18 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
     nouveautes: [
       {
         sorte: "corrige",
-        fr: "La fenêtre des Options garde sa taille quand on passe d'un onglet à l'autre.",
-        en: "The Options window keeps its size when you switch tabs.",
+        fr: "La fenêtre des **Options** garde sa taille quand on passe d'un onglet à l'autre.",
+        en: "The **Options** window keeps its size when you switch tabs.",
       },
       {
         sorte: "ameliore",
-        fr: "Un retour demande au moins une phrase : le formulaire dit combien de caractères il manque.",
-        en: "Feedback needs at least one sentence: the form tells you how many characters are missing.",
+        fr: "Un retour demande **au moins une phrase** : le formulaire dit combien de caractères il manque.",
+        en: "Feedback needs **at least one sentence**: the form tells you how many characters are missing.",
       },
       {
         sorte: "ameliore",
-        fr: "Sans compte, l'Historique est caché pour l'instant : il reviendra avec les comptes.",
-        en: "Without an account, History is hidden for now: it will come back with accounts.",
+        fr: "Sans compte, l'**Historique** est caché pour l'instant : il reviendra avec les comptes.",
+        en: "Without an account, **History** is hidden for now: it will come back with accounts.",
       },
     ],
   },
@@ -87,48 +88,48 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
     nouveautes: [
       {
         sorte: "nouveau",
-        fr: "Imani Quiz s'ouvre à tout le monde ! Un pseudo suffit pour jouer, seul ou à plusieurs, en français ou en anglais.",
-        en: "Imani Quiz opens to everyone! A nickname is all you need to play, solo or with friends, in French or English.",
+        fr: "**Imani Quiz s'ouvre à tout le monde !** Un **pseudo** suffit pour jouer, seul ou à plusieurs, en français ou en anglais.",
+        en: "**Imani Quiz opens to everyone!** A **nickname** is all you need to play, solo or with friends, in French or English.",
       },
       {
         sorte: "nouveau",
-        fr: "Essaie une question directement sur l'accueil, avant même de choisir un pseudo.",
-        en: "Try a question right on the home page, before you even pick a nickname.",
+        fr: "**Essaie une question** directement sur l'accueil, avant même de choisir un pseudo.",
+        en: "**Try a question** right on the home page, before you even pick a nickname.",
       },
       {
         sorte: "nouveau",
-        fr: "Un bouton « Un retour ? » en bas à gauche : un bug, une idée, on lit tout.",
-        en: "A “Feedback?” button at the bottom left: a bug, an idea, we read everything.",
+        fr: "Un bouton **« Un retour ? »** en bas à gauche : un bug, une idée, on lit tout.",
+        en: "A **“Feedback?”** button at the bottom left: a bug, an idea, we read everything.",
       },
       {
         sorte: "nouveau",
-        fr: "Une page Mentions légales dit ce que le jeu garde de toi, et comment le faire effacer.",
-        en: "A Legal notice page says what the game keeps about you, and how to have it erased.",
+        fr: "Une page **Mentions légales** dit ce que le jeu garde de toi, et comment le faire effacer.",
+        en: "A **Legal notice** page says what the game keeps about you, and how to have it erased.",
       },
       {
         sorte: "nouveau",
-        fr: "Tu peux soutenir le jeu sur Ko-fi, depuis « À propos ».",
-        en: "You can support the game on Ko-fi, from “About”.",
+        fr: "Tu peux soutenir le jeu sur **Ko-fi**, depuis « À propos ».",
+        en: "You can support the game on **Ko-fi**, from “About”.",
       },
       {
         sorte: "ameliore",
-        fr: "Les flèches du clavier marchent dans tout le jeu, comme la manette.",
-        en: "Arrow keys work everywhere in the game, just like a controller.",
+        fr: "Les **flèches du clavier** marchent **dans tout le jeu**, comme la manette.",
+        en: "**Arrow keys** work **everywhere in the game**, just like a controller.",
       },
       {
         sorte: "ameliore",
-        fr: "En Multijoueur, la question se joue au milieu de l'écran.",
-        en: "In Multiplayer, the question now sits in the middle of the screen.",
+        fr: "En Multijoueur, la question se joue **au milieu de l'écran**.",
+        en: "In Multiplayer, the question now sits **in the middle of the screen**.",
       },
       {
         sorte: "ameliore",
-        fr: "Sans compte, ta progression tient un mois après ta dernière visite.",
-        en: "Without an account, your progress lasts a month after your last visit.",
+        fr: "Sans compte, ta progression tient **un mois** après ta dernière visite.",
+        en: "Without an account, your progress lasts **a month** after your last visit.",
       },
       {
         sorte: "corrige",
-        fr: "Les emojis s'affichent bien sur les pages publiques.",
-        en: "Emojis now show up properly on public pages.",
+        fr: "Les **emojis** s'affichent bien sur les pages publiques.",
+        en: "**Emojis** now show up properly on public pages.",
       },
     ],
   },

@@ -89,9 +89,11 @@ describe("les Nouveautés des joueurs", () => {
   it("parlent la langue de la page, sans version ni chantier", () => {
     const en = rendre("en", createElement(NouveautesDesJoueurs));
     const fr = rendre("fr", createElement(NouveautesDesJoueurs));
-    assert.ok(en.includes(NOUVEAUTES[0].nouveautes[0].en.replaceAll("'", "&#x27;")), "la ligne anglaise est rendue");
-    assert.ok(fr.includes(NOUVEAUTES[0].nouveautes[0].fr.replaceAll("'", "&#x27;")), "la ligne française est rendue");
+    assert.ok(en.includes(NOUVEAUTES[0].nouveautes[0].en.split("**")[2].replaceAll("'", "&#x27;")), "la ligne anglaise est rendue");
+    assert.ok(fr.includes(NOUVEAUTES[0].nouveautes[0].fr.split("**")[2].replaceAll("'", "&#x27;")), "la ligne française est rendue");
     assert.doesNotMatch(en, /lang="fr"/);
+    // Le gras se rend en gras, pas en astérisques.
+    for (const page of [fr, en]) assert.ok(page.includes("<strong") && !page.includes("**"), "le gras est rendu");
     // Ni version, ni qui a livré, ni l'heure : ça ne regarde que le chantier (Pierre, 10 et 14 décembre 2026).
     for (const page of [fr, en]) assert.doesNotMatch(page, /Tony|Pierre| h \d\d|v?\d+\.\d+\.\d+/);
   });

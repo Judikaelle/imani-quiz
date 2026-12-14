@@ -21,7 +21,8 @@ describe("les Nouveautés des joueurs", () => {
   it("chaque ligne se lit d'un coup d'œil, dans les deux langues", () => {
     for (const n of NOUVEAUTES.flatMap((j) => j.nouveautes)) {
       for (const texte of [n.fr, n.en]) {
-        assert.ok(texte.trim().length > 0 && texte.length <= 140, texte);
+        assert.ok(texte.trim().length > 0 && texte.replaceAll("**", "").length <= 140, texte);
+        assert.equal(texte.split("**").length % 2, 1, `gras mal fermé : ${texte}`);
         assert.doesNotMatch(texte, /\bv?\d+\.\d+\.\d+\b/, `pas de version : ${texte}`);
       }
     }
