@@ -561,6 +561,20 @@ export function sonsDe(M: Manche, T: Temps): { cle: string; t: number; son: SonD
   return L.sort((a, b) => a.t - b.t);
 }
 
+/**
+ * Les emotes qui sonnent : les mêmes que les bulles (`emotesDe`), chacune à
+ * l'instant où sa bulle paraît. L'écran les fait sonner avec le reste du
+ * projecteur, une fois chacune, par le son de l'emote du jeu
+ * (lib/figure/sons-d-emotes.ts) — à la Royale, chaque emote a le sien ; ici
+ * elles restaient muettes (Tony, 23 novembre 2026). Déduites des bulles et non
+ * écrites à côté : un son ne peut pas partir sans sa bulle, ni à un autre
+ * moment. La clé tient l'instant, parce que le même joueur fait la fête puis
+ * dit « GG » : deux sons, pas un.
+ */
+export function sonsDesEmotes(M: Manche, T: Temps): { cle: string; t: number; texte: string; username: string }[] {
+  return emotesDe(M, T).map((e) => ({ cle: `emote-${e.p}-${e.t0}`, t: e.t0, texte: e.texte, username: M.joueurs[e.p] }));
+}
+
 /* ---------------------------------------------------------------------------
    LE CLASSEMENT FINAL
    --------------------------------------------------------------------------- */

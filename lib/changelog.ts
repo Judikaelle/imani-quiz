@@ -142,8 +142,28 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.2.6",
+    date: "2026-12-14",
+    heure: "21:58",
+    pousseur: "Pierre",
+    title: "Les emotes du Récap sonnent",
+    titleEn: "Recap emotes make a sound",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Dans le Récap en gros plan, les emotes sonnent**, comme à la Royale&nbsp;: quand sa bulle paraît, chaque emote fait entendre le son qui la dit — le pétard de 🎉, les «&nbsp;ha&nbsp;» de 😂, la sirène de 😱, le trombone de 😭. La mienne sonne pleine, celles des autres plus bas&nbsp;; toutes suivent le réglage «&nbsp;Effets sonores&nbsp;». Elles restaient muettes, au milieu des autres sons du récap.",
+        en: "**In the close-up Recap, emotes make a sound**, just like in Battle Royale: when its bubble appears, each emote plays the sound that goes with it — the popper of 🎉, the “ha”s of 😂, the siren of 😱, the trombone of 😭. Mine plays at full volume, the others' quieter; all follow the “Sound effects” setting. They used to stay silent, amid the recap's other sounds.",
+      },
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Reprise de la proposition de Tony du 23 novembre** (PR n° 7, `tony/sons-du-recap`), recalée sur le Récap d'aujourd'hui : `sonsDesEmotes` déduit les sons des bulles, et l'écran les joue avec ceux du projecteur. Le réglage « Masquer les emotes des autres », venu depuis, est tenu par `sonnerEmote` lui-même.",
+      },
+    ],
+  },
+  {
     version: "1.2.5",
     date: "2026-12-14",
+    heure: "21:20",
     pousseur: "Pierre",
     title: "Un README en anglais, aux couleurs du jeu",
     entries: [
