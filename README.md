@@ -1,438 +1,493 @@
+<p align="center">
+  <a href="https://imaniquiz.co"><img src="docs/readme/banner.png" alt="Imani Quiz — the multiplayer quiz where you bet on your confidence" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://imaniquiz.co"><img src="https://img.shields.io/badge/%E2%96%B6%20Play%20now-imaniquiz.co-ffc63d?style=for-the-badge&labelColor=1a0e2e" alt="Play now at imaniquiz.co"></a>
+  <img src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN-ff5fa8?style=for-the-badge&labelColor=1a0e2e" alt="Languages: French and English">
+  <img src="https://img.shields.io/badge/Next.js-16-1fb8de?style=for-the-badge&labelColor=1a0e2e" alt="Next.js 16">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a46bff?style=for-the-badge&labelColor=1a0e2e" alt="MIT license"></a>
+</p>
+
 # Imani Quiz
 
-Un quiz à plusieurs, en temps réel : chacun répond à la même question sur son
-écran, mise sur sa propre certitude, et la partie se termine par un
-« projecteur » commun qui rejoue les questions une à une.
+A real-time quiz for several players: everyone answers the same question on
+their own screen, bets on how sure they are, and the game ends with a shared
+"spotlight" that replays the questions one by one.
 
-Trois portes au menu : le **Multijoueur** (jusqu'à huit, bots compris, en
-partie rapide ou en Playoffs par manches), le **Battle Royale** (jusqu'à
-cinquante, une vie perdue par erreur) et l'**Entraînement**, seul et corrigé
-au fil de l'eau. Le **duel** à deux, d'où le jeu est parti, a été retiré le
-4 octobre 2026 : on joue à deux dans le Multijoueur, et les duels déjà joués
-restent comptés dans les Statistiques.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/home.png" alt="The Imani Quiz home page: the three ways to play, and a question to try right away"></td>
+    <td width="50%"><img src="docs/readme/question.png" alt="A question page: four answers and a button to reveal the right one"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Try a question right on the home page</sub></td>
+    <td align="center"><sub>Every question has its own page</sub></td>
+  </tr>
+</table>
 
-Extrait de **Hyphe**, une application sœur. Les questions de culture générale
-y sont nées ; depuis le 23 novembre 2026, elles appartiennent à Tricky Quiz,
-dans une base à lui (voir [Trois bases](#trois-bases-un-propriétaire-chacune)).
+| | Mode | |
+|---|---|---|
+| 🎉 | **Multiplayer** | 2 to 8 around a table, bots included — a quick game, or Playoffs in BO3, BO5 or BO7 |
+| 👑 | **Battle Royale** | Up to 50 at the same table; every mistake costs a life, the last one standing wins |
+| 🎯 | **Practice** | Solo, at your own pace, to go back over the questions you missed |
 
-## Stack
+Three doors on the menu: **Multiplayer** (up to eight, bots included, as a
+quick game or as Playoffs played in rounds), **Battle Royale** (up to
+fifty, one life lost per mistake) and **Practice**, played alone and corrected
+as you go. The two-player **duel**, where the game started, was retired on
+4 October 2026: two people now play together in Multiplayer, and duels already
+played still count in the Statistics.
+
+Spun off from **Hyphe**, a sister application. The general-knowledge questions
+were born there; since 23 November 2026 they belong to Imani Quiz, in a
+database of its own (see [Three databases](#three-databases-one-owner-each)).
+
+Technical names in the repository (the npm package, the Vercel project, the
+Turso databases, some hostnames) still say `tricky-quiz`, the game's former
+name.
+
+## 🧰 Stack
 
 | | |
 |---|---|
 | Framework | Next.js 16 (App Router, Turbopack, React 19) |
-| Base | SQLite / [Turso](https://turso.tech) via `@libsql/client` + Drizzle ORM |
-| Style | Tailwind CSS 4 |
-| Tests | `node:test` via `tsx` — logique pure, plus le moteur des parties sur une base SQLite jetable |
-| Hébergement | Vercel |
+| Database | SQLite / [Turso](https://turso.tech) via `@libsql/client` + Drizzle ORM |
+| Styling | Tailwind CSS 4 |
+| Tests | `node:test` via `tsx` — pure logic, plus the game engine on a throwaway SQLite database |
+| Hosting | Vercel |
 
-Node 24, comme la production : `package.json` le déclare (`engines`), `.nvmrc`
-le donne à nvm ou fnm. Vercel lit ce champ avant son propre réglage — le
-changer change la version servie.
+Node 24, like production: `package.json` declares it (`engines`), and `.nvmrc`
+hands it to nvm or fnm. Vercel reads that field before its own setting —
+changing it changes the version served.
 
-## Démarrage rapide
+## 🚀 Quick start
 
-L'app tourne **entièrement en local**, sans accès à la base Turso partagée,
-grâce au compte de démonstration et à son pool de questions embarqué.
+The app runs **entirely locally**, without access to the shared Turso
+database, thanks to the demo account and its built-in question pool.
 
 ```sh
 npm install
 
-# npm 11 bloque les postinstall par défaut ; sans ça les binaires esbuild
-# manquent et `npm test` / `npm run db:migrate` échouent.
+# npm 11 blocks postinstall scripts by default; without this the esbuild
+# binaries are missing and `npm test` / `npm run db:migrate` fail.
 npm install-scripts approve esbuild unrs-resolver
 
 cp .env.example .env.local
 ```
 
-Générer une clé de session (un fichier `.env` ne fait pas de substitution de
-commande : il faut coller le résultat) :
+Generate a session key (a `.env` file does no command substitution: you have
+to paste the result):
 
 ```sh
 node -e 'console.log(require("node:crypto").randomBytes(32).toString("hex"))'
 ```
 
-Dans `.env.local` :
+In `.env.local`:
 
 ```sh
 TURSO_DATABASE_URL=file:./data/tricky-quiz.db
 TURSO_AUTH_TOKEN=
-AUTH_SECRET=<la clé générée ci-dessus>
+AUTH_SECRET=<the key generated above>
 ```
 
-Créer un compte `demo` — le script demande le mot de passe à un prompt
-invisible et n'affiche que le hash, à recopier dans `AUTH_USERS` :
+Create a `demo` account — the script asks for the password at a hidden prompt
+and prints only the hash, to be copied into `AUTH_USERS`:
 
 ```sh
 npx tsx scripts/hash-password.ts demo
 ```
 
-Puis :
+Then:
 
 ```sh
-mkdir -p data        # non versionné : sans le dossier, libsql refuse d'ouvrir
-npm run db:migrate   # crée les tables de jeu dans le fichier SQLite local
+mkdir -p data        # not versioned: without the folder, libsql refuses to open
+npm run db:migrate   # creates the game tables in the local SQLite file
 npm run dev          # http://localhost:3000
 ```
 
-`TURSO_DUEL_DATABASE_URL` restant vide, jeu et contenu partagent le fichier —
-la migration retombe au même endroit que l'application.
+With `TURSO_DUEL_DATABASE_URL` left empty, game and content share the file —
+the migration lands in the same place as the application.
 
-Se connecter avec `demo` et le mot de passe choisi. La connexion demande un
-prénom d'affichage : il sert à distinguer deux testeurs qui partagent le même
-identifiant (voir [`lib/auth/demo.ts`](lib/auth/demo.ts)). Ouvrir la seconde
-fenêtre en navigation privée pour jouer contre soi-même, ou asseoir des bots
-à la table du Multijoueur.
+Sign in with `demo` and the chosen password. Signing in asks for a
+nickname: it tells apart two testers who share the same login (see
+[`lib/auth/demo.ts`](lib/auth/demo.ts)). Open the second window in a private
+browsing session to play against yourself, or seat bots at the Multiplayer
+table.
 
-Les questions viennent alors de [`lib/duel/demo-questions.ts`](lib/duel/demo-questions.ts),
-écrites en dur — la table `quiz_question` vide n'a aucune importance.
+The questions then come from [`lib/duel/demo-questions.ts`](lib/duel/demo-questions.ts),
+hard-coded — the empty `quiz_question` table doesn't matter.
 
-## Variables d'environnement
+## 🔑 Environment variables
 
-Aucune n'a de valeur par défaut ; l'app lève une erreur explicite au premier
-accès si elle manque. Voir [`.env.example`](.env.example) pour le détail.
+None has a default value; the app throws an explicit error on first access if
+one is missing. See [`.env.example`](.env.example) for details.
 
-| Variable | Rôle |
+| Variable | Role |
 |---|---|
-| `TURSO_DATABASE_URL` | Base de **questions** (questions, fiches, thèmes), à Tricky Quiz, migrée à la main. Il n'y écrit que les retouches de Debug › Corpus, consignées dans la base de jeu (`question_retouche`), et les nouvelles questions qu'il importe. |
-| `TURSO_AUTH_TOKEN` | Jeton Turso des questions, en écriture. Vide pour un fichier local. |
-| `TURSO_DUEL_DATABASE_URL` | Base de **jeu** (duel_*), écrite et migrée par Tricky Quiz. Vide = repli sur la base de contenu, si c'est un fichier local ; refusé sinon. |
-| `TURSO_DUEL_AUTH_TOKEN` | Jeton Turso du jeu. À défaut, celui du contenu est réutilisé. |
-| `AUTH_SECRET` | Clé HMAC signant le cookie de session. La changer déconnecte tout le monde. |
-| `AUTH_USERS` | Roster fixe en JSON — il n'y a pas d'inscription. Retirer un compte coupe ses sessions ; monter son champ facultatif `version` les coupe aussi, et seulement les siennes. |
+| `TURSO_DATABASE_URL` | The **questions** database (questions, documents, themes), owned by Imani Quiz, migrated by hand. The game writes to it only the edits made in Debug › Corpus, logged in the game database (`question_retouche`), and the new questions it imports. |
+| `TURSO_AUTH_TOKEN` | Turso token for the questions, with write access. Empty for a local file. |
+| `TURSO_DUEL_DATABASE_URL` | The **game** database (duel_*), written and migrated by Imani Quiz. Empty = falls back to the content database if that is a local file; refused otherwise. |
+| `TURSO_DUEL_AUTH_TOKEN` | Turso token for the game. If absent, the content token is reused. |
+| `AUTH_SECRET` | HMAC key signing the session cookie. Changing it signs everyone out. |
+| `AUTH_USERS` | Fixed roster as JSON — there is no sign-up. Removing an account cuts its sessions; bumping its optional `version` field cuts them too, and only that account's. |
 
-## Scripts
+## 📜 Scripts
 
 ```sh
-npm run dev          # serveur de développement
-npm run build        # build de production
-npm start            # sert le build
+npm run dev          # development server
+npm run build        # production build
+npm start            # serves the build
 npm run lint         # eslint
-npm test             # suite node:test (lib/ et app/)
-npm run db:generate       # génère une migration de la base de jeu
-npm run db:migrate        # applique les migrations de la base de jeu
-npm run db:migrate:content # applique les migrations de la base de questions
-npm run e2e          # parcours de bout en bout (Chromium et Firefox)
-npm run sauvegarde   # exporte la base de jeu et la base de questions en SQL rejouable
-npm run purger       # efface les salons et abandons de plus de 30 jours
+npm test             # node:test suite (lib/ and app/)
+npm run db:generate       # generates a migration for the game database
+npm run db:migrate        # applies the game database migrations
+npm run db:migrate:content # applies the questions database migrations
+npm run e2e          # end-to-end tests (Chromium and Firefox)
+npm run sauvegarde   # exports the game database and the questions database as replayable SQL
+npm run purger       # deletes rooms and abandoned games older than 30 days
 ```
 
-### Lancer les parcours
+### Running the end-to-end tests
 
-Ils ne demandent aucun identifiant : comptes, secret et bases sont dans
-[`e2e/env.ts`](e2e/env.ts), versionné et sans valeur réelle. Deux préparatifs,
-une fois pour toutes :
+They need no credentials: accounts, secret and databases are in
+[`e2e/env.ts`](e2e/env.ts), versioned and holding no real values. Two setup
+steps, once and for all:
 
 ```sh
 npx playwright install chromium firefox
-mkdir -p data && npm run e2e:migrer   # deux bases jetables dans data/
-npm run e2e                            # ~5 min 30, les deux moteurs, 3 travailleurs
-npm run e2e -- e2e/solo.spec.ts --project=chromium   # un seul parcours
+mkdir -p data && npm run e2e:migrer   # two throwaway databases in data/
+npm run e2e                            # ~5 min 30 s, both engines, 3 workers
+npm run e2e -- e2e/solo.spec.ts --project=chromium   # a single test file
 ```
 
-**Une seule exécution à la fois.** Le port 3210 et les bases de parcours sont
-partagés : deux `npm run e2e` lancés côte à côte mélangent leurs parties et
-rapportent des échecs qui n'existent pas. À l'intérieur d'une exécution, en
-revanche, trois travailleurs se partagent les fichiers — c'est prévu, et
-mesuré.
+**One run at a time.** Port 3210 and the test databases are shared: two
+`npm run e2e` started side by side mix up their games and report failures
+that don't exist. Within a single run, on the other hand, three workers share
+the files — that is intended, and measured.
 
-### Sauvegarder les deux bases
+### Backing up both databases
 
-Une base perdue, ce sont toutes les parties, toutes les statistiques et tout
-le journal des erreurs — ou toutes les questions, qu'aucune sauvegarde de
-Hyphe ne copie plus depuis qu'elles sont à Tricky Quiz. Rien n'est
-automatique — la sauvegarde se lance à la main, et vaut ce que vaut la
-dernière fois qu'on y a pensé.
+A lost database means every game, every statistic and the whole error log —
+or every question, which no Hyphe backup copies anymore now that they belong
+to Imani Quiz. Nothing is automatic — the backup is started by hand, and is
+only as good as the last time someone thought of it.
 
 ```sh
 npm run sauvegarde                      # → data/sauvegardes/
 npm run sauvegarde -- --vers /ailleurs
 ```
 
-**Les secrets ne s'exportent pas dans le shell.** `npm run sauvegarde` et
-`npm run purger` lisent eux-mêmes `.env.secrets.local` : ils ne servent qu'à
-la base hébergée. Les charger dans le shell (`set -a`, puis `.`), comme le
-disait ce README, laissait les identifiants de production exportés pour toute
-la session — or une variable du shell l'emporte sur un fichier, et la commande
-« locale » suivante, une migration ou `npm run dev`, visait la production.
+**Secrets are not exported into the shell.** `npm run sauvegarde` and
+`npm run purger` read `.env.secrets.local` themselves: they only serve the
+hosted database. Loading them into the shell (`set -a`, then `.`), as this
+README used to say, left the production credentials exported for the whole
+session — and a shell variable wins over a file, so the next "local" command,
+a migration or `npm run dev`, targeted production.
 
-Le script annonce **LOCALE** ou **DISTANTE** avant de lire. Le fichier porte la
-base lue et l'instant de la sauvegarde
-(`duel-<base>-AAAA-MM-JJTHH-MM-SSZ.sql`, puis `questions-<base>-…` pour la
-base de questions), et n'en remplace jamais un autre :
-relancer la sauvegarde après une opération ratée garde la copie d'avant.
+The script announces **LOCALE** (local) or **DISTANTE** (remote) before
+reading. The file name carries the database read and the moment of the backup
+(`duel-<base>-AAAA-MM-JJTHH-MM-SSZ.sql`, `AAAA-MM-JJ` being YYYY-MM-DD, then
+`questions-<base>-…` for the questions database), and never replaces another
+one: running the backup again after a failed operation keeps the earlier copy.
 
-Toute la base se lit **d'un seul lot de lecture**, donc à un seul instant : une
-partie jouée pendant la sauvegarde y est entière ou absente, jamais à moitié.
-Elle se lisait table après table, et pouvait garder des réponses sans leur
-partie.
+The whole database is read **in a single read batch**, so at a single instant:
+a game played during the backup is in it whole or absent, never half. It used
+to be read table by table, and could keep answers without their game.
 
-Il contient les `CREATE` puis un `INSERT` par ligne : il se rejoue avec
-`sqlite3 nouvelle.db < fichier.sql`, et se relit à l'œil. `data/` n'est pas
-versionné — la sauvegarde contient de vraies parties.
+The file contains the `CREATE` statements then one `INSERT` per row: it can
+be replayed with `sqlite3 nouvelle.db < fichier.sql`, and read by eye. `data/`
+is not versioned — the backup contains real games.
 
-La base de questions n'est sauvegardée que si `.env.secrets.local` vise
-celle de Tricky Quiz : il visait la base de Hyphe jusqu'à la bascule, et la
-commande échoue en le disant plutôt que de copier la mauvaise.
+The questions database is only backed up if `.env.secrets.local` targets
+Imani Quiz's own: it targeted Hyphe's database until the switchover, and the
+command fails saying so rather than copying the wrong one.
 
-La purge, elle, n'efface que les salons jamais rejoints et les parties
-quittées, de plus de trente jours. Les parties terminées ne sont **jamais**
-touchées : c'est l'historique du jeu, les statistiques en dépendent. Sans
-`--vraiment`, le script se contente d'annoncer ce qu'il ferait.
+The purge, for its part, only deletes rooms nobody ever joined and games that
+were left, older than thirty days. Finished games are **never** touched: they
+are the game's history, and the statistics depend on them. Without
+`--vraiment` ("for real"), the script only announces what it would do.
 
-## Contribuer
 
-Le dépôt tourne **sans aucun secret** : le démarrage rapide ci-dessus suffit
-pour développer, jouer et lancer toute la suite. Les identifiants Turso ne
-servent qu'aux bases hébergées, et personne n'en a besoin pour contribuer.
+## 🇫🇷 Reading the code
 
-On pousse **directement sur `main`**, et **tout se vérifie avant** : le hook
-`pre-push` ([`.githooks/pre-push`](.githooks/pre-push)) vérifie que l'arbre de
-travail est commité, puis lance l'identité des commits, le lint, les tests
-unitaires, la construction — qui fait aussi le typage — et enfin **les
-parcours** sur deux moteurs, dont Playwright annonce le nombre en partant.
-Une douzaine de minutes, dans cet ordre pour que le rouge tombe vite, et il
-refuse la poussée au premier.
+The code is written in French — identifiers, file names and comments — like
+the two people who write it; framework names stay in English. The game itself
+speaks French and English, and this README is in English. A few words go a
+long way:
 
-**Il faut avoir lancé `npm install` au moins une fois depuis ce dépôt** : c'est
-son script `prepare` qui branche le hook, et ce branchement est local à chaque
-clone. `npm test` échoue s'il manque, plutôt que de laisser passer des
-poussées non vérifiées en silence.
+| French | English | Where you meet it |
+|---|---|---|
+| `partie` | game, match | everywhere |
+| `manche` | round | Playoffs, `lib/multi/` |
+| `question au projecteur` | spotlight question | the end-of-game replay, `lib/multi/arene.ts` |
+| `mise`, `confiance`, `certitude` | bet, confidence | the confidence bet on each answer |
+| `joueur`, `invité` | player, guest | `lib/auth/` |
+| `pseudo` | nickname | the only thing a guest is asked for |
+| `salon`, `table` | lobby, table | Multiplayer |
+| `Entraînement` (`solo`) | Practice | `lib/solo/` |
+| `figure` | avatar | `lib/figure/` |
+| `autocollant` | sticker | `lib/stickers/`, the album |
+| `corpus`, `lot` | question pool, batch | `lib/corpus/` |
+| `astuce` | hint, mnemonic | shown with each answer |
+| `signalement` | question report | `lib/signalements/` |
+| `retour` | player feedback | `lib/retours/` |
+| `journal` (`changelog`) | changelog | `lib/changelog.ts`, the What's new screen |
+| `coulisses` | behind the scenes | changelog entries hidden from players |
+| `parcours` | end-to-end test | `e2e/` |
+| `dépôt`, `poussée`, `garde` | repository, push, guard | `lib/depot/`, the pre-push hook |
+| `déployer`, `préproduction` | deploy, staging | `npm run deployer`, `npm run deployer:preprod` |
+| `base de jeu`, `base de questions` | game database, questions database | `lib/db/` |
 
-Il n'y a **plus d'intégration continue**. Elle coûtait vingt-quatre minutes de
-runner privé par poussée, dont vingt-deux pour les parcours joués une fois par
-moteur, et le quota du compte a lâché le 2026-09-14, un soir de sept
-livraisons : le travail qui déploie n'a pas démarré, et la production est
-restée une version en arrière sans que rien ne le dise. Ce qu'elle vérifiait
-se vérifie maintenant en local, gratuitement et plus tôt.
+## 🤝 Contributing
 
-**Déployer suit la poussée** : `npm run deployer`, dès que le hook a laissé
-passer. Le geste reste séparé — une poussée refusée ne déploie rien, et il
-arrive qu'on pousse sans vouloir servir — mais il n'attend plus. Seul le
-propriétaire du compte Vercel peut le lancer, pour la raison dite plus bas.
+The repository runs **without any secret**: the quick start above is enough
+to develop, play and run the whole suite. The Turso credentials only serve the
+hosted databases, and nobody needs them to contribute.
 
-Les conventions du projet — un test avec chaque correctif, le journal des
-nouveautés, les migrations manuelles — sont dans [`AGENTS.md`](AGENTS.md), que
-les assistants de code lisent aussi.
+We push **directly to `main`**, and **everything is checked beforehand**: the
+`pre-push` hook ([`.githooks/pre-push`](.githooks/pre-push)) checks that the
+working tree is committed, then runs the commit identity check, the lint, the
+unit tests, the build — which also does the type checking — and finally **the
+end-to-end tests** on two engines, whose count Playwright announces as it
+starts. About a dozen minutes, in that order so that red shows up fast, and it
+refuses the push at the first failure.
 
-## Architecture
+**You must have run `npm install` at least once from this repository**: its
+`prepare` script is what wires up the hook, and that wiring is local to each
+clone. `npm test` fails if it is missing, rather than silently letting
+unchecked pushes through.
+
+There is **no continuous integration anymore**. It cost twenty-four minutes
+of private runner per push, twenty-two of them for the end-to-end tests played
+once per engine, and the account quota gave out on 2026-09-14, on an evening
+of seven releases: the deploy job didn't start, and production stayed one
+version behind without anything saying so. What it checked is now checked
+locally, for free and earlier.
+
+**Deploying follows the push**: `npm run deployer`, as soon as the hook has
+let it through. The step stays separate — a refused push deploys nothing, and
+sometimes we push without wanting to serve — but it no longer waits. Only the
+owner of the Vercel account can run it, for the reason given further down.
+
+The project's conventions — a test with every fix, the changelog, manual
+migrations — are in [`AGENTS.md`](AGENTS.md), which coding assistants read
+too.
+
+## 🏗️ Architecture
 
 ```
 app/
-  (menu)/           menu principal et écrans de configuration
-  multi/[id]/       la salle d'une partie à plusieurs
-  multi/match/[id]/ des Playoffs : plusieurs parties enchaînées en manches
-  royale/[id]/      une Battle Royale
-  solo/[id]/        une séance d'Entraînement
-  statistiques/, erreurs/   ce que les parties ont donné
-  api/multi/…, api/royale/… l'état d'une partie, sondé par sa salle
-  *//actions.ts     server actions — seule voie d'écriture
-components/        l'interface de jeu — multi/, royale/, solo/, quiz/ (commun)
-lib/multi/         parties à plusieurs et Battle Royale : salle, arbitre, barème
-lib/duel/          le noyau commun, sous le nom du mode d'où il vient : tirage,
-                   chrono, barème, figures — et les lecteurs de l'historique
-                   des duels, retirés le 4 octobre 2026
-lib/solo/          l'Entraînement
-lib/quiz/          notation d'une réponse, échelle de certitude
-lib/db/            schéma Drizzle et migrations
-proxy.ts           garde d'authentification sur toutes les routes
+  (menu)/           main menu and setup screens
+  multi/[id]/       the room of a multiplayer game
+  multi/match/[id]/ Playoffs: several games chained in rounds
+  royale/[id]/      a Battle Royale
+  solo/[id]/        a Practice session
+  statistiques/, erreurs/   what the games produced (statistics, mistakes)
+  api/multi/…, api/royale/… the state of a game, polled by its room
+  *//actions.ts     server actions — the only write path
+components/        the game interface — multi/, royale/, solo/, quiz/ (shared)
+lib/multi/         multiplayer games and Battle Royale: room, referee, scoring table
+lib/duel/          the shared core, named after the mode it came from: draw,
+                   timer, scoring table, figures — and the readers of the
+                   history of duels, retired on 4 October 2026
+lib/solo/          Practice
+lib/quiz/          grading an answer, certainty scale
+lib/db/            Drizzle schema and migrations
+proxy.ts           authentication guard on every route
 ```
 
-**La logique pure vit dans `lib/`** et c'est elle qui porte l'essentiel des
-tests : score, format des manches, règles de la Battle Royale, tolérance
-orthographique. Les composants n'en font que l'affichage.
+**Pure logic lives in `lib/`** and it carries most of the tests: scoring,
+round format, Battle Royale rules, spelling tolerance. Components only display
+it.
 
-Ce qui ne peut pas être testé purement — l'arbitrage — l'est sur une base
-SQLite temporaire montée par [`lib/test-support/db.ts`](lib/test-support/db.ts) :
-même client libsql qu'en production, mêmes contraintes d'intégrité, migrations
-comprises. C'est ce qui couvre la notation côté serveur, les gardes de
-participation et l'enchaînement des manches d'un Playoffs.
+What can't be tested purely — refereeing — is tested on a temporary SQLite
+database mounted by [`lib/test-support/db.ts`](lib/test-support/db.ts): same
+libsql client as in production, same integrity constraints, migrations
+included. That is what covers server-side grading, participation guards and
+the chaining of rounds in a Playoffs.
 
-### Le déroulé d'une partie
+### How a game unfolds
 
-Il n'y a **pas de websocket**. Chaque client interroge `/api/multi/[id]` une
-fois par seconde, et la route fait deux choses à la suite
-(`etatDePartiePourLecteur`) : `arbitrerPartie` regarde si la question
-courante est réglée — tout le monde a répondu et noté sa certitude, ou la
-grâce a expiré — et fait avancer la partie si oui, puis `lireEtatDePartie`
-rend l'état, sans rien écrire.
+There is **no websocket**. Each client polls `/api/multi/[id]` once per
+second, and the route does two things in a row (`etatDePartiePourLecteur`):
+`arbitrerPartie` checks whether the current question is settled — everyone
+has answered and stated their certainty, or the grace period has expired —
+and moves the game forward if so, then `lireEtatDePartie` returns the state,
+without writing anything.
 
-`doitArbitrerMulti` réserve l'arbitrage au meneur — l'hôte, ou le premier
-humain resté —, les autres ne reprenant la main que si une question reste
-ouverte au-delà de sa grâce : sans quoi huit sondages referaient chaque
-seconde le même travail. Le statut suit `waiting → playing → finished`, plus
-`abandoned`. La Battle Royale, elle, ne sonde pas : chaque client revient à
-l'échéance de la question (`/api/royale/[id]`, voir `lib/multi/resolution.ts`).
+`doitArbitrerMulti` reserves refereeing for the leader — the host, or the
+first human still present —, the others taking over only if a question stays
+open past its grace period: otherwise eight polls would redo the same work
+every second. The status follows `waiting → playing → finished`, plus
+`abandoned`. Battle Royale, for its part, doesn't poll: each client comes back
+when the question is due (`/api/royale/[id]`, see `lib/multi/resolution.ts`).
 
-L'horloge fait autorité côté serveur. Le client n'envoie que **ce qu'il a
-répondu** ; `repondreMulti` corrige lui-même la réponse et mesure lui-même
-le temps écoulé.
+The server-side clock is authoritative. The client only sends **what it
+answered**; `repondreMulti` grades the answer itself and measures the elapsed
+time itself.
 
-C'était, à deux joueurs près, le déroulé du duel, d'où viennent ces règles.
+This was, give or take the number of players, how the duel unfolded, which is
+where these rules come from.
 
-### Le score
+### Scoring
 
-Des entiers, et rien que des entiers : un joueur doit pouvoir suivre son
-propre score de tête. Toute question rapporte une base ; une bonne réponse
-ajoute autant ; le plus rapide gagne un point, à condition qu'au moins deux
-joueurs aient juste ; la série en ajoute jusqu'à quatre. La certitude annoncée
-ajoute ou retire, et la punition croît plus vite que la récompense — se
-tromper les yeux fermés efface la base entière.
+Integers, and nothing but integers: players must be able to follow their own
+score in their head. Every question is worth a base; a correct answer adds as
+much again; the fastest player gains a point, provided at least two players
+got it right; a streak adds up to four. The stated certainty adds or
+subtracts, and the penalty grows faster than the reward — being wrong while
+fully sure wipes out the whole base.
 
-Le chrono, lui, **ne ferme plus la question** : il ouvre une saignée, qui
-prélève sur le score acquis un tic toutes les trois secondes, de plus en plus
-cher. Tout est dans [`lib/duel/scoring.ts`](lib/duel/scoring.ts), les barèmes
-en constantes commentées en tête de fichier.
+The timer **no longer closes the question**: it opens a bleed, which takes one
+tick from the score already earned every three seconds, increasingly
+expensive. Everything is in [`lib/duel/scoring.ts`](lib/duel/scoring.ts), the
+scoring tables as commented constants at the top of the file.
 
-La saignée, chiffrée (`saigneePour`) — le tic vaut 1 point, puis 2 à partir du
-quatrième, 3 à partir du septième :
+The bleed, in numbers (`saigneePour`) — a tick is worth 1 point, then 2 from
+the fourth, 3 from the seventh:
 
-| Retard sur le chrono | 3 s | 6 s | 9 s | 12 s | 18 s | 27 s | 36 s | 45 s |
+| Time past the timer | 3 s | 6 s | 9 s | 12 s | 18 s | 27 s | 36 s | 45 s |
 |---|---|---|---|---|---|---|---|---|
-| Coût cumulé | −1 | −2 | −3 | −5 | −9 | −18 | −30 | −45 |
+| Cumulative cost | −1 | −2 | −3 | −5 | −9 | −18 | −30 | −45 |
 
-- Elle court tant que la réponse **et** la certitude ne sont pas posées : c'est
-  la certitude qui engage, et qui arrête le compteur.
-- On peut encore choisir une réponse pendant qu'elle court, jusqu'à la fin de
-  la grâce (`DUEL_STAKE_GRACE_SECONDS`, 45 s) — même règle en Multijoueur
-  et à l'Entraînement (`propositionRecevable` dans
+- It runs as long as the answer **and** the certainty are not both set: it is
+  the certainty that commits, and that stops the counter.
+- An answer can still be chosen while it runs, until the end of the grace
+  period (`DUEL_STAKE_GRACE_SECONDS`, 45 s) — same rule in Multiplayer and in
+  Practice (`propositionRecevable` in
   [`lib/duel/chrono.ts`](lib/duel/chrono.ts)).
-- Elle ne prend que ce qui existe : le score ne descend jamais sous zéro.
-- La grâce écoulée, la question se ferme, comptée sans réponse : pas de base,
-  série brisée, et la saignée des 45 s entières.
-- La Battle Royale n'a ni certitude ni saignée : elle ferme au chrono — avec
-  un dixième de seconde de tolérance pour le trajet de la réponse —, et une
-  réponse manquée coûte une vie.
+- It only takes what exists: the score never goes below zero.
+- Once the grace period is over, the question closes, counted as unanswered:
+  no base, streak broken, and the bleed for the full 45 s.
+- Battle Royale has neither certainty nor bleed: it closes on the timer — with
+  a tenth of a second of tolerance for the answer's trip —, and a missed
+  answer costs a life.
 
-## Base de données
+## 🗄️ Database
 
-Deux schémas Drizzle, un par base de Tricky Quiz, et des migrations qui
-s'appliquent **à la main** avant de déployer (voir AGENTS.md) :
+Two Drizzle schemas, one per Imani Quiz database, and migrations that are
+applied **by hand** before deploying (see AGENTS.md):
 
-| Base | Schéma | Générer | Appliquer |
+| Database | Schema | Generate | Apply |
 |---|---|---|---|
-| Jeu | [`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) | `npm run db:generate` | `lib/db/migrate-duel.ts` |
+| Game | [`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) | `npm run db:generate` | `lib/db/migrate-duel.ts` |
 | Questions | [`lib/db/schema.ts`](lib/db/schema.ts) | `npx drizzle-kit generate --config drizzle.contenu.config.ts` | `lib/db/migrate.ts` |
 
-### Trois bases, un propriétaire chacune
+### Three databases, one owner each
 
-| Base | Tables | Régime |
+| Database | Tables | Arrangement |
 |---|---|---|
-| Jeu | celles de [`lib/db/duel-schema.ts`](lib/db/duel-schema.ts) : `duel_*`, `partie*`, `solo_*`, `app_error`, `question_signalement`, `question_retouche`, `tentative`… | à Tricky Quiz seul ; personne d'autre ne la lit — elle portera les comptes des joueurs |
-| Questions (`tricky-quiz-questions`) | `quiz_question`, `document`, `document_type`, `entity_type` | à Tricky Quiz depuis le 23 novembre 2026 ; Hyphe doit pouvoir la lire, en lecture seule |
-| Hyphe | ses articles, ses cours, sa base de connaissance | à Hyphe ; Tricky Quiz n'y lit ni n'y écrit plus rien |
+| Game | those of [`lib/db/duel-schema.ts`](lib/db/duel-schema.ts): `duel_*`, `partie*`, `solo_*`, `app_error`, `question_signalement`, `question_retouche`, `tentative`… | Imani Quiz's alone; nobody else reads it — it will hold the players' accounts |
+| Questions (`tricky-quiz-questions`) | `quiz_question`, `document`, `document_type`, `entity_type` | Imani Quiz's since 23 November 2026; Hyphe must be able to read it, read-only |
+| Hyphe | its articles, its courses, its knowledge base | Hyphe's; Imani Quiz no longer reads or writes anything there |
 
-Les questions sont dans une base à part, et non dans la base de jeu, parce
-qu'un jeton Turso vaut pour une base entière : un jeton de lecture donné à
-Hyphe sur la base de jeu lui ouvrirait aussi les comptes des joueurs. Le
-pourquoi et la bascule sont dans la note de conception du 20 novembre 2026,
-« Le transfert du corpus », gardée hors du dépôt.
+The questions live in a separate database, not in the game database, because
+a Turso token covers an entire database: a read token given to Hyphe on the
+game database would also open up the players' accounts. The why and the
+switchover are in the design note of 20 November 2026, "Le transfert du
+corpus" (the corpus transfer), kept outside the repository.
 
-**Aucune jointure ne traverse deux bases**, et aucune clé étrangère : deux
-connexions suffisent — voir `getDb()` et `getDuelDb()` dans
-[`lib/db/client.ts`](lib/db/client.ts). Chaque base a sa propre table
-`__drizzle_migrations` : quand les deux dépôts écrivaient dans la même, une
-migration de Hyphe pouvait faire **sauter en silence** une migration de Tricky
-Quiz, Drizzle n'appliquant que ce qui suit la dernière connue.
+**No join crosses two databases**, and no foreign key does either: two
+connections are enough — see `getDb()` and `getDuelDb()` in
+[`lib/db/client.ts`](lib/db/client.ts). Each database has its own
+`__drizzle_migrations` table: when both repositories wrote to the same one, a
+Hyphe migration could **silently skip** an Imani Quiz migration, since Drizzle
+only applies what comes after the last one it knows.
 
-**Les nouvelles questions naissent dans Hyphe**, qui les vérifie et leur donne
-leur niveau, et arrivent par une sauvegarde de Hyphe :
-`scripts/importer-questions.ts --ajouter` n'écrit que celles qui manquent, et
-ne touche jamais à une question déjà là — les retouches faites ici restent
-prioritaires.
+**New questions are born in Imani Quiz** since 28 November 2026: batches in
+`lib/corpus/nouvelles/`, checked by `lib/corpus/nouvelles.ts`, written with
+`npm run questions:ajouter` (see AGENTS.md). Before that, they came from a
+Hyphe backup: `scripts/importer-questions.ts --ajouter` only writes the
+missing ones, and never touches a question already there — edits made here
+take precedence.
 
-## Déploiement (Vercel)
+## ☁️ Deployment (Vercel)
 
-Aucune configuration particulière : le projet se déploie tel quel. Renseigner
-les quatre variables d'environnement dans les réglages du projet. Elles sont
-lues au premier accès puis mémorisées pour la durée de vie de l'instance, donc
-**les modifier demande un redéploiement** pour être prise en compte.
+No special configuration: the project deploys as is. Fill in the
+environment variables listed above in the project settings. They are read on first access
+and then kept for the lifetime of the instance, so **changing them requires a
+redeploy** to take effect.
 
-### Qui peut déclencher un déploiement
+### Who can trigger a deployment
 
-Vercel refuse de déployer un commit **dont l'auteur n'est pas membre de
-l'équipe**, et l'offre gratuite n'admet aucun membre en dehors du
-propriétaire. Une poussée de l'autre personne rend « Deployment was blocked »,
-et la production reste sur le commit précédent — sans que git ni le jeu ne
-signalent quoi que ce soit.
+Vercel refuses to deploy a commit **whose author is not a member of the
+team**, and the free plan admits no member besides the owner. A push by the
+other person yields "Deployment was blocked", and production stays on the
+previous commit — without git or the game reporting anything at all.
 
-Un crochet de déploiement ne suffit pas : il crée bien un déploiement, mais
-Vercel regarde ensuite l'auteur du commit en tête de branche et le bloque
-pareil. Vérifié le 2026-09-11 : « Vercel a répondu 201 », puis deux secondes
-plus tard « Deployment was blocked ».
+A deploy hook is not enough: it does create a deployment, but Vercel then
+looks at the author of the commit at the tip of the branch and blocks it just
+the same. Checked on 2026-09-11: "Vercel a répondu 201" (Vercel answered 201),
+then two seconds later "Deployment was blocked".
 
-**Le déploiement se demande donc à la main, par le propriétaire du compte :**
+**So deploying is requested by hand, by the account owner:**
 
 ```bash
 npm run deployer
 ```
 
-C'est `vercel deploy --prod --yes` : la commande téléverse le dossier et
-laisse Vercel construire. La première fois, `npx vercel login` ouvre la
-session ; elle est ensuite gardée sur le poste, et rien ne circule dans le
-dépôt.
+That is `vercel deploy --prod --yes`: the command uploads the folder and lets
+Vercel build. The first time, `npx vercel login` opens the session; it is then
+kept on the machine, and nothing travels through the repository.
 
-**Le commit de tête compte quand même.** On l'a cru sans auteur à refuser, et
-c'est faux : la commande joint les métadonnées git du dossier, et Vercel
-bloque un auteur de tête qu'il ne relie pas au compte. Le 19 septembre, un
-`git pull` qui ramenait un commit de Tony a laissé « Building… » tourner une
-heure, sans une ligne d'erreur ailleurs que sur le tableau de bord.
+**The head commit still matters.** We thought it had no author to refuse, and
+that's wrong: the command attaches the folder's git metadata, and Vercel
+blocks a head author it can't link to the account. On 19 September, a
+`git pull` that brought in a commit by Tony left "Building…" spinning for an
+hour, without a single error line anywhere but on the dashboard.
 
-**`npm run deployer` vérifie donc d'abord** (le script `predeployer`,
-[`scripts/verifier-deploiement.ts`](scripts/verifier-deploiement.ts)) que le
-dossier est exactement `origin/main` — rien de non commité, rien de non poussé,
-rien de non tiré —, que le commit de tête est signé de Pierre, et que la base
-de jeu de production a reçu toutes les migrations du dépôt (il charge
-`.env.secrets.local` pour la lire, sans rien y écrire). Sinon il refuse avant
-que Vercel ne reçoive quoi que ce soit, et dit quoi faire — le 4 octobre, la
-0.53.1 tournait sans sa migration 0013, et toute page de partie tombait.
-`npm run deployer --ignore-scripts` passe outre : c'est un choix qu'on assume
-et qu'on dit.
+**So `npm run deployer` checks first** (the `predeployer` script,
+[`scripts/verifier-deploiement.ts`](scripts/verifier-deploiement.ts)) that the
+folder is exactly `origin/main` — nothing uncommitted, nothing unpushed,
+nothing unpulled —, that the head commit is signed by Pierre, and that the
+production game database has received every migration in the repository (it
+loads `.env.secrets.local` to read it, without writing anything there).
+Otherwise it refuses before Vercel receives anything, and says what to do —
+on 4 October, 0.53.1 was running without its migration 0013, and every game
+page was failing. `npm run deployer --ignore-scripts` overrides it: that is a
+choice you own and say out loud.
 
-**Conséquence à connaître :** une poussée de l'autre personne ne part pas en
-production toute seule. Elle attend que le propriétaire du compte déploie, et
-rien ne le signale — ça se dit.
+**A consequence to know about:** a push by the other person does not go to
+production on its own. It waits for the account owner to deploy, and nothing
+flags it — so say so.
 
-La recette documentée par Vercel — `pull`, `build`, `deploy --prebuilt` —
-construit sur le poste, ce qui serait plus rapide, mais son `pull` lit les
-réglages du projet et réclame un jeton portant sur l'équipe entière. On
-téléverse donc les sources, ce qui ne demande rien de plus que le droit de
-déployer.
+The recipe documented by Vercel — `pull`, `build`, `deploy --prebuilt` —
+builds on the machine, which would be faster, but its `pull` reads the project
+settings and demands a token covering the entire team. So we upload the
+sources, which needs nothing more than the right to deploy.
 
-Le déploiement automatique de Vercel est **coupé sur `main`**, par
-[`vercel.json`](vercel.json) : sans cela chaque poussée déploierait tout de
-suite, sans attendre quoi que ce soit. C'est par cette porte que du code rouge
-est parti en production le 2026-09-07.
+Vercel's automatic deployment is **turned off on `main`**, by
+[`vercel.json`](vercel.json): without that, every push would deploy right
+away, without waiting for anything. That is the door through which red code
+went to production on 2026-09-07.
 
-**Le jour où plus rien ne se déploie**, c'est le premier endroit à regarder :
-remettre `true` dans ce fichier rend la main à Vercel le temps de comprendre.
+**The day nothing deploys anymore**, this is the first place to look: setting
+`true` back in that file hands control back to Vercel while you figure it out.
 
-Une ligne rouge restera de toute façon dans la liste des déploiements à chaque
-poussée de qui n'est pas membre : Vercel tente, et refuse, avant même de lire
-le dépôt. Elle est sans effet — seul le déploiement demandé à la main compte —
-mais elle envoie un courriel, que ses réglages de notification permettent de
-taire.
+A red line will show up in the deployment list anyway on every push by someone
+who is not a member: Vercel tries, and refuses, before even reading the
+repository. It has no effect — only the deployment requested by hand counts —
+but it sends an email, which its notification settings can silence.
 
-Deux points propres à Next 16, à ne pas confondre avec les versions
-antérieures :
+Two points specific to Next 16, not to be confused with earlier versions:
 
-- Le middleware s'appelle [`proxy.ts`](proxy.ts) et exporte `proxy`, pas
-  `middleware`. Il tourne déjà sur le runtime Node, ce qui permet à
-  `verifySessionToken` d'utiliser `node:crypto` directement — y déclarer un
-  `runtime` lèverait une erreur.
-- Les fichiers de `public/audio/` sont lus au runtime par
-  `/api/musique` (`readdir`). Le file tracing de Next les embarque bien
-  dans la fonction serverless, mais ils en alourdissent le bundle à mesure
-  que la playlist grandit.
+- The middleware is called [`proxy.ts`](proxy.ts) and exports `proxy`, not
+  `middleware`. It already runs on the Node runtime, which lets
+  `verifySessionToken` use `node:crypto` directly — declaring a `runtime`
+  there would throw an error.
+- The files in `public/audio/` are read at runtime by `/api/musique`
+  (`readdir`). Next's file tracing does bundle them into the serverless
+  function, but they weigh down the bundle as the playlist grows.
 
-## Limites connues
+## ⚠️ Known limitations
 
-- **Sondage à 1 s.** Chaque joueur d'une partie à plusieurs envoie une
-  requête par seconde pendant toute la partie, chacune déclenchant quelques
-  lectures Turso. Tenable à huit, à revoir avant toute montée en charge ; la
-  Battle Royale, elle, ne revient qu'à l'échéance de chaque question.
-- **`collectQuestionIdsWithTypes` charge le pool entier en mémoire** à chaque
-  création de partie, pour en tirer les questions. Il n'en lit plus que
-  l'identifiant, le mode et les types — trois colonnes au lieu de treize — mais
-  c'est toujours une ligne par question du corpus.
-- **Pas d'inscription ni de récupération de mot de passe** : le roster est une
-  variable d'environnement.
+- **Polling at 1 s.** Each player in a multiplayer game sends one request per
+  second for the whole game, each one triggering a few Turso reads. Fine at
+  eight, to be revisited before any scale-up; Battle Royale, for its part, only
+  comes back when each question is due.
+- **`collectQuestionIdsWithTypes` loads the whole pool into memory** each time
+  a game is created, to draw the questions from it. It now reads only the
+  identifier, the mode and the types — three columns instead of thirteen — but
+  it is still one row per question in the corpus.
+- **No sign-up or password recovery**: the roster is an environment variable.

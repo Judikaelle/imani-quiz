@@ -399,7 +399,7 @@ passe outre, et ça se dit.
 
 **Seul le propriétaire du compte Vercel peut le lancer.** Vercel refuse de
 construire un commit dont l'auteur n'est pas membre de l'équipe, et l'offre
-gratuite n'admet personne d'autre — voir « Qui peut déclencher un déploiement »
+gratuite n'admet personne d'autre — voir « Who can trigger a deployment »
 dans le README. Une poussée de l'autre personne attend donc que Pierre
 déploie, et rien ne le signale : ça se dit.
 

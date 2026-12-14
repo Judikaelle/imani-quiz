@@ -142,6 +142,18 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.2.5",
+    date: "2026-12-14",
+    pousseur: "Pierre",
+    title: "Un README en anglais, aux couleurs du jeu",
+    entries: [
+      {
+        kind: "changement", coulisses: true,
+        text: "**Le README est en anglais, aux couleurs du jeu** — une bannière au point d'interrogation doré, les trois modes, deux captures de imaniquiz.co, et un glossaire pour lire un code écrit en français —, pour qui découvre le dépôt public, et dit « Imani Quiz » partout où il parle du jeu ; les noms techniques gardent `tricky-quiz`. Deux affirmations périmées y sont corrigées au passage : les nouvelles questions naissent ici depuis le 28 novembre, et le nombre de variables d'environnement.",
+      },
+    ],
+  },
+  {
     version: "1.2.4",
     date: "2026-12-13",
     heure: "18:44",
