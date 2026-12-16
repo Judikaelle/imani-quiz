@@ -142,6 +142,25 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.2",
+    date: "2026-12-16",
+    pousseur: "Pierre",
+    title: "Le drapeau de l'accueil, et l'anglais d'emblée",
+    titleEn: "The home page flag, and English right away",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le drapeau en bas à gauche change la langue de l'accueil** et des autres pages publiques : sans session, il ne changeait rien, ces pages tenant leur langue de leur adresse.",
+        en: "**The flag at the bottom left now changes the language of the home page** and other public pages: without a session it did nothing, since those pages take their language from their address.",
+      },
+      {
+        kind: "changement",
+        text: "**Un navigateur qui ne demande pas le français arrive sur la version anglaise** à sa première visite. Une langue choisie au drapeau est gardée ; un robot d'indexation, qui ne dit pas sa langue, reste sur le français.",
+        en: "**A browser that doesn't ask for French lands on the English version** on its first visit. A language picked with the flag is kept; a search engine crawler, which states no language, stays on French.",
+      },
+    ],
+  },
+  {
     version: "1.5.1",
     date: "2026-12-15",
     pousseur: "Pierre",

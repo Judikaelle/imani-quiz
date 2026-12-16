@@ -82,8 +82,18 @@ export function adresseEn(chemin: string, langue: Langue): string {
 /** Ce que l'adresse d'administration sert : le panneau, et les écrans de partie qu'il ouvre. */
 const estDuPanneau = (chemin: string) => chemin === "/debug" || /^\/(debug|solo|multi|royale)\/./.test(chemin);
 
+/**
+ * Où mener qui change de langue depuis une page publique : sa version dans
+ * l'autre langue, puisqu'une page publique tient sa langue de son adresse et
+ * non du cookie. `null` ailleurs : le cookie suffit, la page se redessine.
+ */
+export function adresseApresChoix(chemin: string, langue: Langue): string | null {
+  const base = chemin === "/en" ? "/" : chemin.startsWith("/en/") ? chemin.slice(3) : chemin;
+  return estPublique(base) ? adresseEn(base, langue) : null;
+}
+
 /** Où va une requête, selon son chemin, la présence d'une session et l'hôte. `/login` est traité avant. */
-export function aiguiller(chemin: string, session: boolean, hote: SorteDHote = "public"): Aiguillage {
+export function aiguiller(chemin: string, session: boolean, hote: SorteDHote = "public", navigateurAnglais = false): Aiguillage {
   const anglais = chemin === "/en" || chemin.startsWith("/en/");
   const base = anglais ? chemin.slice(3) || "/" : chemin;
 
@@ -100,6 +110,8 @@ export function aiguiller(chemin: string, session: boolean, hote: SorteDHote = "
   if (session) return anglais ? { type: "rediriger", vers: base } : { type: "suite" };
 
   if (!estPublique(base)) return { type: "connexion", suite: base };
+  // Une première visite d'un navigateur qui ne demande pas le français arrive sur la version anglaise (Pierre, 16 décembre 2026).
+  if (navigateurAnglais && !anglais) return { type: "rediriger", vers: adresseEn(base, "en") };
   const langue: Langue = anglais ? "en" : "fr";
   const vers = base === "/" ? PAGE_D_ACCUEIL : base;
   return vers === chemin ? { type: "suite", langue } : { type: "reecrire", vers, langue };

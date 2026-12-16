@@ -34,6 +34,21 @@ export const OUVERTURE_AU_PUBLIC = "2026-12-11";
 
 export const NOUVEAUTES: JourDeNouveautes[] = [
   {
+    date: "2026-12-16",
+    nouveautes: [
+      {
+        sorte: "corrige",
+        fr: "Le **drapeau** en bas à gauche change bien la langue de l'accueil.",
+        en: "The **flag** at the bottom left now changes the home page language.",
+      },
+      {
+        sorte: "ameliore",
+        fr: "Un navigateur en anglais arrive **directement en anglais**.",
+        en: "An English-language browser now lands **straight in English**.",
+      },
+    ],
+  },
+  {
     date: "2026-12-14",
     nouveautes: [
       {

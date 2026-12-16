@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { adresseEn, aiguiller, alternatesDe, estHoteDAdministration } from "@/lib/seo/public";
+import { adresseApresChoix, adresseEn, aiguiller, alternatesDe, estHoteDAdministration } from "@/lib/seo/public";
 
 describe("ce qu'on montre sans compte", () => {
   it("rend l'accueil public sur /, en français, et sur /en, en anglais", () => {
@@ -86,3 +86,31 @@ describe("ce qu'on montre sans compte", () => {
     assert.ok(!estHoteDAdministration(null));
   });
 });
+
+describe("adresseApresChoix — changer de langue sur une page publique", () => {
+  it("mène à la version de la page dans l'autre langue", () => {
+    assert.equal(adresseApresChoix("/", "en"), "/en");
+    assert.equal(adresseApresChoix("/en", "fr"), "/");
+    assert.equal(adresseApresChoix("/a-propos", "en"), "/en/a-propos");
+    assert.equal(adresseApresChoix("/en/questions/abuja", "fr"), "/questions/abuja");
+  });
+
+  it("laisse le cookie faire ailleurs", () => {
+    for (const chemin of ["/jouer", "/options", "/solo/abc", "/debug"]) assert.equal(adresseApresChoix(chemin, "en"), null, chemin);
+  });
+});
+
+describe("la première visite d'un navigateur anglophone", () => {
+  it("arrive sur la version anglaise d'une page publique", () => {
+    assert.deepEqual(aiguiller("/", false, "public", true), { type: "rediriger", vers: "/en" });
+    assert.deepEqual(aiguiller("/a-propos", false, "public", true), { type: "rediriger", vers: "/en/a-propos" });
+  });
+
+  it("ne bouge ni l'anglais déjà là, ni le jeu, ni le français par défaut", () => {
+    assert.deepEqual(aiguiller("/en", false, "public", true), { type: "reecrire", vers: "/accueil", langue: "en" });
+    assert.deepEqual(aiguiller("/jouer", false, "public", true), { type: "connexion", suite: "/jouer" });
+    assert.deepEqual(aiguiller("/jouer", true, "public", true), { type: "suite" });
+    assert.deepEqual(aiguiller("/", false, "public", false), { type: "reecrire", vers: "/accueil", langue: "fr" });
+  });
+});
+

@@ -56,6 +56,53 @@ test("sans cookie, une langue inconnue sert l'anglais, et le drapeau de la barre
   await contexte.close();
 });
 
+test("un navigateur anglophone arrive sur l'accueil anglais, et garde le français une fois choisi", async ({ browser }) => {
+  const contexte = await browser.newContext({ locale: "en-US" });
+  await contexte.addInitScript(() => {
+    localStorage.setItem("duel-master-volume", "0");
+    localStorage.setItem("duel-music-volume-full", "0");
+    localStorage.setItem("duel-fx", "off");
+    Object.defineProperty(navigator, "getGamepads", { value: () => [], configurable: true });
+  });
+  const page = await contexte.newPage();
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByRole("button", { name: "Language: English" }).click();
+  await page.getByRole("menu").getByRole("menuitemradio", { name: "Français" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/$/);
+  await contexte.close();
+});
+
+/**
+ * Sur l'accueil public, la langue vient de l'adresse et non du cookie : le
+ * drapeau ne changeait rien à la première visite (Pierre, 16 décembre 2026).
+ */
+test("sur l'accueil public, le drapeau change la langue, aller et retour", async ({ browser }) => {
+  const contexte = await browser.newContext({ locale: "fr-FR" });
+  // Sans seConnecter, ni son coupé ni manettes masquées : un stick qui dérive cliquait « Jouer » à notre place.
+  await contexte.addInitScript(() => {
+    localStorage.setItem("duel-master-volume", "0");
+    localStorage.setItem("duel-music-volume-full", "0");
+    localStorage.setItem("duel-fx", "off");
+    Object.defineProperty(navigator, "getGamepads", { value: () => [], configurable: true });
+  });
+  const page = await contexte.newPage();
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await page.getByRole("button", { name: "Langue : Français" }).click();
+  await page.getByRole("menu").getByRole("menuitemradio", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByRole("button", { name: "Language: English" }).click();
+  await page.getByRole("menu").getByRole("menuitemradio", { name: "Français" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await contexte.close();
+});
+
 /**
  * L'écran de connexion, le menu et la barre système en anglais.
  *

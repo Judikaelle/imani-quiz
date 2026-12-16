@@ -1,10 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useId } from "react";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { ecrireLangue } from "@/lib/i18n/changer";
 import { LANGUES, NOMS_DES_LANGUES, type Langue } from "@/lib/i18n/langues";
+import { adresseApresChoix } from "@/lib/seo/public";
 
 /**
  * Poser la langue choisie : le cookie, puis une nouvelle demande au serveur.
@@ -12,9 +13,14 @@ import { LANGUES, NOMS_DES_LANGUES, type Langue } from "@/lib/i18n/langues";
  */
 export function useChoisirLaLangue(): (langue: Langue) => void {
   const router = useRouter();
+  const chemin = usePathname();
   return (langue) => {
     ecrireLangue(langue);
-    router.refresh();
+    // Une page publique tient sa langue de son adresse : sans session, rafraîchir la laissait en français.
+    // Chargement complet, comme le lien « English version » : la mise en page racine (`<html lang>`) ne se redessine pas à une navigation interne.
+    const vers = adresseApresChoix(chemin, langue);
+    if (vers) window.location.assign(vers);
+    else router.refresh();
   };
 }
 

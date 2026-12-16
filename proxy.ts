@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { cookieDeSession, createSessionToken, SESSION_COOKIE_NAME, sessionAProlonger, verifySessionToken } from "@/lib/auth/session";
+import { choisirLangue, COOKIE_LANGUE } from "@/lib/i18n/langues";
 import { aiguiller, ENTETE_LANGUE, sorteDHote } from "@/lib/seo/public";
 
 // Next.js 16 renamed middleware.ts to proxy.ts (see node_modules/next/dist/docs
@@ -34,7 +35,10 @@ function aiguillage(request: NextRequest): NextResponse {
   // l'en-tête est effacé à chaque requête, et reposé ici seulement.
   const entetes = new Headers(request.headers);
   entetes.delete(ENTETE_LANGUE);
-  const a = aiguiller(pathname, !!session, sorteDHote(request.nextUrl.hostname));
+  // Seulement sans choix enregistré, et pour un navigateur qui dit sa langue : un robot d'indexation n'en dit aucune, et garde le français.
+  const accept = request.headers.get("accept-language");
+  const navigateurAnglais = !request.cookies.has(COOKIE_LANGUE) && !!accept && choisirLangue(undefined, accept) === "en";
+  const a = aiguiller(pathname, !!session, sorteDHote(request.nextUrl.hostname), navigateurAnglais);
   // Une adresse qu'aucune page ne porte : Next répond par sa page 404.
   if (a.type === "introuvable") return NextResponse.rewrite(new URL("/_introuvable", request.url));
   if (a.type === "connexion") {
