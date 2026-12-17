@@ -21,6 +21,8 @@ export const ONGLETS = [
   { id: "erreurs", label: "🚨 Erreurs" },
   /** Les dernières parties, les salons ouverts, les pseudos des invités (lib/debug/joueurs.ts). */
   { id: "joueurs", label: "👥 Joueurs" },
+  /** La fiche d'un pseudo (lib/debug/joueur.ts) — hors du menu : on l'ouvre en cliquant un pseudo. */
+  { id: "joueur", label: "👤 Joueur" },
   /** Le corpus, les lots d'astuces et les dessins — voir SECTIONS_DU_CONTENU. */
   { id: "contenu", label: "📚 Contenu" },
   /** Le journal des livraisons en entier, coulisses comprises. */
@@ -96,4 +98,9 @@ export function lienDOnglet(id: Onglet): string {
 export function lienDuContenu(section: SectionDuContenu, params: Record<string, string> = {}): string {
   const p = new URLSearchParams({ onglet: "contenu", ...(section === "corpus" ? {} : { section }), ...params });
   return `/debug?${p.toString()}`;
+}
+
+/** La fiche d'un pseudo, où qu'on le lise dans le debug. */
+export function lienDuJoueur(pseudo: string): string {
+  return `/debug?${new URLSearchParams({ onglet: "joueur", pseudo }).toString()}`;
 }

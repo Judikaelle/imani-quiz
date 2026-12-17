@@ -91,9 +91,9 @@ export function resume({ signalements, retours, pannes }: { signalements: number
   return `${attente ? `${attente} à traiter` : "Rien à traiter"}, et ${panne} depuis 24 h.`;
 }
 
-/** « +38 % », « −12 % », « stable » ; null sans rien à quoi comparer. */
+/** « +38 % », « −12 % », « stable » ; « nouveau » quand il n'y avait rien avant ; null quand rien ni avant ni maintenant. */
 export function ecart(actuel: number, avant: number): { texte: string; baisse: boolean } | null {
-  if (avant <= 0) return null;
+  if (avant <= 0) return actuel > 0 ? { texte: "nouveau", baisse: false } : null;
   const p = Math.round(((actuel - avant) / avant) * 100);
   if (p === 0) return { texte: "stable", baisse: false };
   return { texte: `${p > 0 ? "+" : "−"}${Math.abs(p)} %`, baisse: p < 0 };
@@ -172,4 +172,20 @@ export function composerLaFile(
     })),
   ];
   return file.sort((a, b) => b.t - a.t);
+}
+
+/** « 45 s », « 4 min 10 s », « 12 min », « 1 h 05 » — une durée de partie. */
+export function dureeLisible(secondes: number): string {
+  const s = Math.round(secondes);
+  if (s < 60) return `${s} s`;
+  if (s < 600) return `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ""}`;
+  if (s < 3600) return `${Math.round(s / 60)} min`;
+  return `${Math.floor(s / 3600)} h ${String(Math.round((s % 3600) / 60)).padStart(2, "0")}`;
+}
+
+/** « 38 % », « < 1 % » ; « — » quand il n'y a rien à diviser. */
+export function taux(n: number, sur: number): string {
+  if (sur <= 0) return "—";
+  const p = (n / sur) * 100;
+  return p > 0 && p < 1 ? "< 1 %" : `${Math.round(p)} %`;
 }

@@ -11,12 +11,17 @@ import { RevueDesDessins } from "@/components/debug/revue-des-dessins";
 import { AutocollantAEprouver } from "@/components/debug/autocollant-a-eprouver";
 import { BoiteDeReception, type VueDeLaBoite } from "@/components/debug/boite-de-reception";
 import { Bloc, Coque, EnTete, Pastilles } from "@/components/debug/coque";
+import { FicheDuJoueur } from "@/components/debug/fiche-du-joueur";
 import { JoueursPanel } from "@/components/debug/joueurs";
 import { JournalDuChantier } from "@/components/debug/journal-du-chantier";
 import { TableauDeBord } from "@/components/debug/tableau-de-bord";
 import { chargerLaSurveillance, versionDistante } from "@/lib/surveillance/donnees";
 import { chargerLeDirect } from "@/lib/debug/direct";
-import { chargerLesJoueurs, lirePseudos } from "@/lib/debug/joueurs";
+import { chargerLActivite } from "@/lib/debug/activite";
+import { chargerLeJoueur, pseudoDemande } from "@/lib/debug/joueur";
+import { chargerLesJoueurs } from "@/lib/debug/joueurs";
+import { periodeDemandee } from "@/lib/debug/periode";
+import { chargerLesReponses } from "@/lib/debug/reponses";
 import { composerLaFile } from "@/lib/debug/tableau";
 import vercel from "@/vercel.json";
 import { headers } from "next/headers";
@@ -92,6 +97,10 @@ export default async function DebugPage({
     page?: string;
     vue?: string;
     section?: string;
+    periode?: string;
+    du?: string;
+    au?: string;
+    pseudo?: string;
   }>;
 }) {
   const username = await getSessionUsername();
@@ -153,21 +162,24 @@ export default async function DebugPage({
   // Debug › Contenu › Astuces : un lot, une vue, une page — et le bilan de chaque lot.
   const relecture = section === "astuces" ? await chargerLaRelecture(params.lot, params.vue, page) : null;
 
-  // Debug › Tableau de bord : la santé des bases, la fréquentation, qui joue
-  // en ce moment, les pseudos du jour, la file — et la version de la
-  // préproduction, qui attend au plus deux secondes et demie, en même temps
-  // que le reste.
+  // Debug › Tableau de bord : la santé des bases, qui joue en ce moment, la
+  // file — et, sur la période choisie dans l'adresse, la fréquentation, qui
+  // revient, comment se passent les parties, les questions. La version de la
+  // préproduction attend au plus deux secondes et demie, en même temps que le
+  // reste.
   const maintenant = new Date();
-  const [surveillance, preprod, direct, pseudosDuJour, signaleesDuJour, retoursDuJour] = tableauOuvert
+  const periode = periodeDemandee(params, maintenant);
+  const [surveillance, preprod, direct, activite, reponses, signaleesDuJour, retoursDuJour] = tableauOuvert
     ? await Promise.all([
         chargerLaSurveillance(maintenant),
         versionDistante(`https://${HOTE_DE_PREPROD}/api/sante`),
         chargerLeDirect(maintenant),
-        lirePseudos(86_400, maintenant, 6),
+        chargerLActivite(periode, maintenant),
+        chargerLesReponses(periode),
         listerQuestionsSignalees({ traitees: false }, 8),
         listerRetours(false, 8),
       ])
-    : [null, null, null, [], [], []];
+    : [null, null, null, null, null, [], []];
   const hote = (await headers()).get("host") ?? "tricky-quiz.vercel.app";
   const urlDeSante = `${hote.startsWith("localhost") || hote.startsWith("127.") ? "http" : "https"}://${hote}/api/sante`;
 
@@ -176,6 +188,10 @@ export default async function DebugPage({
 
   // Debug › Joueurs : quatre lectures bornées, seulement ici.
   const joueurs = onglet === "joueurs" ? await chargerLesJoueurs() : null;
+
+  // Debug › Joueurs › la fiche d'un pseudo : cinq lectures bornées, seulement ici.
+  const pseudo = onglet === "joueur" ? pseudoDemande(params.pseudo) : null;
+  const fiche = pseudo ? await chargerLeJoueur(pseudo, maintenant) : null;
 
   // « traitees » était la vue des signalements, « traites » celle des retours : les deux mènent aux traités.
   const vueBoite: VueDeLaBoite = params.vue === "traites" || params.vue === "traitees" ? "traites" : params.vue === "a-relire" ? "a-relire" : "a-traiter";
@@ -197,7 +213,7 @@ export default async function DebugPage({
   // L'autre environnement s'ouvre sur la même vue : l'adresse garde ses paramètres.
   const requete = new URLSearchParams(Object.entries(params).filter((e): e is [string, string] => typeof e[1] === "string")).toString();
   const coque = {
-    actif: onglet === "contenu" ? (section === "corpus" ? "questions" : "astuces") : onglet,
+    actif: onglet === "contenu" ? (section === "corpus" ? "questions" : "astuces") : onglet === "joueur" ? "joueurs" : onglet,
     hote,
     chemin: `/debug${requete ? `?${requete}` : ""}`,
     aTraiter: aTraiter + retoursATraiter,
@@ -209,7 +225,7 @@ export default async function DebugPage({
     <Coque {...coque}>
       <ViewTransition {...navTransition}>
         <div>
-          {surveillance && direct && (
+          {surveillance && direct && activite && reponses && (
             <TableauDeBord
               surveillance={surveillance}
               direct={direct}
@@ -217,7 +233,9 @@ export default async function DebugPage({
               file={composerLaFile(signaleesDuJour, retoursDuJour, maintenant)}
               aTraiter={{ signalements: aTraiter, retours: retoursATraiter }}
               pannes={pannes}
-              pseudos={pseudosDuJour}
+              periode={periode}
+              activite={activite}
+              reponses={reponses}
               purge={{ cron: vercel.crons.find((c) => c.path === "/api/conservation")?.schedule ?? "?", branchee: Boolean(process.env.CRON_SECRET) }}
               url={urlDeSante}
               livraison={{
@@ -254,6 +272,8 @@ export default async function DebugPage({
           )}
 
           {joueurs && <JoueursPanel {...joueurs} />}
+
+          {onglet === "joueur" && <FicheDuJoueur fiche={fiche} maintenant={maintenant} />}
 
           {corpus && <EnTete titre="Questions">Le corpus, ce qu&apos;il reste à faire, et chaque question — à chercher, retoucher ou jouer.</EnTete>}
           {corpus && (

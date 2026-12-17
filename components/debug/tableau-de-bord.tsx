@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { estDouteux } from "@/lib/auth/grossierete";
+import type { Activite } from "@/lib/debug/activite";
 import type { Direct, SalonEnDirect } from "@/lib/debug/direct";
-import type { PseudoDInvite } from "@/lib/debug/joueurs";
 import { lienDOnglet } from "@/lib/debug/onglets";
+import { libelleDePeriode, type Periode } from "@/lib/debug/periode";
+import type { Reponses } from "@/lib/debug/reponses";
 import { dateDeLivraison, ecart, type ElementDeLaFile, prochainPassage, quand, resume, verdict } from "@/lib/debug/tableau";
 import { playerName } from "@/lib/duel/display";
 import { EMOJI_BOT } from "@/lib/emoji/firefox";
@@ -13,6 +15,8 @@ import { BoutonTesterLAlerte } from "./bouton-tester-l-alerte";
 import { Bloc, BOUTON_PLEIN, EnTete } from "./coque";
 import { EffacerUnPseudo } from "./effacer-un-pseudo";
 import { FileATraiter } from "./file-a-traiter";
+import { LienJoueur } from "./lien-joueur";
+import { CaRevient, ChoixDePeriode, PartiesSePassent, periodeDAvant, QuestionsDeLaPeriode } from "./panneaux-de-la-periode";
 
 /**
  * Debug › Tableau de bord : est-ce que tout répond, qu'est-ce qui attend, qui
@@ -30,7 +34,6 @@ const pourcent = (n: number, sur: number) => {
   if (p > 0 && p < 0.1) return "< 0,1 %";
   return `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: p > 0 && p < 10 ? 1 : 0 }).format(p)} %`;
 };
-const jourCourt = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
 
 const COULEURS = ["var(--or)", "var(--violet)", "var(--cyan)", "var(--rose)", "var(--vert)"];
 
@@ -42,7 +45,10 @@ export interface DonneesDuTableau {
   file: ElementDeLaFile[];
   aTraiter: { signalements: number; retours: number };
   pannes: { n: number; derniere: ErreurJournalisee | null };
-  pseudos: PseudoDInvite[];
+  /** La période choisie, et ce qu'elle a vu (lib/debug/periode.ts, activite.ts, reponses.ts). */
+  periode: Periode;
+  activite: Activite;
+  reponses: Reponses;
   purge: { cron: string; branchee: boolean };
   /** L'adresse de santé, pour le service de surveillance externe. */
   url: string;
@@ -102,20 +108,24 @@ function Chiffre({
   );
 }
 
-function PartiesParJour({ frequentation }: { frequentation: Surveillance["frequentation"] }) {
+function PartiesDansLaPeriode({ activite, periode }: { activite: Activite; periode: Periode }) {
   const series = [
-    { cle: "classique", nom: "Multijoueur", ton: "var(--cyan)" },
+    { cle: "multi", nom: "Multijoueur", ton: "var(--cyan)" },
     { cle: "royale", nom: "Battle Royale", ton: "var(--or)" },
     { cle: "seances", nom: "Entraînement", ton: "var(--vert)" },
   ] as const;
-  const totaux = frequentation.map((f) => f.classique + f.royale + f.seances);
+  const barres = activite.seaux;
+  const totaux = barres.map((f) => f.multi + f.royale + f.seances);
   const max = Math.max(1, ...totaux);
-  const pas = 600 / frequentation.length;
-  const reperes = [0, 6, 12, 17, 23].filter((i) => i < frequentation.length - 1);
+  const pas = 600 / Math.max(1, barres.length);
+  // Cinq repères au plus, le dernier compris, pour que les dates ne se chevauchent pas.
+  const tous = Math.max(1, Math.ceil(barres.length / 5));
+  const reperes = barres.map((_, i) => i).filter((i) => i % tous === 0 && barres.length - 1 - i >= tous / 2).concat(barres.length - 1);
+  const parHeure = periode.pas === "heure";
   return (
     <Bloc
-      titre="Parties par jour"
-      nb={`${frequentation.length} derniers jours`}
+      titre={parHeure ? "Parties par heure" : "Parties par jour"}
+      nb={libelleDePeriode(periode)}
       entete={
         <div className="ml-auto flex flex-wrap gap-4 text-[12.5px] text-(--doux)">
           {series.map((s) => (
@@ -132,7 +142,7 @@ function PartiesParJour({ frequentation }: { frequentation: Surveillance["freque
           viewBox="0 0 600 190"
           preserveAspectRatio="none"
           role="img"
-          aria-label={`Parties et séances par jour sur ${frequentation.length} jours : ${fr.format(totaux.reduce((a, b) => a + b, 0))} en tout, ${fr.format(totaux.at(-1) ?? 0)} aujourd’hui.`}
+          aria-label={`Parties et séances ${parHeure ? "par heure" : "par jour"}, ${libelleDePeriode(periode)} : ${fr.format(totaux.reduce((a, b) => a + b, 0))} en tout.`}
           className="block h-[190px] w-full"
         >
           <g stroke="var(--trait)" strokeWidth={1}>
@@ -140,27 +150,32 @@ function PartiesParJour({ frequentation }: { frequentation: Surveillance["freque
               <line key={y} x1={0} x2={600} y1={y} y2={y} vectorEffect="non-scaling-stroke" />
             ))}
           </g>
-          {frequentation.map((f, i) => {
+          {barres.map((f, i) => {
             let y = 190;
             return (
-              <g key={f.jour}>
-                <title>{`${jourCourt(f.jour)} : ${f.classique} Multijoueur, ${f.royale} Battle Royale, ${f.seances} Entraînement`}</title>
-                {/* Une cible pleine hauteur, pour que l'infobulle d'un jour vide se trouve. */}
+              <g key={i}>
+                <title>{`${f.libelle} : ${f.multi} Multijoueur, ${f.royale} Battle Royale, ${f.seances} Entraînement — ${pluriel(f.pseudos, "pseudo")}`}</title>
+                {/* Une cible pleine hauteur, pour que l'infobulle d'une barre vide se trouve. */}
                 <rect x={i * pas} y={0} width={pas} height={190} fill="transparent" />
                 {series.map((s) => {
                   const h = (f[s.cle] / max) * 180;
                   y -= h;
-                  return h > 0 ? <rect key={s.cle} x={i * pas + 3} y={y} width={pas - 6} height={h} fill={s.ton} /> : null;
+                  return h > 0 ? <rect key={s.cle} x={i * pas + Math.min(3, pas * 0.15)} y={y} width={pas - 2 * Math.min(3, pas * 0.15)} height={h} fill={s.ton} /> : null;
                 })}
               </g>
             );
           })}
         </svg>
-        <div className="mt-1.5 flex justify-between text-[11.5px] text-(--pale)">
+        <div className="relative mt-1.5 h-4 text-[11.5px] text-(--pale)">
           {reperes.map((i) => (
-            <span key={i}>{jourCourt(frequentation[i].jour)}</span>
+            <span
+              key={i}
+              className="absolute whitespace-nowrap"
+              style={i === barres.length - 1 ? { right: 0 } : { left: `${((i + 0.5) / barres.length) * 100}%`, transform: "translateX(-50%)" }}
+            >
+              {barres[i]?.libelle}
+            </span>
           ))}
-          <span>aujourd’hui</span>
         </div>
       </div>
     </Bloc>
@@ -241,11 +256,12 @@ function EnCeMoment({ direct, maintenant }: { direct: Direct; maintenant: Date }
   );
 }
 
-function NouveauxPseudos({ pseudos }: { pseudos: PseudoDInvite[] }) {
+function NouveauxPseudos({ activite, periode }: { activite: Activite; periode: Periode }) {
+  const pseudos = activite.nouveaux.slice(0, 6);
   return (
-    <Bloc titre="Nouveaux pseudos" nb="24 h" lien={{ href: lienDOnglet("joueurs"), label: "Tous" }}>
+    <Bloc titre="Nouveaux pseudos" nb={activite.nouveaux.length > 0 ? `${fr.format(activite.nouveaux.length)}, ${libelleDePeriode(periode)}` : libelleDePeriode(periode)} lien={{ href: lienDOnglet("joueurs"), label: "Tous" }}>
       {pseudos.length === 0 ? (
-        <p className="px-[18px] py-4 text-(--doux)">Aucun pseudo d’invité en 24 heures.</p>
+        <p className="px-[18px] py-4 text-(--doux)">Aucun nouveau pseudo d’invité sur la période.</p>
       ) : (
         <ul>
           {pseudos.map((p) => {
@@ -253,8 +269,8 @@ function NouveauxPseudos({ pseudos }: { pseudos: PseudoDInvite[] }) {
             return (
               <li key={p.pseudo} className="flex items-center justify-between gap-2.5 border-t border-(--trait) px-[18px] py-[9px] first:border-t-0">
                 <span className="min-w-0 truncate">
-                  {douteux ? <b className="font-semibold text-(--or)">{p.pseudo}</b> : p.pseudo}{" "}
-                  <span className="text-xs text-(--pale)">{douteux ? "passé le filtre, à vérifier" : pluriel(p.parties, "partie")}</span>
+                  <LienJoueur pseudo={p.pseudo} className={douteux ? "font-semibold text-(--or)" : ""} />{" "}
+                  <span className="text-xs text-(--pale)">{douteux ? "passé le filtre, à vérifier" : `${quand(p.premiereFois, maintenantDe(periode))} · ${pluriel(p.parties, "partie")}`}</span>
                 </span>
                 <EffacerUnPseudo pseudo={p.pseudo} />
               </li>
@@ -265,6 +281,9 @@ function NouveauxPseudos({ pseudos }: { pseudos: PseudoDInvite[] }) {
     </Bloc>
   );
 }
+
+/** La fin de la période : « maintenant », sauf pour deux dates passées. */
+const maintenantDe = (p: Periode) => new Date(p.fin);
 
 function LigneSysteme({ titre, valeur, children }: { titre: string; valeur?: React.ReactNode; children?: React.ReactNode }) {
   return (
@@ -335,14 +354,13 @@ function Systeme({ d }: { d: DonneesDuTableau }) {
 }
 
 export function TableauDeBord(d: DonneesDuTableau) {
-  const { surveillance: s, direct, aTraiter, maintenant } = d;
-  const { sante, frequentation, periodes, consommation } = s;
+  const { surveillance: s, direct, aTraiter, maintenant, periode, activite } = d;
+  const { sante, consommation } = s;
   const enAttente = aTraiter.signalements + aTraiter.retours;
-  const parties = frequentation.map((f) => f.classique + f.royale + f.seances);
-  const somme = (l: number[]) => l.reduce((a, b) => a + b, 0);
-  const partiesSur7 = somme(parties.slice(-7));
-  const ecartJoueurs = ecart(periodes[0].joueurs, s.joueursSemaineDAvant);
-  const ecartParties = ecart(partiesSur7, somme(parties.slice(-14, -7)));
+  const ecartJoueurs = ecart(activite.pseudos.n, activite.pseudos.avant);
+  const ecartParties = ecart(activite.parties.n, activite.parties.avant);
+  const avant = periodeDAvant(periode);
+  const note = (e: ReturnType<typeof ecart>, rien: string) => (!e ? rien : e.texte === "nouveau" ? `nouveau : ${rien}` : `${e.texte} sur ${avant}`);
   const projection = consommation.projection / consommation.quota;
   const prochaine = prochainPassage(d.purge.cron, maintenant);
   const salons = [direct.salons > 0 && `dans ${pluriel(direct.salons, "salon")}`, direct.seances > 0 && `${fr.format(direct.seances)} en Entraînement`]
@@ -407,20 +425,22 @@ export function TableauDeBord(d: DonneesDuTableau) {
         </Version>
       </dl>
 
-      <section aria-label="Les chiffres des 7 derniers jours" className="mb-[22px] grid grid-cols-4 gap-3.5 max-[1100px]:grid-cols-2 max-[560px]:grid-cols-1">
+      <ChoixDePeriode periode={periode} maintenant={maintenant} />
+
+      <section aria-label={`Les chiffres de la période : ${libelleDePeriode(periode)}`} className="mb-[22px] grid grid-cols-4 gap-3.5 max-[1100px]:grid-cols-2 max-[560px]:grid-cols-1">
         <Chiffre
-          titre="Personnes qui ont joué, 7 jours"
-          valeur={fr.format(periodes[0].joueurs)}
-          note={ecartJoueurs ? `${ecartJoueurs.texte} sur la semaine d’avant` : "personne la semaine d’avant"}
+          titre="Pseudos qui ont joué"
+          valeur={fr.format(activite.pseudos.n)}
+          note={note(ecartJoueurs, `personne sur ${avant}`)}
           ton={ecartJoueurs?.baisse ? "text-(--rouge)" : ecartJoueurs ? "text-(--vert)" : "text-(--doux)"}
-          courbe={{ valeurs: frequentation.slice(-7).map((f) => f.humains), ton: "var(--violet)" }}
+          courbe={{ valeurs: activite.seaux.map((f) => f.pseudos), ton: "var(--violet)" }}
         />
         <Chiffre
-          titre="Parties jouées, 7 jours"
-          valeur={fr.format(partiesSur7)}
-          note={ecartParties ? `${ecartParties.texte} sur la semaine d’avant` : "aucune la semaine d’avant"}
+          titre="Parties jouées"
+          valeur={fr.format(activite.parties.n)}
+          note={note(ecartParties, `aucune sur ${avant}`)}
           ton={ecartParties?.baisse ? "text-(--rouge)" : ecartParties ? "text-(--vert)" : "text-(--doux)"}
-          courbe={{ valeurs: parties.slice(-7), ton: "var(--cyan)" }}
+          courbe={{ valeurs: activite.seaux.map((f) => f.multi + f.royale + f.seances), ton: "var(--cyan)" }}
         />
         <Chiffre
           titre="En jeu en ce moment"
@@ -446,13 +466,19 @@ export function TableauDeBord(d: DonneesDuTableau) {
             lien={{ href: lienDOnglet("boite"), label: "Ouvrir la file" }}
             vide="Rien à traiter : aucun signalement ni retour en attente."
           />
-          <PartiesParJour frequentation={frequentation} />
+          <PartiesDansLaPeriode activite={activite} periode={periode} />
         </div>
         <div className="flex min-w-0 flex-col gap-3.5">
           <EnCeMoment direct={direct} maintenant={maintenant} />
-          <NouveauxPseudos pseudos={d.pseudos} />
+          <NouveauxPseudos activite={activite} periode={periode} />
           <Systeme d={d} />
         </div>
+      </div>
+
+      <div className="mt-3.5 flex flex-col gap-3.5">
+        <CaRevient a={activite} periode={periode} />
+        <PartiesSePassent a={activite} periode={periode} />
+        <QuestionsDeLaPeriode r={d.reponses} periode={periode} />
       </div>
     </div>
   );

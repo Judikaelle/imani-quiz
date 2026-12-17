@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { Retour } from "@/lib/retours/retours";
 import type { QuestionSignalee } from "@/lib/signalements/queries";
-import { composerLaFile, dateDeLivraison, ecart, prochainPassage, quand, resume, verdict } from "./tableau";
+import { composerLaFile, dateDeLivraison, dureeLisible, ecart, prochainPassage, quand, resume, taux, verdict } from "./tableau";
 
 const t = (iso: string) => new Date(iso);
 
@@ -49,7 +49,14 @@ describe("les phrases du tableau de bord", () => {
     assert.deepEqual(ecart(138, 100), { texte: "+38 %", baisse: false });
     assert.deepEqual(ecart(88, 100), { texte: "−12 %", baisse: true });
     assert.deepEqual(ecart(100, 100), { texte: "stable", baisse: false });
-    assert.equal(ecart(12, 0), null);
+    // Un pourcentage sur zéro ne veut rien dire : ce qui part de rien est « nouveau ».
+    assert.deepEqual(ecart(12, 0), { texte: "nouveau", baisse: false });
+    assert.equal(ecart(0, 0), null);
+  });
+
+  it("écrit une durée et un taux", () => {
+    assert.deepEqual([45, 250, 300, 754, 3900].map(dureeLisible), ["45 s", "4 min 10 s", "5 min", "13 min", "1 h 05"]);
+    assert.deepEqual([taux(3, 8), taux(1, 400), taux(0, 5), taux(2, 0)], ["38 %", "< 1 %", "0 %", "—"]);
   });
 
   it("mêle signalements et retours dans une file, le plus récent en tête", () => {

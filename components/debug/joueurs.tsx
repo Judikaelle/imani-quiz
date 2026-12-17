@@ -1,9 +1,9 @@
 import { DateLocale } from "@/components/ui/date-locale";
 import { estDouteux } from "@/lib/auth/grossierete";
 import type { Joueurs } from "@/lib/debug/joueurs";
-import { playerName } from "@/lib/duel/display";
 import { Bloc, EnTete } from "./coque";
 import { EffacerUnPseudo } from "./effacer-un-pseudo";
+import { LienJoueur, LiensJoueurs } from "./lien-joueur";
 
 /**
  * Debug › Joueurs et parties : les salons ouverts, les pseudos des invités —
@@ -13,14 +13,13 @@ import { EffacerUnPseudo } from "./effacer-un-pseudo";
 
 const STATUTS: Record<string, string> = { playing: "en cours", finished: "finie", abandoned: "abandonnée" };
 const quand = { dateStyle: "short", timeStyle: "short" } as const;
-const noms = (joueurs: string[]) => joueurs.map(playerName).join(", ") || "—";
 const TH = "px-[18px] pt-2.5 pb-1.5 text-left text-[12.5px] font-medium text-(--pale)";
 const TD = "border-t border-(--trait) px-[18px] py-[9px] align-baseline";
 
 export function JoueursPanel({ parties, salons, pseudos }: Joueurs) {
   return (
     <div data-joueurs="" className="flex flex-col gap-3.5">
-      <EnTete titre="Joueurs et parties">Qui joue, sous quel pseudo, et les dernières parties. Les bots sont à la table ; ils ne comptent nulle part ailleurs.</EnTete>
+      <EnTete titre="Joueurs et parties">Qui joue, sous quel pseudo, et les dernières parties. Un pseudo s’ouvre sur sa fiche. Les bots sont à la table ; ils ne comptent nulle part ailleurs.</EnTete>
 
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-3.5 max-[1100px]:grid-cols-1">
         <Bloc titre="Salons ouverts" nb={salons.length}>
@@ -44,7 +43,9 @@ export function JoueursPanel({ parties, salons, pseudos }: Joueurs) {
                   <tr key={`${s.mode}-${s.code}`}>
                     <td className={`${TD} whitespace-nowrap`}>{s.mode}</td>
                     <td className={`${TD} font-mono text-[12.5px]`}>{s.code}</td>
-                    <td className={TD}>{noms(s.joueurs)}</td>
+                    <td className={TD}>
+                      <LiensJoueurs joueurs={s.joueurs} />
+                    </td>
                     <td className={`${TD} text-right whitespace-nowrap text-(--doux)`}>
                       <DateLocale ms={s.creeLe.getTime()} options={quand} />
                     </td>
@@ -66,7 +67,7 @@ export function JoueursPanel({ parties, salons, pseudos }: Joueurs) {
             <ul>
               {pseudos.map((p) => (
                 <li key={p.pseudo} className="flex items-center gap-2.5 border-t border-(--trait) px-[18px] py-2 first:border-t-0">
-                  <span className={`min-w-0 flex-1 truncate ${estDouteux(p.pseudo) ? "font-semibold text-(--or)" : ""}`}>{p.pseudo}</span>
+                  <LienJoueur pseudo={p.pseudo} className={`min-w-0 flex-1 truncate ${estDouteux(p.pseudo) ? "font-semibold text-(--or)" : ""}`} />
                   <span className="text-xs whitespace-nowrap text-(--pale)">
                     vu le <DateLocale ms={p.premiereFois.getTime()} options={quand} />
                     {p.identites > 1 && ` · ${p.identites} connexions`}
@@ -106,7 +107,9 @@ export function JoueursPanel({ parties, salons, pseudos }: Joueurs) {
                     <td className={`${TD} whitespace-nowrap`}>{p.mode}</td>
                     <td className={`${TD} whitespace-nowrap text-(--doux)`}>{STATUTS[p.statut] ?? p.statut}</td>
                     <td className={`${TD} tabular-nums`}>{p.abandons || ""}</td>
-                    <td className={TD}>{noms(p.joueurs)}</td>
+                    <td className={TD}>
+                      <LiensJoueurs joueurs={p.joueurs} />
+                    </td>
                   </tr>
                 ))}
               </tbody>

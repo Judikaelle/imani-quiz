@@ -142,6 +142,22 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.3",
+    date: "2026-12-17",
+    pousseur: "Pierre",
+    title: "Le tableau de bord mesure la période",
+    entries: [
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Le tableau de bord se lit sur une période** — 24 h, 7 j, 30 j, depuis l'ouverture ou deux dates (`?periode=`, `?du=&au=`, lib/debug/periode.ts) —, chaque chiffre comparé à la période d'avant. Trois panneaux s'ajoutent : **« Est-ce que ça revient ? »** (retours le lendemain et sous 7 jours, parties par pseudo, durée par mode, heures de jeu), **« Est-ce que les parties se passent bien ? »** (parties laissées en plan, départs en route et la question où l'on part, taille des tables, part des bots, langues) et **Questions** (les plus ratées, les mieux réussies, les plus signalées, et ce que vaut chaque mise). Tout se compte par pseudo affiché, bots et séances de debug exclus.",
+      },
+      {
+        kind: "ajout", coulisses: true,
+        text: "**La fiche d'un joueur** (`/debug?onglet=joueur&pseudo=…`) : ses identités, ses cent dernières parties, ses signalements et ses retours, et « Effacer ». Chaque pseudo du panneau y mène.",
+      },
+    ],
+  },
+  {
     version: "1.5.2",
     date: "2026-12-16",
     pousseur: "Pierre",

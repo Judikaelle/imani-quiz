@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ONGLETS, ONGLET_PAR_DEFAUT, lienDOnglet, lienDuContenu, ongletDemande, sectionDuContenu } from "@/lib/debug/onglets";
+import { ONGLETS, ONGLET_PAR_DEFAUT, lienDOnglet, lienDuContenu, lienDuJoueur, ongletDemande, sectionDuContenu } from "@/lib/debug/onglets";
 
 describe("les sections du debug", () => {
   it("reconnaît celles d'aujourd'hui, dans l'ordre voulu par Pierre", () => {
     for (const { id } of ONGLETS) assert.equal(ongletDemande(id), id);
     assert.deepEqual(
       ONGLETS.map((o) => o.id),
-      ["tableau", "boite", "erreurs", "joueurs", "contenu", "journal", "outils"],
+      ["tableau", "boite", "erreurs", "joueurs", "joueur", "contenu", "journal", "outils"],
     );
   });
 
@@ -62,6 +62,8 @@ describe("les sections du debug", () => {
     assert.equal(lienDuContenu("corpus"), "/debug?onglet=contenu");
     assert.equal(lienDuContenu("corpus", { q: "cg-x" }), "/debug?onglet=contenu&q=cg-x");
     assert.equal(lienDuContenu("astuces", { lot: "3" }), "/debug?onglet=contenu&section=astuces&lot=3");
+    // Un pseudo s'écrit comme on l'a choisi : espaces, « & » et accents passent encodés.
+    assert.equal(lienDuJoueur("Léa & Co"), "/debug?onglet=joueur&pseudo=L%C3%A9a+%26+Co");
   });
 
   it("ne range aucun ancien nom vers une section qui n'existe pas", () => {

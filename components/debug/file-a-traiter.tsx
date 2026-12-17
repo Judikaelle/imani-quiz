@@ -7,6 +7,7 @@ import { marquerTraiteeAction } from "@/app/signalements/actions";
 import { lienDuContenu } from "@/lib/debug/onglets";
 import type { ElementDeLaFile } from "@/lib/debug/tableau";
 import { Bloc, PETIT_BOUTON } from "./coque";
+import { LienJoueur } from "./lien-joueur";
 
 /**
  * La file À traiter : les questions signalées par les joueurs et leurs
@@ -111,7 +112,15 @@ function Ligne({ e, complet }: { e: ElementDeLaFile; complet: boolean }) {
       </span>
 
       <div className="min-w-0">
-        <b className="font-semibold">{signalement ? `« ${e.enonce} »` : `Retour de ${e.pseudo}`}</b>
+        <b className="font-semibold">
+          {signalement ? (
+            `« ${e.enonce} »`
+          ) : (
+            <>
+              Retour de <LienJoueur pseudo={e.pseudo} />
+            </>
+          )}
+        </b>
         {signalement ? (
           !complet && <p className={`mt-[3px] truncate ${e.reports[0]?.raison ? "text-(--doux)" : "text-(--pale) italic"}`}>{e.reports[0]?.raison ?? "Sans raison donnée."}</p>
         ) : (
@@ -128,7 +137,7 @@ function Ligne({ e, complet }: { e: ElementDeLaFile; complet: boolean }) {
                 <li key={r.id}>
                   <p className={r.raison ? "text-(--doux)" : "text-(--pale) italic"}>{r.raison ?? "Sans raison donnée."}</p>
                   <p className="text-[12.5px] text-(--pale)">
-                    {r.qui}, {r.quand}, en {r.mode}
+                    <LienJoueur pseudo={r.qui} />, {r.quand}, en {r.mode}
                   </p>
                 </li>
               ))}
