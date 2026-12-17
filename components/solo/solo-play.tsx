@@ -1,5 +1,6 @@
 "use client";
 
+import { useEtapeDArrivee } from "@/components/arrivee/etape-d-arrivee";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { marqueDuVerdict } from "@/lib/a11y/marque-du-verdict";
 import { finDuChrono, teinteDuChrono } from "@/lib/apparence";
@@ -69,6 +70,9 @@ export function SoloPlay({ etat: initial }: { etat: EtatSolo }) {
   // Personne ne continue — la séance attend, et seule la question en cours,
   // si elle tourne encore, se perd (voir departDeSeance).
   const enQuestion = !etat.corrige;
+  // Le tunnel d'arrivée (lib/arrivee/) : une séance ouverte est une partie commencée.
+  useEtapeDArrivee("partie");
+  useEtapeDArrivee("fin", etat.finie);
   useEffect(() => {
     setPartieEnCours(!etat.finie, departDeSeance(enQuestion, t));
     return () => setPartieEnCours(false);

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { type Activite, JOURS_POUR_ETRE_NOUVEAU } from "@/lib/debug/activite";
+import type { Tunnel } from "@/lib/debug/arrivees";
 import { lienDuContenu } from "@/lib/debug/onglets";
 import { type CleDePeriode, jourAParis, libelleDePeriode, parametresDePeriode, type Periode, PERIODES } from "@/lib/debug/periode";
 import { MIN_REPONSES, type Reponses } from "@/lib/debug/reponses";
@@ -381,6 +382,90 @@ export function QuestionsDeLaPeriode({ r, periode }: { r: Reponses; periode: Per
           Une mise bien calibrée réussit plus souvent quand on est plus sûr. « Sans mise » : une réponse donnée sans certitude choisie.
         </p>
       </div>
+    </Bloc>
+  );
+}
+
+const NOMS_D_ETAPE = { accueil: "Accueil vu", essai: "Essai joué", pseudo: "Pseudo choisi", partie: "Partie commencée", fin: "Partie finie" } as const;
+const COLONNES = ["Accueil", "Essai", "Pseudo", "Partie", "Finie"];
+const VALEURS: Record<string, string> = { mobile: "Mobile", ordinateur: "Ordinateur", tablette: "Tablette", ...LANGUES };
+
+/** Par où passe qui découvre le jeu (lib/debug/arrivees.ts) : cinq étapes, puis la même chose par appareil, source et langue. */
+export function TunnelDArrivee({ tunnel, periode }: { tunnel: Tunnel; periode: Periode }) {
+  const max = Math.max(1, ...tunnel.etapes.map((e) => e.n));
+  const depuis = tunnel.depuis && new Date(tunnel.depuis).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+  return (
+    <Bloc titre="Tunnel d’arrivée" nb={libelleDePeriode(periode)} data-tunnel-d-arrivee="">
+      <p className={`${NOTE} border-b border-(--trait)`}>
+        {depuis
+          ? `Mesuré depuis le ${depuis}, le premier relevé : les périodes d’avant sont vides.`
+          : "Rien de mesuré pour l’instant : la mesure commence le jour de sa mise en ligne, et les périodes d’avant resteront vides."}
+      </p>
+      <ul className="flex flex-col gap-1.5 px-[18px] py-3">
+        {tunnel.etapes.map((e, i) => {
+          const precedente = i > 0 ? tunnel.etapes[i - 1].n : null;
+          return (
+            <li key={e.etape} className="grid grid-cols-[130px_minmax(0,1fr)_48px_190px] items-center gap-3 text-[13px] max-[700px]:grid-cols-[110px_minmax(0,1fr)_40px]">
+              <span className="truncate text-(--doux)">{NOMS_D_ETAPE[e.etape]}</span>
+              <span className="h-2 rounded-full bg-(--plan-2)">
+                <span className="block h-full rounded-full bg-(--violet)" style={{ width: `${(e.n / max) * 100}%` }} />
+              </span>
+              <span className="text-right font-semibold tabular-nums">{fr.format(e.n)}</span>
+              <span className="text-[12.5px] text-(--pale) tabular-nums max-[700px]:col-span-full">
+                {precedente !== null && <>{taux(e.n, precedente)} de l’étape d’avant · </>}
+                <Ecart actuel={e.n} avant={e.avant} />
+                {e.avant > 0 && <> ({fr.format(e.avant)} avant)</>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="overflow-x-auto border-t border-(--trait)">
+        <table className="w-full border-collapse">
+          <thead>
+            <tr>
+              <th className={TH}>Répartition</th>
+              {COLONNES.map((c) => (
+                <th key={c} className={`${TH} text-right`}>
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {tunnel.repartitions.map((r) => (
+            <tbody key={r.titre}>
+              <tr>
+                <th colSpan={6} className={`${TD} text-left text-[12.5px] font-medium text-(--pale)`}>
+                  {r.titre}
+                </th>
+              </tr>
+              {r.lignes.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className={`${TD} text-(--pale)`}>
+                    Rien sur la période.
+                  </td>
+                </tr>
+              ) : (
+                r.lignes.map((l) => (
+                  <tr key={l.cle}>
+                    <td className={`${TD} max-w-[220px] truncate`}>{VALEURS[l.cle] ?? l.cle}</td>
+                    {l.n.map((n, i) => (
+                      <td key={i} className={`${TD} text-right tabular-nums ${n === 0 ? "text-(--pale)" : ""}`}>
+                        {fr.format(n)}
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              )}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p className={`${NOTE} border-t border-(--trait)`}>
+        Un navigateur compte une fois par étape, le jour de son passage — un cookie anonyme, gardé 13 mois, sans lien avec le pseudo. La source est
+        celle de la première étape : le site d’où l’on vient, l’utm_source d’un lien, « invitation » pour un lien /rejoindre — qui mène au pseudo
+        sans passer par l’accueil. Ni robots, ni navigateurs qui refusent la mesure, ni l’administration ou la préproduction.
+      </p>
     </Bloc>
   );
 }

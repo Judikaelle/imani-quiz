@@ -2,6 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { noterLePseudo } from "@/lib/arrivee/noter";
 import { verifierConnexion, verifierInvite } from "@/lib/auth/connexion";
 import { DEMO_LOGIN_USERNAME, makeDemoIdentity } from "@/lib/auth/demo";
 import { cheminDeRetour } from "@/lib/auth/retour";
@@ -33,6 +34,8 @@ export async function login(username: string, password: string, next: string, di
 export async function entrerSansCompte(pseudo: string, next: string) {
   const verdict = verifierInvite(pseudo);
   if (!verdict.ok) return { error: verdict.erreur };
+  // Le tunnel d'arrivée (lib/arrivee/) : écrit après la réponse, il ne la retarde pas.
+  await noterLePseudo(next);
   await ouvrirLaSession(makeDemoIdentity(pseudo.trim()), next);
 }
 

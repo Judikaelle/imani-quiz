@@ -142,8 +142,28 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.4",
+    date: "2026-12-17",
+    heure: "11:58",
+    pousseur: "Pierre",
+    title: "Le tunnel d'arrivée",
+    titleEn: "Anonymous audience measurement",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Les Mentions légales disent ce que mesure le jeu** : une mesure d'audience anonyme — les grandes étapes d'une première visite, le type d'appareil, le nom du site d'où l'on vient, la langue —, sans lien avec le pseudo, effacée au bout de 13 mois. « Do Not Track » ou « Global Privacy Control » suffisent pour ne rien être mesuré.",
+        en: "**The Legal notice now says what the game measures**: anonymous audience measurement — the main steps of a first visit, device type, the name of the site you came from, language — not linked to your nickname, erased after 13 months. “Do Not Track” or “Global Privacy Control” is enough to opt out.",
+      },
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Le tunnel d'arrivée** : accueil vu, essai joué, pseudo choisi, partie commencée, partie finie — une ligne par visiteur et par étape dans `etape_d_arrivee` (migration 0026), par un cookie anonyme `tq-visite` et `POST /api/arrivee` (lib/arrivee/). Le tableau de bord le montre sur la période, par appareil, source et langue. Ni robots, ni administration, ni préproduction, ni local ; purgé à 13 mois par la conservation.",
+      },
+    ],
+  },
+  {
     version: "1.5.3",
     date: "2026-12-17",
+    heure: "11:31",
     pousseur: "Pierre",
     title: "Le tableau de bord mesure la période",
     entries: [

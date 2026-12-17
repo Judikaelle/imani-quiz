@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { createClient } from "@libsql/client";
 import { eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
-import { partie, partieJoueur, partieReponse, retourJoueur, tentative } from "@/lib/db/schema";
+import { etapeDArrivee, partie, partieJoueur, partieReponse, retourJoueur, tentative } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
 import { appliquerLaConservation, COLONNES_D_IDENTITE, effacerLePseudo } from "./conservation";
 
@@ -39,9 +39,14 @@ describe("la conservation des données", () => {
     await db.insert(retourJoueur).values({ pseudo: "Ancien", username: null, message: "Traité", createdAt: il_y_a(800), traiteLe: il_y_a(500) }).run();
     await db.insert(retourJoueur).values({ pseudo: "Ancien", username: null, message: "Pas traité", createdAt: il_y_a(800) }).run();
     await db.insert(tentative).values([{ cle: "retour:ip:1.2.3.4", quandMs: Date.now() - 2 * JOUR }, { cle: "retour:ip:5.6.7.8", quandMs: Date.now() }]).run();
+    // Le tunnel d'arrivée : 13 mois, comptés 390 jours.
+    const arrivee = (visiteur: string, jours: number) =>
+      ({ visiteur, etape: "accueil" as const, quandMs: Date.now() - jours * JOUR, appareil: "mobile" as const, source: "direct", langue: "fr" });
+    await db.insert(etapeDArrivee).values([arrivee("v-ancien", 391), arrivee("v-recent", 389)]).run();
 
     const bilan = await appliquerLaConservation(createClient({ url: process.env.TURSO_DUEL_DATABASE_URL! }));
-    assert.deepEqual(bilan, { adresses: 1, retours: 1, signalements: 0, invites: 1 });
+    assert.deepEqual(bilan, { adresses: 1, retours: 1, signalements: 0, invites: 1, arrivees: 1 });
+    assert.deepEqual((await db.select().from(etapeDArrivee).all()).map((a) => a.visiteur), ["v-recent"]);
 
     const joueurs = (await db.select().from(partieJoueur).all()).map((j) => j.username).sort();
     assert.deepEqual(joueurs, ["demo:Anonyme|aaa111", "demo:Recent|bbb222", "demo:Recent|bbb222", "tony"]);

@@ -197,6 +197,9 @@ export default defineConfig({
     // copie de travail : `globalSetup` le lui demande, et refuse les autres.
     reuseExistingServer: !PORTE,
     timeout: 180_000,
-    env: { ...E2E_ENV, PORT: "3210" },
+    // Le tunnel d'arrivée ne compte que sur le site des joueurs ; ce serveur
+    // est en local, et e2e/arrivee.spec.ts doit voir ses étapes s'écrire
+    // (lib/arrivee/arrivee.ts, `compteLesArrivees`).
+    env: { ...E2E_ENV, PORT: "3210", TQ_ARRIVEES_LOCALES: "1" },
   },
 });

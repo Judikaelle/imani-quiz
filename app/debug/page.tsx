@@ -18,6 +18,7 @@ import { TableauDeBord } from "@/components/debug/tableau-de-bord";
 import { chargerLaSurveillance, versionDistante } from "@/lib/surveillance/donnees";
 import { chargerLeDirect } from "@/lib/debug/direct";
 import { chargerLActivite } from "@/lib/debug/activite";
+import { chargerLeTunnel } from "@/lib/debug/arrivees";
 import { chargerLeJoueur, pseudoDemande } from "@/lib/debug/joueur";
 import { chargerLesJoueurs } from "@/lib/debug/joueurs";
 import { periodeDemandee } from "@/lib/debug/periode";
@@ -169,17 +170,18 @@ export default async function DebugPage({
   // reste.
   const maintenant = new Date();
   const periode = periodeDemandee(params, maintenant);
-  const [surveillance, preprod, direct, activite, reponses, signaleesDuJour, retoursDuJour] = tableauOuvert
+  const [surveillance, preprod, direct, activite, reponses, tunnel, signaleesDuJour, retoursDuJour] = tableauOuvert
     ? await Promise.all([
         chargerLaSurveillance(maintenant),
         versionDistante(`https://${HOTE_DE_PREPROD}/api/sante`),
         chargerLeDirect(maintenant),
         chargerLActivite(periode, maintenant),
         chargerLesReponses(periode),
+        chargerLeTunnel(periode),
         listerQuestionsSignalees({ traitees: false }, 8),
         listerRetours(false, 8),
       ])
-    : [null, null, null, null, null, [], []];
+    : [null, null, null, null, null, null, [], []];
   const hote = (await headers()).get("host") ?? "tricky-quiz.vercel.app";
   const urlDeSante = `${hote.startsWith("localhost") || hote.startsWith("127.") ? "http" : "https"}://${hote}/api/sante`;
 
@@ -225,7 +227,7 @@ export default async function DebugPage({
     <Coque {...coque}>
       <ViewTransition {...navTransition}>
         <div>
-          {surveillance && direct && activite && reponses && (
+          {surveillance && direct && activite && reponses && tunnel && (
             <TableauDeBord
               surveillance={surveillance}
               direct={direct}
@@ -236,6 +238,7 @@ export default async function DebugPage({
               periode={periode}
               activite={activite}
               reponses={reponses}
+              tunnel={tunnel}
               purge={{ cron: vercel.crons.find((c) => c.path === "/api/conservation")?.schedule ?? "?", branchee: Boolean(process.env.CRON_SECRET) }}
               url={urlDeSante}
               livraison={{

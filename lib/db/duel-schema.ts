@@ -16,6 +16,7 @@
 export {
   albumPartie,
   astuceDeLot,
+  etapeDArrivee,
   appError,
   autocollantGagne,
   duelAnswer,

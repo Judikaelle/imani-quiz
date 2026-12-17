@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { estDouteux } from "@/lib/auth/grossierete";
 import type { Activite } from "@/lib/debug/activite";
+import type { Tunnel } from "@/lib/debug/arrivees";
 import type { Direct, SalonEnDirect } from "@/lib/debug/direct";
 import { lienDOnglet } from "@/lib/debug/onglets";
 import { libelleDePeriode, type Periode } from "@/lib/debug/periode";
@@ -16,7 +17,7 @@ import { Bloc, BOUTON_PLEIN, EnTete } from "./coque";
 import { EffacerUnPseudo } from "./effacer-un-pseudo";
 import { FileATraiter } from "./file-a-traiter";
 import { LienJoueur } from "./lien-joueur";
-import { CaRevient, ChoixDePeriode, PartiesSePassent, periodeDAvant, QuestionsDeLaPeriode } from "./panneaux-de-la-periode";
+import { CaRevient, ChoixDePeriode, PartiesSePassent, periodeDAvant, QuestionsDeLaPeriode, TunnelDArrivee } from "./panneaux-de-la-periode";
 
 /**
  * Debug › Tableau de bord : est-ce que tout répond, qu'est-ce qui attend, qui
@@ -49,6 +50,8 @@ export interface DonneesDuTableau {
   periode: Periode;
   activite: Activite;
   reponses: Reponses;
+  /** Le tunnel d'arrivée de la période (lib/debug/arrivees.ts). */
+  tunnel: Tunnel;
   purge: { cron: string; branchee: boolean };
   /** L'adresse de santé, pour le service de surveillance externe. */
   url: string;
@@ -476,6 +479,7 @@ export function TableauDeBord(d: DonneesDuTableau) {
       </div>
 
       <div className="mt-3.5 flex flex-col gap-3.5">
+        <TunnelDArrivee tunnel={d.tunnel} periode={periode} />
         <CaRevient a={activite} periode={periode} />
         <PartiesSePassent a={activite} periode={periode} />
         <QuestionsDeLaPeriode r={d.reponses} periode={periode} />

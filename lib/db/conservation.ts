@@ -1,4 +1,5 @@
 import type { Client } from "@libsql/client";
+import { TREIZE_MOIS_S } from "@/lib/arrivee/arrivee";
 
 /**
  * Les durées de conservation promises par la page Confidentialité
@@ -8,7 +9,8 @@ import type { Client } from "@libsql/client";
  * - les adresses IP des limites d'envoi : 24 heures (la plus longue fenêtre
  *   de lib/securite/limites.ts) ;
  * - les retours et les signalements traités : un an après leur traitement ;
- * - un invité sans activité depuis un an : anonymisé, pas effacé.
+ * - un invité sans activité depuis un an : anonymisé, pas effacé ;
+ * - le tunnel d'arrivée, mesure d'audience anonyme : 13 mois (lib/arrivee/).
  *
  * ANONYMISER, PAS EFFACER. Une partie terminée n'est jamais touchée (voir
  * lib/db/purge.ts) : effacer un invité retirerait ses scores des parties des
@@ -67,6 +69,7 @@ export interface Bilan {
   retours: number;
   signalements: number;
   invites: number;
+  arrivees: number;
 }
 
 export async function appliquerLaConservation(db: Client, maintenantMs = Date.now()): Promise<Bilan> {
@@ -75,11 +78,12 @@ export async function appliquerLaConservation(db: Client, maintenantMs = Date.no
   const actifs = ACTIVITE.map(([t, c, quand]) => `select ${c} from ${t} where ${quand} >= ${ilYAUnAn}`).join(" union ");
   const invites = (await db.execute(`select u from (${TOUS_LES_INVITES}) where u not in (${actifs})`)).rows.map((r) => String(r.u));
 
-  const [adresses, retours, signalements] = await db.batch(
+  const [adresses, retours, signalements, arrivees] = await db.batch(
     [
       { sql: "delete from tentative where quand_ms < ?", args: [maintenantMs - UN_JOUR_MS] },
       { sql: "delete from retour_joueur where traite_le is not null and traite_le < ?", args: [ilYAUnAn] },
       { sql: "delete from question_signalement where traite_le is not null and traite_le < ?", args: [ilYAUnAn] },
+      { sql: "delete from etape_d_arrivee where quand_ms < ?", args: [maintenantMs - TREIZE_MOIS_S * 1000] },
     ],
     "write",
   );
@@ -91,6 +95,7 @@ export async function appliquerLaConservation(db: Client, maintenantMs = Date.no
     retours: retours.rowsAffected,
     signalements: signalements.rowsAffected,
     invites: invites.length,
+    arrivees: arrivees.rowsAffected,
   };
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEtapeDArrivee } from "@/components/arrivee/etape-d-arrivee";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import type { Dictionnaire } from "@/lib/i18n/fr";
 import { nomDeMatiere } from "@/lib/i18n/matieres";
@@ -437,6 +438,9 @@ export function RoyalePlay({
   // résolution ou de l'état — c'est tout l'intérêt de `tableDeRoyale`.
   const hote = etat?.hostUsername === username;
   const enJeu = ecran.quoi === "salon" || ecran.quoi === "question";
+  // Le tunnel d'arrivée (lib/arrivee/) : la première question, puis l'écran de fin.
+  useEtapeDArrivee("partie", ecran.quoi === "question");
+  useEtapeDArrivee("fin", ecran.quoi === "fin");
   const depart = enJeu
     ? consequenceDuDepart(
         ecran.quoi === "salon" ? "waiting" : "playing",

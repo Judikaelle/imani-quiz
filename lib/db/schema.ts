@@ -1042,3 +1042,31 @@ export const astuceDeLot = sqliteTable("astuce_de_lot", {
   decideeLe: integer("decidee_le", { mode: "timestamp" }),
   appliqueeLe: integer("appliquee_le", { mode: "timestamp" }),
 });
+
+/**
+ * Le tunnel d'arrivée (lib/arrivee/) : par où passe qui découvre le jeu —
+ * l'accueil, l'essai, le pseudo, une première partie, une partie finie.
+ *
+ * Une mesure d'audience anonyme, décidée par Pierre le 17 décembre 2026 :
+ * `visiteur` est un tirage au hasard, gardé dans le cookie `tq-visite`
+ * (13 mois) et relié à rien d'autre — ni pseudo, ni adresse IP, ni
+ * navigateur détaillé. L'appareil n'est qu'une classe, la source qu'un nom
+ * de site. Effacée au bout de 13 mois par lib/db/conservation.ts.
+ *
+ * Une ligne par visiteur et par étape, la première fois seulement : la clé
+ * unique fait de l'écriture un geste qu'on peut répéter sans rien fausser.
+ */
+export const etapeDArrivee = sqliteTable(
+  "etape_d_arrivee",
+  {
+    visiteur: text("visiteur").notNull(),
+    etape: text("etape", { enum: ["accueil", "essai", "pseudo", "partie", "fin"] }).notNull(),
+    /** En millisecondes. */
+    quandMs: integer("quand_ms").notNull(),
+    appareil: text("appareil", { enum: ["mobile", "ordinateur", "tablette"] }).notNull(),
+    /** « direct », « invitation », un nom de site (« google », « instagram.com »), ou l'utm_source. */
+    source: text("source").notNull(),
+    langue: text("langue").notNull(),
+  },
+  (t) => [uniqueIndex("etape_d_arrivee_unique").on(t.visiteur, t.etape), index("etape_d_arrivee_quand").on(t.quandMs)],
+);

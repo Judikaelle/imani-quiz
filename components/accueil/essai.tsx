@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { enTexte } from "@/lib/apparence";
+import { useEtapeDArrivee } from "@/components/arrivee/etape-d-arrivee";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { CONFIDENCE_BONUS_CORRECT, CONFIDENCE_BONUS_WRONG } from "@/lib/duel/scoring";
 import { CONFIDENCE_OPTIONS, type Confidence } from "@/lib/quiz/confidence";
@@ -17,6 +18,7 @@ export function Essai() {
   const e = t.accueil.essai;
   const [choix, setChoix] = useState<number | null>(null);
   const [mise, setMise] = useState<Confidence | null>(null);
+  useEtapeDArrivee("essai", mise !== null);
 
   const juste = choix === e.bonne;
   const bonus = mise === null ? 0 : (juste ? CONFIDENCE_BONUS_CORRECT : CONFIDENCE_BONUS_WRONG)[mise];

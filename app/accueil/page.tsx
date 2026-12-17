@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Essai } from "@/components/accueil/essai";
+import { EtapeDArrivee } from "@/components/arrivee/etape-d-arrivee";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { plafondDe } from "@/lib/multi/regles";
@@ -64,6 +65,7 @@ export default async function AccueilPublic() {
         <script key={donnees["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees).replace(/</g, "\\u003c") }} />
       ))}
       <DuelStage />
+      <EtapeDArrivee etape="accueil" />
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pb-32 pt-24 sm:px-10" data-clavier-lecture="">
         {/* L'essai à côté du titre : on comprend la mise en la jouant, pas en la lisant. */}
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">

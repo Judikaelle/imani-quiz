@@ -23,7 +23,7 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
   fr: {
     titre: "Mentions légales",
     accroche: "Qui édite Imani Quiz, qui l'héberge, et ce que le jeu garde de toi.",
-    misAJour: "Mis à jour le 11 décembre 2026.",
+    misAJour: "Mis à jour le 17 décembre 2026.",
     sections: [
       {
         titre: "Édition",
@@ -46,13 +46,14 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
           "Les retours que tu envoies avec « Un retour ? » et les questions que tu signales, avec leur raison.",
           "Ton adresse IP, seulement pour limiter les envois répétés (retours, signalements, connexions).",
           "Les erreurs du serveur, avec la page touchée et le pseudo de qui jouait, pour réparer.",
+          "Une mesure d'audience anonyme, pour savoir jusqu'où va qui découvre le jeu : les étapes passées (accueil vu, question d'essai jouée, pseudo choisi, première partie, partie finie), le genre d'appareil (mobile, tablette ou ordinateur), le nom du site d'où tu arrives — pas l'adresse de la page — et la langue. Ni ton pseudo, ni ton adresse IP, ni le détail de ton navigateur n'y sont liés.",
           "Rien d'autre : pas de nom, pas de courriel, pas de genre, pas de date de naissance.",
         ],
       },
       {
         titre: "Pourquoi",
         paragraphes: [
-          "Pour faire marcher le jeu, te rendre ta progression, corriger les questions et le protéger des abus. C'est l'intérêt légitime de l'éditeur (article 6.1.f du RGPD). Rien n'est vendu, rien ne sert à la publicité, rien n'est partagé.",
+          "Pour faire marcher le jeu, te rendre ta progression, corriger les questions, voir où l'on décroche en le découvrant, et le protéger des abus. C'est l'intérêt légitime de l'éditeur (article 6.1.f du RGPD). Rien n'est vendu, rien ne sert à la publicité, rien n'est partagé.",
         ],
       },
       {
@@ -62,12 +63,14 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
           "Tes parties : anonymisées un an après ta dernière activité. Ton pseudo devient « Anonyme » partout ; les scores restent, pour ne pas fausser les parties des autres.",
           "Les retours et les signalements : effacés un an après avoir été traités.",
           "Les adresses IP : effacées au bout de 24 heures.",
+          "La mesure d'audience : effacée au bout de 13 mois.",
         ],
       },
       {
         titre: "Cookies",
         paragraphes: [
-          "Deux cookies, tous deux nécessaires : celui de ta session, pour jouer, et celui de la langue que tu as choisie (un an). Tes autres réglages (son, affichage) restent dans ton navigateur. Pas de mesure d'audience, pas de publicité, pas de cookie tiers — donc pas de bandeau.",
+          "Trois cookies, tous de ce site : celui de ta session, pour jouer ; celui de la langue que tu as choisie (un an) ; et « tq-visite » (13 mois, jamais prolongé), un numéro tiré au hasard qui sert seulement à la mesure d'audience ci-dessus. Il ne suit rien hors d'Imani Quiz et ne sert à rien d'autre : la CNIL dispense ce genre de mesure de consentement, donc pas de bandeau. Tes autres réglages (son, affichage) restent dans ton navigateur. Pas de publicité, pas de cookie tiers.",
+          "Pour que rien ne soit mesuré, active « Do Not Track » ou « Global Privacy Control » dans ton navigateur : le jeu les respecte.",
         ],
       },
       {
@@ -88,7 +91,7 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
   en: {
     titre: "Legal notice",
     accroche: "Who publishes Imani Quiz, who hosts it, and what the game keeps about you.",
-    misAJour: "Updated December 11, 2026.",
+    misAJour: "Updated December 17, 2026.",
     sections: [
       {
         titre: "Publisher",
@@ -111,13 +114,14 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
           "The feedback you send with “Feedback?” and the questions you report, with their reason.",
           "Your IP address, only to limit repeated sending (feedback, reports, logins).",
           "Server errors, with the page affected and the nickname of whoever was playing, so we can fix them.",
+          "Anonymous audience measurement, to learn how far newcomers get: the steps reached (home page seen, sample question played, nickname picked, first game, game finished), the kind of device (phone, tablet or computer), the name of the site you came from — not the page address — and the language. It isn't linked to your nickname, your IP address or the details of your browser.",
           "Nothing else: no name, no email, no gender, no date of birth.",
         ],
       },
       {
         titre: "Why",
         paragraphes: [
-          "To run the game, give you back your progress, fix questions and protect the game from abuse. This is the publisher's legitimate interest (GDPR article 6.1.f). Nothing is sold, used for advertising, or shared.",
+          "To run the game, give you back your progress, fix questions, see where newcomers drop off, and protect the game from abuse. This is the publisher's legitimate interest (GDPR article 6.1.f). Nothing is sold, used for advertising, or shared.",
         ],
       },
       {
@@ -127,12 +131,14 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
           "Your games: anonymized one year after your last activity. Your nickname becomes “Anonyme” everywhere; scores stay, so other players' games aren't distorted.",
           "Feedback and reports: deleted one year after being handled.",
           "IP addresses: deleted after 24 hours.",
+          "Audience measurement: deleted after 13 months.",
         ],
       },
       {
         titre: "Cookies",
         paragraphes: [
-          "Two cookies, both necessary: your session, to play, and the language you picked (one year). Your other settings (sound, display) stay in your browser. No analytics, no ads, no third-party cookies — so no banner.",
+          "Three cookies, all from this site: your session, to play; the language you picked (one year); and “tq-visite” (13 months, never extended), a random number used only for the audience measurement above. It tracks nothing outside Imani Quiz and serves no other purpose: the CNIL exempts this kind of measurement from consent, so no banner. Your other settings (sound, display) stay in your browser. No ads, no third-party cookies.",
+          "To not be measured at all, turn on “Do Not Track” or “Global Privacy Control” in your browser: the game honors both.",
         ],
       },
       {

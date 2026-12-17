@@ -1,5 +1,6 @@
 "use client";
 
+import { useEtapeDArrivee } from "@/components/arrivee/etape-d-arrivee";
 import { aUnHistorique } from "@/lib/auth/demo";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import Link from "next/link";
@@ -121,6 +122,9 @@ export function MultiPlay({
   );
 
   const moiDansLaPartie = etat?.joueurs.find((j) => j.username === username);
+  // Le tunnel d'arrivée (lib/arrivee/) : la première question, puis une partie finie sans l'avoir quittée.
+  useEtapeDArrivee("partie", etat?.status === "playing");
+  useEtapeDArrivee("fin", fini && !!moiDansLaPartie && !moiDansLaPartie.abandonne);
   const projecteurFini = !!etat && (etat.revealIndex >= etat.totalQuestions || projecteurQuitte);
   // Plus rien à suivre : la partie est close, on l'a quittée, ou le projecteur
   // est fini et le classement reçu. Pendant le projecteur, on sonde encore —

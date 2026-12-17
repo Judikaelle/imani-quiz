@@ -34,6 +34,16 @@ export const OUVERTURE_AU_PUBLIC = "2026-12-11";
 
 export const NOUVEAUTES: JourDeNouveautes[] = [
   {
+    date: "2026-12-17",
+    nouveautes: [
+      {
+        sorte: "ameliore",
+        fr: "Les **Mentions légales** disent ce que le jeu mesure, de façon **anonyme**, et comment le refuser.",
+        en: "The **Legal notice** says what the game measures, **anonymously**, and how to opt out.",
+      },
+    ],
+  },
+  {
     date: "2026-12-16",
     nouveautes: [
       {
