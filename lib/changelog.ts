@@ -142,6 +142,25 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.5",
+    date: "2026-12-18",
+    pousseur: "Pierre",
+    title: "Les sons et la musique s'accordent",
+    titleEn: "Sounds and music in tune",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Neuf sons courts sont dans la même gamme que la musique** des parties — la tête qui change, le plantage, le chrono, l'attente… — : ils ne frottent plus contre elle.",
+        en: "**Nine short sounds are now in the same key as the in-game music** — the new leader, the flop, the timer, the wait… — so they no longer clash with it.",
+      },
+      {
+        kind: "changement",
+        text: "**La musique baisse sous les sons de situation** : un peu pour une bonne ou une mauvaise réponse, franchement pour un plantage ou une victoire, puis elle revient en douceur.",
+        en: "**The music dips under the big moments**: a little for a right or wrong answer, a lot for a flop or a win, then it eases back in.",
+      },
+    ],
+  },
+  {
     version: "1.5.4",
     date: "2026-12-17",
     heure: "11:58",

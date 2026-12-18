@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { amplitudeFor, useMasterVolume, useMusicVolume } from "@/lib/audio";
+import { duckGain, ducking, onDuck } from "@/lib/duck";
 import { melange } from "@/lib/quiz/melange";
 import { themeSuivant } from "@/lib/quiz/theme-suivant";
 
@@ -25,6 +26,9 @@ import { themeSuivant } from "@/lib/quiz/theme-suivant";
  * - **La liste se rejoue dans un ordre tiré** à chaque fois qu'elle boucle,
  *   pour que deux parties d'affilée ne s'ouvrent pas sur la même chose.
  */
+
+/** Le volume d'un lecteur : son réglage, et le creux du moment s'il y en a un. */
+const volumeDuLecteur = (niveau: number) => Math.min(1, amplitudeFor(niveau) * duckGain());
 
 export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
   const [pistes, setPistes] = useState<string[]>([]);
@@ -51,6 +55,26 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
   useEffect(() => {
     niveauRef.current = niveau;
   }, [niveau]);
+
+  // Sous un son de situation, la musique s'efface puis revient (lib/duck.ts) :
+  // le volume des deux lecteurs suit le creux tant qu'il dure. Une minuterie et
+  // non une image d'animation : celles-ci s'arrêtent dans un onglet caché, et la
+  // musique y resterait basse jusqu'au retour du joueur.
+  useEffect(() => {
+    let minuterie = 0;
+    const suivre = () => {
+      const volume = volumeDuLecteur(niveauRef.current);
+      for (const el of [lecteur.current, lecteurDuMenu.current]) if (el) el.volume = volume;
+      minuterie = ducking() ? window.setTimeout(suivre, 16) : 0;
+    };
+    const off = onDuck(() => {
+      if (!minuterie) suivre();
+    });
+    return () => {
+      off();
+      window.clearTimeout(minuterie);
+    };
+  }, []);
 
   useEffect(() => {
     fetch("/api/musique")
@@ -85,7 +109,7 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
   const enMarche = amplitudeFor(niveau) > 0;
 
   useEffect(() => {
-    if (lecteur.current) lecteur.current.volume = amplitudeFor(niveau);
+    if (lecteur.current) lecteur.current.volume = volumeDuLecteur(niveau);
   }, [niveau, principal, pistes]);
 
   useEffect(() => {
@@ -94,7 +118,7 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
     // Reposé ici, et encore à `loadeddata` : une piste démarre sur une source
     // qui vient d'être échangée, et ses premiers instants sortiraient sinon au
     // volume que l'élément portait — plein, en pratique.
-    el.volume = amplitudeFor(niveauRef.current);
+    el.volume = volumeDuLecteur(niveauRef.current);
     if (enMarche && !auMenu) el.play().catch(() => {});
     else el.pause();
   }, [enMarche, rang, auMenu, deverrouille, niveau, principal]);
@@ -104,7 +128,7 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
   useEffect(() => {
     const el = lecteurDuMenu.current;
     if (!el) return;
-    el.volume = amplitudeFor(niveauRef.current);
+    el.volume = volumeDuLecteur(niveauRef.current);
     if (auMenu && enMarche) el.play().catch(() => {});
     else el.pause();
     // `themeDuMenu` : le thème tiré à la fin du précédent se lance ici.
@@ -133,7 +157,7 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
           loop={themesDuMenu.length < 2}
           preload={enMarche ? undefined : "none"}
           onLoadedData={(e) => {
-            e.currentTarget.volume = amplitudeFor(niveauRef.current);
+            e.currentTarget.volume = volumeDuLecteur(niveauRef.current);
           }}
           onEnded={() => setThemeDuMenu((actuel) => themeSuivant(themesDuMenu, actuel))}
         />
@@ -144,7 +168,7 @@ export function MusiqueDuDuel({ auMenu }: { auMenu: boolean }) {
           src={liste[rang]}
           preload={enMarche ? undefined : "none"}
           onLoadedData={(e) => {
-            e.currentTarget.volume = amplitudeFor(niveauRef.current);
+            e.currentTarget.volume = volumeDuLecteur(niveauRef.current);
           }}
           onEnded={pisteSuivante}
         />

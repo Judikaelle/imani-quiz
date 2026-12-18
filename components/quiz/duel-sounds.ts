@@ -46,6 +46,7 @@ export type DuelSound = (typeof DUEL_SOUNDS)[number];
 // trois lecteurs qui la redéfinissaient chacun de leur côté finissaient par
 // diverger, et rien ne les commandait ensemble.
 import { amplitudeFor } from "@/lib/audio";
+import { duckFor } from "@/lib/duck";
 
 /**
  * Joue les effets ponctuels, via l'API Web Audio.
@@ -138,5 +139,7 @@ export function useDuelSounds(enabled: boolean, level: number) {
     volume.gain.value = Math.min(1, amplitudeFor(lvl) * gain);
     source.connect(volume).connect(ctx.destination);
     source.start();
+    // La musique s'efface le temps du son (voir lib/duck.ts).
+    duckFor(name, buffer.duration, volume.gain.value);
   }, []);
 }

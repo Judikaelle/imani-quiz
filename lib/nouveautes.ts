@@ -34,6 +34,16 @@ export const OUVERTURE_AU_PUBLIC = "2026-12-11";
 
 export const NOUVEAUTES: JourDeNouveautes[] = [
   {
+    date: "2026-12-18",
+    nouveautes: [
+      {
+        sorte: "ameliore",
+        fr: "Les **sons courts** sont **accordés à la musique**, qui **baisse** le temps d'un verdict ou d'une victoire.",
+        en: "The **short sounds** are **in tune with the music**, which **dips** for a verdict or a win.",
+      },
+    ],
+  },
+  {
     date: "2026-12-17",
     nouveautes: [
       {
