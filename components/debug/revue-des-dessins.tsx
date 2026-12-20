@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./lien";
 import { DessinQuiSeJoue } from "@/components/debug/dessin-qui-se-joue";
 import type { FicheDeDessin, RevueDesDessins as Revue } from "@/lib/debug/revue-des-dessins";
 import { lienDuContenu } from "@/lib/debug/onglets";

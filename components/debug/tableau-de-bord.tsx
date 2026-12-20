@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./lien";
 import { estDouteux } from "@/lib/auth/grossierete";
 import type { Activite } from "@/lib/debug/activite";
 import type { Tunnel } from "@/lib/debug/arrivees";
@@ -11,6 +11,7 @@ import { playerName } from "@/lib/duel/display";
 import { EMOJI_BOT } from "@/lib/emoji/firefox";
 import { type ErreurJournalisee, PREFIXE_SERVEUR } from "@/lib/erreurs/journal";
 import { horaireDuCron, type Surveillance } from "@/lib/surveillance/donnees";
+import { CONSOMMATION_CHEZ_VERCEL, LIMITES_GRATUITES } from "@/lib/surveillance/estimation";
 import { Actualiser } from "./actualiser";
 import { BoutonTesterLAlerte } from "./bouton-tester-l-alerte";
 import { Bloc, BOUTON_PLEIN, EnTete } from "./coque";
@@ -301,9 +302,8 @@ function LigneSysteme({ titre, valeur, children }: { titre: string; valeur?: Rea
 const Detail = ({ children }: { children: React.ReactNode }) => <div className="col-span-full text-[12.5px] text-(--pale)">{children}</div>;
 
 function Systeme({ d }: { d: DonneesDuTableau }) {
-  const { consommation, alertesBranchees } = d.surveillance;
+  const { alertesBranchees } = d.surveillance;
   const derniere = d.pannes.derniere;
-  const largeur = (n: number) => `${Math.min(100, (n / consommation.quota) * 100)}%`;
   return (
     <Bloc titre="Système" lien={{ href: lienDOnglet("erreurs"), label: "Erreurs" }}>
       <div className="py-1.5">
@@ -314,23 +314,6 @@ function Systeme({ d }: { d: DonneesDuTableau }) {
               {derniere.digest && ` — réf. ${derniere.digest}`}
             </Detail>
           )}
-        </LigneSysteme>
-        <LigneSysteme titre="Appels de fonction ce mois" valeur={`${fr.format(consommation.duMois)} / ${compact.format(consommation.quota)}`}>
-          <div
-            role="meter"
-            aria-label="Appels de fonction estimés ce mois-ci, sur le quota de l'offre gratuite"
-            aria-valuemin={0}
-            aria-valuemax={consommation.quota}
-            aria-valuenow={consommation.duMois}
-            className="relative col-span-full h-1.5 rounded-full bg-(--plan-2)"
-          >
-            <span className="absolute inset-y-0 left-0 rounded-full bg-(--cyan)" style={{ width: largeur(consommation.duMois) }} />
-            <em className="absolute -top-0.5 -bottom-0.5 w-0.5 bg-(--doux) opacity-60" style={{ left: largeur(consommation.projection) }} />
-          </div>
-          <Detail>
-            Le trait marque la fin de mois prévue : {fr.format(consommation.projection)}. Une estimation d’après les parties — le tableau de bord de
-            Vercel fait foi.
-          </Detail>
         </LigneSysteme>
         <LigneSysteme
           titre="Alertes Discord"
@@ -349,6 +332,45 @@ function Systeme({ d }: { d: DonneesDuTableau }) {
         <LigneSysteme titre="Sonde externe">
           <Detail>
             Un service de surveillance interroge cette adresse toutes les cinq minutes : <code className="break-all text-(--doux)">{d.url}</code>
+          </Detail>
+        </LigneSysteme>
+      </div>
+    </Bloc>
+  );
+}
+
+/** Les limites de l'offre gratuite : nos appels, estimés, et le reste, que Vercel seul mesure. */
+function OffreGratuite({ consommation }: { consommation: DonneesDuTableau["surveillance"]["consommation"] }) {
+  const largeur = (n: number) => `${Math.min(100, (n / consommation.quota) * 100)}%`;
+  return (
+    <Bloc titre="Offre gratuite de Vercel" lien={{ href: CONSOMMATION_CHEZ_VERCEL, label: "Consommation" }}>
+      <div className="py-1.5">
+        <LigneSysteme titre="Appels de fonction ce mois" valeur={`${fr.format(consommation.duMois)} / ${compact.format(consommation.quota)}`}>
+          <div
+            role="meter"
+            aria-label="Appels de fonction estimés ce mois-ci, sur le quota de l'offre gratuite"
+            aria-valuemin={0}
+            aria-valuemax={consommation.quota}
+            aria-valuenow={consommation.duMois}
+            className="relative col-span-full h-1.5 rounded-full bg-(--plan-2)"
+          >
+            <span className="absolute inset-y-0 left-0 rounded-full bg-(--cyan)" style={{ width: largeur(consommation.duMois) }} />
+            <em className="absolute -top-0.5 -bottom-0.5 w-0.5 bg-(--doux) opacity-60" style={{ left: largeur(consommation.projection) }} />
+          </div>
+          <Detail>
+            Le trait marque la fin de mois prévue : {fr.format(consommation.projection)}. Une estimation d’après les parties seules : ni les visites
+            des pages publiques, ni ce panneau n’y sont.
+          </Detail>
+        </LigneSysteme>
+        {LIMITES_GRATUITES.map((l) => (
+          <LigneSysteme key={l.quoi} titre={l.quoi} valeur={l.limite}>
+            {l.note && <Detail>{l.note}</Detail>}
+          </LigneSysteme>
+        ))}
+        <LigneSysteme titre="Une limite dépassée">
+          <Detail>
+            Vercel peut mettre le site en pause, et il ne repart pas tout seul. Hors appels, ce sont les plafonds et non la consommation : sur cette
+            offre, elle ne se lit que chez Vercel.
           </Detail>
         </LigneSysteme>
       </div>
@@ -453,7 +475,7 @@ export function TableauDeBord(d: DonneesDuTableau) {
           courbe={{ valeurs: direct.semaine, ton: "var(--vert)" }}
         />
         <Chiffre
-          titre="Quota Vercel du mois"
+          titre="Appels Vercel du mois, estimés"
           valeur={pourcent(consommation.duMois, consommation.quota)}
           note={`fin de mois prévue à ${pourcent(consommation.projection, consommation.quota)}`}
           ton={projection >= 1 ? "text-(--rouge)" : projection >= 0.5 ? "text-(--or)" : "text-(--vert)"}
@@ -475,6 +497,7 @@ export function TableauDeBord(d: DonneesDuTableau) {
           <EnCeMoment direct={direct} maintenant={maintenant} />
           <NouveauxPseudos activite={activite} periode={periode} />
           <Systeme d={d} />
+          <OffreGratuite consommation={consommation} />
         </div>
       </div>
 

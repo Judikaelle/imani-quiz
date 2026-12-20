@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./lien";
 import { useState, useTransition } from "react";
 import { trancherAstuceAction } from "@/app/debug/actions";
 import { lienDuContenu } from "@/lib/debug/onglets";

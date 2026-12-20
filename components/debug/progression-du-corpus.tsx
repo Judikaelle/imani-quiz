@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./lien";
 import { type Etape, ETAPE_LABELS, ETAPES, type Progression } from "@/lib/debug/progression";
 
 /**

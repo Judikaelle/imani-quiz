@@ -1,4 +1,4 @@
-import { createClient } from "@libsql/client";
+import { type Client, createClient, type InStatement } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
 import { adresseDeLaBaseDeJeu } from "./cible";
 import * as schema from "./schema";
@@ -24,10 +24,34 @@ function fetchWithTimeout(request: Request): Promise<Response> {
   return fetch(request, { signal: AbortSignal.timeout(QUERY_TIMEOUT_MS) });
 }
 
+/**
+ * Une lecture dont la connexion lâche est relancée, une fois.
+ *
+ * Turso ferme les connexions laissées ouvertes, et une fonction qui se
+ * réveille peut partir sur l'une d'elles : « other side closed », et la page
+ * tombait — trois fois en un mois. Les lectures seulement : une écriture a pu
+ * passer avant la coupure, la rejouer l'écrirait deux fois. Un délai dépassé
+ * n'est pas une coupure, et ne se relance pas non plus.
+ */
+function relireApresUneCoupure(client: Client): Client {
+  const executer = client.execute.bind(client) as (stmt: InStatement) => ReturnType<Client["execute"]>;
+  client.execute = async (requete: InStatement | string, args?: unknown) => {
+    const stmt = (typeof requete === "string" && args !== undefined ? { sql: requete, args } : requete) as InStatement;
+    try {
+      return await executer(stmt);
+    } catch (e) {
+      const lecture = /^\s*select\b/i.test(typeof stmt === "string" ? stmt : stmt.sql);
+      if (!lecture || (e as Error).message !== "fetch failed") throw e;
+      return executer(stmt);
+    }
+  };
+  return client;
+}
+
 function connect(url: string, authToken: string | undefined): DrizzleDb {
   const existing = cached.get(url);
   if (existing) return existing;
-  const db = drizzle(createClient({ url, authToken, fetch: fetchWithTimeout }), { schema });
+  const db = drizzle(relireApresUneCoupure(createClient({ url, authToken, fetch: fetchWithTimeout })), { schema });
   cached.set(url, db);
   return db;
 }

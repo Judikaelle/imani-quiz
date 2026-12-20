@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./lien";
 import { lienDuJoueur } from "@/lib/debug/onglets";
 import { playerName } from "@/lib/duel/display";
 

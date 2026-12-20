@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./lien";
 import { useState, useTransition } from "react";
 import { marquerRetourAction } from "@/app/retours/actions";
 import { marquerTraiteeAction } from "@/app/signalements/actions";

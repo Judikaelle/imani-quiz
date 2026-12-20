@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./lien";
 import { DateLocale } from "@/components/ui/date-locale";
 import { estDouteux } from "@/lib/auth/grossierete";
 import type { FicheDuJoueur as Fiche } from "@/lib/debug/joueur";

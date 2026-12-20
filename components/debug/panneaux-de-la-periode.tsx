@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./lien";
 import { type Activite, JOURS_POUR_ETRE_NOUVEAU } from "@/lib/debug/activite";
 import type { Tunnel } from "@/lib/debug/arrivees";
 import { lienDuContenu } from "@/lib/debug/onglets";

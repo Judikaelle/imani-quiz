@@ -11,13 +11,28 @@
  * un appel, et non deux.
  */
 
-/** L'offre gratuite de Vercel, relevée le 2 décembre 2026 sur vercel.com/pricing. */
-export const QUOTA_GRATUIT = {
-  /** Appels de fonction par mois. Au-delà, le site est suspendu jusqu'au mois suivant. */
-  appels: 1_000_000,
-  /** Temps de calcul actif par mois, en heures. */
-  calculHeures: 4,
-} as const;
+/** Les appels de fonction de l'offre gratuite, par mois — la seule limite qu'on sache estimer d'ici. */
+export const QUOTA_GRATUIT = { appels: 1_000_000 } as const;
+
+/**
+ * Les autres limites de l'offre gratuite qui concernent le jeu, relevées le
+ * 20 décembre 2026 sur vercel.com/docs/plans/hobby et /docs/limits. Vercel ne
+ * donne pas leur consommation : `vercel usage` ne répond pas sur cette offre,
+ * et ses mesures s'arrêtent aux trente dernières minutes.
+ */
+export const LIMITES_GRATUITES: readonly { quoi: string; limite: string; note?: string }[] = [
+  { quoi: "Calcul actif", limite: "4 h par mois", note: "La première à surveiller : au-delà de 14 ms par appel en moyenne, elle s’épuise avant le million d’appels." },
+  { quoi: "Mémoire réservée", limite: "360 Go-h par mois" },
+  { quoi: "Requêtes au réseau de diffusion", limite: "1 M par mois", note: "Pages, images et sons compris." },
+  { quoi: "Transfert vers les navigateurs", limite: "100 Go par mois" },
+  { quoi: "Transfert des fonctions", limite: "10 Go par mois" },
+  { quoi: "Déploiements", limite: "100 par jour" },
+  { quoi: "Durée d’une fonction", limite: "300 s" },
+  { quoi: "Journaux du serveur", limite: "gardés 1 h" },
+];
+
+/** La page de Vercel où se lit la vraie consommation. */
+export const CONSOMMATION_CHEZ_VERCEL = "https://vercel.com/judikaelles-projects/~/usage";
 
 /** Le temps de lecture d'un énoncé, en moyenne, et la respiration entre deux questions. */
 const LECTURE_S = 6;

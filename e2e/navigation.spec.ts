@@ -132,6 +132,10 @@ test("le mode debug est fermé au compte de démonstration", async ({ page }) =>
 
 test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   await seConnecter(page, "Pierre", "pierre");
+  const demandes: string[] = [];
+  page.on("request", (r) => {
+    if (new URL(r.url()).pathname === "/debug") demandes.push(r.url());
+  });
   await page.locator('a[href="/debug"]').click();
   // L'onglet d'accueil est le Tableau de bord depuis le 14 décembre 2026
   // (la Surveillance l'était depuis le 4), dans le cadre de l'administration :
@@ -140,6 +144,10 @@ test("le mode debug s'ouvre à un compte nommé", async ({ page }) => {
   const sections = page.getByRole("navigation", { name: "Sections du debug" });
   await expect(sections).toBeVisible();
   await expect(page.getByRole("button", { name: /Un retour/ })).toHaveCount(0);
+  // Ses liens ne préchargent rien : chaque page d'ici coûte des secondes de
+  // calcul, et une ouverture en lançait une douzaine (20 décembre 2026).
+  await page.waitForLoadState("networkidle");
+  expect(demandes).toHaveLength(1);
 
   // Les onglets vivent dans l'adresse : une vue se partage d'un lien.
   // Le corpus est la vue par défaut du Contenu — « Questions » dans le menu ;

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./lien";
 import { jouerCetteQuestion, verifierALaMainAction } from "@/app/debug/actions";
 import { ApercuDuDessin } from "@/components/debug/apercu-du-dessin";
 import { RetoucheQuestion } from "@/components/debug/retouche-question";

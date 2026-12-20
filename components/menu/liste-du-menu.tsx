@@ -48,6 +48,8 @@ export function ListeDuMenu({ entrees, etiquette }: { entrees: EntreeMenu[]; eti
         <Link
           key={entree.href}
           href={entree.href}
+          // Le panneau coûte des secondes de calcul : voir components/debug/lien.tsx.
+          prefetch={entree.href === "/debug" ? false : undefined}
           data-gamepad-default={i === 0 ? "" : undefined}
           transitionTypes={[NAV_FORWARD]}
           className="ui-arrivee candy-btn flex flex-wrap items-center gap-x-4 gap-y-1 px-7 py-5 text-xl"

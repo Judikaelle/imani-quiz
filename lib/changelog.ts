@@ -142,6 +142,26 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.6",
+    date: "2026-12-20",
+    pousseur: "Pierre",
+    title: "L'administration ne mange plus le calcul, et dit les limites de Vercel",
+    entries: [
+      {
+        kind: "correctif", coulisses: true,
+        text: "**Le panneau ne précharge plus ses propres pages** : Next précharge chaque lien visible, et tous ceux du panneau mènent à `/debug`. Une ouverture en lançait une douzaine d'autres, à 5 ou 6 s de calcul chacune — 141 des 155 s du compte sur vingt-cinq minutes, quand l'offre gratuite en donne quatre heures par mois. Les liens passent par components/debug/lien.tsx, et un test refuse les autres.",
+      },
+      {
+        kind: "correctif", coulisses: true,
+        text: "**Une lecture dont la connexion à la base lâche est relancée, une fois** (« other side closed », trois pages tombées en un mois). Une écriture, jamais : elle a pu passer avant la coupure.",
+      },
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Les limites de l'offre gratuite de Vercel au tableau de bord** : les appels du mois, estimés, et les autres plafonds avec un lien vers la consommation chez Vercel, seul à la mesurer.",
+      },
+    ],
+  },
+  {
     version: "1.5.5",
     date: "2026-12-18",
     pousseur: "Pierre",
