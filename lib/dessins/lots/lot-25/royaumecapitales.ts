@@ -1,5 +1,5 @@
 /* d5cb8240-997f-432c-8177-76feb2a140e9 — Quelle est la capitale du Royaume-Uni ? → Londres. Les quatre nations du Royaume-Uni en pointillé, frontières comprises : Édimbourg, Cardiff et Belfast s'allument chacune dans la sienne, puis Londres, au carillon, pour le royaume entier. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "royaumecapitales";
 
@@ -129,30 +129,30 @@ function raster(zones: [[number, number][], number][]) {
 }
 // 1 l'Angleterre, 2 l'Écosse, 3 le pays de Galles, 4 l'Irlande du Nord, 5 l'Irlande ; 0 la mer.
 // L'Irlande du Nord se peint par-dessus l'île entière.
-const CARTE = raster([
+const CARTE = aLaDemande(() => raster([
   [carte(IRLANDE), 5],
   [carte(IRLANDE_DU_NORD), 4],
   [carte(ANGLETERRE), 1],
   [carte(ECOSSE), 2],
   ...HEBRIDES.map((ile): [[number, number][], number] => [carte(ile), 2]),
   [carte(GALLES), 3],
-]);
+]));
 if (FOYLE !== 4 || IRLANDE[CARLINGFORD][1] !== -6.29) throw new Error("royaumecapitales : les bouts de la frontière irlandaise ont bougé");
 
-if (CARTE.zone(...EDIMBOURG) !== 2 || CARTE.zone(...CARDIFF) !== 3 || CARTE.zone(...BELFAST) !== 4 || CARTE.zone(...LONDRES) !== 1)
-  throw new Error("royaumecapitales : une capitale est hors de sa nation");
 
 /** Une terre : serrée le long de ses côtes et de ses frontières, clairsemée dedans ; un liseré vide sépare deux nations. */
 function terre(P: Pinceau, z: number, bord: Couleur, fond: number) {
-  P.semer((x, y) => CARTE.zone(x, y) === z && CARTE.bord(x, y) >= 0.9, [30, 8, 230, 236], {
+  P.semer((x, y) => CARTE().zone(x, y) === z && CARTE().bord(x, y) >= 0.9, [30, 8, 230, 236], {
     d: 1.4,
-    r: (x, y) => (CARTE.bord(x, y) < 2.2 ? 0.72 : 0.58),
-    c: (x, y) => (CARTE.bord(x, y) < 2.2 ? bord : "pale"),
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-(CARTE.bord(x, y) - 0.9) / 1.6),
+    r: (x, y) => (CARTE().bord(x, y) < 2.2 ? 0.72 : 0.58),
+    c: (x, y) => (CARTE().bord(x, y) < 2.2 ? bord : "pale"),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-(CARTE().bord(x, y) - 0.9) / 1.6),
   });
 }
 
 export const dessin: Dessin = (P) => {
+  if (CARTE().zone(...EDIMBOURG) !== 2 || CARTE().zone(...CARDIFF) !== 3 || CARTE().zone(...BELFAST) !== 4 || CARTE().zone(...LONDRES) !== 1)
+    throw new Error("royaumecapitales : une capitale est hors de sa nation");
   // Le décor : les quatre nations du Royaume-Uni, et l'Irlande, plus pâle, à part.
   for (const z of [1, 2, 3, 4]) terre(P, z, "gris", 0.2);
   terre(P, 5, "pale", 0.1);

@@ -1,5 +1,5 @@
 /* c66fcafd-7684-4d41-b74b-53b8edd4d201 — Quelle exclave russe sur la mer Baltique, coincée entre la Pologne et la Lituanie, est séparée du reste du territoire russe par plusieurs centaines de kilomètres ? → L'oblast de Kaliningrad. La Russie à l'est, puis la Lituanie et la Biélorussie qui s'allument entre elle et la Baltique ; au carillon, l'exclave s'allume en rose, et le trajet par la route ou le rail traverse ces deux pays pour la rejoindre. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "baltiquekaliningrad";
 
@@ -93,18 +93,18 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
 }
 
 // 1 la Russie, 2 Kaliningrad, 3 la Lituanie, 4 la Biélorussie, 5 à 9 le décor ; 0 la mer.
-const CARTE = raster([RUSSIE, KALININGRAD, LITUANIE, BIELORUSSIE, POLOGNE, LETTONIE, ESTONIE, SAAREMAA, GOTLAND].map((p) => p.map(pt)));
+const CARTE = aLaDemande(() => raster([RUSSIE, KALININGRAD, LITUANIE, BIELORUSSIE, POLOGNE, LETTONIE, ESTONIE, SAAREMAA, GOTLAND].map((p) => p.map(pt))));
 
 const ETIQ_RUSSIE = [282, 31, 340, 49];
 const libre = (x: number, y: number) => { const [a, b, c, d] = ETIQ_RUSSIE; return x < a || x > c || y < b || y > d; };
 
 /** Une terre : un bord serré, un dedans clairsemé. */
 function terre(P: Pinceau, zones: number[], bord: Couleur, plein: Couleur, fond: number, d = 1.5) {
-  P.semer((x, y) => x > 3 && x < 357 && y > 3 && y < 237 && zones.includes(CARTE.zone(x, y)) && libre(x, y), [3, 3, 357, 237], {
+  P.semer((x, y) => x > 3 && x < 357 && y > 3 && y < 237 && zones.includes(CARTE().zone(x, y)) && libre(x, y), [3, 3, 357, 237], {
     d,
-    r: (x, y) => (CARTE.bord(x, y) < 1.3 ? 0.8 : 0.62),
-    c: (x, y) => (CARTE.bord(x, y) < 1.3 ? bord : plein),
-    proba: (x, y) => (CARTE.bord(x, y) < 1.3 ? 1 : fond),
+    r: (x, y) => (CARTE().bord(x, y) < 1.3 ? 0.8 : 0.62),
+    c: (x, y) => (CARTE().bord(x, y) < 1.3 ? bord : plein),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.3 ? 1 : fond),
     t: (x) => (0.35 * x) / 360,
   });
 }
@@ -141,7 +141,7 @@ export const dessin: Dessin = (P) => {
 const KAL_CENTRE = pt([54.7, 21.2]);
 export const vie: Vie = (p, _i, t) => {
   if (p.c !== "rose") return [0, 0, 1, 1];
-  if (CARTE.zone(p.x, p.y) === 2 && Math.hypot(p.x - TRAJET[0][0], p.y - TRAJET[0][1]) > 2) {
+  if (CARTE().zone(p.x, p.y) === 2 && Math.hypot(p.x - TRAJET[0][0], p.y - TRAJET[0][1]) > 2) {
     const k = 0.02 * Math.max(0, Math.sin(t * 2.2));
     return [(p.x - KAL_CENTRE[0]) * k, (p.y - KAL_CENTRE[1]) * k, 1, 1];
   }

@@ -1,5 +1,5 @@
 /* 02e7773a-2d0f-4915-927e-cc26123fd0f3 — Quelle municipalité chinoise, directement rattachée au gouvernement central et couvrant un territoire comparable à celui de l'Autriche, est souvent présentée à tort comme la « plus grande ville du monde » avec près de 32 millions d'habitants ? → Chongqing. L'Autriche et la municipalité de Chongqing à la même échelle, grandes comme l'une l'autre ; trente-deux points, un par million d'habitants : vingt-deux semés dans les campagnes, et au carillon les dix du cœur urbain, serrés dans un coin du territoire. */
-import { boite, dansPoly, distBord, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, boite, dansPoly, distBord, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "chongqingautriche";
 
 type LonLat = [number, number];
@@ -117,7 +117,7 @@ function raster(polys: [number, number][][], [x0, y0, x1, y1]: [number, number, 
     },
   };
 }
-const MA = raster([A], [0, 0, 360, 240]), MC = raster([CQ], [0, 0, 360, 240]);
+const MA = aLaDemande(() => raster([A], [0, 0, 360, 240])), MC = aLaDemande(() => raster([CQ], [0, 0, 360, 240]));
 
 // Les dix millions du cœur urbain, serrés en tournesol autour du centre.
 const COEUR: [number, number][] = Array.from({ length: 10 }, (_, k): [number, number] => {
@@ -148,12 +148,12 @@ export const dessin: Dessin = (P) => {
   // L'Autriche, pour l'échelle.
   P.etape("souffle");
   P.trace(A, { ferme: true, pas: 1.5, r: 0.75, c: "gris", t0: 0, t1: 0.3 });
-  P.semer((x, y) => MA.dans(x, y) && MA.bord(x, y) > 1.4, boite(A), { d: 1.7, r: 0.6, c: "pale", proba: (x, y) => 0.3 + 0.7 * Math.exp(-MA.bord(x, y) / 2) });
+  P.semer((x, y) => MA().dans(x, y) && MA().bord(x, y) > 1.4, boite(A), { d: 1.7, r: 0.6, c: "pale", proba: (x, y) => 0.3 + 0.7 * Math.exp(-MA().bord(x, y) / 2) });
   P.texte(108, 138, "Autriche", { police: "sans", gras: true, taille: 14, c: "gris" });
   // Chongqing, aussi grande.
   P.etape("souffle");
   P.trace(CQ, { ferme: true, pas: 1.4, r: 0.8, c: "encre", t0: 0, t1: 0.3 });
-  P.semer((x, y) => MC.dans(x, y) && MC.bord(x, y) > 1.4, boite(CQ), { d: 1.7, r: 0.6, c: "gris", proba: (x, y) => 0.12 + 0.6 * Math.exp(-MC.bord(x, y) / 2) });
+  P.semer((x, y) => MC().dans(x, y) && MC().bord(x, y) > 1.4, boite(CQ), { d: 1.7, r: 0.6, c: "gris", proba: (x, y) => 0.12 + 0.6 * Math.exp(-MC().bord(x, y) / 2) });
   // Vingt-deux millions dans les campagnes.
   P.etape("tic");
   CAMPAGNES.forEach(([x, y], k) => P.bille(x, y, 3, "vert", (0.4 * k) / 22));

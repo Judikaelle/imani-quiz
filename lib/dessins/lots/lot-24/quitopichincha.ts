@@ -1,5 +1,5 @@
 /* 679b0287-62d5-43ee-b1cc-9cf3697bf446 — Bâtie sur les flancs du volcan Pichincha à environ 2 850 mètres d'altitude, quelle capitale sud-américaine est l'une des plus hautes du monde ? → Quito. Le Pichincha se dresse au-dessus du niveau de la mer, Quito s'étale à son pied, son panache de cendres passe sur la ville, et une cote mesure les 2 850 m. */
-import { boite, dansPoly, distBord, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, boite, dansPoly, distBord, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "quitopichincha";
 
 // Une échelle des altitudes : la mer à y = 212, 0,036 px par mètre.
@@ -34,7 +34,7 @@ function champ(f: (x: number, y: number) => number, [x0, y0, x1, y1]: readonly n
   };
 }
 // La distance signée au bord du relief (positive dedans), une fois pour toutes.
-const SR = champ((x, y) => (dansPoly(x, y, RELIEF) ? 1 : -1) * distBord(x, y, RELIEF), boite(RELIEF, 4));
+const SR = aLaDemande(() => champ((x, y) => (dansPoly(x, y, RELIEF) ? 1 : -1) * distBord(x, y, RELIEF), boite(RELIEF, 4)));
 const XC = 186, YC = yDe(4600);
 
 export const dessin: Dessin = (P) => {
@@ -42,12 +42,12 @@ export const dessin: Dessin = (P) => {
   P.ligne(16, MER + 2, 344, MER + 2, { pas: 3.4, r: 0.6, c: "pale" });
   // Le volcan, de la mer à son cratère.
   P.etape("souffle");
-  P.semer((x, y) => SR(x, y) > 0, boite(RELIEF), {
+  P.semer((x, y) => SR()(x, y) > 0, boite(RELIEF), {
     d: 1.7,
     r: 0.7,
     c: "encre",
     proba: (x, y) => {
-      const b = Math.exp(-Math.abs(SR(x, y)) / 2.4);
+      const b = Math.exp(-Math.abs(SR()(x, y)) / 2.4);
       return COTE(x, y) ? b * b : 0.1 + 0.9 * b;
     },
     t: (x) => (0.3 * (x - 22)) / 316,

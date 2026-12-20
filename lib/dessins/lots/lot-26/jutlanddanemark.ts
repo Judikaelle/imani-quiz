@@ -1,5 +1,5 @@
 /* f001427d-ea80-4fcc-858f-89f9ab016df4 — Quel pays d'Europe du Nord est constitué de la péninsule du Jutland et de centaines d'îles ? → Le Danemark. La péninsule du Jutland pend sous la Suède, une poussière d'îles se pose à l'est, et au carillon Seeland, la plus vaste, s'allume avec Copenhague. */
-import { proche, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, proche, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "jutlanddanemark";
 
@@ -115,10 +115,10 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
 // 1 le Jutland, 2 Seeland, 3 les autres îles, 4 la Suède et l'Allemagne ; 0 la mer.
 const ZONES = [[JUTLAND.map(pt)], [SEELAND.map(pt)], [...ILES.map((p) => p.map(pt)), ...ILOTS.map(([a, b, r]) => disque(a, b, r))], [SUEDE, ALLEMAGNE, SYLT, FEHMARN].map((p) => p.map(pt))];
 const PAR_ZONE = ZONES.flatMap((polys, z) => polys.map((p) => ({ p, z: z + 1 })));
-const CARTE = (() => {
+const CARTE = aLaDemande(() => {
   const brut = raster(PAR_ZONE.map((e) => e.p));
   return { zone: (x: number, y: number) => { const k = brut.zone(x, y); return k ? PAR_ZONE[k - 1].z : 0; }, bord: brut.bord };
-})();
+});
 
 const COPENHAGUE = pt([55.68, 12.57]);
 // Les étiquettes, que les points laissent libres.
@@ -127,11 +127,11 @@ const libre = (x: number, y: number) => [ETIQ_JUTLAND, ETIQ_COPENHAGUE].every(([
 
 /** Une terre : un bord serré, un dedans clairsemé. */
 function terre(P: Pinceau, z: number, bord: Couleur, plein: Couleur, fond: number, d = 1.4) {
-  P.semer((x, y) => x > 3 && x < 357 && y > 3 && y < 237 && CARTE.zone(x, y) === z && libre(x, y), [3, 3, 357, 237], {
+  P.semer((x, y) => x > 3 && x < 357 && y > 3 && y < 237 && CARTE().zone(x, y) === z && libre(x, y), [3, 3, 357, 237], {
     d,
-    r: (x, y) => (CARTE.bord(x, y) < 1.3 ? 0.8 : 0.62),
-    c: (x, y) => (CARTE.bord(x, y) < 1.3 ? bord : plein),
-    proba: (x, y) => (CARTE.bord(x, y) < 1.3 ? 1 : fond),
+    r: (x, y) => (CARTE().bord(x, y) < 1.3 ? 0.8 : 0.62),
+    c: (x, y) => (CARTE().bord(x, y) < 1.3 ? bord : plein),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.3 ? 1 : fond),
     t: (x) => (0.35 * x) / 360,
   });
 }

@@ -1,5 +1,5 @@
 /* cf731746-88bc-4bed-83e9-331ac3c40277 — Quel est le plus petit État indépendant d'Amérique du Sud par la superficie ? → Le Suriname. Le nord-est du continent, frontières en pointillé : la Guyane, plus petite encore, se grise — elle est française —, puis le Suriname s'allume entre elle et le Guyana. */
-import { distBord, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distBord, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "surinamepetit";
 
@@ -94,7 +94,7 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 0 la mer, 1 la terre, 2 la Guyane, 3 le Suriname.
-const CARTE = raster([CONTINENT, GUYANE, SURINAME]);
+const CARTE = aLaDemande(() => raster([CONTINENT, GUYANE, SURINAME]));
 const dansLeCadre = (x: number, y: number) => x > 4 && x < 356 && y > 4 && y < 236;
 // La carte s'efface vers le sud et l'ouest : seule la région utile se dessine.
 const lisse = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - a) / (b - a)));
@@ -106,22 +106,22 @@ const libre = (x: number, y: number) => !(Math.abs(x - ETIQUETTE_GF[0]) < 26 && 
 
 /** Une zone : serrée le long de son bord, clairsemée dedans. */
 function zone(P: Pinceau, z: number, c: Couleur, fond: number, boite: [number, number, number, number]) {
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === z && libre(x, y), boite, {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === z && libre(x, y), boite, {
     d: 1.45,
-    r: (x, y) => (CARTE.bord(x, y) < 1.6 ? 0.85 : 0.65),
+    r: (x, y) => (CARTE().bord(x, y) < 1.6 ? 0.85 : 0.65),
     c,
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 2.2),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 2.2),
     t: (x) => (0.3 * (x - boite[0])) / (boite[2] - boite[0]),
   });
 }
 
 export const dessin: Dessin = (P) => {
   // Le décor : le continent, sa côte en gris, et les frontières des trois Guyanes en pointillé.
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) > 0, [4, 4, 356, 236], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) > 0, [4, 4, 356, 236], {
     d: 2,
-    r: (x, y) => (CARTE.bord(x, y) < 1.6 && distBord(x, y, CONTINENT) < 1.6 ? 0.75 : 0.55),
-    c: (x, y) => (CARTE.bord(x, y) < 1.6 && distBord(x, y, CONTINENT) < 1.6 ? "gris" : "pale"),
-    proba: (x, y) => (0.12 + 0.88 * Math.exp(-CARTE.bord(x, y) / 1.5)) * fondu(x, y),
+    r: (x, y) => (CARTE().bord(x, y) < 1.6 && distBord(x, y, CONTINENT) < 1.6 ? 0.75 : 0.55),
+    c: (x, y) => (CARTE().bord(x, y) < 1.6 && distBord(x, y, CONTINENT) < 1.6 ? "gris" : "pale"),
+    proba: (x, y) => (0.12 + 0.88 * Math.exp(-CARTE().bord(x, y) / 1.5)) * fondu(x, y),
   });
   for (const f of [VE_GY, GY_BR, GY_SR, SR_BR, SR_GF, GF_BR]) P.trace(geo(f), { pas: 3.2, r: 0.7, c: "gris", t0: 0, t1: 0.2 });
   // La Guyane, plus petite encore : mais elle est française, pas un État.

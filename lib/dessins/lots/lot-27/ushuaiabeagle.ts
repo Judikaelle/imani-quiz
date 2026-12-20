@@ -1,5 +1,5 @@
 /* f8e96611-e335-4986-84db-b1c507839493 — Située à environ 54°48' de latitude sud, quelle ville argentine est généralement considérée comme la ville la plus australe du monde ? → Ushuaia. Le canal Beagle, en schéma : Puerto Williams, un peu plus au sud sur l'île Navarino, n'a que deux points de mille habitants ; Ushuaia, en face, en allume quatre-vingts. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "ushuaiabeagle";
 
@@ -76,7 +76,7 @@ function raster(polys: (readonly (readonly [number, number])[])[]) {
   const cellule = (x: number, y: number) => Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)));
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
-const CARTE = raster([TERRE_DE_FEU, ILES_DU_SUD]);
+const CARTE = aLaDemande(() => raster([TERRE_DE_FEU, ILES_DU_SUD]));
 const dansLeCadre = (x: number, y: number) => x > 4 && x < 356 && y > 4 && y < 236;
 
 // Les étiquettes, que la terre laisse libres.
@@ -89,11 +89,11 @@ const libre = (x: number, y: number) =>
 
 /** La terre : serrée le long de la côte, clairsemée dedans. */
 function terre(P: Pinceau, c: Couleur) {
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === 1 && libre(x, y), [4, 4, 356, 236], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === 1 && libre(x, y), [4, 4, 356, 236], {
     d: 1.8,
-    r: (x, y) => (CARTE.bord(x, y) < 1.8 ? 0.8 : 0.6),
-    c: (x, y) => (CARTE.bord(x, y) < 1.8 ? "gris" : c),
-    proba: (x, y) => 0.22 + 0.78 * Math.exp(-CARTE.bord(x, y) / 2.5),
+    r: (x, y) => (CARTE().bord(x, y) < 1.8 ? 0.8 : 0.6),
+    c: (x, y) => (CARTE().bord(x, y) < 1.8 ? "gris" : c),
+    proba: (x, y) => 0.22 + 0.78 * Math.exp(-CARTE().bord(x, y) / 2.5),
     t: (x) => (0.35 * x) / 360,
   });
 }
@@ -101,11 +101,11 @@ function terre(P: Pinceau, c: Couleur) {
 export const dessin: Dessin = (P) => {
   // Le décor : les îles, et le canal Beagle entre elles.
   terre(P, "pale");
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === 0, [4, 60, 356, 236], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === 0, [4, 60, 356, 236], {
     d: 2.6,
     r: 0.65,
     c: "bleu",
-    proba: (x, y) => 0.35 + 0.65 * Math.exp(-CARTE.bord(x, y) / 3),
+    proba: (x, y) => 0.35 + 0.65 * Math.exp(-CARTE().bord(x, y) / 3),
     t: (x) => (0.35 * x) / 360,
   });
   // Puerto Williams, un peu plus au sud : deux milliers d'habitants.

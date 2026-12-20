@@ -1,5 +1,5 @@
 /* 283ad0d5-9d65-4997-b6da-dda35e6388cc — Quels deux pays partagent la plus longue frontière terrestre du monde ? → Le Canada et les États-Unis. Une carte de l'Amérique du Nord, tracée de mémoire : le Canada, puis les États-Unis, puis leur frontière en deux tronçons — le long de l'Alaska, puis au sud du Canada, du Pacifique à l'Atlantique par les Grands Lacs. */
-import { boite, forme, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, boite, forme, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "geofrontierecanada";
 // Projection simple : x proportionnel à la longitude × cos(55°), y à −latitude. Îles arctiques omises.
@@ -94,9 +94,9 @@ const lire = (m: Uint8Array) => (x: number, y: number) => {
   const i = Math.floor(x * FIN), j = Math.floor(y * FIN);
   return i >= 0 && j >= 0 && i < LM && j < HM && m[j * LM + i] === 1;
 };
-const DANS_CANADA = lire(masque([CANADA, ...ILES], LACS));
-const DANS_ETATS_UNIS = lire(masque([ETATS_UNIS, ALASKA_TERRE], LACS));
-const DANS_LAC = lire(masque(LACS, []));
+const DANS_CANADA = aLaDemande(() => lire(masque([CANADA, ...ILES], LACS)));
+const DANS_ETATS_UNIS = aLaDemande(() => lire(masque([ETATS_UNIS, ALASKA_TERRE], LACS)));
+const DANS_LAC = aLaDemande(() => lire(masque(LACS, [])));
 const toile = (b: [number, number, number, number]): [number, number, number, number] => [Math.max(0, b[0]), Math.max(0, b[1]), Math.min(360, b[2]), Math.min(240, b[3])];
 
 function terre(P: Pinceau, dedans: (x: number, y: number) => boolean, polys: Pts[], c: Couleur) {
@@ -109,13 +109,13 @@ function frontiere(P: Pinceau, pts: Pts) {
 
 export const dessin: Dessin = (P) => {
   // Le décor : les Grands Lacs.
-  P.semer(DANS_LAC, toile(boite(LACS.flat(), 1)), { d: 1.1, r: 0.55, c: "bleu", proba: () => 0.8 });
+  P.semer(DANS_LAC(), toile(boite(LACS.flat(), 1)), { d: 1.1, r: 0.55, c: "bleu", proba: () => 0.8 });
   // Le Canada.
   P.etape("souffle");
-  terre(P, DANS_CANADA, [CANADA, ...ILES], "gris");
+  terre(P, DANS_CANADA(), [CANADA, ...ILES], "gris");
   // Les États-Unis, Alaska compris.
   P.etape("souffle");
-  terre(P, DANS_ETATS_UNIS, [ETATS_UNIS, ALASKA_TERRE], "pale");
+  terre(P, DANS_ETATS_UNIS(), [ETATS_UNIS, ALASKA_TERRE], "pale");
   // Le tronçon de l'Alaska.
   P.etape("goutte");
   frontiere(P, ALASKA);

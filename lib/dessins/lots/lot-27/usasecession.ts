@@ -1,5 +1,5 @@
 /* 88e380ad-bee6-44fb-9200-ef034218e736 — Quelle guerre civile américaine (1861-1865) a opposé les États du Nord à ceux du Sud, notamment sur la question de l'esclavage ? → La guerre de Sécession. La carte des États-Unis : le Nord en bleu, les États du Sud sécessionnistes en gris, et la ligne qui les sépare ; une fois posé, le Sud se détache et revient. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "usasecession";
 
 // Projection simple : x suit la longitude × cos 37°, y suit −latitude ; 6,9 unités par degré de latitude. Alaska et Hawaï omis.
@@ -106,7 +106,7 @@ function raster(zones: Pts[][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 le Nord, 2 le Sud, 3 les lacs.
-const CARTE = raster([[ETATS_UNIS], [SUD], LACS]);
+const CARTE = aLaDemande(() => raster([[ETATS_UNIS], [SUD], LACS]));
 
 const ETIQ_NORD = pr(-100, 44), ETIQ_SUD = pr(-87.5, 33.2);
 const libre = (x: number, y: number) => !(Math.abs(x - ETIQ_NORD[0]) < 22 && Math.abs(y - ETIQ_NORD[1]) < 10) && !(Math.abs(x - ETIQ_SUD[0]) < 18 && Math.abs(y - ETIQ_SUD[1]) < 10);
@@ -114,21 +114,21 @@ const libre = (x: number, y: number) => !(Math.abs(x - ETIQ_NORD[0]) < 22 && Mat
 export const dessin: Dessin = (P) => {
   // Le Nord : l'Union.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.zone(x, y) === 1 && libre(x, y), [15, 25, 345, 215], {
+  P.semer((x, y) => CARTE().zone(x, y) === 1 && libre(x, y), [15, 25, 345, 215], {
     d: 1.6,
     r: 0.7,
     c: "bleu",
-    proba: (x, y) => 0.16 + 0.84 * Math.exp(-CARTE.bord(x, y) / 2.2),
+    proba: (x, y) => 0.16 + 0.84 * Math.exp(-CARTE().bord(x, y) / 2.2),
     t: (x) => (0.3 * (360 - x)) / 360,
   });
   P.texte(ETIQ_NORD[0], ETIQ_NORD[1], "Nord", { police: "sans", gras: true, taille: 16, c: "bleu" });
   // Le Sud : les États qui font sécession.
   P.etape("tonnerre");
-  P.semer((x, y) => CARTE.zone(x, y) === 2 && libre(x, y), [110, 90, 345, 225], {
+  P.semer((x, y) => CARTE().zone(x, y) === 2 && libre(x, y), [110, 90, 345, 225], {
     d: 1.6,
     r: 0.8,
     c: "gris",
-    proba: (x, y) => 0.26 + 0.74 * Math.exp(-CARTE.bord(x, y) / 2.2),
+    proba: (x, y) => 0.26 + 0.74 * Math.exp(-CARTE().bord(x, y) / 2.2),
     t: (x) => (0.3 * (360 - x)) / 360,
   });
   P.texte(ETIQ_SUD[0], ETIQ_SUD[1], "Sud", { police: "sans", gras: true, taille: 16, c: "encre" });

@@ -34,6 +34,16 @@ export const OUVERTURE_AU_PUBLIC = "2026-12-11";
 
 export const NOUVEAUTES: JourDeNouveautes[] = [
   {
+    date: "2026-12-20",
+    nouveautes: [
+      {
+        sorte: "corrige",
+        fr: "Le **Battle Royale** s'ouvre **sans figer l'écran**, surtout sur téléphone.",
+        en: "**Battle Royale** opens **without freezing the screen**, especially on phones.",
+      },
+    ],
+  },
+  {
     date: "2026-12-18",
     nouveautes: [
       {

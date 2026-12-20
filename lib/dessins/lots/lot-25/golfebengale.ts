@@ -1,5 +1,5 @@
 /* 3aba721d-7e32-4d9e-8e14-aa16aab30883 — Quel golfe, d'une superficie de plus de 2 millions de km², est bordé par l'Inde, le Bangladesh, le Myanmar et le Sri Lanka ? → Le golfe du Bengale. La carte : l'Inde, le Bangladesh, le Myanmar et le Sri Lanka, le Gange puis le Brahmapoutre qui descendent vers leur delta, et au carillon le golfe qui les reçoit. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "golfebengale";
 
@@ -110,9 +110,9 @@ function raster(zones: (readonly (readonly [number, number])[])[][]) {
 }
 
 // 1 la terre ; puis, à part, 1 le golfe et 1 le delta.
-const CARTE = raster([TERRES_PX]);
-const MASQUE_GOLFE = raster([[GOLFE.map(pt)]]);
-const MASQUE_DELTA = raster([[DELTA.map(pt)]]);
+const CARTE = aLaDemande(() => raster([TERRES_PX]));
+const MASQUE_GOLFE = aLaDemande(() => raster([[GOLFE.map(pt)]]));
+const MASQUE_DELTA = aLaDemande(() => raster([[DELTA.map(pt)]]));
 const boiteDelta = ((pts) => [Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1])), Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))])(DELTA.map(pt)) as [number, number, number, number];
 const dansLeCadre = (x: number, y: number) => x > 3 && x < 357 && y > 3 && y < 237;
 
@@ -127,11 +127,11 @@ const libre = (x: number, y: number) => !(x > GX - 22 && x < GX + 22 && y > GY -
 export const dessin: Dessin = (P) => {
   // L'Inde, le Bangladesh, le Myanmar, le Sri Lanka.
   P.etape("souffle");
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === 1 && libre(x, y), [3, 3, 357, 237], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === 1 && libre(x, y), [3, 3, 357, 237], {
     d: 1.1,
     r: 0.65,
     c: "gris",
-    proba: (x, y) => 0.012 + 0.988 * Math.exp(-CARTE.bord(x, y) / 1.1),
+    proba: (x, y) => 0.012 + 0.988 * Math.exp(-CARTE().bord(x, y) / 1.1),
     t: (x) => (0.3 * x) / 360,
   });
   // Le Gange, puis le Brahmapoutre.
@@ -142,7 +142,7 @@ export const dessin: Dessin = (P) => {
   fleuve(P, BRAHMAPOUTRE);
   // Leur delta, le plus vaste du monde.
   P.etape("souffle");
-  P.semer((x, y) => MASQUE_DELTA.zone(x, y) === 1 && CARTE.zone(x, y) === 1, boiteDelta, {
+  P.semer((x, y) => MASQUE_DELTA().zone(x, y) === 1 && CARTE().zone(x, y) === 1, boiteDelta, {
     d: 1.5,
     r: 0.6,
     c: "vert",
@@ -151,11 +151,11 @@ export const dessin: Dessin = (P) => {
   });
   // Le golfe qui les reçoit.
   P.etape("carillon");
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === 0 && MASQUE_GOLFE.zone(x, y) === 1 && libre(x, y), [3, 3, 357, 237], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === 0 && MASQUE_GOLFE().zone(x, y) === 1 && libre(x, y), [3, 3, 357, 237], {
     d: 3,
     r: 0.8,
     c: "bleu",
-    proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE.bord(x, y) / 6),
+    proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE().bord(x, y) / 6),
     t: (x, y) => 0.4 * Math.min(1, Math.hypot(x - BX, y - (BY - 70)) / 120),
   });
   P.texte(BX, BY, "golfe du Bengale", { police: "sans", gras: true, taille: 12, c: "rose" });

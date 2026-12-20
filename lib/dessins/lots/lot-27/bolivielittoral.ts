@@ -1,5 +1,5 @@
 /* 405edf9f-fc2c-40ea-9fea-17ff7ca9e1fa — Quel est le plus vaste pays enclavé (sans accès à la mer) d'Amérique du Sud ? → La Bolivie. Le centre de l'Amérique du Sud : le littoral perdu se dessine en pointillé rose, le Chili le recouvre, puis la Bolivie s'allume, enfermée dans les terres, avec le lac Titicaca. */
-import { distBord, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distBord, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "bolivielittoral";
 
@@ -97,7 +97,7 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 0 la mer, 1 la terre, 2 le Chili, 3 la Bolivie, 4 le Titicaca.
-const CARTE = raster([CONTINENT, CHILI, BOLIVIE, TITICACA]);
+const CARTE = aLaDemande(() => raster([CONTINENT, CHILI, BOLIVIE, TITICACA]));
 
 // La carte s'efface vers ses bords : seule la région utile se dessine.
 const lisse = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - a) / (b - a)));
@@ -105,24 +105,24 @@ const fondu = (x: number, y: number) => lisse(6, 30, x) * lisse(354, 330, x) * l
 
 /** Une zone : serrée le long de son bord, clairsemée dedans. */
 function zone(P: Pinceau, zs: number[], c: Couleur | ((x: number, y: number) => Couleur), fond: number, d: number, boite: [number, number, number, number], libre?: (x: number, y: number) => boolean) {
-  P.semer((x, y) => zs.includes(CARTE.zone(x, y)) && (!libre || libre(x, y)), boite, {
+  P.semer((x, y) => zs.includes(CARTE().zone(x, y)) && (!libre || libre(x, y)), boite, {
     d,
-    r: (x, y) => (CARTE.bord(x, y) < 1.5 ? 0.8 : 0.62),
+    r: (x, y) => (CARTE().bord(x, y) < 1.5 ? 0.8 : 0.62),
     c,
-    proba: (x, y) => (fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 2.2)) * fondu(x, y),
+    proba: (x, y) => (fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 2.2)) * fondu(x, y),
     t: (x) => (0.3 * x) / 360,
   });
 }
 
 export const dessin: Dessin = (P) => {
   // Le décor : la terre, et le Pacifique le long de la côte.
-  zone(P, [1, 2, 3, 4], (x, y) => (CARTE.zone(x, y) === 1 && CARTE.bord(x, y) < 1.5 ? "gris" : "pale"), 0.12, 1.9, [3, 3, 357, 237]);
+  zone(P, [1, 2, 3, 4], (x, y) => (CARTE().zone(x, y) === 1 && CARTE().bord(x, y) < 1.5 ? "gris" : "pale"), 0.12, 1.9, [3, 3, 357, 237]);
   const [cx, cy] = ETIQUETTE_CHILI;
-  P.semer((x, y) => CARTE.zone(x, y) === 0 && !(x > cx - 42 && x < cx + 3 && Math.abs(y - cy) < 10), [3, 3, 200, 237], {
+  P.semer((x, y) => CARTE().zone(x, y) === 0 && !(x > cx - 42 && x < cx + 3 && Math.abs(y - cy) < 10), [3, 3, 200, 237], {
     d: 3,
     r: 0.65,
     c: "bleu",
-    proba: (x, y) => Math.exp(-CARTE.bord(x, y) / 14) * fondu(x, y),
+    proba: (x, y) => Math.exp(-CARTE().bord(x, y) / 14) * fondu(x, y),
   });
   // Le littoral d'avant la guerre du Pacifique, en pointillé rose.
   P.etape("goutte");

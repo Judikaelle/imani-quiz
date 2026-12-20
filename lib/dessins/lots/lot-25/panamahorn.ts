@@ -1,5 +1,5 @@
 /* 01bd2159-6061-4ffa-b1d4-4ba6c770d95c — Quel pays d'Amérique centrale est traversé par un canal interocéanique majeur, achevé en 1914, reliant l'Atlantique au Pacifique ? → Le Panama. Les deux Amériques : en gris le long détour d'une côte à l'autre par le cap Horn, puis en rose la route courte qui coupe par l'isthme de Panama. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "panamahorn";
 
@@ -115,7 +115,7 @@ function raster(zones: Anneau[][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 les terres ; 0 la mer.
-const CARTE = raster([[AMERIQUES, ...ILES]]);
+const CARTE = aLaDemande(() => raster([[AMERIQUES, ...ILES]]));
 
 // Une côte : des points serrés le long du contour, gardés dans le cadre.
 function cote(P: Pinceau, anneau: Anneau, pas: number) {
@@ -135,11 +135,11 @@ export const dessin: Dessin = (P) => {
   // Les deux Amériques, par leurs côtes, du nord au sud.
   P.etape("souffle");
   for (const a of [AMERIQUES, ...ILES]) cote(P, a, 1.5);
-  P.semer((x, y) => x > 2 && x < 358 && y > 2 && y < 239 && CARTE.zone(x, y) > 0, [2, 2, 358, 239], {
+  P.semer((x, y) => x > 2 && x < 358 && y > 2 && y < 239 && CARTE().zone(x, y) > 0, [2, 2, 358, 239], {
     d: 2.2,
     r: 0.55,
     c: "encre",
-    proba: (x, y) => (CARTE.bord(x, y) < 1.2 ? 0 : 0.05 + 0.5 * Math.exp(-CARTE.bord(x, y) / 2.5)),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.2 ? 0 : 0.05 + 0.5 * Math.exp(-CARTE().bord(x, y) / 2.5)),
     t: (_x, y) => (0.3 * y) / 240,
   });
   // Sans canal : on descend jusqu'au cap Horn…

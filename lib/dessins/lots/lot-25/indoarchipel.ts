@@ -1,5 +1,5 @@
 /* 10bf9240-6200-4869-aa2e-c11bb28e5dd2 — Quel est le plus grand État archipel du monde, composé de plus de 17 000 îles ? → L'Indonésie. La carte de l'Indonésie, ses cinq grandes îles l'une après l'autre, puis les îles moyennes et les semis de petites îles qui s'allument d'ouest en est, jusqu'aux 17 000 au carillon. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "indoarchipel";
 
 type LatLon = [number, number][];
@@ -134,7 +134,7 @@ function raster(zones: (readonly (readonly [number, number])[])[][]) {
   const cellule = (x: number, y: number) => Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)));
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
-const CARTE = raster(PX);
+const CARTE = aLaDemande(() => raster(PX));
 /** La boîte d'une zone, rognée au cadre. */
 const boiteDe = (z: number): [number, number, number, number] => {
   const tous = PX[z - 1].flat();
@@ -158,22 +158,22 @@ const LOTS_DE_SEMIS = 5;
 
 export const dessin: Dessin = (P) => {
   // Le décor : les voisins, pâles.
-  P.semer((x, y) => CARTE.zone(x, y) === 7, boiteDe(7), { d: 2.2, r: 0.55, c: "pale", proba: (x, y) => 0.15 + 0.85 * Math.exp(-CARTE.bord(x, y) / 1.5) });
+  P.semer((x, y) => CARTE().zone(x, y) === 7, boiteDe(7), { d: 2.2, r: 0.55, c: "pale", proba: (x, y) => 0.15 + 0.85 * Math.exp(-CARTE().bord(x, y) / 1.5) });
   // Les cinq grandes îles, l'une après l'autre.
   for (const z of [1, 2, 3, 4, 5]) {
     P.etape("goutte");
     const [x0, , x1] = boiteDe(z);
-    P.semer((x, y) => CARTE.zone(x, y) === z, boiteDe(z), {
+    P.semer((x, y) => CARTE().zone(x, y) === z, boiteDe(z), {
       d: 1.0,
       r: 0.72,
       c: "encre",
-      proba: (x, y) => 0.22 + 0.78 * Math.exp(-CARTE.bord(x, y) / 1.6),
+      proba: (x, y) => 0.22 + 0.78 * Math.exp(-CARTE().bord(x, y) / 1.6),
       t: (x) => (0.3 * (x - x0)) / Math.max(1, x1 - x0),
     });
   }
   // Les îles moyennes, d'un souffle.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.zone(x, y) === 6, boiteDe(6), { d: 0.95, r: 0.7, c: "encre", proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE.bord(x, y) / 1.3), t: (x) => (0.35 * x) / 360 });
+  P.semer((x, y) => CARTE().zone(x, y) === 6, boiteDe(6), { d: 0.95, r: 0.7, c: "encre", proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE().bord(x, y) / 1.3), t: (x) => (0.35 * x) / 360 });
   // Puis les petites, par centaines, d'ouest en est.
   const parLot = Math.ceil(SEMIS.length / LOTS_DE_SEMIS);
   for (let k = 0; k < LOTS_DE_SEMIS; k++) {
@@ -186,7 +186,7 @@ export const dessin: Dessin = (P) => {
       for (let essai = 0; essai < n * 30 && poses < n; essai++) {
         const a = P.rng() * 2 * Math.PI, u = Math.sqrt(P.rng()) * rpx;
         const x = cx + u * Math.cos(a), y = cy + u * 0.8 * Math.sin(a);
-        if (CARTE.zone(x, y) !== 0 || CARTE.bord(x, y) < 1.2) continue;
+        if (CARTE().zone(x, y) !== 0 || CARTE().bord(x, y) < 1.2) continue;
         P.point(x, y, 0.55 + 0.4 * P.rng(), "rose", 0.15 * P.rng());
         poses++;
       }

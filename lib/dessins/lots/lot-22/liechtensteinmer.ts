@@ -1,5 +1,5 @@
 /* 8da28315-df43-4a81-aa73-118a7bde4d9f — Avec l'Ouzbékistan, quel est l'unique autre pays au monde entièrement entouré de pays eux-mêmes sans accès à la mer (« doublement enclavé ») ? → Le Liechtenstein. La carte des Alpes : le Liechtenstein, minuscule, n'a pour voisins que la Suisse et l'Autriche, sans mer ; pour voir la mer, on passe deux frontières. */
-import { dansPoly, distBord, forme, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dansPoly, distBord, forme, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "liechtensteinmer";
 // Projection simple : x suit la longitude × cos(46,5°), y l'opposé de la latitude ; 40 unités par degré de latitude.
 const K = 40, COS = Math.cos((46.5 * Math.PI) / 180), LON0 = 5.8, LAT0 = 49.2;
@@ -78,9 +78,9 @@ function masque(pts: readonly (readonly number[])[]) {
     },
   };
 }
-const MASQUE = new Map([SUISSE, AUTRICHE, LIGURE, ADRIATIQUE].map((pts) => [pts, masque(pts)] as const));
+const MASQUE = aLaDemande(() => new Map([SUISSE, AUTRICHE, LIGURE, ADRIATIQUE].map((pts) => [pts, masque(pts)] as const)));
 const pays = (pts: [number, number][]) => {
-  const m = MASQUE.get(pts)!;
+  const m = MASQUE().get(pts)!;
   return (x: number, y: number) => y <= 232 && m.dedans(x, y);
 };
 export const dessin: Dessin = (P) => {
@@ -96,7 +96,7 @@ export const dessin: Dessin = (P) => {
   // La mer, loin au sud.
   P.etape("souffle");
   for (const m of [LIGURE, ADRIATIQUE])
-    P.semer(pays(m), [20, 120, 345, 233], { d: 2, r: 0.65, c: "bleu", proba: (x, y) => 0.3 + 0.7 * Math.exp(-MASQUE.get(m)!.bord(x, y) / 4), t: (_x, y) => (0.3 * (y - 120)) / 113 });
+    P.semer(pays(m), [20, 120, 345, 233], { d: 2, r: 0.65, c: "bleu", proba: (x, y) => 0.3 + 0.7 * Math.exp(-MASQUE().get(m)!.bord(x, y) / 4), t: (_x, y) => (0.3 * (y - 120)) / 113 });
   // Les côtes, d'un trait.
   P.trace(LIGURE.slice(0, 10), { pas: 1.5, r: 0.7, c: "bleu", t0: 0, t1: 0.3 });
   P.trace([...ADRIATIQUE.slice(13), ...ADRIATIQUE.slice(0, 11)], { pas: 1.5, r: 0.7, c: "bleu", t0: 0, t1: 0.3 });

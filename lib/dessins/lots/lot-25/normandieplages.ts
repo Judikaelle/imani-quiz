@@ -1,5 +1,5 @@
 /* c978adc6-e04d-4920-871c-f2c22185a5e9 — Quel événement du 6 juin 1944 a marqué le début de la libération de la France continentale, occupée par l'Allemagne nazie ? → Le débarquement de Normandie. La côte normande, du Cotentin à l'Orne : venues de la mer, les flèches de la flotte touchent l'une après l'autre les cinq plages, d'ouest en est — Utah, Omaha, Gold, Juno et Sword, au carillon. */
-import { distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "normandieplages";
 
@@ -84,12 +84,11 @@ function raster(zones: [[number, number][], number][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 la terre ; 0 la mer.
-const CARTE = raster([
+const CARTE = aLaDemande(() => raster([
   [carte(NORMANDIE), 1],
   [carte(CAUX), 1],
-]);
+]));
 // Chaque plage touche la côte.
-for (const [a, b] of PLAGES) if (CARTE.bord(...a) > 3 || CARTE.bord(...b) > 3) throw new Error("normandieplages : une plage est loin de la côte");
 
 // La terre s'efface vers le sud et vers l'est : seule la côte compte.
 const fondu = (x: number, y: number) => Math.max(0, Math.min(1, (232 - y) / 60)) * Math.max(0, Math.min(1, (352 - x) / 20));
@@ -120,12 +119,13 @@ function plage(P: Pinceau, [a, b]: [number, number][]) {
 }
 
 export const dessin: Dessin = (P) => {
+  for (const [a, b] of PLAGES) if (CARTE().bord(...a) > 3 || CARTE().bord(...b) > 3) throw new Error("normandieplages : une plage est loin de la côte");
   // Le décor : la terre normande, sa côte serrée ; et la Manche.
-  P.semer((x, y) => CARTE.zone(x, y) === 1, [4, 4, 356, 236], {
+  P.semer((x, y) => CARTE().zone(x, y) === 1, [4, 4, 356, 236], {
     d: 1.6,
-    r: (x, y) => (CARTE.bord(x, y) < 2 ? 0.75 : 0.6),
-    c: (x, y) => (CARTE.bord(x, y) < 2 ? "gris" : "pale"),
-    proba: (x, y) => (0.14 + 0.86 * Math.exp(-CARTE.bord(x, y) / 1.8)) * fondu(x, y),
+    r: (x, y) => (CARTE().bord(x, y) < 2 ? 0.75 : 0.6),
+    c: (x, y) => (CARTE().bord(x, y) < 2 ? "gris" : "pale"),
+    proba: (x, y) => (0.14 + 0.86 * Math.exp(-CARTE().bord(x, y) / 1.8)) * fondu(x, y),
   });
   P.texte(318, 46, "Manche", { police: "sans", taille: 13, c: "gris" });
   // Les cinq plages, d'ouest en est ; Sword, la dernière, au carillon.

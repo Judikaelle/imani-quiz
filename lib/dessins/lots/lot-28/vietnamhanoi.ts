@@ -1,5 +1,5 @@
 /* 88f27a9d-0248-4c9e-97c1-1aa0749bd687 — Hanoï est la capitale de quel pays ? → Vietnam. La silhouette étirée du Vietnam ; le fleuve Rouge descend vers son delta, Hô Chi Minh-Ville se pose tout au sud, et Hanoï, au bord du fleuve, en haut, s'allume au carillon. */
-import { vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "vietnamhanoi";
 
 // Projection simple : x suit la longitude × cos 16°, y suit −latitude ; 14,2 unités par degré de latitude.
@@ -88,7 +88,7 @@ function raster(polys: [number, number][][], [x0, y0, x1, y1]: [number, number, 
     },
   };
 }
-const PAYS = raster([VIETNAM], [80, 10, 230, 232]);
+const PAYS = aLaDemande(() => raster([VIETNAM], [80, 10, 230, 232]));
 
 export const dessin: Dessin = (P) => {
   // Le décor : la mer de Chine, quelques lignes d'eau au large.
@@ -98,11 +98,11 @@ export const dessin: Dessin = (P) => {
   }
   // Le pays, étiré du nord au sud.
   P.etape("souffle");
-  P.semer(PAYS.dans, [80, 10, 230, 232], {
+  P.semer(PAYS().dans, [80, 10, 230, 232], {
     d: 1.5,
-    r: (x, y) => (PAYS.bord(x, y) < 1.5 ? 0.78 : 0.6),
-    c: (x, y) => (PAYS.bord(x, y) < 1.5 ? "encre" : "gris"),
-    proba: (x, y) => (PAYS.bord(x, y) < 1.5 ? 1 : 0.2 + 0.5 * Math.exp(-PAYS.bord(x, y) / 2.5)),
+    r: (x, y) => (PAYS().bord(x, y) < 1.5 ? 0.78 : 0.6),
+    c: (x, y) => (PAYS().bord(x, y) < 1.5 ? "encre" : "gris"),
+    proba: (x, y) => (PAYS().bord(x, y) < 1.5 ? 1 : 0.2 + 0.5 * Math.exp(-PAYS().bord(x, y) / 2.5)),
     t: (_x, y) => (0.4 * (y - 14)) / 212,
   });
   // Le fleuve Rouge descend vers son delta.

@@ -1,5 +1,5 @@
 /* 1b0477cb-b33c-4777-84fd-720c1e33586d — Quelle mer de la Méditerranée, bordée par l'Italie, la Grèce et l'Albanie, s'ouvre au nord sur l'Adriatique par le canal d'Otrante ? → La mer Ionienne. L'Italie du Sud, l'Albanie et la Grèce en pâle ; la mer entre elles se remplit, s'ouvre au nord par le canal d'Otrante vers l'Adriatique, et au carillon sa fosse s'assombrit : plus de 5 000 m. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "merionienne";
 
@@ -100,8 +100,8 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
 }
 
 // Les terres (1 et plus) ; la mer Ionienne à part, pour ne pas tracer de faux rivage au milieu de l'eau.
-const TERRE = raster([ITALIE, SICILE, BALKANS, ...ILES].map((p) => p.map(pt)));
-const MER = raster([IONIENNE.map(pt)]);
+const TERRE = aLaDemande(() => raster([ITALIE, SICILE, BALKANS, ...ILES].map((p) => p.map(pt))));
+const MER = aLaDemande(() => raster([IONIENNE.map(pt)]));
 
 const ETIQ_FOSSE = [140, 203, 250, 221], ETIQ_ADRIATIQUE = [130, 13, 206, 31];
 const libre = (x: number, y: number) => [ETIQ_FOSSE, ETIQ_ADRIATIQUE].every(([a, b, c, d]) => x < a || x > c || y < b || y > d);
@@ -109,11 +109,11 @@ const lisse = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - 
 
 /** Les terres : un bord serré, un dedans clairsemé. */
 function terres(P: Pinceau) {
-  P.semer((x, y) => x > 3 && x < 357 && y > 3 && y < 237 && TERRE.zone(x, y) > 0, [3, 3, 357, 237], {
+  P.semer((x, y) => x > 3 && x < 357 && y > 3 && y < 237 && TERRE().zone(x, y) > 0, [3, 3, 357, 237], {
     d: 1.6,
-    r: (x, y) => (TERRE.bord(x, y) < 1.3 ? 0.8 : 0.62),
-    c: (x, y) => (TERRE.bord(x, y) < 1.3 ? "gris" : "pale"),
-    proba: (x, y) => (TERRE.bord(x, y) < 1.3 ? 1 : 0.1 + 0.5 * Math.exp(-TERRE.bord(x, y) / 3)),
+    r: (x, y) => (TERRE().bord(x, y) < 1.3 ? 0.8 : 0.62),
+    c: (x, y) => (TERRE().bord(x, y) < 1.3 ? "gris" : "pale"),
+    proba: (x, y) => (TERRE().bord(x, y) < 1.3 ? 1 : 0.1 + 0.5 * Math.exp(-TERRE().bord(x, y) / 3)),
   });
 }
 
@@ -122,11 +122,11 @@ export const dessin: Dessin = (P) => {
   terres(P);
   // La mer Ionienne se remplit, du nord au sud.
   P.etape("souffle");
-  P.semer((x, y) => x > 3 && x < 357 && y > 3 && y < 237 && MER.zone(x, y) === 1 && TERRE.zone(x, y) === 0 && libre(x, y), [3, 3, 357, 237], {
+  P.semer((x, y) => x > 3 && x < 357 && y > 3 && y < 237 && MER().zone(x, y) === 1 && TERRE().zone(x, y) === 0 && libre(x, y), [3, 3, 357, 237], {
     d: 2.5,
     r: 0.75,
     c: "bleu",
-    proba: (x, y) => (0.22 + 0.78 * Math.exp(-TERRE.bord(x, y) / 4)) * lisse(236, 214, y),
+    proba: (x, y) => (0.22 + 0.78 * Math.exp(-TERRE().bord(x, y) / 4)) * lisse(236, 214, y),
     t: (_x, y) => (0.5 * y) / 240,
   });
   // Au nord, le canal d'Otrante ouvre sur l'Adriatique.

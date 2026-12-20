@@ -1,5 +1,5 @@
 /* d8cdbc63-21cf-4023-825b-603530240b9b — Riga est la capitale de quel pays ? → Lettonie. Les trois pays baltes empilés du nord au sud : l'Estonie, la Lituanie, puis la Daugava qui file vers la mer ; au carillon, la Lettonie s'allume au milieu, et Riga à l'embouchure du fleuve, au fond du golfe. */
-import { dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "lettonieriga";
 
@@ -87,7 +87,7 @@ function raster(zones: [readonly (readonly [number, number])[], number][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 l'Estonie, 2 la Lettonie, 3 la Lituanie, 0 ailleurs.
-const CARTE = raster([[ESTONIE, 1], [SAAREMAA, 1], [HIIUMAA, 1], [LETTONIE, 2], [LITUANIE, 3]]);
+const CARTE = aLaDemande(() => raster([[ESTONIE, 1], [SAAREMAA, 1], [HIIUMAA, 1], [LETTONIE, 2], [LITUANIE, 3]]));
 
 // Les deux étiquettes : Riga sous son point, qui laisse voir le golfe ; Lettonie à droite de la carte.
 const ETIQ_RIGA: [number, number] = [RIGA[0] - 3, RIGA[1] + 12];
@@ -96,11 +96,11 @@ const libre = (x: number, y: number) => !(x < ETIQ_RIGA[0] + 3 && x > ETIQ_RIGA[
 
 /** Un pays : serré le long de ses côtes et frontières, clairsemé dedans. */
 function pays(P: Pinceau, z: number, c: Couleur, fond: number) {
-  P.semer((x, y) => CARTE.zone(x, y) === z && libre(x, y), [80, 10, 280, 230], {
+  P.semer((x, y) => CARTE().zone(x, y) === z && libre(x, y), [80, 10, 280, 230], {
     d: 1.5,
     r: 0.7,
     c,
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 2),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 2),
     t: (_x, y) => (0.3 * (y - 10)) / 220,
   });
 }

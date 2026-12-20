@@ -1,5 +1,5 @@
 /* 391b8a10-0bf4-43ca-b3bf-6e59c3453b18 — Quel mur défensif antique, construit par les Romains dans le nord de l'actuelle Angleterre, marquait la frontière face aux tribus calédoniennes ? → Le mur d'Hadrien. La Grande-Bretagne du nord : la province romaine au sud, la Calédonie au nord, et entre les deux, au carillon, le mur qui traverse l'île d'une mer à l'autre, 118 km. */
-import { distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "murhadrien";
 
@@ -126,33 +126,33 @@ function raster(zones: [[number, number][], number][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 la Grande-Bretagne, 2 l'Irlande ; 0 la mer.
-const CARTE = raster([
+const CARTE = aLaDemande(() => raster([
   [carte(GB), 1],
   ...HEBRIDES.map((ile): [[number, number][], number] => [carte(ile), 1]),
   [carte(IRLANDE), 2],
-]);
-if (!CARTE.zone(...MUR[0]) || !CARTE.zone(...MUR[MUR.length - 1])) throw new Error("murhadrien : un bout du mur tombe en mer");
+]));
 
 // La carte s'efface vers le bas : seul le nord de l'île compte.
 const fondu = (y: number) => Math.max(0, Math.min(1, (232 - y) / 26));
 /** Une terre : serrée le long de sa côte, clairsemée dedans. */
 function terre(P: Pinceau, dedans: (x: number, y: number) => boolean, bord: Couleur, creux: Couleur, fond: number, t: (x: number, y: number) => number) {
-  P.semer((x, y) => dedans(x, y) && CARTE.bord(x, y) >= 0.6, [4, 4, 356, 236], {
+  P.semer((x, y) => dedans(x, y) && CARTE().bord(x, y) >= 0.6, [4, 4, 356, 236], {
     d: 1.3,
-    r: (x, y) => (CARTE.bord(x, y) < 2.2 ? 0.8 : 0.6),
-    c: (x, y) => (CARTE.bord(x, y) < 2.2 ? bord : creux),
-    proba: (x, y) => (fond + (1 - fond) * Math.exp(-(CARTE.bord(x, y) - 0.6) / 1.6)) * fondu(y),
+    r: (x, y) => (CARTE().bord(x, y) < 2.2 ? 0.8 : 0.6),
+    c: (x, y) => (CARTE().bord(x, y) < 2.2 ? bord : creux),
+    proba: (x, y) => (fond + (1 - fond) * Math.exp(-(CARTE().bord(x, y) - 0.6) / 1.6)) * fondu(y),
     t,
   });
 }
 
 export const dessin: Dessin = (P) => {
+  if (!CARTE().zone(...MUR[0]) || !CARTE().zone(...MUR[MUR.length - 1])) throw new Error("murhadrien : un bout du mur tombe en mer");
   // Le décor : la Calédonie, au nord, et l'Irlande.
-  terre(P, (x, y) => CARTE.zone(x, y) === 1 && auNord(x, y), "gris", "pale", 0.14, () => 0);
-  terre(P, (x, y) => CARTE.zone(x, y) === 2, "pale", "pale", 0.08, () => 0);
+  terre(P, (x, y) => CARTE().zone(x, y) === 1 && auNord(x, y), "gris", "pale", 0.14, () => 0);
+  terre(P, (x, y) => CARTE().zone(x, y) === 2, "pale", "pale", 0.08, () => 0);
   // La province romaine de Bretagne, qui monte jusqu'au mur.
   P.etape("souffle");
-  terre(P, (x, y) => CARTE.zone(x, y) === 1 && !auNord(x, y), "orange", "orange", 0.1, (_x, y) => (0.35 * (240 - y)) / 100);
+  terre(P, (x, y) => CARTE().zone(x, y) === 1 && !auNord(x, y), "orange", "orange", 0.1, (_x, y) => (0.35 * (240 - y)) / 100);
   // Le mur, d'une mer à l'autre.
   P.etape("carillon");
   const [x0, x1] = [MUR[MUR.length - 1][0] - 3, MUR[0][0] + 3];

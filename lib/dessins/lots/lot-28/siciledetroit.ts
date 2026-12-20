@@ -1,5 +1,5 @@
 /* dcbbe0a8-15cf-40f3-8577-49b208c66dbf — Quelle est la plus grande île de la mer Méditerranée, avec environ 25 700 km², appartenant à l'Italie et dominée par le volcan actif de l'Etna ? → La Sicile. Le bout de la botte italienne en décor, la Sicile qui se pose en face, l'Etna qui fume, et au carillon le mince détroit de Messine qui les sépare. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "siciledetroit";
 
@@ -78,33 +78,32 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 la Sicile, 2 la Calabre, 0 la mer.
-const CARTE = raster([ILE, BOTTE]);
+const CARTE = aLaDemande(() => raster([ILE, BOTTE]));
 
 // L'axe du détroit : pour chaque ligne, le milieu entre la dernière côte sicilienne et la première côte calabraise.
-const AXE: [number, number][] = (() => {
+const AXE = aLaDemande((): [number, number][] => {
   const axe: [number, number][] = [];
   const [x0, y0] = pt([38.32, 15.3]), [, y1] = pt([37.9, 15.3]);
   for (let y = Math.ceil(y0); y <= y1; y += 2) {
     let sic = -1, cal = -1;
     for (let x = x0; x < x0 + 70; x += 0.5) {
-      const z = CARTE.zone(x, y);
+      const z = CARTE().zone(x, y);
       if (z === 1) sic = x;
       else if (z === 2 && sic > 0 && cal < 0) cal = x;
     }
     if (sic > 0 && cal > 0) axe.push([(sic + cal) / 2, y]);
   }
   return axe;
-})();
-if (AXE.length < 8) throw new Error(`siciledetroit : le détroit ne se trouve que sur ${AXE.length} lignes`);
+});
 
 const dansLeCadre = (x: number, y: number) => x > 3 && x < 357 && y > 3 && y < 237;
 /** Une terre : serrée le long de sa côte, clairsemée dedans, coupée au bord du cadre. */
 function terre(P: Pinceau, z: number, c: Couleur, fond: number, libre: (x: number, y: number) => boolean) {
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === z && libre(x, y), [3, 3, 357, 237], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === z && libre(x, y), [3, 3, 357, 237], {
     d: 1.6,
-    r: (x, y) => (CARTE.bord(x, y) < 1.4 ? 0.75 : 0.6),
+    r: (x, y) => (CARTE().bord(x, y) < 1.4 ? 0.75 : 0.6),
     c,
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 2.4),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 2.4),
     t: (x) => (0.3 * x) / 360,
   });
 }
@@ -113,6 +112,7 @@ const NOM = pt([37.5, 14.05]);
 const libre = (x: number, y: number) => !(Math.abs(x - NOM[0]) < 30 && Math.abs(y - NOM[1]) < 9) && Math.hypot(x - ETNA[0], y - ETNA[1] + 2) > 9;
 
 export const dessin: Dessin = (P) => {
+  if (AXE().length < 8) throw new Error(`siciledetroit : le détroit ne se trouve que sur ${AXE().length} lignes`);
   // Le décor : le bout de la botte.
   terre(P, 2, "gris", 0.16, () => true);
   // La Sicile.
@@ -129,8 +129,8 @@ export const dessin: Dessin = (P) => {
   }
   // Le détroit de Messine, entre l'île et la botte.
   P.etape("carillon");
-  AXE.forEach(([x, y], k) => P.point(x, y, 1.15, "rose", (0.3 * k) / AXE.length));
-  P.texte(AXE[AXE.length - 1][0] + 10, AXE[AXE.length - 1][1] + 14, "Messine", { police: "sans", gras: true, taille: 14, c: "rose", aligne: "left" });
+  AXE().forEach(([x, y], k) => P.point(x, y, 1.15, "rose", (0.3 * k) / AXE().length));
+  P.texte(AXE()[AXE().length - 1][0] + 10, AXE()[AXE().length - 1][1] + 14, "Messine", { police: "sans", gras: true, taille: 14, c: "rose", aligne: "left" });
 };
 
 // La fumée de l'Etna monte et se couche ; l'eau du détroit file du nord au sud.
@@ -140,7 +140,7 @@ export const vie: Vie = (p, _i, t) => {
     return [1.6 * (h / 16) * Math.sin(t * 1.1), -0.8 * (h / 16) * (1 + Math.sin(t * 1.1 + 1)), 1, 1];
   }
   if (p.c === "rose" && p.e === 3) {
-    const u = p.y - (((t * 30) % 70) + AXE[0][1] - 15);
+    const u = p.y - (((t * 30) % 70) + AXE()[0][1] - 15);
     return [0, 0, 1 + 0.7 * Math.exp(-(u * u) / 40), 1];
   }
   return [0, 0, 1, 1];

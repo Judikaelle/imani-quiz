@@ -1,5 +1,5 @@
 /* 2e75312f-e4ef-477b-bb28-5cef86a18468 — Bratislava est la capitale de quel pays ? → Slovaquie. L'Autriche et la Hongrie en retrait, le Danube qui passe ; la Slovaquie se pose, et Bratislava s'allume au carillon tout à son extrémité ouest, là où les deux voisins viennent la toucher. */
-import { dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "slovaquiebratislava";
 
@@ -87,7 +87,7 @@ function raster(zones: [readonly (readonly [number, number])[], number][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 la Slovaquie, 2 l'Autriche, 3 la Hongrie, 0 ailleurs.
-const CARTE = raster([[AUTRICHE, 2], [HONGRIE, 3], [SLOVAQUIE, 1]]);
+const CARTE = aLaDemande(() => raster([[AUTRICHE, 2], [HONGRIE, 3], [SLOVAQUIE, 1]]));
 
 // La carte s'efface vers les bords du cadre : seuls les deux voisins s'y coupent.
 const lisse = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - a) / (b - a)));
@@ -101,11 +101,11 @@ const libre = (x: number, y: number) =>
 
 /** Une terre : serrée le long de ses frontières, clairsemée dedans. */
 function terre(P: Pinceau, z: number, c: "encre" | "gris", fond: number) {
-  P.semer((x, y) => CARTE.zone(x, y) === z && libre(x, y), [2, 15, 345, 238], {
+  P.semer((x, y) => CARTE().zone(x, y) === z && libre(x, y), [2, 15, 345, 238], {
     d: 1.6,
     r: 0.7,
     c,
-    proba: (x, y) => (fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 2.2)) * fondu(x, y),
+    proba: (x, y) => (fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 2.2)) * fondu(x, y),
     t: (x) => (0.3 * x) / 345,
   });
 }

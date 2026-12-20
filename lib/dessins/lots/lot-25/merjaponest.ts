@@ -1,5 +1,5 @@
 /* a12f5391-2a8d-474b-9752-74ecd47211d5 — Quelle mer sépare la péninsule coréenne de l'archipel japonais ? → La mer du Japon. La carte : la péninsule coréenne, puis l'archipel japonais, et au carillon la mer entre les deux qui s'emplit d'eau, avec ses deux noms, « mer du Japon » et « mer de l'Est ». */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "merjaponest";
 
@@ -107,16 +107,16 @@ function raster(zones: (readonly (readonly [number, number])[])[][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 
-const CARTE = raster(CARTE_PX);
-const MASQUE_MER = raster([[MER_PX]]);
+const CARTE = aLaDemande(() => raster(CARTE_PX));
+const MASQUE_MER = aLaDemande(() => raster([[MER_PX]]));
 const dansLeCadre = (x: number, y: number) => x > 3 && x < 357 && y > 3 && y < 237;
 /** Une terre : serrée le long de sa côte, clairsemée dedans, coupée au bord du cadre. */
 function terre(P: Pinceau, z: number, c: Couleur, d: number, fond: number) {
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === z, [3, 3, 357, 237], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === z, [3, 3, 357, 237], {
     d,
     r: 0.7,
     c,
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 1.2),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 1.2),
     t: (x) => (0.3 * x) / 360,
   });
 }
@@ -135,11 +135,11 @@ export const dessin: Dessin = (P) => {
   terre(P, 2, "encre", 0.95, 0.05);
   // La mer entre les deux, et ses deux noms.
   P.etape("carillon");
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === 0 && MASQUE_MER.zone(x, y) === 1 && libre(x, y), [60, 3, 357, 237], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === 0 && MASQUE_MER().zone(x, y) === 1 && libre(x, y), [60, 3, 357, 237], {
     d: 3.2,
     r: 0.8,
     c: "bleu",
-    proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE.bord(x, y) / 6),
+    proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE().bord(x, y) / 6),
     t: (x, y) => 0.4 * Math.min(1, Math.hypot(x - XE, y - YE) / 140),
   });
   P.texte(XE, YE, "mer du Japon", { police: "sans", gras: true, taille: 13, c: "rose" });

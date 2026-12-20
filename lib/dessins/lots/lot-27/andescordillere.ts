@@ -1,5 +1,5 @@
 /* aebc49f3-5210-4784-8514-a91105fd61e7 — Quelle chaîne de montagnes continentale, la plus longue du monde, s'étend le long de la côte ouest de l'Amérique du Sud ? → La cordillère des Andes. L'Amérique du Sud ; la chaîne se dresse le long du Pacifique, du Venezuela à la Terre de Feu, puis ses 7 000 km au carillon. */
-import { vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "andescordillere";
 
 // Projection simple : x suit la longitude × cos 20°, y suit −latitude ; de 12,5° N à 56° S.
@@ -57,7 +57,7 @@ const Y_NORD = pr(CRETE[0])[1], Y_SUD = pr(CRETE[CRETE.length - 1])[1];
 
 /** Le masque du continent, par lignes de balayage au demi-pixel, et la distance à la côte, en chanfrein. */
 const RES = 2, W = 360 * RES, H = 240 * RES;
-const TERRE = (() => {
+const TERRE = aLaDemande(() => {
   const dans = new Uint8Array(W * H);
   for (let j = 0; j < H; j++) {
     const y = (j + 0.5) / RES, xs: number[] = [];
@@ -88,15 +88,15 @@ const TERRE = (() => {
     }
   const cellule = (x: number, y: number) => Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)));
   return { dans: (x: number, y: number) => dans[cellule(x, y)] === 1, bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
-})();
+});
 
 export const dessin: Dessin = (P) => {
   // Le décor : le continent, la côte en gris.
-  P.semer(TERRE.dans, [60, 6, 240, 234], {
+  P.semer(TERRE().dans, [60, 6, 240, 234], {
     d: 1.6,
-    r: (x, y) => (TERRE.bord(x, y) < 1.6 ? 0.72 : 0.55),
-    c: (x, y) => (TERRE.bord(x, y) < 1.6 ? "gris" : "pale"),
-    proba: (x, y) => 0.1 + 0.9 * Math.exp(-TERRE.bord(x, y) / 1.4),
+    r: (x, y) => (TERRE().bord(x, y) < 1.6 ? 0.72 : 0.55),
+    c: (x, y) => (TERRE().bord(x, y) < 1.6 ? "gris" : "pale"),
+    proba: (x, y) => 0.1 + 0.9 * Math.exp(-TERRE().bord(x, y) / 1.4),
   });
   // La cordillère se dresse le long du Pacifique, du nord au sud : des pics serrés, comme sur une carte.
   P.etape("souffle");

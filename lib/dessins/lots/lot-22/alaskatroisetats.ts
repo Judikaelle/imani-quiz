@@ -1,5 +1,5 @@
 /* c4e3e3f9-cd9b-4509-82d4-20bd3e4f53a4 — Avec plus de 1,7 million de km², soit plus de trois fois la superficie de la France métropolitaine, quel est le plus vaste État des États-Unis ? → Alaska. À la même échelle : le Texas, la Californie et le Montana se posent l'un après l'autre, puis l'Alaska, plus vaste qu'eux trois réunis. */
-import { aplat, boite, dansPoly, distBord, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, aplat, boite, dansPoly, distBord, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "alaskatroisetats";
 type XY = [number, number];
 // Superficies totales (terres et eaux, Census Bureau), en km².
@@ -99,7 +99,7 @@ function masque(pts: readonly (readonly number[])[]) {
 }
 const centre = (pts: XY[]): XY => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
 const ETATS: [XY[], string][] = [[TX, "TX"], [CA, "CA"], [MT, "MT"]];
-const MASQUES = ETATS.map(([pts]) => masque(pts)), M_AK = masque(AK);
+const MASQUES = aLaDemande(() => ETATS.map(([pts]) => masque(pts))), M_AK = aLaDemande(() => masque(AK));
 /** Un aplat (bord serré, dedans clairsemé), comme celui des pinceaux, mais lu dans le masque. */
 const aplatVite = (P: Parameters<Dessin>[0], pts: XY[], m: ReturnType<typeof masque>, c: "gris" | "rose", fond: number, d: number, r: number, t?: (x: number, y: number) => number) =>
   P.semer(m.dedans, boite(pts), { d, r, c, proba: (x, y) => fond + (1 - fond) * Math.exp(-m.bord(x, y) / 2.5), ...(t ? { t } : {}) });
@@ -107,14 +107,14 @@ export const dessin: Dessin = (P) => {
   // Les trois États, un à un, à la même échelle.
   ETATS.forEach(([pts, code], k) => {
     P.etape("goutte");
-    aplatVite(P, pts, MASQUES[k], "gris", 0.25, 1.6, 0.7);
+    aplatVite(P, pts, MASQUES()[k], "gris", 0.25, 1.6, 0.7);
     P.trace(pts, { ferme: true, pas: 1.6, r: 0.6, c: "gris", t0: 0, t1: 0.2 });
     const [x, y] = centre(pts);
     P.texte(x, y, code, { police: "sans", gras: true, taille: 13, c: "encre" });
   });
   // L'Alaska, plus vaste qu'eux trois réunis.
   P.etape("carillon");
-  aplatVite(P, AK, M_AK, "rose", 0.3, 1.5, 0.72, (x) => (0.3 * (x - AX)) / 170);
+  aplatVite(P, AK, M_AK(), "rose", 0.3, 1.5, 0.72, (x) => (0.3 * (x - AX)) / 170);
   P.trace(AK, { ferme: true, pas: 1.5, r: 0.65, c: "rose", t0: 0, t1: 0.3 });
   aplat(P, KO, "rose", { d: 1.5, r: 0.72, fond: 0.5, bord: 2 });
   ALE.forEach(([x, y], k) => P.semer((px, py) => (px - x) ** 2 + ((py - y) / 0.6) ** 2 <= (2.2 - k * 0.12) ** 2, [x - 3, y - 3, x + 3, y + 3], { d: 1, r: 0.6, c: "rose", t0: 0.3, t1: 0.35 }));

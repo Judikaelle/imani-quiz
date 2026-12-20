@@ -1,5 +1,5 @@
 /* a8ecd94f-d7f7-4162-838c-6b06a1d79bc0 — Quel détroit, séparant l'Europe de l'Asie, relie la mer de Marmara à la mer Noire ? → Le détroit du Bosphore. Une carte d'Istanbul, nord en haut : la mer Noire au-dessus, la mer de Marmara au-dessous, la ville sur les deux rives, et le Bosphore, étroit et sinueux, qui coupe l'Europe de l'Asie. */
-import { distSeg, forme, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distSeg, forme, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "bosphoreistanbul";
 
 type LonLat = readonly [number, number];
@@ -70,8 +70,8 @@ function champ(f: (x: number, y: number) => number, [x0, y0, x1, y1]: readonly n
   };
 }
 // Calculé une fois, au demi-pixel, autour du détroit (au-delà, on est loin de l'eau du détroit).
-const SD = champ(ecartDetroit, [Math.min(...AXE.map((a) => a[0])) - 16, AXE[0][1] - 16, Math.max(...AXE.map((a) => a[0])) + 16, AXE[AXE.length - 1][1] + 16], 0.5);
-const dansDetroit = (x: number, y: number) => SD(x, y) > 0;
+const SD = aLaDemande(() => champ(ecartDetroit, [Math.min(...AXE.map((a) => a[0])) - 16, AXE[0][1] - 16, Math.max(...AXE.map((a) => a[0])) + 16, AXE[AXE.length - 1][1] + 16], 0.5));
+const dansDetroit = (x: number, y: number) => SD()(x, y) > 0;
 const eau = (x: number, y: number) => dansNoire(x, y) || dansMarmara(x, y) || dansDetroit(x, y);
 // Le détroit seul, entre les deux côtes.
 const bosphore = (x: number, y: number) => dansDetroit(x, y) && !dansNoire(x, y) && !dansMarmara(x, y);

@@ -1,5 +1,5 @@
 /* e459cdad-ae7d-4961-ab17-0ce62ff2c0dd — Kinshasa est la capitale de quel pays ? → république démocratique du Congo. Les deux Congos, de part et d'autre du fleuve : la petite République du Congo en gris (le piège), puis la RDC, le fleuve, et Kinshasa en rose sur sa rive. */
-import { distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "congokinshasa";
 
 type LatLon = [number, number];
@@ -95,7 +95,7 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 : la République du Congo ; 2 : la RDC.
-const CARTE = raster([P_CG, P_RDC]);
+const CARTE = aLaDemande(() => raster([P_CG, P_RDC]));
 const boite = (pts: [number, number][]): [number, number, number, number] => [
   Math.min(...pts.map((p) => p[0])) - 1, Math.min(...pts.map((p) => p[1])) - 1, Math.max(...pts.map((p) => p[0])) + 1, Math.max(...pts.map((p) => p[1])) + 1,
 ];
@@ -103,7 +103,7 @@ const boite = (pts: [number, number][]): [number, number, number, number] => [
 const RDC_X = 200, RDC_Y = 150, KIN_X = 104, KIN_Y = 152;
 const libre = (x: number, y: number) => !(Math.abs(x - RDC_X) < 24 && Math.abs(y - RDC_Y) < 12) && !(Math.abs(x - KIN_X) < 40 && Math.abs(y - KIN_Y) < 10);
 // Le lit du fleuve, marqué une fois dans une grille de demi-unités (1,6 unité de part et d'autre) : les pays lui laissent sa place.
-const LIT = (() => {
+const LIT = aLaDemande(() => {
   const g = new Uint8Array(W * H);
   for (let k = 1; k < P_FL.length; k++) {
     const [ax, ay] = P_FL[k - 1], [bx, by] = P_FL[k];
@@ -112,26 +112,26 @@ const LIT = (() => {
         if (distSeg((i + 0.5) / RES, (j + 0.5) / RES, [ax, ay], [bx, by]) <= 1.6) g[j * W + i] = 1;
   }
   return (x: number, y: number) => g[Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)))] === 1;
-})();
+});
 
 export const dessin: Dessin = (P) => {
   // Le décor : l'Atlantique, deux lignes de vagues le long de la côte.
   for (const dx of [7, 14]) P.trace(P_COTE.map(([x, y], k): [number, number] => [x - dx + 1.2 * Math.sin(k * 1.9 + dx), y]), { pas: 2.6, r: 0.55, c: "bleu" });
   // La République du Congo, l'autre Congo : la petite.
   P.etape("faux");
-  P.semer((x, y) => CARTE.zone(x, y) === 1 && !LIT(x, y), boite(P_CG), {
+  P.semer((x, y) => CARTE().zone(x, y) === 1 && !LIT()(x, y), boite(P_CG), {
     d: 1.3,
-    r: (x, y) => (CARTE.bord(x, y) < 1.1 ? 0.65 : 0.55),
-    c: (x, y) => (CARTE.bord(x, y) < 1.1 ? "gris" : "pale"),
-    proba: (x, y) => (CARTE.bord(x, y) < 1.1 ? 0.95 : 0.4),
+    r: (x, y) => (CARTE().bord(x, y) < 1.1 ? 0.65 : 0.55),
+    c: (x, y) => (CARTE().bord(x, y) < 1.1 ? "gris" : "pale"),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.1 ? 0.95 : 0.4),
   });
   // La RDC, la grande.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.zone(x, y) === 2 && !LIT(x, y) && libre(x, y), boite(P_RDC), {
+  P.semer((x, y) => CARTE().zone(x, y) === 2 && !LIT()(x, y) && libre(x, y), boite(P_RDC), {
     d: 1.35,
-    r: (x, y) => (CARTE.bord(x, y) < 1.2 ? 0.75 : 0.62),
-    c: (x, y) => (CARTE.bord(x, y) < 1.2 ? "encre" : "gris"),
-    proba: (x, y) => 0.22 + 0.78 * Math.exp(-CARTE.bord(x, y) / 1.8),
+    r: (x, y) => (CARTE().bord(x, y) < 1.2 ? 0.75 : 0.62),
+    c: (x, y) => (CARTE().bord(x, y) < 1.2 ? "encre" : "gris"),
+    proba: (x, y) => 0.22 + 0.78 * Math.exp(-CARTE().bord(x, y) / 1.8),
     t: (x) => (0.3 * (x - 90)) / 200,
   });
   P.texte(RDC_X, RDC_Y, "RDC", { police: "sans", gras: true, taille: 20, c: "encre" });

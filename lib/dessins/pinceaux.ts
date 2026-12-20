@@ -36,6 +36,18 @@ export type Vie = (p: PointDuDessin, i: number, t: number) => Ecart;
 export type VieDeTexte = (tx: TexteDuDessin, t: number) => readonly [number, number, number, number, number?];
 export type Dessin = (P: Pinceau) => void;
 
+/**
+ * Un calcul lourd, fait au premier appel puis gardé : `const CARTE =
+ * aLaDemande(() => raster(…))`, lu `CARTE()`. Le catalogue charge tous les
+ * dessins d'un coup — sur le téléphone de qui joue, et au réveil du serveur —,
+ * et n'en montre qu'un : un masque ne se calcule jamais au chargement d'un
+ * fichier (gardé par lib/dessins/chargement.test.ts).
+ */
+export function aLaDemande<T>(calcul: () => T): () => T {
+  let fait: { v: T } | undefined;
+  return () => (fait ??= { v: calcul() }).v;
+}
+
 const enPts = (pts: Points) => pts as unknown as readonly Pt[];
 export const dansPoly = (x: number, y: number, pts: Points) => dansPolyDuMoteur(x, y, enPts(pts));
 export const distBord = (x: number, y: number, pts: Points) => distBordDuMoteur(x, y, enPts(pts));

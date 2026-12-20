@@ -1,5 +1,5 @@
 /* d7873572-491e-4d35-aa35-102c4da423d6 — Comment appelle-t-on la zone volcanique et sismique en forme de fer à cheval qui borde presque tout le pourtour de l'océan Pacifique ? → La ceinture de feu du Pacifique. Le Pacifique entre ses rives ; des volcans s'allument un à un tout le long du bord, du Chili à la Nouvelle-Zélande, et le fer à cheval se referme sur ses 90 % des séismes. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "pacifiqueceinturefeu";
 
 // Projection simple, centrée sur le Pacifique : x suit la longitude comptée de 0 à 360° vers l'est, y suit −latitude ;
@@ -122,7 +122,7 @@ function raster(zones: Pts[][]) {
   const cellule = (x: number, y: number) => Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)));
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
-const TERRE = raster([[ASIE, AMERIQUES, ...ILES]]);
+const TERRE = aLaDemande(() => raster([[ASIE, AMERIQUES, ...ILES]]));
 
 // Un petit volcan : un cône, et sa bouche qui rougeoie.
 function volcan(P: Parameters<Dessin>[0], x: number, y: number) {
@@ -135,7 +135,7 @@ const ETIQ: [number, number] = [190, 120];
 
 export const dessin: Dessin = (P) => {
   // Le décor : les terres autour du Pacifique, au trait.
-  P.semer((x, y) => TERRE.zone(x, y) === 1, [0, 0, 360, 240], { d: 1.3, r: 0.6, c: "gris", proba: (x, y) => 0.07 + 0.93 * Math.exp(-TERRE.bord(x, y) / 1.4) });
+  P.semer((x, y) => TERRE().zone(x, y) === 1, [0, 0, 360, 240], { d: 1.3, r: 0.6, c: "gris", proba: (x, y) => 0.07 + 0.93 * Math.exp(-TERRE().bord(x, y) / 1.4) });
   // Les volcans s'allument un à un le long du bord, et le fer à cheval se referme.
   VOLCANS.forEach(([x, y], k) => {
     const fin = k === VOLCANS.length - 1;

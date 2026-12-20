@@ -1,5 +1,5 @@
 /* 79df47bd-f6dc-433e-961a-6091f27d56db — Avec environ 2,6 à 3 millions de km², quelle immense plaine, l'une des plus vastes étendues plates d'un seul tenant au monde, s'étend de l'Oural au fleuve Ienisseï ? → Plaine de Sibérie occidentale. L'Oural à l'ouest, l'Ienisseï à l'est ; entre eux, l'Ob et l'Irtych, les marais de Vassiougan à l'échelle de la plaine, puis la plaine elle-même au carillon. */
-import { distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "siberieplaine";
 
@@ -88,7 +88,7 @@ function raster(poly: Pts) {
   const cellule = (x: number, y: number) => Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)));
   return { dedans: (x: number, y: number) => plein[cellule(x, y)] === 1, bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
-const CARTE = raster(PLAINE);
+const CARTE = aLaDemande(() => raster(PLAINE));
 const pres = (x: number, y: number, ligne: Pts, d: number) => {
   for (let k = 1; k < ligne.length; k++) if (distSeg(x, y, ligne[k - 1], ligne[k]) < d) return true;
   return false;
@@ -134,11 +134,11 @@ export const dessin: Dessin = (P) => {
   P.semer(dansMarais, [MARAIS[0] - RX, MARAIS[1] - RY, MARAIS[0] + RX, MARAIS[1] + RY], { d: 1.1, r: 0.6, c: "bleu", t0: 0, t1: 0.3 });
   // La plaine, d'un seul tenant de l'Oural à l'Ienisseï.
   P.etape("carillon");
-  P.semer(CARTE.dedans, [100, 4, 270, 226], {
+  P.semer(CARTE().dedans, [100, 4, 270, 226], {
     d: 1.6,
-    r: (x, y) => 0.55 + 0.25 * Math.exp(-CARTE.bord(x, y) / 2),
+    r: (x, y) => 0.55 + 0.25 * Math.exp(-CARTE().bord(x, y) / 2),
     c: "rose",
-    proba: (x, y) => (dansMarais(x, y) || pres(x, y, OB, 1.6) || pres(x, y, IRTYCH, 1.6) ? 0 : 0.2 + 0.8 * Math.exp(-CARTE.bord(x, y) / 2.2)),
+    proba: (x, y) => (dansMarais(x, y) || pres(x, y, OB, 1.6) || pres(x, y, IRTYCH, 1.6) ? 0 : 0.2 + 0.8 * Math.exp(-CARTE().bord(x, y) / 2.2)),
     t: (x) => (0.4 * (x - 100)) / 170,
   });
 };

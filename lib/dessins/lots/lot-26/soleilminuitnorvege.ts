@@ -1,5 +1,5 @@
 /* c645dcfc-39c2-4691-a8cc-d1890fda4710 — Quel pays d'Europe du Nord est surnommé le « pays du soleil de minuit », en raison du phénomène observable en été au-delà du cercle polaire ? → La Norvège. Le nord de l'Europe en pâle, la Norvège en encre, le cercle polaire en pointillé ; au carillon, la part de la Norvège au-delà du cercle s'allume sous un soleil qui ne se couche pas — le Danemark, l'Estonie et la Lettonie restent dessous. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "soleilminuitnorvege";
 
@@ -135,7 +135,7 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
 }
 // 1 la Norvège ; 2 et plus, le reste du Nord ; 0 la mer.
 const AUTRES = [SUEDE, FINLANDE, EST, SAAREMAA, HIIUMAA, GOTLAND, OLAND, ...DANEMARK];
-const CARTE = raster([NORVEGE, ...AUTRES].map((p) => p.map(pt)));
+const CARTE = aLaDemande(() => raster([NORVEGE, ...AUTRES].map((p) => p.map(pt))));
 
 // La carte s'efface vers ses bords : seule la région utile se dessine.
 const lisse = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - a) / (b - a)));
@@ -145,9 +145,9 @@ const fondu = (x: number, y: number) => lisse(300, 255, x) * lisse(232, 214, y);
 function terre(P: Pinceau, dedans: (x: number, y: number) => boolean, boite: [number, number, number, number], bord: Couleur, plein: Couleur, fond: number, d = 1.5) {
   P.semer(dedans, boite, {
     d,
-    r: (x, y) => (CARTE.bord(x, y) < 1.3 ? 0.8 : 0.62),
-    c: (x, y) => (CARTE.bord(x, y) < 1.3 ? bord : plein),
-    proba: (x, y) => (CARTE.bord(x, y) < 1.3 ? 1 : fond) * fondu(x, y),
+    r: (x, y) => (CARTE().bord(x, y) < 1.3 ? 0.8 : 0.62),
+    c: (x, y) => (CARTE().bord(x, y) < 1.3 ? bord : plein),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.3 ? 1 : fond) * fondu(x, y),
     t: (_x, y) => (0.35 * (240 - y)) / 240,
   });
 }
@@ -161,10 +161,10 @@ const BOITE_NORVEGE: [number, number, number, number] = [
 
 export const dessin: Dessin = (P) => {
   // Le décor : la Suède, la Finlande, la Russie, les pays baltes et le Danemark.
-  terre(P, (x, y) => CARTE.zone(x, y) > 1, [10, 10, 330, 232], "gris", "pale", 0.18, 1.8);
+  terre(P, (x, y) => CARTE().zone(x, y) > 1, [10, 10, 330, 232], "gris", "pale", 0.18, 1.8);
   // La Norvège.
   P.etape("souffle");
-  terre(P, (x, y) => CARTE.zone(x, y) === 1, BOITE_NORVEGE, "encre", "encre", 0.12, 1.4);
+  terre(P, (x, y) => CARTE().zone(x, y) === 1, BOITE_NORVEGE, "encre", "encre", 0.12, 1.4);
   P.texte(96, 142, "Norvège", { police: "sans", gras: true, taille: 15, c: "encre", aligne: "right" });
   // Le cercle polaire.
   P.etape("goutte");
@@ -172,11 +172,11 @@ export const dessin: Dessin = (P) => {
   P.texte(16, Y_CERCLE - 8, "cercle polaire", { police: "sans", gras: true, taille: 12, c: "gris", aligne: "left" });
   // Au-delà, le soleil ne se couche pas.
   P.etape("carillon");
-  P.semer((x, y) => y < Y_CERCLE - 1 && CARTE.zone(x, y) === 1, [BOITE_NORVEGE[0], BOITE_NORVEGE[1], BOITE_NORVEGE[2], Y_CERCLE], {
+  P.semer((x, y) => y < Y_CERCLE - 1 && CARTE().zone(x, y) === 1, [BOITE_NORVEGE[0], BOITE_NORVEGE[1], BOITE_NORVEGE[2], Y_CERCLE], {
     d: 1.3,
     r: 0.75,
-    c: (x, y) => (CARTE.bord(x, y) < 1.3 ? "orange" : "jaune"),
-    proba: (x, y) => (CARTE.bord(x, y) < 1.3 ? 1 : 0.55),
+    c: (x, y) => (CARTE().bord(x, y) < 1.3 ? "orange" : "jaune"),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.3 ? 1 : 0.55),
     t: (_x, y) => (0.3 * (Y_CERCLE - y)) / 60,
   });
   P.disque(SOLEIL[0], SOLEIL[1], 9, { d: 1.1, r: 0.7, c: (x, y) => (Math.hypot(x - SOLEIL[0], y - SOLEIL[1]) > 7.4 ? "orange" : "jaune") });

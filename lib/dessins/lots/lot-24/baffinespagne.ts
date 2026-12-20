@@ -1,5 +1,5 @@
 /* 614045e6-2927-4aca-a111-a8f0c4eb5320 — Avec 507 451 km², quelle île canadienne est la plus grande du pays et la cinquième plus grande île du monde ? → Île de Baffin. L'île de Baffin et l'Espagne à la même échelle, l'île un peu plus vaste ; puis treize points, un par millier d'habitants, s'y posent un à un. */
-import { aplat, boite, dansPoly, distBord, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, aplat, boite, dansPoly, distBord, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "baffinespagne";
 
 type LonLat = [number, number];
@@ -88,7 +88,7 @@ function champ(f: (x: number, y: number) => number, [x0, y0, x1, y1]: readonly n
 }
 // La distance signée au bord de Baffin et de l'Espagne, une fois pour toutes.
 const signee = (pts: [number, number][]) => champ((x, y) => (dansPoly(x, y, pts) ? 1 : -1) * distBord(x, y, pts), boite(pts, 4));
-const SB = signee(B), SE = signee(E.contour);
+const SB = aLaDemande(() => signee(B)), SE = aLaDemande(() => signee(E.contour));
 /** Un aplat lu dans son champ : grains serrés au bord, clairsemés dedans. */
 const aplatRapide = (P: Parameters<Dessin>[0], pts: [number, number][], sd: (x: number, y: number) => number, c: "encre" | "gris", t?: (x: number, y: number) => number) =>
   P.semer((x, y) => sd(x, y) > 0, boite(pts), { d: 1.4, r: 0.75, c, proba: (x, y) => 0.1 + 0.9 * Math.exp(-Math.abs(sd(x, y)) / 2.6), ...(t ? { t } : {}) });
@@ -96,10 +96,10 @@ const aplatRapide = (P: Parameters<Dessin>[0], pts: [number, number][], sd: (x: 
 export const dessin: Dessin = (P) => {
   // L'île de Baffin.
   P.etape("souffle");
-  aplatRapide(P, B, SB, "encre", (_x, y) => (0.3 * (y - 40)) / 160);
+  aplatRapide(P, B, SB(), "encre", (_x, y) => (0.3 * (y - 40)) / 160);
   // L'Espagne, à la même échelle.
   P.etape("souffle");
-  aplatRapide(P, E.contour, SE, "gris");
+  aplatRapide(P, E.contour, SE(), "gris");
   for (const ile of E.iles) aplat(P, ile, "gris", { d: 1.1, fond: 0.6, bord: 2 });
   P.texte(262, 200, "Espagne", { police: "sans", gras: true, taille: 15, c: "gris" });
   // Treize mille habitants : treize points, un par millier.

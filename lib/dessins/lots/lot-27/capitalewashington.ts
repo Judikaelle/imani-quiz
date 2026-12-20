@@ -1,5 +1,5 @@
 /* 49d074bd-9928-42e0-8d1b-0d9223422085 — Quelle est la capitale des États-Unis ? → Washington. Le Potomac sépare le Maryland de la Virginie ; le carré du district fédéral, taillé à cheval sur les deux en 1790, s'allume, puis le point de la capitale. */
-import { distSeg, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distSeg, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "capitalewashington";
 
 // Projection simple : x suit la longitude × cos 38,85°, y suit −latitude ; 280 unités par degré de latitude.
@@ -80,7 +80,7 @@ function raster(zones: Pts[][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 la Virginie, 2 le Maryland, 3 la baie, 4 le district (taillé dans les deux).
-const CARTE = raster([[VIRGINIE], [MARYLAND], [EAU], [DISTRICT]]);
+const CARTE = aLaDemande(() => raster([[VIRGINIE], [MARYLAND], [EAU], [DISTRICT]]));
 // La carte s'arrête en ovale : ses coins (la Virginie-Occidentale, au-delà de Harpers Ferry) restent blancs.
 const q = (x: number, y: number) => ((x - 180) / 170) ** 2 + ((y - 120) / 118) ** 2;
 const ovale = (x: number, y: number) => q(x, y) < 1;
@@ -96,24 +96,24 @@ const libre = (x: number, y: number) => !(Math.abs(x - ETIQ_MD[0]) < 38 && Math.
 
 export const dessin: Dessin = (P) => {
   // Le décor : la baie de Chesapeake, à l'est.
-  P.semer((x, y) => CARTE.zone(x, y) === 3 && ovale(x, y), [250, 0, 360, 240], { d: 2.2, r: 0.6, c: "bleu", proba: (x, y) => (0.12 + 0.88 * Math.exp(-CARTE.bord(x, y) / 2)) * fondu(x, y) });
+  P.semer((x, y) => CARTE().zone(x, y) === 3 && ovale(x, y), [250, 0, 360, 240], { d: 2.2, r: 0.6, c: "bleu", proba: (x, y) => (0.12 + 0.88 * Math.exp(-CARTE().bord(x, y) / 2)) * fondu(x, y) });
   // Le Maryland, au nord du fleuve.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.zone(x, y) === 2 && ovale(x, y) && libre(x, y), [12, 0, 340, 240], {
+  P.semer((x, y) => CARTE().zone(x, y) === 2 && ovale(x, y) && libre(x, y), [12, 0, 340, 240], {
     d: 1.7,
     r: 0.7,
     c: "gris",
-    proba: (x, y) => (0.14 + 0.86 * Math.exp(-CARTE.bord(x, y) / 2.4)) * fondu(x, y),
+    proba: (x, y) => (0.14 + 0.86 * Math.exp(-CARTE().bord(x, y) / 2.4)) * fondu(x, y),
     t: (x) => (0.3 * x) / 360,
   });
   P.texte(ETIQ_MD[0], ETIQ_MD[1], "Maryland", { police: "sans", gras: true, taille: 14, c: "gris" });
   // La Virginie, au sud.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.zone(x, y) === 1 && ovale(x, y) && libre(x, y), [0, 0, 240, 240], {
+  P.semer((x, y) => CARTE().zone(x, y) === 1 && ovale(x, y) && libre(x, y), [0, 0, 240, 240], {
     d: 1.7,
     r: 0.7,
     c: "violet",
-    proba: (x, y) => (0.14 + 0.86 * Math.exp(-CARTE.bord(x, y) / 2.4)) * fondu(x, y),
+    proba: (x, y) => (0.14 + 0.86 * Math.exp(-CARTE().bord(x, y) / 2.4)) * fondu(x, y),
     t: (x) => (0.3 * x) / 360,
   });
   P.texte(ETIQ_VA[0], ETIQ_VA[1], "Virginie", { police: "sans", gras: true, taille: 14, c: "violet" });
@@ -130,7 +130,7 @@ export const dessin: Dessin = (P) => {
   // Le district, taillé dans les deux.
   P.etape("goutte");
   P.trace(DISTRICT, { ferme: true, pas: 1.3, r: 0.9, c: "rose", t0: 0, t1: 0.3 });
-  P.semer((x, y) => CARTE.zone(x, y) === 4, [130, 70, 210, 145], { d: 2.1, r: 0.6, c: "rose", proba: () => 0.6 });
+  P.semer((x, y) => CARTE().zone(x, y) === 4, [130, 70, 210, 145], { d: 2.1, r: 0.6, c: "rose", proba: () => 0.6 });
   // La capitale.
   P.etape("carillon");
   P.bille(CAPITOLE[0], CAPITOLE[1], 5, "encre", 0);

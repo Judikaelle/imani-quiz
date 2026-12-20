@@ -1,5 +1,5 @@
 /* 4f78bfe7-5094-49de-97dd-bdd8bb7f7d8f — Quel explorateur a été le premier Européen à atteindre l'Inde par voie maritime, en contournant l'Afrique, en 1498 ? → Vasco de Gama. La carte de l'Afrique à l'Inde : en gris la route des épices par la terre, du Levant à l'Inde, puis en rose la route de Gama, de Lisbonne au cap de Bonne-Espérance et jusqu'à l'Inde, en 1498. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "gamaepices";
 
@@ -136,7 +136,7 @@ function raster(zones: Anneau[][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 l'Afrique, 2 l'Eurasie ; 0 la mer.
-const CARTE = raster([[AFRIQUE, MADAGASCAR], [EURASIE, MER_NOIRE, CASPIENNE, ...ILES]]);
+const CARTE = aLaDemande(() => raster([[AFRIQUE, MADAGASCAR], [EURASIE, MER_NOIRE, CASPIENNE, ...ILES]]));
 
 // Les étiquettes, que la terre laisse libres.
 const libre = (x: number, y: number) => !(x > 276 && x < 326 && y > 116 && y < 136);
@@ -164,11 +164,11 @@ export const dessin: Dessin = (P) => {
   // Les terres : l'Europe et l'Asie, l'Afrique, par leurs côtes.
   P.etape("souffle");
   for (const a of [AFRIQUE, MADAGASCAR, EURASIE, MER_NOIRE, CASPIENNE, ...ILES]) cote(P, a, 1.5);
-  P.semer((x, y) => x > 2 && x < 358 && y > 1 && y < 239 && CARTE.zone(x, y) > 0 && libre(x, y), [2, 1, 358, 239], {
+  P.semer((x, y) => x > 2 && x < 358 && y > 1 && y < 239 && CARTE().zone(x, y) > 0 && libre(x, y), [2, 1, 358, 239], {
     d: 2.2,
     r: 0.55,
     c: "encre",
-    proba: (x, y) => (CARTE.bord(x, y) < 1.2 ? 0 : 0.05 + 0.5 * Math.exp(-CARTE.bord(x, y) / 2.5)),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.2 ? 0 : 0.05 + 0.5 * Math.exp(-CARTE().bord(x, y) / 2.5)),
     t: (x) => (0.3 * x) / 360,
   });
   // Avant : les épices passaient par la terre, de main en main.

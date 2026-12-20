@@ -1,5 +1,5 @@
 /* 74257865-3181-48a5-a542-0fdeff60f5bd — Quel désert, le plus petit des quatre grands déserts d'Amérique du Nord, abrite la ville de Las Vegas ? → Le désert des Mojaves. Le Sud-Ouest américain : le Grand Bassin, le Sonora et le Chihuahua en gris, puis Las Vegas, la Vallée de la Mort et ses 56,7 °C, et le plus petit des quatre, les Mojaves, en rose autour d'elles. */
-import { vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "desertmojave";
 
 // Projection simple : x suit la longitude × cos 34°, y suit −latitude ; 12,5 unités par degré de latitude ; le sud du Chihuahua sort du cadre.
@@ -104,14 +104,14 @@ function raster(zones: Pts[][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 le Grand Bassin, 2 le Sonora, 3 le Chihuahua, 4 les Mojaves.
-const CARTE = raster([[GRAND_BASSIN], [SONORA], [CHIHUAHUA], [MOJAVE]]);
+const CARTE = aLaDemande(() => raster([[GRAND_BASSIN], [SONORA], [CHIHUAHUA], [MOJAVE]]));
 
 const desert = (P: Parameters<Dessin>[0], z: number, c: "gris" | "rose", boite: [number, number, number, number], fond: number) =>
-  P.semer((x, y) => CARTE.zone(x, y) === z && Math.hypot(x - LAS_VEGAS[0], y - LAS_VEGAS[1]) > 5 && Math.hypot(x - VALLEE[0], y - VALLEE[1]) > 6.5, boite, {
+  P.semer((x, y) => CARTE().zone(x, y) === z && Math.hypot(x - LAS_VEGAS[0], y - LAS_VEGAS[1]) > 5 && Math.hypot(x - VALLEE[0], y - VALLEE[1]) > 6.5, boite, {
     d: 1.4,
     r: 0.75,
     c,
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 1.8),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 1.8),
     t: (_x, y) => (0.3 * y) / 240,
   });
 

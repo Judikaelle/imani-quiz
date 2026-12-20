@@ -1,5 +1,5 @@
 /* 12c7e012-ebec-4ef3-8dd5-9254358c206d — Tallinn est la capitale de quel pays ? → Estonie. Le golfe de Finlande : la côte finlandaise en retrait, l'Estonie qui se pose en face, Helsinki sur l'autre rive ; au carillon, Tallinn s'allume, et une ligne traverse le golfe jusqu'à Helsinki, droit au nord. */
-import { dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "estonietallinn";
 
@@ -99,7 +99,7 @@ function raster(zones: [readonly (readonly [number, number])[], number][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 l'Estonie, 2 la Finlande et les voisins, 3 le lac, 0 la mer.
-const CARTE = raster([[FINLANDE, 2], [VOISINS, 2], [ESTONIE, 1], [SAAREMAA, 1], [HIIUMAA, 1], [PEIPOUS, 3]]);
+const CARTE = aLaDemande(() => raster([[FINLANDE, 2], [VOISINS, 2], [ESTONIE, 1], [SAAREMAA, 1], [HIIUMAA, 1], [PEIPOUS, 3]]));
 
 // La carte s'efface vers les bords du cadre.
 const lisse = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - a) / (b - a)));
@@ -115,11 +115,11 @@ const libre = (x: number, y: number) =>
 
 /** Une terre : serrée le long de ses côtes et frontières, clairsemée dedans. */
 function terre(P: Pinceau, z: number, c: "encre" | "gris" | "bleu", fond: number) {
-  P.semer((x, y) => CARTE.zone(x, y) === z && libre(x, y), [2, 2, 358, 238], {
+  P.semer((x, y) => CARTE().zone(x, y) === z && libre(x, y), [2, 2, 358, 238], {
     d: 1.6,
     r: 0.7,
     c,
-    proba: (x, y) => (fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 2.2)) * fondu(x, y),
+    proba: (x, y) => (fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 2.2)) * fondu(x, y),
     t: (x) => (0.3 * x) / 360,
   });
 }

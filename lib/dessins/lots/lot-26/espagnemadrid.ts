@@ -1,5 +1,5 @@
 /* 32ecfcaf-121e-405e-9dff-03d073292da0 — Quelle est la capitale de l'Espagne ? → Madrid. La péninsule Ibérique, le Portugal en retrait ; puis les six grandes routes radiales partent une à une de Madrid vers les côtes et la frontière, et Madrid s'allume au carillon, en plein centre, au kilomètre zéro. */
-import { dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "espagnemadrid";
 
@@ -95,7 +95,7 @@ function raster(zones: [readonly (readonly [number, number])[], number][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 l'Espagne (avec les Baléares), 2 le Portugal, 0 la mer et la France.
-const CARTE = raster([[PENINSULE, 1], ...BALEARES.map((b): [[number, number][], number] => [b, 1]), [PORTUGAL, 2]]);
+const CARTE = aLaDemande(() => raster([[PENINSULE, 1], ...BALEARES.map((b): [[number, number][], number] => [b, 1]), [PORTUGAL, 2]]));
 
 // Les deux étiquettes, que la terre laisse libres.
 const ETIQ_MADRID: [number, number] = [MADRID[0] + 41, MADRID[1] + 37];
@@ -105,11 +105,11 @@ const libre = (x: number, y: number) =>
 
 /** Une terre : serrée le long de sa côte et de ses frontières, clairsemée dedans. */
 function terre(P: Pinceau, z: number, c: "encre" | "gris", fond: number) {
-  P.semer((x, y) => CARTE.zone(x, y) === z && libre(x, y), [50, 15, 320, 225], {
+  P.semer((x, y) => CARTE().zone(x, y) === z && libre(x, y), [50, 15, 320, 225], {
     d: 1.6,
     r: 0.7,
     c,
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 2.4),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 2.4),
     t: (x) => (0.3 * (x - 50)) / 270,
   });
 }

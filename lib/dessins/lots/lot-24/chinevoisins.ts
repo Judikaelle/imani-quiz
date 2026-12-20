@@ -1,5 +1,5 @@
 /* ef3bc938-fe4d-44df-853a-2bc5853c5312 — Quel pays possède le plus grand nombre de voisins terrestres au monde, à égalité avec la Russie (14 chacun) ? → La Chine. La silhouette de la Chine, puis ses quatorze voisins qui s'allument un à un tout autour, de la Corée du Nord au Vietnam en passant par la Russie, le Kazakhstan et l'Inde : le quatorzième au carillon. */
-import { dist, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dist, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "chinevoisins";
 
 // Projection simple : x suit la longitude × cos(36°), y suit −latitude.
@@ -76,7 +76,7 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // La Chine et Hainan (un disque de 4,5 px, en polygone de 24 côtés) : 1 et 2 ; ailleurs 0.
-const CARTE = raster([PAYS, Array.from({ length: 24 }, (_, k): [number, number] => [HAINAN[0] + 4.5 * Math.cos((k * Math.PI) / 12), HAINAN[1] + 4.5 * Math.sin((k * Math.PI) / 12)])]);
+const CARTE = aLaDemande(() => raster([PAYS, Array.from({ length: 24 }, (_, k): [number, number] => [HAINAN[0] + 4.5 * Math.cos((k * Math.PI) / 12), HAINAN[1] + 4.5 * Math.sin((k * Math.PI) / 12)])]));
 
 // Les quatorze voisins, dans l'ordre du tour, chacun à un point de sa frontière (longitude, latitude).
 const VOISINS: [number, number][] = [
@@ -114,11 +114,11 @@ export const dessin: Dessin = (P) => {
   // La Chine.
   P.etape("souffle");
   const etiquette = (x: number, y: number) => x > CX - 34 && x < CX + 22 && y > CY - 4 && y < CY + 16;
-  P.semer((x, y) => CARTE.zone(x, y) > 0 && !etiquette(x, y), [30, 40, 330, 205], {
+  P.semer((x, y) => CARTE().zone(x, y) > 0 && !etiquette(x, y), [30, 40, 330, 205], {
     d: 1.6,
     r: 0.7,
     c: "encre",
-    proba: (x, y) => 0.2 + 0.8 * Math.exp(-CARTE.bord(x, y) / 2.4),
+    proba: (x, y) => 0.2 + 0.8 * Math.exp(-CARTE().bord(x, y) / 2.4),
     t: (x) => (0.3 * (x - 30)) / 300,
   });
   P.texte(CX - 6, CY + 6, "Chine", { police: "sans", gras: true, taille: 15, c: "encre" });

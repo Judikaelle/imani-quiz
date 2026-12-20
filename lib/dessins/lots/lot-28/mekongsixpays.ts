@@ -1,5 +1,5 @@
 /* e369e23f-1352-4a7e-a8d4-1416d943b42f — Quel fleuve d'Asie du Sud-Est, long de plus de 4 000 km, traverse ou borde successivement la Chine, la Birmanie, le Laos, la Thaïlande, le Cambodge et le Vietnam ? → Le Mékong. Le fleuve descend du plateau tibétain jusqu'à son delta, puis ses six pays s'allument un à un : un point plein sur le fleuve pour les quatre qu'il traverse, un anneau sur la rive pour la Birmanie et la Thaïlande, qu'il ne fait que longer. */
-import { distSeg, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distSeg, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "mekongsixpays";
 
 // Projection simple : x suit la longitude × cos 21°, y suit −latitude ; 8,4 unités par degré de latitude.
@@ -112,7 +112,7 @@ const MER_EST: [number, number][] = [...COTE_EST, [COTE_EST[COTE_EST.length - 1]
 const MER_OUEST: [number, number][] = [...COTE_OUEST, [COTE_OUEST[COTE_OUEST.length - 1][0], 240], [0, 240], [0, COTE_OUEST[0][1]]];
 // Hainan, dans la mer de Chine.
 const HAINAN = carte([[20.05, 110.3], [19.95, 110.95], [19.3, 110.6], [18.6, 110.25], [18.2, 109.5], [18.5, 108.7], [19.3, 108.65], [19.9, 109.3]]);
-const MERS = raster([MER_EST, MER_OUEST, HAINAN], [0, 0, 360, 240]);
+const MERS = aLaDemande(() => raster([MER_EST, MER_OUEST, HAINAN], [0, 0, 360, 240]));
 // La terre s'efface vers les bords : seule la région utile se dessine.
 const lisse = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - a) / (b - a)));
 const fondu = (x: number, y: number) => lisse(40, 78, x) * lisse(320, 270, x) * lisse(4, 16, y);
@@ -148,11 +148,11 @@ const abscisse = (x: number, y: number) => {
 
 export const dessin: Dessin = (P) => {
   // Le décor : la terre, serrée le long des côtes, clairsemée dedans, et rien sur le fleuve.
-  P.semer((x, y) => !MERS.dans(x, y), [40, 4, 320, 240], {
+  P.semer((x, y) => !MERS().dans(x, y), [40, 4, 320, 240], {
     d: 2.1,
-    r: (x, y) => (MERS.bord(x, y) < 1.6 ? 0.7 : 0.6),
-    c: (x, y) => (MERS.bord(x, y) < 1.6 ? "gris" : "pale"),
-    proba: (x, y) => (MERS.bord(x, y) < 1.6 ? 1 : 0.1 + 0.5 * Math.exp(-MERS.bord(x, y) / 4)) * fondu(x, y) * (presDuFleuve(x, y) ? 0 : 1),
+    r: (x, y) => (MERS().bord(x, y) < 1.6 ? 0.7 : 0.6),
+    c: (x, y) => (MERS().bord(x, y) < 1.6 ? "gris" : "pale"),
+    proba: (x, y) => (MERS().bord(x, y) < 1.6 ? 1 : 0.1 + 0.5 * Math.exp(-MERS().bord(x, y) / 4)) * fondu(x, y) * (presDuFleuve(x, y) ? 0 : 1),
   });
   // Le fleuve, de la source à la mer.
   P.etape("souffle");

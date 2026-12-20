@@ -1,5 +1,5 @@
 /* 8009a2c4-8879-47ee-b5a3-1f189e4760c7 — Quel est le plus grand pays d'Afrique par la superficie ? → L'Algérie. La carte de l'Afrique : le Soudan d'avant 2011, plus vaste que tout, se fend en deux sur la frontière de 2011, et l'Algérie, désormais la plus grande, s'allume au carillon. */
-import { distSeg, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distSeg, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "algeriesoudan";
 
 type LatLon = [number, number];
@@ -113,7 +113,7 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 : le reste de l'Afrique ; 2 : l'Algérie ; 3 : le Soudan ; 4 : le Soudan du Sud.
-const CARTE = raster([P_AFR, P_ALG, P_SOU, P_SUD]);
+const CARTE = aLaDemande(() => raster([P_AFR, P_ALG, P_SOU, P_SUD]));
 const boite = (pts: [number, number][]): [number, number, number, number] => [
   Math.min(...pts.map((p) => p[0])) - 1, Math.min(...pts.map((p) => p[1])) - 1, Math.max(...pts.map((p) => p[0])) + 1, Math.max(...pts.map((p) => p[1])) + 1,
 ];
@@ -128,19 +128,19 @@ const ETIQ_2011: [number, number] = [P_FR[0][0] - 23, P_FR[0][1] + 1];
 
 export const dessin: Dessin = (P) => {
   // Le décor : le reste de l'Afrique, un bord gris et un dedans pâle ; les deux pays y sont en creux.
-  P.semer((x, y) => CARTE.zone(x, y) === 1 && !(Math.abs(x - ETIQ_2011[0]) < 17 && Math.abs(y - ETIQ_2011[1]) < 8), boite(P_AFR), {
+  P.semer((x, y) => CARTE().zone(x, y) === 1 && !(Math.abs(x - ETIQ_2011[0]) < 17 && Math.abs(y - ETIQ_2011[1]) < 8), boite(P_AFR), {
     d: 1.2,
-    r: (x, y) => (CARTE.bord(x, y) < 1.1 ? 0.62 : 0.55),
-    c: (x, y) => (CARTE.bord(x, y) < 1.1 ? "gris" : "pale"),
-    proba: (x, y) => (CARTE.bord(x, y) < 1.1 ? 0.9 : 0.16),
+    r: (x, y) => (CARTE().bord(x, y) < 1.1 ? 0.62 : 0.55),
+    c: (x, y) => (CARTE().bord(x, y) < 1.1 ? "gris" : "pale"),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.1 ? 0.9 : 0.16),
   });
   // Le Soudan d'avant 2011 : un seul pays, le plus vaste du continent.
   P.etape("souffle");
-  P.semer((x, y) => { const z = CARTE.zone(x, y); return (z === 3 || z === 4) && aLaFrontiere(x, y) > 1.9; }, boite([...P_SOU, ...P_SUD]), {
+  P.semer((x, y) => { const z = CARTE().zone(x, y); return (z === 3 || z === 4) && aLaFrontiere(x, y) > 1.9; }, boite([...P_SOU, ...P_SUD]), {
     d: 1.05,
-    r: (x, y) => (CARTE.bord(x, y) < 1.2 ? 0.72 : 0.6),
-    c: (x, y) => (CARTE.bord(x, y) < 1.2 ? "encre" : "gris"),
-    proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE.bord(x, y) / 1.6),
+    r: (x, y) => (CARTE().bord(x, y) < 1.2 ? 0.72 : 0.6),
+    c: (x, y) => (CARTE().bord(x, y) < 1.2 ? "encre" : "gris"),
+    proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE().bord(x, y) / 1.6),
     t: (x) => (0.3 * (x - 190)) / 60,
   });
   // 2011 : il se fend, le Soudan du Sud s'en va.
@@ -149,11 +149,11 @@ export const dessin: Dessin = (P) => {
   P.texte(ETIQ_2011[0], ETIQ_2011[1], "2011", { police: "sans", gras: true, taille: 13, c: "rouge" });
   // L'Algérie, désormais la plus grande.
   P.etape("carillon");
-  P.semer((x, y) => CARTE.zone(x, y) === 2, boite(P_ALG), {
+  P.semer((x, y) => CARTE().zone(x, y) === 2, boite(P_ALG), {
     d: 1.05,
-    r: (x, y) => (CARTE.bord(x, y) < 1.2 ? 0.78 : 0.62),
+    r: (x, y) => (CARTE().bord(x, y) < 1.2 ? 0.78 : 0.62),
     c: "rose",
-    proba: (x, y) => 0.38 + 0.62 * Math.exp(-CARTE.bord(x, y) / 1.6),
+    proba: (x, y) => 0.38 + 0.62 * Math.exp(-CARTE().bord(x, y) / 1.6),
     t: (x, y) => (0.3 * Math.hypot(x - ALG_X, y - ALG_Y)) / 40,
   });
   P.texte(ALG_X, 15, "Algérie", { police: "sans", gras: true, taille: 16, c: "rose" });
@@ -161,6 +161,6 @@ export const dessin: Dessin = (P) => {
 
 // Le Soudan du Sud s'écarte doucement vers le sud-est, puis revient ; l'Algérie respire.
 export const vie: Vie = vies.selon(
-  [(p) => p.e === 1 && CARTE.zone(p.x, p.y) === 4, (_p, _i, t) => { const s = 1.4 * (0.5 - 0.5 * Math.cos(t * 1.3)); return [0.6 * s, s, 1, 1]; }],
+  [(p) => p.e === 1 && CARTE().zone(p.x, p.y) === 4, (_p, _i, t) => { const s = 1.4 * (0.5 - 0.5 * Math.cos(t * 1.3)); return [0.6 * s, s, 1, 1]; }],
   [(p) => p.e === 3, vies.respire(ALG_X, ALG_Y, { ampl: 0.025, v: 1.6 })],
 );

@@ -1,5 +1,5 @@
 /* 5fc86b77-beb2-418b-aea5-226a2aa49934 — Quel pays d'Asie centrale, le plus peuplé de la région, a pour capitale Tachkent ? → L'Ouzbékistan. La carte de l'Asie centrale : ses cinq voisins s'allument un à un tout autour — aucun n'a de côte dans le cadre —, puis l'Ouzbékistan au carillon, avec Tachkent. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "ouzbektachkent";
 
@@ -103,7 +103,7 @@ function raster(zones: Pts[]) {
   const cellule = (x: number, y: number) => Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)));
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
-const CARTE = raster(ORDRE.map((k) => PAYS[k]));
+const CARTE = aLaDemande(() => raster(ORDRE.map((k) => PAYS[k])));
 // La boîte de chaque pays, rognée au cadre, pour ne semer que là.
 const BOITES = ORDRE.map((k) => {
   const xy = PAYS[k].map(pr);
@@ -120,11 +120,11 @@ const libre = (x: number, y: number) =>
 const fondu = (x: number, y: number) => Math.max(0, Math.min(1, (x - CADRE[0]) / 14, (CADRE[2] - x) / 14, (y - CADRE[1]) / 14, (CADRE[3] - y) / 14));
 
 function pays(P: Pinceau, z: number, c: Couleur, fond: number, d: number) {
-  P.semer((x, y) => CARTE.zone(x, y) === z + 1 && libre(x, y), BOITES[z], {
+  P.semer((x, y) => CARTE().zone(x, y) === z + 1 && libre(x, y), BOITES[z], {
     d,
-    r: (x, y) => 0.5 + 0.35 * Math.exp(-CARTE.bord(x, y) / 1.6),
+    r: (x, y) => 0.5 + 0.35 * Math.exp(-CARTE().bord(x, y) / 1.6),
     c,
-    proba: (x, y) => fondu(x, y) * (fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 1.8)),
+    proba: (x, y) => fondu(x, y) * (fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 1.8)),
     t: (x) => (0.3 * (x - BOITES[z][0])) / (BOITES[z][2] - BOITES[z][0]),
   });
 }

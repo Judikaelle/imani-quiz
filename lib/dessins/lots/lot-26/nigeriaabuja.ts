@@ -1,5 +1,5 @@
 /* dc09625b-cdad-432c-b971-6b897dff79d9 — Abuja est la capitale de quel pays ? → Nigeria. La carte du Nigeria, sa moitié nord puis sa moitié sud, et Abuja qui s'allume en rose au centre du pays, sur la ligne qui les partage (l'information réécrite du lot 03 : un site neutre, au centre, entre le nord et le sud). */
-import { etoile, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, etoile, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "nigeriaabuja";
 
 type LatLon = [number, number];
@@ -69,7 +69,7 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   const cellule = (x: number, y: number) => Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)));
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
-const CARTE = raster([P_NIG]);
+const CARTE = aLaDemande(() => raster([P_NIG]));
 const BOITE: [number, number, number, number] = [
   Math.min(...P_NIG.map((p) => p[0])) - 1, Math.min(...P_NIG.map((p) => p[1])) - 1, Math.max(...P_NIG.map((p) => p[0])) + 1, Math.max(...P_NIG.map((p) => p[1])) + 1,
 ];
@@ -78,8 +78,8 @@ const NOM_X = 196, NOM_Y = 72;
 const libre = (x: number, y: number) => !(Math.abs(x - NOM_X) < 40 && Math.abs(y - NOM_Y) < 11) && !(x > AX + 9 && x < AX + 62 && y > AY + 4 && y < AY + 26);
 // Une moitié : un bord serré, et la ligne de partage aussi.
 const moitie = (nord: boolean) => ({
-  dedans: (x: number, y: number) => CARTE.zone(x, y) === 1 && (nord ? y < AY - 1.2 : y > AY + 1.2) && libre(x, y),
-  proba: (x: number, y: number) => 0.2 + 0.8 * Math.exp(-Math.min(CARTE.bord(x, y), Math.abs(y - AY)) / 2.2),
+  dedans: (x: number, y: number) => CARTE().zone(x, y) === 1 && (nord ? y < AY - 1.2 : y > AY + 1.2) && libre(x, y),
+  proba: (x: number, y: number) => 0.2 + 0.8 * Math.exp(-Math.min(CARTE().bord(x, y), Math.abs(y - AY)) / 2.2),
 });
 
 export const dessin: Dessin = (P) => {

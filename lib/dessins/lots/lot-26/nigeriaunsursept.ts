@@ -1,5 +1,5 @@
 /* 231f45ac-d515-4915-8b34-f1b4343924f0 — Quel est le pays le plus peuplé d'Afrique ? → Le Nigeria. La carte de l'Afrique et, à côté, sept personnes : six en gris, puis la septième en rose, en même temps que le Nigeria sur la carte — plus d'un Africain sur sept y vit. */
-import { forme, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, forme, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "nigeriaunsursept";
 
 type LatLon = [number, number];
@@ -82,7 +82,7 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 : le reste de l'Afrique ; 2 : le Nigeria.
-const CARTE = raster([P_AFR, P_NIG]);
+const CARTE = aLaDemande(() => raster([P_AFR, P_NIG]));
 const boite = (pts: [number, number][]): [number, number, number, number] => [
   Math.min(...pts.map((p) => p[0])) - 1, Math.min(...pts.map((p) => p[1])) - 1, Math.max(...pts.map((p) => p[0])) + 1, Math.max(...pts.map((p) => p[1])) + 1,
 ];
@@ -102,11 +102,11 @@ const [NX, NY] = pr([9.1, 8.7]);
 
 export const dessin: Dessin = (P) => {
   // Le décor : l'Afrique, un bord gris et un dedans pâle ; le Nigeria y est en creux.
-  P.semer((x, y) => CARTE.zone(x, y) === 1, boite(P_AFR), {
+  P.semer((x, y) => CARTE().zone(x, y) === 1, boite(P_AFR), {
     d: 1.2,
-    r: (x, y) => (CARTE.bord(x, y) < 1.1 ? 0.62 : 0.55),
-    c: (x, y) => (CARTE.bord(x, y) < 1.1 ? "gris" : "pale"),
-    proba: (x, y) => (CARTE.bord(x, y) < 1.1 ? 0.9 : 0.16),
+    r: (x, y) => (CARTE().bord(x, y) < 1.1 ? 0.62 : 0.55),
+    c: (x, y) => (CARTE().bord(x, y) < 1.1 ? "gris" : "pale"),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.1 ? 0.9 : 0.16),
   });
   // Six personnes, de droite à gauche.
   for (let k = 6; k >= 1; k--) {
@@ -118,11 +118,11 @@ export const dessin: Dessin = (P) => {
   P.etape("carillon");
   const [x, y] = GENS[0];
   forme(P, personne(x, y), [x - 9, y - 24, x + 9, y + 21], "rose", { d: 1.1, r: 0.68, fond: 0.45, e: 1.3 });
-  P.semer((px, py) => CARTE.zone(px, py) === 2, boite(P_NIG), {
+  P.semer((px, py) => CARTE().zone(px, py) === 2, boite(P_NIG), {
     d: 1,
-    r: (px, py) => (CARTE.bord(px, py) < 1.1 ? 0.75 : 0.62),
+    r: (px, py) => (CARTE().bord(px, py) < 1.1 ? 0.75 : 0.62),
     c: "rose",
-    proba: (px, py) => 0.45 + 0.55 * Math.exp(-CARTE.bord(px, py) / 1.5),
+    proba: (px, py) => 0.45 + 0.55 * Math.exp(-CARTE().bord(px, py) / 1.5),
     t: (px, py) => (0.2 * Math.hypot(px - NX, py - NY)) / 16,
   });
   P.texte(x, y + 34, "Nigeria", { police: "sans", gras: true, taille: 15, c: "rose" });

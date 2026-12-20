@@ -1,5 +1,5 @@
 /* 9db8117d-9fa3-4e32-a837-a134af36b170 — Quel pays possède le plus grand nombre de volcans en activité historique, ceux dont une éruption est connue par des récits écrits ? → L'Indonésie. La carte de l'Indonésie, puis ses 75 volcans en activité historique en petits triangles le long de l'arc : le Krakatoa et le Tambora d'abord, les autres d'ouest en est, et « 75 » au carillon. */
-import { vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "indovolcans";
 
@@ -136,7 +136,7 @@ function raster(zones: (readonly (readonly [number, number])[])[][]) {
 
 // Toute la terre en une zone (1), sans les frontières : seuls comptent ici les volcans.
 const TERRES: LatLon[] = [SUMATRA, JAVA, MADURA, [...KALIMANTAN_COTE, ...MALAISIE_COTE.slice(1, -1)], SULAWESI, GUINEE_OUEST, ...MOYENNES, ...VOISINS.filter((v) => v !== MALAISIE_BORNEO && v !== GUINEE_EST)];
-const CARTE = raster([TERRES.map((poly) => poly.map(pt))]);
+const CARTE = aLaDemande(() => raster([TERRES.map((poly) => poly.map(pt))]));
 
 // L'arc volcanique, par des volcans dont la place est sûre (latitude, longitude) ; les 75 triangles y sont répartis
 // à intervalles réguliers : leurs places sont schématiques, seuls le Krakatoa et le Tambora sont à la leur.
@@ -215,11 +215,11 @@ const PAR_ETAPE = 7;
 export const dessin: Dessin = (P) => {
   // L'archipel.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.zone(x, y) === 1, [2, 2, 358, 238], {
+  P.semer((x, y) => CARTE().zone(x, y) === 1, [2, 2, 358, 238], {
     d: 1.1,
     r: 0.62,
     c: "gris",
-    proba: (x, y) => 0.2 + 0.8 * Math.exp(-CARTE.bord(x, y) / 1.4),
+    proba: (x, y) => 0.2 + 0.8 * Math.exp(-CARTE().bord(x, y) / 1.4),
     t: (x) => (0.3 * x) / 360,
   });
   // Le Krakatoa (1883), puis le Tambora (1815).

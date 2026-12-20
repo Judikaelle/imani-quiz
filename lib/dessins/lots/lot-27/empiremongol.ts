@@ -1,5 +1,5 @@
 /* cf15d543-ecf9-414d-a641-5809db0660bd — Quel empire, fondé par Gengis Khan au XIIIe siècle, est devenu le plus vaste empire terrestre contigu de toute l'histoire ? → L'Empire mongol. L'Eurasie en pointillé pâle ; l'empire part de la Mongolie et s'étend d'un seul tenant, de l'Europe de l'Est à la mer de Chine, puis ses 24 millions de km² au carillon. */
-import { dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "empiremongol";
 
@@ -171,7 +171,7 @@ function raster(zones: [Pts, number][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // L'empire (1), la Caspienne creusée dedans (0).
-const CARTE = raster([[EMPIRE, 1], [CASPIENNE_XY, 0]]);
+const CARTE = aLaDemande(() => raster([[EMPIRE, 1], [CASPIENNE_XY, 0]]));
 const LOIN = Math.max(...EMPIRE.map(([x, y]) => dist(x, y, KARAKORUM[0], KARAKORUM[1])));
 
 /** Un trait de côte : des points tous les `pas`, seulement dans la toile. */
@@ -197,11 +197,11 @@ export const dessin: Dessin = (P) => {
   P.disque(KARAKORUM[0], KARAKORUM[1], 9, { d: 1.3, r: 0.75, c: "rose", t: (x, y) => (0.15 * dist(x, y, KARAKORUM[0], KARAKORUM[1])) / 9 });
   // L'empire s'étend d'un seul tenant, depuis la Mongolie.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.zone(x, y) === 1, [20, 15, 335, 175], {
+  P.semer((x, y) => CARTE().zone(x, y) === 1, [20, 15, 335, 175], {
     d: 1.6,
-    r: (x, y) => 0.55 + 0.25 * Math.exp(-CARTE.bord(x, y) / 2),
+    r: (x, y) => 0.55 + 0.25 * Math.exp(-CARTE().bord(x, y) / 2),
     c: "rose",
-    proba: (x, y) => 0.16 + 0.84 * Math.exp(-CARTE.bord(x, y) / 2.2),
+    proba: (x, y) => 0.16 + 0.84 * Math.exp(-CARTE().bord(x, y) / 2.2),
     t: (x, y) => (0.9 * dist(x, y, KARAKORUM[0], KARAKORUM[1])) / LOIN,
   });
   // Ses frontières, d'un trait ; et sa taille.

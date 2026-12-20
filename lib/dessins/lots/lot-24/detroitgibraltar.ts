@@ -1,5 +1,5 @@
 /* 39a5cccd-8a8a-4490-a55a-bc0637a2caa5 — Quel détroit sépare l'Europe de l'Afrique entre l'Espagne et le Maroc ? → Le détroit de Gibraltar. La carte du détroit, de Trafalgar à Ceuta : l'Espagne au nord, le Maroc au sud, l'eau qui passe entre les deux, et au carillon les 14 km du point le plus étroit. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "detroitgibraltar";
 
@@ -87,15 +87,15 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // Les deux terres : 1 l'Europe, 2 l'Afrique, 0 la mer. Le bord du cadre n'est pas une côte.
-const CARTE = raster([NORD, SUD]);
+const CARTE = aLaDemande(() => raster([NORD, SUD]));
 const dansLeCadre = (x: number, y: number) => x > 3 && x < 357 && y > 3 && y < 237;
 /** Une terre : serrée le long de sa côte, clairsemée dedans, coupée au bord du cadre. */
 function terre(P: Pinceau, z: number, c: Couleur) {
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === z, [3, 3, 357, 237], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === z, [3, 3, 357, 237], {
     d: 1.8,
     r: 0.7,
     c,
-    proba: (x, y) => 0.16 + 0.84 * Math.exp(-CARTE.bord(x, y) / 4),
+    proba: (x, y) => 0.16 + 0.84 * Math.exp(-CARTE().bord(x, y) / 4),
     t: (x) => (0.3 * x) / 360,
   });
 }
@@ -112,12 +112,12 @@ export const dessin: Dessin = (P) => {
   P.texte(ROCHER[0] + 16, ROCHER[1] + 24, "Gibraltar", { police: "sans", gras: true, taille: 13, c: "encre", aligne: "left" });
   // L'eau, de l'Atlantique à la Méditerranée.
   P.etape("goutte");
-  const dansLaMer = (x: number, y: number) => dansLeCadre(x, y) && CARTE.zone(x, y) === 0 && libre(x, y);
+  const dansLaMer = (x: number, y: number) => dansLeCadre(x, y) && CARTE().zone(x, y) === 0 && libre(x, y);
   P.semer(dansLaMer, [3, 3, 357, 237], {
     d: 4,
     r: 0.75,
     c: "bleu",
-    proba: (x, y) => 0.15 + 0.85 * Math.exp(-CARTE.bord(x, y) / 10),
+    proba: (x, y) => 0.15 + 0.85 * Math.exp(-CARTE().bord(x, y) / 10),
     t: (x) => (0.35 * x) / 360,
   });
   // Au plus étroit : 14 km.

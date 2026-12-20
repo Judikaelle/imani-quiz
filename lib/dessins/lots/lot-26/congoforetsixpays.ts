@@ -1,5 +1,5 @@
 /* 09899647-7b3b-43c5-9029-30f4a405d7a6 — Quel massif forestier tropical d'Afrique centrale est le deuxième plus grand du monde après la forêt amazonienne ? → Forêt du bassin du Congo. L'Afrique centrale et ses frontières : la forêt s'étend en vert, puis ses six pays s'allument un à un (Cameroun, Guinée équatoriale, Gabon, Congo, Centrafrique, RDC), le sixième au carillon. */
-import { vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "congoforetsixpays";
 
 type LatLon = [number, number];
@@ -90,13 +90,13 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   const cellule = (x: number, y: number) => Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)));
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
-const TERRE = raster([TERRES.map(pr), BIOKO.map(pr)]);
-const BOIS = raster([FORET.map(pr)]);
+const TERRE = aLaDemande(() => raster([TERRES.map(pr), BIOKO.map(pr)]));
+const BOIS = aLaDemande(() => raster([FORET.map(pr)]));
 // La carte s'efface vers ses bords : seule la région utile se dessine.
 const lisse = (a: number, b: number, v: number) => Math.max(0, Math.min(1, (v - a) / (b - a)));
 const fondu = (x: number, y: number) => lisse(14, 34, x) * lisse(346, 326, x) * lisse(12, 30, y) * lisse(232, 212, y);
 // Les frontières, marquées une fois dans une grille de demi-unités : la forêt leur laisse un passage.
-const SUR_FRONTIERE = (() => {
+const SUR_FRONTIERE = aLaDemande(() => {
   const g = new Uint8Array(W * H);
   for (const f of FRONTIERES) {
     const q = f.map(pr);
@@ -114,7 +114,7 @@ const SUR_FRONTIERE = (() => {
     }
   }
   return (x: number, y: number) => g[Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)))] === 1;
-})();
+});
 // Le golfe de Guinée : la côte, du Cameroun au Congo, que longent les vagues.
 const GOLFE = ([[4.4, 7.0], [4.5, 8.0], [4.0, 9.0], [2.9, 9.9], [2.0, 9.8], [1.0, 9.35], [0.4, 9.45], [-0.65, 8.7], [-1.5, 9.2], [-2.6, 10.0], [-3.4, 10.65], [-3.9, 11.1], [-4.78, 11.86], [-5.75, 12.2], [-6.05, 12.3], [-7.0, 12.8]] as LatLon[]).map(pr);
 const ETIQ_X = 282, ETIQ_Y = 46;
@@ -122,18 +122,18 @@ const libre = (x: number, y: number) => !(Math.abs(x - ETIQ_X) < 34 && Math.abs(
 
 export const dessin: Dessin = (P) => {
   // Le décor : les terres, la côte en gris, les frontières en pointillé pâle.
-  P.semer((x, y) => TERRE.zone(x, y) > 0 && libre(x, y), [0, 0, 360, 240], {
+  P.semer((x, y) => TERRE().zone(x, y) > 0 && libre(x, y), [0, 0, 360, 240], {
     d: 1.6,
-    r: (x, y) => (TERRE.bord(x, y) < 1.1 ? 0.75 : 0.5),
-    c: (x, y) => (TERRE.bord(x, y) < 1.1 ? "gris" : "pale"),
-    proba: (x, y) => (TERRE.bord(x, y) < 1.1 ? 1 : 0.1) * fondu(x, y),
+    r: (x, y) => (TERRE().bord(x, y) < 1.1 ? 0.75 : 0.5),
+    c: (x, y) => (TERRE().bord(x, y) < 1.1 ? "gris" : "pale"),
+    proba: (x, y) => (TERRE().bord(x, y) < 1.1 ? 1 : 0.1) * fondu(x, y),
   });
   for (const f of FRONTIERES) P.trace(f.map(pr), { pas: 2.4, r: 0.6, c: "gris" });
   for (const dx of [8, 15]) P.trace(GOLFE.map(([x, y], k): [number, number] => [x - dx + 1.2 * Math.sin(k * 1.9 + dx), y + dx * 0.4]), { pas: 2.6, r: 0.55, c: "bleu" });
   // La forêt.
   P.etape("souffle");
-  const bord = (x: number, y: number) => Math.min(TERRE.bord(x, y), BOIS.bord(x, y));
-  P.semer((x, y) => TERRE.zone(x, y) > 0 && BOIS.zone(x, y) > 0 && !SUR_FRONTIERE(x, y), [30, 40, 300, 200], {
+  const bord = (x: number, y: number) => Math.min(TERRE().bord(x, y), BOIS().bord(x, y));
+  P.semer((x, y) => TERRE().zone(x, y) > 0 && BOIS().zone(x, y) > 0 && !SUR_FRONTIERE()(x, y), [30, 40, 300, 200], {
     d: 1.5,
     r: (x, y) => (bord(x, y) < 1.4 ? 0.75 : 0.55 + 0.3 * P.rng()),
     c: "vert",

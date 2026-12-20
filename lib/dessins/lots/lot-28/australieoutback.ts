@@ -1,5 +1,5 @@
 /* 71b6c29c-9f7c-4b57-bf6f-cce9540830fb — Comment surnomme-t-on familièrement la vaste région désertique et peu peuplée qui couvre l'intérieur de l'Australie ? → L'Outback. Le contour de l'Australie : un liseré serré de points le long des côtes, surtout à l'est et au sud-est, où vit presque toute la population ; au carillon, l'immense intérieur se sème à peine, en orange : l'Outback. */
-import { vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "australieoutback";
 
 // Projection simple : x suit la longitude × cos 27°, y suit −latitude ; 6,3 unités par degré de latitude.
@@ -88,7 +88,7 @@ function raster(polys: [number, number][][], [x0, y0, x1, y1]: [number, number, 
     },
   };
 }
-const TERRE = raster([CONTINENT, TASMANIE], [20, 4, 340, 236]);
+const TERRE = aLaDemande(() => raster([CONTINENT, TASMANIE], [20, 4, 340, 236]));
 // Le poids d'un lieu : près d'une grande ville, beaucoup de monde ; ailleurs sur la côte, un peu.
 const VILLE = (x: number, y: number) => Math.max(...VILLES.map(([a, b]) => Math.exp(-((x - a) ** 2 + (y - b) ** 2) / 900)));
 
@@ -97,24 +97,24 @@ export const dessin: Dessin = (P) => {
   for (const c of [CONTINENT, TASMANIE]) P.trace(c, { ferme: true, pas: 2.2, r: 0.6, c: "gris" });
   // Les habitants : un liseré serré sur les côtes, surtout près des grandes villes.
   P.etape("souffle");
-  P.semer((x, y) => TERRE.dans(x, y) && TERRE.bord(x, y) < 9, [20, 4, 340, 236], {
+  P.semer((x, y) => TERRE().dans(x, y) && TERRE().bord(x, y) < 9, [20, 4, 340, 236], {
     d: 1.2,
     r: 0.8,
     c: "encre",
     proba: (x, y) => {
       const v = VILLE(x, y);
-      return Math.exp(-TERRE.bord(x, y) / (1.5 + 4 * v)) * (0.15 + 0.85 * v);
+      return Math.exp(-TERRE().bord(x, y) / (1.5 + 4 * v)) * (0.15 + 0.85 * v);
     },
     t: (x, y) => 0.4 * (1 - VILLE(x, y)),
   });
   // L'Outback : l'immense intérieur, à peine semé.
   P.etape("carillon");
-  P.semer((x, y) => TERRE.dans(x, y) && TERRE.bord(x, y) > 10 && !(Math.abs(x - 172) < 46 && Math.abs(y - 118) < 14), [20, 4, 340, 236], {
+  P.semer((x, y) => TERRE().dans(x, y) && TERRE().bord(x, y) > 10 && !(Math.abs(x - 172) < 46 && Math.abs(y - 118) < 14), [20, 4, 340, 236], {
     d: 4.2,
     r: 0.75,
-    c: (x, y) => (P.rng() < 0.3 + 0.4 * Math.min(1, (TERRE.bord(x, y) - 10) / 30) ? "orange" : "jaune"),
+    c: (x, y) => (P.rng() < 0.3 + 0.4 * Math.min(1, (TERRE().bord(x, y) - 10) / 30) ? "orange" : "jaune"),
     proba: () => 0.55,
-    t: (x, y) => 0.4 * Math.max(0, 1 - (TERRE.bord(x, y) - 10) / 50),
+    t: (x, y) => 0.4 * Math.max(0, 1 - (TERRE().bord(x, y) - 10) / 50),
   });
   P.texte(172, 118, "Outback", { police: "sans", gras: true, taille: 22, c: "rose" });
 };

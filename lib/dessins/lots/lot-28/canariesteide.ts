@@ -1,5 +1,5 @@
 /* 773804a4-7b07-43ef-bb7d-89e755873f56 — Quel archipel volcanique, situé à une centaine de kilomètres des côtes africaines, est une destination touristique très prisée ? → Les îles Canaries. La côte africaine, les îles posées au large, la centaine de kilomètres qui sépare Fuerteventura du cap Juby, et au carillon le Teide, sur Tenerife, point culminant de l'Espagne. */
-import { dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "canariesteide";
 
@@ -94,16 +94,16 @@ function raster(zones: (readonly [readonly (readonly [number, number])[], number
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 l'Afrique, 2 les îles, 0 la mer.
-const CARTE = raster([[AFRIQUE, 1], ...ILES.map((ile): [[number, number][], number] => [ile, 2])]);
+const CARTE = aLaDemande(() => raster([[AFRIQUE, 1], ...ILES.map((ile): [[number, number][], number] => [ile, 2])]));
 
 const dansLeCadre = (x: number, y: number) => x > 3 && x < 357 && y > 3 && y < 237;
 /** Une terre : serrée le long de sa côte, clairsemée dedans, coupée au bord du cadre. */
 function terre(P: Pinceau, z: number, c: Couleur, fond: number, boite: readonly [number, number, number, number], libre: (x: number, y: number) => boolean) {
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === z && libre(x, y), boite, {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === z && libre(x, y), boite, {
     d: 1.4,
-    r: (x, y) => (CARTE.bord(x, y) < 1.2 ? 0.75 : 0.6),
+    r: (x, y) => (CARTE().bord(x, y) < 1.2 ? 0.75 : 0.6),
     c,
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 2.2),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 2.2),
     t: (x) => (0.3 * x) / 360,
   });
 }

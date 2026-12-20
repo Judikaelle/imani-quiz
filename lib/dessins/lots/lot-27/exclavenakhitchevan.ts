@@ -1,5 +1,5 @@
 /* 79a26983-453b-4abf-8a11-08b6afa8434b — Quelle république autonome, exclave de l'Azerbaïdjan séparée du reste du pays par le territoire arménien, partage aussi des frontières avec l'Iran et la Turquie ? → Le Nakhitchevan. La carte du Caucase du Sud : l'Azerbaïdjan, puis l'Arménie en travers, puis, de l'autre côté, le Nakhitchevan contre l'Iran, sa courte frontière turque cerclée. */
-import { dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "exclavenakhitchevan";
 
@@ -93,7 +93,7 @@ function raster(zones: Pts[]) {
   const cellule = (x: number, y: number) => Math.min(H - 1, Math.max(0, Math.floor(y * RES))) * W + Math.min(W - 1, Math.max(0, Math.floor(x * RES)));
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
-const CARTE = raster(ZONES);
+const CARTE = aLaDemande(() => raster(ZONES));
 const CADRE = [18, 12, 342, 226] as const;
 const fondu = (x: number, y: number) => Math.max(0, Math.min(1, (x - CADRE[0]) / 14, (CADRE[2] - x) / 14, (y - CADRE[1]) / 14, (CADRE[3] - y) / 14));
 const boite = (pts: Pts): [number, number, number, number] => {
@@ -113,11 +113,11 @@ const libre = (x: number, y: number) =>
   !(Math.abs(x - ETIQUETTE_AM[0]) < 30 && Math.abs(y - ETIQUETTE_AM[1]) < 8) && !(Math.abs(x - ETIQUETTE_NK[0]) < 46 && Math.abs(y - ETIQUETTE_NK[1]) < 9);
 
 function pays(P: Pinceau, z: number, c: Couleur, fond: number, d: number, bord = 1.8) {
-  P.semer((x, y) => CARTE.zone(x, y) === z && libre(x, y), boite(ZONES[z - 1]), {
+  P.semer((x, y) => CARTE().zone(x, y) === z && libre(x, y), boite(ZONES[z - 1]), {
     d,
-    r: (x, y) => 0.5 + 0.35 * Math.exp(-CARTE.bord(x, y) / 1.6),
+    r: (x, y) => 0.5 + 0.35 * Math.exp(-CARTE().bord(x, y) / 1.6),
     c,
-    proba: (x, y) => fondu(x, y) * (fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / bord)),
+    proba: (x, y) => fondu(x, y) * (fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / bord)),
     t: (x, y) => (0.3 * dist(x, y, CENTRE_NK[0], CENTRE_NK[1])) / 300,
   });
 }

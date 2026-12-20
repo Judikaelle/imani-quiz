@@ -1,5 +1,5 @@
 /* e00ada5c-a23b-41c6-9244-7be63400ca2c — Quel océan borde à la fois la côte est des Amériques et la côte ouest de l'Europe et de l'Afrique ? → L'océan Atlantique. Les Amériques à gauche, l'Europe et l'Afrique à droite, l'océan entre les deux, et au carillon la dorsale qui le coupe en son milieu, d'où les deux rives s'écartent encore. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "atlantiquedorsale";
 
@@ -133,10 +133,10 @@ function raster(zones: (readonly [readonly (readonly [number, number])[], number
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES, ocean: (x: number, y: number) => ocean[cellule(x, y)] === 1 };
 }
 // 1 les Amériques, 2 l'Europe et l'Afrique, 0 l'eau (la baie d'Hudson et la Baltique, creusées après coup).
-const CARTE = raster([
+const CARTE = aLaDemande(() => raster([
   [AMERIQUES, 1], [CUBA, 1], [HISPANIOLA, 1], [TERRE_NEUVE, 1], [BAIE_D_HUDSON, 0],
   [EUROPE, 2], [AFRIQUE, 2], [GRANDE_BRETAGNE, 2], [IRLANDE, 2], [BALTIQUE, 0],
-]);
+]));
 // La Méditerranée n'est pas dessinée comme l'océan : on la reconnaît à ce qu'elle est à l'est de Gibraltar.
 const [GIB] = pt([36, -5.6]);
 const [, LAT30] = pt([30, 0]), [, LAT47] = pt([47, 0]);
@@ -148,11 +148,11 @@ const fondu = (x: number, y: number) => lisse(10, 30, x) * lisse(326, 290, x) * 
 
 /** Une rive : serrée le long de sa côte, clairsemée dedans, effacée vers les bords. */
 function rive(P: Pinceau, z: number, c: Couleur, boite: readonly [number, number, number, number]) {
-  P.semer((x, y) => CARTE.zone(x, y) === z, boite, {
+  P.semer((x, y) => CARTE().zone(x, y) === z, boite, {
     d: 1.5,
-    r: (x, y) => (CARTE.bord(x, y) < 1.2 ? 0.75 : 0.6),
+    r: (x, y) => (CARTE().bord(x, y) < 1.2 ? 0.75 : 0.6),
     c,
-    proba: (x, y) => (0.14 + 0.86 * Math.exp(-CARTE.bord(x, y) / 2)) * fondu(x, y),
+    proba: (x, y) => (0.14 + 0.86 * Math.exp(-CARTE().bord(x, y) / 2)) * fondu(x, y),
     t: (_x, y) => (0.35 * y) / 240,
   });
 }
@@ -172,11 +172,11 @@ export const dessin: Dessin = (P) => {
   rive(P, 2, "encre", [pt([0, -19])[0], 2, 328, 238]);
   // L'océan entre les deux.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.ocean(x, y) && !mediterranee(x, y) && libre(x, y), [2, 2, 358, 238], {
+  P.semer((x, y) => CARTE().ocean(x, y) && !mediterranee(x, y) && libre(x, y), [2, 2, 358, 238], {
     d: 3.6,
     r: 0.7,
     c: "bleu",
-    proba: (x, y) => (0.2 + 0.8 * Math.exp(-CARTE.bord(x, y) / 6)) * fondu(x, y),
+    proba: (x, y) => (0.2 + 0.8 * Math.exp(-CARTE().bord(x, y) / 6)) * fondu(x, y),
     t: (x, y) => (0.4 * Math.abs(x - dorsale(y))) / 120,
   });
   // La dorsale, d'où le fond s'écarte : l'Atlantique s'élargit encore.

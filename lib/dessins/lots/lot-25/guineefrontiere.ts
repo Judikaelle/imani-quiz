@@ -1,5 +1,5 @@
 /* 6c50943d-b440-49bb-8949-49ab136af3a3 — Quelle est la deuxième plus grande île du monde, partagée entre deux pays, avec environ 775 000 km² ? → La Nouvelle-Guinée. L'île entière, sa moitié occidentale indonésienne puis sa moitié orientale, la Papouasie-Nouvelle-Guinée, et au carillon la frontière qui la coupe le long du 141e méridien. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "guineefrontiere";
 
 type LatLon = [number, number][];
@@ -77,7 +77,7 @@ function raster(zones: (readonly (readonly [number, number])[])[][]) {
 }
 
 // 1 la moitié indonésienne, 2 la Papouasie-Nouvelle-Guinée.
-const CARTE = raster([[PX[0]], [PX[1]]]);
+const CARTE = aLaDemande(() => raster([[PX[0]], [PX[1]]]));
 const boiteDe = (z: number): [number, number, number, number] => {
   const tous = PX[z - 1];
   return [Math.min(...tous.map((p) => p[0])) - 1, Math.min(...tous.map((p) => p[1])) - 1, Math.max(...tous.map((p) => p[0])) + 1, Math.max(...tous.map((p) => p[1])) + 1];
@@ -87,8 +87,8 @@ export const dessin: Dessin = (P) => {
   // La moitié occidentale : des provinces indonésiennes.
   P.etape("souffle");
   // La frontière ne fait pas de bord ici : elle viendra au carillon.
-  const loinDeLaFrontiere = (x: number, y: number) => Math.min(CARTE.bord(x, y), 99) + (Math.abs(x - NX) < CARTE.bord(x, y) ? 99 : 0);
-  P.semer((x, y) => CARTE.zone(x, y) === 1, boiteDe(1), {
+  const loinDeLaFrontiere = (x: number, y: number) => Math.min(CARTE().bord(x, y), 99) + (Math.abs(x - NX) < CARTE().bord(x, y) ? 99 : 0);
+  P.semer((x, y) => CARTE().zone(x, y) === 1, boiteDe(1), {
     d: 1.35,
     r: 0.72,
     c: "encre",
@@ -98,7 +98,7 @@ export const dessin: Dessin = (P) => {
   P.texte(100, 178, "Indonésie", { police: "sans", gras: true, taille: 15, c: "encre" });
   // La moitié orientale : la Papouasie-Nouvelle-Guinée.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.zone(x, y) === 2, boiteDe(2), {
+  P.semer((x, y) => CARTE().zone(x, y) === 2, boiteDe(2), {
     d: 1.35,
     r: 0.72,
     c: "orange",

@@ -1,5 +1,5 @@
 /* 106d4de9-7498-4bee-87db-4dbc075f706e — Lequel de ces pays n'est pas membre du G20 ? → Égypte. La carte de l'Afrique : un seul de ses pays est membre du G20, l'Afrique du Sud, qui s'emplit tout au sud ; au carillon, l'Égypte, au nord, ne reçoit qu'un contour vide. */
-import { vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "g20egypte";
 
 // Projection simple : x suit la longitude, y suit −latitude (le continent est à cheval sur l'équateur) ; 2,9 unités par degré.
@@ -108,21 +108,21 @@ function raster(polys: [number, number][][], [x0, y0, x1, y1]: [number, number, 
     },
   };
 }
-const CONTINENT = raster([AFRIQUE, MADAGASCAR], [26, 10, 240, 230]);
-const SUD = raster([AFRIQUE_DU_SUD], [26, 10, 240, 230]);
+const CONTINENT = aLaDemande(() => raster([AFRIQUE, MADAGASCAR], [26, 10, 240, 230]));
+const SUD = aLaDemande(() => raster([AFRIQUE_DU_SUD], [26, 10, 240, 230]));
 
 export const dessin: Dessin = (P) => {
   // Le décor : l'Afrique et Madagascar, un bord gris, un dedans pâle et clairsemé.
-  P.semer(CONTINENT.dans, [26, 10, 240, 230], {
+  P.semer(CONTINENT().dans, [26, 10, 240, 230], {
     d: 1.9,
-    r: (x, y) => (CONTINENT.bord(x, y) < 1.4 ? 0.7 : 0.6),
-    c: (x, y) => (CONTINENT.bord(x, y) < 1.4 ? "gris" : "pale"),
-    proba: (x, y) => (CONTINENT.bord(x, y) < 1.4 ? 1 : SUD.dans(x, y) ? 0 : 0.28),
+    r: (x, y) => (CONTINENT().bord(x, y) < 1.4 ? 0.7 : 0.6),
+    c: (x, y) => (CONTINENT().bord(x, y) < 1.4 ? "gris" : "pale"),
+    proba: (x, y) => (CONTINENT().bord(x, y) < 1.4 ? 1 : SUD().dans(x, y) ? 0 : 0.28),
   });
   // L'Afrique du Sud, seul pays d'Afrique membre du G20.
   P.etape("souffle");
   P.trace(AFRIQUE_DU_SUD, { ferme: true, pas: 1.2, r: 0.8, c: "encre", t0: 0, t1: 0.2 });
-  P.semer(SUD.dans, [26, 10, 240, 230], { d: 1.3, r: 0.75, c: "encre", proba: (x, y) => 0.5 + 0.5 * Math.exp(-SUD.bord(x, y) / 2) });
+  P.semer(SUD().dans, [26, 10, 240, 230], { d: 1.3, r: 0.75, c: "encre", proba: (x, y) => 0.5 + 0.5 * Math.exp(-SUD().bord(x, y) / 2) });
   P.texte(SX + 40, SY + 8, "Afrique du Sud", { aligne: "left", police: "sans", gras: true, taille: 14, c: "encre" });
   // L'Égypte n'en est pas : un contour vide.
   P.etape("carillon");

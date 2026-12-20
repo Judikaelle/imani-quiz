@@ -1,5 +1,5 @@
 /* 02c64c44-c6c6-4db3-b95b-16a969664011 — Quelle vaste étendue d'eau salée du nord du Canada, parfois classée comme mer intérieure plutôt que simple baie, couvre plus de 800 000 km² et gèle presque entièrement chaque hiver ? → La baie d'Hudson. La baie, entre le Nunavut, le Manitoba, l'Ontario et le Québec ; à côté, la roue des douze mois se couvre de glace d'octobre à juin, un mois par tic, puis la baie gèle d'un bloc. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "hudsonglace";
 
 // Projection simple : x suit la longitude × cos 58,5°, y suit −latitude ; de 66,5° N à 50,5° N.
@@ -82,7 +82,7 @@ function raster(zones: (readonly (readonly [number, number])[])[], valeurs: numb
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 0 la mer hors de la baie, 1 la baie, 2 la terre.
-const CARTE = raster([BAIE, CONTINENT, SOUTHAMPTON, COATS, MANSEL, BAFFIN], [1, 2, 2, 2, 2, 2]);
+const CARTE = aLaDemande(() => raster([BAIE, CONTINENT, SOUTHAMPTON, COATS, MANSEL, BAFFIN], [1, 2, 2, 2, 2, 2]));
 const X_CARTE = pr([0, -72])[0];
 const dansLaCarte = (x: number, y: number) => x > 4 && x < X_CARTE && y > 4 && y < 236;
 // La carte s'efface vers la roue des mois.
@@ -98,13 +98,13 @@ const ETIQUETTE = pr([59.3, -86.3]);
 
 export const dessin: Dessin = (P) => {
   // Le décor : la terre, et l'eau libre de la baie.
-  P.semer((x, y) => dansLaCarte(x, y) && CARTE.zone(x, y) === 2, [4, 4, X_CARTE, 236], {
+  P.semer((x, y) => dansLaCarte(x, y) && CARTE().zone(x, y) === 2, [4, 4, X_CARTE, 236], {
     d: 1.9,
-    r: (x, y) => (CARTE.bord(x, y) < 1.6 ? 0.75 : 0.55),
-    c: (x, y) => (CARTE.bord(x, y) < 1.6 ? "gris" : "pale"),
-    proba: (x, y) => (0.12 + 0.88 * Math.exp(-CARTE.bord(x, y) / 1.5)) * fondu(x),
+    r: (x, y) => (CARTE().bord(x, y) < 1.6 ? 0.75 : 0.55),
+    c: (x, y) => (CARTE().bord(x, y) < 1.6 ? "gris" : "pale"),
+    proba: (x, y) => (0.12 + 0.88 * Math.exp(-CARTE().bord(x, y) / 1.5)) * fondu(x),
   });
-  P.semer((x, y) => dansLaCarte(x, y) && CARTE.zone(x, y) === 1, [4, 4, X_CARTE, 236], { d: 5, r: 0.6, c: "bleu", proba: (x) => 0.55 * fondu(x) });
+  P.semer((x, y) => dansLaCarte(x, y) && CARTE().zone(x, y) === 1, [4, 4, X_CARTE, 236], { d: 5, r: 0.6, c: "bleu", proba: (x) => 0.55 * fondu(x) });
   // La roue : l'anneau des douze mois, en pâle, et leurs initiales.
   for (let m = 0; m < 12; m++) {
     const a = angle(m + 0.5);
@@ -146,14 +146,14 @@ export const dessin: Dessin = (P) => {
     });
   const [ex, ey] = ETIQUETTE;
   P.semer(
-    (x, y) => dansLaCarte(x, y) && CARTE.zone(x, y) === 1 && !(Math.abs(x - ex) < 48 && Math.abs(y - ey) < 9),
+    (x, y) => dansLaCarte(x, y) && CARTE().zone(x, y) === 1 && !(Math.abs(x - ex) < 48 && Math.abs(y - ey) < 9),
     [4, 4, X_CARTE, 236],
     {
       d: 1.35,
-      r: (x, y) => (CARTE.bord(x, y) < 3 ? 0.7 : 0.6),
+      r: (x, y) => (CARTE().bord(x, y) < 3 ? 0.7 : 0.6),
       c: "bleu",
-      proba: (x, y) => (fente(x, y) ? 0 : 0.55 + 0.45 * Math.exp(-CARTE.bord(x, y) / 4)),
-      t: (x, y) => 0.25 * Math.min(1, CARTE.bord(x, y) / 40),
+      proba: (x, y) => (fente(x, y) ? 0 : 0.55 + 0.45 * Math.exp(-CARTE().bord(x, y) / 4)),
+      t: (x, y) => 0.25 * Math.min(1, CARTE().bord(x, y) / 40),
     },
   );
   P.texte(ex, ey, "baie d'Hudson", { police: "sans", gras: true, taille: 13, c: "rose" });

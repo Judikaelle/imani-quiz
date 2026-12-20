@@ -1,5 +1,5 @@
 /* 61e3b77c-9f48-4aba-a3b2-31eeecef6f60 — Londres est la capitale de quel pays ? → Royaume-Uni. Les îles Britanniques en pointillé : l'Angleterre, l'Écosse, le pays de Galles et l'Irlande du Nord s'allument une à une, l'Irlande restant à part, puis Londres et le Royaume-Uni au carillon. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "royaumenations";
 
@@ -127,24 +127,24 @@ function raster(zones: [[number, number][], number][]) {
 }
 // 1 l'Angleterre, 2 l'Écosse, 3 le pays de Galles, 4 l'Irlande du Nord, 5 l'Irlande ; 0 la mer.
 // L'Irlande du Nord se peint par-dessus l'île entière.
-const CARTE = raster([
+const CARTE = aLaDemande(() => raster([
   [carte(IRLANDE), 5],
   [carte(IRLANDE_DU_NORD), 4],
   [carte(ANGLETERRE), 1],
   [carte(ECOSSE), 2],
   ...HEBRIDES.map((ile): [[number, number][], number] => [carte(ile), 2]),
   [carte(GALLES), 3],
-]);
+]));
 if (FOYLE !== 4 || IRLANDE[CARLINGFORD][1] !== -6.29) throw new Error("royaumenations : les bouts de la frontière irlandaise ont bougé");
 
 /** Une nation : serrée le long de ses côtes et de ses frontières, clairsemée dedans. */
 function nation(P: Pinceau, z: number, bord: Couleur, dedans: Couleur, fond: number) {
   // Un liseré vide de 0,9 unité sépare deux nations voisines.
-  P.semer((x, y) => CARTE.zone(x, y) === z && CARTE.bord(x, y) >= 0.9, [30, 8, 230, 236], {
+  P.semer((x, y) => CARTE().zone(x, y) === z && CARTE().bord(x, y) >= 0.9, [30, 8, 230, 236], {
     d: 1.3,
-    r: (x, y) => (CARTE.bord(x, y) < 2.2 ? 0.8 : 0.62),
-    c: (x, y) => (CARTE.bord(x, y) < 2.2 ? bord : dedans),
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-(CARTE.bord(x, y) - 0.9) / 1.6),
+    r: (x, y) => (CARTE().bord(x, y) < 2.2 ? 0.8 : 0.62),
+    c: (x, y) => (CARTE().bord(x, y) < 2.2 ? bord : dedans),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-(CARTE().bord(x, y) - 0.9) / 1.6),
     t: (_x, y) => (0.3 * (y - 8)) / 228,
   });
 }

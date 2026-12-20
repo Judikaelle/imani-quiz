@@ -1,5 +1,5 @@
 /* 7d4cf129-4946-4e69-b481-502640a6d077 — Le 12 décembre 1901, entre quels deux points Guglielmo Marconi réalise-t-il la première transmission radio transatlantique ? → Terre-Neuve (Canada) et les Cornouailles (Angleterre). L'Atlantique Nord : de Poldhu, à la pointe des Cornouailles, la lettre S en morse (trois points) traverse l'océan par le plus court chemin jusqu'à Signal Hill, à Terre-Neuve. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "marconipoldhu";
 
@@ -119,7 +119,7 @@ function raster(zones: Anneau[][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 la Grande-Bretagne et l'Irlande, 2 Terre-Neuve, 3 le reste des côtes ; 0 la mer.
-const CARTE = raster([[GRANDE_BRETAGNE, IRLANDE], [TERRE_NEUVE], [AMERIQUE, CONTINENT, MAROC]]);
+const CARTE = aLaDemande(() => raster([[GRANDE_BRETAGNE, IRLANDE], [TERRE_NEUVE], [AMERIQUE, CONTINENT, MAROC]]));
 
 // Les étiquettes, que les terres laissent libres.
 const libre = (x: number, y: number) => !(x > 226 && x < 302 && y > 87 && y < 101) && !(x > 18 && x < 98 && y > 117 && y < 131);
@@ -137,11 +137,11 @@ function terre(P: Pinceau, anneaux: Anneau[], z: number, c: Couleur, r: number) 
         if (dansLeCadre(x, y) && libre(x, y)) P.point(x, y, r, c, (0.3 * x) / 360);
       }
     }
-  P.semer((x, y) => dansLeCadre(x, y) && CARTE.zone(x, y) === z && libre(x, y), [2, 2, 358, 238], {
+  P.semer((x, y) => dansLeCadre(x, y) && CARTE().zone(x, y) === z && libre(x, y), [2, 2, 358, 238], {
     d: 2.4,
     r: r * 0.85,
     c,
-    proba: (x, y) => (CARTE.bord(x, y) < 1.3 ? 0 : 0.06 + 0.5 * Math.exp(-CARTE.bord(x, y) / 3)),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.3 ? 0 : 0.06 + 0.5 * Math.exp(-CARTE().bord(x, y) / 3)),
     t: (x) => (0.3 * x) / 360,
   });
 }

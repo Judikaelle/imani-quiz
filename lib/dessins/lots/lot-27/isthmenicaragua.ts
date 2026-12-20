@@ -1,5 +1,5 @@
 /* b2a708fe-6bbc-4192-9ccf-5c4673e9a349 — Quel est le pays le plus vaste d'Amérique centrale ? → Le Nicaragua. L'isthme, du Guatemala au Panama, sur une même carte : le Honduras et ses 112 000 km², puis le Nicaragua, plus grand, ses 130 000 km² et son lac. */
-import { vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, vies, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "isthmenicaragua";
 
 // Projection simple : x suit la longitude × cos 13°, y suit −latitude ; 20 unités par degré. À cette latitude, les aires
@@ -99,15 +99,15 @@ function raster(zones: Pts[][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 à 7 : les pays, du Guatemala au Panama ; 8 le lac Nicaragua.
-const CARTE = raster([[GUATEMALA], [BELIZE], [SALVADOR], [HONDURAS], [NICARAGUA], [COSTA_RICA], [PANAMA], [LAC]]);
+const CARTE = aLaDemande(() => raster([[GUATEMALA], [BELIZE], [SALVADOR], [HONDURAS], [NICARAGUA], [COSTA_RICA], [PANAMA], [LAC]]));
 
 const ETIQ_HN: [number, number] = [160, 44], ETIQ_NI: [number, number] = [212, 120];
 const pays = (P: Parameters<Dessin>[0], zones: number[], c: "pale" | "gris" | "rose", fond: number, r = 0.7) =>
-  P.semer((x, y) => zones.includes(CARTE.zone(x, y)), [0, 0, 360, 240], {
+  P.semer((x, y) => zones.includes(CARTE().zone(x, y)), [0, 0, 360, 240], {
     d: 1.5,
     r,
     c,
-    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 1.8),
+    proba: (x, y) => fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 1.8),
     t: (x) => (0.3 * x) / 360,
   });
 
@@ -121,7 +121,7 @@ export const dessin: Dessin = (P) => {
   // Le Nicaragua, plus grand, et son lac.
   P.etape("carillon");
   pays(P, [5], "rose", 0.22);
-  P.semer((x, y) => CARTE.zone(x, y) === 8, [150, 125, 205, 160], { d: 1.3, r: 0.7, c: "bleu", proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE.bord(x, y) / 1.5) });
+  P.semer((x, y) => CARTE().zone(x, y) === 8, [150, 125, 205, 160], { d: 1.3, r: 0.7, c: "bleu", proba: (x, y) => 0.3 + 0.7 * Math.exp(-CARTE().bord(x, y) / 1.5) });
   P.texte(ETIQ_NI[0], ETIQ_NI[1], "130 000 km²", { aligne: "left", police: "sans", gras: true, taille: 15, c: "rose" });
 };
 

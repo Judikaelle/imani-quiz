@@ -142,6 +142,25 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.8",
+    date: "2026-12-20",
+    heure: "16:02",
+    pousseur: "Pierre",
+    title: "Le Battle Royale s'ouvre sans bloquer",
+    titleEn: "Battle Royale opens without freezing",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le Battle Royale s'ouvre sans figer l'écran** : il calculait d'avance les cartes de tous les dessins, près d'une seconde sur un ordinateur et presque trois sur un téléphone lent. Chaque carte se calcule maintenant quand son dessin se montre.",
+        en: "**Battle Royale opens without freezing the screen**: it used to compute the maps of every drawing up front, nearly a second on a computer and almost three on a slow phone. Each map is now computed when its drawing shows.",
+      },
+      {
+        kind: "correctif", coulisses: true,
+        text: "**Charger le catalogue des dessins coûte 70 ms au lieu de 1 100** : cinquante-neuf fichiers calculaient leur masque à l'import, dans le navigateur, au réveil de `/api/royale/[id]` et dans Debug › Contenu. `aLaDemande` (lib/dessins/pinceaux.ts) les calcule au premier dessin et les garde ; lib/dessins/chargement.test.ts refuse qu'un masque revienne à l'import. Les 484 dessins sont identiques avant et après, comparés point par point.",
+      },
+    ],
+  },
+  {
     version: "1.5.7",
     date: "2026-12-20",
     heure: "15:54",

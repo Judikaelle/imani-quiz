@@ -1,5 +1,5 @@
 /* b919139f-62fc-4449-8131-345c6de2a0b5 — Quel canal artificiel, achevé en 1869, relie la mer Méditerranée à la mer Rouge en traversant l'Égypte ? → Le canal de Suez. La carte de l'Europe à l'Inde : en gris le long tour de l'Afrique par le cap de Bonne-Espérance, puis en rose la route courte par la Méditerranée, le canal de Suez et la mer Rouge. */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Pinceau } from "@/lib/dessins/planche";
 export const nom = "suezdetour";
 
@@ -140,7 +140,7 @@ function raster(zones: Anneau[][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 l'Afrique, 2 l'Eurasie ; 0 la mer.
-const CARTE = raster([[AFRIQUE, MADAGASCAR], [EURASIE, MER_NOIRE, CASPIENNE, ...ILES]]);
+const CARTE = aLaDemande(() => raster([[AFRIQUE, MADAGASCAR], [EURASIE, MER_NOIRE, CASPIENNE, ...ILES]]));
 
 // Les étiquettes, que la terre laisse libres.
 const libre = (x: number, y: number) => !(x > 136 && x < 178 && y > 44 && y < 60);
@@ -168,11 +168,11 @@ export const dessin: Dessin = (P) => {
   // Les terres : l'Europe et l'Asie, l'Afrique, par leurs côtes.
   P.etape("souffle");
   for (const a of [AFRIQUE, MADAGASCAR, EURASIE, MER_NOIRE, CASPIENNE, ...ILES]) cote(P, a, 1.5);
-  P.semer((x, y) => x > 2 && x < 358 && y > 1 && y < 239 && CARTE.zone(x, y) > 0 && libre(x, y), [2, 1, 358, 239], {
+  P.semer((x, y) => x > 2 && x < 358 && y > 1 && y < 239 && CARTE().zone(x, y) > 0 && libre(x, y), [2, 1, 358, 239], {
     d: 2.2,
     r: 0.55,
     c: "encre",
-    proba: (x, y) => (CARTE.bord(x, y) < 1.2 ? 0 : 0.05 + 0.5 * Math.exp(-CARTE.bord(x, y) / 2.5)),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.2 ? 0 : 0.05 + 0.5 * Math.exp(-CARTE().bord(x, y) / 2.5)),
     t: (x) => (0.3 * x) / 360,
   });
   // Sans canal : tout le tour de l'Afrique.

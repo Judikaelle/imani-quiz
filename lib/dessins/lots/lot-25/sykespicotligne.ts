@@ -1,5 +1,5 @@
 /* 02f206c2-7028-46b0-b3e6-3231d2e25c77 — Quel texte secret, conclu en 1916 entre la France et le Royaume-Uni, a défini, en pleine Première Guerre mondiale, un partage d'influence sur les territoires arabes de l'Empire ottoman ? → Les accords Sykes-Picot. Le Levant et la Mésopotamie : une zone française au nord, une britannique au sud, et au carillon le trait droit qui les sépare, d'Acre à Kirkouk. Un schéma des deux zones, pas leur tracé exact. */
-import { distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, distSeg, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "sykespicotligne";
 
@@ -87,12 +87,12 @@ function raster(zones: [[number, number][], number][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 la Méditerranée, 2 le golfe, 3 Chypre ; 0 le continent.
-const CARTE = raster([
+const CARTE = aLaDemande(() => raster([
   [carte(MEDITERRANEE), 1],
   [carte(GOLFE), 2],
   [carte(CHYPRE), 3],
-]);
-const terre = (x: number, y: number) => CARTE.zone(x, y) === 0 || CARTE.zone(x, y) === 3;
+]));
+const terre = (x: number, y: number) => CARTE().zone(x, y) === 0 || CARTE().zone(x, y) === 3;
 // Damas au nord du trait, Bagdad et Amman au sud, Mossoul au nord : la carte le vérifie.
 if (cote(...pr([33.51, 36.29])) >= 0 || cote(...pr([36.34, 43.13])) >= 0 || cote(...pr([33.31, 44.37])) <= 0 || cote(...pr([31.95, 35.93])) <= 0)
   throw new Error("sykespicotligne : une ville est du mauvais côté du trait");
@@ -108,7 +108,7 @@ const libre = (x: number, y: number) => !(x > 108 && x < 182 && y > 40 && y < 64
 /** Une zone d'influence : serrée le long du trait et des côtes, clairsemée dedans, qui s'efface en s'éloignant. */
 function zone(P: Pinceau, dedans: (x: number, y: number) => boolean, c: Couleur, loin: (x: number, y: number) => number) {
   // Un liseré vide le long des côtes, pour qu'elles se lisent sous la couleur.
-  P.semer((x, y) => terre(x, y) && CARTE.bord(x, y) > 1.6 && libre(x, y) && dedans(x, y), [4, 4, 356, 236], {
+  P.semer((x, y) => terre(x, y) && CARTE().bord(x, y) > 1.6 && libre(x, y) && dedans(x, y), [4, 4, 356, 236], {
     d: 1.6,
     r: (x, y) => (distSeg(x, y, ACRE, KIRKOUK) < 3 ? 0.8 : 0.62),
     c,
@@ -119,18 +119,18 @@ function zone(P: Pinceau, dedans: (x: number, y: number) => boolean, c: Couleur,
 
 export const dessin: Dessin = (P) => {
   // Le décor : les côtes, de la Méditerranée au golfe Persique.
-  P.semer((x, y) => terre(x, y) && CARTE.bord(x, y) < 2.4, [4, 4, 356, 236], {
+  P.semer((x, y) => terre(x, y) && CARTE().bord(x, y) < 2.4, [4, 4, 356, 236], {
     d: 1.2,
     r: 0.85,
     c: "gris",
-    proba: (x, y) => Math.exp(-CARTE.bord(x, y) / 1.4) * fondu(x, y),
+    proba: (x, y) => Math.exp(-CARTE().bord(x, y) / 1.4) * fondu(x, y),
   });
   // La mer, à peine : quelques grains pâles, serrés contre la côte.
-  P.semer((x, y) => (CARTE.zone(x, y) === 1 || CARTE.zone(x, y) === 2) && CARTE.bord(x, y) > 1.5, [4, 4, 356, 236], {
+  P.semer((x, y) => (CARTE().zone(x, y) === 1 || CARTE().zone(x, y) === 2) && CARTE().bord(x, y) > 1.5, [4, 4, 356, 236], {
     d: 2.6,
     r: 0.6,
     c: "pale",
-    proba: (x, y) => (0.12 + 0.88 * Math.exp(-(CARTE.bord(x, y) - 1.5) / 5)) * fondu(x, y),
+    proba: (x, y) => (0.12 + 0.88 * Math.exp(-(CARTE().bord(x, y) - 1.5) / 5)) * fondu(x, y),
   });
   // La zone française, au nord : le Liban, la Syrie, jusqu'à Mossoul.
   P.etape("souffle");

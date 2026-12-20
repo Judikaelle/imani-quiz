@@ -1,5 +1,5 @@
 /* 582d42d8-1ad2-4a80-8ac4-b098c1bb35f4 — Quelle ville, moins peuplée que Zurich ou Genève, fait office de capitale de la Suisse ? → Berne. La Suisse et ses lacs ; Genève puis Zurich, les deux grandes villes, en gros nuages aux deux bouts ; Berne, plus petite, s'allume au carillon entre elles, au centre : la « ville fédérale ». */
-import { dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, dist, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 export const nom = "suisseberne";
 
 // Projection simple : x suit la longitude × cos(46,8°), y suit −latitude.
@@ -81,7 +81,7 @@ function raster(zones: [readonly (readonly [number, number])[], number][]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 la Suisse, 2 ses lacs, 0 ailleurs (le Léman déborde sur la France : il se dessine en entier).
-const CARTE = raster([[SUISSE, 1], [LEMAN, 2], [NEUCHATEL, 2], [ZURICHSEE, 2]]);
+const CARTE = aLaDemande(() => raster([[SUISSE, 1], [LEMAN, 2], [NEUCHATEL, 2], [ZURICHSEE, 2]]));
 
 // Les deux étiquettes, sous Berne, que la terre laisse libres.
 const ETIQ1: [number, number] = [BERNE[0], BERNE[1] + 20];
@@ -91,14 +91,14 @@ const libre = (x: number, y: number) => RAYONS.every(([[cx, cy], R]) => dist(x, 
 
 export const dessin: Dessin = (P) => {
   // Le décor : les lacs.
-  P.semer((x, y) => CARTE.zone(x, y) === 2, [30, 15, 330, 225], { d: 1.1, r: 0.75, c: "bleu", proba: (x, y) => 0.55 + 0.45 * Math.exp(-CARTE.bord(x, y) / 1.5) });
+  P.semer((x, y) => CARTE().zone(x, y) === 2, [30, 15, 330, 225], { d: 1.1, r: 0.75, c: "bleu", proba: (x, y) => 0.55 + 0.45 * Math.exp(-CARTE().bord(x, y) / 1.5) });
   // La Suisse.
   P.etape("souffle");
-  P.semer((x, y) => CARTE.zone(x, y) === 1 && libre(x, y), [30, 15, 330, 225], {
+  P.semer((x, y) => CARTE().zone(x, y) === 1 && libre(x, y), [30, 15, 330, 225], {
     d: 1.6,
     r: 0.7,
     c: "encre",
-    proba: (x, y) => 0.07 + 0.93 * Math.exp(-CARTE.bord(x, y) / 2.4),
+    proba: (x, y) => 0.07 + 0.93 * Math.exp(-CARTE().bord(x, y) / 2.4),
     t: (x) => (0.3 * (x - 30)) / 300,
   });
   // Genève, puis Zurich : les deux grandes villes, aux deux bouts.

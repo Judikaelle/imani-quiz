@@ -1,5 +1,5 @@
 /* 86daacbf-07fe-4d57-b80f-483cd006983b — Lequel des pays scandinaves a le plus vaste territoire en Europe ? → La Suède. La Scandinavie dans une projection qui respecte les aires : la Norvège longue et fine, la Finlande, le Danemark, puis la Suède, la plus vaste, qui s'allume au carillon avec ses 450 000 km². */
-import { type Dessin, type Vie } from "@/lib/dessins/pinceaux";
+import { aLaDemande, type Dessin, type Vie } from "@/lib/dessins/pinceaux";
 import type { Couleur, Pinceau } from "@/lib/dessins/planche";
 export const nom = "scandinaviesuede";
 
@@ -137,7 +137,7 @@ function raster(zones: (readonly (readonly [number, number])[])[]) {
   return { zone: (x: number, y: number) => zone[cellule(x, y)], bord: (x: number, y: number) => bord[cellule(x, y)] / RES };
 }
 // 1 la Norvège, 2 la Suède, 3 la Finlande, 4 à 8 le Danemark ; 0 la mer.
-const CARTE = raster([NORVEGE, SUEDE, FINLANDE, ...DANEMARK].map((p) => p.map(pt)));
+const CARTE = aLaDemande(() => raster([NORVEGE, SUEDE, FINLANDE, ...DANEMARK].map((p) => p.map(pt))));
 const boiteDe = (pays: [number, number][][]) => {
   const xy = pays.flat().map(pt);
   const xs = xy.map((p) => p[0]), ys = xy.map((p) => p[1]);
@@ -147,11 +147,11 @@ const boiteDe = (pays: [number, number][][]) => {
 /** Un pays : un bord serré, un dedans clairsemé. */
 function pays(P: Pinceau, zones: number[], polys: [number, number][][], c: Couleur, fond: number) {
   const b = boiteDe(polys);
-  P.semer((x, y) => zones.includes(CARTE.zone(x, y)), b, {
+  P.semer((x, y) => zones.includes(CARTE().zone(x, y)), b, {
     d: 1.25,
-    r: (x, y) => (CARTE.bord(x, y) < 1.3 ? 0.8 : 0.62),
+    r: (x, y) => (CARTE().bord(x, y) < 1.3 ? 0.8 : 0.62),
     c,
-    proba: (x, y) => (CARTE.bord(x, y) < 1.3 ? 1 : fond + (1 - fond) * Math.exp(-CARTE.bord(x, y) / 1.6)),
+    proba: (x, y) => (CARTE().bord(x, y) < 1.3 ? 1 : fond + (1 - fond) * Math.exp(-CARTE().bord(x, y) / 1.6)),
     t: (_x, y) => (0.35 * (y - b[1])) / (b[3] - b[1]),
   });
 }
