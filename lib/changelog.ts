@@ -142,8 +142,30 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.7",
+    date: "2026-12-20",
+    heure: "15:54",
+    pousseur: "Pierre",
+    title: "L'administration se réveille huit fois plus léger",
+    entries: [
+      {
+        kind: "correctif", coulisses: true,
+        text: "**Ouvrir l'administration sur un serveur endormi coûte 0,27 s de calcul au lieu de 2,2** (mesuré en local) : la page chargeait le catalogue des dessins, dont les cartes se calculent au chargement, pour un tableau de bord qui n'en montre aucun. Seul l'onglet Contenu le charge encore (components/debug/contenu.ts), et un test refuse qu'il revienne.",
+      },
+      {
+        kind: "correctif", coulisses: true,
+        text: "**Le tunnel d'arrivée ne compte plus deux fois la même personne** quand elle joue l'essai avant que le serveur ait répondu à l'accueil : chaque envoi revenait avec son propre numéro de visiteur, et la source de l'arrivée se perdait. Les envois partent désormais l'un après l'autre.",
+      },
+      {
+        kind: "correctif", coulisses: true,
+        text: "**Une base locale verrouillée fait attendre, pas échouer** : le parcours du tunnel lit le fichier où le serveur écrit, et tombait par moments sur « database is locked ». Et le parcours des erreurs rouvre sa propre partie, plus la première de l'Historique, qui pouvait être celle d'un autre parcours.",
+      },
+    ],
+  },
+  {
     version: "1.5.6",
     date: "2026-12-20",
+    heure: "13:34",
     pousseur: "Pierre",
     title: "L'administration ne mange plus le calcul, et dit les limites de Vercel",
     entries: [

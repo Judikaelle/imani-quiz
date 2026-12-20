@@ -13,6 +13,7 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
   test.setTimeout(180_000);
   await seConnecter(page, "Pierre", "pierre");
   await partieContreUnBot(page);
+  const partie = new URL(page.url()).pathname;
 
   // Cinq erreurs assénées : « B » rate à coup sûr sur le corpus des
   // parcours, et la certitude haute est ce que l'écran met en avant. La
@@ -40,7 +41,8 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
   // La partie se rouvre depuis l'Historique, et le retour y ramène — il
   // menait à Jouer (1er novembre 2026).
   await page.goto("/historique");
-  await page.locator('a[href*="depuis=historique"]').first().click();
+  // La sienne, pas la première de la liste : d'autres parcours jouent sous ce compte, et leur séance en cours n'a pas de retour.
+  await page.locator(`a[href^="${partie}?depuis=historique"]`).first().click();
   await page.waitForURL(/depuis=historique/, { timeout: 20_000 });
   await page.getByRole("button", { name: "Retour vers Historique" }).click();
   await page.waitForURL("/historique", { timeout: 20_000 });

@@ -5,9 +5,6 @@ import { AstucesDeLot } from "@/components/debug/astuces-de-lot";
 import { BancDeLArene } from "@/components/debug/banc-de-l-arene";
 import { JournalErreurs } from "@/components/debug/journal-erreurs";
 import { ReseauPanel } from "@/components/debug/reseau-panel";
-import { ProgressionDuCorpus } from "@/components/debug/progression-du-corpus";
-import { QuestionsTable } from "@/components/debug/questions-table";
-import { RevueDesDessins } from "@/components/debug/revue-des-dessins";
 import { AutocollantAEprouver } from "@/components/debug/autocollant-a-eprouver";
 import { BoiteDeReception, type VueDeLaBoite } from "@/components/debug/boite-de-reception";
 import { Bloc, Coque, EnTete, Pastilles } from "@/components/debug/coque";
@@ -47,9 +44,7 @@ import {
   STATUTS,
   type Statut,
 } from "@/lib/debug/questions";
-import { chargerLaProgression, resteDemande } from "@/lib/debug/progression";
 import { dernieresRetouches } from "@/lib/debug/retouche";
-import { chargerLaRevueDesDessins } from "@/lib/debug/revue-des-dessins";
 import { compterARelire, getCorpusStats } from "@/lib/debug/stats";
 import { navTransition } from "@/lib/nav/transition";
 import { listQuizThemes } from "@/lib/quiz/queries";
@@ -120,7 +115,9 @@ export default async function DebugPage({
   const doute = filtreDeDouteDemande(params.doute);
   const origine = ORIGINES.includes(params.origine as Origine) ? (params.origine as Origine) : null;
   const dessin = params.dessin === "avec" ? "avec" : null;
-  const reste = resteDemande(params.reste);
+  // À la demande : ce fichier charge tous les dessins (voir components/debug/contenu.ts).
+  const contenu = onglet === "contenu" ? await import("@/components/debug/contenu") : null;
+  const reste = contenu?.resteDemande(params.reste) ?? null;
   const page = Math.max(1, Number(params.page) || 1);
 
   /*
@@ -134,7 +131,7 @@ export default async function DebugPage({
   const corpusOuvert = section === "corpus";
   const tableauOuvert = onglet === "tableau";
   // La progression d'abord : c'est elle qui sait ce qui reste, que la fouille liste.
-  const avancee = corpusOuvert ? await chargerLaProgression() : null;
+  const avancee = contenu && corpusOuvert ? await contenu.chargerLaProgression() : null;
   const [corpus, tousLesThemes, trouvees] = await Promise.all([
     corpusOuvert ? getCorpusStats() : null,
     corpusOuvert ? listQuizThemes() : [],
@@ -186,7 +183,7 @@ export default async function DebugPage({
   const urlDeSante = `${hote.startsWith("localhost") || hote.startsWith("127.") ? "http" : "https"}://${hote}/api/sante`;
 
   // Debug › Contenu › Dessins : une requête, toutes les questions dessinées d'un coup.
-  const revue = section === "dessins" ? await chargerLaRevueDesDessins() : null;
+  const revue = contenu && section === "dessins" ? await contenu.chargerLaRevueDesDessins() : null;
 
   // Debug › Joueurs : quatre lectures bornées, seulement ici.
   const joueurs = onglet === "joueurs" ? await chargerLesJoueurs() : null;
@@ -295,12 +292,12 @@ export default async function DebugPage({
                 </div>
               </section>
 
-              {avancee && <ProgressionDuCorpus progression={avancee} reste={reste} />}
+              {contenu && avancee && <contenu.ProgressionDuCorpus progression={avancee} reste={reste} />}
 
-              {trouvees && (
+              {contenu && trouvees && (
                 <section>
                   <h2 className="mb-3 text-[15px] font-semibold">Les questions</h2>
-                  <QuestionsTable
+                  <contenu.QuestionsTable
                     questions={trouvees.questions}
                     total={trouvees.total}
                     statut={statut}
@@ -334,7 +331,7 @@ export default async function DebugPage({
                 ]}
               />
               {relecture && <AstucesDeLot {...relecture} />}
-              {revue && <RevueDesDessins {...revue} />}
+              {contenu && revue && <contenu.RevueDesDessins {...revue} />}
             </>
           )}
 

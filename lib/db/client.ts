@@ -51,7 +51,8 @@ function relireApresUneCoupure(client: Client): Client {
 function connect(url: string, authToken: string | undefined): DrizzleDb {
   const existing = cached.get(url);
   if (existing) return existing;
-  const db = drizzle(relireApresUneCoupure(createClient({ url, authToken, fetch: fetchWithTimeout })), { schema });
+  // `timeout` ne vaut que pour un fichier local, que les parcours lisent pendant que le serveur y écrit : sans lui, « database is locked » tombe aussitôt.
+  const db = drizzle(relireApresUneCoupure(createClient({ url, authToken, fetch: fetchWithTimeout, timeout: 5_000 })), { schema });
   cached.set(url, db);
   return db;
 }

@@ -22,11 +22,20 @@ test("les cinq étapes d'une première visite s'écrivent, une fois chacune", as
     if (!("__pad" in window)) Object.defineProperty(navigator, "getGamepads", { value: () => [], configurable: true });
   });
 
+  // Un réseau lent : l'essai est joué avant que le serveur ait répondu à l'accueil. Les deux étapes doivent rester au même visiteur.
+  await page.route("**/api/arrivee", async (route) => {
+    if (route.request().postDataJSON().etape === "accueil") await new Promise((f) => setTimeout(f, 1_500));
+    await route.continue();
+  });
+
   await page.goto("/", { referer: "https://www.google.fr/search?q=quiz" });
   const essai = page.locator("section[aria-labelledby=essai]");
+  const essaiNote = page.waitForResponse((r) => r.url().includes("/api/arrivee") && r.request().postDataJSON().etape === "essai");
   await essai.getByRole("button", { name: "Trois" }).click();
   await essai.getByRole("button", { name: /Les yeux fermés/ }).click();
   await expect(essai.getByText("Bonne réponse !")).toBeVisible();
+  // Personne ne choisit un pseudo dans la seconde et demie : le robot, si.
+  await essaiNote;
 
   await page.getByRole("link", { name: /Jouer/ }).first().click();
   await page.getByLabel("Ton pseudo", { exact: true }).fill("Arrivante");
@@ -40,7 +49,8 @@ test("les cinq étapes d'une première visite s'écrivent, une fois chacune", as
   expect(visiteur?.value).toMatch(/^[0-9a-f-]{36}$/);
   expect(visiteur?.httpOnly).toBe(true);
 
-  const base = createClient({ url: E2E_ENV.TURSO_DUEL_DATABASE_URL });
+  // Le serveur écrit dans ce même fichier, et les autres parcours aussi : on attend son tour plutôt que d'échouer sur « database is locked ».
+  const base = createClient({ url: E2E_ENV.TURSO_DUEL_DATABASE_URL, timeout: 5_000 });
   const lire = async () =>
     (await base.execute({ sql: "select etape, appareil, source, langue from etape_d_arrivee where visiteur = ? order by quand_ms", args: [visiteur!.value] })).rows.map(
       (r) => `${r.etape} ${r.appareil} ${r.source} ${r.langue}`,
