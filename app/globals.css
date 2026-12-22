@@ -7480,6 +7480,80 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   }
 }
 
+/* La fin au téléphone (22/12) : ma figure saute, le titre claque ; à la
+   victoire, un halo d'or tourne derrière elle ; à la dernière place, elle
+   penche la tête — sans moquerie. */
+.fin-au-telephone__figure {
+  animation: fin-tel-saut 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.fin-au-telephone h1 {
+  animation: fin-tel-claque 0.55s 0.25s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+}
+.fin-au-telephone--victoire .fin-au-telephone__figure::before,
+.fin-au-telephone--victoire-partagee .fin-au-telephone__figure::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--candy-gold) 55%, transparent) 0 10deg, transparent 10deg 30deg);
+  mask-image: radial-gradient(closest-side, black 35%, transparent);
+  animation: fin-tel-halo 9s linear infinite;
+}
+.fin-au-telephone--derniere .fin-au-telephone__figure {
+  animation:
+    fin-tel-saut 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both,
+    fin-tel-penche 3.4s 1s ease-in-out infinite;
+}
+@keyframes fin-tel-saut {
+  0% {
+    translate: 0 2rem;
+    scale: 0.6;
+    opacity: 0;
+  }
+  60% {
+    translate: 0 -0.6rem;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes fin-tel-claque {
+  0% {
+    scale: 1.8;
+    opacity: 0;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes fin-tel-halo {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes fin-tel-penche {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: -9deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fin-au-telephone__figure,
+  .fin-au-telephone h1,
+  .fin-au-telephone--derniere .fin-au-telephone__figure,
+  .fin-au-telephone--victoire .fin-au-telephone__figure::before,
+  .fin-au-telephone--victoire-partagee .fin-au-telephone__figure::before {
+    animation: none;
+  }
+}
+
 /* L'invitation au mode télé (22/12) : la télé respire, les deux téléphones
    se penchent vers elle à tour de rôle — de quoi donner envie d'essayer. */
 .tele-invitation {

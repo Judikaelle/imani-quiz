@@ -127,29 +127,37 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
   await expect(tele.locator("[data-emote-a-la-tele]")).toContainText("😂", { timeout: 10_000 });
   await capture(tele, "5-tele-projecteur-reaction");
 
-  // La télécommande passe à la question suivante ; le téléphone montre alors
-  // la question d'avant — son résultat et le classement —, jamais celle en cours.
-  // (La télé a pu passer la première d'elle-même : on part de là où elle en est.)
-  const resultat = lea.locator("[data-resultat-au-telephone]");
-  const dejaVue = (await resultat.count()) ? Number(await resultat.getAttribute("data-resultat-au-telephone")) : 0;
+  // La télécommande passe à la question suivante. Le téléphone ne dit rien
+  // du verdict pendant le projecteur — ni juste, ni raté, ni points : la
+  // télé ne l'a peut-être pas encore montré.
   await lea.locator("[data-avancer-depuis-le-telephone]").click();
-  await expect(lea.locator(`[data-resultat-au-telephone="${dejaVue + 1}"]`)).toBeVisible({ timeout: 20_000 });
-  await expect(lea.locator("[data-classement-au-telephone]")).toHaveCount(2);
-  await capture(lea, "6-telephone-resultat");
+  await lea.waitForTimeout(4_000);
+  await expect(projecteurSurLeTelephone).toBeVisible();
+  await expect(lea.getByText(/Juste !|Raté|Pas de réponse/)).toHaveCount(0);
+  await expect(lea.getByText(/^[+−-]\d+$/)).toHaveCount(0);
+  await capture(lea, "6-telephone-projecteur");
 
-  // Jusqu'au classement, toujours depuis le téléphone.
-  const classementLea = lea.locator("[data-classement]");
+  // Jusqu'à la fin, toujours depuis le téléphone. Le classement entier est
+  // sur la télé ; chaque téléphone ne dit que comment ça s'est fini pour lui.
+  const finLea = lea.locator("[data-fin-au-telephone]");
   await expect
     .poll(
       async () => {
         const bouton = lea.locator("[data-avancer-depuis-le-telephone]");
         if (await bouton.isVisible().catch(() => false)) await bouton.click().catch(() => {});
-        return classementLea.count();
+        return finLea.count();
       },
       { timeout: 120_000, intervals: [1_500] },
     )
-    .toBe(2);
-  await expect(ines.locator("[data-classement]")).toHaveCount(2, { timeout: 30_000 });
+    .toBe(1);
+  await expect(ines.locator("[data-fin-au-telephone]")).toHaveCount(1, { timeout: 30_000 });
+  await expect(tele.locator("[data-classement]")).toHaveCount(2, { timeout: 30_000 });
+  await expect(lea.locator("[data-classement]")).toHaveCount(0);
+  const issues = [await finLea.getAttribute("data-fin-au-telephone"), await ines.locator("[data-fin-au-telephone]").getAttribute("data-fin-au-telephone")].sort();
+  // À deux : une victoire et une dernière place, ou une victoire partagée.
+  expect([["derniere", "victoire"], ["victoire-partagee", "victoire-partagee"]]).toContainEqual(issues);
+  await capture(lea, "7-telephone-fin");
+  await capture(ines, "7-telephone-fin-ines");
 
   // « Rejouer », depuis la télécommande : tout le monde passe au salon
   // suivant, déjà assis, sans rescanner.

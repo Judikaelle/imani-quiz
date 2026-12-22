@@ -142,6 +142,26 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.6.3",
+    date: "2026-12-22",
+    heure: "22:45",
+    pousseur: "Tony",
+    title: "Le téléphone garde le suspense",
+    titleEn: "The phone keeps the suspense",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Le téléphone ne gâche plus le verdict** : pendant le projecteur, il ne montre plus ni juste, ni raté, ni le détail des points — on le lisait avant que la télé ait fini. Il dit seulement de regarder la télé, avec la télécommande et les réactions.",
+        en: "**The phone no longer spoils the verdict**: during the projector it no longer shows right, wrong or the points breakdown — you could read it before the TV had finished. It just says to watch the TV, with the remote and the reactions.",
+      },
+      {
+        kind: "changement",
+        text: "**La fin, au téléphone** : plus le classement entier, qui est sur la télé, mais un petit écran à soi — « 🏆 Victoire ! », « 🥈 2ᵉ place ! », « 🫶 Dernière place… » —, sa figure qui saute, et un mot pour la revanche.",
+        en: "**The end, on the phone**: no more full ranking, which is on the TV, but a small screen of your own — \"🏆 Victory!\", \"🥈 2nd place!\", \"🫶 Last place…\" — your figure jumping, and a word for the rematch.",
+      },
+    ],
+  },
+  {
     version: "1.6.2",
     date: "2026-12-22",
     heure: "22:10",

@@ -7,7 +7,7 @@ import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { etatDePartiePourLecteur } from "./etat";
 import { avancerReveal } from "./jeu";
 import { doitArbitrerMulti, meneurDe, peutMenerLeReveal } from "./regles";
-import { chefDeTable, peutPiloter } from "./ecran-tele";
+import { chefDeTable, issueAuTelephone, peutPiloter } from "./ecran-tele";
 import {
   basculerEcranTele,
   creerPartie,
@@ -289,3 +289,27 @@ describe("les emotes devant une télé", () => {
     assert.equal((await joueursDe(db, id)).find((x) => x.username === LEA)?.emote, "😂");
   });
 });
+
+describe("ce que le téléphone dit à la fin", () => {
+  it("gagne seul, ou partage la victoire", () => {
+    assert.equal(issueAuTelephone(1, [1, 2, 3]), "victoire");
+    assert.equal(issueAuTelephone(1, [1, 1, 3]), "victoire-partagee");
+  });
+
+  it("console la dernière place plutôt que de fêter un podium, même à deux ou trois", () => {
+    assert.equal(issueAuTelephone(2, [1, 2]), "derniere");
+    assert.equal(issueAuTelephone(3, [1, 2, 3]), "derniere");
+    assert.equal(issueAuTelephone(4, [1, 2, 2, 4]), "derniere");
+  });
+
+  it("fête le podium, et laisse le reste au milieu", () => {
+    assert.equal(issueAuTelephone(2, [1, 2, 3]), "podium");
+    assert.equal(issueAuTelephone(3, [1, 2, 3, 4, 5]), "podium");
+    assert.equal(issueAuTelephone(4, [1, 2, 3, 4, 5]), "milieu");
+  });
+
+  it("une table à égalité parfaite gagne toute ensemble", () => {
+    assert.equal(issueAuTelephone(1, [1, 1]), "victoire-partagee");
+  });
+});
+

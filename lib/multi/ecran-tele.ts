@@ -67,3 +67,25 @@ export function chefDeTable(partie: PartieAvecEcran, assis: readonly AssisAvecRo
 export function peutPiloter(partie: PartieAvecEcran, assis: readonly AssisAvecRole[], username: string): boolean {
   return partie.hostUsername === username || chefDeTable(partie, assis) === username;
 }
+
+/**
+ * Ce que le téléphone dit à la fin, quand la télé a fini son récap (Tony,
+ * 22 décembre 2026) : « juste un truc du genre gagné, perdu, deuxième,
+ * troisième ; un petit écran rigolo, d'encouragement ». Le classement entier
+ * est sur la télé — le téléphone n'en garde que ce qui me regarde.
+ */
+export type IssueAuTelephone = "victoire" | "victoire-partagee" | "podium" | "milieu" | "derniere";
+
+/**
+ * Mon issue, d'après mon rang et ceux de la table (ex æquo : même rang).
+ *
+ * Premier rang avant tout ; puis la dernière place — à deux, la deuxième
+ * place est une défaite, et elle se console autrement qu'un podium ; puis
+ * le podium ; le reste est le milieu. Une table à égalité parfaite gagne
+ * toute ensemble, elle n'a pas de dernière place.
+ */
+export function issueAuTelephone(monRang: number, rangs: readonly number[]): IssueAuTelephone {
+  if (monRang === 1) return rangs.filter((r) => r === 1).length > 1 ? "victoire-partagee" : "victoire";
+  if (monRang === Math.max(...rangs)) return "derniere";
+  return monRang <= 3 ? "podium" : "milieu";
+}

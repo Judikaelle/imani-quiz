@@ -29,7 +29,7 @@ import {
   PiedDeLaTele,
   QrDeLaTable,
   InvitationALaTele,
-  ResultatAuTelephone,
+  FinAuTelephone,
   TableDeLaTele,
   Telecommande,
   useEcranAllume,
@@ -427,12 +427,6 @@ export function MultiPlay({
               {derniere ? t.multi.tele.voirLeClassement : t.multi.tele.questionSuivante}
             </button>
           )}
-          <ResultatAuTelephone
-            recap={resultats.recap}
-            revealIndex={etat.revealIndex}
-            username={username}
-            avatarDe={(u) => etat.joueurs.find((j) => j.username === u)?.avatar ?? null}
-          />
           <PaveDEmotes onEmote={reagir} />
         </ManetteEnAttente>,
       );
@@ -462,6 +456,16 @@ export function MultiPlay({
         {manette && <PaveDEmotes onEmote={reagir} />}
       </div>
     ) : undefined;
+    // Le téléphone devant une télé : pas le classement entier — il est sur
+    // la télé —, seulement comment ça s'est fini pour moi.
+    if (manette) {
+      return enveloppe(
+        <div data-manette-en-attente="" className="relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-8 px-5 py-16 text-center">
+          <FinAuTelephone classement={resultats.classement} username={username} avatar={moi?.avatar ?? null} partieId={partieId} />
+          {piedDeLaTele}
+        </div>,
+      );
+    }
     return enveloppe(
       <>
         {tele && <EmotesDeLaTable joueurs={etat.joueurs} />}

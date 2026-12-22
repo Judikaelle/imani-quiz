@@ -6,12 +6,14 @@ import QRCode from "qrcode";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
-import type { EtatDePartie, JoueurVu, LigneDeRecap } from "@/lib/multi/etat";
+import type { EtatDePartie, JoueurVu } from "@/lib/multi/etat";
+import type { LigneDeClassement } from "@/lib/multi/scoring";
+import { type IssueAuTelephone, issueAuTelephone } from "@/lib/multi/ecran-tele";
+import { graineDe } from "@/lib/multi/ordre-des-tuiles";
 import { REACTIONS } from "@/lib/figure/emotes";
 import { estBot } from "@/lib/multi/bots";
 import { CRANS } from "@/lib/multi/reglages-du-salon";
 import { BOTS_DU_SALON } from "@/components/multi/tuiles-du-salon";
-import { rangsDe } from "@/lib/multi/reveal";
 import { copierLeLienDInvitation } from "@/components/quiz/duel-menu";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 
@@ -491,80 +493,60 @@ export function Telecommande({
   );
 }
 
+/** Écrites en entier : le test des styles cherche chaque classe dans le code. */
+const CLASSE_DE_L_ISSUE: Record<IssueAuTelephone, string> = {
+  victoire: "fin-au-telephone--victoire",
+  "victoire-partagee": "fin-au-telephone--victoire-partagee",
+  podium: "",
+  milieu: "",
+  derniere: "fin-au-telephone--derniere",
+};
+
 /**
- * Ce que le téléphone montre pendant le projecteur : sa dernière question
- * dévoilée — juste ou raté, et le détail des points — et le classement après
- * elle.
- *
- * TOUJOURS LA QUESTION D'AVANT, jamais celle que la télé montre : son verdict
- * tombe au milieu d'une frise que seule la télé calcule (trappes, chutes,
- * moments de la confiance), et le téléphone l'aurait gâché en l'annonçant
- * avant. La question d'avant, elle, la télé l'a dévoilée.
+ * La fin, au téléphone (Tony, 22 décembre 2026) : le classement entier est
+ * sur la télé ; le téléphone dit seulement comment ça s'est fini pour moi —
+ * victoire, podium, dernière place —, en grand, avec ma figure et un mot
+ * pour la suite. La phrase est tirée de la partie : la même à chaque
+ * rafraîchissement, une autre à la partie suivante.
  */
-export function ResultatAuTelephone({
-  recap,
-  revealIndex,
+export function FinAuTelephone({
+  classement,
   username,
-  avatarDe,
+  avatar,
+  partieId,
 }: {
-  recap: LigneDeRecap[];
-  revealIndex: number;
+  classement: LigneDeClassement[];
   username: string;
-  avatarDe: (u: string) => string | null;
+  avatar: string | null;
+  partieId: string;
 }) {
-  const m = useT().multi.tele;
-  const index = Math.min(revealIndex, recap.length) - 1;
-  if (index < 0) return <p className="text-sm font-bold text-muted-foreground">{m.premiereAVenir}</p>;
-  const ligne = recap[index];
-  const r = ligne.reponses[username];
-  const points = ligne.points[username] ?? 0;
-  const detail = ligne.detail?.[username];
-  const joueurs = Object.keys(ligne.cumul);
-  const rangs = rangsDe(ligne.cumul, joueurs);
-  const classement = [...joueurs].sort((a, b) => (rangs.get(a) ?? 0) - (rangs.get(b) ?? 0) || ligne.cumul[b] - ligne.cumul[a]);
-  const lignesDuDetail = detail
-    ? (Object.keys(m.lignes) as (keyof typeof m.lignes)[]).filter((k) => detail[k] !== 0).map((k) => ({ k, v: detail[k] }))
-    : [];
+  const m = useT().multi.tele.fin;
+  const moi = classement.find((l) => l.username === username);
+  if (!moi) return null;
+  const n = classement.length;
+  const issue = issueAuTelephone(moi.rang, classement.map((l) => l.rang));
+  const phrases = m.phrases[issue];
+  const phrase = phrases[graineDe(partieId + username) % phrases.length];
+  const titre =
+    issue === "victoire"
+      ? m.victoire
+      : issue === "victoire-partagee"
+        ? m.victoirePartagee
+        : issue === "podium"
+          ? m.podium(moi.rang)
+          : issue === "derniere"
+            ? m.derniere
+            : m.milieu(moi.rang, n);
+  const couleur = issue.startsWith("victoire") ? "var(--candy-gold)" : issue === "podium" ? "var(--candy-p1)" : "var(--foreground)";
   return (
-    <section data-resultat-au-telephone={index + 1} className="flex w-full flex-col gap-4">
-      <div className="candy-card flex flex-col gap-2 p-4" style={{ borderColor: r ? (r.correct ? "var(--candy-win)" : "var(--candy-lose)") : undefined }}>
-        <p className="text-xs font-black uppercase tracking-[0.18em] text-muted-foreground">{m.taQuestion(index + 1)}</p>
-        <p className="flex items-baseline justify-center gap-3">
-          <span className="text-2xl font-black" style={{ color: r ? (r.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)") : undefined }}>
-            {r ? (r.correct ? `✓ ${m.juste}` : `✗ ${m.rate}`) : m.sansReponse}
-          </span>
-          <span data-points-de-la-question={points} className="font-mono text-3xl font-black">
-            {points > 0 ? `+${points}` : points}
-          </span>
-        </p>
-        {lignesDuDetail.length > 0 && (
-          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm font-bold text-muted-foreground">
-            {lignesDuDetail.map(({ k, v }) => (
-              <li key={k}>
-                {m.lignes[k]} <span className="font-mono text-foreground">{v > 0 ? `+${v}` : v}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+    <section data-fin-au-telephone={issue} className={`fin-au-telephone ${CLASSE_DE_L_ISSUE[issue]} flex w-full flex-col items-center gap-3 text-center`}>
+      <div className="fin-au-telephone__figure relative">
+        <FigureDuJoueur avatar={avatar} joueur={username} vivante className="size-28" />
       </div>
-      <div className="candy-card p-3 text-left">
-        <p className="mb-2 text-center text-xs font-black uppercase tracking-[0.18em] text-muted-foreground">{m.classementApres(index + 1)}</p>
-        <ol className="flex flex-col gap-1">
-          {classement.map((u) => (
-            <li
-              key={u}
-              data-classement-au-telephone={u}
-              className="flex items-center gap-2 rounded-xl px-2 py-1 text-sm font-black"
-              style={u === username ? { background: "color-mix(in srgb, var(--candy-gold) 18%, transparent)" } : undefined}
-            >
-              <span className="w-5 font-mono text-muted-foreground">{rangs.get(u)}</span>
-              <FigureDuJoueur avatar={avatarDe(u)} joueur={u} className="size-6" />
-              <span className="min-w-0 flex-1 truncate">{playerName(u)}</span>
-              <span className="font-mono">{ligne.cumul[u]}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <h1 className="candy-title text-5xl leading-[0.95]" style={{ color: couleur }}>
+        {titre}
+      </h1>
+      <p className="max-w-xs text-lg font-black">{phrase}</p>
     </section>
   );
 }
