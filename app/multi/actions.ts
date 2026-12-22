@@ -6,6 +6,8 @@ import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { avancerReveal, miserMulti, repondreMulti } from "@/lib/multi/jeu";
 import {
   basculerEcranTele,
+  rejouerALaTele,
+  retirerDeLaTable,
   choisirAvatarMulti,
   creerPartie,
   type CreerPartieOptions,
@@ -119,4 +121,20 @@ export async function changerDeFormatAction(depuis: { genre: "partie" | "match";
 /** L'hôte retouche questions, temps ou vies au salon — voir modifierReglagesPartie. */
 export async function modifierReglagesAction(partieId: string, reglages: ReglagesDePartie) {
   await modifierReglagesPartie(partieId, await requireUsername(), reglages);
+}
+
+/** Devant une télé : faire sortir de la table un téléphone parti (lib/multi/salle.ts, retirerDeLaTable). */
+export async function retirerDeLaTableAction(partieId: string, cible: string) {
+  await retirerDeLaTable(partieId, await requireUsername(), cible);
+}
+
+/**
+ * « Rejouer » devant une télé : un salon pareil, la table déjà assise. Même
+ * quota qu'une création — c'en est une.
+ */
+export async function rejouerALaTeleAction(partieId: string): Promise<{ id: string } | { refus: string }> {
+  const username = await requireUsername();
+  const refus = await refusDeCreation(username, adresseDe(await headers()));
+  if (refus) return { refus };
+  return rejouerALaTele(partieId, username);
 }

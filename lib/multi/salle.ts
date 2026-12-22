@@ -1,10 +1,10 @@
 import { themeRecevable } from "@/lib/quiz/matieres";
-import { and, desc, eq, gt, inArray, like, notLike } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, isNull, like, notLike } from "drizzle-orm";
 import { DEMO_USERNAME_PREFIX, isDemoUsername } from "@/lib/auth/demo";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur } from "@/lib/db/schema";
 import { BORNES, borner } from "@/lib/duel/bornes";
-import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
+import { AVANCE_DU_DEPART_MS, DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
 import { getDuelDb } from "@/lib/duel/db";
 import { codeNormalise } from "@/lib/duel/entree";
@@ -15,7 +15,7 @@ import { figureDuCompte } from "@/lib/figure/compte";
 import { estFigure, figureDe, paireDe } from "@/lib/figure/figure";
 import { emoteParTexte, peutEmettre } from "@/lib/figure/emotes";
 import { estBot, figuresDesBotsAReprendre, placesDeBots, prochainBot } from "@/lib/multi/bots";
-import { estLaTele, peutVoirLaSalle } from "@/lib/multi/ecran-tele";
+import { estLaTele, peutPiloter, peutVoirLaSalle } from "@/lib/multi/ecran-tele";
 import { prendreUnePlace } from "@/lib/multi/place";
 import {
   bornesDesBots,
@@ -44,7 +44,11 @@ import { dureeDeRevelation, dureeDuBalayage, PASSAGE_D_ENTREE_MS, survivants } f
 /** Les places d'une partie rapide — voir prendreUnePlace. */
 const PLACES = { table: "partie_joueur", cle: "partie_id" } as const;
 
-export type RejoindrePartieResult = { id: string } | { error: "not_found" | "full" };
+/**
+ * `en-cours` : une partie devant une télé qui se joue déjà. Le téléphone qui
+ * arrive en retard attend la suivante — « Rejouer » y fera entrer son lien.
+ */
+export type RejoindrePartieResult = { id: string } | { error: "not_found" | "full" | "en-cours" };
 
 export interface CreerPartieOptions {
   count?: number;
@@ -170,12 +174,25 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   return { id, code };
 }
 
+/** Assez pour suivre une soirée de « Rejouer » : au-delà, le lien est trop vieux. */
+const RELANCES_SUIVIES = 20;
+
 async function entrer(db: DrizzleDb, salle: typeof partie.$inferSelect | undefined, arrivant: string): Promise<RejoindrePartieResult> {
+  // Le lien d'une partie que la télé a relancée mène à la suivante : le QR
+  // code photographié au début de la soirée sert encore à la fin.
+  for (let i = 0; i < RELANCES_SUIVIES && salle?.partieSuivante; i++) {
+    salle = await db.select().from(partie).where(eq(partie.id, salle.partieSuivante)).get();
+  }
   const joueurs = salle ? await joueursDe(db, salle.id) : [];
   const mode = modeDeLaPartie(salle);
   // La télé repasse par le lien d'invitation (son QR code, un onglet rouvert) :
   // elle retrouve sa salle sans s'y asseoir.
   if (salle && estLaTele(salle, arrivant)) return { id: salle.id };
+  // Arrivé pendant la partie, devant une télé : ni « introuvable » ni une
+  // place, mais la suivante — la page d'invitation attend « Rejouer ».
+  if (salle?.ecranTele && salle.status !== "waiting" && salle.status !== "abandoned" && !joueurs.some((j) => j.username === arrivant)) {
+    return { error: "en-cours" };
+  }
   const entree = deciderEntreeMulti(salle, joueurs, arrivant, mode);
   if (entree.quoi === "introuvable") return { error: "not_found" };
   if (entree.quoi === "complet") return { error: "full" };
@@ -251,6 +268,71 @@ export async function basculerEcranTele(partieId: string, username: string, tele
   await db.update(partie).set({ ecranTele: false }).where(eq(partie.id, partieId)).run();
   await rhabillerLesBots(db, partieId);
   return { ok: true };
+}
+
+/**
+ * Devant une télé, faire sortir quelqu'un de la table : un téléphone parti
+ * pour de bon (batterie, appel, départ) ferait attendre toute la table
+ * jusqu'au repli du chrono, à chaque question.
+ *
+ * La télé ou le chef de table, jamais sur soi-même ; un bot sort par
+ * retirerBot. C'est le départ ordinaire, comme si la personne avait quitté
+ * (quitterPartie) : au salon on libère la place, en jeu on la marque partie.
+ */
+export async function retirerDeLaTable(partieId: string, username: string, cible: string) {
+  if (cible === username || estBot(cible)) return;
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue || !lue.partie.ecranTele || !peutPiloter(lue.partie, lue.joueurs, username)) return;
+  if (!lue.joueurs.some((j) => j.username === cible && !j.abandonne)) return;
+  await quitterPartie(partieId, cible);
+}
+
+/**
+ * « Rejouer », devant une télé : un nouveau salon, réglé comme celui-ci, où
+ * toute la table est déjà assise. Personne ne rescanne : les téléphones qui
+ * sondent encore la partie finie lisent `partieSuivante` et y passent.
+ *
+ * Une seule suite par partie : la télé et le chef de table peuvent appuyer
+ * ensemble, et la seconde demande retrouve la suite de la première au lieu
+ * d'en ouvrir une autre (l'écriture ne vaut que si la place est libre).
+ */
+export async function rejouerALaTele(partieId: string, username: string): Promise<{ id: string } | { refus: "interdit" }> {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue) return { refus: "interdit" };
+  const { partie: p, joueurs } = lue;
+  if (!p.ecranTele || p.status !== "finished" || !peutPiloter(p, joueurs, username)) return { refus: "interdit" };
+  if (p.partieSuivante) return { id: p.partieSuivante };
+
+  const bots = joueurs.filter((j) => estBot(j.username));
+  const restent = joueurs.filter((j) => !estBot(j.username) && !j.abandonne);
+  const { id } = await creerPartie(
+    p.hostUsername,
+    { count: p.questionIds.length, timerSeconds: p.timerSeconds, theme: p.theme, bots: bots.length },
+    langueDeLaPartie(p),
+  );
+  // La télé ne s'assied pas ; la table, si — dans l'ordre d'arrivée, donc
+  // avec le même chef de table, et chacun avec sa figure de la partie.
+  const maintenant = Date.now();
+  await db.batch([
+    db.update(partie).set({ ecranTele: true }).where(eq(partie.id, id)),
+    db.delete(partieJoueur).where(and(eq(partieJoueur.partieId, id), eq(partieJoueur.username, p.hostUsername))),
+    ...restent.map((j, i) =>
+      db.insert(partieJoueur).values({ partieId: id, username: j.username, avatar: j.avatar, joinedAtMs: maintenant - restent.length + i }),
+    ),
+  ]);
+  await rhabillerLesBots(db, id);
+  const liee = await db
+    .update(partie)
+    .set({ partieSuivante: id })
+    .where(and(eq(partie.id, partieId), isNull(partie.partieSuivante)))
+    .run();
+  if (liee.rowsAffected > 0) return { id };
+  // L'autre appui est passé entre-temps : on ferme notre doublon et on rejoint le sien.
+  await db.update(partie).set({ status: "abandoned" as const }).where(eq(partie.id, id)).run();
+  const gagnante = await db.select({ suite: partie.partieSuivante }).from(partie).where(eq(partie.id, partieId)).get();
+  return gagnante?.suite ? { id: gagnante.suite } : { refus: "interdit" };
 }
 
 /**
@@ -331,7 +413,9 @@ export async function emettreEmoteMulti(partieId: string, username: string, emot
   if (!emoteParTexte(emote)) return;
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
-  if (!lue || lue.partie.status !== "playing") return;
+  // Devant une télé, on réagit aussi pendant le projecteur : c'est là qu'on rit.
+  const enJeu = lue?.partie.status === "playing" || (lue?.partie.status === "finished" && !!lue.partie.ecranTele);
+  if (!lue || !enJeu) return;
   const moi = lue.joueurs.find((j) => j.username === username);
   const maintenant = Date.now();
   if (!moi || moi.abandonne || !peutEmettre(moi, emote, maintenant)) return;
@@ -358,7 +442,7 @@ async function rhabillerLesBots(db: DrizzleDb, partieId: string) {
 export async function ajouterBot(partieId: string, username: string) {
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
-  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  if (!lue || lue.partie.status !== "waiting" || !peutPiloter(lue.partie, lue.joueurs, username)) return;
   const mode = modeDeLaPartie(lue.partie);
   if (lue.joueurs.length >= plafondDe(mode)) return;
   const silhouettes = new Set(lue.joueurs.map((j) => paireDe(figureDe(j.avatar, j.username))));
@@ -381,7 +465,7 @@ export async function retirerBot(partieId: string, username: string, bot: string
   if (!estBot(bot)) return;
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
-  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  if (!lue || lue.partie.status !== "waiting" || !peutPiloter(lue.partie, lue.joueurs, username)) return;
   await db
     .delete(partieJoueur)
     .where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, bot)))
@@ -397,7 +481,7 @@ export async function retirerBot(partieId: string, username: string, bot: string
 export async function reglerLesBots(partieId: string, username: string, cible: number) {
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
-  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  if (!lue || lue.partie.status !== "waiting" || !peutPiloter(lue.partie, lue.joueurs, username)) return;
   const mode = modeDeLaPartie(lue.partie);
   const voulus = borner(cible, bornesDesBots(mode));
   const bots = lue.joueurs.filter((j) => estBot(j.username));
@@ -450,7 +534,7 @@ export interface ReglagesDePartie {
 export async function modifierReglagesPartie(partieId: string, username: string, reglages: ReglagesDePartie) {
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
-  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  if (!lue || lue.partie.status !== "waiting" || !peutPiloter(lue.partie, lue.joueurs, username)) return;
   const p = lue.partie;
   const royale = modeDeLaPartie(p) === "royale";
 
@@ -494,7 +578,7 @@ export async function modifierReglagesPartie(partieId: string, username: string,
 export async function lancerPartie(partieId: string, username: string) {
   const db = getDuelDb();
   const lue = await partiePourJoueur(db, partieId, username);
-  if (!lue || lue.partie.status !== "waiting" || lue.partie.hostUsername !== username) return;
+  if (!lue || lue.partie.status !== "waiting" || !peutPiloter(lue.partie, lue.joueurs, username)) return;
   if (joueursActifs(lue.joueurs).length < MULTI_MIN_JOUEURS) return;
   const premiere = lue.partie.questionIds[0];
   const enonce = (await getQuestionsByIds([premiere], langueDeLaPartie(lue.partie))).get(premiere)?.question ?? "";
@@ -502,7 +586,11 @@ export async function lancerPartie(partieId: string, username: string) {
     .update(partie)
     .set({
       status: "playing" as const,
-      questionStartedAt: nextWholeSecond(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
+      // La royale garde son « 3, 2, 1 » nu : l'annonce et la phrase de la
+      // confiance sont celles d'une table de 2 à 8 (Tony, 22/12).
+      questionStartedAt: nextWholeSecond(
+        Date.now() + (lue.partie.modeDeJeu === "royale" ? DUEL_COUNTDOWN_SECONDS * 1000 : AVANCE_DU_DEPART_MS) + lectureDe(enonce),
+      ),
     })
     .where(and(eq(partie.id, partieId), eq(partie.status, "waiting")))
     .run();

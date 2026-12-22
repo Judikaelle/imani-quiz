@@ -155,8 +155,48 @@ export const CHANGELOG: Release[] = [
         en: "**The TV screen**: in a quick game's lobby, \"Screen › TV 📺\" turns your screen into the one the whole table watches. It leaves the table and shows a QR code: everyone scans it with their phone, picks a nickname, and plays from their phone, answer and confidence kept secret. The TV shows the question in large, who has answered, then the projector and the ranking; sound only comes from it. From 2 to 8, with or without an account.",
       },
       {
+        kind: "ajout",
+        text: "**La télécommande** : le premier téléphone arrivé règle et lance la partie, puis passe le projecteur — personne n'a à se lever jusqu'à la souris de la télé. La télé dit qui la tient.",
+        en: "**The remote**: the first phone to arrive sets up and starts the game, then moves the projector along — nobody has to get up and reach the TV's mouse. The TV shows who holds it.",
+      },
+      {
+        kind: "ajout",
+        text: "**Ton résultat et le classement sur ton téléphone** pendant le projecteur : juste ou raté, le détail des points, et le classement après la question que la télé vient de dévoiler — jamais avant elle.",
+        en: "**Your result and the ranking on your phone** during the projector: correct or missed, the points breakdown, and the ranking after the question the TV just revealed — never ahead of it.",
+      },
+      {
+        kind: "ajout",
+        text: "**Réagis depuis ton téléphone** : 😂 🔥 😱 GG… s'affichent sur la télé, au-dessus de ta figure, pendant le projecteur et au classement.",
+        en: "**React from your phone**: 😂 🔥 😱 GG… show up on the TV above your figure, during the projector and on the ranking.",
+      },
+      {
+        kind: "ajout",
+        text: "**« Rejouer » garde la table** : un nouveau salon aux mêmes réglages, où tout le monde est déjà assis — personne ne rescanne. Qui arrive pendant une partie attend sur sa page et entre dans la suivante.",
+        en: "**“Play again” keeps the table**: a new lobby with the same settings, everyone already seated — nobody scans again. Whoever arrives mid-game waits on the page and joins the next one.",
+      },
+      {
+        kind: "ajout",
+        text: "**Pour la télé** : un tuto de quinze secondes à côté du QR code, le plein écran d'un clic, la question plus grande sur un grand écran, et la croix pour faire sortir un téléphone parti. Le téléphone ne se met plus en veille pendant la partie.",
+        en: "**For the TV**: a fifteen-second tutorial next to the QR code, full screen in one click, a larger question on a big screen, and a cross to remove a phone that left. Phones no longer go to sleep during the game.",
+      },
+      {
+        kind: "changement",
+        text: "**La trappe de l'Arène se voit tomber** : des battants clairs, un trou bien sombre dessous, et trois traits de chaque côté, comme dans un manga, quand elle s'ouvre. Avant, c'était du violet sur du violet. Et de l'air : quelques poussières aspirées dans le trou quand la trappe s'ouvre, et des filets de vent derrière qui retombe du haut.",
+        en: "**You can see the Arena trapdoor drop**: light doors, a deep dark hole beneath, and three manga-style lines on each side as it opens. Before, it was purple on purple. And some air: a few specks of dust sucked into the hole as it opens, and wisps of wind behind whoever drops back from the top.",
+      },
+      {
+        kind: "changement",
+        text: "**Le tuto ne prend plus tout l'écran** : sa fenêtre épouse ce qu'elle montre, et le jeu reste visible derrière, assombri. Les bulles du guide passent du blanc à un **papier crème semé de points dorés**, et la fenêtre s'habille des dessins de Tony : ses motifs et ses fleurs dans un coin, quelques petits dessins au pointillé qui se balancent.",
+        en: "**The tutorial no longer fills the screen**: its window fits what it shows, and the game stays visible behind, dimmed. The guide's speech bubbles go from white to **cream paper sprinkled with golden dots**, and the window is dressed in Tony's drawings: his patterns and flowers in one corner, a few small dotted drawings gently swaying.",
+      },
+      {
+        kind: "changement",
+        text: "**Une partie à plusieurs s'annonce** : « Préparez-vous… ça va partir ! », puis 3, 2, 1, puis « Ayez confiance en vous… mais soyez honnêtes 😉 » avant la première question. Le départ prend quatre secondes de plus ; la Battle Royale garde son « 3, 2, 1 ».",
+        en: "**A multiplayer game announces itself**: “Get ready… here we go!”, then 3, 2, 1, then “Trust yourselves… but be honest 😉” before the first question. The start takes four seconds longer; Battle Royale keeps its plain “3, 2, 1”.",
+      },
+      {
         kind: "ajout", coulisses: true,
-        text: "**Migration 0027 : `partie.ecran_tele`** (booléen, faux par défaut), à appliquer en production avant de déployer. L'hôte d'une télé n'a pas de ligne dans `partie_joueur` ; `estLaTele`/`peutVoirLaSalle` (lib/multi/ecran-tele.ts) lui rendent la main : sonder, lancer, régler, arbitrer, mener le projecteur. Sa sortie en jeu arrête la partie. Refusé en royale et en manche de Playoffs. Nouvelle dépendance `qrcode`. `allowedDevOrigins` accepte `*.trycloudflare.com`, pour essayer en 4G par un tunnel. Tests : lib/multi/ecran-tele.test.ts (9 mutations vues rouges), parcours e2e/ecran-tele.spec.ts.",
+        text: "**Migrations 0027 et 0028 : `partie.ecran_tele`** (booléen, faux par défaut) **et `partie.partie_suivante`** (facultative), à appliquer en production avant de déployer. Le chef de table (`chefDeTable`, `peutPiloter`) remplace « l'hôte seul » dans les réglages, le lancement et le projecteur ; `retirerDeLaTable` ; `rejouerALaTele` (une seule suite, même si deux appuis se croisent) ; un lien d'invitation suit les parties relancées. L'hôte d'une télé n'a pas de ligne dans `partie_joueur` ; `estLaTele`/`peutVoirLaSalle` (lib/multi/ecran-tele.ts) lui rendent la main : sonder, lancer, régler, arbitrer, mener le projecteur. Sa sortie en jeu arrête la partie. Refusé en royale et en manche de Playoffs. Nouvelle dépendance `qrcode`. `allowedDevOrigins` accepte `*.trycloudflare.com`, pour essayer en 4G par un tunnel. Tests : lib/multi/ecran-tele.test.ts (27 tests, 25 mutations vues rouges), parcours e2e/ecran-tele.spec.ts (vu rouge sans le passage au salon suivant).",
       },
     ],
   },

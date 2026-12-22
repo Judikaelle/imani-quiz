@@ -11,7 +11,7 @@ import { arbitrerPartie } from "@/lib/multi/jeu";
 import { meneurDe, type ModeDePartie, vainqueurDeVitesse } from "@/lib/multi/regles";
 import type { QuestionAuProjecteur } from "@/lib/multi/reveal";
 import { estElimine } from "@/lib/multi/royale";
-import { peutVoirLaSalle } from "@/lib/multi/ecran-tele";
+import { chefDeTable, peutVoirLaSalle } from "@/lib/multi/ecran-tele";
 import { joueursDe } from "@/lib/multi/salle";
 import { classer, type LigneDeClassement, scorePartie } from "@/lib/multi/scoring";
 import type { SessionQuestion } from "@/lib/quiz/queries";
@@ -62,6 +62,10 @@ export interface EtatDePartie {
   hostUsername: string;
   /** L'écran de l'hôte est une télé : chacun joue sur son téléphone (lib/multi/ecran-tele.ts). */
   ecranTele: boolean;
+  /** Devant une télé, le téléphone qui tient la télécommande (chefDeTable). Nul ailleurs. */
+  chefDeTable: string | null;
+  /** La partie que la télé a relancée depuis celle-ci : les téléphones y passent. */
+  partieSuivante: string | null;
   status: "waiting" | "playing" | "finished" | "abandoned";
   mode: "qcm" | "libre";
   /**
@@ -233,6 +237,8 @@ export async function lireEtatDePartie(
     code: p.code,
     hostUsername: p.hostUsername,
     ecranTele: !!p.ecranTele,
+    chefDeTable: chefDeTable(p, joueurs),
+    partieSuivante: p.partieSuivante ?? null,
     status: p.status,
     mode: p.mode,
     modeDeJeu: (p.modeDeJeu ?? "classique") as ModeDePartie,

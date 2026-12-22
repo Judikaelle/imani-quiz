@@ -140,6 +140,57 @@ export function TutoDesPoints({
  */
 const LARGEUR_DE_SCENE = 1100;
 const LARGEUR_ETROITE = 480;
+/**
+ * Jusqu'où la scène s'agrandit. Elle remplissait tout l'écran (×1,7 en
+ * 1080p) ; Tony, le 22 décembre 2026 : « la grande tuile qui prend quasiment
+ * tout l'écran, pas très joli », alors que le dessin au milieu reste petit.
+ * La fenêtre épouse désormais sa scène, et le jeu se voit derrière, assombri.
+ */
+const ECHELLE_MAX = 1;
+
+/**
+ * L'habit de la fenêtre (Tony, 22 décembre 2026 : « il faut l'habiller, il
+ * est trop vide », et rappeler la DA — ses fleurs, ses motifs). Le coin haut
+ * gauche de SON grand dessin (public/decors/haut-gauche.webp), teinté et fondu
+ * vers le centre, et quelques-uns de ses petits dessins au pointillé semés le
+ * long du fondu. Derrière la scène, muet, sans rien d'interactif.
+ */
+const PETITS_DESSINS: { dessin: string; x: number; y: number; taille: number; rotation: number; teinte: string; vie: number }[] = [
+  { dessin: "fleur", x: 33, y: 7, taille: 3.4, rotation: -12, teinte: "var(--candy-gold)", vie: 0 },
+  { dessin: "feuille", x: 19, y: 40, taille: 2.6, rotation: 28, teinte: "var(--candy-win)", vie: 1.7 },
+  { dessin: "coeur-vide", x: 41, y: 24, taille: 1.9, rotation: 10, teinte: "var(--candy-lose)", vie: 3.1 },
+  { dessin: "etoile", x: 5, y: 52, taille: 2.3, rotation: -8, teinte: "var(--candy-gold)", vie: 0.9 },
+  { dessin: "soleil", x: 50, y: 6, taille: 2.2, rotation: 0, teinte: "var(--candy-gold)", vie: 2.4 },
+  // Un écho, en bas à droite : le coin d'en face ne reste pas vide.
+  { dessin: "etoile", x: 91, y: 70, taille: 1.8, rotation: 14, teinte: "var(--candy-gold)", vie: 1.3 },
+  { dessin: "coeur-vide", x: 84, y: 84, taille: 1.6, rotation: -10, teinte: "var(--candy-lose)", vie: 2.7 },
+  { dessin: "feuille", x: 95, y: 86, taille: 2.2, rotation: -35, teinte: "var(--candy-win)", vie: 0.4 },
+];
+
+function HabitDuTuto() {
+  return (
+    <div className="tt-habit" aria-hidden="true">
+      <span className="tt-habit-coin" />
+      {PETITS_DESSINS.map((d, i) => (
+        <span
+          key={i}
+          className="tt-habit-dessin"
+          style={{
+            left: `${d.x}%`,
+            top: `${d.y}%`,
+            width: `${d.taille}rem`,
+            height: `${d.taille}rem`,
+            rotate: `${d.rotation}deg`,
+            background: d.teinte,
+            animationDelay: `-${d.vie}s`,
+            maskImage: `url(/decors/${d.dessin}.webp)`,
+            WebkitMaskImage: `url(/decors/${d.dessin}.webp)`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 function FenetreDuTuto({ depart, onFermer }: { depart: IdDeScene; onFermer: () => void }) {
   const t = useT();
@@ -151,6 +202,7 @@ function FenetreDuTuto({ depart, onFermer }: { depart: IdDeScene; onFermer: () =
   usePiegeAFocus(boite, true);
   const cadre = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
+  const narration = useRef<HTMLDivElement>(null);
   const lu = useRef<HTMLParagraphElement>(null);
   const moteur = useRef<Moteur | null>(null);
   /** L'échelle de la scène, lue par le moteur à chaque mesure. */
@@ -176,31 +228,33 @@ function FenetreDuTuto({ depart, onFermer }: { depart: IdDeScene; onFermer: () =
     setEnPause(m.enPause);
   };
 
-  // La scène, composée à sa largeur, mise à l'échelle du cadre : la plus grande
-  // qui tienne, centrée. Recalculée quand la fenêtre ou la scène changent.
+  // La scène, composée à sa largeur, à sa hauteur naturelle, puis mise à
+  // l'échelle de l'écran — sans dépasser ECHELLE_MAX —, et le cadre en prend
+  // exactement la taille : la fenêtre épouse son contenu. Recalculée quand
+  // l'écran ou la scène changent.
   useEffect(() => {
     const c = cadre.current;
     const sc = scene.current;
     if (!c || !sc) return;
     const ajuster = () => {
-      const largeur = c.clientWidth < 760 ? LARGEUR_ETROITE : LARGEUR_DE_SCENE;
+      const largeur = window.innerWidth < 760 ? LARGEUR_ETROITE : LARGEUR_DE_SCENE;
       sc.style.width = `${largeur}px`;
-      // Aussi haute que le cadre, à l'échelle de sa largeur : le sol de la
-      // scène est le bas de la fenêtre, sans bande vide dessous. Si le contenu
-      // dépasse, la scène grandit, et l'échelle baisse pour la faire tenir.
-      const k0 = c.clientWidth / largeur;
-      sc.style.minHeight = `${Math.max(420, Math.floor(c.clientHeight / k0))}px`;
-      const k = Math.max(0.2, Math.min(k0, c.clientHeight / sc.offsetHeight));
+      const dispoL = window.innerWidth - 32;
+      const dispoH = window.innerHeight - 32 - (narration.current?.offsetHeight ?? 80);
+      const k = Math.max(0.2, Math.min(ECHELLE_MAX, dispoL / largeur, dispoH / sc.offsetHeight));
       echelle.current = k;
       sc.style.scale = String(k);
-      sc.style.left = `${Math.max(0, (c.clientWidth - largeur * k) / 2)}px`;
-      sc.style.top = `${Math.max(0, (c.clientHeight - sc.offsetHeight * k) / 2)}px`;
+      c.style.width = `${Math.floor(largeur * k)}px`;
+      c.style.height = `${Math.floor(sc.offsetHeight * k)}px`;
     };
     const suivi = new ResizeObserver(ajuster);
-    suivi.observe(c);
     suivi.observe(sc);
+    window.addEventListener("resize", ajuster);
     ajuster();
-    return () => suivi.disconnect();
+    return () => {
+      suivi.disconnect();
+      window.removeEventListener("resize", ajuster);
+    };
   }, []);
 
   // Le moteur vit autant que la fenêtre.
@@ -275,16 +329,18 @@ function FenetreDuTuto({ depart, onFermer }: { depart: IdDeScene; onFermer: () =
       role="dialog"
       aria-modal="true"
       aria-labelledby="titre-tuto"
-      className="fixed inset-0 z-[60] flex bg-black/80 p-2 sm:p-3"
+      // Le jeu reste visible derrière, assombri : la fenêtre n'est plus tout l'écran.
+      className="fixed inset-0 z-[60] grid place-items-center bg-black/85 p-4"
     >
-      <section className="tt-fenetre candy-card flex min-h-0 w-full flex-col" aria-label={m.ouvrir}>
+      <section className="tt-fenetre candy-card flex max-w-full flex-col" aria-label={m.ouvrir}>
         <div ref={cadre} className="tt-cadre">
+          <HabitDuTuto />
           <div ref={scene} className="tt-scene" />
           <div className="absolute right-3 top-3 z-40">
             <CroixDeFermeture onFermer={onFermer} />
           </div>
         </div>
-        <div className="tt-narration">
+        <div ref={narration} className="tt-narration">
           <h2 id="titre-tuto" className="candy-title text-3xl" style={{ color: "var(--candy-gold)" }}>
             {titre}
             {etape && <small className="tt-etape-de"> · {etape}</small>}

@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
-import type { JoueurVu } from "@/lib/multi/etat";
+import type { EtatDePartie, JoueurVu, LigneDeRecap } from "@/lib/multi/etat";
+import { REACTIONS } from "@/lib/figure/emotes";
+import { estBot } from "@/lib/multi/bots";
+import { CRANS } from "@/lib/multi/reglages-du-salon";
+import { BOTS_DU_SALON } from "@/components/multi/tuiles-du-salon";
+import { rangsDe } from "@/lib/multi/reveal";
 
 /**
  * Les pièces de l'écran télé (lib/multi/ecran-tele.ts) : le QR code du salon,
@@ -25,7 +30,7 @@ export function lienDInvitation(origine: string, code: string): string {
  * l'adresse du réseau (192.168…) et non par localhost, que le téléphone ne
  * joindrait pas.
  */
-export function QrDeLaTable({ code }: { code: string }) {
+export function QrDeLaTable({ code, chef }: { code: string; /** Qui tient la télécommande. */ chef?: string | null }) {
   const m = useT().multi.tele;
   // L'adresse n'existe qu'au navigateur : tout arrive ensemble, une fois le dessin prêt.
   const [qr, setQr] = useState<{ lien: string; svg: string | null } | null>(null);
@@ -63,8 +68,69 @@ export function QrDeLaTable({ code }: { code: string }) {
         <p data-lien-d-invitation={lien ?? ""} className="break-all font-mono text-lg font-black">
           {affiche}
         </p>
+        {chef && (
+          <p data-chef-de-table={chef} className="text-sm font-black" style={{ color: "var(--candy-p1)" }}>
+            {m.chefDeTable(playerName(chef))}
+          </p>
+        )}
+        <BoutonPleinEcran />
       </div>
+      <TutoDeLaTele />
     </section>
+  );
+}
+
+/**
+ * Le plein écran, d'un clic : sur une télé, les bords du navigateur mangent
+ * la place, et le bouton de la barre système est petit vu du canapé. Caché
+ * une fois en plein écran, et là où le navigateur ne le permet pas.
+ */
+function BoutonPleinEcran() {
+  const m = useT().multi.tele;
+  const [plein, setPlein] = useState<boolean | null>(null);
+  useEffect(() => {
+    const lire = () => setPlein(!!document.fullscreenElement);
+    lire();
+    document.addEventListener("fullscreenchange", lire);
+    return () => document.removeEventListener("fullscreenchange", lire);
+  }, []);
+  if (plein !== false || !document.fullscreenEnabled) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => void document.documentElement.requestFullscreen().catch(() => {})}
+      className="candy-btn self-center bg-card px-4 py-2 text-sm sm:self-start"
+    >
+      {m.pleinEcran}
+    </button>
+  );
+}
+
+/**
+ * Le tuto de la télé : quatre gestes, un à la fois, en boucle — un quart
+ * d'heure de règles tenu en quinze secondes, pendant que la table s'assied.
+ * Tout en CSS (`.tele-tuto`, globals.css) : rien ne tourne en JavaScript, et
+ * le mouvement réduit les montre tous, immobiles.
+ */
+function TutoDeLaTele() {
+  const m = useT().multi.tele;
+  return (
+    <div data-tuto-de-la-tele="" className="tele-tuto w-full sm:ml-auto sm:w-64" aria-label={m.tutoTitre}>
+      <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-muted-foreground">{m.tutoTitre}</p>
+      <ol className="flex flex-col gap-1.5">
+        {m.tuto.map((etape, i) => (
+          <li key={etape.texte} className="tele-tuto__etape flex items-center gap-3 rounded-2xl px-3 py-2 text-base font-black">
+            <span aria-hidden="true" className="tele-tuto__emoji text-3xl">
+              {etape.emoji}
+            </span>
+            <span>
+              <span className="mr-1.5 text-muted-foreground">{i + 1}.</span>
+              {etape.texte}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -123,26 +189,40 @@ export function ManetteEnAttente({
   texte,
   joueurs,
   onChangerFigure,
+  children,
 }: {
   moi: JoueurVu | undefined;
   titre: string;
   texte: string;
   joueurs?: JoueurVu[];
   onChangerFigure?: () => void;
+  /** Ce que le téléphone propose en plus : la télécommande, le résultat, les réactions. */
+  children?: ReactNode;
 }) {
   const m = useT().multi;
+  // Avec une télécommande ou un résultat dessous, l'en-tête se fait petit : tout doit tenir au pouce.
+  const compact = !!children;
   return (
-    <div data-manette-en-attente="" className="relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-6 px-6 py-16 text-center">
+    <div
+      data-manette-en-attente=""
+      className={`relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col items-center gap-5 px-5 text-center ${
+        compact ? "justify-start pb-10 pt-20" : "justify-center py-16"
+      }`}
+    >
       {moi && (
-        <span className="grid size-32 place-items-center rounded-full border-[5px] bg-card text-7xl" style={{ borderColor: "var(--candy-gold)" }}>
+        <span
+          className={`grid place-items-center rounded-full border-[5px] bg-card ${compact ? "size-20 text-5xl" : "size-32 text-7xl"}`}
+          style={{ borderColor: "var(--candy-gold)" }}
+        >
           <FigureDuJoueur avatar={moi.avatar} joueur={moi.username} className="size-[1.2em]" vivante />
         </span>
       )}
       {moi && <p className="text-xl font-black">{playerName(moi.username)}</p>}
-      <h1 className="candy-title text-5xl leading-[0.9]" style={{ color: "var(--candy-gold)" }}>
+      <h1 className={`candy-title leading-[0.9] ${compact ? "text-4xl" : "text-5xl"}`} style={{ color: "var(--candy-gold)" }}>
         {titre}
       </h1>
-      <p className="duel-pulse text-lg font-black text-muted-foreground">{texte}</p>
+      {texte && <p className="duel-pulse text-lg font-black text-muted-foreground">{texte}</p>}
+      {children}
       {onChangerFigure && (
         <button type="button" onClick={onChangerFigure} className="candy-btn bg-card px-6 py-3 text-base">
           {m.tele.changerFigure}
@@ -161,3 +241,276 @@ export function ManetteEnAttente({
     </div>
   );
 }
+
+/**
+ * Garder l'écran du téléphone allumé pendant la partie.
+ *
+ * Pendant le projecteur, on regarde la télé, pas son téléphone : au bout de
+ * trente secondes il se mettait en veille, et au réveil c'était l'écran
+ * verrouillé en pleine question. Le navigateur rend le verrou quand la page
+ * passe en arrière-plan : on le reprend en revenant.
+ */
+export function useEcranAllume(actif: boolean) {
+  useEffect(() => {
+    if (!actif || typeof navigator === "undefined" || !("wakeLock" in navigator)) return;
+    let verrou: WakeLockSentinel | null = null;
+    let vivant = true;
+    const prendre = () => {
+      if (document.visibilityState !== "visible") return;
+      navigator.wakeLock
+        .request("screen")
+        .then((v) => {
+          if (vivant) verrou = v;
+          else void v.release();
+        })
+        .catch(() => {});
+    };
+    prendre();
+    document.addEventListener("visibilitychange", prendre);
+    return () => {
+      vivant = false;
+      document.removeEventListener("visibilitychange", prendre);
+      void verrou?.release().catch(() => {});
+    };
+  }, [actif]);
+}
+
+/** Une rangée de crans, en gros : on règle au pouce. */
+function Crans<T extends number>({
+  nom,
+  options,
+  valeur,
+  libelle,
+  onChoisir,
+}: {
+  nom: string;
+  options: readonly T[];
+  valeur: T;
+  libelle?: (v: T) => string;
+  onChoisir: (v: T) => void;
+}) {
+  return (
+    <fieldset className="flex w-full flex-col gap-1.5">
+      <legend className="mb-1 text-xs font-black uppercase tracking-[0.18em] text-muted-foreground">{nom}</legend>
+      <div role="radiogroup" aria-label={nom} className="grid grid-flow-col gap-2">
+        {options.map((o) => (
+          <button
+            key={o}
+            type="button"
+            role="radio"
+            aria-checked={o === valeur}
+            onClick={() => o !== valeur && onChoisir(o)}
+            className="candy-btn px-2 py-3 text-lg"
+            style={o === valeur ? { background: "var(--candy-p1)", color: "var(--candy-ink)" } : { background: "var(--card)" }}
+          >
+            {libelle ? libelle(o) : o}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/**
+ * La télécommande, sur le téléphone du chef de table (chefDeTable) : régler
+ * et lancer la partie sans se lever jusqu'à la souris de la télé.
+ */
+export function Telecommande({
+  etat,
+  onReglages,
+  onBots,
+  onLancer,
+}: {
+  etat: EtatDePartie;
+  onReglages: (r: { count?: number; timerSeconds?: number }) => void;
+  onBots: (n: number) => void;
+  onLancer: () => void;
+}) {
+  const m = useT().multi.tele;
+  const presents = etat.joueurs.filter((j) => !j.abandonne);
+  const bots = presents.filter((j) => estBot(j.username)).length;
+  const assez = presents.length >= 2;
+  return (
+    <section data-telecommande="" className="candy-card flex w-full flex-col gap-4 p-4 text-left">
+      <div>
+        <h2 className="text-xl font-black" style={{ color: "var(--candy-p1)" }}>
+          {m.telecommande}
+        </h2>
+        <p className="text-sm text-muted-foreground">{m.telecommandeNote}</p>
+      </div>
+      <Crans nom={useT().multi.partie.questions} options={CRANS.questions} valeur={etat.totalQuestions} onChoisir={(v) => onReglages({ count: v })} />
+      <Crans nom={m.temps} options={CRANS.temps} valeur={etat.timerSeconds} libelle={m.secondes} onChoisir={(v) => onReglages({ timerSeconds: v })} />
+      <Crans nom={m.bots} options={BOTS_DU_SALON.multi} valeur={bots as (typeof BOTS_DU_SALON.multi)[number]} onChoisir={onBots} />
+      <button
+        type="button"
+        data-lancer-depuis-le-telephone=""
+        disabled={!assez}
+        onClick={onLancer}
+        className="candy-btn mt-1 px-6 py-4 text-xl text-[var(--candy-ink)] disabled:opacity-50"
+        style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+      >
+        {m.lancer}
+      </button>
+      {!assez && <p className="text-center text-sm font-bold text-muted-foreground">{m.deuxAuMoins}</p>}
+    </section>
+  );
+}
+
+/**
+ * Ce que le téléphone montre pendant le projecteur : sa dernière question
+ * dévoilée — juste ou raté, et le détail des points — et le classement après
+ * elle.
+ *
+ * TOUJOURS LA QUESTION D'AVANT, jamais celle que la télé montre : son verdict
+ * tombe au milieu d'une frise que seule la télé calcule (trappes, chutes,
+ * moments de la confiance), et le téléphone l'aurait gâché en l'annonçant
+ * avant. La question d'avant, elle, la télé l'a dévoilée.
+ */
+export function ResultatAuTelephone({
+  recap,
+  revealIndex,
+  username,
+  avatarDe,
+}: {
+  recap: LigneDeRecap[];
+  revealIndex: number;
+  username: string;
+  avatarDe: (u: string) => string | null;
+}) {
+  const m = useT().multi.tele;
+  const index = Math.min(revealIndex, recap.length) - 1;
+  if (index < 0) return <p className="text-sm font-bold text-muted-foreground">{m.premiereAVenir}</p>;
+  const ligne = recap[index];
+  const r = ligne.reponses[username];
+  const points = ligne.points[username] ?? 0;
+  const detail = ligne.detail?.[username];
+  const joueurs = Object.keys(ligne.cumul);
+  const rangs = rangsDe(ligne.cumul, joueurs);
+  const classement = [...joueurs].sort((a, b) => (rangs.get(a) ?? 0) - (rangs.get(b) ?? 0) || ligne.cumul[b] - ligne.cumul[a]);
+  const lignesDuDetail = detail
+    ? (Object.keys(m.lignes) as (keyof typeof m.lignes)[]).filter((k) => detail[k] !== 0).map((k) => ({ k, v: detail[k] }))
+    : [];
+  return (
+    <section data-resultat-au-telephone={index + 1} className="flex w-full flex-col gap-4">
+      <div className="candy-card flex flex-col gap-2 p-4" style={{ borderColor: r ? (r.correct ? "var(--candy-win)" : "var(--candy-lose)") : undefined }}>
+        <p className="text-xs font-black uppercase tracking-[0.18em] text-muted-foreground">{m.taQuestion(index + 1)}</p>
+        <p className="flex items-baseline justify-center gap-3">
+          <span className="text-2xl font-black" style={{ color: r ? (r.correct ? "var(--candy-win-texte)" : "var(--candy-lose-texte)") : undefined }}>
+            {r ? (r.correct ? `✓ ${m.juste}` : `✗ ${m.rate}`) : m.sansReponse}
+          </span>
+          <span data-points-de-la-question={points} className="font-mono text-3xl font-black">
+            {points > 0 ? `+${points}` : points}
+          </span>
+        </p>
+        {lignesDuDetail.length > 0 && (
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm font-bold text-muted-foreground">
+            {lignesDuDetail.map(({ k, v }) => (
+              <li key={k}>
+                {m.lignes[k]} <span className="font-mono text-foreground">{v > 0 ? `+${v}` : v}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="candy-card p-3 text-left">
+        <p className="mb-2 text-center text-xs font-black uppercase tracking-[0.18em] text-muted-foreground">{m.classementApres(index + 1)}</p>
+        <ol className="flex flex-col gap-1">
+          {classement.map((u) => (
+            <li
+              key={u}
+              data-classement-au-telephone={u}
+              className="flex items-center gap-2 rounded-xl px-2 py-1 text-sm font-black"
+              style={u === username ? { background: "color-mix(in srgb, var(--candy-gold) 18%, transparent)" } : undefined}
+            >
+              <span className="w-5 font-mono text-muted-foreground">{rangs.get(u)}</span>
+              <FigureDuJoueur avatar={avatarDe(u)} joueur={u} className="size-6" />
+              <span className="min-w-0 flex-1 truncate">{playerName(u)}</span>
+              <span className="font-mono">{ligne.cumul[u]}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/** Les réactions, au pouce : elles s'affichent sur la télé, au-dessus de ma figure. */
+export function PaveDEmotes({ onEmote }: { onEmote: (emote: string) => void }) {
+  const m = useT().multi.tele;
+  return (
+    <section data-pave-d-emotes="" className="flex w-full flex-col gap-2">
+      <p className="text-xs font-black uppercase tracking-[0.18em] text-muted-foreground">{m.reagis}</p>
+      <div className="grid grid-cols-5 gap-2">
+        {REACTIONS.map((e) => (
+          <button
+            key={e.texte}
+            type="button"
+            aria-label={e.nom}
+            title={e.nom}
+            onClick={() => onEmote(e.texte)}
+            className="candy-btn aspect-square bg-card text-2xl font-black active:scale-90"
+          >
+            {e.texte}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Les réactions de la table, sur la télé : celles que les téléphones envoient,
+ * au-dessus de la figure de chacun. En bas de l'écran, par-dessus la question
+ * comme par-dessus le projecteur — c'est le seul endroit libre dans les deux.
+ */
+export function EmotesDeLaTable({ joueurs }: { joueurs: JoueurVu[] }) {
+  const actifs = joueurs.filter((j) => j.emote && !j.abandonne);
+  if (actifs.length === 0) return null;
+  return (
+    <ul aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-[300] flex flex-wrap justify-center gap-6">
+      {actifs.map((j) => (
+        <li key={`${j.username}-${j.emote}`} data-emote-a-la-tele={j.username} className="tele-emote flex flex-col items-center gap-1">
+          <span className="rounded-3xl border-[4px] border-[var(--candy-ink)] bg-white px-4 py-2 text-5xl font-black leading-none text-[var(--candy-ink)] shadow-lg">
+            {j.emote}
+          </span>
+          <span className="flex items-center gap-2 rounded-full bg-card px-3 py-1 text-lg font-black shadow">
+            <FigureDuJoueur avatar={j.avatar} joueur={j.username} className="size-8" vivante />
+            {playerName(j.username)}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Le classement final cède son pied à « Rejouer » devant une télé. */
+export function PiedDeLaTele({
+  peutRejouer,
+  chef,
+  onRejouer,
+}: {
+  peutRejouer: boolean;
+  chef: string | null;
+  onRejouer: () => void;
+}) {
+  const m = useT().multi.tele;
+  if (!peutRejouer) {
+    return <p className="text-center font-bold text-muted-foreground">{m.rejouerAttente(chef ? playerName(chef) : m.laTele)}</p>;
+  }
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <button
+        type="button"
+        data-rejouer-a-la-tele=""
+        data-gamepad-default=""
+        onClick={onRejouer}
+        className="candy-btn px-8 py-4 text-xl text-[var(--candy-ink)]"
+        style={{ background: "var(--candy-win)", borderColor: "var(--candy-win-deep)" }}
+      >
+        {m.rejouer}
+      </button>
+      <p className="text-sm font-bold text-muted-foreground">{m.rejouerNote}</p>
+    </div>
+  );
+}
+

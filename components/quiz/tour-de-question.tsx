@@ -14,7 +14,7 @@ import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
 import { ignorerLaRepetition, useFocusDEntree } from "@/components/quiz/use-focus-d-entree";
 import { useDansLaVue } from "@/components/quiz/use-dans-la-vue";
 import type { PlayableQuestion } from "@/lib/duel/etat";
-import { caracteresTapes, chiffreDuDecompte, depuisDebutDeLecture, lectureDe } from "@/lib/duel/lecture";
+import { caracteresTapes, depuisDebutDeLecture, lectureDe, momentDuDepart } from "@/lib/duel/lecture";
 import { etatDuTour } from "@/lib/duel/tour";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
@@ -76,6 +76,7 @@ export function TourDeQuestion({
   centre = false,
   spectateur = false,
   ordreCommun = false,
+  departAPlusieurs = false,
 }: {
   question: PlayableQuestion | null;
   mode: "qcm" | "libre";
@@ -181,6 +182,12 @@ export function TourDeQuestion({
    * en bas : « la deuxième » doit être la même sur la télé et sur le téléphone.
    */
   ordreCommun?: boolean;
+  /**
+   * Une table de 2 à 8 : son départ s'annonce — « Préparez-vous… », 3, 2, 1,
+   * la phrase de la confiance (`momentDuDepart`). Le serveur l'a daté plus tôt
+   * d'autant (`AVANCE_DU_DEPART_MS`) ; la Royale garde ses seuls chiffres.
+   */
+  departAPlusieurs?: boolean;
 }) {
   const t = useT();
   // La télé ne s'engage jamais : ni certitude à poser, ni saignée à montrer.
@@ -195,18 +202,24 @@ export function TourDeQuestion({
    * lu — pas trois secondes après son apparition, quelle que soit sa longueur.
    */
   const lectureMs = lectureDe(question?.question ?? "");
+  // Le départ : « Préparez-vous… », 3, 2, 1, la phrase de la confiance
+  // (Tony, 22/12) — ou les seuls chiffres hors d'une partie à plusieurs.
+  const depart = horlogeConnue ? momentDuDepart(elapsedMs, currentIndex === 0, lectureMs, departAPlusieurs) : null;
   // Un son par chiffre du décompte, sur le changement de chiffre. La voix est
   // le seul repère commun aux deux joueurs avant que la question n'arrive.
-  const countdownLeft =
-    horlogeConnue && currentIndex === 0
-      ? chiffreDuDecompte(elapsedMs, true, lectureMs)
-      : 0;
+  const countdownLeft = depart?.type === "chiffre" ? depart.chiffre : 0;
   const spokenRef = useRef(0);
   useEffect(() => {
     if (countdownLeft <= 0 || countdownLeft > 3 || spokenRef.current === countdownLeft) return;
     spokenRef.current = countdownLeft;
     playFx(`count${countdownLeft}` as DuelSound);
   }, [countdownLeft, playFx]);
+  const phraseJoueeRef = useRef(false);
+  useEffect(() => {
+    if (depart?.type !== "phrase" || phraseJoueeRef.current) return;
+    phraseJoueeRef.current = true;
+    playFx("stinger");
+  }, [depart?.type, playFx]);
 
   const shuffledChoices = useMemo(() => {
     if (!question?.choices) return null;
@@ -329,7 +342,6 @@ export function TourDeQuestion({
   // ce qu'on peut faire, depuis le corps d'un rendu, sans un test.
   const {
     phase,
-    decompte: countdown,
     timeUp,
     reste: running,
     secondesRestantes,
@@ -406,15 +418,44 @@ export function TourDeQuestion({
     >
       {/* Le décompte, par-dessus tout : la partie ne commence plus sur un
           changement d'écran mais sur un départ annoncé. */}
-      {countdown > 0 && (
-        <div data-decompte="" className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
-          <span
-            key={countdown}
-            className="ui-arrivee candy-word text-[10rem] leading-none"
-            style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}
-          >
-            {countdown}
-          </span>
+      {depart && (
+        <div
+          data-decompte={depart.type === "chiffre" ? depart.chiffre : depart.type}
+          className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center"
+        >
+          {depart.type === "annonce" ? (
+            <span key="annonce" className="ui-arrivee flex w-full max-w-[min(92vw,60rem)] flex-col items-center gap-3 px-6 text-center">
+              <span className="candy-word text-5xl leading-none sm:text-6xl lg:text-7xl" style={{ ["--candy-tone" as string]: "var(--candy-magic)" }}>
+                {t.quiz.preparezVous}
+              </span>
+              <span
+                className="depart-ca-va-partir candy-word text-4xl leading-none sm:text-5xl lg:text-6xl"
+                style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}
+              >
+                {t.quiz.caVaPartir}
+              </span>
+            </span>
+          ) : depart.type === "chiffre" ? (
+            <span
+              key={depart.chiffre}
+              className="ui-arrivee candy-word text-[10rem] leading-none"
+              style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}
+            >
+              {depart.chiffre}
+            </span>
+          ) : (
+            <span key="phrase" className="ui-arrivee flex w-full max-w-[min(92vw,60rem)] flex-col items-center gap-5 px-6 text-center">
+              <span className="candy-word text-4xl leading-none sm:text-5xl lg:text-6xl" style={{ ["--candy-tone" as string]: "var(--candy-gold)" }}>
+                {t.quiz.ayezConfiance}
+              </span>
+              <span
+                className="depart-clin-d-oeil candy-word text-4xl leading-none sm:text-5xl lg:text-6xl"
+                style={{ ["--candy-tone" as string]: "var(--candy-win)" }}
+              >
+                {t.quiz.soyezHonnetes}
+              </span>
+            </span>
+          )}
         </div>
       )}
       <TimeAnnouncer actif={!engage && phase === "reponse"} secondsLeft={secondesRestantes} saignee={!sansCertitude} />

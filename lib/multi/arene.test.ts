@@ -4,6 +4,7 @@ import { fr } from "@/lib/i18n/fr";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  airA,
   arcDe,
   arretSurLAnneau,
   feteDe,
@@ -205,6 +206,31 @@ describe("les temps de l'Arène", () => {
       assert.equal(tuileA(p, BONNE, p.fin).refermee, false, "la bonne ne se ferme jamais");
     }
     assert.ok(adversairePleine > 0, "le cas s'est présenté");
+  });
+
+  // Tony, 22 décembre 2026 : de l'air qui aspire à la trappe, et qui se fend à la retombée.
+  it("l'air : la trappe aspire pendant la chute, la figure fend l'air en retombant, et rien d'autre", () => {
+    const p = plan(["Canberra", "Sydney", "Sydney", "Melbourne", "Canberra"]);
+    for (const f of p.figures) {
+      const pendant = (t: number) => airA(p, f, t);
+      if (f.juste) {
+        for (let t = 0; t <= p.fin; t += 50) assert.deepEqual(pendant(t), { aspire: null, souffle: null }, `${f.username} avait juste`);
+        continue;
+      }
+      const T = tuileA(p, f.choix!, f.chute!);
+      assert.equal(pendant(f.chute! - 200).aspire, null, `${f.username} : rien avant la trappe`);
+      const a = pendant(f.chute! + 100).aspire!;
+      assert.ok(a, `${f.username} : la trappe aspire pendant sa chute`);
+      assert.ok(Math.abs(a.x - T.x) < 1 && a.y > T.y && a.y < T.y + T.h / 2, `${f.username} : au trou de SA tuile`);
+      assert.ok(pendant(f.chute! + 400).aspire!.p > a.p, `${f.username} : l'aspiration avance`);
+      assert.equal(pendant(f.retombe! - 1).souffle, null, `${f.username} : pas de souffle avant la retombée`);
+      for (const dt of [50, 250, 500]) {
+        const s = pendant(f.retombe! + dt).souffle!;
+        const pose = poseA(p, f, f.retombe! + dt);
+        assert.ok(s && s.x === pose.x && s.y === pose.y, `${f.username} : le souffle suit la figure à +${dt} ms`);
+      }
+      assert.equal(pendant(f.retombe! + RETOMBEE_MS).souffle, null, `${f.username} : fini au choc`);
+    }
   });
 
   it("à la fin, chacun est revenu à son siège : les justes debout, les autres grisés", () => {

@@ -19,7 +19,7 @@ import { rejoindrePartie, type RejoindrePartieResult } from "@/lib/multi/salle";
  * Sans code, rien ne change : chaque écran assied dans le dernier salon de
  * SON mode (rejoindreDernierePartie, rejoindreDernierPartieMatch).
  */
-export type Rejoint = { ou: string } | { error: "not_found" | "full" };
+export type Rejoint = { ou: string } | { error: "not_found" | "full" | "en-cours" };
 
 interface TableTrouvee {
   status: string;

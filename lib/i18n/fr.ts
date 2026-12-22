@@ -307,6 +307,10 @@ export const fr = {
   quiz: {
     question: "Question",
     lectureDeLaQuestion: "Lecture de la question…",
+    preparezVous: "Préparez-vous…",
+    caVaPartir: "ça va partir !",
+    ayezConfiance: "Ayez confiance en vous…",
+    soyezHonnetes: "…mais soyez honnêtes 😉",
     reponsesArrivent: "Les réponses arrivent…",
     taReponse: "Ta réponse…",
     horsJeu: "Tu es hors jeu : tu regardes la suite, sans y répondre.",

@@ -42,6 +42,11 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
         en: "**Play together on a single TV**: in the lobby, pick “TV 📺”, then **scan the QR code**; each phone becomes a controller.",
       },
       {
+        sorte: "nouveau",
+        fr: "Devant la télé, **le premier téléphone tient la télécommande**, et **« Rejouer » garde toute la table assise**.",
+        en: "In front of the TV, **the first phone holds the remote**, and **\"Play again\" keeps the whole table seated**.",
+      },
+      {
         sorte: "ameliore",
         fr: "Au salon, **un même guide** propose de découvrir le jeu et te l'explique, dans une bulle **aux couleurs du salon**.",
         en: "In the lobby, **the same guide** offers to show you the game and explains it, in a bubble **that matches the lobby**.",

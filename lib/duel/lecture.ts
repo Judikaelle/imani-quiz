@@ -1,3 +1,5 @@
+import { DUEL_COUNTDOWN_SECONDS, PHRASE_DU_DEPART_SECONDS } from "@/lib/duel/chrono";
+
 /**
  * Le temps de lecture : la question s'installe avant que le chrono parte.
  *
@@ -101,6 +103,29 @@ export function phaseDeQuestion(elapsedMs: number, premiere: boolean, lectureMs:
   if (elapsedMs >= 0) return "reponse";
   if (premiere && elapsedMs < -lectureMs) return "decompte";
   return "lecture";
+}
+
+/**
+ * Ce que le départ d'une partie montre, à cet instant, avant la lecture de la
+ * première question. Rien hors de la première question, ni une fois la
+ * lecture commencée.
+ *
+ * Une partie à plusieurs (`aPlusieurs`) a son départ daté par
+ * `AVANCE_DU_DEPART_MS` (lib/duel/chrono.ts) : « Préparez-vous… ça va
+ * partir ! », 3, 2, 1, puis la phrase de la confiance. Les autres — Royale,
+ * Entraînement — gardent leurs seuls chiffres.
+ */
+export type MomentDuDepart = { type: "annonce" } | { type: "chiffre"; chiffre: number } | { type: "phrase" } | null;
+
+export function momentDuDepart(elapsedMs: number, premiere: boolean, lectureMs: number, aPlusieurs = false): MomentDuDepart {
+  if (!premiere) return null;
+  const avantLaLecture = -elapsedMs - lectureMs;
+  if (avantLaLecture <= 0) return null;
+  if (!aPlusieurs) return { type: "chiffre", chiffre: Math.ceil(avantLaLecture / 1000) };
+  const avantLaPhrase = avantLaLecture - PHRASE_DU_DEPART_SECONDS * 1000;
+  if (avantLaPhrase <= 0) return { type: "phrase" };
+  const chiffre = Math.ceil(avantLaPhrase / 1000);
+  return chiffre > DUEL_COUNTDOWN_SECONDS ? { type: "annonce" } : { type: "chiffre", chiffre };
 }
 
 /** Le chiffre du décompte, ou 0 quand on n'y est plus. */

@@ -5,7 +5,7 @@ import { partie, partieJoueur, partieMatch, partieMatchJoueur, partieReponse } f
 import { figureDuCompte } from "@/lib/figure/compte";
 import { estFigure, figureDe, paireDe } from "@/lib/figure/figure";
 import { BORNES, borner, formatDeMatch } from "@/lib/duel/bornes";
-import { DUEL_COUNTDOWN_SECONDS, DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
+import { AVANCE_DU_DEPART_MS, DUEL_TIMER_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { codeUnique } from "@/lib/duel/code";
 import { getDuelDb } from "@/lib/duel/db";
 import { codeNormalise } from "@/lib/duel/entree";
@@ -407,7 +407,7 @@ async function creerMancheDuMatch(
         timerSeconds: match.timerSeconds,
         theme: tirage.theme,
         status: "playing" as const,
-        questionStartedAt: nextWholeSecond(Date.now() + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce)),
+        questionStartedAt: nextWholeSecond(Date.now() + AVANCE_DU_DEPART_MS + lectureDe(enonce)),
         matchId: match.id,
         matchRound: round,
         langue: langueDeLaPartie(match),

@@ -26,7 +26,9 @@ export default async function MultiRoomPage({ params }: { params: Promise<{ id: 
     <>
       <DuelStage />
       <ViewTransition {...navTransition}>
-        <MultiPlay partieId={id} username={username} themes={await matieresDuSalon()} />
+        {/* La clé : « Rejouer » mène d'une partie à la suivante sans démonter la page, et
+            rien de la partie finie (son état, son projecteur quitté) ne doit y passer. */}
+        <MultiPlay key={id} partieId={id} username={username} themes={await matieresDuSalon()} />
       </ViewTransition>
     </>
   );

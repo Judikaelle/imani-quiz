@@ -72,6 +72,24 @@ export function propositionRecevable(elapsedMs: number, limitMs: number): boolea
  */
 export const DUEL_COUNTDOWN_SECONDS = 3;
 
+/**
+ * Le départ d'une partie à plusieurs (Tony, 22 décembre 2026) : « Préparez-
+ * vous… ça va partir ! », puis 3, 2, 1, puis une phrase — « Ayez confiance en
+ * vous… mais soyez honnêtes 😉 » —, et seulement ensuite la lecture de la
+ * première question. Seuls le Multijoueur et ses Playoffs le datent
+ * (lancerPartie, lib/multi/salle.ts, et la manche suivante, lib/multi/match.ts) :
+ * leur départ est posé ces secondes-là plus tôt, et l'écran lit où il en est
+ * dans le temps écoulé (`momentDuDepart`, lib/duel/lecture.ts).
+ *
+ * La phrase a SON temps, avant la lecture : posée par-dessus, elle cachait
+ * l'énoncé qui commençait à s'écrire, et volait du temps pour le lire.
+ */
+export const ANNONCE_DU_DEPART_SECONDS = 2;
+export const PHRASE_DU_DEPART_SECONDS = 2;
+
+/** L'avance du départ d'une partie à plusieurs : l'annonce, le décompte, la phrase. */
+export const AVANCE_DU_DEPART_MS = (ANNONCE_DU_DEPART_SECONDS + DUEL_COUNTDOWN_SECONDS + PHRASE_DU_DEPART_SECONDS) * 1000;
+
 
 /**
  * Le moment présent, arrondi à la seconde supérieure.

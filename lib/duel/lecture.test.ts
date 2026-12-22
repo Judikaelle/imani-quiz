@@ -11,9 +11,10 @@ import {
   depuisDebutDeLecture,
   frappeDe,
   lectureDe,
+  momentDuDepart,
   phaseDeQuestion,
 } from "@/lib/duel/lecture";
-import { DUEL_COUNTDOWN_SECONDS } from "@/lib/duel/chrono";
+import { AVANCE_DU_DEPART_MS, DUEL_COUNTDOWN_SECONDS } from "@/lib/duel/chrono";
 
 /** L'avance que le serveur pose sur la première question. */
 const AVANCE_PREMIERE = -(DUEL_COUNTDOWN_SECONDS * 1000 + DUEL_LECTURE_MS);
@@ -136,5 +137,45 @@ describe("frappe de l'énoncé", () => {
   it("ne met pas une question courte au ralenti", () => {
     // Sans plafond par caractère, « Oui ? » s'étirerait sur toute la fenêtre.
     assert.equal(caracteresTapes("Oui ?", 200 + 5 * 110), 5);
+  });
+});
+
+describe("le départ d'une partie à plusieurs — « Préparez-vous… », 3, 2, 1, la phrase de la confiance", () => {
+  const L = DUEL_LECTURE_MS;
+  /** Le temps écoulé, `ms` après le lancement d'une partie à plusieurs. */
+  const apres = (ms: number) => -(AVANCE_DU_DEPART_MS + L) + ms;
+  const nom = (m: ReturnType<typeof momentDuDepart>) => (m === null ? "rien" : m.type === "chiffre" ? String(m.chiffre) : m.type);
+
+  it("annonce, compte 3, 2, 1, dit sa phrase, puis se tait pour laisser lire", () => {
+    const vus: string[] = [];
+    for (let ms = 0; ms < AVANCE_DU_DEPART_MS + L + 500; ms += 100) {
+      const n = nom(momentDuDepart(apres(ms), true, L, true));
+      if (vus.at(-1) !== n) vus.push(n);
+    }
+    assert.deepEqual(vus, ["annonce", "3", "2", "1", "phrase", "rien"]);
+  });
+
+  it("donne deux secondes à l'annonce, et deux à la phrase, AVANT la lecture", () => {
+    assert.equal(nom(momentDuDepart(apres(1_950), true, L, true)), "annonce");
+    assert.equal(nom(momentDuDepart(apres(2_050), true, L, true)), "3");
+    assert.equal(nom(momentDuDepart(-L - 2_050, true, L, true)), "1");
+    assert.equal(nom(momentDuDepart(-L - 50, true, L, true)), "phrase");
+    // La lecture commence : la phrase ne cache pas l'énoncé qui s'écrit.
+    assert.equal(momentDuDepart(-L + 50, true, L, true), null);
+  });
+
+  it("ne dit rien sur une question suivante", () => {
+    assert.equal(momentDuDepart(apres(500), false, L, true), null);
+    assert.equal(momentDuDepart(apres(6_500), false, L, true), null);
+  });
+
+  it("hors d'une partie à plusieurs — Royale, Entraînement —, les seuls chiffres", () => {
+    const debut = -(DUEL_COUNTDOWN_SECONDS * 1000 + L);
+    const vus: string[] = [];
+    for (let ms = 10; ms < DUEL_COUNTDOWN_SECONDS * 1000 + L; ms += 100) {
+      const n = nom(momentDuDepart(debut + ms, true, L));
+      if (vus.at(-1) !== n) vus.push(n);
+    }
+    assert.deepEqual(vus, ["3", "2", "1", "rien"]);
   });
 });
