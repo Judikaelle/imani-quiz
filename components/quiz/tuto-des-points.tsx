@@ -147,6 +147,15 @@ const LARGEUR_ETROITE = 480;
  * La fenêtre épouse désormais sa scène, et le jeu se voit derrière, assombri.
  */
 const ECHELLE_MAX = 1;
+/**
+ * La hauteur, en pixels de scène, de la plus haute des scènes composées en
+ * large (« Ta confiance », mesurée à 767 le 22 décembre 2026). L'échelle et
+ * la place des boutons se règlent sur elle, une fois pour toutes : la fenêtre
+ * épouse chaque scène, mais ses boutons ne bougent plus d'une scène à
+ * l'autre — centrée, elle les déplaçait de 170 px, et un clic tombait à côté
+ * (un parcours sous Firefox l'a montré).
+ */
+const HAUTEUR_DE_REFERENCE = 780;
 
 /**
  * L'habit de la fenêtre (Tony, 22 décembre 2026 : « il faut l'habiller, il
@@ -203,6 +212,8 @@ function FenetreDuTuto({ depart, onFermer }: { depart: IdDeScene; onFermer: () =
   const cadre = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const narration = useRef<HTMLDivElement>(null);
+  /** La plus haute scène vue depuis l'ouverture : elle ne fait que grandir. */
+  const plusHaute = useRef(0);
   const lu = useRef<HTMLParagraphElement>(null);
   const moteur = useRef<Moteur | null>(null);
   /** L'échelle de la scène, lue par le moteur à chaque mesure. */
@@ -239,13 +250,20 @@ function FenetreDuTuto({ depart, onFermer }: { depart: IdDeScene; onFermer: () =
     const ajuster = () => {
       const largeur = window.innerWidth < 760 ? LARGEUR_ETROITE : LARGEUR_DE_SCENE;
       sc.style.width = `${largeur}px`;
+      plusHaute.current = Math.max(plusHaute.current, sc.offsetHeight);
+      const reference = Math.max(plusHaute.current, largeur === LARGEUR_DE_SCENE ? HAUTEUR_DE_REFERENCE : 0);
+      const pied = narration.current?.offsetHeight ?? 80;
       const dispoL = window.innerWidth - 32;
-      const dispoH = window.innerHeight - 32 - (narration.current?.offsetHeight ?? 80);
-      const k = Math.max(0.2, Math.min(ECHELLE_MAX, dispoL / largeur, dispoH / sc.offsetHeight));
+      const dispoH = window.innerHeight - 32 - pied;
+      const k = Math.max(0.2, Math.min(ECHELLE_MAX, dispoL / largeur, dispoH / reference));
       echelle.current = k;
       sc.style.scale = String(k);
       c.style.width = `${Math.floor(largeur * k)}px`;
       c.style.height = `${Math.floor(sc.offsetHeight * k)}px`;
+      // Ancrée par le bas, là où la plus haute scène serait centrée : les
+      // boutons restent où ils sont, seul le haut de la fenêtre bouge.
+      const d = boite.current;
+      if (d) d.style.paddingBottom = `${Math.max(16, Math.floor((window.innerHeight - reference * k - pied) / 2))}px`;
     };
     const suivi = new ResizeObserver(ajuster);
     suivi.observe(sc);
@@ -329,8 +347,9 @@ function FenetreDuTuto({ depart, onFermer }: { depart: IdDeScene; onFermer: () =
       role="dialog"
       aria-modal="true"
       aria-labelledby="titre-tuto"
-      // Le jeu reste visible derrière, assombri : la fenêtre n'est plus tout l'écran.
-      className="fixed inset-0 z-[60] grid place-items-center bg-black/85 p-4"
+      // Le jeu reste visible derrière, assombri : la fenêtre n'est plus tout
+      // l'écran. Ancrée par le bas (le composant pose la marge du dessous).
+      className="fixed inset-0 z-[60] flex flex-col items-center justify-end bg-black/85 px-4 pt-4"
     >
       <section className="tt-fenetre candy-card flex max-w-full flex-col" aria-label={m.ouvrir}>
         <div ref={cadre} className="tt-cadre">
