@@ -38,13 +38,18 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
     nouveautes: [
       {
         sorte: "nouveau",
-        fr: "**Jouez à plusieurs sur une seule télé** : au salon, « Télé 📺 », puis **scannez le QR code** ; chaque téléphone sert de manette.",
-        en: "**Play together on a single TV**: in the lobby, pick “TV 📺”, then **scan the QR code**; each phone becomes a controller.",
+        fr: "**Jouez à plusieurs sur une seule télé** : au salon, « Jouer sur la télé », puis **scannez le QR code** ; chaque téléphone sert de manette.",
+        en: "**Play together on a single TV**: in the lobby, pick “Play on the TV”, then **scan the QR code**; each phone becomes a controller.",
       },
       {
         sorte: "nouveau",
         fr: "Devant la télé, **le premier téléphone tient la télécommande**, et **« Rejouer » garde toute la table assise**.",
         en: "In front of the TV, **the first phone holds the remote**, and **\"Play again\" keeps the whole table seated**.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "**Le QR code s'affiche en grand** d'un clic, pour scanner du fond de la pièce, et **« Copier le lien »** l'envoie dans un message.",
+        en: "**The QR code fills the screen** in one click, to scan from the back of the room, and **“Copy the link”** lets you send it in a message.",
       },
       {
         sorte: "ameliore",

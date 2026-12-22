@@ -85,7 +85,7 @@ export function QrDeLaTable({
         onClick={() => setEnGrand(true)}
         aria-label={m.agrandirLeQr}
         title={m.agrandirLeQr}
-        className="group relative size-44 shrink-0 cursor-zoom-in overflow-hidden rounded-2xl border-[3px] border-foreground/15 bg-white p-2 transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:size-52"
+        className="size-44 shrink-0 cursor-zoom-in overflow-hidden rounded-2xl border-[3px] border-foreground/15 bg-white p-2 transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:size-52"
       >
         <span
           className="block size-full [&_svg]:size-full"
@@ -94,12 +94,6 @@ export function QrDeLaTable({
           role="img"
           aria-label={lien ?? ""}
         />
-        <span
-          aria-hidden="true"
-          className="absolute bottom-1.5 right-1.5 grid size-8 place-items-center rounded-full bg-[#1a1033] text-sm text-white opacity-80 transition-opacity group-hover:opacity-100"
-        >
-          🔍
-        </span>
       </button>
       <div className="flex min-w-0 flex-col gap-2 text-center sm:text-left">
         <h2 className="candy-title text-4xl leading-[0.9]" style={{ color: "var(--candy-gold)" }}>
@@ -169,9 +163,9 @@ export function InvitationALaTele({ onEssayer }: { onEssayer: () => void }) {
     <section
       data-invitation-a-la-tele=""
       aria-label={m.modeTele}
-      className="ui-arrivee candy-card tele-invitation flex flex-wrap items-center gap-x-6 gap-y-3 p-4 sm:flex-nowrap sm:px-6"
+      className="ui-arrivee candy-card tele-invitation flex flex-wrap items-center gap-x-6 gap-y-3 p-4 max-sm:flex-col max-sm:items-stretch sm:flex-nowrap sm:px-6"
     >
-      <div aria-hidden="true" className="tele-invitation__dessin relative h-16 w-28 shrink-0">
+      <div aria-hidden="true" className="tele-invitation__dessin relative hidden h-16 w-28 shrink-0 sm:block">
         <span className="tele-invitation__ecran absolute left-1/2 top-0 -translate-x-1/2 text-5xl leading-none">📺</span>
         <span className="tele-invitation__tel tele-invitation__tel--g absolute bottom-0 left-0 text-2xl leading-none">📱</span>
         <span className="tele-invitation__tel tele-invitation__tel--d absolute bottom-0 right-0 text-2xl leading-none">📱</span>

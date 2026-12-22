@@ -144,7 +144,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "1.6.1",
     date: "2026-12-22",
-    heure: "17:40",
+    heure: "21:30",
     pousseur: "Tony",
     title: "La télé se trouve et se partage",
     titleEn: "The TV is easy to find and share",
@@ -158,6 +158,11 @@ export const CHANGELOG: Release[] = [
         kind: "ajout",
         text: "**Le QR code en grand** : un clic sur le code, ou « Agrandir le QR code », l'affiche sur tout l'écran pour qui scanne du fond de la pièce ; un toucher, Échap ou B le referme. **« Copier le lien »** donne l'adresse à coller dans un message. Le bouton plein écran à côté du code est retiré : celui de la barre système suffit.",
         en: "**A big QR code**: click the code, or \"Enlarge the QR code\", to show it over the whole screen for whoever scans from the back of the room; a tap, Esc or B closes it. **\"Copy the link\"** gives the address to paste into a message. The full-screen button next to the code is gone: the one in the system bar is enough.",
+      },
+      {
+        kind: "changement",
+        text: "En reportant la PR 20, Pierre a **retiré la loupe posée sur le petit QR code** (elle en cachait un coin, et « Agrandir le QR code » est juste à côté), resserré la carte du mode télé sur téléphone, et remis les Nouveautés d'accord avec le nouveau bouton.",
+        coulisses: true,
       },
     ],
   },

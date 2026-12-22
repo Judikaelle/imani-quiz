@@ -61,6 +61,8 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
   // Le QR code en grand, pour qui scanne du fond de la pièce : il prend
   // l'essentiel de la hauteur de l'écran, et Échap le referme.
   // Un clic sur le QR code lui-même suffit ; son bouton fait de même.
+  // Rien n'est posé par-dessus le petit code : une loupe en cachait un coin.
+  await expect(tele.locator("[data-qr-cliquable] > *")).toHaveCount(1);
   await tele.locator("[data-qr-cliquable]").click();
   const grand = tele.locator("[data-qr-plein-ecran] [role=img]");
   await expect(grand.locator("svg")).toBeVisible();

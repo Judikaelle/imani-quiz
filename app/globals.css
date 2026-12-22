@@ -7480,7 +7480,6 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   }
 }
 
-/* Le tuto de la télé : quatre gestes, un à la fois, sur 14,4 s en boucle. */
 /* L'invitation au mode télé (22/12) : la télé respire, les deux téléphones
    se penchent vers elle à tour de rôle — de quoi donner envie d'essayer. */
 .tele-invitation {
@@ -7523,6 +7522,7 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   }
 }
 
+/* Le tuto de la télé : quatre gestes, un à la fois, sur 14,4 s en boucle. */
 .tele-tuto__etape {
   opacity: 0.45;
   animation: tele-tuto-etape 14.4s infinite;
