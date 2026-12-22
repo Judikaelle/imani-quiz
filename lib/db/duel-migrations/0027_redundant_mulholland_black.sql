@@ -1,0 +1,1 @@
+ALTER TABLE `partie` ADD `ecran_tele` integer DEFAULT false NOT NULL;

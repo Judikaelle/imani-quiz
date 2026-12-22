@@ -641,6 +641,15 @@ export const partie = sqliteTable(
    * regrouperaient plus. « fr » pour toutes celles d'avant le 4 décembre 2026.
    */
   langue: text("langue").notNull().default("fr"),
+  /**
+   * L'écran de l'hôte est une télé : il ne joue pas, il montre — le salon et
+   * son QR code, la question en grand, le projecteur, le classement — et
+   * chacun joue sur son téléphone. L'hôte n'a alors PAS de ligne dans
+   * partie_joueur : il n'est pas classé, mais il garde la main (lancer,
+   * régler, arbitrer, mener le projecteur). Voir lib/multi/ecran-tele.ts.
+   * Faux pour toutes les parties d'avant le 22 décembre 2026.
+   */
+  ecranTele: integer("ecran_tele", { mode: "boolean" }).notNull().default(false),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),

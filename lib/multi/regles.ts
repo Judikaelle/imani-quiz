@@ -3,6 +3,7 @@ import { BORNES } from "@/lib/duel/bornes";
 import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
 import { tempsDeReponse } from "@/lib/duel/scoring";
 import { estBot, NOMBRE_MAX_DE_BOTS } from "@/lib/multi/bots";
+import { estLaTele } from "@/lib/multi/ecran-tele";
 
 /**
  * Les règles d'une partie à plusieurs, sans base ni horloge : ce qui décide
@@ -197,14 +198,16 @@ export function questionCloseMulti(
  * selon le mode. Sans rien, c'est le comportement d'hier, au caractère près.
  */
 export function doitArbitrerMulti(
-  partie: { hostUsername: string; questionStartedAt: Date | null; timerSeconds: number },
+  partie: { hostUsername: string; questionStartedAt: Date | null; timerSeconds: number; ecranTele?: boolean | null },
   joueurs: JoueurDePartie[],
   arbitre: string,
   maintenantMs: number,
   repli: { limitMs?: number; repliMs?: number } = {},
 ): boolean {
+  // La télé n'est pas assise, mais c'est l'écran qui reste allumé : elle arbitre.
+  if (estLaTele(partie, arbitre)) return true;
   if (!joueursActifs(joueurs).includes(arbitre)) return false;
-  if (arbitre === meneurDe(partie.hostUsername, joueurs)) return true;
+  if (arbitre === meneurDe(partie.hostUsername, joueurs, !!partie.ecranTele)) return true;
   if (!partie.questionStartedAt) return false;
   const limitMs = repli.limitMs ?? partie.timerSeconds * 1000;
   const repliMs = repli.repliMs ?? DUEL_STAKE_GRACE_SECONDS * 1000;
@@ -245,7 +248,9 @@ export const REPLI_DU_REVEAL_MS = 30_000;
  * confier la partie à quelqu'un qui ne la regarde pas — plus rien n'avancerait
  * avant le repli.
  */
-export function meneurDe(hostUsername: string, joueurs: JoueurDePartie[]): string | null {
+export function meneurDe(hostUsername: string, joueurs: JoueurDePartie[], ecranTele = false): string | null {
+  // La télé mène toujours : c'est elle que tout le monde regarde (lib/multi/ecran-tele.ts).
+  if (ecranTele) return hostUsername;
   const humains = joueursActifs(joueurs).filter((u) => !estBot(u));
   return humains.includes(hostUsername) ? hostUsername : (humains[0] ?? null);
 }
@@ -266,13 +271,14 @@ export function meneurDe(hostUsername: string, joueurs: JoueurDePartie[]): strin
  * Rien à corriger ici ; c'est dit parce que la lecture surprend.
  */
 export function peutMenerLeReveal(
-  partie: { hostUsername: string; revealStartedAt: Date | null },
+  partie: { hostUsername: string; revealStartedAt: Date | null; ecranTele?: boolean | null },
   joueurs: JoueurDePartie[],
   qui: string,
   maintenantMs: number,
 ): boolean {
+  if (estLaTele(partie, qui)) return true;
   if (!joueursActifs(joueurs).includes(qui)) return false;
-  if (meneurDe(partie.hostUsername, joueurs) === qui) return true;
+  if (meneurDe(partie.hostUsername, joueurs, !!partie.ecranTele) === qui) return true;
   if (!partie.revealStartedAt) return false;
   return maintenantMs - partie.revealStartedAt.getTime() > REPLI_DU_REVEAL_MS;
 }

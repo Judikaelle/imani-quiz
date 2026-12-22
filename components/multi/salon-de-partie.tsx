@@ -125,6 +125,7 @@ export function SalonDePartie({
   lancement,
   regle,
   tuto = false,
+  avantLaTable,
 }: {
   /** « Salon », « Salon des Playoffs » : au-dessus du titre, dans le même titre d'écran. */
   surtitre: string;
@@ -159,6 +160,8 @@ export function SalonDePartie({
   regle?: ReactNode;
   /** Le tuto des points — le seul temps mort du jeu, juste avant que ça compte. */
   tuto?: boolean;
+  /** Posé entre le titre et la table : le QR code de l'écran télé (components/multi/ecran-tele.tsx). */
+  avantLaTable?: ReactNode;
 }) {
   const m = useT().multi.salon;
   const hote = hostUsername === username;
@@ -217,6 +220,8 @@ export function SalonDePartie({
         </h1>
         <CodeCard code={code} billet />
       </header>
+
+      {avantLaTable}
 
       <section aria-label={m.aTable} className="candy-card flex flex-col gap-4 p-5 sm:p-6">
         <h2 className="text-sm font-black text-muted-foreground">

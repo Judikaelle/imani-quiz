@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import {
   avancerRevealAction,
+  basculerEcranTeleAction,
   changerDeFormatAction,
   choisirAvatarMultiAction,
   lancerPartieAction,
@@ -18,6 +19,11 @@ import {
   retirerBotAction,
 } from "@/app/multi/actions";
 import { RevealMulti } from "@/components/multi/reveal-multi";
+import { ManetteEnAttente, QrDeLaTable, TableDeLaTele } from "@/components/multi/ecran-tele";
+import { AtelierDeFigure } from "@/components/figure/atelier";
+import { garderMaFigure } from "@/components/figure/ma-figure";
+import { encoderFigure, figureDe } from "@/lib/figure/figure";
+import { estLaTele } from "@/lib/multi/ecran-tele";
 import { BandeauDeLAlbum } from "@/components/album/bandeau-de-l-album";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
 import { tuileDesBots, tuileDuFormat, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
@@ -101,6 +107,8 @@ export function MultiPlay({
   const [refusDuSalon, setRefusDuSalon] = useState<string | null>(null);
   /** Le projecteur quitté pour soi seul : les autres le regardent encore. */
   const [projecteurQuitte, setProjecteurQuitte] = useState(false);
+  /** L'atelier de figure, ouvert depuis le téléphone en attente — voir ManetteEnAttente. */
+  const [atelierOuvert, setAtelierOuvert] = useState(false);
 
   /*
    * Le classement et le récapitulatif, réclamés UNE fois — même raison qu'en
@@ -158,7 +166,16 @@ export function MultiPlay({
   const poll = rafraichir;
   const envoyer = useEnvoyer("partie à plusieurs", poll);
 
-  const playFx = useEffetsDuJeu();
+  /*
+   * L'écran télé (lib/multi/ecran-tele.ts) : cet écran est-il la télé, ou un
+   * téléphone qui joue devant elle ? Le son ne sort que de la télé — huit
+   * téléphones qui jouent la même musique avec une seconde de décalage, c'est
+   * un écho, pas une ambiance.
+   */
+  const tele = !!etat && estLaTele(etat, username);
+  const manette = !!etat?.ecranTele && !tele;
+  const effets = useEffetsDuJeu();
+  const playFx: typeof effets = manette ? SILENCE : effets;
   const elapsedMs = useHorlogePartagee(etat?.questionElapsedMs ?? null, etat?.currentIndex ?? 0, 250);
 
   // Le verdict du serveur traverse le relevé : `.then(poll)` le remplaçait par
@@ -190,7 +207,7 @@ export function MultiPlay({
 
   const enveloppe = (contenu: ReactNode) => (
     <div className="relative z-10">
-      <MusiqueDuDuel auMenu={etat?.status === "waiting"} />
+      {!manette && <MusiqueDuDuel auMenu={etat?.status === "waiting"} />}
       <BandeauHorsLigne visible={horsLigne} panneServeur={panneServeur} />
       {contenu}
     </div>
@@ -213,8 +230,56 @@ export function MultiPlay({
     );
   }
 
+  if (etat.status === "waiting" && manette) {
+    const figure = figureDe(moi?.avatar ?? null, username);
+    return enveloppe(
+      <>
+        <ManetteEnAttente
+          moi={moi}
+          titre={t.multi.tele.aTable}
+          texte={t.multi.tele.lancement}
+          joueurs={etat.joueurs.filter((j) => j.username !== username)}
+          onChangerFigure={() => setAtelierOuvert(true)}
+        />
+        {atelierOuvert && (
+          <AtelierDeFigure
+            depart={figure}
+            nom={playerName(username)}
+            onGarder={(f) => {
+              const texte = encoderFigure(f);
+              envoyer(choisirAvatarMultiAction(partieId, texte), "choisir sa figure");
+              return garderMaFigure(texte);
+            }}
+            onFermer={() => setAtelierOuvert(false)}
+          />
+        )}
+      </>,
+    );
+  }
+
   if (etat.status === "waiting") {
     const nomDe = nomDeLaMatiere;
+    // La télé ne se propose qu'en partie rapide : une manche de Playoffs
+    // hérite de la table du match (lib/multi/salle.ts, basculerEcranTele).
+    const tuileDeLEcran = autonome && hote && etat.modeDeJeu === "classique"
+      ? [
+          {
+            cle: "ecran",
+            nom: t.multi.tele.tuile,
+            etiquette: t.multi.tele.etiquette,
+            options: ["ecrans", "tele"],
+            valeur: etat.ecranTele ? "tele" : "ecrans",
+            libelle: (v: string | number) => (v === "tele" ? t.multi.tele.tele : t.multi.tele.sonEcran),
+            note: etat.ecranTele ? t.multi.tele.noteTele : t.multi.tele.noteSonEcran,
+            regler: async (v: string | number) => {
+              setRefusDuSalon(null);
+              const r = await basculerEcranTeleAction(partieId, v === "tele");
+              if ("refus" in r && r.refus === "complet") setRefusDuSalon(t.multi.tele.complet);
+              return poll();
+            },
+          },
+        ]
+      : [];
     return enveloppe(
       <SalonDePartie
         surtitre={m.salon}
@@ -250,7 +315,9 @@ export function MultiPlay({
             garderReglagesDuMultijoueur({ bots: v });
             return reglerLesBotsAction(partieId, v).then(poll);
           }),
+          ...tuileDeLEcran,
         ]}
+        avantLaTable={tele ? <QrDeLaTable code={etat.code} /> : undefined}
         matieres={
           themes.length > 0
             ? {
@@ -291,6 +358,9 @@ export function MultiPlay({
 
   if (etat.status === "finished") {
     if (!resultats?.recap || !resultats.classement) return enveloppe(<LoadingScreen />);
+    if (!projecteurFini && manette) {
+      return enveloppe(<ManetteEnAttente moi={moi} titre={t.multi.tele.regardeLaTele} texte={t.multi.tele.projecteur} />);
+    }
     if (!projecteurFini) {
       return enveloppe(
         <RevealMulti
@@ -319,8 +389,38 @@ export function MultiPlay({
   const autres = etat.joueurs.filter((j) => j.username !== username && !j.abandonne);
   const attendus = autres.filter((j) => !j.aMise).map((j) => playerName(j.username));
 
+  if (tele) {
+    return enveloppe(
+      <div className="tele-question">
+        <TourDeQuestion
+          question={etat.question}
+          mode={etat.mode}
+          timerSeconds={etat.timerSeconds}
+          elapsedMs={elapsedMs}
+          horlogeConnue={etat.questionElapsedMs !== null}
+          currentIndex={etat.currentIndex}
+          totalQuestions={etat.totalQuestions}
+          myAnswered={false}
+          myStaked={false}
+          autresEngages={etat.autresEngages}
+          repondre={REPONSE_INERTE}
+          miser={MISE_INERTE}
+          playFx={playFx}
+          contexte="écran télé"
+          attente=""
+          statut={<TableDeLaTele joueurs={etat.joueurs} />}
+          sansAnnonce
+          centre
+          spectateur
+          ordreCommun
+        />
+      </div>,
+    );
+  }
+
   return enveloppe(
     <TourDeQuestion
+      ordreCommun={etat.ecranTele}
       question={etat.question}
       mode={etat.mode}
       timerSeconds={etat.timerSeconds}
@@ -352,6 +452,12 @@ export function MultiPlay({
     />,
   );
 }
+
+/** Le téléphone se tait : la télé fait le son pour toute la table. */
+const SILENCE = (() => {}) as unknown as ReturnType<typeof useEffetsDuJeu>;
+/** La télé ne répond ni ne mise : ses propositions sont inertes (TourDeQuestion `spectateur`). */
+const REPONSE_INERTE = async () => false;
+const MISE_INERTE = () => {};
 
 /**
  * Où en sont les autres, sans rien dire de leurs réponses : une figure par

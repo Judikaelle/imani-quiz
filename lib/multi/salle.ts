@@ -15,6 +15,7 @@ import { figureDuCompte } from "@/lib/figure/compte";
 import { estFigure, figureDe, paireDe } from "@/lib/figure/figure";
 import { emoteParTexte, peutEmettre } from "@/lib/figure/emotes";
 import { estBot, figuresDesBotsAReprendre, placesDeBots, prochainBot } from "@/lib/multi/bots";
+import { estLaTele, peutVoirLaSalle } from "@/lib/multi/ecran-tele";
 import { prendreUnePlace } from "@/lib/multi/place";
 import {
   bornesDesBots,
@@ -57,12 +58,16 @@ export interface CreerPartieOptions {
   viesInitiales?: number;
 }
 
-/** La partie, et ses joueurs — mais seulement pour quelqu'un qui en fait partie. */
+/**
+ * La partie, et ses joueurs — mais seulement pour quelqu'un qui en fait
+ * partie : un joueur assis, ou la télé de la salle (lib/multi/ecran-tele.ts),
+ * qui n'est pas assise et garde la main.
+ */
 export async function partiePourJoueur(db: DrizzleDb, partieId: string, username: string) {
   const ligne = await db.select().from(partie).where(eq(partie.id, partieId)).get();
   if (!ligne) return null;
   const joueurs = await joueursDe(db, partieId);
-  if (!joueurs.some((j) => j.username === username)) return null;
+  if (!peutVoirLaSalle(ligne, joueurs, username)) return null;
   return { partie: ligne, joueurs };
 }
 
@@ -168,6 +173,9 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
 async function entrer(db: DrizzleDb, salle: typeof partie.$inferSelect | undefined, arrivant: string): Promise<RejoindrePartieResult> {
   const joueurs = salle ? await joueursDe(db, salle.id) : [];
   const mode = modeDeLaPartie(salle);
+  // La télé repasse par le lien d'invitation (son QR code, un onglet rouvert) :
+  // elle retrouve sa salle sans s'y asseoir.
+  if (salle && estLaTele(salle, arrivant)) return { id: salle.id };
   const entree = deciderEntreeMulti(salle, joueurs, arrivant, mode);
   if (entree.quoi === "introuvable") return { error: "not_found" };
   if (entree.quoi === "complet") return { error: "full" };
@@ -202,6 +210,48 @@ export async function rejoindrePartie(code: string, arrivant: string): Promise<R
 const AGE_MAX_D_UN_SALON_MS = 60 * 60 * 1000;
 /** Assez pour trouver une place quand les plus récents sont pleins. */
 const SALONS_REGARDES = 20;
+
+/**
+ * Faire de son écran la télé du salon, ou le rendre à la table.
+ *
+ * Seulement l'hôte, seulement au salon, et seulement en partie rapide : la
+ * royale se joue à cinquante, chacun chez soi, et une manche de Playoffs
+ * hérite de la table du match.
+ *
+ * En télé, l'hôte quitte sa place — il ne sera ni classé ni attendu. Revenu à
+ * la table, il reprend une place avec la figure de son compte, s'il en reste
+ * une : des téléphones ont pu remplir les huit entre-temps, et on le dit
+ * plutôt que de pousser quelqu'un dehors.
+ */
+export async function basculerEcranTele(partieId: string, username: string, tele: boolean): Promise<{ ok: true } | { refus: "complet" | "interdit" }> {
+  const db = getDuelDb();
+  const lue = await partiePourJoueur(db, partieId, username);
+  if (!lue) return { refus: "interdit" };
+  const { partie: p, joueurs } = lue;
+  if (p.status !== "waiting" || p.hostUsername !== username || p.matchId || modeDeLaPartie(p) !== "classique") return { refus: "interdit" };
+  if (!!p.ecranTele === tele) return { ok: true };
+  if (tele) {
+    await db.batch([
+      db.update(partie).set({ ecranTele: true }).where(and(eq(partie.id, partieId), eq(partie.status, "waiting"))),
+      db.delete(partieJoueur).where(and(eq(partieJoueur.partieId, partieId), eq(partieJoueur.username, username))),
+    ]);
+    return { ok: true };
+  }
+  const assis = await prendreUnePlace(
+    db,
+    PLACES,
+    partieId,
+    username,
+    await figureDuCompte(db, username),
+    Date.now(),
+    plafondDe("classique"),
+    p.viesInitiales,
+  );
+  if (!assis && !joueurs.some((j) => j.username === username)) return { refus: "complet" };
+  await db.update(partie).set({ ecranTele: false }).where(eq(partie.id, partieId)).run();
+  await rhabillerLesBots(db, partieId);
+  return { ok: true };
+}
 
 /**
  * Sans code : un salon récent qui attend encore, DU MÊME MODE — voir
@@ -485,6 +535,17 @@ export async function quitterPartie(partieId: string, username: string) {
     return;
   }
   if (p.status !== "playing") return;
+
+  // La télé éteinte, plus personne ne voit la question ni le projecteur : la
+  // partie s'arrête plutôt que de continuer à l'aveugle sur les téléphones.
+  if (estLaTele(p, username)) {
+    await db
+      .update(partie)
+      .set({ status: "abandoned" as const })
+      .where(and(eq(partie.id, partieId), eq(partie.status, "playing")))
+      .run();
+    return;
+  }
 
   await db
     .update(partieJoueur)
