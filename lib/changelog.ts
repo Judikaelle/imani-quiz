@@ -142,6 +142,21 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.6.2",
+    date: "2026-12-22",
+    heure: "22:10",
+    pousseur: "Pierre",
+    title: "Un code masqué, sans commentaire",
+    titleEn: "A hidden code, with no caption",
+    entries: [
+      {
+        kind: "changement",
+        text: "Au salon, **masquer le code n'affiche plus de phrase dessous** : les points et l'œil barré suffisent.",
+        en: "In the lobby, **hiding the code no longer shows a caption below it**: the dots and the crossed-out eye are enough.",
+      },
+    ],
+  },
+  {
     version: "1.6.1",
     date: "2026-12-22",
     heure: "21:30",

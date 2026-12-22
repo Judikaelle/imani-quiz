@@ -94,7 +94,7 @@ export function CodeCard({ code, billet = false }: { code: string; billet?: bool
    * messages d'un geste (« Lien copié ») s'écrivent encore dessous.
    */
   if (billet) {
-    const message = copied ? t.lienCopieFait : hidden ? t.masqueConseil : null;
+    const message = copied ? t.lienCopieFait : null;
     return (
       <div className="ui-arrivee relative flex items-center gap-2">
         <p className="text-sm text-muted-foreground">{t.partage}</p>
@@ -168,7 +168,7 @@ export function CodeCard({ code, billet = false }: { code: string; billet?: bool
         </div>
       </div>
       <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
-        {copied ? t.lienCopieFait : hidden ? t.masqueConseil : t.streamConseil}
+        {copied ? t.lienCopieFait : hidden ? null : t.streamConseil}
       </p>
     </div>
   );

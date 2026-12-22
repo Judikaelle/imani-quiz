@@ -61,6 +61,11 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
         fr: "Sur **téléphone**, la bulle qui propose de découvrir le jeu **se lit enfin** normalement.",
         en: "On **phones**, the bubble offering to show you the game is **finally readable**.",
       },
+      {
+        sorte: "ameliore",
+        fr: "Au salon, **masquer le code** ne laisse **plus de phrase en trop** dessous.",
+        en: "In the lobby, **hiding the code** leaves **no extra caption** below it.",
+      },
     ],
   },
   {

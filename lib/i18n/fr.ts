@@ -350,7 +350,6 @@ export const fr = {
       afficher: "Afficher le code",
       masquer: "Masquer le code pour le stream",
       lienCopieFait: "Lien d'invitation copié !",
-      masqueConseil: "Masqué pour le stream — le lien se copie toujours.",
       streamConseil: "En stream ? Masque-le avec l'œil.",
     },
   },

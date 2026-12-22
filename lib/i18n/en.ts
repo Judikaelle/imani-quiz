@@ -350,7 +350,6 @@ export const en: Traduction = {
       afficher: "Show code",
       masquer: "Hide code for streaming",
       lienCopieFait: "Invite link copied!",
-      masqueConseil: "Hidden for streaming — the link still copies.",
       streamConseil: "Streaming? Hide it with the eye.",
     },
   },
