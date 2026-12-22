@@ -308,6 +308,9 @@ export const multi = {
     rejouerAttente: (nom: string) => `La télé ou ${nom} peut relancer une partie.`,
     retirer: (nom: string) => `Faire sortir ${nom} de la table`,
     pleinEcran: "⛶ Plein écran",
+    qrEnGrand: "🔍 QR code en grand",
+    fermerLeQr: "Fermer",
+    toucherPourFermer: "Touche l'écran ou appuie sur Échap pour revenir à la table.",
     tutoTitre: "Comment on joue",
     tuto: [
       { emoji: "📱", texte: "Scanne le code" },

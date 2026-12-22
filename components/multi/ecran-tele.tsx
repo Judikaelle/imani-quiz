@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import QRCode from "qrcode";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { FigureDuJoueur } from "@/components/figure/figure";
@@ -11,6 +12,7 @@ import { estBot } from "@/lib/multi/bots";
 import { CRANS } from "@/lib/multi/reglages-du-salon";
 import { BOTS_DU_SALON } from "@/components/multi/tuiles-du-salon";
 import { rangsDe } from "@/lib/multi/reveal";
+import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 
 /**
  * Les pièces de l'écran télé (lib/multi/ecran-tele.ts) : le QR code du salon,
@@ -47,7 +49,12 @@ export function QrDeLaTable({ code, chef }: { code: string; /** Qui tient la té
   const lien = qr?.lien ?? null;
   const svg = qr?.svg ?? null;
   const affiche = lien?.replace(/^https?:\/\//, "") ?? "";
+  const [enGrand, setEnGrand] = useState(false);
+  // Stable : la télé se redessine à chaque sondage, et la fenêtre en grand
+  // ne doit pas se réabonner (ni reprendre le focus) à chaque fois.
+  const fermerLeGrand = useCallback(() => setEnGrand(false), []);
   return (
+    <>
     <section
       data-qr-de-la-table=""
       aria-label={m.rejoindre}
@@ -73,10 +80,76 @@ export function QrDeLaTable({ code, chef }: { code: string; /** Qui tient la té
             {m.chefDeTable(playerName(chef))}
           </p>
         )}
-        <BoutonPleinEcran />
+        <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+          {svg && (
+            <button
+              type="button"
+              data-qr-en-grand=""
+              onClick={() => setEnGrand(true)}
+              className="candy-btn bg-card px-4 py-2 text-sm"
+            >
+              {m.qrEnGrand}
+            </button>
+          )}
+          <BoutonPleinEcran />
+        </div>
       </div>
       <TutoDeLaTele />
     </section>
+    {enGrand && svg && <QrEnGrand svg={svg} lien={affiche} onFermer={fermerLeGrand} />}
+    </>
+  );
+}
+
+/**
+ * Le QR code sur tout l'écran (Tony, 22 décembre 2026) : vu du fond d'un
+ * salon, le petit carré du salon ne se scanne pas. Il prend la plus grande
+ * place qui tienne, l'adresse dessous ; un toucher, un clic ou Échap le
+ * referme. Rendu dans `body` : la carte du salon porte une animation
+ * d'arrivée (`transform`), qui enfermerait un `fixed` dans ses bords.
+ */
+function QrEnGrand({ svg, lien, onFermer }: { svg: string; lien: string; onFermer: () => void }) {
+  const m = useT().multi.tele;
+  const boite = useRef<HTMLDivElement>(null);
+  usePiegeAFocus(boite, true);
+  // Échap et B referment, comme toute fenêtre du jeu.
+  useEffect(() => {
+    const touche = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") onFermer();
+    };
+    window.addEventListener("keydown", touche);
+    window.addEventListener("duel:fermer", onFermer);
+    return () => {
+      window.removeEventListener("keydown", touche);
+      window.removeEventListener("duel:fermer", onFermer);
+    };
+  }, [onFermer]);
+  return createPortal(
+    <div
+      ref={boite}
+      role="dialog"
+      aria-modal="true"
+      aria-label={m.rejoindre}
+      data-qr-plein-ecran=""
+      onClick={onFermer}
+      className="fixed inset-0 z-[80] flex cursor-pointer flex-col items-center justify-center gap-[2.5vh] bg-black/90 p-[3vh]"
+    >
+      <h2 className="candy-title text-center text-[min(6vh,8vw)] leading-none" style={{ color: "var(--candy-gold)" }}>
+        📱 {m.rejoindre}
+      </h2>
+      <div
+        className="aspect-square w-[min(68vh,88vw)] overflow-hidden rounded-[3vh] bg-white p-[2vh] shadow-2xl [&_svg]:size-full"
+        dangerouslySetInnerHTML={{ __html: svg }}
+        role="img"
+        aria-label={lien}
+      />
+      <p className="break-all text-center font-mono text-[min(3.6vh,5vw)] font-black text-white">{lien}</p>
+      <p className="text-center text-sm font-bold text-white/70">{m.toucherPourFermer}</p>
+      <button type="button" autoFocus data-gamepad-default="" onClick={onFermer} className="candy-btn bg-card px-5 py-2 text-sm">
+        {m.fermerLeQr}
+      </button>
+    </div>,
+    document.body,
   );
 }
 

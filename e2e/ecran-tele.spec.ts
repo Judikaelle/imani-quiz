@@ -56,6 +56,17 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
   const lien = (await tele.locator("[data-lien-d-invitation]").getAttribute("data-lien-d-invitation")) ?? "";
   expect(lien).toMatch(/\/rejoindre\/[A-Z0-9]{5}$/);
 
+  // Le QR code en grand, pour qui scanne du fond de la pièce : il prend
+  // l'essentiel de la hauteur de l'écran, et Échap le referme.
+  await tele.locator("[data-qr-en-grand]").click();
+  const grand = tele.locator("[data-qr-plein-ecran] [role=img]");
+  await expect(grand.locator("svg")).toBeVisible();
+  const boite = await grand.boundingBox();
+  expect(boite?.height ?? 0).toBeGreaterThan(900 * 0.6);
+  await capture(tele, "0-tele-qr-en-grand");
+  await tele.keyboard.press("Escape");
+  await expect(tele.locator("[data-qr-plein-ecran]")).toHaveCount(0);
+
   const [lea, ines] = await Promise.all([telephone(browser), telephone(browser)]);
   await scanner(lea, lien, "Léa");
   await scanner(ines, lien, "Inès");

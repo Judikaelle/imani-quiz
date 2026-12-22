@@ -176,8 +176,8 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**Pour la télé** : un tuto de quinze secondes à côté du QR code, le plein écran d'un clic, la question plus grande sur un grand écran, et la croix pour faire sortir un téléphone parti. Le téléphone ne se met plus en veille pendant la partie.",
-        en: "**For the TV**: a fifteen-second tutorial next to the QR code, full screen in one click, a larger question on a big screen, and a cross to remove a phone that left. Phones no longer go to sleep during the game.",
+        text: "**Pour la télé** : un tuto de quinze secondes à côté du QR code, **le QR code en grand** sur tout l'écran pour qui scanne du fond de la pièce, le plein écran d'un clic, la question plus grande sur un grand écran, et la croix pour faire sortir un téléphone parti. Le téléphone ne se met plus en veille pendant la partie.",
+        en: "**For the TV**: a fifteen-second tutorial next to the QR code, **a big QR code** filling the screen for whoever scans from the back of the room, full screen in one click, a larger question on a big screen, and a cross to remove a phone that left. Phones no longer go to sleep during the game.",
       },
       {
         kind: "changement",

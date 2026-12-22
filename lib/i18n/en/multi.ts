@@ -304,6 +304,9 @@ export const multi: NonNullable<Traduction["multi"]> = {
     rejouerAttente: (nom: string) => `The TV or ${nom} can start another game.`,
     retirer: (nom: string) => `Remove ${nom} from the table`,
     pleinEcran: "⛶ Full screen",
+    qrEnGrand: "🔍 Big QR code",
+    fermerLeQr: "Close",
+    toucherPourFermer: "Tap the screen or press Esc to go back to the table.",
     tutoTitre: "How to play",
     tuto: [
       { emoji: "📱", texte: "Scan the code" },
