@@ -32,6 +32,11 @@ export function RejoindreUneTable() {
     setErreur(null);
     startTransition(async () => {
       const r = await rejoindrePartieAction(code);
+      // Une partie en cours devant une télé : sa page d'invitation attend la suivante.
+      if ("error" in r && r.error === "en-cours") {
+        router.push(`/rejoindre/${encodeURIComponent(code.trim())}`, { transitionTypes: [NAV_FORWARD] });
+        return;
+      }
       if ("error" in r) {
         setErreur(r.error === "full" ? t.menu.rejoindre.complete : t.menu.rejoindre.introuvable);
         return;

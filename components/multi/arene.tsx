@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, memo, useEffect, useMemo, useRef } from "react";
+import { type CSSProperties, Fragment, memo, useEffect, useMemo, useRef } from "react";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { emojiDe, libelleDe, tuilesDe } from "@/components/multi/reveal-pieces";
@@ -8,6 +8,7 @@ import { BulleSi, etatDeLaTuile } from "@/components/multi/trappes";
 import { playerName } from "@/lib/duel/display";
 import { APRES_LA_LIGNE_MS, auCentieme, type Bataille, verdictDe } from "@/lib/multi/bataille-au-temps";
 import {
+  airA,
   arcDe,
   arcDuMetalA,
   auraA,
@@ -70,6 +71,27 @@ import { mouvementReduit } from "@/lib/a11y/mouvement";
  * Les unités de dessin (1600 × 1000) deviennent des `cqw` : la salle suit la
  * largeur de sa colonne, à côté du classement.
  */
+
+/* L'air de la trappe (Tony, 22 décembre 2026) : chaque grain de poussière a sa
+   spirale — angle de départ, distance (part de la demi-largeur du trou), retard,
+   tour qu'il fait, taille —, et chaque filet de vent son rythme. Des valeurs
+   écrites à la main, irrégulières exprès : c'est ce qui les rend organiques. */
+const grain = (a: number, r: number, d: number, v: number, t: number, or = false) =>
+  ({ "--a": `${a}deg`, "--r": r, "--d": d, "--v": `${v}deg`, "--t": `${t}cqw`, ...(or ? { "--c": "var(--candy-gold)" } : {}) }) as CSSProperties;
+const POUSSIERE: CSSProperties[] = [
+  grain(8, 1.0, 0.0, -150, 0.34),
+  grain(52, 0.82, 0.12, -110, 0.24, true),
+  grain(97, 1.08, 0.05, -170, 0.28),
+  grain(141, 0.9, 0.22, -95, 0.22),
+  grain(186, 1.04, 0.02, -140, 0.36, true),
+  grain(223, 0.76, 0.17, -125, 0.2),
+  grain(262, 1.1, 0.08, -160, 0.3),
+  grain(301, 0.86, 0.27, -100, 0.24, true),
+  grain(335, 0.98, 0.1, -135, 0.26),
+];
+const filet = (x: number, h: number, vit: number, o: number, ph: number) =>
+  ({ "--x": `${x}%`, "--h": `${h}%`, "--vit": `${vit}%`, "--o": o, "--ph": `${ph}deg` }) as CSSProperties;
+const FILETS: CSSProperties[] = [filet(24, 82, 120, 0.75, 0), filet(50, 100, 175, 1, 130), filet(73, 66, 95, 0.6, 250)];
 
 const U = (v: number) => `${(v / (LARGEUR / 100)).toFixed(3)}cqw`;
 const GRAINS = 4;
@@ -419,6 +441,27 @@ export function SceneArene({
             <Fragment key={f.username}>
               <span className="arene-chaise" data-arene-chaise={f.username} style={{ left: U(f.siege.x), top: U(f.siege.y - 2) }} />
               <span className="arene-ombre" data-arene-ombre={f.username} />
+              {!f.juste && (
+                <>
+                  {/* L'air que la trappe aspire, et celui que la figure fend en retombant (airA). */}
+                  <span
+                    className="arene-aspire"
+                    data-arene-aspire={f.username}
+                    aria-hidden="true"
+                    // Chaque figure tourne la poussière d'un autre angle : deux trappes voisines ne se copient pas.
+                    style={{ ["--tour" as string]: `${(f.i * 47) % 360}deg` }}
+                  >
+                    {POUSSIERE.map((g, k) => (
+                      <i key={k} style={g} />
+                    ))}
+                  </span>
+                  <span className="arene-souffle" data-arene-souffle={f.username} aria-hidden="true">
+                    {FILETS.map((g, k) => (
+                      <i key={k} style={g} />
+                    ))}
+                  </span>
+                </>
+              )}
               {Array.from({ length: GRAINS }, (_, k) => (
                 <span key={k} className="arene-grain" data-arene-grain={f.username} />
               ))}
@@ -599,6 +642,8 @@ function peintreDe(
       zz: figure?.querySelector<HTMLElement>("[data-arene-zz]") ?? null,
       aura: figure?.querySelector<HTMLElement>("[data-arene-halo-juste]") ?? null,
       ombre: un(sel("data-arene-ombre")),
+      aspire: un(sel("data-arene-aspire")),
+      souffle: un(sel("data-arene-souffle")),
       halo: un(sel("data-arene-halo-moi")),
       chaise: un(sel("data-arene-chaise")),
       grains: tous(sel("data-arene-grain")),
@@ -779,6 +824,28 @@ function peintreDe(
         } else p.ombre.style.opacity = "0";
       }
       if (p.chaise) p.chaise.style.opacity = pose.partie ? "1" : "0";
+      // L'air : la progression seule passe au CSS (`--p`), qui fait le dessin.
+      if (p.aspire || p.souffle) {
+        const air = airA(plan, f, t);
+        if (p.aspire) {
+          if (air.aspire) {
+            placer(p.aspire, air.aspire.x, air.aspire.y);
+            p.aspire.style.width = U(air.aspire.w);
+            p.aspire.style.height = U(air.aspire.w * 0.55);
+            p.aspire.style.setProperty("--rx", U(air.aspire.w / 2));
+            p.aspire.style.setProperty("--p", air.aspire.p.toFixed(3));
+          }
+          ecrire(p.aspire, "data-actif", air.aspire !== null);
+        }
+        if (p.souffle) {
+          // Au-dessus de la figure : l'air qu'elle vient de traverser.
+          if (air.souffle) {
+            placer(p.souffle, air.souffle.x, air.souffle.y - 150);
+            p.souffle.style.setProperty("--p", air.souffle.p.toFixed(3));
+          }
+          ecrire(p.souffle, "data-actif", air.souffle !== null);
+        }
+      }
       // La traînée de grains, quand la figure file.
       const avant = poseA(plan, f, Math.max(0, t - 40));
       const vite = Math.hypot(pose.x - avant.x, pose.y - avant.y) > 4 && pose.a > 0.5;

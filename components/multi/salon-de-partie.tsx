@@ -126,6 +126,7 @@ export function SalonDePartie({
   regle,
   tuto = false,
   avantLaTable,
+  retirerLesPersonnes = false,
 }: {
   /** « Salon », « Salon des Playoffs » : au-dessus du titre, dans le même titre d'écran. */
   surtitre: string;
@@ -162,6 +163,12 @@ export function SalonDePartie({
   tuto?: boolean;
   /** Posé entre le titre et la table : le QR code de l'écran télé (components/multi/ecran-tele.tsx). */
   avantLaTable?: ReactNode;
+  /**
+   * La croix de l'hôte vaut aussi pour les personnes, et pas seulement les
+   * bots : devant une télé, un téléphone parti fait attendre toute la table
+   * (retirerDeLaTable). `retirerBot` reçoit alors leur nom aussi.
+   */
+  retirerLesPersonnes?: boolean;
 }) {
   const m = useT().multi.salon;
   const hote = hostUsername === username;
@@ -248,6 +255,7 @@ export function SalonDePartie({
             code={code}
             reglerLesBots={reglerLesBots}
             retirerBot={retirerBot}
+            retirerLesPersonnes={retirerLesPersonnes}
             modifierMaFigure={() => setAtelier(true)}
           />
         )}
@@ -392,12 +400,14 @@ function Places({
   code,
   reglerLesBots,
   retirerBot,
+  retirerLesPersonnes,
   modifierMaFigure,
 }: {
   joueurs: JoueurDuSalon[];
   hostUsername: string;
   username: string;
   hote: boolean;
+  retirerLesPersonnes: boolean;
   plafond: number;
   teinte: string;
   code: string;
@@ -468,7 +478,7 @@ function Places({
               « Retirer » et « Modifier ma figure » doublaient la hauteur d'une
               place, et le départ passait sous l'écran. Le nom accessible dit le
               geste en entier. */}
-          {j && estBot(j.username) && hote && (
+          {j && (estBot(j.username) || (retirerLesPersonnes && j.username !== username)) && hote && (
             <button
               type="button"
               onClick={() => retirerBot(j.username)}

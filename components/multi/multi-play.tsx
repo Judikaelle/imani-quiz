@@ -11,15 +11,29 @@ import {
   basculerEcranTeleAction,
   changerDeFormatAction,
   choisirAvatarMultiAction,
+  emettreEmoteAction,
   lancerPartieAction,
   miserMultiAction,
   modifierReglagesAction,
   reglerLesBotsAction,
+  rejouerALaTeleAction,
   repondreMultiAction,
   retirerBotAction,
+  retirerDeLaTableAction,
 } from "@/app/multi/actions";
 import { RevealMulti } from "@/components/multi/reveal-multi";
-import { ManetteEnAttente, QrDeLaTable, TableDeLaTele } from "@/components/multi/ecran-tele";
+import {
+  EmotesDeLaTable,
+  ManetteEnAttente,
+  PaveDEmotes,
+  PiedDeLaTele,
+  QrDeLaTable,
+  ResultatAuTelephone,
+  TableDeLaTele,
+  Telecommande,
+  useEcranAllume,
+} from "@/components/multi/ecran-tele";
+import { vibrer } from "@/lib/multi/vibrations";
 import { AtelierDeFigure } from "@/components/figure/atelier";
 import { garderMaFigure } from "@/components/figure/ma-figure";
 import { encoderFigure, figureDe } from "@/lib/figure/figure";
@@ -137,8 +151,12 @@ export function MultiPlay({
   // Plus rien à suivre : la partie est close, on l'a quittée, ou le projecteur
   // est fini et le classement reçu. Pendant le projecteur, on sonde encore —
   // c'est ainsi que la question suivante arrive chez tout le monde.
+  // Devant une télé, le classement sonde encore : c'est par là que « Rejouer »
+  // emmène les téléphones dans la partie suivante (`partieSuivante`).
   const idle =
-    etat?.status === "abandoned" || !!moiDansLaPartie?.abandonne || (fini && projecteurFini && resultats !== null);
+    etat?.status === "abandoned" ||
+    !!moiDansLaPartie?.abandonne ||
+    (fini && projecteurFini && resultats !== null && !etat?.ecranTele);
   const { horsLigne, panneServeur, rafraichir } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle);
 
   // Re-signale à chaque rendu tant que le projecteur est fini ; l'appelant
@@ -174,6 +192,15 @@ export function MultiPlay({
    */
   const tele = !!etat && estLaTele(etat, username);
   const manette = !!etat?.ecranTele && !tele;
+  /** Ce téléphone tient la télécommande (chefDeTable). */
+  const chef = manette && etat?.chefDeTable === username;
+  // Le téléphone ne s'éteint pas pendant qu'on regarde la télé.
+  useEcranAllume(manette && etat?.status !== "abandoned" && !moiDansLaPartie?.abandonne);
+  // « Rejouer » : la télé et chaque téléphone passent d'eux-mêmes à la partie suivante.
+  const suivante = etat?.ecranTele ? etat.partieSuivante : null;
+  useEffect(() => {
+    if (suivante) router.replace(`/multi/${suivante}`);
+  }, [suivante, router]);
   const effets = useEffetsDuJeu();
   const playFx: typeof effets = manette ? SILENCE : effets;
   const elapsedMs = useHorlogePartagee(etat?.questionElapsedMs ?? null, etat?.currentIndex ?? 0, 250);
@@ -182,22 +209,32 @@ export function MultiPlay({
   // le résultat du relevé, et TourDeQuestion ne pouvait plus retirer la tuile
   // d'une réponse refusée.
   const repondre = useCallback(
-    (questionId: string, label: string, atMs: number) =>
-      repondreMultiAction(partieId, questionId, label, atMs).then(async (retenue) => {
+    (questionId: string, label: string, atMs: number) => {
+      if (manette) vibrer("reponse");
+      return repondreMultiAction(partieId, questionId, label, atMs).then(async (retenue) => {
         await poll();
         return retenue;
-      }),
-    [partieId, poll],
+      });
+    },
+    [partieId, poll, manette],
   );
   const miser = useCallback(
-    (questionId: string, value: Confidence, atMs: number) =>
-      envoyer(miserMultiAction(partieId, questionId, value, atMs), "poser sa certitude"),
-    [partieId, envoyer],
+    (questionId: string, value: Confidence, atMs: number) => {
+      if (manette) vibrer("confiance");
+      return envoyer(miserMultiAction(partieId, questionId, value, atMs), "poser sa certitude");
+    },
+    [partieId, envoyer, manette],
   );
   const avancer = useCallback(
     (depuis: number) => envoyer(avancerRevealAction(partieId, depuis), "avancer le projecteur"),
     [partieId, envoyer],
   );
+  const reagir = useCallback((emote: string) => envoyer(emettreEmoteAction(partieId, emote), "réagir"), [partieId, envoyer]);
+  const rejouer = useCallback(async () => {
+    const r = await rejouerALaTeleAction(partieId);
+    if ("id" in r) router.replace(`/multi/${r.id}`);
+    else setRefusDuSalon(r.refus);
+  }, [partieId, router]);
 
   // Les données arrivées, on sort de l'attente — sous le voile si elle s'est
   // vue (components/ui/attente.ts).
@@ -237,10 +274,19 @@ export function MultiPlay({
         <ManetteEnAttente
           moi={moi}
           titre={t.multi.tele.aTable}
-          texte={t.multi.tele.lancement}
+          texte={chef ? "" : etat.chefDeTable ? t.multi.tele.lancementPar(playerName(etat.chefDeTable)) : t.multi.tele.lancement}
           joueurs={etat.joueurs.filter((j) => j.username !== username)}
           onChangerFigure={() => setAtelierOuvert(true)}
-        />
+        >
+          {chef && (
+            <Telecommande
+              etat={etat}
+              onReglages={(r) => envoyer(modifierReglagesAction(partieId, r), "régler depuis la télécommande")}
+              onBots={(n) => envoyer(reglerLesBotsAction(partieId, n), "régler les bots depuis la télécommande")}
+              onLancer={() => envoyer(lancerPartieAction(partieId), "lancer depuis la télécommande")}
+            />
+          )}
+        </ManetteEnAttente>
         {atelierOuvert && (
           <AtelierDeFigure
             depart={figure}
@@ -317,7 +363,8 @@ export function MultiPlay({
           }),
           ...tuileDeLEcran,
         ]}
-        avantLaTable={tele ? <QrDeLaTable code={etat.code} /> : undefined}
+        avantLaTable={tele ? <QrDeLaTable code={etat.code} chef={etat.chefDeTable} /> : undefined}
+        retirerLesPersonnes={tele}
         matieres={
           themes.length > 0
             ? {
@@ -342,7 +389,11 @@ export function MultiPlay({
         username={username}
         code={etat.code}
         plafond={MULTI_MAX_JOUEURS}
-        retirerBot={(bot) => envoyer(retirerBotAction(partieId, bot), "retirer un bot")}
+        retirerBot={(qui) =>
+          estBot(qui)
+            ? envoyer(retirerBotAction(partieId, qui), "retirer un bot")
+            : envoyer(retirerDeLaTableAction(partieId, qui), "faire sortir de la table")
+        }
         choisirFigure={(id) => envoyer(choisirAvatarMultiAction(partieId, id), "choisir sa figure")}
         playFx={playFx}
         lancement={{
@@ -359,10 +410,34 @@ export function MultiPlay({
   if (etat.status === "finished") {
     if (!resultats?.recap || !resultats.classement) return enveloppe(<LoadingScreen />);
     if (!projecteurFini && manette) {
-      return enveloppe(<ManetteEnAttente moi={moi} titre={t.multi.tele.regardeLaTele} texte={t.multi.tele.projecteur} />);
+      const derniere = etat.revealIndex >= etat.totalQuestions - 1;
+      return enveloppe(
+        <ManetteEnAttente moi={moi} titre={t.multi.tele.regardeLaTele} texte={t.multi.tele.projecteur}>
+          {chef && (
+            <button
+              type="button"
+              data-avancer-depuis-le-telephone=""
+              onClick={() => avancer(etat.revealIndex)}
+              className="candy-btn w-full px-6 py-4 text-xl text-[var(--candy-ink)]"
+              style={{ background: "var(--candy-p1)" }}
+            >
+              {derniere ? t.multi.tele.voirLeClassement : t.multi.tele.questionSuivante}
+            </button>
+          )}
+          <ResultatAuTelephone
+            recap={resultats.recap}
+            revealIndex={etat.revealIndex}
+            username={username}
+            avatarDe={(u) => etat.joueurs.find((j) => j.username === u)?.avatar ?? null}
+          />
+          <PaveDEmotes onEmote={reagir} />
+        </ManetteEnAttente>,
+      );
     }
     if (!projecteurFini) {
       return enveloppe(
+        <>
+        {tele && <EmotesDeLaTable joueurs={etat.joueurs} />}
         <RevealMulti
           partieId={partieId}
           etat={etat}
@@ -372,17 +447,29 @@ export function MultiPlay({
           playFx={playFx}
           onAvancer={avancer}
           onVoirClassement={() => setProjecteurQuitte(true)}
-        />,
+        />
+        </>,
       );
     }
+    // Devant une télé, le pied du classement relance la même table.
+    const piedDeLaTele = etat.ecranTele ? (
+      <div className="flex w-full max-w-md flex-col items-center gap-6">
+        {refusDuSalon && <p className="text-sm font-bold" style={{ color: "var(--candy-lose-texte)" }}>{refusDuSalon}</p>}
+        <PiedDeLaTele peutRejouer={tele || chef} chef={etat.chefDeTable} onRejouer={rejouer} />
+        {manette && <PaveDEmotes onEmote={reagir} />}
+      </div>
+    ) : undefined;
     return enveloppe(
-      <Classement
-        etat={{ ...etat, ...resultats }}
-        partieId={partieId}
-        username={username}
-        badge={resultsBadge}
-        footer={resultsFooter}
-      />,
+      <>
+        {tele && <EmotesDeLaTable joueurs={etat.joueurs} />}
+        <Classement
+          etat={{ ...etat, ...resultats }}
+          partieId={partieId}
+          username={username}
+          badge={resultsBadge}
+          footer={resultsFooter ?? piedDeLaTele}
+        />
+      </>,
     );
   }
 
@@ -413,6 +500,7 @@ export function MultiPlay({
           centre
           spectateur
           ordreCommun
+          departAPlusieurs
         />
       </div>,
     );
@@ -421,6 +509,7 @@ export function MultiPlay({
   return enveloppe(
     <TourDeQuestion
       ordreCommun={etat.ecranTele}
+      departAPlusieurs
       question={etat.question}
       mode={etat.mode}
       timerSeconds={etat.timerSeconds}

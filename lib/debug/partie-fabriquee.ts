@@ -285,6 +285,8 @@ export function partieFabriquee(
     code: "DEBUG",
     hostUsername: moi,
     ecranTele: false,
+    chefDeTable: null,
+    partieSuivante: null,
     status: "finished",
     mode: "qcm",
     modeDeJeu: "classique",

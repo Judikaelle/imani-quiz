@@ -41,6 +41,11 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
         fr: "**Jouez à plusieurs sur une seule télé** : au salon, « Télé 📺 », puis **scannez le QR code** ; chaque téléphone sert de manette.",
         en: "**Play together on a single TV**: in the lobby, pick “TV 📺”, then **scan the QR code**; each phone becomes a controller.",
       },
+      {
+        sorte: "nouveau",
+        fr: "Devant la télé, **le premier téléphone tient la télécommande**, et **« Rejouer » garde toute la table assise**.",
+        en: "In front of the TV, **the first phone holds the remote**, and **\"Play again\" keeps the whole table seated**.",
+      },
     ],
   },
   {

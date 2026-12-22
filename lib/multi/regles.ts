@@ -3,7 +3,7 @@ import { BORNES } from "@/lib/duel/bornes";
 import { DUEL_STAKE_GRACE_SECONDS } from "@/lib/duel/chrono";
 import { tempsDeReponse } from "@/lib/duel/scoring";
 import { estBot, NOMBRE_MAX_DE_BOTS } from "@/lib/multi/bots";
-import { estLaTele } from "@/lib/multi/ecran-tele";
+import { chefDeTable, estLaTele } from "@/lib/multi/ecran-tele";
 
 /**
  * Les règles d'une partie à plusieurs, sans base ni horloge : ce qui décide
@@ -278,6 +278,8 @@ export function peutMenerLeReveal(
 ): boolean {
   if (estLaTele(partie, qui)) return true;
   if (!joueursActifs(joueurs).includes(qui)) return false;
+  // La télécommande : le chef de table passe le projecteur depuis son téléphone.
+  if (chefDeTable(partie, joueurs) === qui) return true;
   if (meneurDe(partie.hostUsername, joueurs, !!partie.ecranTele) === qui) return true;
   if (!partie.revealStartedAt) return false;
   return maintenantMs - partie.revealStartedAt.getTime() > REPLI_DU_REVEAL_MS;

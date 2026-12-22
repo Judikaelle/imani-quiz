@@ -36,8 +36,11 @@ async function scanner(page: Page, lien: string, pseudo: string) {
   await expect(page.getByText("Tu es à la table !")).toBeVisible({ timeout: 30_000 });
 }
 
-test("une télé, deux téléphones arrivés par le QR code, et une partie jouée jusqu'au classement", async ({ browser }) => {
-  test.setTimeout(300_000);
+/** Une capture pour le compte rendu, rangée avec les traces du parcours. */
+const capture = (page: Page, nom: string) => page.screenshot({ path: test.info().outputPath(`${nom}.png`) });
+
+test("une télé, deux téléphones arrivés par le QR code, la télécommande, et « Rejouer » qui garde la table", async ({ browser }) => {
+  test.setTimeout(360_000);
   const tele = await (await browser.newContext({ viewport: { width: 1600, height: 900 } })).newPage();
   await seConnecter(tele, "Pierre", "pierre");
   await ouvrirUnSalon(tele);
@@ -45,9 +48,10 @@ test("une télé, deux téléphones arrivés par le QR code, et une partie joué
   await cran(tele, "Temps par question", "10 s").click();
   await cran(tele, "Où l'on joue", "Télé 📺").click();
 
-  // Le QR code paraît, et l'hôte a quitté la table.
+  // Le QR code paraît, avec son tuto, et l'hôte a quitté la table.
   const qr = tele.locator("[data-qr-de-la-table]");
   await expect(qr.locator("svg")).toBeVisible({ timeout: 20_000 });
+  await expect(tele.locator("[data-tuto-de-la-tele] li")).toHaveCount(4);
   await expect(tele.getByText("0/8 joueurs")).toBeVisible({ timeout: 20_000 });
   const lien = (await tele.locator("[data-lien-d-invitation]").getAttribute("data-lien-d-invitation")) ?? "";
   expect(lien).toMatch(/\/rejoindre\/[A-Z0-9]{5}$/);
@@ -57,9 +61,16 @@ test("une télé, deux téléphones arrivés par le QR code, et une partie joué
   await scanner(ines, lien, "Inès");
   await expect(tele.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
 
-  // Les téléphones n'ont rien à lancer : c'est la télé.
-  await expect(lea.getByRole("button", { name: "Lancer la partie" })).toHaveCount(0);
-  await tele.getByRole("button", { name: "Lancer la partie" }).click();
+  // La première personne arrivée tient la télécommande ; la télé le dit.
+  await expect(tele.locator("[data-chef-de-table]")).toContainText("Léa", { timeout: 20_000 });
+  await expect(lea.locator("[data-telecommande]")).toBeVisible({ timeout: 20_000 });
+  await expect(ines.locator("[data-telecommande]")).toHaveCount(0);
+  await expect(ines.getByText("Léa lance la partie depuis son téléphone.")).toBeVisible();
+  await capture(tele, "1-tele-salon");
+  await capture(lea, "2-telephone-telecommande");
+
+  // Elle lance depuis son téléphone : personne ne se lève.
+  await lea.locator("[data-lancer-depuis-le-telephone]").click();
 
   // La télé montre la question et la table, sans rien de cliquable.
   await expect(tele.locator("[data-joueur-tele]")).toHaveCount(2, { timeout: 40_000 });
@@ -70,6 +81,8 @@ test("une télé, deux téléphones arrivés par le QR code, et une partie joué
   // Les propositions sont dans le même ordre sur la télé et sur les téléphones.
   await expect(lea.getByTestId("proposition").first()).toBeEnabled({ timeout: 40_000 });
   expect(await lea.getByTestId("proposition").allTextContents()).toEqual(await tele.getByTestId("proposition").allTextContents());
+  await capture(tele, "3-tele-question");
+  await capture(lea, "4-telephone-question");
 
   // Les deux téléphones jouent les cinq questions.
   const projecteurSurLeTelephone = lea.getByText("Regarde la télé 📺");
@@ -90,17 +103,44 @@ test("une télé, deux téléphones arrivés par le QR code, et une partie joué
   await expect(projecteurSurLeTelephone).toBeVisible({ timeout: 45_000 });
   await expect(tele.locator("[data-reveal-multi]")).toBeVisible({ timeout: 45_000 });
 
-  // La télé mène le projecteur jusqu'au bout ; le classement arrive partout.
-  const suivante = tele.getByRole("button", { name: "Question suivante" });
+  // Une réaction partie d'un téléphone s'affiche sur la télé.
+  await ines.locator("[data-pave-d-emotes]").getByRole("button", { name: "Mort de rire" }).click();
+  await expect(tele.locator("[data-emote-a-la-tele]")).toContainText("😂", { timeout: 10_000 });
+  await capture(tele, "5-tele-projecteur-reaction");
+
+  // La télécommande passe à la question suivante ; le téléphone montre alors
+  // la question d'avant — son résultat et le classement —, jamais celle en cours.
+  // (La télé a pu passer la première d'elle-même : on part de là où elle en est.)
+  const resultat = lea.locator("[data-resultat-au-telephone]");
+  const dejaVue = (await resultat.count()) ? Number(await resultat.getAttribute("data-resultat-au-telephone")) : 0;
+  await lea.locator("[data-avancer-depuis-le-telephone]").click();
+  await expect(lea.locator(`[data-resultat-au-telephone="${dejaVue + 1}"]`)).toBeVisible({ timeout: 20_000 });
+  await expect(lea.locator("[data-classement-au-telephone]")).toHaveCount(2);
+  await capture(lea, "6-telephone-resultat");
+
+  // Jusqu'au classement, toujours depuis le téléphone.
   const classementLea = lea.locator("[data-classement]");
   await expect
     .poll(
       async () => {
-        if (await suivante.isVisible().catch(() => false)) await suivante.click().catch(() => {});
+        const bouton = lea.locator("[data-avancer-depuis-le-telephone]");
+        if (await bouton.isVisible().catch(() => false)) await bouton.click().catch(() => {});
         return classementLea.count();
       },
-      { timeout: 180_000, intervals: [1_000] },
+      { timeout: 120_000, intervals: [1_500] },
     )
     .toBe(2);
   await expect(ines.locator("[data-classement]")).toHaveCount(2, { timeout: 30_000 });
+
+  // « Rejouer », depuis la télécommande : tout le monde passe au salon
+  // suivant, déjà assis, sans rescanner.
+  await expect(ines.locator("[data-rejouer-a-la-tele]")).toHaveCount(0);
+  const avant = tele.url();
+  await lea.locator("[data-rejouer-a-la-tele]").click();
+  await expect.poll(() => tele.url(), { timeout: 30_000 }).not.toBe(avant);
+  await expect(tele.getByText("2/8 joueurs")).toBeVisible({ timeout: 30_000 });
+  await expect(lea.locator("[data-telecommande]")).toBeVisible({ timeout: 30_000 });
+  await expect(ines.getByText("Tu es à la table !")).toBeVisible({ timeout: 30_000 });
+  expect(lea.url()).toBe(tele.url());
+  expect(ines.url()).toBe(tele.url());
 });

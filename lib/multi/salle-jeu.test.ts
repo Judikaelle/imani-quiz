@@ -6,7 +6,7 @@ import type { DrizzleDb } from "@/lib/db/client";
 import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { useTestDb } from "@/lib/test-support/db";
 import { BORNES } from "@/lib/duel/bornes";
-import { DUEL_COUNTDOWN_SECONDS, DUEL_STAKE_GRACE_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
+import { AVANCE_DU_DEPART_MS, DUEL_COUNTDOWN_SECONDS, DUEL_STAKE_GRACE_SECONDS, nextWholeSecond } from "@/lib/duel/chrono";
 import { lectureDe } from "@/lib/duel/lecture";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
@@ -93,8 +93,28 @@ describe("lancerPartie — le départ de la première question", () => {
     await lancerPartie(id, HOTE);
     const p = await lirePartie(id);
     const enonce = (await getQuestionsByIds([p.questionIds[0]])).get(p.questionIds[0])!.question;
-    const prevu = avant + DUEL_COUNTDOWN_SECONDS * 1000 + lectureDe(enonce);
+    const prevu = avant + AVANCE_DU_DEPART_MS + lectureDe(enonce);
     assert.ok(p.questionStartedAt!.getTime() >= prevu, `départ relu ${prevu - p.questionStartedAt!.getTime()} ms trop tôt`);
+  });
+
+  it("annonce une table de 2 à 8, mais laisse la royale à son « 3, 2, 1 »", async () => {
+    // Le départ d'une table s'annonce et finit sur la phrase de la confiance :
+    // il est daté plus tôt d'autant (AVANCE_DU_DEPART_MS). La royale n'en
+    // montre rien (momentDuDepart sans `aPlusieurs`) : la dater aussi tôt lui
+    // ferait compter 7, 6, 5, 4.
+    const avance = async (mode: "classique" | "royale") => {
+      const { id, code } = await creerPartie(HOTE, { count: 3, mode });
+      await rejoindrePartie(code, INVITE);
+      const avant = Date.now();
+      await lancerPartie(id, HOTE);
+      const p = await lirePartie(id);
+      const enonce = (await getQuestionsByIds([p.questionIds[0]])).get(p.questionIds[0])!.question;
+      return p.questionStartedAt!.getTime() - avant - lectureDe(enonce);
+    };
+    const table = await avance("classique");
+    const royale = await avance("royale");
+    assert.ok(table >= AVANCE_DU_DEPART_MS && table < AVANCE_DU_DEPART_MS + 1_500, `table : ${table} ms`);
+    assert.ok(royale >= DUEL_COUNTDOWN_SECONDS * 1000 && royale < DUEL_COUNTDOWN_SECONDS * 1000 + 1_500, `royale : ${royale} ms`);
   });
 });
 

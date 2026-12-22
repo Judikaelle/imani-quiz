@@ -7,7 +7,19 @@ import { useTestDb } from "@/lib/test-support/db";
 import { etatDePartiePourLecteur } from "./etat";
 import { avancerReveal } from "./jeu";
 import { doitArbitrerMulti, meneurDe, peutMenerLeReveal } from "./regles";
-import { basculerEcranTele, creerPartie, joueursDe, lancerPartie, quitterPartie, rejoindrePartie } from "./salle";
+import { chefDeTable, peutPiloter } from "./ecran-tele";
+import {
+  basculerEcranTele,
+  creerPartie,
+  emettreEmoteMulti,
+  joueursDe,
+  lancerPartie,
+  modifierReglagesPartie,
+  quitterPartie,
+  rejoindrePartie,
+  rejouerALaTele,
+  retirerDeLaTable,
+} from "./salle";
 
 /**
  * L'écran télé : l'hôte ne joue pas, il montre — et garde la main.
@@ -16,6 +28,7 @@ import { basculerEcranTele, creerPartie, joueursDe, lancerPartie, quitterPartie,
 const TELE = "demo:Salon|ccc333";
 const LEA = "demo:Léa|ddd444";
 const INES = "demo:Inès|eee555";
+const NOE = "demo:Noé|fff666";
 
 let db: DrizzleDb;
 let cleanup: () => void;
@@ -115,5 +128,149 @@ describe("les règles de la main, avec une télé", () => {
     const sans = { ...p, ecranTele: false };
     assert.equal(doitArbitrerMulti(sans, joueurs, TELE, Date.now()), false);
     assert.equal(peutMenerLeReveal(sans, joueurs, TELE, Date.now()), false);
+  });
+});
+
+describe("la télécommande — le chef de table", () => {
+  const p = { hostUsername: TELE, ecranTele: true };
+  const j = (username: string, abandonne = false) => ({ username, abandonne });
+
+  it("est la première personne arrivée qui reste, jamais un bot", () => {
+    assert.equal(chefDeTable(p, [j("bot:Ada"), j(LEA), j(INES)]), LEA);
+    assert.equal(chefDeTable(p, [j(LEA, true), j(INES)]), INES);
+  });
+
+  it("n'existe pas sans télé : l'hôte mène, assis à sa place", () => {
+    assert.equal(chefDeTable({ ...p, ecranTele: false }, [j(LEA), j(INES)]), null);
+    assert.equal(peutPiloter({ ...p, ecranTele: false }, [j(LEA), j(INES)], LEA), false);
+  });
+
+  it("lance la partie et règle le salon depuis son téléphone — pas les autres", async () => {
+    const { id } = await salonTele();
+    await modifierReglagesPartie(id, INES, { timerSeconds: 30 });
+    assert.notEqual((await lirePartie(id)).timerSeconds, 30);
+    await modifierReglagesPartie(id, LEA, { timerSeconds: 30 });
+    assert.equal((await lirePartie(id)).timerSeconds, 30);
+    await lancerPartie(id, INES);
+    assert.equal((await lirePartie(id)).status, "waiting");
+    await lancerPartie(id, LEA);
+    assert.equal((await lirePartie(id)).status, "playing");
+  });
+
+  it("passe le projecteur — pas les autres, avant le repli", async () => {
+    const { id } = await salonTele();
+    await db.update(partie).set({ status: "finished", revealIndex: 0, revealStartedAt: new Date() }).where(eq(partie.id, id)).run();
+    await avancerReveal(id, INES, 0);
+    assert.equal((await lirePartie(id)).revealIndex, 0);
+    await avancerReveal(id, LEA, 0);
+    assert.equal((await lirePartie(id)).revealIndex, 1);
+  });
+
+  it("se lit dans l'état sondé", async () => {
+    const { id } = await salonTele();
+    const lu = await etatDePartiePourLecteur(id, INES);
+    assert.equal(lu.quoi === "etat" && lu.etat.chefDeTable, LEA);
+  });
+});
+
+describe("retirerDeLaTable — un téléphone parti", () => {
+  it("libère sa place au salon, à la demande de la télé", async () => {
+    const { id } = await salonTele();
+    await retirerDeLaTable(id, TELE, INES);
+    assert.deepEqual(await assis(id), [LEA]);
+  });
+
+  it("le marque parti en pleine partie, à la demande du chef de table", async () => {
+    const { id } = await salonTele();
+    await rejoindrePartie((await lirePartie(id)).code, NOE);
+    await lancerPartie(id, TELE);
+    await retirerDeLaTable(id, LEA, NOE);
+    assert.equal((await joueursDe(db, id)).find((x) => x.username === NOE)?.abandonne, true);
+  });
+
+  it("refuse à un téléphone qui n'a pas la télécommande", async () => {
+    const { id } = await salonTele();
+    await retirerDeLaTable(id, INES, LEA);
+    assert.deepEqual(await assis(id), [LEA, INES]);
+  });
+
+  it("ne sert pas hors du mode télé : l'hôte ne met personne dehors", async () => {
+    const { id, code } = await creerPartie(TELE, { count: 3 });
+    await rejoindrePartie(code, LEA);
+    await retirerDeLaTable(id, TELE, LEA);
+    assert.ok((await assis(id)).includes(LEA));
+  });
+});
+
+describe("rejouerALaTele — la table garde ses places", () => {
+  async function partieFinie() {
+    const s = await salonTele();
+    await db.update(partie).set({ status: "finished" }).where(eq(partie.id, s.id)).run();
+    return s;
+  }
+
+  it("ouvre un salon télé où toute la table est déjà assise, dans le même ordre", async () => {
+    const { id } = await partieFinie();
+    const r = await rejouerALaTele(id, TELE);
+    assert.ok("id" in r);
+    const suite = await lirePartie(r.id);
+    assert.equal(suite.status, "waiting");
+    assert.equal(suite.ecranTele, true);
+    assert.equal(suite.hostUsername, TELE);
+    assert.deepEqual(await assis(r.id), [LEA, INES]);
+    assert.equal((await lirePartie(id)).partieSuivante, r.id);
+  });
+
+  it("ne rassoit pas qui est parti en route", async () => {
+    const { id } = await partieFinie();
+    await db.update(partie).set({ status: "playing" }).where(eq(partie.id, id)).run();
+    await quitterPartie(id, INES);
+    await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
+    const r = await rejouerALaTele(id, LEA);
+    assert.ok("id" in r);
+    assert.deepEqual(await assis(r.id), [LEA]);
+  });
+
+  it("n'ouvre qu'une suite, même si la télé et le chef appuient tous les deux", async () => {
+    const { id } = await partieFinie();
+    const [a, b] = await Promise.all([rejouerALaTele(id, TELE), rejouerALaTele(id, LEA)]);
+    assert.ok("id" in a && "id" in b);
+    assert.equal(a.id, b.id);
+  });
+
+  it("refuse une partie pas finie, et un téléphone sans télécommande", async () => {
+    const { id } = await salonTele();
+    assert.deepEqual(await rejouerALaTele(id, TELE), { refus: "interdit" });
+    await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
+    assert.deepEqual(await rejouerALaTele(id, INES), { refus: "interdit" });
+  });
+});
+
+describe("arriver en retard devant une télé", () => {
+  it("attend la suivante plutôt que « introuvable », puis y entre par le même lien", async () => {
+    const { id, code } = await salonTele();
+    await lancerPartie(id, TELE);
+    assert.deepEqual(await rejoindrePartie(code, NOE), { error: "en-cours" });
+    assert.ok(!(await assis(id)).includes(NOE));
+    await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
+    const suite = await rejouerALaTele(id, TELE);
+    assert.ok("id" in suite);
+    assert.deepEqual(await rejoindrePartie(code, NOE), { id: suite.id });
+    assert.ok((await assis(suite.id)).includes(NOE));
+  });
+
+  it("laisse rentrer qui était déjà à table", async () => {
+    const { id, code } = await salonTele();
+    await lancerPartie(id, TELE);
+    assert.deepEqual(await rejoindrePartie(code, LEA), { id });
+  });
+});
+
+describe("les emotes devant une télé", () => {
+  it("partent aussi pendant le projecteur — c'est là qu'on rit", async () => {
+    const { id } = await salonTele();
+    await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
+    await emettreEmoteMulti(id, LEA, "😂");
+    assert.equal((await joueursDe(db, id)).find((x) => x.username === LEA)?.emote, "😂");
   });
 });

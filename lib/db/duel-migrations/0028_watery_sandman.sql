@@ -1,0 +1,1 @@
+ALTER TABLE `partie` ADD `partie_suivante` text;

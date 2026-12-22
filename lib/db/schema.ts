@@ -650,6 +650,13 @@ export const partie = sqliteTable(
    * Faux pour toutes les parties d'avant le 22 décembre 2026.
    */
   ecranTele: integer("ecran_tele", { mode: "boolean" }).notNull().default(false),
+  /**
+   * La partie que la télé a relancée depuis celle-ci (« Rejouer ») : les
+   * téléphones qui sondent encore celle-ci y passent d'eux-mêmes, et un lien
+   * d'invitation de celle-ci y mène. Nulle partout ailleurs. Voir
+   * rejouerALaTele (lib/multi/salle.ts).
+   */
+  partieSuivante: text("partie_suivante"),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .default(sql`(unixepoch())`),

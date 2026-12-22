@@ -862,6 +862,42 @@ export function poseA(plan: PlanDArene, f: FigureDArene, t: number): PoseDArene 
 }
 
 /** Où regarde la figure, en direction unitaire : la route en courant, sinon ce qui se joue. */
+/* ---------------------------------------------------------------------------
+   L'AIR : CE QUE LA TRAPPE ASPIRE, ET CE QUE LA RETOMBÉE FEND
+   ---------------------------------------------------------------------------
+   Tony, 22 décembre 2026 : « un truc avec de l'air qui aspire », et « un effet
+   visuel au moment où ça traverse l'écran ». Deux moments de chaque figure qui
+   avait tort, lus d'après les mêmes instants que sa pose : le dessin est en CSS
+   (`.arene-aspire`, `.arene-souffle`), qui ne voit que ces deux progressions. */
+
+/** L'aspiration commence un peu avant que la figure bascule, et finit après qu'elle a disparu. */
+export const ASPIRE_AVANT_MS = 120;
+export const ASPIRE_APRES_MS = 220;
+
+export interface AirDArene {
+  /** Le trou qui aspire : son centre, sa largeur, et la progression (0 → 1). */
+  aspire: (Point & { w: number; p: number }) | null;
+  /** La figure qui fend l'air en retombant du haut : sa place, et la progression (0 → 1). */
+  souffle: (Point & { p: number }) | null;
+}
+
+export function airA(plan: PlanDArene, f: FigureDArene, t: number): AirDArene {
+  const air: AirDArene = { aspire: null, souffle: null };
+  if (f.chute === null || !f.choix) return air;
+  const debut = f.chute - ASPIRE_AVANT_MS;
+  const duree = ASPIRE_AVANT_MS + CHUTE_MS + ASPIRE_APRES_MS;
+  if (t >= debut && t < debut + duree) {
+    const T = tuileA(plan, f.choix, f.chute);
+    // Le trou est dans le bas de la tuile (`.arene-plancher` : de 34 % à 93 % de sa hauteur).
+    air.aspire = { x: T.x, y: T.y + T.h * 0.135, w: T.w * 0.93, p: prog(t, debut, duree) };
+  }
+  if (f.retombe !== null && t >= f.retombe && t < f.retombe + RETOMBEE_MS) {
+    const pose = poseA(plan, f, t);
+    air.souffle = { x: pose.x, y: pose.y, p: prog(t, f.retombe, RETOMBEE_MS) };
+  }
+  return air;
+}
+
 export function regardA(plan: PlanDArene, f: FigureDArene, t: number): Point {
   const ici = poseA(plan, f, t);
   const avant = poseA(plan, f, Math.max(0, t - 40));

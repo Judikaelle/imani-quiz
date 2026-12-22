@@ -18,6 +18,8 @@
  * sur le sondage d'un téléphone. Tout passe donc par ici.
  */
 
+import { estBot } from "@/lib/multi/bots";
+
 export interface PartieAvecEcran {
   hostUsername: string;
   ecranTele?: boolean | null;
@@ -34,4 +36,34 @@ export function estLaTele(partie: PartieAvecEcran, username: string): boolean {
  */
 export function peutVoirLaSalle(partie: PartieAvecEcran, assis: readonly { username: string }[], username: string): boolean {
   return estLaTele(partie, username) || assis.some((j) => j.username === username);
+}
+
+export interface AssisAvecRole {
+  username: string;
+  abandonne: boolean;
+}
+
+/**
+ * Le chef de table : le téléphone qui tient la télécommande.
+ *
+ * Personne n'est assis à côté d'une télé : sans lui, lancer la partie,
+ * régler le salon ou passer le projecteur demandait de se lever pour aller
+ * jusqu'à la souris. C'est la première personne arrivée qui reste — l'ordre
+ * de la table, qui est celui des arrivées. Si elle s'en va, la télécommande
+ * passe à la suivante, sans qu'on ait rien à décider.
+ *
+ * Jamais un bot (il n'a pas d'écran), et personne hors du mode télé : là,
+ * c'est l'hôte qui mène, assis à sa place.
+ */
+export function chefDeTable(partie: PartieAvecEcran, assis: readonly AssisAvecRole[]): string | null {
+  if (!partie.ecranTele) return null;
+  return assis.find((j) => !j.abandonne && !estBot(j.username))?.username ?? null;
+}
+
+/**
+ * Peut-il piloter la salle — lancer, régler, retirer, relancer ? L'hôte, comme
+ * toujours ; et, devant une télé, le chef de table depuis son téléphone.
+ */
+export function peutPiloter(partie: PartieAvecEcran, assis: readonly AssisAvecRole[], username: string): boolean {
+  return partie.hostUsername === username || chefDeTable(partie, assis) === username;
 }

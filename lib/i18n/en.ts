@@ -308,6 +308,10 @@ export const en: Traduction = {
   quiz: {
     question: "Question",
     lectureDeLaQuestion: "Reading the question…",
+    preparezVous: "Get ready…",
+    caVaPartir: "here we go!",
+    ayezConfiance: "Trust yourselves…",
+    soyezHonnetes: "…but be honest 😉",
     reponsesArrivent: "Answers coming…",
     taReponse: "Your answer…",
     horsJeu: "You're out: you watch the rest, without answering.",

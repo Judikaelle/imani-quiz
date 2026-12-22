@@ -16,6 +16,11 @@
    sombre dont les couleurs bonbon ont besoin pour ressortir (sur un fond
    clair elles se fondent). */
 :root {
+  /* Le papier des bulles : un semis de points dorés, en quinconce, à peine
+     visibles — le pointillé de Tony, en fond (22/12). */
+  --papier-pointille:
+    radial-gradient(circle, rgb(184 101 10 / 0.17) 0.85px, transparent 1.25px) 0 0 / 8px 8px,
+    radial-gradient(circle, rgb(184 101 10 / 0.17) 0.85px, transparent 1.25px) 4px 4px / 8px 8px;
   --background: #1a0e2e;
   --foreground: #ffeaf6;
   --muted-foreground: #b795d8;
@@ -4447,13 +4452,21 @@ html[data-gamepad="on"] [data-touche="clavier"] {
    voyait comme une barre (Tony, 2 décembre 2026). Les battants se touchent
    sans bordure ni ombre au milieu, et un fil clair très fin dit qu'ils sont
    deux. */
+/* Le 22 décembre 2026, LISIBLES (Tony : « violet un poil clair sur violet un
+   poil plus foncé ») : battants CLAIRS avec un liseré, et la jointure
+   redevient un trait sombre — fin, mais qui dit qu'il y a deux portes. */
 .arene-plancher .trappe-vantail {
-  box-shadow: inset 0 0.15cqw 0.3cqw rgb(10 4 20 / 0.18);
+  background-color: color-mix(in srgb, var(--foreground) 20%, var(--card));
+  box-shadow:
+    inset 0 0.25cqw 0 color-mix(in srgb, var(--foreground) 22%, transparent),
+    inset 0 -0.25cqw 0 color-mix(in srgb, var(--candy-ink) 40%, transparent);
+  outline: 0.12cqw solid color-mix(in srgb, var(--foreground) 30%, transparent);
+  outline-offset: -0.12cqw;
 }
 .arene-plancher .trappe-vantail--g {
   border-right: 0;
   width: calc(50% + 0.5px);
-  background-image: linear-gradient(to left, color-mix(in srgb, var(--foreground) 7%, transparent) 0.06cqw, transparent 0.06cqw);
+  background-image: linear-gradient(to left, color-mix(in srgb, var(--candy-ink) 70%, transparent) 0.18cqw, transparent 0.18cqw);
 }
 .arene-plancher .trappe-vantail--d {
   width: calc(50% + 0.5px);
@@ -4476,11 +4489,14 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 .arene-tuile[data-ouverte] .trappe-trou,
 .arene-tuile[data-refermee] .trappe-trou {
   opacity: 1;
-  background: radial-gradient(color-mix(in srgb, var(--card) 70%, var(--candy-ink)), color-mix(in srgb, var(--card) 85%, var(--candy-magic)) 80%);
-  box-shadow: inset 0 0.4cqw 0.6cqw color-mix(in srgb, var(--candy-ink) 50%, transparent);
+  /* Un puits (22/12) : l'encre du thème, plus sombre au bord — sombre, pas noir. */
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--candy-ink) 80%, var(--card)) 0%, var(--candy-ink) 55%, color-mix(in srgb, var(--candy-ink) 80%, #000) 100%);
+  box-shadow:
+    inset 0 0.6cqw 0.9cqw color-mix(in srgb, #000 55%, transparent),
+    0 0 0 0.15cqw color-mix(in srgb, var(--foreground) 25%, transparent);
 }
 .arene-tuile[data-ouverte] .trappe-vantail {
-  filter: brightness(0.8);
+  filter: brightness(0.6);
   animation: trappe-battant 650ms cubic-bezier(0.55, 0, 0.7, 1.3) both;
 }
 .arene-tuile[data-ouverte] .trappe-vantail--g {
@@ -5748,7 +5764,9 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 .tt-fenetre {
   --tt-orange: #ff8a3d;
   --tt-encre: #0d0418;
-  --tt-papier: #ffffff;
+  /* Crème, et non blanc (Tony, 22/12 : « le fond blanc n'est pas cohérent
+     avec la DA ») ; les bulles y ajoutent un fin semis de points dorés. */
+  --tt-papier: #fbf0d9;
   position: relative;
   overflow: hidden;
   background: var(--card);
@@ -5756,11 +5774,60 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   border-radius: 1.5rem;
 }
 .tt-cadre {
+  /* Sa taille est celle de la scène mise à l'échelle (le composant la pose). */
   position: relative;
-  flex: 1;
-  min-height: 0;
+  flex: none;
   overflow: hidden;
   background: radial-gradient(60% 45% at 50% 100%, color-mix(in srgb, var(--candy-magic) 10%, transparent), transparent 70%);
+}
+/* L'habit de la fenêtre : les dessins de Tony, derrière la scène (22/12). */
+.tt-habit {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tt-habit-coin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(46%, 30rem);
+  aspect-ratio: 575 / 344;
+  background: color-mix(in srgb, var(--candy-magic) 60%, var(--card));
+  opacity: 0.48;
+  /* Son dessin, fondu vers le centre de la fenêtre. */
+  -webkit-mask-image: url(/decors/haut-gauche.webp), linear-gradient(135deg, #000 20%, transparent 78%);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-image: url(/decors/haut-gauche.webp), linear-gradient(135deg, #000 20%, transparent 78%);
+  mask-size: 100% 100%;
+  mask-composite: intersect;
+}
+.tt-habit-dessin {
+  position: absolute;
+  opacity: 0.55;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  animation: tt-habit-balance 7s ease-in-out infinite alternate;
+}
+@keyframes tt-habit-balance {
+  from {
+    translate: 0 -0.15rem;
+    scale: 0.96;
+  }
+  to {
+    translate: 0 0.2rem;
+    scale: 1.04;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-habit-dessin {
+    animation: none;
+  }
 }
 /* Composée à sa largeur (le composant la pose), puis agrandie : `scale`
    depuis le coin, et le composant la centre. */
@@ -5877,7 +5944,7 @@ html[data-gamepad="on"] [data-touche="clavier"] {
   width: max-content;
   max-width: 240px;
   padding: 10px 14px 11px;
-  background: var(--tt-papier);
+  background: var(--papier-pointille), var(--tt-papier);
   color: var(--candy-ink);
   border: 3px solid var(--candy-ink);
   border-radius: 16px;
@@ -7280,7 +7347,7 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 .tuto-en-bulle__bulle {
   /* Fixes, et non tirées du thème : en clair, `--foreground` est sombre, et
      la bulle aurait viré au noir sur noir. */
-  background: #fff7fb;
+  background: var(--papier-pointille), #fbf0d9;
   color: #2b0f52;
   border-color: #2b0f52;
 }
@@ -7380,6 +7447,304 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 
 @media (prefers-reduced-motion: reduce) {
   .admin-pouls::before {
+    animation: none;
+  }
+}
+
+/* ─── L'écran télé (components/multi/ecran-tele.tsx) ─────────────────────────
+   La question se lit à trois mètres : la télé est grande, mais on la regarde
+   de loin, et la page était composée pour un écran qu'on a sous le nez. On
+   agrandit tout le bloc d'un coup (zoom), plutôt que chaque texte : les
+   proportions de TourDeQuestion restent celles qu'on a réglées. */
+@media (min-width: 1500px) {
+  .tele-question {
+    zoom: 1.25;
+  }
+}
+@media (min-width: 2200px) {
+  .tele-question {
+    zoom: 1.6;
+  }
+}
+
+/* Le tuto de la télé : quatre gestes, un à la fois, sur 14,4 s en boucle. */
+.tele-tuto__etape {
+  opacity: 0.45;
+  animation: tele-tuto-etape 14.4s infinite;
+}
+.tele-tuto__etape:nth-child(2) {
+  animation-delay: 3.6s;
+}
+.tele-tuto__etape:nth-child(3) {
+  animation-delay: 7.2s;
+}
+.tele-tuto__etape:nth-child(4) {
+  animation-delay: 10.8s;
+}
+.tele-tuto__emoji {
+  display: inline-block;
+  animation: tele-tuto-emoji 14.4s infinite;
+  animation-delay: inherit;
+}
+@keyframes tele-tuto-etape {
+  0%,
+  25% {
+    opacity: 1;
+    background: color-mix(in srgb, var(--candy-gold) 22%, transparent);
+  }
+  28%,
+  100% {
+    opacity: 0.45;
+    background: transparent;
+  }
+}
+@keyframes tele-tuto-emoji {
+  0% {
+    scale: 0.6;
+  }
+  3% {
+    scale: 1.3;
+  }
+  6%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* Une réaction envoyée d'un téléphone : elle saute au-dessus de sa figure. */
+.tele-emote {
+  animation: tele-emote 2.6s ease-out both;
+}
+@keyframes tele-emote {
+  0% {
+    opacity: 0;
+    translate: 0 40px;
+    scale: 0.6;
+  }
+  12% {
+    opacity: 1;
+    translate: 0 -6px;
+    scale: 1.08;
+  }
+  20%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tele-tuto__etape,
+  .tele-tuto__emoji,
+  .tele-emote {
+    animation: none;
+  }
+  .tele-tuto__etape {
+    opacity: 1;
+  }
+}
+
+/* ─── La trappe de l'Arène, lisible (Tony, 22 décembre 2026) ──────────────────
+   « Violet un poil clair sur violet un poil plus foncé » : la tuile, ses
+   battants et le trou ouvert avaient presque la même teinte, et on ne voyait
+   pas la trappe s'ouvrir. Trois écarts de valeur, désormais :
+   - les battants, CLAIRS et bordés d'un liseré, avec la jointure dessinée :
+     on voit deux portes avant qu'elles bougent ;
+   - le trou, PROFOND : l'encre du thème, plus sombre au bord qu'au milieu,
+     comme un puits — sombre mais pas noir (le noir avait été retiré le 01/12) ;
+   - à l'ouverture, trois traits de chaque côté, comme dans un manga : le
+     mouvement se lit même du coin de l'œil. */
+/* Les battants, le trou et leur assombrissement sont dans les règles du
+   plancher, plus haut (« La jointure des deux battants »). */
+
+/* Les traits de mouvement : trois de chaque côté, qui jaillissent des charnières. */
+.arene-plancher::before,
+.arene-plancher::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  width: 3.4cqw;
+  height: 130%;
+  background-color: var(--foreground);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 40'%3E%3Cg stroke='%23000' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M30 9 L12 2'/%3E%3Cpath d='M30 20 L6 20'/%3E%3Cpath d='M30 31 L12 38'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 40'%3E%3Cg stroke='%23000' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M30 9 L12 2'/%3E%3Cpath d='M30 20 L6 20'/%3E%3Cpath d='M30 31 L12 38'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.arene-plancher::before {
+  right: 100%;
+}
+.arene-plancher::after {
+  left: 100%;
+  scale: -1 1;
+}
+.arene-tuile[data-ouverte] .arene-plancher::before {
+  /* Les battants démarrent lentement (leur courbe) : les traits attendent qu'ils s'écartent vraiment. */
+  animation: arene-traits-g 520ms 260ms ease-out both;
+}
+.arene-tuile[data-ouverte] .arene-plancher::after {
+  animation: arene-traits-d 520ms 260ms ease-out both;
+}
+@keyframes arene-traits-g {
+  0% {
+    opacity: 0;
+    translate: 1.2cqw 0;
+    scale: 0.4 1;
+  }
+  25% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -0.8cqw 0;
+    scale: 1.1 1;
+  }
+}
+@keyframes arene-traits-d {
+  0% {
+    opacity: 0;
+    translate: -1.2cqw 0;
+    scale: -0.4 1;
+  }
+  25% {
+    opacity: 1;
+    translate: 0 0;
+    scale: -1 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0.8cqw 0;
+    scale: -1.1 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arene-tuile[data-ouverte] .arene-plancher::before,
+  .arene-tuile[data-ouverte] .arene-plancher::after {
+    animation: none;
+  }
+}
+
+/* ─── L'air de la trappe (Tony, 22 décembre 2026) ─────────────────────────────
+   Subtil, et organique plutôt que figé. Quand la trappe s'ouvre, un APPEL
+   D'AIR : quelques grains de poussière, chacun sur SA spirale — son angle, sa
+   distance, son retard, sa vitesse, et un léger frémissement —, aspirés vers
+   le trou. À la retombée, TROIS FILETS DE VENT derrière la figure, chacun à
+   son rythme : il coule, se balance et s'allonge à sa façon. `airA`
+   (lib/multi/arene.ts) place les calques et donne `--p` de 0 à 1 ; chaque
+   grain et chaque filet porte ses propres réglages (components/multi/arene.tsx).
+   Jamais plus de moitié opaques. */
+.arene-aspire,
+.arene-souffle {
+  pointer-events: none;
+  opacity: 0;
+  --p: 0;
+}
+.arene-aspire {
+  z-index: 7;
+}
+.arene-aspire[data-actif] {
+  opacity: 0.55;
+}
+.arene-aspire > i {
+  /* Sa progression à lui : il part quand vient son retard, et finit avec les autres. */
+  --q: clamp(0, (var(--p) - var(--d)) / (1 - var(--d)), 1);
+  --ang: calc(var(--a) + var(--tour, 0deg) + var(--v) * var(--q));
+  --ray: calc(var(--rx, 6cqw) * var(--r) * (1 - var(--q) * var(--q)));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--t);
+  height: var(--t);
+  margin: calc(var(--t) / -2);
+  border-radius: 50%;
+  background: var(--c, var(--foreground));
+  translate:
+    calc(cos(var(--ang)) * var(--ray) + sin(calc(var(--q) * 820deg + var(--a))) * 0.18cqw)
+    calc(sin(var(--ang)) * var(--ray) * 0.55);
+  scale: calc(1 - 0.75 * var(--q));
+  opacity: clamp(0, min(var(--q) * 5, (1 - var(--q)) * 3), 1);
+}
+.arene-souffle {
+  z-index: 19;
+  width: 3.6cqw;
+  height: 13cqw;
+}
+.arene-souffle[data-actif] {
+  opacity: calc(0.5 * clamp(0, min(var(--p) * 5, (1 - var(--p)) * 2.5), 1));
+}
+.arene-souffle > i {
+  position: absolute;
+  bottom: 0;
+  left: var(--x);
+  width: 1.3cqw;
+  height: var(--h);
+  margin-left: -0.65cqw;
+  opacity: var(--o);
+  background: linear-gradient(to bottom, transparent, var(--foreground));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100' preserveAspectRatio='none'%3E%3Cpath d='M10 0 C3 12 17 25 10 37 C3 50 17 62 10 75 C3 87 17 100 10 100' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 calc(var(--p) * var(--vit)) / 100% 50% repeat-y;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100' preserveAspectRatio='none'%3E%3Cpath d='M10 0 C3 12 17 25 10 37 C3 50 17 62 10 75 C3 87 17 100 10 100' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 calc(var(--p) * var(--vit)) / 100% 50% repeat-y;
+  translate: calc(sin(calc(var(--p) * 560deg + var(--ph))) * 0.35cqw) 0;
+  scale: 1 calc(0.45 + 0.75 * var(--p));
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arene-aspire,
+  .arene-souffle {
+    display: none;
+  }
+}
+
+/* ─── Le départ (Tony, 22 décembre 2026) ─────────────────────────────────────
+   « Préparez-vous… » arrive seul, « ça va partir ! » le suit un temps après ;
+   puis 3, 2, 1 ; puis « Ayez confiance en vous… », et « …mais soyez
+   honnêtes 😉 » qui arrive avec un clin d'œil, penché (`momentDuDepart`,
+   lib/duel/lecture.ts). */
+.depart-ca-va-partir {
+  animation: depart-suit 420ms 650ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.depart-clin-d-oeil {
+  animation: depart-clin 520ms 700ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes depart-suit {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: -6deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: -3deg;
+  }
+}
+@keyframes depart-clin {
+  0% {
+    opacity: 0;
+    scale: 0.5;
+    rotate: 8deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.08;
+    rotate: 1deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 3deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .depart-ca-va-partir,
+  .depart-clin-d-oeil {
     animation: none;
   }
 }
