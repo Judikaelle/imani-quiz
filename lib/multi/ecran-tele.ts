@@ -89,3 +89,21 @@ export function issueAuTelephone(monRang: number, rangs: readonly number[]): Iss
   if (monRang === Math.max(...rangs)) return "derniere";
   return monRang <= 3 ? "podium" : "milieu";
 }
+
+/**
+ * Les sons qu'un téléphone joue devant une télé : ceux de ses propres gestes.
+ *
+ * Il était muet en entier — huit téléphones qui jouent la musique ou le
+ * décompte avec une seconde de décalage, c'est un écho, pas une ambiance.
+ * Mais muet, le geste ne répondait pas (Tony, 22 décembre 2026) : on touche
+ * une proposition et rien ne dit qu'elle est prise. Le téléphone rend donc
+ * le clic de chaque proposition et celui de la confiance, qui engage ; tout
+ * ce qui raconte la partie — décompte, chrono, verdict, attente — reste à la
+ * télé. Ni « option » : le survol d'une confiance, qu'un doigt déclenche en
+ * même temps que le toucher, doublerait le clic.
+ */
+const SONS_DU_TELEPHONE: ReadonlySet<string> = new Set(["pick", "pick2", "pick3", "pick4", "commit"]);
+
+export function sonDuTelephone(son: string): boolean {
+  return SONS_DU_TELEPHONE.has(son);
+}

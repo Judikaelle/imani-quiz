@@ -7,7 +7,7 @@ import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { etatDePartiePourLecteur } from "./etat";
 import { avancerReveal } from "./jeu";
 import { doitArbitrerMulti, meneurDe, peutMenerLeReveal } from "./regles";
-import { chefDeTable, issueAuTelephone, peutPiloter } from "./ecran-tele";
+import { chefDeTable, issueAuTelephone, peutPiloter, sonDuTelephone } from "./ecran-tele";
 import {
   basculerEcranTele,
   creerPartie,
@@ -310,6 +310,18 @@ describe("ce que le téléphone dit à la fin", () => {
 
   it("une table à égalité parfaite gagne toute ensemble", () => {
     assert.equal(issueAuTelephone(1, [1, 1]), "victoire-partagee");
+  });
+});
+
+describe("les sons d'un téléphone devant la télé", () => {
+  it("répond à ses gestes : chaque proposition, et la confiance qui engage", () => {
+    for (const son of ["pick", "pick2", "pick3", "pick4", "commit"]) assert.ok(sonDuTelephone(son), son);
+  });
+
+  it("laisse à la télé ce qui raconte la partie, et ne double pas le toucher d'un survol", () => {
+    for (const son of ["count3", "count1", "tick", "stinger", "waiting", "right", "wrong", "next", "win", "option"]) {
+      assert.equal(sonDuTelephone(son), false, son);
+    }
   });
 });
 

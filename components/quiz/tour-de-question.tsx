@@ -13,6 +13,7 @@ import { annonceDeQuestion } from "@/lib/a11y/annonces-de-question";
 import { AnnonceVivante } from "@/components/quiz/annonce-vivante";
 import { ignorerLaRepetition, useFocusDEntree } from "@/components/quiz/use-focus-d-entree";
 import { useDansLaVue } from "@/components/quiz/use-dans-la-vue";
+import { useEcranEtroit } from "@/components/quiz/use-ecran-etroit";
 import type { PlayableQuestion } from "@/lib/duel/etat";
 import { caracteresTapes, depuisDebutDeLecture, lectureDe, momentDuDepart } from "@/lib/duel/lecture";
 import { etatDuTour } from "@/lib/duel/tour";
@@ -190,6 +191,7 @@ export function TourDeQuestion({
   departAPlusieurs?: boolean;
 }) {
   const t = useT();
+  const etroit = useEcranEtroit();
   // La télé ne s'engage jamais : ni certitude à poser, ni saignée à montrer.
   const sansCertitude = sansCertitudeDemandee || spectateur;
   const answeringRef = useRef(false);
@@ -412,7 +414,7 @@ export function TourDeQuestion({
        * bloc complet tombe ainsi au milieu, et sur un écran bas on retrouve
        * la marge d'avant.
        */
-      className={`mx-auto w-full max-w-5xl px-10 pb-12 ${
+      className={`mx-auto w-full max-w-5xl px-10 pb-12 max-sm:px-4 max-sm:pt-16 ${
         centre ? "pt-[max(4.5rem,calc((100dvh_-_34rem)/2))]" : "pt-[max(5vh,4.5rem)]"
       }`}
     >
@@ -487,7 +489,7 @@ export function TourDeQuestion({
        */}
       {phase !== "decompte" && (
         <>
-          <div className="ui-arrivee mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+          <div className="ui-arrivee mb-4 flex items-center justify-between gap-4 text-sm text-muted-foreground max-sm:mb-2">
             <span className="flex items-center gap-2.5">
               {/* « 2/5 », sans le mot « Question » (0.77.0, Tony). Le numéro
                   était parti avec le mot : il ne restait que « /5 », et les
@@ -503,12 +505,17 @@ export function TourDeQuestion({
               {/* Le drapeau, un clic et rien à écrire : la raison se donne à la
                   fin de la partie, quand plus rien ne presse. */}
               {signalement && question && (
-                centre ? (
+                centre && !etroit ? (
                   /* Dans le coin bas droit, avec les autres gestes hors de la
                      partie (accueil, réglages, langue) : collé au compteur, il
                      était dans la zone où l'on répond. La légende de la
                      manette occupe ce coin quand une manette est active — le
-                     drapeau monte alors au-dessus d'elle. */
+                     drapeau monte alors au-dessus d'elle.
+
+                     Sauf sur un téléphone (22 décembre 2026) : la rangée des
+                     confiances y descend jusqu'au bas de l'écran, et le coin
+                     tombait sur « Les yeux fermés ». Là, en haut, à côté du
+                     compteur, il est loin du pouce qui répond. */
                   <DansLeCoin>
                     <BoutonSignaler questionId={question.id} mode={signalement.mode} partieId={signalement.partieId} />
                   </DansLeCoin>
@@ -528,7 +535,7 @@ export function TourDeQuestion({
           {saigneeVisible && couches.vignette && <VignetteDeSaignee etat={saigneeVisible} />}
           {/* Un parent `relative` : la barre qui saigne pose son sang par-dessus,
               et sa goutte déborde dessous. */}
-          <div className="ui-arrivee relative mb-4">
+          <div className="ui-arrivee relative mb-4 max-sm:mb-3">
             <div
               role="progressbar"
               aria-label={t.commun.tempsRestant}
@@ -564,7 +571,7 @@ export function TourDeQuestion({
               au-dessus des propositions sans rien affirmer. */}
           {/* Plus serrée sur un écran bas — à 200 %, 1280 × 720 n'offre que
               360 de haut : la grille des propositions doit tenir dessous. */}
-          <div className="ui-arrivee candy-card mb-5 px-8 py-7 [@media(max-height:480px)]:mb-3 [@media(max-height:480px)]:py-4">
+          <div className="ui-arrivee candy-card mb-5 px-8 py-7 max-sm:mb-3 max-sm:px-5 max-sm:py-4 [@media(max-height:480px)]:mb-3 [@media(max-height:480px)]:py-4">
             {question.image && (
               // eslint-disable-next-line @next/next/no-img-element -- remote illustration (Wikimedia), not an optimizable local asset
               <img
@@ -618,7 +625,7 @@ export function TourDeQuestion({
               </button>
             </div>
           ) : (
-            <div data-dans-la-vue="propositions" className="mb-5 grid gap-3 sm:grid-cols-2">
+            <div data-dans-la-vue="propositions" className="mb-5 grid gap-3 max-sm:mb-3 max-sm:gap-2 sm:grid-cols-2">
               {shuffledChoices?.map((choice, i) => (
                 <button
                   key={choice}
@@ -646,7 +653,7 @@ export function TourDeQuestion({
                   // quelle réponse venait de partir. Le parcours au clavier de
                   // la royale s'en sert pour savoir qu'Entrée a répondu.
                   aria-pressed={choice === myPick}
-                  className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left [@media(max-height:480px)]:py-3 disabled:cursor-default ${tailleDeProposition(
+                  className={`ui-arrivee candy-btn block w-full break-words px-6 py-5 text-left max-sm:px-5 max-sm:py-3 [@media(max-height:480px)]:py-3 disabled:cursor-default ${tailleDeProposition(
                     choice,
                   )} ${
                     choice === myPick
@@ -686,7 +693,7 @@ export function TourDeQuestion({
               proposition et l'apparition de la certitude — un temps mort
               pile au moment où le jeu demande d'agir vite. */}
            {!sansCertitude && (myPick !== null || myAnswered) && (
-             <div data-dans-la-vue="certitude" className="ui-arrivee candy-panel mb-4 p-4">
+             <div data-dans-la-vue="certitude" className="ui-arrivee candy-panel mb-4 p-4 max-sm:p-2">
                {/* Le chrono ne s'arrête pas à la réponse : il court jusqu'à
                   l'engagement, et ce qui dépasse se paie. Le dire ici, et
                   chiffrer la perte pendant qu'elle court — une saignée
@@ -700,7 +707,7 @@ export function TourDeQuestion({
               {/* Big targets: this is the one click that commits the answer
                   and moves the duel on, and it's made under the pressure of
                   the other player waiting. */}
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+              <div className="grid grid-cols-5 gap-2 max-sm:gap-1">
                 {CONFIDENCE_OPTIONS.map((opt, i) => {
                   const chosen = myStake === opt.value;
                   return (
@@ -722,12 +729,12 @@ export function TourDeQuestion({
                         animationDelay: `${i * 80}ms`,
                         ...(chosen ? { background: "var(--candy-p1)", borderColor: "var(--candy-p1-deep)" } : {}),
                       }}
-                      className={`ui-arrivee candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 disabled:cursor-default ${
+                      className={`ui-arrivee candy-btn flex flex-col items-center gap-1.5 px-1.5 py-4 max-sm:gap-1 max-sm:px-0.5 max-sm:py-2 disabled:cursor-default ${
                         chosen ? "text-[var(--candy-ink)]" : engage ? "bg-card/40 opacity-50" : "bg-card"
                       }`}
                     >
-                      <span className="text-3xl leading-none">{opt.emoji}</span>
-                      <span className="text-center text-[calc(0.7rem*var(--echelle-texte,1))] font-extrabold leading-tight sm:text-xs">{t.commun.certitudes[opt.value]}</span>
+                      <span className="text-3xl leading-none max-sm:text-2xl">{opt.emoji}</span>
+                      <span className="text-center text-[calc(0.7rem*var(--echelle-texte,1))] font-extrabold leading-tight max-sm:text-[calc(0.6rem*var(--echelle-texte,1))] sm:text-xs">{t.commun.certitudes[opt.value]}</span>
                     </button>
                   );
                 })}

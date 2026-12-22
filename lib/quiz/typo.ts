@@ -64,11 +64,14 @@ export function tailleDEnonce(texte: string): string {
   return taillePour(
     texte,
     [
-      [70, "text-2xl sm:text-3xl"],
-      [140, "text-xl sm:text-2xl"],
-      [220, "text-lg sm:text-xl"],
+      // Un cran de moins sur un téléphone (Tony, 22 décembre 2026) : devant
+      // une télé, la question se lit en grand sur la télé, et le téléphone
+      // doit montrer les quatre propositions et la confiance sans défiler.
+      [70, "text-xl sm:text-3xl"],
+      [140, "text-lg sm:text-2xl"],
+      [220, "text-base sm:text-xl"],
     ],
-    "text-base sm:text-lg",
+    "text-sm sm:text-lg",
   );
 }
 
@@ -100,9 +103,9 @@ export function tailleDeProposition(texte: string): string {
   return taillePour(
     texte,
     [
-      [40, "text-lg"],
-      [90, "text-base"],
+      [40, "text-lg max-sm:text-base"],
+      [90, "text-base max-sm:text-sm"],
     ],
-    "text-sm",
+    "text-sm max-sm:text-[calc(0.8rem*var(--echelle-texte,1))] max-sm:leading-snug",
   );
 }

@@ -5,7 +5,7 @@ import { aUnHistorique } from "@/lib/auth/demo";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import {
   avancerRevealAction,
   basculerEcranTeleAction,
@@ -38,7 +38,7 @@ import { vibrer } from "@/lib/multi/vibrations";
 import { AtelierDeFigure } from "@/components/figure/atelier";
 import { garderMaFigure } from "@/components/figure/ma-figure";
 import { encoderFigure, figureDe } from "@/lib/figure/figure";
-import { estLaTele } from "@/lib/multi/ecran-tele";
+import { estLaTele, sonDuTelephone } from "@/lib/multi/ecran-tele";
 import { BandeauDeLAlbum } from "@/components/album/bandeau-de-l-album";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
 import { tuileDesBots, tuileDuFormat, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
@@ -206,7 +206,12 @@ export function MultiPlay({
     if (suivante) router.replace(`/multi/${suivante}`);
   }, [suivante, router]);
   const effets = useEffetsDuJeu();
-  const playFx: typeof effets = manette ? SILENCE : effets;
+  // Devant une télé, le téléphone ne rend que le son de ses propres gestes
+  // (sonDuTelephone) : la télé fait tout le reste, pour toute la table.
+  const playFx = useMemo<typeof effets>(
+    () => (manette ? (son, gain) => (sonDuTelephone(son) ? effets(son, gain) : undefined) : effets),
+    [manette, effets],
+  );
   const elapsedMs = useHorlogePartagee(etat?.questionElapsedMs ?? null, etat?.currentIndex ?? 0, 250);
 
   // Le verdict du serveur traverse le relevé : `.then(poll)` le remplaçait par
@@ -549,8 +554,6 @@ export function MultiPlay({
   );
 }
 
-/** Le téléphone se tait : la télé fait le son pour toute la table. */
-const SILENCE = (() => {}) as unknown as ReturnType<typeof useEffetsDuJeu>;
 /** La télé ne répond ni ne mise : ses propositions sont inertes (TourDeQuestion `spectateur`). */
 const REPONSE_INERTE = async () => false;
 const MISE_INERTE = () => {};

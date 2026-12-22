@@ -150,6 +150,16 @@ export const CHANGELOG: Release[] = [
     titleEn: "The phone keeps the suspense",
     entries: [
       {
+        kind: "changement",
+        text: "**Tout tient sur l'écran d'un téléphone** : la question, les quatre propositions et la rangée des confiances, sans défiler — l'énoncé un cran plus petit, les propositions plus serrées, les cinq confiances sur une seule ligne. « Signaler » remonte à côté du compteur : dans le coin, il tombait sur « Les yeux fermés ».",
+        en: "**Everything fits on a phone screen**: the question, the four answers and the confidence row, without scrolling — the question one size smaller, tighter answers, the five confidence levels on a single row. \"Report\" moves up next to the counter: in the corner, it sat on top of \"Eyes closed\".",
+      },
+      {
+        kind: "ajout",
+        text: "**Le téléphone répond au doigt** : devant une télé, il joue de nouveau le son de chaque proposition et celui de la confiance. La musique, le décompte et le verdict restent à la télé.",
+        en: "**The phone answers your touch**: in front of a TV, it plays the sound of each answer and of the confidence again. The music, the countdown and the verdict stay on the TV.",
+      },
+      {
         kind: "correctif",
         text: "**Le téléphone ne gâche plus le verdict** : pendant le projecteur, il ne montre plus ni juste, ni raté, ni le détail des points — on le lisait avant que la télé ait fini. Il dit seulement de regarder la télé, avec la télécommande et les réactions.",
         en: "**The phone no longer spoils the verdict**: during the projector it no longer shows right, wrong or the points breakdown — you could read it before the TV had finished. It just says to watch the TV, with the remote and the reactions.",

@@ -76,6 +76,18 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
   await expect(tele.locator("[data-qr-plein-ecran]")).toHaveCount(0);
 
   const [lea, ines] = await Promise.all([telephone(browser), telephone(browser)]);
+  // Léa garde ses effets sonores (volume à zéro) : on compte les sons que
+  // son téléphone lance vraiment quand elle joue.
+  await lea.addInitScript(() => {
+    localStorage.setItem("duel-fx", "on");
+    const w = window as unknown as { __sons: number };
+    w.__sons = 0;
+    const lancer = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (this: AudioBufferSourceNode, ...args: Parameters<typeof lancer>) {
+      w.__sons += 1;
+      return lancer.apply(this, args);
+    };
+  });
   await scanner(lea, lien, "Léa");
   await scanner(ines, lien, "Inès");
   await expect(tele.getByText("2/8 joueurs")).toBeVisible({ timeout: 20_000 });
@@ -110,7 +122,11 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
     await expect(question.or(projecteurSurLeTelephone).first()).toBeVisible({ timeout: 45_000 });
     if (await projecteurSurLeTelephone.isVisible()) break;
     const avant = await tele.locator("[data-question]").first().getAttribute("data-question");
+    if (i === 0) await lea.evaluate(() => ((window as unknown as { __sons: number }).__sons = 0));
     await Promise.all([repondreSansAttendre(lea), repondreSansAttendre(ines)]);
+    // Le téléphone répond au geste : un son pour la proposition, un pour la
+    // confiance — il était muet en entier.
+    if (i === 0) await expect.poll(() => lea.evaluate(() => (window as unknown as { __sons: number }).__sons)).toBeGreaterThanOrEqual(2);
     await expect
       .poll(async () => (await projecteurSurLeTelephone.isVisible()) || (await tele.locator("[data-question]").first().getAttribute("data-question").catch(() => null)) !== avant, {
         timeout: 45_000,
