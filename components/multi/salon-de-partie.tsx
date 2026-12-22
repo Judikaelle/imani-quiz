@@ -192,7 +192,7 @@ export function SalonDePartie({
    *
    * Désormais, de haut en bas : le titre et le code en petit billet ; LA
    * TABLE, qui domine ; les réglages sur une seule ligne de crans, la
-   * valeur écrite une fois ; enfin ta figure qui propose le tuto, et le
+   * valeur écrite une fois ; enfin le guide qui propose le tuto, et le
    * départ. Les légendes des tuiles passent dans leur infobulle.
    */
   return (

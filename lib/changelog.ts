@@ -142,6 +142,29 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.5.9",
+    date: "2026-12-22",
+    pousseur: "Pierre",
+    title: "Un guide unique pour expliquer le jeu",
+    titleEn: "One guide to explain the game",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Un même guide explique le jeu à tout le monde** (Tony) : au salon, la bulle « Découvrir le jeu » et le tuto ne montrent plus ta figure, mais la sienne — une goutte dorée en haut-de-forme. Sa bulle prend les couleurs du salon au lieu d'un aplat blanc.",
+        en: "**One guide now explains the game to everyone**: in the lobby, the \"Discover the game\" bubble and the tutorial no longer show your figure but the guide's own — a golden drop in a top hat. Its bubble takes the lobby's colours instead of a flat white.",
+      },
+      {
+        kind: "correctif",
+        text: "**La bulle du salon se lit sur téléphone** : serrée entre la figure et le bouton, elle n'affichait qu'un mot par ligne, qui débordait. Le bouton passe dessous quand la place manque.",
+        en: "**The lobby bubble is readable on phones**: squeezed between the figure and the button, it showed one overflowing word per line. The button now moves below when space runs out.",
+      },
+      {
+        kind: "changement", coulisses: true,
+        text: "**`lib/tuto/guide.ts`** porte `GUIDE_DU_TUTO` et `NOM_DU_GUIDE` ; `TutoDesPoints` ne reçoit plus `figure` ni `nom`, et la fenêtre ne garde plus la figure de l'ouverture (elle ne change plus). Écrit par Tony le 14 décembre pour une 1.5.2, reporté ici.",
+      },
+    ],
+  },
+  {
     version: "1.5.8",
     date: "2026-12-20",
     heure: "16:02",

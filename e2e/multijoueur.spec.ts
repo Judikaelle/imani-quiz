@@ -426,6 +426,22 @@ test("le format se change au salon : la partie rapide devient des Playoffs", asy
   await expect(page.getByRole("button", { name: "Lancer les Playoffs" })).toBeEnabled();
 });
 
+/**
+ * Sur un écran étroit, la bulle du guide se serrait entre sa figure et le
+ * bouton : 32 px pour des mots de 84, un par ligne et débordants (22 décembre 2026).
+ */
+test("la bulle du guide reste lisible sur un écran étroit", async ({ page }) => {
+  test.setTimeout(90_000);
+  await seConnecter(page);
+  await ouvrirUnSalon(page);
+  const bulle = page.locator(".tuto-en-bulle__bulle");
+  for (const width of [375, 1024]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect.poll(() => bulle.evaluate((b) => b.clientWidth), { message: `à ${width} px` }).toBeGreaterThanOrEqual(150);
+    expect(await bulle.evaluate((b) => b.scrollWidth <= b.clientWidth), `rien ne déborde à ${width} px`).toBe(true);
+  }
+});
+
 test("le tuto des points passe au-dessus de la barre système", async ({ page }) => {
   // Rendu dans le salon, en `relative z-10`, le tuto laissait la barre système
   // (z-50) et les stickers passer par-dessus son voile — et rester

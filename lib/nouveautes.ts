@@ -34,6 +34,21 @@ export const OUVERTURE_AU_PUBLIC = "2026-12-11";
 
 export const NOUVEAUTES: JourDeNouveautes[] = [
   {
+    date: "2026-12-22",
+    nouveautes: [
+      {
+        sorte: "ameliore",
+        fr: "Au salon, **un même guide** propose de découvrir le jeu et te l'explique, dans une bulle **aux couleurs du salon**.",
+        en: "In the lobby, **the same guide** offers to show you the game and explains it, in a bubble **that matches the lobby**.",
+      },
+      {
+        sorte: "corrige",
+        fr: "Sur **téléphone**, la bulle qui propose de découvrir le jeu **se lit enfin** normalement.",
+        en: "On **phones**, the bubble offering to show you the game is **finally readable**.",
+      },
+    ],
+  },
+  {
     date: "2026-12-20",
     nouveautes: [
       {

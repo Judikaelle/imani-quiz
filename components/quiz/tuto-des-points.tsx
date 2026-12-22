@@ -90,9 +90,9 @@ export function TutoDesPoints({
   return (
     <>
       {enBulle ? (
-        <div className="tuto-en-bulle candy-card flex min-w-0 flex-1 items-center gap-4 px-5 py-3">
+        <div className="tuto-en-bulle candy-card flex min-w-0 flex-[1_1_30rem] flex-wrap items-center justify-center gap-4 px-5 py-3">
           <FigureSvg figure={GUIDE_DU_TUTO} className="size-16 shrink-0" vivante />
-          <p className="tuto-en-bulle__bulle relative min-w-0 flex-1 rounded-2xl border-[3px] px-4 py-2 text-sm font-bold leading-snug">
+          <p className="tuto-en-bulle__bulle relative min-w-0 flex-[1_1_10rem] rounded-2xl border-[3px] px-4 py-2 text-sm font-bold leading-snug">
             {m.bulle}
           </p>
           {bouton}
