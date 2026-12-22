@@ -12,6 +12,7 @@ import { estBot } from "@/lib/multi/bots";
 import { CRANS } from "@/lib/multi/reglages-du-salon";
 import { BOTS_DU_SALON } from "@/components/multi/tuiles-du-salon";
 import { rangsDe } from "@/lib/multi/reveal";
+import { copierLeLienDInvitation } from "@/components/quiz/duel-menu";
 import { usePiegeAFocus } from "@/lib/a11y/piege-a-focus";
 
 /**
@@ -32,7 +33,17 @@ export function lienDInvitation(origine: string, code: string): string {
  * l'adresse du réseau (192.168…) et non par localhost, que le téléphone ne
  * joindrait pas.
  */
-export function QrDeLaTable({ code, chef }: { code: string; /** Qui tient la télécommande. */ chef?: string | null }) {
+export function QrDeLaTable({
+  code,
+  chef,
+  onQuitter,
+}: {
+  code: string;
+  /** Qui tient la télécommande. */
+  chef?: string | null;
+  /** Revenir à un écran par personne — l'hôte se rassoit à la table. */
+  onQuitter?: () => void;
+}) {
   const m = useT().multi.tele;
   // L'adresse n'existe qu'au navigateur : tout arrive ensemble, une fois le dessin prêt.
   const [qr, setQr] = useState<{ lien: string; svg: string | null } | null>(null);
@@ -53,6 +64,12 @@ export function QrDeLaTable({ code, chef }: { code: string; /** Qui tient la té
   // Stable : la télé se redessine à chaque sondage, et la fenêtre en grand
   // ne doit pas se réabonner (ni reprendre le focus) à chaque fois.
   const fermerLeGrand = useCallback(() => setEnGrand(false), []);
+  const [copie, setCopie] = useState<"ok" | "refus" | null>(null);
+  useEffect(() => {
+    if (!copie) return;
+    const t = window.setTimeout(() => setCopie(null), 2200);
+    return () => window.clearTimeout(t);
+  }, [copie]);
   return (
     <>
     <section
@@ -60,13 +77,30 @@ export function QrDeLaTable({ code, chef }: { code: string; /** Qui tient la té
       aria-label={m.rejoindre}
       className="ui-arrivee candy-card flex flex-wrap items-center justify-center gap-6 p-5 sm:flex-nowrap sm:justify-start sm:p-6"
     >
-      <div
-        className="size-44 shrink-0 overflow-hidden rounded-2xl border-[3px] border-foreground/15 bg-white p-2 sm:size-52 [&_svg]:size-full"
-        // Le SVG vient de la bibliothèque, tiré de notre propre adresse : rien d'étranger n'y entre.
-        dangerouslySetInnerHTML={svg ? { __html: svg } : undefined}
-        role="img"
-        aria-label={lien ?? ""}
-      />
+      {/* Un clic sur le QR code l'agrandit, comme son bouton. */}
+      <button
+        type="button"
+        data-qr-cliquable=""
+        disabled={!svg}
+        onClick={() => setEnGrand(true)}
+        aria-label={m.agrandirLeQr}
+        title={m.agrandirLeQr}
+        className="group relative size-44 shrink-0 cursor-zoom-in overflow-hidden rounded-2xl border-[3px] border-foreground/15 bg-white p-2 transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:size-52"
+      >
+        <span
+          className="block size-full [&_svg]:size-full"
+          // Le SVG vient de la bibliothèque, tiré de notre propre adresse : rien d'étranger n'y entre.
+          dangerouslySetInnerHTML={svg ? { __html: svg } : undefined}
+          role="img"
+          aria-label={lien ?? ""}
+        />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-1.5 right-1.5 grid size-8 place-items-center rounded-full bg-[#1a1033] text-sm text-white opacity-80 transition-opacity group-hover:opacity-100"
+        >
+          🔍
+        </span>
+      </button>
       <div className="flex min-w-0 flex-col gap-2 text-center sm:text-left">
         <h2 className="candy-title text-4xl leading-[0.9]" style={{ color: "var(--candy-gold)" }}>
           📱 {m.rejoindre}
@@ -88,16 +122,76 @@ export function QrDeLaTable({ code, chef }: { code: string; /** Qui tient la té
               onClick={() => setEnGrand(true)}
               className="candy-btn bg-card px-4 py-2 text-sm"
             >
-              {m.qrEnGrand}
+              {m.agrandirLeQr}
             </button>
           )}
-          <BoutonPleinEcran />
+          <button
+            type="button"
+            data-copier-le-lien=""
+            onClick={async () => setCopie((await copierLeLienDInvitation(code)) ? "ok" : "refus")}
+            className="candy-btn bg-card px-4 py-2 text-sm"
+          >
+            {copie === "ok" ? m.lienCopie : m.copierLeLien}
+          </button>
+          {onQuitter && (
+            <button
+              type="button"
+              data-quitter-le-mode-tele=""
+              onClick={onQuitter}
+              className="px-2 py-2 text-xs font-black text-muted-foreground underline-offset-4 hover:underline"
+            >
+              {m.quitterLeModeTele}
+            </button>
+          )}
         </div>
+        {copie === "refus" && (
+          <p role="status" className="text-xs font-bold text-muted-foreground">
+            {m.copieRefusee}
+          </p>
+        )}
       </div>
       <TutoDeLaTele />
     </section>
     {enGrand && svg && <QrEnGrand svg={svg} lien={affiche} onFermer={fermerLeGrand} />}
     </>
+  );
+}
+
+/**
+ * L'invitation au mode télé, au salon d'une partie rapide (Tony, 22 décembre
+ * 2026 : un cran « Écran » perdu parmi les réglages « ne donne pas envie de
+ * cliquer pour tester »). Une carte à elle, au-dessus de la table : une télé,
+ * des téléphones autour, une phrase, un bouton.
+ */
+export function InvitationALaTele({ onEssayer }: { onEssayer: () => void }) {
+  const m = useT().multi.tele;
+  return (
+    <section
+      data-invitation-a-la-tele=""
+      aria-label={m.modeTele}
+      className="ui-arrivee candy-card tele-invitation flex flex-wrap items-center gap-x-6 gap-y-3 p-4 sm:flex-nowrap sm:px-6"
+    >
+      <div aria-hidden="true" className="tele-invitation__dessin relative h-16 w-28 shrink-0">
+        <span className="tele-invitation__ecran absolute left-1/2 top-0 -translate-x-1/2 text-5xl leading-none">📺</span>
+        <span className="tele-invitation__tel tele-invitation__tel--g absolute bottom-0 left-0 text-2xl leading-none">📱</span>
+        <span className="tele-invitation__tel tele-invitation__tel--d absolute bottom-0 right-0 text-2xl leading-none">📱</span>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <h2 className="candy-title text-3xl leading-none" style={{ color: "var(--candy-gold)" }}>
+          {m.modeTele}
+        </h2>
+        <p className="text-sm font-bold text-muted-foreground">{m.modeTeleAccroche}</p>
+      </div>
+      <button
+        type="button"
+        data-passer-en-mode-tele=""
+        onClick={onEssayer}
+        className="candy-btn shrink-0 px-5 py-2.5 text-base text-[var(--candy-ink)]"
+        style={{ background: "var(--candy-gold)", borderColor: "color-mix(in srgb, var(--candy-gold) 60%, black)" }}
+      >
+        {m.passerEnModeTele}
+      </button>
+    </section>
   );
 }
 
@@ -150,32 +244,6 @@ function QrEnGrand({ svg, lien, onFermer }: { svg: string; lien: string; onFerme
       </button>
     </div>,
     document.body,
-  );
-}
-
-/**
- * Le plein écran, d'un clic : sur une télé, les bords du navigateur mangent
- * la place, et le bouton de la barre système est petit vu du canapé. Caché
- * une fois en plein écran, et là où le navigateur ne le permet pas.
- */
-function BoutonPleinEcran() {
-  const m = useT().multi.tele;
-  const [plein, setPlein] = useState<boolean | null>(null);
-  useEffect(() => {
-    const lire = () => setPlein(!!document.fullscreenElement);
-    lire();
-    document.addEventListener("fullscreenchange", lire);
-    return () => document.removeEventListener("fullscreenchange", lire);
-  }, []);
-  if (plein !== false || !document.fullscreenEnabled) return null;
-  return (
-    <button
-      type="button"
-      onClick={() => void document.documentElement.requestFullscreen().catch(() => {})}
-      className="candy-btn self-center bg-card px-4 py-2 text-sm sm:self-start"
-    >
-      {m.pleinEcran}
-    </button>
   );
 }
 

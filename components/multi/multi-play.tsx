@@ -28,6 +28,7 @@ import {
   PaveDEmotes,
   PiedDeLaTele,
   QrDeLaTable,
+  InvitationALaTele,
   ResultatAuTelephone,
   TableDeLaTele,
   Telecommande,
@@ -310,25 +311,15 @@ export function MultiPlay({
     const nomDe = nomDeLaMatiere;
     // La télé ne se propose qu'en partie rapide : une manche de Playoffs
     // hérite de la table du match (lib/multi/salle.ts, basculerEcranTele).
-    const tuileDeLEcran = autonome && hote && etat.modeDeJeu === "classique"
-      ? [
-          {
-            cle: "ecran",
-            nom: t.multi.tele.tuile,
-            etiquette: t.multi.tele.etiquette,
-            options: ["ecrans", "tele"],
-            valeur: etat.ecranTele ? "tele" : "ecrans",
-            libelle: (v: string | number) => (v === "tele" ? t.multi.tele.tele : t.multi.tele.sonEcran),
-            note: etat.ecranTele ? t.multi.tele.noteTele : t.multi.tele.noteSonEcran,
-            regler: async (v: string | number) => {
-              setRefusDuSalon(null);
-              const r = await basculerEcranTeleAction(partieId, v === "tele");
-              if ("refus" in r && r.refus === "complet") setRefusDuSalon(t.multi.tele.complet);
-              return poll();
-            },
-          },
-        ]
-      : [];
+    // Plus un cran parmi les réglages : une carte à elle, au-dessus de la
+    // table (Tony, 22 décembre 2026 : « ça ne donne pas envie de cliquer »).
+    const peutPasserALaTele = autonome && hote && etat.modeDeJeu === "classique";
+    const basculerLaTele = async (versLaTele: boolean) => {
+      setRefusDuSalon(null);
+      const r = await basculerEcranTeleAction(partieId, versLaTele);
+      if ("refus" in r && r.refus === "complet") setRefusDuSalon(t.multi.tele.complet);
+      return poll();
+    };
     return enveloppe(
       <SalonDePartie
         surtitre={m.salon}
@@ -364,9 +355,18 @@ export function MultiPlay({
             garderReglagesDuMultijoueur({ bots: v });
             return reglerLesBotsAction(partieId, v).then(poll);
           }),
-          ...tuileDeLEcran,
         ]}
-        avantLaTable={tele ? <QrDeLaTable code={etat.code} chef={etat.chefDeTable} /> : undefined}
+        avantLaTable={
+          tele ? (
+            <QrDeLaTable
+              code={etat.code}
+              chef={etat.chefDeTable}
+              onQuitter={peutPasserALaTele ? () => void basculerLaTele(false) : undefined}
+            />
+          ) : peutPasserALaTele ? (
+            <InvitationALaTele onEssayer={() => void basculerLaTele(true)} />
+          ) : undefined
+        }
         retirerLesPersonnes={tele}
         matieres={
           themes.length > 0

@@ -46,7 +46,9 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
   await ouvrirUnSalon(tele);
   await cran(tele, "Questions", "5").click();
   await cran(tele, "Temps par question", "10 s").click();
-  await cran(tele, "Où l'on joue", "Télé 📺").click();
+  // Le mode télé s'annonce au-dessus de la table, plus en cran caché parmi les réglages.
+  await capture(tele, "0-tele-invitation");
+  await tele.locator("[data-passer-en-mode-tele]").click();
 
   // Le QR code paraît, avec son tuto, et l'hôte a quitté la table.
   const qr = tele.locator("[data-qr-de-la-table]");
@@ -58,13 +60,17 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
 
   // Le QR code en grand, pour qui scanne du fond de la pièce : il prend
   // l'essentiel de la hauteur de l'écran, et Échap le referme.
-  await tele.locator("[data-qr-en-grand]").click();
+  // Un clic sur le QR code lui-même suffit ; son bouton fait de même.
+  await tele.locator("[data-qr-cliquable]").click();
   const grand = tele.locator("[data-qr-plein-ecran] [role=img]");
   await expect(grand.locator("svg")).toBeVisible();
   const boite = await grand.boundingBox();
   expect(boite?.height ?? 0).toBeGreaterThan(900 * 0.6);
   await capture(tele, "0-tele-qr-en-grand");
   await tele.keyboard.press("Escape");
+  await expect(tele.locator("[data-qr-plein-ecran]")).toHaveCount(0);
+  await tele.locator("[data-qr-en-grand]").click();
+  await tele.getByRole("button", { name: "Fermer", exact: true }).click();
   await expect(tele.locator("[data-qr-plein-ecran]")).toHaveCount(0);
 
   const [lea, ines] = await Promise.all([telephone(browser), telephone(browser)]);

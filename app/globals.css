@@ -7481,6 +7481,48 @@ html[data-gamepad="on"] [data-touche="clavier"] {
 }
 
 /* Le tuto de la télé : quatre gestes, un à la fois, sur 14,4 s en boucle. */
+/* L'invitation au mode télé (22/12) : la télé respire, les deux téléphones
+   se penchent vers elle à tour de rôle — de quoi donner envie d'essayer. */
+.tele-invitation {
+  border-color: color-mix(in srgb, var(--candy-gold) 45%, var(--border));
+  background:
+    radial-gradient(40% 120% at 0% 50%, color-mix(in srgb, var(--candy-gold) 14%, transparent), transparent 70%),
+    var(--card);
+}
+.tele-invitation__ecran {
+  animation: tele-invitation-respire 3.2s ease-in-out infinite;
+}
+.tele-invitation__tel {
+  animation: tele-invitation-penche 3.2s ease-in-out infinite;
+}
+.tele-invitation__tel--d {
+  animation-delay: -1.6s;
+  scale: -1 1;
+}
+@keyframes tele-invitation-respire {
+  50% {
+    scale: 1.08;
+  }
+}
+@keyframes tele-invitation-penche {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  25% {
+    rotate: 14deg;
+    translate: 0 -0.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tele-invitation__ecran,
+  .tele-invitation__tel {
+    animation: none;
+  }
+}
+
 .tele-tuto__etape {
   opacity: 0.45;
   animation: tele-tuto-etape 14.4s infinite;

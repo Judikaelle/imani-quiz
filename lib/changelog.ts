@@ -151,8 +151,8 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**L'écran télé** : au salon d'une partie rapide, « Écran › Télé 📺 » fait de ton écran celui que toute la table regarde. Il quitte la table et affiche un QR code : chacun le scanne avec son téléphone, donne un pseudo, et joue depuis son téléphone, réponse et confiance en secret. La télé montre la question en grand, qui a répondu, puis le projecteur et le classement ; le son ne sort que d'elle. De 2 à 8, avec ou sans compte.",
-        en: "**The TV screen**: in a quick game's lobby, \"Screen › TV 📺\" turns your screen into the one the whole table watches. It leaves the table and shows a QR code: everyone scans it with their phone, picks a nickname, and plays from their phone, answer and confidence kept secret. The TV shows the question in large, who has answered, then the projector and the ranking; sound only comes from it. From 2 to 8, with or without an account.",
+        text: "**L'écran télé** : au salon d'une partie rapide, la carte **« 📺 Mode télé »** au-dessus de la table (« Jouer sur la télé › ») fait de ton écran celui que toute la table regarde. Il quitte la table et affiche un QR code : chacun le scanne avec son téléphone, donne un pseudo, et joue depuis son téléphone, réponse et confiance en secret. La télé montre la question en grand, qui a répondu, puis le projecteur et le classement ; le son ne sort que d'elle. De 2 à 8, avec ou sans compte.",
+        en: "**The TV screen**: in a quick game's lobby, the **\"📺 TV mode\"** card above the table (\"Play on the TV ›\") turns your screen into the one the whole table watches. It leaves the table and shows a QR code: everyone scans it with their phone, picks a nickname, and plays from their phone, answer and confidence kept secret. The TV shows the question in large, who has answered, then the projector and the ranking; sound only comes from it. From 2 to 8, with or without an account.",
       },
       {
         kind: "ajout",
@@ -176,8 +176,8 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**Pour la télé** : un tuto de quinze secondes à côté du QR code, **le QR code en grand** sur tout l'écran pour qui scanne du fond de la pièce, le plein écran d'un clic, la question plus grande sur un grand écran, et la croix pour faire sortir un téléphone parti. Le téléphone ne se met plus en veille pendant la partie.",
-        en: "**For the TV**: a fifteen-second tutorial next to the QR code, **a big QR code** filling the screen for whoever scans from the back of the room, full screen in one click, a larger question on a big screen, and a cross to remove a phone that left. Phones no longer go to sleep during the game.",
+        text: "**Pour la télé** : un tuto de quinze secondes à côté du QR code, **le QR code en grand** sur tout l'écran (un clic sur le code, ou « Agrandir le QR code ») pour qui scanne du fond de la pièce, **« Copier le lien »** pour l'envoyer par message, la question plus grande sur un grand écran, et la croix pour faire sortir un téléphone parti. Le téléphone ne se met plus en veille pendant la partie.",
+        en: "**For the TV**: a fifteen-second tutorial next to the QR code, **a big QR code** filling the screen (click the code, or \"Enlarge the QR code\") for whoever scans from the back of the room, **\"Copy the link\"** to send it in a message, a larger question on a big screen, and a cross to remove a phone that left. Phones no longer go to sleep during the game.",
       },
       {
         kind: "changement",
