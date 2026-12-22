@@ -34,6 +34,16 @@ export const OUVERTURE_AU_PUBLIC = "2026-12-11";
 
 export const NOUVEAUTES: JourDeNouveautes[] = [
   {
+    date: "2026-12-22",
+    nouveautes: [
+      {
+        sorte: "nouveau",
+        fr: "**Jouez à plusieurs sur une seule télé** : au salon, « Télé 📺 », puis **scannez le QR code** ; chaque téléphone sert de manette.",
+        en: "**Play together on a single TV**: in the lobby, pick “TV 📺”, then **scan the QR code**; each phone becomes a controller.",
+      },
+    ],
+  },
+  {
     date: "2026-12-20",
     nouveautes: [
       {

@@ -284,6 +284,7 @@ export function partieFabriquee(
   const etat: EtatDePartie = {
     code: "DEBUG",
     hostUsername: moi,
+    ecranTele: false,
     status: "finished",
     mode: "qcm",
     modeDeJeu: "classique",

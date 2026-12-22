@@ -19,6 +19,7 @@ import { etatDuTour } from "@/lib/duel/tour";
 import { rapporterErreur } from "@/lib/erreurs/rapport";
 import { type Confidence, CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { melange } from "@/lib/quiz/melange";
+import { ordreDesTuiles } from "@/lib/multi/ordre-des-tuiles";
 import { LETTRES_DES_PROPOSITIONS } from "@/lib/quiz/lettres";
 import { tailleDEnonce, tailleDeProposition } from "@/lib/quiz/typo";
 import type { ModeDeSignalement } from "@/lib/signalements/regles";
@@ -65,7 +66,7 @@ export function TourDeQuestion({
   attente,
   contexte,
   chronoDebug,
-  sansCertitude = false,
+  sansCertitude: sansCertitudeDemandee = false,
   lettres = false,
   margeDeFermetureMs,
   horsJeu = false,
@@ -73,6 +74,8 @@ export function TourDeQuestion({
   surOrdreDesChoix,
   sansAnnonce = false,
   centre = false,
+  spectateur = false,
+  ordreCommun = false,
 }: {
   question: PlayableQuestion | null;
   mode: "qcm" | "libre";
@@ -166,8 +169,22 @@ export function TourDeQuestion({
    * colonnes de figures.
    */
   centre?: boolean;
+  /**
+   * L'écran télé (lib/multi/ecran-tele.ts) : la question se montre, elle ne se
+   * joue pas. Propositions en pleine lumière mais inertes, ni certitude ni
+   * saignée — personne ne joue sur cet écran, les téléphones le font.
+   */
+  spectateur?: boolean;
+  /**
+   * Le même ordre des propositions sur tous les écrans, tiré de la question
+   * (ordreDesTuiles). Avec une télé, on lit les tuiles en haut et on touche
+   * en bas : « la deuxième » doit être la même sur la télé et sur le téléphone.
+   */
+  ordreCommun?: boolean;
 }) {
   const t = useT();
+  // La télé ne s'engage jamais : ni certitude à poser, ni saignée à montrer.
+  const sansCertitude = sansCertitudeDemandee || spectateur;
   const answeringRef = useRef(false);
   /**
    * Le temps de lecture de CETTE question, déduit de son énoncé.
@@ -193,7 +210,7 @@ export function TourDeQuestion({
 
   const shuffledChoices = useMemo(() => {
     if (!question?.choices) return null;
-    return melange(question.choices);
+    return ordreCommun ? ordreDesTuiles(question.choices, question.id) : melange(question.choices);
   }, [question?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- reshuffle only when the question itself changes, not on every poll
 
   useEffect(() => {
@@ -565,9 +582,10 @@ export function TourDeQuestion({
                 <button
                   key={choice}
                   type="button"
-                  disabled={locked}
+                  disabled={locked || spectateur}
+                  aria-disabled={spectateur || undefined}
                   onClick={(e) =>
-                    handleAnswer(choice, i, entreeDuClic({ isTrusted: e.isTrusted, detail: e.detail, pointerType: (e.nativeEvent as PointerEvent).pointerType }))
+                    !spectateur && handleAnswer(choice, i, entreeDuClic({ isTrusted: e.isTrusted, detail: e.detail, pointerType: (e.nativeEvent as PointerEvent).pointerType }))
                   }
                   // Points d'accroche des parcours de bout en bout : le
                   // libellé d'une proposition change à chaque question, et
@@ -579,7 +597,7 @@ export function TourDeQuestion({
                   // Ensuite la cible passe à la certitude, sans quoi le
                   // curseur resterait sur une réponse déjà donnée alors que
                   // c'est la certitude qui fait avancer le duel.
-                  data-gamepad-default={i === 0 && !myAnswered ? "" : undefined}
+                  data-gamepad-default={i === 0 && !myAnswered && !spectateur ? "" : undefined}
                   // Le choix se dit autrement qu'en couleur. Rien d'autre ne
                   // le disait : en royale, choisir ne ferme rien — les
                   // propositions restent ouvertes jusqu'à l'échéance —, et qui
@@ -592,7 +610,7 @@ export function TourDeQuestion({
                   )} ${
                     choice === myPick
                       ? "text-[var(--candy-ink)]"
-                      : locked
+                      : locked && !spectateur
                         ? "bg-card/40 opacity-50"
                         : "bg-card"
                   }`}
@@ -700,7 +718,7 @@ export function TourDeQuestion({
             </p>
           ) : (
             <p className="mt-3 text-xs text-muted-foreground">
-              {!sansCertitude && engage ? attente : " "}
+              {spectateur || (!sansCertitude && engage) ? attente : " "}
             </p>
           )}
         </div>

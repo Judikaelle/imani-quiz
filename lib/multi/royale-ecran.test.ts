@@ -280,6 +280,7 @@ function etatMinimal(overrides: Partial<EtatDePartie> = {}): EtatDePartie {
   return {
     code: "ABCDE",
     hostUsername: "pierre",
+    ecranTele: false,
     status: "playing",
     mode: "qcm",
     modeDeJeu: "royale",

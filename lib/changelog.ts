@@ -142,6 +142,25 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.6.0",
+    date: "2026-12-22",
+    heure: "06:01",
+    pousseur: "Tony",
+    title: "Tout le monde joue sur une seule télé",
+    titleEn: "Everyone plays on one TV",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L'écran télé** : au salon d'une partie rapide, « Écran › Télé 📺 » fait de ton écran celui que toute la table regarde. Il quitte la table et affiche un QR code : chacun le scanne avec son téléphone, donne un pseudo, et joue depuis son téléphone, réponse et confiance en secret. La télé montre la question en grand, qui a répondu, puis le projecteur et le classement ; le son ne sort que d'elle. De 2 à 8, avec ou sans compte.",
+        en: "**The TV screen**: in a quick game's lobby, \"Screen › TV 📺\" turns your screen into the one the whole table watches. It leaves the table and shows a QR code: everyone scans it with their phone, picks a nickname, and plays from their phone, answer and confidence kept secret. The TV shows the question in large, who has answered, then the projector and the ranking; sound only comes from it. From 2 to 8, with or without an account.",
+      },
+      {
+        kind: "ajout", coulisses: true,
+        text: "**Migration 0027 : `partie.ecran_tele`** (booléen, faux par défaut), à appliquer en production avant de déployer. L'hôte d'une télé n'a pas de ligne dans `partie_joueur` ; `estLaTele`/`peutVoirLaSalle` (lib/multi/ecran-tele.ts) lui rendent la main : sonder, lancer, régler, arbitrer, mener le projecteur. Sa sortie en jeu arrête la partie. Refusé en royale et en manche de Playoffs. Nouvelle dépendance `qrcode`. `allowedDevOrigins` accepte `*.trycloudflare.com`, pour essayer en 4G par un tunnel. Tests : lib/multi/ecran-tele.test.ts (9 mutations vues rouges), parcours e2e/ecran-tele.spec.ts.",
+      },
+    ],
+  },
+  {
     version: "1.5.8",
     date: "2026-12-20",
     heure: "16:02",

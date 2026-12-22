@@ -1,6 +1,6 @@
 {
   "name": "tricky-quiz",
-  "version": "1.5.8",
+  "version": "1.6.0",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -45,6 +45,7 @@
     "drizzle-orm": "^0.45.2",
     "next": "16.4.6",
     "obscenity": "^0.4.6",
+    "qrcode": "^1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -53,6 +54,7 @@
     "@tailwindcss/postcss": "^4",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^24",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.10",

@@ -11,6 +11,7 @@ import { arbitrerPartie } from "@/lib/multi/jeu";
 import { meneurDe, type ModeDePartie, vainqueurDeVitesse } from "@/lib/multi/regles";
 import type { QuestionAuProjecteur } from "@/lib/multi/reveal";
 import { estElimine } from "@/lib/multi/royale";
+import { peutVoirLaSalle } from "@/lib/multi/ecran-tele";
 import { joueursDe } from "@/lib/multi/salle";
 import { classer, type LigneDeClassement, scorePartie } from "@/lib/multi/scoring";
 import type { SessionQuestion } from "@/lib/quiz/queries";
@@ -59,6 +60,8 @@ export interface LigneDeRecap extends QuestionAuProjecteur {
 export interface EtatDePartie {
   code: string;
   hostUsername: string;
+  /** L'écran de l'hôte est une télé : chacun joue sur son téléphone (lib/multi/ecran-tele.ts). */
+  ecranTele: boolean;
   status: "waiting" | "playing" | "finished" | "abandoned";
   mode: "qcm" | "libre";
   /**
@@ -229,6 +232,7 @@ export async function lireEtatDePartie(
   return {
     code: p.code,
     hostUsername: p.hostUsername,
+    ecranTele: !!p.ecranTele,
     status: p.status,
     mode: p.mode,
     modeDeJeu: (p.modeDeJeu ?? "classique") as ModeDePartie,
@@ -246,7 +250,7 @@ export async function lireEtatDePartie(
     autresEngages: vus.filter((j) => j.username !== lecteur && !j.abandonne).every((j) => j.aMise),
     revealIndex: p.revealIndex,
     revealElapsedMs: p.revealStartedAt ? Date.now() - p.revealStartedAt.getTime() : null,
-    meneur: meneurDe(p.hostUsername, joueurs),
+    meneur: meneurDe(p.hostUsername, joueurs, p.ecranTele),
     classement,
     recap,
   };
@@ -273,7 +277,7 @@ export async function etatDePartiePourLecteur(
   const p = await db.select().from(partie).where(eq(partie.id, partieId)).get();
   if (!p) return { quoi: "introuvable" };
   const joueurs = await joueursDe(db, partieId);
-  if (!joueurs.some((j) => j.username === username)) return { quoi: "interdit" };
+  if (!peutVoirLaSalle(p, joueurs, username)) return { quoi: "interdit" };
   const deja = { partie: p, joueurs };
   const aEcrit = await arbitrerPartie(partieId, username, deja);
   const etat = await lireEtatDePartie(partieId, username, options, aEcrit ? undefined : deja);

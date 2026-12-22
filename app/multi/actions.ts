@@ -5,6 +5,7 @@ import { getSessionUsername } from "@/lib/auth/session";
 import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { avancerReveal, miserMulti, repondreMulti } from "@/lib/multi/jeu";
 import {
+  basculerEcranTele,
   choisirAvatarMulti,
   creerPartie,
   type CreerPartieOptions,
@@ -54,6 +55,11 @@ export async function choisirAvatarMultiAction(partieId: string, avatarId: strin
 /** L'emote que ce joueur joue en ce moment — diffusée à tous, polie chaque seconde. */
 export async function emettreEmoteAction(partieId: string, emote: string) {
   await emettreEmoteMulti(partieId, await requireUsername(), emote);
+}
+
+/** L'écran de l'hôte devient la télé du salon, ou revient à la table — voir lib/multi/ecran-tele.ts. */
+export async function basculerEcranTeleAction(partieId: string, tele: boolean) {
+  return basculerEcranTele(partieId, await requireUsername(), !!tele);
 }
 
 export async function lancerPartieAction(partieId: string) {
