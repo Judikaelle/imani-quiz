@@ -107,8 +107,15 @@ export async function joueursDe(db: DrizzleDb, partieId: string) {
 /**
  * `langue` est celle de l'hôte, lue par l'action côté serveur — jamais dans les
  * options, qui viennent du navigateur : toute la table jouera dans celle-là.
+ * `dejaATable` : qui jouera sans être l'hôte, pour ne pas leur reposer leurs
+ * questions récentes (tirerPourLaPartie).
  */
-export async function creerPartie(hote: string, options: CreerPartieOptions = {}, langueDeLHote: Langue = "fr") {
+export async function creerPartie(
+  hote: string,
+  options: CreerPartieOptions = {},
+  langueDeLHote: Langue = "fr",
+  dejaATable: readonly string[] = [],
+) {
   // La matière vient du navigateur : voir themeRecevable.
   const theme = themeRecevable(options.theme);
   // Bornés ici, et non seulement par les crans de l'écran — voir lib/duel/bornes.ts.
@@ -127,7 +134,7 @@ export async function creerPartie(hote: string, options: CreerPartieOptions = {}
   const langue: Langue = langueDeLHote;
   // Un invité devant un corpus vide tire dans le lot de démonstration, sans
   // matière — voir tirerPourLaPartie.
-  const { questionIds, theme: matiere } = await tirerPourLaPartie(hote, count, "qcm", theme, [], langue);
+  const { questionIds, theme: matiere } = await tirerPourLaPartie(hote, count, "qcm", theme, [], langue, dejaATable);
   if (questionIds.length === 0) throw new Error("Aucune question disponible pour ce thème.");
   const db = getDuelDb();
   const code = await codeUnique(
@@ -311,6 +318,9 @@ export async function rejouerALaTele(partieId: string, username: string): Promis
     p.hostUsername,
     { count: p.questionIds.length, timerSeconds: p.timerSeconds, theme: p.theme, bots: bots.length },
     langueDeLaPartie(p),
+    // La télé n'est assise nulle part : sans la table, la partie qui vient de
+    // finir ne comptait pas, et ses questions pouvaient revenir aussitôt.
+    restent.map((j) => j.username),
   );
   // La télé ne s'assied pas ; la table, si — dans l'ordre d'arrivée, donc
   // avec le même chef de table, et chacun avec sa figure de la partie.

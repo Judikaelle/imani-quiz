@@ -48,8 +48,8 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
       },
       {
         sorte: "ameliore",
-        fr: "Au salon, **un même guide** propose de découvrir le jeu et te l'explique, dans une bulle **aux couleurs du salon**.",
-        en: "In the lobby, **the same guide** offers to show you the game and explains it, in a bubble **that matches the lobby**.",
+        fr: "Au salon, **un même guide** propose de découvrir le jeu et te l'explique.",
+        en: "In the lobby, **the same guide** offers to show you the game and explains it.",
       },
       {
         sorte: "corrige",

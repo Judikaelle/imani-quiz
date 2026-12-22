@@ -152,12 +152,14 @@ export function MultiPlay({
   // est fini et le classement reçu. Pendant le projecteur, on sonde encore —
   // c'est ainsi que la question suivante arrive chez tout le monde.
   // Devant une télé, le classement sonde encore : c'est par là que « Rejouer »
-  // emmène les téléphones dans la partie suivante (`partieSuivante`).
+  // emmène les téléphones dans la partie suivante (`partieSuivante`). Plus
+  // lentement : la table peut y rester toute la soirée.
+  const auClassement = fini && projecteurFini;
   const idle =
     etat?.status === "abandoned" ||
     !!moiDansLaPartie?.abandonne ||
-    (fini && projecteurFini && resultats !== null && !etat?.ecranTele);
-  const { horsLigne, panneServeur, rafraichir } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle);
+    (auClassement && resultats !== null && !etat?.ecranTele);
+  const { horsLigne, panneServeur, rafraichir } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle, auClassement ? 3000 : undefined);
 
   // Re-signale à chaque rendu tant que le projecteur est fini ; l'appelant
   // (les Playoffs, qui accumulent une Map par manche jouée) est idempotent —
@@ -194,8 +196,9 @@ export function MultiPlay({
   const manette = !!etat?.ecranTele && !tele;
   /** Ce téléphone tient la télécommande (chefDeTable). */
   const chef = manette && etat?.chefDeTable === username;
-  // Le téléphone ne s'éteint pas pendant qu'on regarde la télé.
-  useEcranAllume(manette && etat?.status !== "abandoned" && !moiDansLaPartie?.abandonne);
+  // Le téléphone ne s'éteint pas pendant qu'on regarde la télé. Au classement,
+  // si : réveillé, il se remet à sonder et retrouve la partie relancée.
+  useEcranAllume(manette && !auClassement && etat?.status !== "abandoned" && !moiDansLaPartie?.abandonne);
   // « Rejouer » : la télé et chaque téléphone passent d'eux-mêmes à la partie suivante.
   const suivante = etat?.ecranTele ? etat.partieSuivante : null;
   useEffect(() => {

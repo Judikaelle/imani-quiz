@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { eq } from "drizzle-orm";
 import type { DrizzleDb } from "@/lib/db/client";
 import { partie } from "@/lib/db/schema";
-import { useTestDb } from "@/lib/test-support/db";
+import { seedThemes, useTestDb } from "@/lib/test-support/db";
 import { etatDePartiePourLecteur } from "./etat";
 import { avancerReveal } from "./jeu";
 import { doitArbitrerMulti, meneurDe, peutMenerLeReveal } from "./regles";
@@ -236,6 +236,21 @@ describe("rejouerALaTele — la table garde ses places", () => {
     const [a, b] = await Promise.all([rejouerALaTele(id, TELE), rejouerALaTele(id, LEA)]);
     assert.ok("id" in a && "id" in b);
     assert.equal(a.id, b.id);
+  });
+
+  it("ne repose pas les questions qui viennent d'être jouées", async () => {
+    // Dix questions, cinq par partie : la suite n'a qu'un tirage neuf possible.
+    await seedThemes([{ slug: "cg-cailloux", name: "Cailloux", questions: 10 }]);
+    const { id, code } = await creerPartie(TELE, { count: 5, theme: "cg-cailloux" });
+    await basculerEcranTele(id, TELE, true);
+    await rejoindrePartie(code, LEA);
+    await rejoindrePartie(code, INES);
+    await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
+    const jouees = (await lirePartie(id)).questionIds;
+    assert.equal(jouees.length, 5);
+    const r = await rejouerALaTele(id, TELE);
+    assert.ok("id" in r);
+    assert.deepEqual((await lirePartie(r.id)).questionIds.filter((q) => jouees.includes(q)), []);
   });
 
   it("refuse une partie pas finie, et un téléphone sans télécommande", async () => {

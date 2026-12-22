@@ -144,7 +144,7 @@ export const CHANGELOG: Release[] = [
   {
     version: "1.6.0",
     date: "2026-12-22",
-    heure: "06:01",
+    heure: "18:32",
     pousseur: "Tony",
     title: "Tout le monde joue sur une seule télé",
     titleEn: "Everyone plays on one TV",
@@ -186,8 +186,8 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "changement",
-        text: "**Le tuto ne prend plus tout l'écran** : sa fenêtre épouse ce qu'elle montre, et le jeu reste visible derrière, assombri. Les bulles du guide passent du blanc à un **papier crème semé de points dorés**, et la fenêtre s'habille des dessins de Tony : ses motifs et ses fleurs dans un coin, quelques petits dessins au pointillé qui se balancent.",
-        en: "**The tutorial no longer fills the screen**: its window fits what it shows, and the game stays visible behind, dimmed. The guide's speech bubbles go from white to **cream paper sprinkled with golden dots**, and the window is dressed in Tony's drawings: his patterns and flowers in one corner, a few small dotted drawings gently swaying.",
+        text: "**Le tuto ne prend plus tout l'écran** : sa fenêtre épouse ce qu'elle montre, et le jeu reste visible derrière, assombri. Les bulles du guide, celle du salon comprise, passent à un **papier crème semé de points dorés**, et la fenêtre s'habille des dessins de Tony : ses motifs et ses fleurs dans un coin, quelques petits dessins au pointillé qui se balancent.",
+        en: "**The tutorial no longer fills the screen**: its window fits what it shows, and the game stays visible behind, dimmed. The guide's speech bubbles, the lobby one included, move to **cream paper sprinkled with golden dots**, and the window is dressed in Tony's drawings: his patterns and flowers in one corner, a few small dotted drawings gently swaying.",
       },
       {
         kind: "changement",
@@ -198,11 +198,16 @@ export const CHANGELOG: Release[] = [
         kind: "ajout", coulisses: true,
         text: "**Migrations 0027 et 0028 : `partie.ecran_tele`** (booléen, faux par défaut) **et `partie.partie_suivante`** (facultative), à appliquer en production avant de déployer. Le chef de table (`chefDeTable`, `peutPiloter`) remplace « l'hôte seul » dans les réglages, le lancement et le projecteur ; `retirerDeLaTable` ; `rejouerALaTele` (une seule suite, même si deux appuis se croisent) ; un lien d'invitation suit les parties relancées. L'hôte d'une télé n'a pas de ligne dans `partie_joueur` ; `estLaTele`/`peutVoirLaSalle` (lib/multi/ecran-tele.ts) lui rendent la main : sonder, lancer, régler, arbitrer, mener le projecteur. Sa sortie en jeu arrête la partie. Refusé en royale et en manche de Playoffs. Nouvelle dépendance `qrcode`. `allowedDevOrigins` accepte `*.trycloudflare.com`, pour essayer en 4G par un tunnel. Tests : lib/multi/ecran-tele.test.ts (27 tests, 25 mutations vues rouges), parcours e2e/ecran-tele.spec.ts (vu rouge sans le passage au salon suivant).",
       },
+      {
+        kind: "correctif", coulisses: true,
+        text: "**Deux reprises au report sur la 1.5.9** (Pierre) : « Rejouer » tire en tenant compte des questions récentes de la table, et plus seulement de l'hôte — la télé n'est assise nulle part, si bien que celles de la partie finie pouvaient revenir aussitôt (test vu rouge sans le correctif). Et au classement, la télé et les téléphones sondent toutes les trois secondes au lieu d'une, et les téléphones peuvent de nouveau s'éteindre : la table peut y rester toute la soirée.",
+      },
     ],
   },
   {
     version: "1.5.9",
     date: "2026-12-22",
+    heure: "16:07",
     pousseur: "Pierre",
     title: "Un guide unique pour expliquer le jeu",
     titleEn: "One guide to explain the game",
