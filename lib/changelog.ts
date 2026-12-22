@@ -142,6 +142,26 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.6.1",
+    date: "2026-12-22",
+    heure: "17:40",
+    pousseur: "Tony",
+    title: "La télé se trouve et se partage",
+    titleEn: "The TV is easy to find and share",
+    entries: [
+      {
+        kind: "changement",
+        text: "**Le mode télé s'annonce au salon** : une carte à lui au-dessus de la table, « 📺 Mode télé », et un bouton « Jouer sur la télé › », au lieu d'un cran perdu parmi les réglages. « Revenir à un écran par personne » le défait.",
+        en: "**TV mode shows itself in the lobby**: a card of its own above the table, \"📺 TV mode\", with a \"Play on the TV ›\" button, instead of a setting lost among the others. \"Back to one screen each\" undoes it.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le QR code en grand** : un clic sur le code, ou « Agrandir le QR code », l'affiche sur tout l'écran pour qui scanne du fond de la pièce ; un toucher, Échap ou B le referme. **« Copier le lien »** donne l'adresse à coller dans un message. Le bouton plein écran à côté du code est retiré : celui de la barre système suffit.",
+        en: "**A big QR code**: click the code, or \"Enlarge the QR code\", to show it over the whole screen for whoever scans from the back of the room; a tap, Esc or B closes it. **\"Copy the link\"** gives the address to paste into a message. The full-screen button next to the code is gone: the one in the system bar is enough.",
+      },
+    ],
+  },
+  {
     version: "1.6.0",
     date: "2026-12-22",
     heure: "18:32",
@@ -151,8 +171,8 @@ export const CHANGELOG: Release[] = [
     entries: [
       {
         kind: "ajout",
-        text: "**L'écran télé** : au salon d'une partie rapide, la carte **« 📺 Mode télé »** au-dessus de la table (« Jouer sur la télé › ») fait de ton écran celui que toute la table regarde. Il quitte la table et affiche un QR code : chacun le scanne avec son téléphone, donne un pseudo, et joue depuis son téléphone, réponse et confiance en secret. La télé montre la question en grand, qui a répondu, puis le projecteur et le classement ; le son ne sort que d'elle. De 2 à 8, avec ou sans compte.",
-        en: "**The TV screen**: in a quick game's lobby, the **\"📺 TV mode\"** card above the table (\"Play on the TV ›\") turns your screen into the one the whole table watches. It leaves the table and shows a QR code: everyone scans it with their phone, picks a nickname, and plays from their phone, answer and confidence kept secret. The TV shows the question in large, who has answered, then the projector and the ranking; sound only comes from it. From 2 to 8, with or without an account.",
+        text: "**L'écran télé** : au salon d'une partie rapide, « Écran › Télé 📺 » fait de ton écran celui que toute la table regarde. Il quitte la table et affiche un QR code : chacun le scanne avec son téléphone, donne un pseudo, et joue depuis son téléphone, réponse et confiance en secret. La télé montre la question en grand, qui a répondu, puis le projecteur et le classement ; le son ne sort que d'elle. De 2 à 8, avec ou sans compte.",
+        en: "**The TV screen**: in a quick game's lobby, \"Screen › TV 📺\" turns your screen into the one the whole table watches. It leaves the table and shows a QR code: everyone scans it with their phone, picks a nickname, and plays from their phone, answer and confidence kept secret. The TV shows the question in large, who has answered, then the projector and the ranking; sound only comes from it. From 2 to 8, with or without an account.",
       },
       {
         kind: "ajout",
@@ -176,8 +196,8 @@ export const CHANGELOG: Release[] = [
       },
       {
         kind: "ajout",
-        text: "**Pour la télé** : un tuto de quinze secondes à côté du QR code, **le QR code en grand** sur tout l'écran (un clic sur le code, ou « Agrandir le QR code ») pour qui scanne du fond de la pièce, **« Copier le lien »** pour l'envoyer par message, la question plus grande sur un grand écran, et la croix pour faire sortir un téléphone parti. Le téléphone ne se met plus en veille pendant la partie.",
-        en: "**For the TV**: a fifteen-second tutorial next to the QR code, **a big QR code** filling the screen (click the code, or \"Enlarge the QR code\") for whoever scans from the back of the room, **\"Copy the link\"** to send it in a message, a larger question on a big screen, and a cross to remove a phone that left. Phones no longer go to sleep during the game.",
+        text: "**Pour la télé** : un tuto de quinze secondes à côté du QR code, le plein écran d'un clic, la question plus grande sur un grand écran, et la croix pour faire sortir un téléphone parti. Le téléphone ne se met plus en veille pendant la partie.",
+        en: "**For the TV**: a fifteen-second tutorial next to the QR code, full screen in one click, a larger question on a big screen, and a cross to remove a phone that left. Phones no longer go to sleep during the game.",
       },
       {
         kind: "changement",
