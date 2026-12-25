@@ -123,6 +123,8 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
     if (await projecteurSurLeTelephone.isVisible()) break;
     const avant = await tele.locator("[data-question]").first().getAttribute("data-question");
     if (i === 0) await lea.evaluate(() => ((window as unknown as { __sons: number }).__sons = 0));
+    // Inès signale la première question : la raison se demandera à la fin.
+    if (i === 0) await ines.locator("[data-signaler]").first().click();
     await Promise.all([repondreSansAttendre(lea), repondreSansAttendre(ines)]);
     // Le téléphone répond au geste : un son pour la proposition, un pour la
     // confiance — il était muet en entier.
@@ -174,6 +176,11 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
   expect([["derniere", "victoire"], ["victoire-partagee", "victoire-partagee"]]).toContainEqual(issues);
   await capture(lea, "7-telephone-fin");
   await capture(ines, "7-telephone-fin-ines");
+
+  // La fin au téléphone demande la raison du signalement, comme tout écran de
+  // fin — à qui a signalé, et à personne d'autre.
+  await expect(ines.locator("[data-ouvrir-signalements]")).toHaveCount(1, { timeout: 15_000 });
+  await expect(lea.locator("[data-ouvrir-signalements]")).toHaveCount(0);
 
   // « Rejouer », depuis la télécommande : tout le monde passe au salon
   // suivant, déjà assis, sans rescanner.

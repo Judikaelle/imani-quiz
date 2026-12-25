@@ -468,6 +468,8 @@ export function MultiPlay({
         <div data-manette-en-attente="" className="relative z-10 mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-8 px-5 py-16 text-center">
           <FinAuTelephone classement={resultats.classement} username={username} avatar={moi?.avatar ?? null} partieId={partieId} />
           {piedDeLaTele}
+          {/* La question se signale depuis le téléphone : sa raison s'y demande aussi. */}
+          <ExpliquerSignalements partieId={partieId} />
         </div>,
       );
     }

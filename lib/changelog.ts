@@ -143,8 +143,8 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 export const CHANGELOG: Release[] = [
   {
     version: "1.6.3",
-    date: "2026-12-22",
-    heure: "22:45",
+    date: "2026-12-25",
+    heure: "12:20",
     pousseur: "Tony",
     title: "Le téléphone garde le suspense",
     titleEn: "The phone keeps the suspense",
@@ -168,6 +168,11 @@ export const CHANGELOG: Release[] = [
         kind: "changement",
         text: "**La fin, au téléphone** : plus le classement entier, qui est sur la télé, mais un petit écran à soi — « 🏆 Victoire ! », « 🥈 2ᵉ place ! », « 🫶 Dernière place… » —, sa figure qui saute, et un mot pour la revanche.",
         en: "**The end, on the phone**: no more full ranking, which is on the TV, but a small screen of your own — \"🏆 Victory!\", \"🥈 2nd place!\", \"🫶 Last place…\" — your figure jumping, and a word for the rematch.",
+      },
+      {
+        kind: "correctif",
+        text: "En reportant la PR 21, Pierre a **remis la raison des signalements** sur la fin au téléphone (la question s'y signalait encore, mais plus rien ne demandait pourquoi).",
+        coulisses: true,
       },
     ],
   },

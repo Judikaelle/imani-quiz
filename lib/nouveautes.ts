@@ -34,6 +34,31 @@ export const OUVERTURE_AU_PUBLIC = "2026-12-11";
 
 export const NOUVEAUTES: JourDeNouveautes[] = [
   {
+    date: "2026-12-25",
+    nouveautes: [
+      {
+        sorte: "ameliore",
+        fr: "Devant la télé, **ton téléphone garde le suspense** : le verdict tombe **d'abord sur la télé**.",
+        en: "In front of the TV, **your phone keeps the suspense**: the verdict lands **on the TV first**.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "À la fin, ton téléphone t'annonce **ta place, avec un mot pour la revanche**.",
+        en: "At the end, your phone tells you **your place, with a word for the rematch**.",
+      },
+      {
+        sorte: "ameliore",
+        fr: "Sur **téléphone**, la question, les réponses et la confiance **tiennent sur un seul écran**.",
+        en: "On **phones**, the question, the answers and the confidence **fit on a single screen**.",
+      },
+      {
+        sorte: "ameliore",
+        fr: "Devant la télé, ton téléphone **fait de nouveau un son** quand tu réponds.",
+        en: "In front of the TV, your phone **plays a sound again** when you answer.",
+      },
+    ],
+  },
+  {
     date: "2026-12-22",
     nouveautes: [
       {
