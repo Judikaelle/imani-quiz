@@ -274,6 +274,19 @@ describe("arriver en retard devant une télé", () => {
     assert.ok((await assis(suite.id)).includes(NOE));
   });
 
+  it("fait attendre la suivante à qui a été sorti de la table en route, puis l'y fait entrer", async () => {
+    const { id, code } = await salonTele();
+    await rejoindrePartie(code, NOE);
+    await lancerPartie(id, TELE);
+    await retirerDeLaTable(id, TELE, NOE);
+    assert.deepEqual(await rejoindrePartie(code, NOE), { error: "en-cours" });
+    await db.update(partie).set({ status: "finished" }).where(eq(partie.id, id)).run();
+    const r = await rejouerALaTele(id, TELE);
+    assert.ok("id" in r);
+    assert.deepEqual(await rejoindrePartie(code, NOE), { id: r.id });
+    assert.ok((await assis(r.id)).includes(NOE));
+  });
+
   it("laisse rentrer qui était déjà à table", async () => {
     const { id, code } = await salonTele();
     await lancerPartie(id, TELE);

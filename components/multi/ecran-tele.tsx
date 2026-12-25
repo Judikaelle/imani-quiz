@@ -3,6 +3,8 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import QRCode from "qrcode";
+import Link from "next/link";
+import { Modale } from "@/components/ui/modale";
 import { useT } from "@/components/i18n/fournisseur-de-langue";
 import { FigureDuJoueur } from "@/components/figure/figure";
 import { playerName } from "@/lib/duel/display";
@@ -276,7 +278,7 @@ function TutoDeLaTele() {
  * rien dire de sa réponse. C'est ce que la télé montre au-dessus de la
  * question, à la place du bandeau de pastilles qu'on lit de près.
  */
-export function TableDeLaTele({ joueurs }: { joueurs: JoueurVu[] }) {
+export function TableDeLaTele({ joueurs, onSortir }: { joueurs: JoueurVu[]; /** Demande à faire sortir un téléphone parti. */ onSortir: (username: string) => void }) {
   const m = useT().multi;
   const presents = joueurs.filter((j) => !j.abandonne);
   const engages = presents.filter((j) => j.aMise).length;
@@ -291,8 +293,20 @@ export function TableDeLaTele({ joueurs }: { joueurs: JoueurVu[] }) {
               data-joueur-tele={j.username}
               data-engage={j.aMise ? "" : undefined}
               aria-label={`${playerName(j.username)} ${etat}`}
-              className={`flex w-16 flex-col items-center gap-1 transition ${j.abandonne ? "opacity-30" : ""}`}
+              className={`relative flex w-16 flex-col items-center gap-1 transition ${j.abandonne ? "opacity-30" : ""}`}
             >
+              {!j.abandonne && !estBot(j.username) && (
+                <button
+                  type="button"
+                  data-sortir-de-la-tele={j.username}
+                  onClick={() => onSortir(j.username)}
+                  aria-label={m.tele.retirer(playerName(j.username))}
+                  title={m.tele.retirer(playerName(j.username))}
+                  className="absolute -right-1 -top-1 z-10 grid size-6 place-items-center rounded-full border-2 border-border bg-card text-xs font-black opacity-50 hover:opacity-100 focus-visible:opacity-100"
+                >
+                  ✕
+                </button>
+              )}
               <span
                 className={`relative grid size-14 place-items-center rounded-full border-[4px] bg-card text-3xl transition ${j.aMise ? "scale-110" : ""}`}
                 style={{ borderColor: j.aMise ? "var(--candy-win)" : j.aRepondu ? "var(--candy-p1)" : "var(--border)" }}
@@ -312,6 +326,83 @@ export function TableDeLaTele({ joueurs }: { joueurs: JoueurVu[] }) {
       <p className="text-sm font-black text-muted-foreground" data-ont-repondu={engages}>
         {m.tele.ontRepondu(engages, presents.length)}
       </p>
+    </div>
+  );
+}
+
+/**
+ * Sur la télécommande, sous la question : qui l'on attend encore, et de quoi
+ * le faire sortir. Un téléphone éteint retenait la table jusqu'au bout du
+ * chrono et de ses 45 secondes de grâce, à chaque question.
+ */
+export function FaireSortir({ attendus, onSortir }: { attendus: JoueurVu[]; onSortir: (username: string) => void }) {
+  const m = useT().multi.tele;
+  if (attendus.length === 0) return null;
+  return (
+    <section data-faire-sortir="" className="mx-auto -mt-8 flex w-full max-w-5xl flex-col items-center gap-2 px-4 pb-8 text-center">
+      <p className="text-xs font-bold text-muted-foreground">{m.telephoneParti}</p>
+      <div className="flex flex-wrap justify-center gap-2">
+        {attendus.map((j) => (
+          <button key={j.username} type="button" data-sortir={j.username} onClick={() => onSortir(j.username)} className="candy-btn bg-card px-4 py-2 text-sm">
+            {m.retirer(playerName(j.username))}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** On ne revient pas dans la partie dont on est sorti : le geste se confirme, et dit ce qu'il coûte. */
+export function ConfirmerLaSortie({
+  cible,
+  arreteLaPartie,
+  onSortir,
+  onFermer,
+}: {
+  cible: string | null;
+  arreteLaPartie: boolean;
+  onSortir: (username: string) => void;
+  onFermer: () => void;
+}) {
+  const m = useT().multi.tele;
+  return (
+    <Modale titre={cible ? m.sortirTitre(playerName(cible)) : ""} ouverte={cible !== null} onFermer={onFermer}>
+      <p className="mb-5 font-bold text-muted-foreground">{arreteLaPartie ? m.sortirArrete : m.sortirNote}</p>
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="button"
+          data-confirmer-la-sortie=""
+          onClick={() => cible && onSortir(cible)}
+          className="candy-btn px-5 py-2.5 text-[var(--candy-ink)]"
+          style={{ background: "var(--candy-lose)" }}
+        >
+          {m.sortirOui}
+        </button>
+        <button type="button" data-gamepad-default="" onClick={onFermer} className="candy-btn bg-card px-5 py-2.5">
+          {m.sortirNon}
+        </button>
+      </div>
+    </Modale>
+  );
+}
+
+/** Le téléphone qu'on a fait sortir : ce n'est pas une panne, et le lien du salon le ramène. */
+export function SortiDeLaTable({ code, enJeu }: { code: string; enJeu: boolean }) {
+  const m = useT().multi.tele;
+  return (
+    <div data-sorti-de-la-table="" className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-6 px-6 text-center">
+      <h1 className="candy-title text-5xl leading-[0.95]" style={{ color: "var(--candy-gold)" }}>
+        {m.sortiTitre}
+      </h1>
+      <p className="text-lg font-bold text-muted-foreground">{enJeu ? m.sortiEnJeu : m.sortiAuSalon}</p>
+      <Link
+        href={`/rejoindre/${encodeURIComponent(code)}`}
+        prefetch={false}
+        className="candy-btn px-6 py-4 text-lg text-[var(--candy-ink)]"
+        style={{ background: "var(--candy-gold)" }}
+      >
+        {enJeu ? m.attendreLaSuivante : m.revenirALaTable}
+      </Link>
     </div>
   );
 }
@@ -380,7 +471,8 @@ export function ManetteEnAttente({
 }
 
 /**
- * Garder l'écran du téléphone allumé pendant la partie.
+ * Garder l'écran allumé pendant la partie, celui des téléphones comme celui
+ * de la télé.
  *
  * Pendant le projecteur, on regarde la télé, pas son téléphone : au bout de
  * trente secondes il se mettait en veille, et au réveil c'était l'écran

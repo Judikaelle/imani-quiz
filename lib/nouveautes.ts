@@ -37,6 +37,21 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
     date: "2026-12-25",
     nouveautes: [
       {
+        sorte: "corrige",
+        fr: "En mode télé, **l'écran de la télé reste allumé** pendant toute la partie.",
+        en: "In TV mode, **the TV screen stays on** for the whole game.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "Un téléphone n'a plus de batterie ? **Fais-le sortir de la table**, et la partie **continue sans attendre**.",
+        en: "A phone ran out of battery? **Remove it from the table**, and the game **goes on without waiting**.",
+      },
+      {
+        sorte: "corrige",
+        fr: "Sur un téléphone sorti de la table, **un bouton te ramène** au salon ou à la partie suivante.",
+        en: "On a phone removed from the table, **a button brings you back** to the lobby or the next game.",
+      },
+      {
         sorte: "ameliore",
         fr: "Devant la télé, **ton téléphone garde le suspense** : le verdict tombe **d'abord sur la télé**.",
         en: "In front of the TV, **your phone keeps the suspense**: the verdict lands **on the TV first**.",

@@ -194,3 +194,66 @@ test("une télé, deux téléphones arrivés par le QR code, la télécommande, 
   expect(lea.url()).toBe(tele.url());
   expect(ines.url()).toBe(tele.url());
 });
+
+test("la télé ne s'endort pas, un téléphone parti se fait sortir en pleine partie, et il l'apprend", async ({ browser }) => {
+  test.setTimeout(240_000);
+  const tele = await (await browser.newContext({ viewport: { width: 1600, height: 900 } })).newPage();
+  // Le verrou d'écran, compté : personne ne touche la télé, elle doit le tenir elle-même.
+  await tele.addInitScript(() => {
+    const w = window as unknown as { __verrous: number };
+    w.__verrous = 0;
+    Object.defineProperty(navigator, "wakeLock", {
+      configurable: true,
+      value: {
+        request: async () => {
+          w.__verrous += 1;
+          return { release: async () => void (w.__verrous -= 1) };
+        },
+      },
+    });
+  });
+  await seConnecter(tele, "Pierre", "pierre");
+  await ouvrirUnSalon(tele);
+  await cran(tele, "Questions", "5").click();
+  await cran(tele, "Temps par question", "10 s").click();
+  await cran(tele, "Bots", "1").click();
+  await tele.locator("[data-passer-en-mode-tele]").click();
+  const lien = (await tele.locator("[data-lien-d-invitation]").getAttribute("data-lien-d-invitation")) ?? "";
+  await expect.poll(() => tele.evaluate(() => (window as unknown as { __verrous: number }).__verrous)).toBe(1);
+
+  const [lea, ines] = await Promise.all([telephone(browser), telephone(browser)]);
+  await scanner(lea, lien, "Léa");
+  await scanner(ines, lien, "Inès");
+
+  // Sortie du salon : le téléphone le dit — pas « Connexion perdue » —, et revient d'un geste.
+  await tele.getByRole("button", { name: "Retirer Inès" }).click();
+  const sorti = ines.locator("[data-sorti-de-la-table]");
+  await expect(sorti).toBeVisible({ timeout: 20_000 });
+  await expect(ines.getByText(/Connexion perdue/)).toHaveCount(0);
+  await capture(ines, "8-telephone-sorti-du-salon");
+  await sorti.getByRole("link", { name: "Revenir à la table" }).click();
+  await expect(ines.getByText("Tu es à la table !")).toBeVisible({ timeout: 30_000 });
+
+  // En partie : Léa répond, le téléphone d'Inès ne répond plus.
+  await lea.locator("[data-lancer-depuis-le-telephone]").click();
+  await repondreSansAttendre(lea);
+  const question = tele.locator("[data-question]").first();
+  const premiere = await question.getAttribute("data-question");
+  // Rien ne le propose tant que le chrono court : on ne sort pas qui réfléchit.
+  await expect(lea.locator("[data-faire-sortir]")).toHaveCount(0);
+  await lea.locator("[data-faire-sortir]").getByRole("button", { name: /Inès/ }).click({ timeout: 30_000 });
+  await capture(lea, "9-telecommande-faire-sortir");
+  await lea.locator("[data-confirmer-la-sortie]").click();
+  // La question tourne aussitôt, sans attendre les 45 s de grâce.
+  await expect.poll(() => question.getAttribute("data-question"), { timeout: 15_000 }).not.toBe(premiere);
+
+  await expect(sorti).toBeVisible({ timeout: 20_000 });
+  await capture(ines, "10-telephone-sorti-de-la-partie");
+  await sorti.getByRole("link", { name: "Attendre la suivante" }).click();
+  await expect(ines.getByRole("heading", { name: "Partie en cours" })).toBeVisible({ timeout: 20_000 });
+
+  // La télé peut le faire aussi, si c'est la télécommande qui s'est éteinte : elle prévient que la partie s'arrête.
+  await tele.locator("[data-sortir-de-la-tele]").first().click();
+  await capture(tele, "11-tele-faire-sortir");
+  await expect(tele.getByText("la partie s'arrêtera", { exact: false })).toBeVisible();
+});

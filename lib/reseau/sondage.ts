@@ -55,6 +55,16 @@ export function estUnePanneDuServeur(statut: number): boolean {
 }
 
 /**
+ * Le serveur refuse-t-il cette salle à qui sonde ? On n'y est plus : devant une
+ * télé, un téléphone retiré du salon lisait « Connexion perdue » et cherchait
+ * son wifi (lib/multi/ecran-tele.ts). Dit au même seuil que le bandeau : qui
+ * quitte de soi-même peut croiser un relevé refusé avant de changer d'écran.
+ */
+export function estUnRefus(statut: number): boolean {
+  return statut === 403;
+}
+
+/**
  * De quoi poser et annuler un rendez-vous. `window` en fournit un ; un test
  * en fournit un autre, qu'il fait avancer à la main.
  */
@@ -147,13 +157,14 @@ export function useSondage<T>(
    * demarrerSondage, et ce que coûtait de la relancer.
    */
   cadenceMs: number = DELAI_NORMAL_MS,
-): { horsLigne: boolean; panneServeur: boolean; rafraichir: () => Promise<void> } {
+): { horsLigne: boolean; panneServeur: boolean; refuse: boolean; rafraichir: () => Promise<void> } {
   const [echecs, setEchecs] = useState(0);
   // Une seule garde pour le sondage régulier et les relevés demandés après un
   // geste : voir gardeDeFraicheur.
   const garde = useRef(gardeDeFraicheur());
   // La cause du dernier échec, pour le mot du bandeau — voir estUnePanneDuServeur.
   const [panne, setPanne] = useState(false);
+  const [refus, setRefus] = useState(false);
   // `appliquer` est souvent une flèche recréée à chaque rendu : la garder dans
   // une référence évite de redémarrer le sondage à chaque fois.
   const dernier = useRef(appliquer);
@@ -169,6 +180,7 @@ export function useSondage<T>(
       const res = await fetch(url);
       if (!res.ok) {
         setPanne(estUnePanneDuServeur(res.status));
+        setRefus(estUnRefus(res.status));
         return false;
       }
       const data = (await res.json()) as T;
@@ -178,6 +190,7 @@ export function useSondage<T>(
       // Hors ligne, serveur injoignable, réponse illisible : trois façons de
       // ne pas savoir, une seule conduite à tenir.
       setPanne(false);
+      setRefus(false);
       return false;
     }
   }, [url]);
@@ -213,7 +226,7 @@ export function useSondage<T>(
     await sonder();
   }, [sonder]);
 
-  return { horsLigne: estHorsLigne(echecs), panneServeur: estHorsLigne(echecs) && panne, rafraichir };
+  return { horsLigne: estHorsLigne(echecs), panneServeur: estHorsLigne(echecs) && panne, refuse: estHorsLigne(echecs) && refus, rafraichir };
 }
 
 /**

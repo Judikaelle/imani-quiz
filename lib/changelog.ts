@@ -142,6 +142,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.6.4",
+    date: "2026-12-25",
+    heure: "14:19",
+    pousseur: "Pierre",
+    title: "La télé tient toute la soirée",
+    titleEn: "The TV lasts the whole evening",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**La télé ne se met plus en veille** pendant une partie : seuls les téléphones gardaient leur écran allumé, et personne ne touche la télé.",
+        en: "**The TV no longer goes to sleep** during a game: only the phones kept their screen on, and nobody touches the TV.",
+      },
+      {
+        kind: "ajout",
+        text: "**Faire sortir un téléphone parti, en pleine partie** : le chrono écoulé, la télécommande propose de faire sortir qui n'a pas répondu, et la télé a une croix sur chaque figure. Avant, une batterie vide retenait la table 45 secondes de plus à chaque question.",
+        en: "**Remove a phone that's gone, mid-game**: once the time is up, the remote offers to remove whoever hasn't answered, and the TV has a cross on each figure. Before, a dead battery held the table 45 more seconds on every question.",
+      },
+      {
+        kind: "correctif",
+        text: "**Un téléphone sorti de la table l'apprend** : « Tu n'es plus à la table », avec un bouton pour revenir au salon ou attendre la partie suivante. Il lisait « Connexion perdue », ou que la personne avait quitté d'elle-même, et le lien du salon ne le ramenait pas.",
+        en: "**A phone removed from the table is told so**: \"You're no longer at the table\", with a button to return to the lobby or wait for the next game. It used to read \"Connection lost\", or that the person had left, and the lobby link didn't bring it back.",
+      },
+    ],
+  },
+  {
     version: "1.6.3",
     date: "2026-12-25",
     heure: "12:20",

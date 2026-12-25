@@ -29,7 +29,10 @@ import {
   PiedDeLaTele,
   QrDeLaTable,
   InvitationALaTele,
+  ConfirmerLaSortie,
+  FaireSortir,
   FinAuTelephone,
+  SortiDeLaTable,
   TableDeLaTele,
   Telecommande,
   useEcranAllume,
@@ -67,7 +70,7 @@ import { libelleDesMatieres } from "@/lib/quiz/matieres";
 import type { ThemeWithCount } from "@/lib/quiz/queries";
 import { MULTI_MAX_JOUEURS } from "@/lib/multi/regles";
 import { setPartieEnCours, statutEnJeu } from "@/lib/nav/partie";
-import { consequenceDuDepart } from "@/lib/multi/regles";
+import { consequenceDuDepart, partieSArreteApresDepart } from "@/lib/multi/regles";
 import { NAV_BACK } from "@/lib/nav/transition";
 import { noterOrdreVu } from "@/lib/multi/ordre-des-tuiles";
 import { lectureDeLaQuestion } from "@/lib/multi/fin-de-partie";
@@ -160,7 +163,7 @@ export function MultiPlay({
     etat?.status === "abandoned" ||
     !!moiDansLaPartie?.abandonne ||
     (auClassement && resultats !== null && !etat?.ecranTele);
-  const { horsLigne, panneServeur, rafraichir } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle, auClassement ? 3000 : undefined);
+  const { horsLigne, panneServeur, refuse, rafraichir } = useSondage<EtatDePartie>(`/api/multi/${partieId}`, setEtat, !idle, auClassement ? 3000 : undefined);
 
   // Re-signale à chaque rendu tant que le projecteur est fini ; l'appelant
   // (les Playoffs, qui accumulent une Map par manche jouée) est idempotent —
@@ -197,9 +200,14 @@ export function MultiPlay({
   const manette = !!etat?.ecranTele && !tele;
   /** Ce téléphone tient la télécommande (chefDeTable). */
   const chef = manette && etat?.chefDeTable === username;
-  // Le téléphone ne s'éteint pas pendant qu'on regarde la télé. Au classement,
-  // si : réveillé, il se remet à sonder et retrouve la partie relancée.
-  useEcranAllume(manette && !auClassement && etat?.status !== "abandoned" && !moiDansLaPartie?.abandonne);
+  /** Ce téléphone n'est plus à la table : sorti du salon (le relevé est refusé), ou de la partie. */
+  const sorti = manette && etat?.status !== "abandoned" && (refuse || !!moiDansLaPartie?.abandonne);
+  // Ni la télé ni les téléphones ne s'éteignent en jouant : personne ne touche
+  // la télé, et on la regarde elle, pas son téléphone. Au classement, si :
+  // réveillés, ils se remettent à sonder et retrouvent la partie relancée.
+  useEcranAllume(!!etat?.ecranTele && !auClassement && etat.status !== "abandoned" && !sorti);
+  /** Le téléphone parti qu'on s'apprête à faire sortir de la table. */
+  const [aSortir, setASortir] = useState<string | null>(null);
   // « Rejouer » : la télé et chaque téléphone passent d'eux-mêmes à la partie suivante.
   const suivante = etat?.ecranTele ? etat.partieSuivante : null;
   useEffect(() => {
@@ -254,7 +262,7 @@ export function MultiPlay({
   const enveloppe = (contenu: ReactNode) => (
     <div className="relative z-10">
       {!manette && <MusiqueDuDuel auMenu={etat?.status === "waiting"} />}
-      <BandeauHorsLigne visible={horsLigne} panneServeur={panneServeur} />
+      <BandeauHorsLigne visible={horsLigne && !sorti} panneServeur={panneServeur} />
       {contenu}
     </div>
   );
@@ -263,11 +271,13 @@ export function MultiPlay({
 
   const moi = etat.joueurs.find((j) => j.username === username);
 
+  if (sorti) return enveloppe(<SortiDeLaTable code={etat.code} enJeu={etat.status !== "waiting"} />);
+
   if (etat.status === "abandoned" || moi?.abandonne) {
     return enveloppe(
       <div className="mx-auto max-w-md px-6 py-16 text-center">
         <p className="mb-4 text-sm text-muted-foreground">
-          {moi?.abandonne ? m.aQuitte : m.arretee}
+          {moi?.abandonne && !manette ? m.aQuitte : m.arretee}
         </p>
         <Link href={lienNouvellePartie} transitionTypes={[NAV_BACK]} className="text-sm underline">
           {m.nouvelle}
@@ -489,6 +499,17 @@ export function MultiPlay({
 
   const autres = etat.joueurs.filter((j) => j.username !== username && !j.abandonne);
   const attendus = autres.filter((j) => !j.aMise).map((j) => playerName(j.username));
+  const confirmerLaSortie = (
+    <ConfirmerLaSortie
+      cible={aSortir}
+      arreteLaPartie={partieSArreteApresDepart(etat.joueurs.filter((j) => !j.abandonne && j.username !== aSortir).map((j) => j.username))}
+      onFermer={() => setASortir(null)}
+      onSortir={(qui) => {
+        setASortir(null);
+        envoyer(retirerDeLaTableAction(partieId, qui), "faire sortir de la table");
+      }}
+    />
+  );
 
   if (tele) {
     return enveloppe(
@@ -509,18 +530,20 @@ export function MultiPlay({
           playFx={playFx}
           contexte="écran télé"
           attente=""
-          statut={<TableDeLaTele joueurs={etat.joueurs} />}
+          statut={<TableDeLaTele joueurs={etat.joueurs} onSortir={setASortir} />}
           sansAnnonce
           centre
           spectateur
           ordreCommun
           departAPlusieurs
         />
+        {confirmerLaSortie}
       </div>,
     );
   }
 
   return enveloppe(
+    <>
     <TourDeQuestion
       ordreCommun={etat.ecranTele}
       departAPlusieurs
@@ -552,7 +575,12 @@ export function MultiPlay({
       // Le projecteur rejouera la question dans l'ordre où je l'ai vue
       // (lib/multi/ordre-des-tuiles.ts).
       surOrdreDesChoix={(questionId, ordre) => noterOrdreVu(partieId, questionId, ordre)}
-    />,
+    />
+    {/* Chrono écoulé, et la table attend encore : c'est là qu'un téléphone parti se
+        remarque. Avant, on proposerait de sortir qui réfléchit. */}
+    {chef && etat.myStaked && elapsedMs >= etat.timerSeconds * 1000 && <FaireSortir attendus={autres.filter((j) => !j.aMise && !estBot(j.username))} onSortir={setASortir} />}
+    {chef && confirmerLaSortie}
+    </>,
   );
 }
 

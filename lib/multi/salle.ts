@@ -196,8 +196,10 @@ async function entrer(db: DrizzleDb, salle: typeof partie.$inferSelect | undefin
   // elle retrouve sa salle sans s'y asseoir.
   if (salle && estLaTele(salle, arrivant)) return { id: salle.id };
   // Arrivé pendant la partie, devant une télé : ni « introuvable » ni une
-  // place, mais la suivante — la page d'invitation attend « Rejouer ».
-  if (salle?.ecranTele && salle.status !== "waiting" && salle.status !== "abandoned" && !joueurs.some((j) => j.username === arrivant)) {
+  // place, mais la suivante — la page d'invitation attend « Rejouer ». Qui a
+  // été sorti de la table en route (retirerDeLaTable) aussi : sa place est
+  // perdue pour cette partie, pas pour la soirée.
+  if (salle?.ecranTele && salle.status !== "waiting" && salle.status !== "abandoned" && !joueurs.some((j) => j.username === arrivant && !j.abandonne)) {
     return { error: "en-cours" };
   }
   const entree = deciderEntreeMulti(salle, joueurs, arrivant, mode);

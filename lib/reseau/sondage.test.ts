@@ -12,6 +12,7 @@ import {
   demarrerSondage,
   estHorsLigne,
   estUnePanneDuServeur,
+  estUnRefus,
   gardeDeFraicheur,
 } from "@/lib/reseau/sondage";
 
@@ -50,6 +51,13 @@ describe("ce qu'on dit de la cause", () => {
     assert.equal(estUnePanneDuServeur(403), false);
     assert.equal(estUnePanneDuServeur(404), false);
     assert.equal(estUnePanneDuServeur(200), false);
+  });
+});
+
+describe("un refus n'est ni une coupure ni une panne", () => {
+  it("se reconnaît, et ne se confond pas avec le reste", () => {
+    assert.equal(estUnRefus(403), true);
+    for (const autre of [200, 401, 404, 500, 503]) assert.equal(estUnRefus(autre), false, String(autre));
   });
 });
 
