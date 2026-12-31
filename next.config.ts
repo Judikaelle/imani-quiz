@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/statistiques", destination: "/historique/statistiques", permanent: true },
       { source: "/erreurs", destination: "/historique/questions?filtre=ratees", permanent: true },
+      { source: "/historique/album", destination: "/historique", permanent: false },
       { source: "/historique/erreurs", destination: "/historique/questions?filtre=ratees", permanent: true },
       { source: "/duel/stats", destination: "/historique/statistiques", permanent: true },
       { source: "/duel/erreurs", destination: "/historique/questions?filtre=ratees", permanent: true },

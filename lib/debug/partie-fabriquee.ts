@@ -162,9 +162,11 @@ function questionDe(k: number): SessionQuestion {
     choices: q.choices,
     answer: q.answer,
     acceptedAnswers: null,
-    explanation: null,
+    // Aussi longs que le corpus le permet : c'est la place qu'ils prennent sous la salle qu'on vient vérifier.
+    explanation:
+      "Choisie en 1908 comme compromis entre Sydney et Melbourne, qui se disputaient le titre, la ville fut dessinée par Walter Burley Griffin et Marion Mahony Griffin. Le Parlement s'y est installé en 1927, dans un bâtiment provisoire qui servit soixante et un ans.\n\nSource : https://fr.wikipedia.org/wiki/Canberra",
     image: null,
-    mnemonic: null,
+    mnemonic: "CANberra : le CAN-ton neutre, entre Sydney et Melbourne qui se chamaillaient.",
     choiceNotes: null,
     documentId: "debug",
     documentTitle: "Partie fabriquée",

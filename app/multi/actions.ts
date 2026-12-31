@@ -36,7 +36,7 @@ export async function creerPartieAction(options?: CreerPartieOptions): Promise<{
   const username = await requireUsername();
   const refus = await refusDeCreation(username, adresseDe(await headers()));
   if (refus) return { refus };
-  // La langue de l'hôte, lue ici et non dans les options : toute la table y jouera.
+  // La langue de l'hôte, lue ici et non dans les options : celle de la partie. Chacun la lit dans la sienne (lib/multi/langue-du-lecteur.ts).
   return creerPartie(username, options, await langueDeLaRequete());
 }
 
@@ -83,7 +83,7 @@ export async function repondreMultiAction(
   // serveur écrit « souris » pour tout ce qu'il ne reconnaît pas.
   entree?: string,
 ): Promise<boolean> {
-  return repondreMulti(partieId, await requireUsername(), questionId, choice, annonceMs, entree);
+  return repondreMulti(partieId, await requireUsername(), questionId, choice, annonceMs, entree, await langueDeLaRequete());
 }
 
 export async function miserMultiAction(partieId: string, questionId: string, confidence: Confidence, annonceMs?: number) {

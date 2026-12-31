@@ -138,7 +138,6 @@ const TITRES: Record<string, CleDeTitre> = {
   "/historique": "historique",
   "/historique/statistiques": "statistiques",
   "/historique/questions": "questions",
-  "/historique/album": "album",
   "/solo": "solo",
   "/options": "options",
   "/nouveautes": "nouveautes",

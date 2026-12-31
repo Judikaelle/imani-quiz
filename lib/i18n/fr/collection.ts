@@ -14,7 +14,6 @@ export const collection = {
       parties: "Parties",
       statistiques: "Statistiques",
       questions: "Questions",
-      album: "Album",
     },
     /** Lu après le nombre d'erreurs encore à revoir, sur l'onglet Questions. */
     aRevoir: "à revoir",
@@ -99,40 +98,6 @@ export const collection = {
     derniereFois: "dernière fois le",
     aucuneCorrespondance: "Aucune question ne correspond à ta recherche.",
     rienDansCeFiltre: "Rien dans ce filtre — ce qui est plutôt une bonne nouvelle.",
-  },
-  album: {
-    titre: "Album",
-    sur: (n: number, total: number) => `${n} sur ${total}`,
-    casesRemplies: "cases remplies — chaque autocollant dans ses quatre raretés",
-    dansLAlbum: "Dans l'album",
-    autocollants: "Autocollants",
-    succes: "Succès",
-    filtrer: "Filtrer l'album",
-    listeDesAutocollants: "Les autocollants",
-    listeDesSucces: "Les succès",
-    familles: { tout: "Tout", exploit: "Exploits", ensemble: "Ensemble", gaffe: "Gaffes" },
-    raretes: (noms: string[]) => `Raretés : ${noms.join(", ") || "aucune"}`,
-    pasEncore: "pas encore",
-    ensembleDesRaretes: (n: number) => `Ses quatre raretés · ${n} sur 4`,
-    chance: (pourcent: number) => `${pourcent} %`,
-    enTout: "En tout",
-    fois: (n: number) => `${n} fois`,
-    laPremiere: "La première",
-    laDerniere: "La dernière",
-    lePlusSouvent: "Le plus souvent",
-    lePlusSouventDans: (matiere: string, fois: number) => `${matiere} (${fois} fois)`,
-    obtenuLe: "Obtenu le",
-    progres: (progres: number, objectif: number) => `${progres} sur ${objectif}`,
-    detail: { manque: (titre: string) => `il manque ${titre}`, titre: (titre: string) => titre },
-    /** Le nom d'une rareté, en minuscules : la page met la majuscule. */
-    raretesNoms: { commune: "bronze", foil: "argent", holo: "or", legendaire: "shiny" },
-    /** Sous le titre du classement : ce que la partie a ajouté à l'album. */
-    bandeau: {
-      titre: "Pour ton album",
-      dontNouvelles: (n: number) => (n === 1 ? "dont une nouvelle case" : `dont ${n} nouvelles cases`),
-      nouveau: "Nouveau !",
-      voir: "Voir l'album",
-    },
   },
   /**
    * Les autocollants, gardés en base sous leur titre français : ce titre est la

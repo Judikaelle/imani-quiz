@@ -34,6 +34,26 @@ export const OUVERTURE_AU_PUBLIC = "2026-12-11";
 
 export const NOUVEAUTES: JourDeNouveautes[] = [
   {
+    date: "2026-12-31",
+    nouveautes: [
+      {
+        sorte: "nouveau",
+        fr: "Au reveal, **chaque réponse s'explique**, avec **une astuce pour t'en souvenir**.",
+        en: "In the reveal, **every answer is explained**, with **a hint to help you remember it**.",
+      },
+      {
+        sorte: "nouveau",
+        fr: "À la même table, **chaque personne lit les questions dans sa langue**, en français ou en anglais.",
+        en: "At the same table, **everyone reads the questions in their own language**, French or English.",
+      },
+      {
+        sorte: "ameliore",
+        fr: "Fin de partie plus simple : **l'album d'autocollants s'en va**.",
+        en: "A simpler end of game: **the sticker album is gone**.",
+      },
+    ],
+  },
+  {
     date: "2026-12-25",
     nouveautes: [
       {

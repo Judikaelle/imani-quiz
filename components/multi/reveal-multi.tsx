@@ -33,6 +33,9 @@ import {
   revelationDeConfiance,
   tourDeLAccroche,
 } from "@/lib/multi/arene";
+import { AstuceEnValeur } from "@/components/quiz/astuce-en-valeur";
+import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
+import { aRetenir } from "@/lib/quiz/explication";
 import { ClassementEnDirect } from "@/components/multi/classement-en-direct";
 import { SceneBataille } from "@/components/multi/bataille-au-temps";
 import { RecapGrosPlan } from "@/components/multi/recap-gros-plan";
@@ -388,7 +391,7 @@ export function RevealMulti({
     </div>
   );
   const boutons = (
-    <div className={`flex shrink-0 flex-col gap-2 ${enArene ? "mt-4 items-start" : "mt-8 items-center text-center"}`}>
+    <div className={`flex shrink-0 flex-col gap-2 ${enArene ? "items-start" : "mt-8 items-center text-center"}`}>
       {jeMene ? (
         <div className="flex items-center gap-2">
           <button
@@ -550,7 +553,13 @@ export function RevealMulti({
             </div>
           </div>
         </div>
-        {boutons}
+        {/* Le bouton, et à côté de quoi retenir la bonne réponse, dès que le classement
+            bouge : la question ne dure pas plus longtemps, son temps sert à lire (Pierre,
+            31 décembre 2026). La place est gardée d'avance : la salle ne bouge pas. */}
+        <div className="mt-4 flex shrink-0 flex-col gap-x-8 gap-y-3 lg:flex-row lg:items-center">
+          {boutons}
+          <ARetenir question={ligne.question} visible={elapsed >= frise.tableau} />
+        </div>
       </div>
     );
   }
@@ -584,6 +593,40 @@ export function RevealMulti({
       )}
 
       {boutons}
+    </div>
+  );
+}
+
+/** L'explication et l'astuce de la question, sous la salle — absentes du Multijoueur depuis le retrait du duel, qui les montrait. */
+function ARetenir({ question, visible }: { question: LigneDeRecap["question"]; visible: boolean }) {
+  const m = useT().multi.reveal;
+  const mot = useMemo(() => aRetenir(question), [question]);
+  if (!mot) return null;
+  return (
+    <div className="flex min-h-[5.5rem] min-w-0 flex-1 items-center" aria-live="polite">
+      {visible && (
+        <div
+          data-a-retenir=""
+          className="duel-rise grid w-full gap-x-8 gap-y-2 text-[calc(clamp(0.85rem,0.95vw,1.15rem)*var(--echelle-texte,1))] leading-snug lg:auto-cols-fr lg:grid-flow-col"
+        >
+          {mot.explication && (
+            <p>
+              <span className="mb-0.5 block font-black" style={{ color: "var(--candy-p1)" }}>
+                {m.explication}
+              </span>
+              <ExplicationSaillante texte={mot.explication} />
+            </p>
+          )}
+          {mot.astuce && (
+            <p className="font-bold">
+              <span className="mb-0.5 block font-black" style={{ color: "var(--candy-gold)" }}>
+                💡 {m.astuce}
+              </span>
+              <AstuceEnValeur texte={mot.astuce} />
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }

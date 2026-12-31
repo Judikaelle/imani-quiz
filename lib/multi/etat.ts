@@ -3,7 +3,8 @@ import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { emoteVive } from "@/lib/figure/emotes";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
-import { langueDeLaPartie } from "@/lib/i18n/langues";
+import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
+import { ligneDuLecteur, questionsDuLecteur } from "@/lib/multi/langue-du-lecteur";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, tempsDeReponse } from "@/lib/duel/scoring";
 import { detailDe } from "@/lib/multi/course-au-classement";
@@ -177,7 +178,8 @@ export function recapDePartie(
 export async function lireEtatDePartie(
   partieId: string,
   lecteur: string,
-  options: { avecResultats?: boolean } = {},
+  /** `langue` : celle où ce lecteur lit les questions ; celle de la partie sans elle (lib/multi/langue-du-lecteur.ts). */
+  options: { avecResultats?: boolean; langue?: Langue } = {},
   /** Ce que l'appelant vient de lire, et que personne n'a réécrit depuis. */
   deja?: { partie: typeof partie.$inferSelect; joueurs: (typeof partieJoueur.$inferSelect)[] },
 ): Promise<EtatDePartie | null> {
@@ -203,6 +205,7 @@ export async function lireEtatDePartie(
   const question: SessionQuestion | null =
     p.status === "playing" ? ((await getQuestionsByIds([questionId], langueDeLaPartie(p))).get(questionId) ?? null) : null;
   const limitMs = questionTimerSeconds(question, p) * 1000;
+  const lue = question ? (await questionsDuLecteur(p, new Map([[questionId, question]]), options.langue)).get(questionId)! : null;
   const duTour = p.status === "playing" ? reponses.filter((r) => r.questionId === questionId) : [];
 
   const royale = p.modeDeJeu === "royale";
@@ -231,6 +234,9 @@ export async function lireEtatDePartie(
       reponses,
       byId,
     ));
+    // Le barème sur la langue de la partie, le texte dans celle du lecteur.
+    const lues = await questionsDuLecteur(p, byId, options.langue);
+    recap = recap.map((l) => ligneDuLecteur(l, lues.get(l.questionId)));
   }
 
   return {
@@ -246,7 +252,7 @@ export async function lireEtatDePartie(
     joueurs: vus,
     currentIndex: p.currentIndex,
     totalQuestions: p.questionIds.length,
-    question: question ? withoutSolution(question, p.id) : null,
+    question: lue ? withoutSolution(lue, p.id) : null,
     questionElapsedMs: p.questionStartedAt ? Date.now() - p.questionStartedAt.getTime() : null,
     timerSeconds: Math.round(limitMs / 1000),
     myAnswered: moi?.aRepondu ?? false,
@@ -271,7 +277,7 @@ export type LectureDePartie = { quoi: "introuvable" } | { quoi: "interdit" } | {
 export async function etatDePartiePourLecteur(
   partieId: string,
   username: string,
-  options: { avecResultats?: boolean } = {},
+  options: { avecResultats?: boolean; langue?: Langue } = {},
 ): Promise<LectureDePartie> {
   const db = getDuelDb();
   // UNE lecture de la partie et de ses joueurs, passée à l'arbitre puis à la

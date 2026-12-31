@@ -7,7 +7,6 @@
  */
 export const ECRANS_TRADUITS: readonly string[] = [
   "app/(menu)/a-propos/page.tsx",
-  "app/(menu)/historique/album/page.tsx",
   "app/(menu)/historique/layout.tsx",
   "app/(menu)/historique/page.tsx",
   "app/(menu)/historique/questions/page.tsx",
@@ -33,8 +32,6 @@ export const ECRANS_TRADUITS: readonly string[] = [
   "app/royale/[id]/page.tsx",
   "app/solo/[id]/page.tsx",
   "app/solo/[id]/recap/page.tsx",
-  "components/album/album.tsx",
-  "components/album/bandeau-de-l-album.tsx",
   "components/auth/login-form.tsx",
   "components/figure/atelier.tsx",
   "components/figure/bouton-de-figure.tsx",

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUsername } from "@/lib/auth/session";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { etatDePartiePourLecteur } from "@/lib/multi/etat";
 
 /**
@@ -14,7 +15,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   // `?resultats=1` : le classement et le récapitulatif, demandés une fois la
   // partie finie — voir lireEtatDePartie.
   const avecResultats = new URL(request.url).searchParams.get("resultats") === "1";
-  const lu = await etatDePartiePourLecteur(id, username, { avecResultats });
+  const lu = await etatDePartiePourLecteur(id, username, { avecResultats, langue: await langueDeLaRequete() });
   if (lu.quoi === "introuvable") return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (lu.quoi === "interdit") return NextResponse.json({ error: "forbidden" }, { status: 403 });
   return NextResponse.json(lu.etat);

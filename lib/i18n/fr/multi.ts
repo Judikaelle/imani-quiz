@@ -465,6 +465,9 @@ export const multi = {
     allume: "Le projecteur s'allume…",
     voirClassement: "Voir le classement",
     suivante: "Question suivante",
+    /** À côté du bouton, sous la salle : de quoi retenir la bonne réponse. */
+    explication: "Le savais-tu ?",
+    astuce: "Pour s'en souvenir",
     autoOn: "Le projecteur enchaîne tout seul",
     autoOff: "Enchaîner les questions sans cliquer",
     auto: "Auto",

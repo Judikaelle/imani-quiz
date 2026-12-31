@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { detacherSource, explicationCourte, explicationEnPhrases, explicationSourcee } from "@/lib/quiz/explication";
+import { aRetenir, detacherSource, explicationCourte, explicationEnPhrases, explicationSourcee } from "@/lib/quiz/explication";
 
 describe("l'explication ramenée au projecteur", () => {
   it("coupe à la source", () => {
@@ -155,5 +155,29 @@ describe("explicationSourcee", () => {
     const { texte, source } = explicationSourcee(longue);
     assert.equal(texte, detacherSource(longue).texte);
     assert.equal(source?.libelle, "Wikipédia");
+  });
+});
+
+describe("de quoi retenir la bonne réponse, au reveal", () => {
+  const q = (explanation: string | null, mnemonic: string | null, factCheck: string | null = "verified") => ({ explanation, mnemonic, factCheck });
+
+  it("l'explication sans sa source, et l'astuce", () => {
+    assert.deepEqual(aRetenir(q("Saturne compte 274 lunes.\n\nSource : https://fr.wikipedia.org/wiki/Saturne", " SATURne est SATURée. ")), {
+      explication: "Saturne compte 274 lunes.",
+      astuce: "SATURne est SATURée.",
+    });
+  });
+
+  it("des phrases entières quand elles tiennent, coupée au mot sinon", () => {
+    const phrases = `${"Un fait établi, puis un autre fait. ".repeat(12)}`;
+    const { explication } = aRetenir(q(phrases, null))!;
+    assert.ok(explication.length <= 240 && explication.endsWith("."), explication);
+    // Une seule phrase, trop longue : raccourcie, et non tue.
+    assert.match(aRetenir(q("mot ".repeat(120), null))!.explication, /…$/);
+  });
+
+  it("garde l'explication d'une question signalée, et n'a rien à dire sans rien", () => {
+    assert.deepEqual(aRetenir(q("Un fait douteux.", "Une astuce.", "flagged")), { explication: "", astuce: "Une astuce." });
+    assert.equal(aRetenir(q(null, " ")), null);
   });
 });

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { E2E_MOT_DE_PASSE } from "./env";
-import { cran, seConnecter } from "./parcours";
+import { cran, finDePartie, ouvrirUnSalon, repondreSansAttendre, seConnecter } from "./parcours";
 
 /**
  * Le choix de la langue : dans les Options, et sur l'écran de connexion pour
@@ -304,4 +304,47 @@ test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Op
     await expect(page).toHaveURL(/\/$/);
   }
   await contexte.close();
+});
+
+/**
+ * Une table, deux langues (Pierre, 31 décembre 2026) : la partie ouverte en
+ * français, une invitée au navigateur anglophone lit les questions en anglais.
+ */
+test("à la même table, chaque personne lit les questions dans sa langue", async ({ browser }) => {
+  test.setTimeout(240_000);
+  const [hoteCtx, inviteCtx] = await Promise.all([browser.newContext(), browser.newContext({ locale: "en-US" })]);
+  const [hote, invite] = await Promise.all([hoteCtx.newPage(), inviteCtx.newPage()]);
+  await seConnecter(hote, "Pierre", "pierre");
+  await ouvrirUnSalon(hote);
+  await cran(hote, "Questions", "5").click();
+  await cran(hote, "Temps par question", "10 s").click();
+  const code = (await hote.locator("[data-code-du-salon]").textContent())?.trim() ?? "";
+
+  await invite.addInitScript(() => {
+    localStorage.setItem("duel-master-volume", "0");
+    localStorage.setItem("duel-music-volume-full", "0");
+    localStorage.setItem("duel-fx", "off");
+    localStorage.setItem("duel-tuto-points-vu", "1");
+    Object.defineProperty(navigator, "getGamepads", { value: () => [], configurable: true });
+  });
+  await invite.goto(`/rejoindre/${code}`);
+  await invite.getByLabel("Your nickname", { exact: true }).fill("Amy");
+  await invite.getByRole("button", { name: /Play/ }).click();
+  await expect(hote.getByText("2/8 joueurs")).toBeVisible({ timeout: 30_000 });
+  await hote.getByRole("button", { name: "Lancer la partie" }).click();
+
+  const enAnglais = /(History|Geography|Science) — question \d+\?|What is the difference/;
+  await expect(invite.getByText(enAnglais).first()).toBeVisible({ timeout: 40_000 });
+  await expect(hote.getByTestId("proposition").first()).toBeVisible({ timeout: 40_000 });
+  await expect(hote.getByText(enAnglais)).toHaveCount(0);
+
+  for (let q = 1; q <= 5; q++) {
+    await expect(invite.locator(`[data-question="${q}"]`).first()).toBeVisible({ timeout: 45_000 });
+    await Promise.all([repondreSansAttendre(hote), repondreSansAttendre(invite)]);
+  }
+  // Et le reveal explique la réponse à chacun dans la sienne.
+  await expect(finDePartie(invite)).toBeVisible({ timeout: 45_000 });
+  await expect(invite.locator("[data-a-retenir]")).toContainText("A control explanation", { timeout: 40_000 });
+  await expect(hote.locator("[data-a-retenir]")).toContainText("Une explication de contrôle", { timeout: 40_000 });
+  await Promise.all([hoteCtx.close(), inviteCtx.close()]);
 });

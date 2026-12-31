@@ -224,7 +224,6 @@ export const fr = {
       historique: "Historique",
       statistiques: "Statistiques",
       questions: "Questions",
-      album: "Album",
       solo: "Entraînement",
       options: "Options",
       nouveautes: "Nouveautés",

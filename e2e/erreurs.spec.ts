@@ -28,15 +28,8 @@ test("une erreur se décrit, puis se rejoue", async ({ page }) => {
   await expect(page.locator('[data-question-de-fin="fausse"]').first()).toBeVisible({ timeout: 30_000 });
   await expect(page.locator("[data-ma-reponse]").first()).toContainText("✗");
 
-  // Cinq erreurs annoncées « J'y crois » : chacune rapporte un autocollant —
-  // « Pari perdu », ou « Hécatombe » si le bot s'est trompé aussi. Le
-  // classement les annonce, et l'album les a rangés (30 octobre 2026).
-  const bandeau = page.getByRole("region", { name: "Pour ton album" });
-  await expect(bandeau).toBeVisible({ timeout: 30_000 });
-  await bandeau.getByRole("link", { name: "Voir l'album" }).click();
-  await page.waitForURL("/historique/album", { timeout: 20_000 });
-  await expect(page.locator("[data-case][data-remplie]").first()).toBeVisible({ timeout: 20_000 });
-  expect(Number(await page.locator("[data-album-remplies]").getAttribute("data-album-remplies"))).toBeGreaterThanOrEqual(1);
+  // Plus d'autocollants à gagner tant qu'il n'y a pas de comptes (31 décembre 2026).
+  await expect(page.getByText(/album/i)).toHaveCount(0);
 
   // La partie se rouvre depuis l'Historique, et le retour y ramène — il
   // menait à Jouer (1er novembre 2026).

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEtapeDArrivee } from "@/components/arrivee/etape-d-arrivee";
-import { aUnHistorique } from "@/lib/auth/demo";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -42,7 +41,6 @@ import { AtelierDeFigure } from "@/components/figure/atelier";
 import { garderMaFigure } from "@/components/figure/ma-figure";
 import { encoderFigure, figureDe } from "@/lib/figure/figure";
 import { estLaTele, sonDuTelephone } from "@/lib/multi/ecran-tele";
-import { BandeauDeLAlbum } from "@/components/album/bandeau-de-l-album";
 import { SalonDePartie } from "@/components/multi/salon-de-partie";
 import { tuileDesBots, tuileDuFormat, tuileDuTemps } from "@/components/multi/tuiles-du-salon";
 import { COULEURS_DES_MODES } from "@/components/quiz/portes-de-jeu";
@@ -667,7 +665,6 @@ function Classement({
         </p>
       )}
       {badge && <div className="mb-8 flex justify-center">{badge}</div>}
-      <BandeauDeLAlbum partieId={partieId} lienVersLAlbum={aUnHistorique(username)} />
 
       <div className="mb-10 flex items-end justify-center gap-3">
         {PODIUM.map(({ place, hauteur, teinte }) => {

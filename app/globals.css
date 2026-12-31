@@ -286,21 +286,6 @@ button:not(:disabled),
   }
 }
 
-/* L'album d'autocollants (components/album/album.tsx) : un autocollant à la
-   taille d'une case, son titre sur deux lignes s'il le faut. */
-.album-autocollant .multi-autocollant {
-  max-width: 100%;
-}
-.album-autocollant .multi-autocollant__titre {
-  font-size: 1.05rem;
-  text-align: center;
-}
-.album-autocollant .multi-autocollant__sous {
-  font-size: 0.6rem;
-  white-space: normal;
-  text-align: center;
-}
-
 /* Le bandeau du salon : il porte sous lui les réglages, la table et le
    départ, et le tout doit tenir dans l'écran (components/multi/salon-de-partie.tsx). */
 @media (min-width: 768px) {

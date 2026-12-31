@@ -42,7 +42,7 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
       {
         titre: "Ce que le jeu garde",
         paragraphes: [
-          "Le pseudo que tu choisis, et ce que tu fais en jouant : tes réponses, tes scores, ton album, ta figure, tes statistiques.",
+          "Le pseudo que tu choisis, et ce que tu fais en jouant : tes réponses, tes scores, ta figure, tes statistiques.",
           "Les retours que tu envoies avec « Un retour ? » et les questions que tu signales, avec leur raison.",
           "Ton adresse IP, seulement pour limiter les envois répétés (retours, signalements, connexions).",
           "Les erreurs du serveur, avec la page touchée et le pseudo de qui jouait, pour réparer.",
@@ -110,7 +110,7 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
       {
         titre: "What the game keeps",
         paragraphes: [
-          "The nickname you pick, and what you do while playing: your answers, scores, album, figure and stats.",
+          "The nickname you pick, and what you do while playing: your answers, scores, figure and stats.",
           "The feedback you send with “Feedback?” and the questions you report, with their reason.",
           "Your IP address, only to limit repeated sending (feedback, reports, logins).",
           "Server errors, with the page affected and the nickname of whoever was playing, so we can fix them.",

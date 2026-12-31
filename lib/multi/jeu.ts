@@ -3,7 +3,8 @@ import { partie, partieJoueur, partieReponse } from "@/lib/db/schema";
 import { DUEL_STAKE_GRACE_SECONDS, nextWholeSecond, propositionRecevable, tempsRetenu } from "@/lib/duel/chrono";
 import { getDuelDb } from "@/lib/duel/db";
 import { lectureDe } from "@/lib/duel/lecture";
-import { langueDeLaPartie } from "@/lib/i18n/langues";
+import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
+import { choixTraduit, questionsDuLecteur } from "@/lib/multi/langue-du-lecteur";
 import { getQuestionsByIds, lotHorsPartie } from "@/lib/duel/question-pool";
 import { questionTimerSeconds } from "@/lib/duel/scoring";
 import { botsQuiRepondent, caractereDe, choixDuBot, estBot, planDuBot } from "@/lib/multi/bots";
@@ -54,10 +55,12 @@ export async function repondreMulti(
   partieId: string,
   username: string,
   questionId: string,
-  choice: string,
+  choixLu: string,
   annonceMs?: number,
   /** Ce qui a choisi la case, pour le trajet d'une royale (lib/multi/trajet.ts). */
   entree?: unknown,
+  /** La langue où ce joueur lit la question : son choix revient dans celle-là (lib/multi/langue-du-lecteur.ts). */
+  langue?: Langue,
 ): Promise<boolean> {
   // L'HEURE D'ARRIVÉE, AVANT TOUTE LECTURE. Lue après la partie, le membre et
   // le contenu — qui va à la base sur une instance froide —, elle comptait ces
@@ -80,6 +83,8 @@ export async function repondreMulti(
 
   const question = (await getQuestionsByIds([questionId], langueDeLaPartie(p))).get(questionId) ?? null;
   if (!question) return false;
+  const lue = (await questionsDuLecteur(p, new Map([[questionId, question]]), langue)).get(questionId)!;
+  const choice = choixTraduit(choixLu, lue, question);
   // Le choix revient aux autres — une tuile par choix distinct à la révélation
   // d'une royale, au projecteur du Multijoueur : n'importe quel texte envoyé à
   // la main s'y affichait. Voir choixRecevable.

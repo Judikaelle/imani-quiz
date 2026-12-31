@@ -222,7 +222,6 @@ export const en: Traduction = {
       accueil: "Main menu",
       jouer: "Play",
       royale: "Battle Royale",
-      album: "Album",
       options: "Options",
       debug: "Debug",
       ailleurs: "Imani Quiz",

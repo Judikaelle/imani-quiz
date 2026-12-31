@@ -16,6 +16,11 @@ import { recapDePartie } from "@/lib/multi/etat";
  * rejouait toute l'histoire à chaque ouverture — et chaque partie de plus la
  * rallongeait.
  *
+ * PLUS RIEN NE L'APPELLE depuis le 31 décembre 2026 (demande de Pierre) : sans
+ * compte, un album ne servait à rien, et le bandeau de fin de partie, l'onglet
+ * Album et leurs écrans sont partis. Ce calcul et ses tables restent pour le
+ * jour des comptes : il rattrapera de lui-même toutes les parties jouées d'ici là.
+ *
  * Mémoïsé par requête : l'onglet Album et le bandeau de fin de partie le
  * demandent dans le même rendu.
  */

@@ -461,6 +461,8 @@ export const multi: NonNullable<Traduction["multi"]> = {
     allume: "The spotlight is warming up…",
     voirClassement: "See the standings",
     suivante: "Next question",
+    explication: "Did you know?",
+    astuce: "To remember it",
     autoOn: "The spotlight moves on by itself",
     autoOff: "Move through questions without clicking",
     auto: "Auto",

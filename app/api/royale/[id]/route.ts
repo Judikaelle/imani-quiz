@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUsername } from "@/lib/auth/session";
+import { langueDeLaRequete } from "@/lib/i18n/serveur";
 import { etatDePartiePourLecteur } from "@/lib/multi/etat";
 import { lireResolution, type ReponseDeRoyale, tourDemande } from "@/lib/multi/resolution";
 
@@ -27,11 +28,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const username = await getSessionUsername();
   if (!username) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const { id } = await params;
+  const langue = await langueDeLaRequete();
   const demande = tourDemande(new URL(request.url).searchParams.get("tour"));
   if (demande.quoi === "invalide") return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
   if (demande.quoi === "etat") {
-    const lu = await etatDePartiePourLecteur(id, username);
+    const lu = await etatDePartiePourLecteur(id, username, { langue });
     if (lu.quoi === "introuvable") return NextResponse.json({ error: "not_found" }, { status: 404 });
     if (lu.quoi === "interdit") return NextResponse.json({ error: "forbidden" }, { status: 403 });
     // Annotée, et c'est le seul filet possible ici : une route ne se teste pas
@@ -43,7 +45,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     return NextResponse.json(etat);
   }
 
-  const lu: ReponseDeRoyale = await lireResolution(id, username, demande.tour);
+  const lu: ReponseDeRoyale = await lireResolution(id, username, demande.tour, langue);
   if (lu.quoi === "introuvable") return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (lu.quoi === "interdit") return NextResponse.json({ error: "forbidden" }, { status: 403 });
   return NextResponse.json(lu);

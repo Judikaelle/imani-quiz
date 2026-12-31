@@ -176,3 +176,21 @@ export function explicationCourte(texte: string | null | undefined, maxCaractere
   const espace = tronque.lastIndexOf(" ");
   return `${(espace > maxCaracteres * 0.6 ? tronque.slice(0, espace) : tronque).replace(/[\s,;:.—–-]+$/, "")}…`;
 }
+
+/** Ce que le reveal du Multijoueur a la place de montrer : trois lignes, à côté du bouton. */
+const EXPLICATION_AU_REVEAL = 240;
+
+/**
+ * De quoi retenir la bonne réponse, au reveal du Multijoueur : l'explication
+ * sans sa source, en phrases entières si elles tiennent, et l'astuce. Rien si
+ * la question n'a ni l'une ni l'autre.
+ *
+ * Une question signalée garde son explication pour elle, comme dans la trappe
+ * de la Battle Royale (`motDeLaFin`, lib/multi/trappe.ts).
+ */
+export function aRetenir(q: { explanation: string | null; mnemonic: string | null; factCheck?: string | null }): { explication: string; astuce: string } | null {
+  const explication =
+    q.factCheck === "flagged" ? "" : explicationEnPhrases(q.explanation, EXPLICATION_AU_REVEAL) || explicationCourte(q.explanation, EXPLICATION_AU_REVEAL);
+  const astuce = q.mnemonic?.trim() ?? "";
+  return explication || astuce ? { explication, astuce } : null;
+}

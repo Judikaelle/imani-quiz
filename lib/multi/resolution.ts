@@ -3,7 +3,8 @@ import { partie, partieReponse } from "@/lib/db/schema";
 import { getDuelDb } from "@/lib/duel/db";
 import { type PlayableQuestion, withoutSolution } from "@/lib/duel/etat";
 import { LECTURE_MAX_MS, lectureDe } from "@/lib/duel/lecture";
-import { langueDeLaPartie } from "@/lib/i18n/langues";
+import { langueDeLaPartie, type Langue } from "@/lib/i18n/langues";
+import { choixTraduit, questionsDuLecteur } from "@/lib/multi/langue-du-lecteur";
 import { getQuestionsByIds } from "@/lib/duel/question-pool";
 import { questionTimerSeconds, type ReglageDuChrono } from "@/lib/duel/scoring";
 import { emoteVive } from "@/lib/figure/emotes";
@@ -259,7 +260,13 @@ async function limiteDe(questionId: string, partie: ReglageDuChrono & { langue?:
  * relirait la partie et ses cinquante joueurs une seconde fois pour
  * quarante-neuf personnes qui n'arbitreront pas.
  */
-export async function lireResolution(partieId: string, lecteur: string, tour: number): Promise<LectureDeResolution> {
+export async function lireResolution(
+  partieId: string,
+  lecteur: string,
+  tour: number,
+  /** Celle où ce lecteur lit les questions ; celle de la partie sans elle (lib/multi/langue-du-lecteur.ts). */
+  langue?: Langue,
+): Promise<LectureDeResolution> {
   // Un tour qui n'est pas un rang de question. Sur une partie fraîche
   // `dernierFerme` vaut -1, si bien qu'un tour de -1 tombait pile sur
   // l'égalité, menait `questionIds[-1]` — donc `undefined` — jusqu'à
@@ -288,7 +295,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
   }
 
   if (p.status !== "playing" && p.status !== "finished") {
-    const etat = await lireEtatDePartie(partieId, lecteur);
+    const etat = await lireEtatDePartie(partieId, lecteur, { langue });
     return etat ? { quoi: "trop-tard", etat } : { quoi: "introuvable" };
   }
 
@@ -378,7 +385,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
     // n'en porte qu'un, et c'est lui qui donne les vies d'avant. Un client
     // très en retard ne rejoue pas les balayages manqués — il reprend au
     // direct, qui est la seule chose qui l'intéresse encore.
-    const etat = await lireEtatDePartie(partieId, lecteur);
+    const etat = await lireEtatDePartie(partieId, lecteur, { langue });
     return etat ? { quoi: "trop-tard", etat } : { quoi: "introuvable" };
   }
 
@@ -387,6 +394,9 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
   const parId = await getQuestionsByIds([questionId, ...(idSuivante ? [idSuivante] : [])], langueDeLaPartie(p));
   const question = parId.get(questionId);
   if (!question) return { quoi: "introuvable" };
+  const lues = await questionsDuLecteur(p, parId, langue);
+  const lue = lues.get(questionId)!;
+  const dit = (choix: string) => choixTraduit(choix, question, lue);
 
   const reponses = await db
     .select({
@@ -401,7 +411,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
     .all();
 
   const parChoix: Record<string, number> = {};
-  for (const r of reponses) if (r.choice !== null) parChoix[r.choice] = (parChoix[r.choice] ?? 0) + 1;
+  for (const r of reponses) if (r.choice !== null) parChoix[dit(r.choice)] = (parChoix[dit(r.choice)] ?? 0) + 1;
 
   const sorts: SortDeJoueur[] = joueurs.map((j) => {
     const r = reponses.find((x) => x.username === j.username);
@@ -413,7 +423,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       username: j.username,
       avatar: j.avatar,
       aRepondu: !!r,
-      choix: r?.choice ?? null,
+      choix: r?.choice != null ? dit(r.choice) : null,
       juste: r?.correct ?? false,
       viesAvant: viesApres + (j.dernierTourPerdu === tour ? 1 : 0),
       viesApres,
@@ -421,7 +431,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       spectateur: estElimine(j) && j.elimineAuTour !== null && j.elimineAuTour < tour,
       emote: emoteVive(j),
       abandonne: j.abandonne,
-      trajet: trajetDeSort(r?.trajet ?? null, r?.choice != null ? { choix: r.choice, ms: r.answeredAtMs } : null),
+      trajet: trajetDeSort(r?.trajet ?? null, r?.choice != null ? { choix: r.choice, ms: r.answeredAtMs } : null).map((pas) => ({ ...pas, choix: dit(pas.choix) })),
     };
   });
 
@@ -449,7 +459,7 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       ? {
           quoi: "question",
           index: p.currentIndex,
-          question: withoutSolution(suivante, p.id),
+          question: withoutSolution(lues.get(suivante.id)!, p.id),
           elapsedMs: Date.now() - p.questionStartedAt.getTime(),
           timerSeconds: Math.round(questionTimerSeconds(suivante, p)),
         }
@@ -472,7 +482,8 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
   // pas distinguer les deux chemins, donc les trois bougent ensemble.
   const balayageElapsedMs =
     suite.quoi === "question"
-      ? dureeDuBalayage(ordre.length) + lectureDe(suite.question.question) + suite.elapsedMs
+      ? // L'énoncé que CE lecteur reçoit : l'écran retranche la même lecture (royale-ecran.ts).
+        dureeDuBalayage(ordre.length) + lectureDe(suite.question.question) + suite.elapsedMs
       : p.revealStartedAt
         ? Date.now() - (p.revealStartedAt.getTime() - DEPART_DU_REVEAL_MS - dureeDuBalayage(ordre.length))
         : 0;
@@ -483,12 +494,12 @@ export async function lireResolution(partieId: string, lecteur: string, tour: nu
       tour,
       questionId,
       meneur: meneurDe(p.hostUsername, joueurs),
-      solution: question.answer,
-      enonce: question.question,
-      propositions: question.choices ?? [],
+      solution: lue.answer,
+      enonce: lue.question,
+      propositions: lue.choices ?? [],
       image: question.image ?? null,
       chronoMs: questionTimerSeconds(question, p) * 1000,
-      motDeLaFin: motDeLaFin(question),
+      motDeLaFin: motDeLaFin(lue),
       parChoix,
       sorts,
       ordre,

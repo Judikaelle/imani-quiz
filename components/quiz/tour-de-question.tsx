@@ -202,6 +202,10 @@ export function TourDeQuestion({
    * lancerPartie et arbitrerPartie, lib/multi) : les deux tombent donc sur le même instant
    * sans avoir à se le dire, et le chrono part quand l'énoncé a fini d'être
    * lu — pas trois secondes après son apparition, quelle que soit sa longueur.
+   *
+   * shortcut: qui lit dans une autre langue que celle de la partie voit le décompte de la
+   * première question décalé d'autant que son énoncé est plus long (une seconde au plus) ;
+   * l'énoncé finit de s'écrire au même instant pour tout le monde.
    */
   const lectureMs = lectureDe(question?.question ?? "");
   // Le départ : « Préparez-vous… », 3, 2, 1, la phrase de la confiance

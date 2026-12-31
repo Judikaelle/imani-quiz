@@ -25,8 +25,6 @@ export const ONGLETS = [
   { href: "/historique/statistiques", id: "statistiques", teinte: "var(--candy-p1)" },
   // Mes erreurs, devenu un filtre des questions rencontrées le 1er novembre 2026.
   { href: "/historique/questions", id: "questions", teinte: "var(--candy-lose)" },
-  // L'album d'autocollants, le 30 octobre 2026 : ce que le projecteur a collé, gardé.
-  { href: "/historique/album", id: "album", teinte: "var(--candy-win)" },
 ] as const;
 
 export function OngletsDeLHistorique({ aRevoir }: { aRevoir?: ReactNode }) {
@@ -56,7 +54,7 @@ export function OngletsDeLHistorique({ aRevoir }: { aRevoir?: ReactNode }) {
 
   return (
     <nav aria-label={t.navigation} className="w-full sm:w-auto sm:self-start">
-      {/* Sur un téléphone, quatre onglets et la pastille débordaient : la bande
+      {/* Sur un téléphone, les onglets et la pastille débordaient : la bande
           défile plutôt que de couper le dernier. */}
       <ul className="flex gap-1.5 overflow-x-auto rounded-full border-[3px] border-foreground/15 bg-card/60 p-1.5 [scrollbar-width:none]">
         {ONGLETS.map((o, i) => (

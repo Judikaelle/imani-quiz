@@ -106,7 +106,8 @@ export async function joueursDe(db: DrizzleDb, partieId: string) {
 
 /**
  * `langue` est celle de l'hôte, lue par l'action côté serveur — jamais dans les
- * options, qui viennent du navigateur : toute la table jouera dans celle-là.
+ * options, qui viennent du navigateur. La partie s'y tire et s'y corrige ; chacun
+ * la lit dans la sienne (lib/multi/langue-du-lecteur.ts).
  * `dejaATable` : qui jouera sans être l'hôte, pour ne pas leur reposer leurs
  * questions récentes (tirerPourLaPartie).
  */

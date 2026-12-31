@@ -142,6 +142,36 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.7.0",
+    date: "2026-12-31",
+    heure: "20:45",
+    pousseur: "Pierre",
+    title: "Chaque question s'explique, dans ta langue",
+    titleEn: "Every question explained, in your language",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**L'explication et l'astuce de retour au reveal** : elles paraissent à côté du bouton dès que le classement bouge, sans allonger la question. Elles vivaient dans le projecteur du duel, et étaient parties avec lui le 4 octobre.",
+        en: "**The explanation and the memory hint are back in the reveal**: they appear next to the button as soon as the standings move, without making the question any longer.",
+      },
+      {
+        kind: "ajout",
+        text: "**Chaque personne lit les questions dans sa langue**, à la même table : énoncé, propositions, reveal et liste de fin. C'était la langue de qui ouvrait la partie, pour tout le monde. Le choix revient en base dans la langue de la partie ; sans traduction, la question reste dans celle-ci.",
+        en: "**Everyone reads the questions in their own language**, at the same table: question, choices, reveal and final list. It used to be the language of whoever opened the game, for everybody.",
+      },
+      {
+        kind: "ajout",
+        text: "**L'album d'autocollants s'en va** : sans compte, il ne servait à rien. L'onglet de l'Historique et le bandeau de fin de partie sont partis, l'ancienne adresse mène à l'Historique.",
+        en: "**The sticker album is gone**: without accounts, it was of no use.",
+      },
+      {
+        kind: "ajout",
+        text: "**Le calcul de l'album et ses tables restent** (`lib/album/lire.ts`) : le jour des comptes, il rattrapera toutes les parties jouées d'ici là. Aucune migration.",
+        coulisses: true,
+      },
+    ],
+  },
+  {
     version: "1.6.4",
     date: "2026-12-25",
     heure: "14:19",
